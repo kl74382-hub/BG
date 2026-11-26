@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오를로이 (Orloj) – 개인 참조표 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 12px;
+    line-height: 1.46;
+    color: #1e293b;
+    background-color: #f1f5f9;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #1e293b;
+    color: #fde68a;
+    border-color: #b45309;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #1e3a5f;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #0f2544;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #0f2544;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #fffbeb;
+    border-color: #b45309;
+    color: #92400e;
+  }
+  .badge-game {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 360px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #b45309;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #64748b; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #b45309; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #fef3c7; border-color: #b45309; color: #92400e; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #ef4444; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #854d0e;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #b45309;
+    color: #ffffff;
+    outline: 2px solid #78350f;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 20px 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+  }
+  .page-divider {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #1e3a5f;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 20px;
+    font-weight: 900;
+    color: #1e3a5f;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .aid-subtitle { font-size: 11.5px; color: #475569; font-weight: 600; }
+  .credits-tag {
+    font-size: 10.5px;
+    color: #334155;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.4;
+  }
+
+  /* 라운드 흐름 배너 */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #0f2544 0%, #1e3a5f 65%, #78350f 100%);
+    color: #ffffff;
+    padding: 8px 14px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: #fcd34d;
+    color: #0f2544;
+    font-size: 11px;
+    font-weight: 900;
+  }
+  .flow-sub { font-size: 10px; font-weight: 500; color: #e2e8f0; }
+  .flow-arrow { color: #fcd34d; font-weight: 900; font-size: 13px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 10px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #f0f5fa;
+    border-bottom: 1.5px solid #cbd5e1;
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.gold {
+    background: #fffbeb;
+    border-bottom-color: #fcd34d;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 800;
+    color: #1e3a5f;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-head.gold h2 { color: #92400e; }
+  .sec-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    white-space: nowrap;
+  }
+  .sec-body { padding: 8px 10px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 16px; }
+  .sec-body li { margin-bottom: 3.5px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 6px 0; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    margin-top: 4px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #e2e8f0;
+    padding: 4px 6px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table th {
+    background: #f0f5fa;
+    color: #1e3a5f;
+    font-weight: 800;
+  }
+  table.mini-table tr:nth-child(even) td { background: #f8fafc; }
+  table.mini-table tr.promo td { background: #fffbeb; }
+
+  code {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 3px;
+    padding: 0 4px;
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .c-blue { color: #1d4ed8; font-weight: 800; }
+  .c-pink { color: #be185d; font-weight: 800; }
+  .c-yellow { color: #b45309; font-weight: 800; }
+  .c-red { color: #dc2626; font-weight: 800; }
+
+  .alert-strip {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3.5px solid #dc2626;
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 11px;
+    margin-top: 6px;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+    .page-card { padding: 14px; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 10.5px; line-height: 1.38; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .flow-banner, .sec-head, .sec-head.gold, table.mini-table th, table.mini-table tr.promo td, .alert-strip, .credits-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Orloj.html" class="btn-web">📖 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">🕰️ Orloj v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 1: 2~4인 초압축 참조표 ==================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🕰️ 오를로이 (Orloj) — 2~4인 초압축 참조표</h1>
+        <div class="aid-subtitle">1면: 2~4인 핵심 규칙 · 세팅 · 행동 · 점수 | 2면: 망치 8종(프로모) · 아이콘 도감 · 1인 게임(요세프)</div>
+      </div>
+      <div class="credits-tag">
+        <strong>v1.0</strong> · 1~4인 · 60~120분<br>
+        본판 + 프로모 통합 에이드
+      </div>
+    </div>
+
+    <div class="flow-banner">
+      <div class="flow-step"><span class="flow-num">A</span> 시계 활성화 <span class="flow-sub">(원판 회전→일꾼→2행동)</span></div>
+      <span class="flow-arrow">/</span>
+      <div class="flow-step"><span class="flow-num">B</span> 패스 <span class="flow-sub">(회수→달→수탉+1)</span></div>
+      <span class="flow-arrow">+</span>
+      <div class="flow-step"><span class="flow-num">C</span> 보조 행동 6종 <span class="flow-sub">(언제든 무제한)</span></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">!</span> 수탉 울음 4회 / 달력 완성 <span class="flow-sub">(라운드 끝 종료)</span></div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 칼럼 -->
+      <div class="col-stack">
+        <!-- 세팅 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>⚙️ 1. 인원수별 세팅 퀵 테이블</h2>
+            <span class="sec-tag">시작 10점 · 역순 드래프트</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th>항목</th><th style="text-align:center;">2인</th><th style="text-align:center;">3인</th><th style="text-align:center;">4인</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>일반 두루마리 제거/공개</td><td style="text-align:center;">4+,3+ / <strong>3</strong></td><td style="text-align:center;">4+ / <strong>4</strong></td><td style="text-align:center;">없음 / <strong>4</strong></td></tr>
+                <tr><td>달력·황도 가림막(각)</td><td style="text-align:center;"><strong>6개</strong></td><td style="text-align:center;"><strong>5개</strong></td><td style="text-align:center;"><strong>4개</strong></td></tr>
+                <tr><td>달력 완성 / 건설 숫자면</td><td style="text-align:center;"><strong>7</strong> / 5 (+1)</td><td style="text-align:center;"><strong>6</strong> / 6 (+1)</td><td style="text-align:center;"><strong>5</strong> / 7 (+1)</td></tr>
+                <tr><td>조수 더미 (종류별)</td><td style="text-align:center;">1명</td><td style="text-align:center;">2명</td><td style="text-align:center;">3명</td></tr>
+                <tr><td>시작 가용 일꾼 / 2등칸</td><td style="text-align:center;"><strong>5명</strong> / ❌</td><td style="text-align:center;"><strong>4명</strong> / ✅</td><td style="text-align:center;"><strong>4명</strong> / ✅</td></tr>
+              </tbody>
+            </table>
+            <ul style="margin-top:6px;">
+              <li><strong>원판·달·사도:</strong> 천문 원판=<strong>현재 시각</strong>, 달=시곗바늘 <strong>왼쪽 1칸</strong>, 사도 톱니 하단 좌<strong>1</strong>·우<strong>2</strong>.</li>
+              <li><strong>일꾼 9명 고정:</strong> 사도 3 + 생산 3 + 공용 작업장 카드 3. <em>(시작 자원은 첫 차례 직전 수령 OK)</em></li>
+              <li><strong>프로모:</strong> <strong>첨탑</strong>=라운드/선 마커 / <strong>프로모 망치 2장</strong>=기본 6장에 섞어 사용.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 차례 진행 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>🔄 2. 자기 차례 (택 1) &amp; 자원 규칙</h2>
+            <span class="sec-tag">지식 트랙 연동</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>① 시계 활성화</strong> <em>(가용 일꾼 1명+ 필수)</em>:
+                <br>1) <strong>천문 원판(시계):</strong> <strong>최소 1칸 필수</strong> — <span class="c-blue">파랑 트랙</span> 초과 칸당 강제 작동 1.
+                <br>2) <strong>시계 원판(반시계):</strong> 0칸 가능 — 움직이는 <strong>매 칸당</strong> 강제 작동 1 <em>(독립 회전)</em>.
+                <br>3) <strong>일꾼 배치:</strong> 시곗바늘 칸 배치 (기존 일꾼 반환 → 자기 일꾼 회수 가능).
+                <br>4) <strong>2행동 수행:</strong> 바깥 고리 + 시계 원판 순서 자유 (선택, <strong>중간 끼어들기 불가</strong>).
+              </li>
+              <li><strong>② 패스</strong> <em>(일꾼 남아도 가능)</em>: <span class="c-pink">분홍 트랙</span>만큼 일꾼 회수 → <span class="c-yellow">노랑 트랙</span> 달 활성화 → <strong>황금 수탉 +1칸</strong>.</li>
+              <li><strong>자원 규칙:</strong> 기본(페인트·나무·철) 대신 금·동전 OK. <span class="c-red">금 ↔ 동전 상호 대체 절대 불가!</span></li>
+              <li><strong>지식 트랙:</strong> <span class="c-blue">파랑</span> 천문 무료 회전(1~4) · <span class="c-pink">분홍</span> 패스 회수 + <strong>조각가 레벨(1~3)</strong> · <span class="c-yellow">노랑</span> 화가 최대 + 달 이동. <em>(끝 초과=+1점 / 7칸 벽돌선 이상=대형 점수 자격)</em></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 보조 행동 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>✨ 3. 보조 행동 6종 (언제든 무제한)</h2>
+            <span class="sec-tag">패스 차례 포함</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>사도 배치:</strong> 창고 사도 → 같은 색 칸(상 페인트1/중 나무1/하 철1) → 칸 보너스.<br><em>가로줄 완성:</em> <strong>+7점 + 원하는 생산 1회</strong> / <em>세로줄 완성:</em> <strong>달 활성화 or 조수 1명</strong>(중복 X).</li>
+              <li><strong>조수 배치:</strong> 작업장 하단 자원 1 지불 → 창고 조수를 카드 위(카드당 1명) → <strong>중앙 보너스</strong>.</li>
+              <li><strong>소형 목표 달성:</strong> 조건 충족 시 일꾼 배치 (1등 <strong>8점+보너스</strong> / 2등 6점<em>[2인X]</em> / 3등 4점).</li>
+              <li><strong>두루마리 사용:</strong> 내 앞 미사용 일반 두루마리 뒤집고 발동 <em>(앞에 유지 → 점수 포함)</em>.</li>
+              <li><strong>동전 소비 / 교환:</strong> <code>동전 1</code> → 금 제외 기본 자원 1 / <code>같은 기본 자원 3</code> → <code>금 1</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 칼럼 -->
+      <div class="col-stack">
+        <!-- 메인 행동 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>⚡ 4. 메인 행동 (시계 원판 2 + 바깥 고리 6)</h2>
+            <span class="sec-tag">모두 선택 사항</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>[시계 원판] 지식 전진:</strong> <code>동전 1</code> → 원하는 트랙 +1 &amp; 표시 색 트랙 +1 (순서 자유).</li>
+              <li><strong>[시계 원판] 자원 생산:</strong> 1칸 <code>1</code> / 2칸 <code>2</code> / 3칸 <code>2+기본1</code> / 4칸 <code>2+금1</code>.</li>
+              <li><strong>1. 사도 획득:</strong> <code>동전 1</code> → (선택: 회전 1칸당 강제1) → 하단 2명 중 1명 창고 → 톱니 1칸 회전 <em>(좌 빨간 톱니=화살표 시 <strong>수탉 +1</strong>)</em>.</li>
+              <li><strong>2. 달 / 화가 (택1):</strong> <strong>달</strong>=지나간+멈춘 칸 보상 전부 / <strong>화가</strong>=<strong>최소 1칸</strong> 시계 방향, 좌·우 보너스 택1.</li>
+              <li><strong>3. 강화:</strong> <code>동전 1</code> + 생산/망치 큐브 +1 <em>(생산 3큐브 행 도달=일꾼 해제 / 4칸 추가 강화=<strong>1점+금1</strong>)</em>.</li>
+              <li><strong>4. 작업장 확장:</strong> 카드 하단 자원 × 슬롯(<code>3/2/1</code>) + <strong>페인트 1</strong> → 일꾼 해제 → 상단 보상 → 좌/우 연결(반쪽 아이콘 완성 시 즉시 실행) → 오른쪽 밀고 보충.</li>
+              <li><strong>5. 건설</strong> <em>(일꾼 1명 필수)</em>: ① 망치 이동(0칸 OK, 초과 칸당 강제1) → ② 가로·세로줄 <strong>모든 자원 지불(개당 +2점)</strong> → ③ 배치+일꾼(<strong>연결 내 일꾼당 +2점</strong>, 달력↔황도 연결 인정) → ④ 달력 보너스 → ⑤ 망치 보너스.</li>
+              <li><strong>6. 조각가 활성화:</strong> 4칸 중 <strong>다른 칸으로 필수 이동</strong> → 분홍 트랙 레벨 효과.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 조각가 행동표 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>🗿 5. 조각가 행동 4종</h2>
+            <span class="sec-tag">강제 작동 선지불 필수</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:66px;">칸</th><th>Lv 1</th><th>Lv 2</th><th>Lv 3</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>작업장</strong></td><td>강제1 → 확장</td><td>강제1 → 기본1 → 확장</td><td>수리1 → 금1 → 확장</td></tr>
+                <tr><td><strong>건설</strong></td><td>강제2 → 건설</td><td>강제1 → 기본1 → 건설</td><td>수리1 → 금1 → 건설</td></tr>
+                <tr><td><strong>금/동전</strong></td><td>강제1 → 금1+동1</td><td>강제1 → 금1+동2</td><td>수리1 → 금1+동3</td></tr>
+                <tr><td><strong>화가/달</strong></td><td>강제1→화가 / 달</td><td>강제1→동1+화가 / 동1+달+1</td><td>수리1→동1+화가 / 동1+달+2</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 수탉 & 종료 & 점수 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>🐓 6. 수탉 울음 · 게임 종료 · 점수 계산</h2>
+            <span class="sec-tag">동점: 배치 사도 수</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>수탉 이동:</strong> ① 사도 빨간 톱니↔화살표 ② 패스. <code>0</code>칸 도착 시 차례 종료 후 <strong>개인 수탉 트랙만큼 수리</strong>(남은 수리 <strong>+1점</strong> / 미수리 토큰 <strong>-1점</strong>) → 라운드 +1 &amp; 재배치.</li>
+              <li><strong>종료:</strong> 수탉 4회 울음 or 달력 전부 건설 → 전원 동일 차례 수 후 종료. <strong>최종 건설판:</strong> <code>금1+나무1+페인트1+철1</code> → <strong>8점+망치 보너스</strong>(일꾼·달력·연결 X).</li>
+              <li><strong>최종 점수:</strong> ① 대형 스테인드글라스(7칸+, 최대15) ② 남은 자원→금 변환(금당 +1) ③ 미수리 강제 작동(개당 <strong>-1점, 수리 X</strong>) ④ 배치 조수 ⑤ 소형 목표(8/6/4).</li>
+            </ul>
+            <div class="alert-strip">
+              <strong>실수 주의:</strong> 금↔동전 불가 · 천문/화가 최소 1칸 · 조각가 다른 칸 이동 · 달력↔황도 연결 인정 · 두루마리 사용 무관 카운트 · 조수 중복 불가 · 종료 시 수탉 수리 없음!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: 망치(프로모)·아이콘 도감 & 1인(요세프) ==================== -->
+  <div class="page-card page-divider">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🔨 오를로이 — 망치(프로모)·도감 &amp; 🎨 1인(요세프) 요약</h1>
+        <div class="aid-subtitle">기본 6 + 프로모 2 망치 통합표 · 조수/두루마리/스테인드글라스 · 1인 게임(요세프) 전용</div>
+      </div>
+      <div class="credits-tag">
+        <strong>2 / 2 면</strong><br>
+        Orloj + Promo
+      </div>
+    </div>
+
+    <!-- 상단: 망치 카드 8종 -->
+    <div class="sec-box" style="margin-bottom:10px;">
+      <div class="sec-head gold">
+        <h2>⭐ 망치 카드 8종 통합표 (기본 6 + 프로모 2) &amp; 첨탑</h2>
+        <span class="sec-tag">Lv I 모두 보너스 없음 (-)</span>
+      </div>
+      <div class="sec-body">
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th style="width:130px;">망치 카드</th>
+              <th style="width:74px; text-align:center;">이동[I/II/III]</th>
+              <th>레벨 II 보너스</th>
+              <th>레벨 III 보너스</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>기본 1 (동전/점수)</strong></td><td style="text-align:center;"><code>1/2/2</code></td><td>동전 1개</td><td>동전 1개 + 2점</td></tr>
+            <tr><td><strong>기본 2 (수탉 트랙)</strong></td><td style="text-align:center;"><code>1/2/3</code></td><td>개인 수탉 마커 +1 <em>(끝: 금1+1점)</em></td><td>개인 수탉 마커 +1 + 2점 <em>(끝: 금1+1점)</em></td></tr>
+            <tr><td><strong>기본 3 (화가 이동)</strong></td><td style="text-align:center;"><code>1/1/2</code></td><td>강제 작동 1회 → 화가 이동</td><td>화가 이동</td></tr>
+            <tr><td><strong>기본 4 (지식 트랙)</strong></td><td style="text-align:center;"><code>1/1/3</code></td><td>원하는 지식 트랙 +1칸</td><td>원하는 지식 트랙 +1칸 + 동전 1개</td></tr>
+            <tr><td><strong>기본 5 (사도 획득)</strong></td><td style="text-align:center;"><code>1/2/3</code></td><td>사도 1명 획득</td><td>사도 1명 획득 + 장치 수리 1회</td></tr>
+            <tr><td><strong>기본 6 (수리/달)</strong></td><td style="text-align:center;"><code>1/2/2</code></td><td>장치 수리 1회</td><td>달 활성화 (<code>-1</code>칸)</td></tr>
+            <tr class="promo"><td><strong>⭐ 프로모 A (작업장)</strong></td><td style="text-align:center;"><code>1/1/2</code></td><td><strong>작업장 확장</strong></td><td><strong>기본 자원 1개 + 작업장 확장</strong></td></tr>
+            <tr class="promo"><td><strong>⭐ 프로모 B (자원/회수)</strong></td><td style="text-align:center;"><code>1/2/3</code></td><td><strong>기본 자원 1개</strong></td><td><strong>기본 자원 1개 + 일꾼 1명 회수</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽: 아이콘 도감 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>📚 조수 · 두루마리 · 스테인드글라스 도감</h2>
+            <span class="sec-tag">빠른 아이콘 조회</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>조수 6종 (종료, 작업장 배치 시):</strong> 고정 <strong>6점</strong> / 강화당 <strong>1점</strong> / IV레벨 트랙당 <strong>4점</strong> / 사도 완성 세로줄당 <strong>5점</strong> / 달력 일꾼당 <strong>3점</strong> / 황도 일꾼당 <strong>3점</strong>.</li>
+              <li><strong>조수 배치 보너스 (4종):</strong> 개인 수탉 +1 / 사도 1 / 달 활성화 / 일꾼 2 회수.</li>
+              <li><strong>일반 두루마리 (6종, 빨간 인장):</strong> 사도 1 / 달 활성화 / 화가 이동 / 동전1+수탉+1 / 강화 1 / 건설 1.</li>
+              <li><strong>왕실 두루마리 (6종, 파란 인장·즉시·최대 10점):</strong> 보유 두루마리(본인 포함)당 <code>3</code> / 배치 사도당 <code>2</code> / 강화당 <code>2</code> / 달력 일꾼당 <code>3</code> / 황도 일꾼당 <code>3</code> / 작업장당 <code>3</code>.</li>
+              <li><strong>대형 스테인드글라스 (6종, 종료·최대 15점):</strong> 위 왕실 두루마리와 동일한 6개 조건 (7칸 벽돌선 이상만).</li>
+              <li><strong>소형 목표 (7종):</strong> 지정색 사도 3+ / 배치 조수 2+ / 작업장 3+ / 강화 5+ / 트랙 III+ / 달력2+황도1 / 달력1+황도2.</li>
+              <li><strong>목표 보너스 (5종, 최초 달성자):</strong> 사도 1 / 동전 2 / 기본 자원 2 / 강화 1 / 지식 +2(또는 1+1).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>🎯 1인 게임 난이도 &amp; 요세프 점수</h2>
+            <span class="sec-tag">동점 시 요세프 승</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>종료:</strong> 요세프 <strong>12번째 차례 직후</strong> 즉시 종료 (수탉 횟수 무관).</li>
+              <li><strong>요세프 최종 점수:</strong> ① 대형 스테인드글라스 ② 조수당 <strong>3점</strong>(상급 6점) ③ 뒤집히지 않은 점수 타일(각 최대 15점, 항목당 3점: 일꾼 올라간 달력/황도, 보유 사도/두루마리/작업장) ④ 소형 목표(8/4점).</li>
+            </ul>
+            <table class="mini-table">
+              <thead><tr><th>기본</th><th>중급 I</th><th>중급 II</th><th>고급</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>상급 아이콘 미사용</td>
+                  <td>지식+목표 타일 상급 면</td>
+                  <td>상급 차례점수+종료 상급 면</td>
+                  <td>중급 I + II 모두 사용</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽: 1인 게임 요세프 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head gold">
+            <h2>🎨 1인 게임 (vs 요세프 마네스) 세팅 &amp; 진행</h2>
+            <span class="sec-tag">항상 플레이어 선공</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>2인 대비 세팅 변경:</strong> 1인 꼭대기 보드(라운드·수탉 모두 <strong>4번 칸</strong> 고정/복귀) / <strong>'강화' 타일 3종 제거</strong>(대형·왕실·소형) / 행동 카드 18장 중 <strong>6장 공개</strong>해 달력·황도 각 6개 완성+가림막, 공유 사도 6장 분리, 남은 <strong>12장</strong> 사용 / 플레이어 생산 2칸 시작(<strong>일꾼 6명</strong>) / 요세프 일꾼 14명·지식0·10점(개인보드·자원·강제 작동 X).</li>
+              <li><strong>요세프 예외:</strong> 시곗바늘 행동·자원·강제 작동·달/조수 보너스·수탉 감점 <strong>무시</strong>. 단, 트랙 일반 두루마리(뒷면 1)·왕실 두루마리·끝+1점은 적용.</li>
+              <li><strong>요세프 차례 (5단계):</strong>
+                <br>1) <strong>일꾼 확인:</strong> 필요 수 부족 시 시계 일꾼 전부 회수 후 즉시 차례 종료.
+                <br>2) <strong>원판·배치:</strong> 카드대로 회전 → 시곗바늘 칸 일꾼 1명 배치.
+                <br>3) <strong>행동 1·2:</strong> 성공마다 보상(지식+2 / 끝 작업장 / 끝 조수 / 화가). 건설은 <strong>숫자면</strong> 배치, 사도는 공유 세트+톱니 1칸.
+                <br>4) <strong>행동 체크:</strong> <strong>모두 성공</strong> 시 지식 타일(2/3칸) → 건설 토큰 뒤집고 위→아래 일꾼+연결점수 → 차례 점수 &amp; 수탉. <strong>하나라도 실패</strong> 시 건설 토큰만 뒤집고 종료.
+                <br>5) <strong>차례 준비:</strong> 다음 행동·점수 카드 오른쪽에 공개.
+              </li>
+              <li><strong>3·6·9라운드 종료 정리:</strong> ① 행동 타일 번호(1좌/2중/3우) 소형 목표에 조건 무관 일꾼 배치(1등→3등칸) → ② 수탉 +1 → ③ 지식 트랙 목표(시작=0, 기본 <code>4/6/10</code>) 미달 시 점수 타일 뒤집어 <strong>0점</strong> → ④ 타일 모래시계 면 뒤집기 → ⑤ 행동 카드 3장 버림, 차례 점수 재셔플, 공개 일반 두루마리 3장 교체 → ⑥ 다음 차례 준비.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        const matches = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: node => {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== rootNode) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+
+        nodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const lower = text.toLowerCase();
+          let idx = lower.indexOf(qLower);
+          if (idx === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (idx !== -1) {
+            if (idx > last) frag.appendChild(document.createTextNode(text.substring(last, idx)));
+            const m = document.createElement('mark');
+            m.className = 'search-highlight';
+            m.textContent = text.substring(idx, idx + query.length);
+            matches.push(m);
+            frag.appendChild(m);
+            last = idx + query.length;
+            idx = lower.indexOf(qLower, last);
+          }
+          if (last < text.length) frag.appendChild(document.createTextNode(text.substring(last)));
+          if (textNode.parentNode) textNode.parentNode.replaceChild(frag, textNode);
+        });
+        return matches;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(idx) {
+        if (!currentMatches.length) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (idx + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function performSearch(q) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (q || '').trim();
+        if (!trimmed) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length) goToMatch(0);
+        else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          goToMatch(e.shiftKey ? currentIndex - 1 : currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

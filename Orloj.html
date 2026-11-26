@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>오를로이 (Orloj) – 웹 매뉴얼 & 개인 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #1e293b;
+      background-color: #f1f5f9;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #fde68a;
+      border-color: #b45309;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #b45309;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #92400e;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #92400e;
+      color: #fef3c7;
+      transform: translateY(-1px);
+    }
+    .badge-orloj {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #b45309;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #b45309;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #fef3c7;
+      border-color: #b45309;
+      color: #92400e;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #ef4444;
+    }
+
+    /* 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f8fafc;
+      color: #0f172a;
+      border-color: #94a3b8;
+    }
+    .tab-btn.active {
+      background: #1e3a5f;
+      color: #fef3c7;
+      border-color: #1e3a5f;
+      box-shadow: 0 2px 8px rgba(30, 58, 95, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #475569;
+    }
+    .tab-btn.active .tab-count {
+      background: #f59e0b;
+      color: #1e293b;
+    }
+
+    /* 메인 카드 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 32px 36px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #1e3a5f;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 26px;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.accent {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+    .pill.navy {
+      background: #e0f2fe;
+      color: #075985;
+      border-color: #bae6fd;
+    }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #fef3c7;
+      border-color: #b45309;
+      color: #92400e;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 스타일 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #b45309;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #1e3a5f;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 플로우 바 */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #0f2544 0%, #1e3a5f 60%, #78350f 100%);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 104px;
+    }
+    .flow-node strong { font-size: 13.5px; color: #fef3c7; }
+    .flow-node span { font-size: 11px; color: #cbd5e1; }
+    .flow-sep { color: #fbbf24; font-weight: 900; font-size: 16px; }
+
+    /* 테이블 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 13px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #f0f5fa;
+      color: #1e3a5f;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .promo-row td {
+      background: #fffbeb !important;
+    }
+
+    /* 정보 / 주의 박스 */
+    .info-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 4px solid #1e3a5f;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+
+    /* 컬러 키워드 */
+    .c-blue { color: #1d4ed8; font-weight: 800; }
+    .c-pink { color: #be185d; font-weight: 800; }
+    .c-yellow { color: #b45309; font-weight: 800; }
+    .c-red { color: #dc2626; font-weight: 800; }
+
+    /* 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #1e3a5f;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #b45309;
+      color: #ffffff;
+      outline: 2px solid #78350f;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #b45309;
+      box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.16);
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-textarea { width: 100%; min-height: 90px; resize: vertical; margin-bottom: 10px; }
+    .note-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-primary {
+      background: #1e3a5f;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: #0f2544; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #f1f5f9; border-color: #94a3b8; }
+    .note-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .note-item-title {
+      font-weight: 800;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    .btn-delete-note {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fecaca; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #334155;
+    }
+
+    @media (max-width: 640px) {
+      .card { padding: 20px 18px; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11.5px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { max-width: 100%; box-shadow: none; border: none; padding: 0; margin: 0; }
+      .flow-bar, .rule-table th, .info-box, .warn-box, .tip-box, .promo-row td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Orloj_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-orloj">🕰️ Orloj</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·아이콘 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" title="이전 결과 (Shift+Enter)" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" title="다음 결과 (Enter)" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 2~4인 규칙 &amp; 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-appendix">
+      <span>🔨 망치(프로모)·아이콘 도감</span>
+      <span class="tab-count">8+</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-solo">
+      <span>🎨 1인 게임 (vs 요세프)</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+    <div class="game-hero">
+      <h1 class="game-hero-title">🕰️ 오를로이: 프라하 천문시계 (Orloj)</h1>
+      <p class="game-hero-subtitle">1865년 프라하 구시청사 천문 시계의 황도 12궁·달력·12사도 조각상을 완성하는 장인들의 전략 게임 — 본판 + 프로모 통합 참조표</p>
+      <div class="meta-pills">
+        <span class="pill accent">v1.0 (본판 + 프로모 통합)</span>
+        <span class="pill navy">1~4인</span>
+        <span class="pill">60~120분</span>
+        <span class="pill">만 14세+</span>
+        <span class="pill">론델 · 일꾼놓기 · 트랙 · 엔진빌딩</span>
+        <span class="pill">Perro Loko / DiceTree Games</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">빠른 목차 바로가기</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-setup" class="chip-link">1. 인원수별 세팅</a>
+        <a href="#sec-concepts" class="chip-link">2. 자원·강제작동·지식트랙</a>
+        <a href="#sec-turn" class="chip-link">3. 차례 진행</a>
+        <a href="#sec-actions" class="chip-link">4. 메인 행동</a>
+        <a href="#sec-sculptor" class="chip-link">5. 조각가 행동표</a>
+        <a href="#sec-bonus" class="chip-link">6. 보조 행동 6종</a>
+        <a href="#sec-endgame" class="chip-link">7. 수탉 울음·종료·점수</a>
+        <a href="#sec-promo" class="chip-link">⭐ 프로모 &amp; 망치 8종</a>
+        <a href="#sec-appendix" class="chip-link">📚 조수·두루마리·목표</a>
+        <a href="#sec-solo" class="chip-link">🎨 1인 게임 (요세프)</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 2~4인 규칙 & 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+      <div class="flow-bar">
+        <div class="flow-node"><strong>① 시계 활성화</strong><span>원판 회전 → 일꾼 → 2행동</span></div>
+        <div class="flow-sep">/</div>
+        <div class="flow-node"><strong>② 패스</strong><span>일꾼 회수 → 달 → 수탉+1</span></div>
+        <div class="flow-sep">+</div>
+        <div class="flow-node"><strong>보조 행동 6종</strong><span>차례 중 언제든 무제한</span></div>
+        <div class="flow-sep">→</div>
+        <div class="flow-node"><strong>수탉 울음 (4회)</strong><span>수리/감점 → 라운드 +1</span></div>
+      </div>
+
+      <!-- 1. 게임 준비 -->
+      <section id="sec-setup">
+        <h2 class="section-header" style="margin-top:0;">⚙️ 1. 인원수별 게임 준비</h2>
+        <div class="info-box">
+          <strong>공용 보드 기본 세팅:</strong>
+          <ul style="margin:6px 0 0 0;">
+            <li><strong>원판 &amp; 달:</strong> 시계 원판(무작위) 위에 천문 원판(시곗바늘을 <strong>실제 게임 시작 시각</strong>에 맞춤) 고정 → 시곗바늘 <strong>왼쪽 첫 칸</strong>에 달 마커 배치.</li>
+            <li><strong>사도 톱니바퀴:</strong> 왼쪽 아래 <strong>1번</strong>, 오른쪽 아래 <strong>2번</strong> 사도가 오도록 정렬.</li>
+            <li><strong>꼭대기 보드:</strong> 무작위 1개 선택(첫 게임은 <code>★</code> 표시 보드) → 인원수 트랙 맨 왼쪽에 라운드 마커, 그 숫자에 황금 수탉 배치.</li>
+            <li><strong>보드 채우기:</strong> 대형 스테인드글라스 3개, 왕실 두루마리 3개, 소형 스테인드글라스 색별 1개, 목표 보너스 색별 1개, 작업장 카드 3장 공개, 망치 마커 2개·화가·최종 건설판(화살표 면) 배치, 달력 구역 타일 12개 무작위 배치(첫 게임은 보드 기본 인쇄 사용).</li>
+          </ul>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="rule-table">
+            <thead>
+              <tr>
+                <th>세팅 항목</th>
+                <th style="text-align:center;">2인</th>
+                <th style="text-align:center;">3인</th>
+                <th style="text-align:center;">4인</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>일반 두루마리 제거 / 공개</strong></td>
+                <td style="text-align:center;"><code>4+</code>, <code>3+</code> 제거 / <strong>3개 공개</strong></td>
+                <td style="text-align:center;"><code>4+</code> 제거 / <strong>4개 공개</strong></td>
+                <td style="text-align:center;">제거 없음 / <strong>4개 공개</strong></td>
+              </tr>
+              <tr>
+                <td><strong>달력 · 황도 12궁 가림막 (각각)</strong></td>
+                <td style="text-align:center;">주머니에서 <strong>6개</strong> 뽑아 배치</td>
+                <td style="text-align:center;">주머니에서 <strong>5개</strong> 뽑아 배치</td>
+                <td style="text-align:center;">주머니에서 <strong>4개</strong> 뽑아 배치</td>
+              </tr>
+              <tr>
+                <td><strong>달력 초기 완성 / 건설 숫자면</strong></td>
+                <td style="text-align:center;">(+1 추가) <strong>7개</strong> 완성 / 5개 건설</td>
+                <td style="text-align:center;">(+1 추가) <strong>6개</strong> 완성 / 6개 건설</td>
+                <td style="text-align:center;">(+1 추가) <strong>5개</strong> 완성 / 7개 건설</td>
+              </tr>
+              <tr>
+                <td><strong>조수 더미 (6종류 각)</strong></td>
+                <td style="text-align:center;"><strong>1명</strong>씩</td>
+                <td style="text-align:center;"><strong>2명</strong>씩</td>
+                <td style="text-align:center;"><strong>3명</strong>씩</td>
+              </tr>
+              <tr>
+                <td><strong>시작 가용 일꾼 수</strong></td>
+                <td style="text-align:center;"><strong>5명</strong></td>
+                <td style="text-align:center;"><strong>4명</strong> <em>(1명 상자 반납)</em></td>
+                <td style="text-align:center;"><strong>4명</strong> <em>(1명 상자 반납)</em></td>
+              </tr>
+              <tr>
+                <td><strong>소형 목표 2번째 칸 (6점)</strong></td>
+                <td style="text-align:center;">❌ 사용 불가 (8점 → 4점)</td>
+                <td style="text-align:center;">✅ 사용 가능 (8 → 6 → 4점)</td>
+                <td style="text-align:center;">✅ 사용 가능 (8 → 6 → 4점)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tip-box">
+          <strong>개인 준비 &amp; 드래프트:</strong> 강제 작동 5개(톱니 없는 면), 수탉·생산3·망치 큐브 맨 아래, 점수 <strong>10점</strong>, 지식 마커 3개 맨 아래. 일꾼 9명은 사도 구역 3명 + 생산 구역 3명 + 공용 작업장 카드 3장에 각 1명 배치.<br>
+          <strong>망치 &amp; 시작 자원:</strong> <code>인원수 + 1</code>조합 공개 → <strong>마지막 차례부터 반시계 방향</strong>으로 1조합씩 선택 (첫 게임은 우하단 1~4 고정 조합). <em>※ 시작 자원은 원판 상태를 확인한 뒤 자신의 첫 차례 직전에 받아도 됩니다.</em>
+        </div>
+      </section>
+
+      <!-- 2. 주요 개념 -->
+      <section id="sec-concepts">
+        <h2 class="section-header">💎 2. 핵심 개념 · 자원 · 지식 트랙</h2>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>📦 자원 &amp; 대체 규칙</h4>
+            <ul>
+              <li><strong>기본 자원 (3종):</strong> 페인트 · 나무 · 철 (<code>?</code> 큐브는 셋 중 택 1)</li>
+              <li><strong>특별 자원 (2종):</strong> 금 · 동전</li>
+              <li><strong>대체 규칙:</strong> 기본 자원을 낼 때 대신 <strong>금</strong>이나 <strong>동전</strong> 지불 가능.<br><span class="c-red">※ 단, 금 ↔ 동전 상호 대체는 절대 불가!</span></li>
+              <li><strong>보조 교환:</strong> 같은 기본 자원 3개 → 금 1개 / 동전 1개 → 금 제외 기본 자원 1개.</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>⚙️ 강제 작동 · 수리 · 창고 · 일꾼</h4>
+            <ul>
+              <li><strong>강제 작동 (5개):</strong> 톱니바퀴 면으로 뒤집어 추가 회전/조건 충족. 5개 모두 뒤집히면 사용 불가. 행동 옆에 표시 시 <strong>반드시 선지불</strong>.</li>
+              <li><strong>창고 (2칸):</strong> 1칸 사도 전용 + 1칸 사도/조수 겸용 (재배치 자유).</li>
+              <li><strong>일꾼 회수:</strong> 시계 또는 달력 구역에서 회수 <em>(달력 회수 시 연결/종료 점수 감소 주의)</em>.</li>
+              <li><strong>일꾼 해제:</strong> 사도 배치 / 생산 3큐브 도달 / 작업장 확장으로 영구 확보.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>📈 지식 트랙 3종</h3>
+        <table class="rule-table">
+          <thead>
+            <tr><th style="width:130px;">지식 트랙</th><th>연계 능력</th><th>트랙 공통 보너스 &amp; 규칙</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="c-blue">🔵 혁신 (파랑)</span></td>
+              <td>강제 작동 없이 <strong>천문 원판</strong>을 최대로 회전할 수 있는 칸수 (I:1 / II:2 / III:3 / IV:4)</td>
+              <td rowspan="3">
+                • 이미 트랙 끝에 도달해 있으면 전진 대신 <strong>즉시 +1점</strong>.<br>
+                • <strong>벽돌 경계선(7번째 칸)</strong> 이상 도달해야 대형 스테인드글라스 점수 자격 획득.<br>
+                • 특정 칸 도달 시 보상: <strong>일반 두루마리</strong>(공개 1개 획득 후 보충), <strong>왕실 두루마리</strong>(선착순 1명, 즉시 최대 10점), <strong>달 활성화</strong>, <strong>조수 획득</strong>(중복 불가, 창고 아래 칸).
+              </td>
+            </tr>
+            <tr>
+              <td><span class="c-pink">🟣 정밀 (분홍)</span></td>
+              <td><strong>패스 시 일꾼 회수 수량</strong> + <strong>조각가 레벨 (1 / 2 / 3)</strong> 결정</td>
+            </tr>
+            <tr>
+              <td><span class="c-yellow">🟡 관찰 (노랑)</span></td>
+              <td>달력 구역 <strong>화가 최대 이동 칸수</strong> + <strong>달 마커 이동 칸수</strong> 결정</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 3. 자기 차례 -->
+      <section id="sec-turn">
+        <h2 class="section-header">🔄 3. 자기 차례 진행 (메인 택 1 + 보조 행동)</h2>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>① 시계 장치 활성화 <em>(가용 일꾼 1명+ 필수)</em></h4>
+            <ol style="margin-bottom:0;">
+              <li><strong>천문 원판 (시계 방향):</strong> <strong>최소 1칸 이상 필수.</strong> 파랑 트랙 초과 1칸당 강제 작동 1회.</li>
+              <li><strong>시계 원판 (반시계 방향):</strong> 선택 사항(0칸 가능). 움직이는 <strong>매 칸당</strong> 강제 작동 1회. <em>(독립 회전)</em></li>
+              <li><strong>일꾼 배치:</strong> 시곗바늘 칸에 일꾼 1명 배치. 기존 일꾼은 소유자에게 반환 <em>(자기 일꾼 밀어내기 회수 가능)</em>.</li>
+              <li><strong>2개 행동 수행:</strong> <strong>바깥 고리</strong>와 <strong>시계 원판</strong> 행동을 원하는 순서로 수행 (건너뛰기 가능, <strong>중간 끼어들기 불가</strong>).</li>
+            </ol>
+          </div>
+          <div class="mini-card">
+            <h4>② 패스 <em>(일꾼이 남아 있어도 선택 가능)</em></h4>
+            <ol style="margin-bottom:0;">
+              <li><strong>일꾼 회수:</strong> 분홍 지식 트랙 현재 위치에 표시된 수만큼 시계/달력 구역에서 회수.</li>
+              <li><strong>달 활성화:</strong> 노랑 지식 트랙 수치만큼 달 마커 시계 방향 이동 → 지나간 칸 + 멈춘 칸 보상 전부 획득.</li>
+              <li><strong>황금 수탉 이동:</strong> 공용 수탉 트랙에서 황금 수탉을 오른쪽으로 <strong>1칸</strong> 이동.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 메인 행동 -->
+      <section id="sec-actions">
+        <h2 class="section-header">⚡ 4. 메인 행동 상세 (시계 원판 &amp; 바깥 고리)</h2>
+        <h3>시계 원판 행동 (2종)</h3>
+        <ul>
+          <li><strong>지식 전진:</strong> 동전 1개를 내고 원하는 지식 트랙 +1칸, 그리고 표시된 색깔의 지식 트랙 +1칸 (원하는 순서로 전진).</li>
+          <li><strong>자원 생산:</strong> 표시된 생산 트랙에서 큐브 위치만큼 생산 — <code>1칸</code> 자원 1 / <code>2칸</code> 자원 2 / <code>3칸</code> 자원 2 + 기본 자원 1 / <code>4칸</code> 자원 2 + 금 1.</li>
+        </ul>
+
+        <h3>바깥 고리 행동 (6종)</h3>
+        <table class="rule-table">
+          <thead>
+            <tr><th style="width:140px;">행동</th><th>실행 순서 및 핵심 규칙</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 사도 획득</strong><br><em>(+동전 1개)</em></td>
+              <td>① 동전 1개 획득 → ② <em>(선택)</em> 가져오기 전 톱니바퀴 회전 가능(<strong>1칸당 강제 작동 1회</strong>) → ③ 하단 2명 중 1명을 내 세트에서 <strong>창고</strong>로 가져옴(창고 만석 시 불가) → ④ 톱니바퀴를 화살표 방향으로 <strong>1칸 회전</strong>. <br><span class="c-red">※ 왼쪽 빨간 톱니가 빨간 화살표와 만나면 황금 수탉 +1칸!</span></td>
+            </tr>
+            <tr>
+              <td><strong>2. 달 활성화 / 화가 이동</strong></td>
+              <td><strong>택 1:</strong><br>• <strong>달 활성화:</strong> 노랑 트랙 수치(또는 <code>±N</code> 보정)만큼 시계 방향 이동 → 지나간 칸과 멈춘 칸 보상 <strong>모두</strong> 획득.<br>• <strong>화가 이동:</strong> 노랑 트랙 수치까지 시계 방향 이동(<strong>최소 1칸 필수</strong>) → 도착한 금색 칸의 <strong>좌/우 보너스 중 1개</strong> 획득.</td>
+            </tr>
+            <tr>
+              <td><strong>3. 강화</strong><br><em>(+동전 1개)</em></td>
+              <td>① 동전 1개 획득 → ② 생산 큐브 또는 망치 큐브 1개를 1칸 상승.<br>• 생산 큐브 <strong>3개 모두</strong>가 일꾼 행(2·3·4칸)에 도달하면 해당 일꾼 즉시 해제.<br>• 이미 맨 위(4칸)인 생산 트랙을 강화하면 대신 <strong>1점 + 금 1개</strong> 획득.</td>
+            </tr>
+            <tr>
+              <td><strong>4. 작업장 확장</strong></td>
+              <td>① 공개된 카드 1장 선택 → 카드 하단 자원을 <strong>슬롯 아래 숫자(3/2/1)</strong>만큼 지불 + <strong>페인트 1개 추가 지불</strong>.<br>② 카드 위 내 일꾼이 있으면 <strong>해제</strong> → ③ 카드 <strong>상단 보상</strong> 획득 → ④ 내 작업장 줄 <strong>좌/우에 이어 붙임</strong>.<br>⑤ 맞닿은 반쪽 아이콘(사도 획득 / 건설) 완성 시 <strong>즉시 실행</strong> → ⑥ 남은 카드를 오른쪽으로 밀고 왼쪽에 1장 보충.</td>
+            </tr>
+            <tr>
+              <td><strong>5. 건설</strong><br><em>(가용 일꾼 1명 필수)</em></td>
+              <td>달력 구역 / 황도 12궁 구역 동일 절차:<br>① <strong>망치 마커 이동:</strong> 파란 화살표 따라 이동 (0칸 가능, 망치 카드 범위 초과 시 <strong>1칸당 강제 작동 1회</strong>).<br>② <strong>자원 지불 &amp; 점수:</strong> 목표 토큰의 <strong>가로·세로줄에 보이는 모든 자원</strong> 지불 → <strong>자원당 +2점</strong>.<br>③ <strong>배치 &amp; 연결 점수:</strong> 달력 알맞은 칸에 그림면 배치 + 일꾼 1명 올림 → 방금 올린 일꾼 포함 <strong>인접 연결된 내 일꾼마다 +2점</strong> <em>(달력 ↔ 황도 12궁 인접 연결 인정!)</em>.<br>④ <strong>달력 구역 보너스</strong> 획득 → ⑤ <strong>망치 카드 보너스</strong> 획득.</td>
+            </tr>
+            <tr>
+              <td><strong>6. 조각가 활성화</strong></td>
+              <td>조각가를 4개 칸 중 <strong>반드시 다른 칸으로 이동</strong>(연속 같은 칸 불가, 기존 조각가는 소유자 반환) → 분홍 트랙 조각가 레벨(1/2/3) 효과 실행.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 5. 조각가 행동표 -->
+      <section id="sec-sculptor">
+        <h2 class="section-header">🗿 5. 조각가 행동 4종 완전표</h2>
+        <p>조각가 레벨(1/2/3)은 <strong>분홍색 지식 트랙</strong> 마커 위치로 결정됩니다. 강제 작동이 표시된 경우 <strong>먼저 강제 작동을 사용해야</strong> 하며, 사용할 수 없으면 행동 불가입니다.</p>
+        <div style="overflow-x:auto;">
+          <table class="rule-table">
+            <thead>
+              <tr><th style="width:120px;">조각가 칸</th><th>레벨 1</th><th>레벨 2</th><th>레벨 3</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>작업장 확장</strong></td>
+                <td>강제 작동 1 → 작업장 확장</td>
+                <td>강제 작동 1 → 원하는 기본 자원 1 → 작업장 확장</td>
+                <td>장치 수리 1 → 금 1 → 작업장 확장</td>
+              </tr>
+              <tr>
+                <td><strong>건설</strong></td>
+                <td>강제 작동 2 → 건설</td>
+                <td>강제 작동 1 → 원하는 기본 자원 1 → 건설</td>
+                <td>장치 수리 1 → 금 1 → 건설</td>
+              </tr>
+              <tr>
+                <td><strong>금 &amp; 동전</strong></td>
+                <td>강제 작동 1 → 금 1 + 동전 1</td>
+                <td>강제 작동 1 → 금 1 + 동전 2</td>
+                <td>장치 수리 1 → 금 1 + 동전 3</td>
+              </tr>
+              <tr>
+                <td><strong>화가 / 달</strong> <em>(택 1)</em></td>
+                <td>• 강제 작동 1 → 화가 이동<br>• <em>(무료)</em> 달 활성화</td>
+                <td>• 강제 작동 1 → 동전 1 + 화가 이동<br>• <em>(무료)</em> 동전 1 + 달 활성화(<code>+1</code>칸)</td>
+                <td>• 장치 수리 1 → 동전 1 + 화가 이동<br>• <em>(무료)</em> 동전 1 + 달 활성화(<code>+2</code>칸)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. 보조 행동 -->
+      <section id="sec-bonus">
+        <h2 class="section-header">✨ 6. 보조 행동 6종 (차례 중 언제든 무제한)</h2>
+        <p>패스하는 차례를 포함해 자신의 차례 중 원하는 시점에 원하는 만큼 수행할 수 있습니다.</p>
+        <table class="rule-table">
+          <thead>
+            <tr><th style="width:150px;">보조 행동</th><th>규칙 및 보상</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 사도 배치</strong></td>
+              <td><strong>창고</strong>의 사도를 개인 보드 사도 구역의 <strong>같은 색 칸</strong>에 배치 (비용: 윗줄 페인트 1 / 중줄 나무 1 / 아랫줄 철 1).<br>• 즉시 칸 보너스: 동전 1 / 강화 1 / 일꾼 2 회수 / 해당 칸 일꾼 해제.<br>• <strong>가로줄 완성:</strong> 즉시 <strong>7점</strong> + 원하는 생산 트랙 1곳 <strong>생산 1회</strong>.<br>• <strong>세로줄 완성:</strong> <strong>달 활성화</strong> 또는 <strong>조수 1명 획득</strong> (중복 조수 불가).</td>
+            </tr>
+            <tr>
+              <td><strong>2. 동전 소비</strong></td>
+              <td>동전 1개를 <strong>금을 제외한</strong> 원하는 기본 자원 1개로 사용.</td>
+            </tr>
+            <tr>
+              <td><strong>3. 일반 두루마리 사용</strong></td>
+              <td>내 앞의 미사용 일반 두루마리(빨간 인장) 1개를 뒤집고 효과 발동 <em>(사용 후에도 계속 내 앞에 보관 → 종료 점수에 포함)</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>4. 조수 배치</strong></td>
+              <td>작업장 카드 하단 자원 1개를 지불하고 <strong>창고</strong>의 조수를 카드 위에 배치(카드당 1명) → 카드 <strong>중앙 보너스</strong> 즉시 획득 + 종료 점수.</td>
+            </tr>
+            <tr>
+              <td><strong>5. 소형 목표 달성</strong></td>
+              <td>조건 충족 시 가용 일꾼 1명을 소형 스테인드글라스 맨 위 빈칸에 배치(목표당 1회). 점수: <strong>8점 / 6점(1~2인 불가) / 4점</strong>. <strong>최초 달성자(1등)</strong>만 하단 목표 보너스 타일 획득 후 뒤집기.</td>
+            </tr>
+            <tr>
+              <td><strong>6. 자원 교환</strong></td>
+              <td><strong>같은 종류의 기본 자원 3개</strong>를 내고 <strong>금 1개</strong> 획득.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 7. 수탉 울음 · 종료 · 점수 -->
+      <section id="sec-endgame">
+        <h2 class="section-header">🐓 7. 수탉 울음 · 게임 종료 · 최종 점수</h2>
+        <h3>🐓 수탉 울음 (라운드 정리)</h3>
+        <ul>
+          <li><strong>황금 수탉 이동 (단 2가지):</strong> ① 사도 톱니바퀴 빨간 톱니 ↔ 빨간 화살표 만남 ② 누군가 패스함.</li>
+          <li><strong>트랙 끝(<code>0</code>칸) 도착 시:</strong> 즉시 현재 플레이어 개인 보드로 옮겨두고 차례 끝까지 진행(이번 차례 중 추가 이동 무시).</li>
+          <li><strong>차례 종료 후 처리:</strong> ① 각자 개인 수탉 트랙 숫자만큼 장치 수리 → 다 수리하고 남는 수치당 <strong>+1점</strong> → ② 수리 후 남은 톱니바퀴 면 토큰당 <strong>-1점</strong> → ③ 라운드 마커 +1칸 이동 후 가리키는 숫자에 황금 수탉 재배치.</li>
+        </ul>
+
+        <h3>🏆 게임 종료 · 최종 건설판 · 점수 계산</h3>
+        <ul>
+          <li><strong>종료 트리거:</strong> <strong>수탉이 4번 울 때</strong> 또는 <strong>달력 구역 모든 토큰이 건설될 때</strong> → 모두가 같은 차례 수를 마치도록 라운드 끝까지 진행 후 종료.</li>
+          <li><strong>최종 건설판:</strong> 달력 구역 마지막 토큰 건설 즉시 뒤집음. 이후 건설 시 일반 규칙 대신 <code>금1 + 나무1 + 페인트1 + 철1</code> 지불 → <strong>즉시 8점 + 망치 보너스</strong> <em>(일꾼·달력 보너스·연결 점수 X)</em>.</li>
+        </ul>
+        <ol>
+          <li><strong>대형 스테인드글라스 (3종):</strong> 해당 지식 트랙 <strong>벽돌 경계선(7칸)</strong> 이상만 획득 (최대 <strong>15점</strong>) — 1위(동률 모두 포함) 높은 배수 / 나머지 낮은 배수.</li>
+          <li><strong>금 점수:</strong> 남은 기본 자원(같은 3개→금 1) &amp; 동전(원하는 기본 1)을 최대한 금으로 교환 → <strong>금당 +1점</strong>.</li>
+          <li><strong>강제 작동 감점:</strong> 톱니바퀴 면 토큰 <strong>1개당 -1점</strong> <span class="c-red">(※ 종료 시 개인 수탉 트랙 수리 없음!)</span>.</li>
+          <li><strong>조수 점수:</strong> 작업장 카드에 <strong>배치된</strong> 조수만 점수 획득 <em>(창고 조수는 0점)</em>.</li>
+          <li><strong>소형 스테인드글라스 목표:</strong> 일꾼이 놓인 칸 점수 (8 / 6 / 4점).</li>
+        </ol>
+        <p><strong>동점 처리:</strong> 개인 보드 사도 구역에 <strong>사도를 더 많이 놓은 사람</strong> 승리 (이마저 같으면 공동 승리).</p>
+
+        <div class="warn-box">
+          <strong>자주 헷갈리는 규칙 체크리스트:</strong>
+          <ul style="margin:6px 0 0 0;">
+            <li><strong>금 ↔ 동전 상호 대체 불가</strong> (둘 다 기본 자원 대체는 가능).</li>
+            <li><strong>천문 원판 최소 1칸</strong> / <strong>화가 최소 1칸</strong> / <strong>조각가 다른 칸 이동</strong> 필수.</li>
+            <li><strong>바깥 고리 ↔ 시계 원판</strong> 행동 순서 자유, 단 <strong>중간 끼어들기 불가</strong>.</li>
+            <li><strong>달력 ↔ 황도 12궁</strong> 인접 시 건설 연결 점수 인정. 달력 일꾼 회수 시 점수 손실 주의.</li>
+            <li><strong>일반 두루마리</strong>는 사용 여부 무관하게 보유 개수 점수 포함 / <strong>조수 중복 보유 불가</strong>.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 2: 프로모 · 망치 · 아이콘 도감 ==================== -->
+    <div id="tab-appendix" class="tab-content" style="display:none;">
+      <section id="sec-promo">
+        <h2 class="section-header" style="margin-top:0;">⭐ 프로모 규칙 &amp; 망치 카드 8종 통합표</h2>
+        <div class="tip-box">
+          <strong>오를로이 프로모 구성물 (Orloj Promo Rules):</strong>
+          <ul style="margin:6px 0 0 0;">
+            <li><strong>첨탑 (Spire):</strong> 미적 구성물. <strong>라운드 마커</strong> 또는 <strong>시작 플레이어 마커</strong>(게임을 시작한 플레이어가 게임 종료까지 앞에 보관)로 사용.</li>
+            <li><strong>프로모 망치 카드 2장:</strong> 기존 망치 카드 6장에 섞어 드래프트에 함께 사용 (아래 표의 ⭐ 강조 행).</li>
+          </ul>
+        </div>
+
+        <p style="font-size:12.5px; color:#475569;">모든 망치 카드는 <strong>레벨 I에서 보너스가 없습니다 (<code>-</code>)</strong>. 이동 칸수는 <code>[I / II / III]</code> 레벨별 망치 마커 무료 최대 이동 거리입니다.</p>
+        <div style="overflow-x:auto;">
+          <table class="rule-table">
+            <thead>
+              <tr>
+                <th style="width:155px;">망치 카드</th>
+                <th style="width:85px; text-align:center;">이동 [I/II/III]</th>
+                <th>레벨 II 보너스</th>
+                <th>레벨 III 보너스</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>기본 1 (동전/점수)</strong></td>
+                <td style="text-align:center;"><code>1 / 2 / 2</code></td>
+                <td>동전 1개</td>
+                <td>동전 1개 + 2점</td>
+              </tr>
+              <tr>
+                <td><strong>기본 2 (수탉 트랙)</strong></td>
+                <td style="text-align:center;"><code>1 / 2 / 3</code></td>
+                <td>개인 수탉 마커 +1 <em>(끝이면 금 1 + 1점)</em></td>
+                <td>개인 수탉 마커 +1 + 2점 <em>(끝이면 금 1 + 1점)</em></td>
+              </tr>
+              <tr>
+                <td><strong>기본 3 (화가 이동)</strong></td>
+                <td style="text-align:center;"><code>1 / 1 / 2</code></td>
+                <td>강제 작동 1회 → 화가 이동</td>
+                <td>화가 이동</td>
+              </tr>
+              <tr>
+                <td><strong>기본 4 (지식 트랙)</strong></td>
+                <td style="text-align:center;"><code>1 / 1 / 3</code></td>
+                <td>원하는 지식 트랙 +1칸</td>
+                <td>원하는 지식 트랙 +1칸 + 동전 1개</td>
+              </tr>
+              <tr>
+                <td><strong>기본 5 (사도 획득)</strong></td>
+                <td style="text-align:center;"><code>1 / 2 / 3</code></td>
+                <td>사도 1명 획득</td>
+                <td>사도 1명 획득 + 장치 수리 1회</td>
+              </tr>
+              <tr>
+                <td><strong>기본 6 (수리/달)</strong></td>
+                <td style="text-align:center;"><code>1 / 2 / 2</code></td>
+                <td>장치 수리 1회</td>
+                <td>달 활성화 (<code>-1</code>칸 이동)</td>
+              </tr>
+              <tr class="promo-row">
+                <td><strong>⭐ 프로모 A (작업장)</strong></td>
+                <td style="text-align:center;"><code>1 / 1 / 2</code></td>
+                <td><strong>작업장 확장</strong></td>
+                <td><strong>기본 자원 1개 + 작업장 확장</strong></td>
+              </tr>
+              <tr class="promo-row">
+                <td><strong>⭐ 프로모 B (자원/회수)</strong></td>
+                <td style="text-align:center;"><code>1 / 2 / 3</code></td>
+                <td><strong>기본 자원 1개</strong></td>
+                <td><strong>기본 자원 1개 + 일꾼 1명 회수</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="sec-appendix">
+        <h2 class="section-header">📚 조수 · 두루마리 · 스테인드글라스 · 목표 도감</h2>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>🧑‍🔧 조수 6종 (작업장 배치 시 종료 점수)</h4>
+            <ol style="margin-bottom:0;">
+              <li><strong>고정 6점</strong></li>
+              <li><strong>강화 횟수</strong>(망치+생산 트랙)당 <strong>1점</strong></li>
+              <li><strong>IV 레벨 도달 지식 트랙</strong>당 <strong>4점</strong></li>
+              <li><strong>사도 구역 완성 세로줄</strong>당 <strong>5점</strong></li>
+              <li><strong>달력 토큰 위 내 일꾼</strong>당 <strong>3점</strong></li>
+              <li><strong>황도 12궁 토큰 위 내 일꾼</strong>당 <strong>3점</strong></li>
+            </ol>
+          </div>
+          <div class="mini-card">
+            <h4>🎁 조수 배치 보너스 (4종) &amp; 목표 보너스 (5종)</h4>
+            <p style="margin-bottom:6px;"><strong>조수 배치 보너스 (작업장 중앙):</strong><br>① 개인 수탉 마커 +1 <em>(끝이면 금1+1점)</em><br>② 사도 1명 획득 · ③ 달 활성화 · ④ 일꾼 2명 회수</p>
+            <p style="margin-bottom:0;"><strong>목표 보너스 타일 (최초 달성자만):</strong><br>① 사도 1명 · ② 동전 2개 · ③ 원하는 기본 자원 2개<br>④ 강화 1회 · ⑤ 지식 트랙 1개 +2칸 (또는 2개 각 +1칸)</p>
+          </div>
+        </div>
+
+        <table class="rule-table">
+          <thead>
+            <tr><th style="width:170px;">분류</th><th>전체 종류 및 효과</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>일반 두루마리 (6종)</strong><br><em>빨간 인장 · 보조 행동</em></td>
+              <td>① 사도 1명 획득 · ② 달 활성화 · ③ 화가 이동 · ④ 동전 1개 + 개인 수탉 마커 +1 <em>(끝이면 금1+1점)</em> · ⑤ 강화 1회 · ⑥ 건설 1회</td>
+            </tr>
+            <tr>
+              <td><strong>왕실 두루마리 (6종)</strong><br><em>파란 인장 · 즉시 · 최대 10점</em></td>
+              <td>① 보유 두루마리(일반+왕실, 본인 포함, 사용 무관)당 <strong>3점</strong> · ② 사도 구역 배치 사도당 <strong>2점</strong> · ③ 강화 횟수당 <strong>2점</strong> · ④ 일꾼 올라간 달력 토큰당 <strong>3점</strong> · ⑤ 일꾼 올라간 황도 12궁 토큰당 <strong>3점</strong> · ⑥ 작업장 카드당 <strong>3점</strong></td>
+            </tr>
+            <tr>
+              <td><strong>대형 스테인드글라스 (6종)</strong><br><em>종료 · 7칸 이상 · 최대 15점</em></td>
+              <td>위 왕실 두루마리와 동일한 6개 조건 (보유 두루마리 / 사도 배치 수 / 강화 횟수 / 일꾼 올라간 달력 토큰 / 일꾼 올라간 황도 12궁 토큰 / 작업장 카드 장수) — 1위(동률 포함) 높은 배수, 나머지 낮은 배수</td>
+            </tr>
+            <tr>
+              <td><strong>소형 스테인드글라스 목표 (7종)</strong><br><em>달성 시 8 / 6 / 4점</em></td>
+              <td>① 지정 색깔 사도 3명 이상 · ② 작업장 배치 조수 2명 이상 · ③ 작업장 카드 3장 이상 · ④ 강화 총 5회 이상 · ⑤ 지식 트랙 중 하나 III 레벨 이상 · ⑥ 일꾼 올라간 달력 2개 + 황도 12궁 1개 이상 · ⑦ 일꾼 올라간 달력 1개 + 황도 12궁 2개 이상</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 3: 1인 게임 (vs 요세프) ==================== -->
+    <div id="tab-solo" class="tab-content" style="display:none;">
+      <section id="sec-solo">
+        <h2 class="section-header" style="margin-top:0;">🎨 1인 게임 규칙 (vs 화가 요세프 마네스)</h2>
+        <div class="info-box">
+          <strong>2인 기본 게임 대비 준비 변경점:</strong>
+          <ul style="margin:6px 0 0 0;">
+            <li><strong>1인용 꼭대기 보드:</strong> 라운드 마커 &amp; 황금 수탉 모두 <strong>4번 칸</strong> 배치 (수탉 울음 후 라운드 마커 고정, 수탉만 4번 칸 복귀).</li>
+            <li><strong>'강화 횟수' 타일 3종 제거:</strong> 대형 스테인드글라스(강화), 왕실 두루마리(강화 2점), 소형 목표(강화 5회) 제거.</li>
+            <li><strong>달력·황도·사도 세팅:</strong> 1인 행동 카드 18장 중 <strong>6장 공개</strong> → 표시된 달력/황도 토큰(각 6개)은 달력 구역 그림면 &amp; 건설 구역 가림막 배치 → 남은 각 6개는 건설 구역 숫자면 배치 → <strong>공유 사도 세트 1개</strong> 사용(공개 카드의 사도 6장은 따로 모아둠) → 공개한 6장은 상자 반납, 남은 <strong>12장</strong>만 사용.</li>
+            <li><strong>플레이어 시작:</strong> 생산 큐브 3개 모두 <strong>2번째 칸</strong> 시작 → 생산 일꾼 1명 즉시 해제 (<strong>총 6명</strong> 시작).</li>
+            <li><strong>요세프 공간:</strong> 개인 보드·자원·강제 작동 미사용. 일꾼 <strong>14명 전부 가용</strong>, 지식 마커 3개(0번 칸), 점수 10점. 지식/트랙/라운드 종료 행동 타일 각 3개 + 점수 타일 5개 중 3개 공개. 첫 행동 카드·차례 점수 카드 1장씩 공개.</li>
+          </ul>
+        </div>
+
+        <h3>⚡ 요세프 예외 규칙 &amp; 차례 진행 (총 12라운드, 플레이어 항상 선공)</h3>
+        <ul>
+          <li><strong>요세프 무시 항목:</strong> 자원, 강제 작동/수리, 시곗바늘 행동, 지식 트랙의 달·조수 보너스, <strong>수탉 울음 감점</strong> 전부 무시.</li>
+          <li><strong>요세프 정상 적용:</strong> 지식 트랙 일반 두루마리 칸 도달 시 뒷면 더미에서 1개 획득 / 왕실 두루마리 칸 도달 시 즉시 점수 획득 후 가져감 / 트랙 끝 초과 시 +1점.</li>
+        </ul>
+        <ol>
+          <li><strong>일꾼 수 확인:</strong> 카드 상단 필요 일꾼 수가 부족하면 시계의 요세프 일꾼을 전부 회수하고 즉시 차례 종료(행동·체크 생략).</li>
+          <li><strong>원판 회전 &amp; 배치:</strong> 카드 지시대로 원판 회전 후 시곗바늘 칸에 요세프 일꾼 1명 배치 (기존 일꾼 반환).</li>
+          <li><strong>행동 1 &amp; 행동 2 수행</strong> (성공한 행동마다 보상: 지식 +2칸 / 화살표 끝 작업장 / 화살표 끝 조수 / 화가 이동):
+            <br>• <em>건설:</em> 표시된 달력/황도 토큰을 달력 구역에 <strong>숫자 면(미완성 면)</strong>으로 배치 (일꾼은 아직 X).
+            <br>• <em>사도 획득:</em> 공유 세트에서 표시된 사도 가져오고 톱니바퀴 1칸 회전 (빨간 톱니↔화살표 시 수탉 +1).
+          </li>
+          <li><strong>행동 체크:</strong>
+            <br>• <strong>2개 행동 모두 성공 시:</strong> ① 지식 타일 보너스(기본 2 / 중·상급 3) → ② 건설한 토큰을 그림면으로 뒤집고 위→아래 순으로 일꾼 배치 + 연결 점수 → ③ 차례 점수 카드 점수 &amp; 수탉 이동.
+            <br>• <strong>하나라도 실패 시:</strong> 건설한 토큰만 그림면으로 뒤집고(일꾼·점수·지식 보너스 X) 차례 종료.
+          </li>
+          <li><strong>다음 차례 준비:</strong> 새 행동 카드·차례 점수 카드를 오른쪽에 공개 (놓을 칸 없으면 3·6·9라운드 정리 진행).</li>
+        </ol>
+
+        <h3>🧹 3 · 6 · 9라운드 종료 정리 (6단계)</h3>
+        <ol>
+          <li><code>라운드 종료 행동 타일</code> 숫자(<code>1</code>=좌, <code>2</code>=중, <code>3</code>=우) 소형 목표에 <strong>조건 무관</strong> 일꾼 배치 (1등 칸, 차 있으면 3등 칸; 일꾼 없으면 시계에서 전부 회수 후 배치).</li>
+          <li>황금 수탉 <strong>+1칸</strong> (필요시 수탉 울음 진행).</li>
+          <li>지식 트랙 위치 확인 <em>(시작 칸 = 0)</em> → 목표 타일 숫자(기본 <code>4 / 6 / 10</code>) 미달 시 아래 <strong>점수 타일을 뒤집어 0점</strong> 처리.</li>
+          <li>해당 지식 트랙 타일과 라운드 종료 행동 타일을 <strong>모래시계 면</strong>으로 뒤집음.</li>
+          <li>공개 행동 카드 3장 버림, 차례 점수 카드 재셔플, 보드 공개 <strong>일반 두루마리 3개 전부 교체</strong>.</li>
+          <li>다음 요세프 차례 준비 후 플레이어 차례.</li>
+        </ol>
+
+        <h3>🏁 1인 게임 종료 · 요세프 점수 · 난이도 4단계</h3>
+        <ul>
+          <li><strong>종료 &amp; 승패:</strong> 요세프 <strong>12번째 차례 직후</strong> 즉시 종료. <strong>동점 시 요세프 승리.</strong></li>
+          <li><strong>요세프 최종 점수:</strong> ① 대형 스테인드글라스 ② 조수당 <strong>3점</strong>(상급 6점) ③ 뒤집히지 않은 점수 타일(각 최대 15점, 항목당 3점: 일꾼 올라간 달력/황도, 보유 사도/두루마리/작업장) ④ 소형 스테인드글라스 목표.</li>
+        </ul>
+        <table class="rule-table">
+          <thead>
+            <tr><th style="width:100px;">난이도</th><th>상급 아이콘 구성물 적용 방식</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>기본</strong></td><td>상급 아이콘 없는 구성물만 사용</td></tr>
+            <tr><td><strong>중급 I</strong></td><td>지식 타일(3칸) + 지식 트랙 목표 타일을 상급 면으로 사용</td></tr>
+            <tr><td><strong>중급 II</strong></td><td>상급 차례 점수 카드 + 게임 종료 점수 카드 상급 면(조수당 6점) 사용</td></tr>
+            <tr><td><strong>고급</strong></td><td>중급 I + 중급 II 모두 사용</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 4: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <section id="sec-notes">
+        <h2 class="section-header" style="margin-top:0;">📝 하우스 룰 &amp; 개인 메모</h2>
+        <p style="font-size:12.5px; color:#64748b; margin-bottom:14px;">플레이 중 자주 헷갈리는 룰, 하우스 룰, 망치·트랙 조합 전략 등을 자유롭게 기록해두세요. 브라우저 LocalStorage에 자동 저장됩니다.</p>
+
+        <div class="note-form">
+          <div class="form-row">
+            <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 첫 게임 세팅 체크, 프로모 망치 팁...)">
+            <select id="noteCategory" class="form-select">
+              <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+              <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+              <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+              <option value="💡 전략/참고">💡 전략/참고</option>
+            </select>
+          </div>
+          <textarea id="noteContent" class="form-textarea" placeholder="내용을 입력하세요..."></textarea>
+          <div class="note-actions">
+            <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+            <div style="display:flex; gap:6px;">
+              <button type="button" id="btnExportNotes" class="btn-secondary">JSON 백업</button>
+              <button type="button" id="btnImportNotes" class="btn-secondary">JSON 복원</button>
+              <input type="file" id="importFileInput" accept=".json" style="display:none;">
+            </div>
+          </div>
+        </div>
+
+        <div id="notesContainer"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 전환 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 숏컷 링크 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'orloj_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `orloj_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>
