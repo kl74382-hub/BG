@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>그린우드 (Greenwood) – 개인 참조표 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #1e293b;
+    background-color: #f1f5f9;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #1e293b;
+    color: #86efac;
+    border-color: #15803d;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #15803d;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #166534;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #166534;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #f0fdf4;
+    border-color: #15803d;
+    color: #15803d;
+  }
+  .badge-game {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 360px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #15803d;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.15);
+  }
+  .search-icon {
+    font-size: 13px;
+    color: #64748b;
+    user-select: none;
+  }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count {
+    font-size: 11px;
+    color: #15803d;
+    font-weight: 700;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .search-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) {
+    background: #dcfce7;
+    border-color: #15803d;
+    color: #15803d;
+  }
+  .search-nav-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover {
+    color: #ef4444;
+  }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #854d0e;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #15803d;
+    color: #ffffff;
+    outline: 2px solid #166534;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 22px 26px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+  }
+  .page-divider {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #14532d;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .aid-title {
+    font-size: 21px;
+    font-weight: 900;
+    color: #14532d;
+    margin: 0;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .aid-subtitle {
+    font-size: 12px;
+    color: #475569;
+    font-weight: 600;
+  }
+  .credits-tag {
+    font-size: 10.5px;
+    color: #334155;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.4;
+  }
+
+  /* 라운드 흐름 배너 */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #064e3b 0%, #14532d 100%);
+    color: #ffffff;
+    padding: 9px 14px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .flow-step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #86efac;
+    color: #064e3b;
+    font-size: 11px;
+    font-weight: 900;
+  }
+  .flow-sub {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: #bbf7d0;
+  }
+  .flow-arrow {
+    color: #86efac;
+    font-weight: 900;
+    font-size: 13px;
+  }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .col-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #f0fdf4;
+    border-bottom: 1.5px solid #bbf7d0;
+    padding: 6px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #14532d;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sec-head.dark {
+    background: #0f172a;
+    border-bottom-color: #0f172a;
+  }
+  .sec-head.dark h2 {
+    color: #f8fafc;
+  }
+  .sec-head.amber {
+    background: #fffbeb;
+    border-bottom-color: #fde68a;
+  }
+  .sec-head.amber h2 {
+    color: #92400e;
+  }
+  .sec-head.red {
+    background: #fef2f2;
+    border-bottom-color: #fecaca;
+  }
+  .sec-head.red h2 {
+    color: #991b1b;
+  }
+  .sec-head.indigo {
+    background: #eef2ff;
+    border-bottom-color: #c7d2fe;
+  }
+  .sec-head.indigo h2 {
+    color: #3730a3;
+  }
+  .sec-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    white-space: nowrap;
+  }
+  .sec-body {
+    padding: 9px 11px;
+  }
+
+  /* 리스트 & 텍스트 */
+  ul.compact {
+    margin: 0;
+    padding-left: 16px;
+  }
+  ul.compact li {
+    margin-bottom: 4px;
+  }
+  ul.compact li:last-child {
+    margin-bottom: 0;
+  }
+  .sub-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 8px 0 4px 0;
+    padding-left: 6px;
+    border-left: 3px solid #15803d;
+  }
+  .sub-title:first-child {
+    margin-top: 0;
+  }
+
+  /* 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    margin-top: 4px;
+  }
+  table.mini-table th,
+  table.mini-table td {
+    border: 1px solid #e2e8f0;
+    padding: 4px 6px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table th {
+    background: #f8fafc;
+    color: #334155;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  table.mini-table tr:nth-child(even) td {
+    background: #fcfcfd;
+  }
+
+  /* 배지 & 강조 */
+  .k-red { color: #dc2626; font-weight: 800; }
+  .k-blue { color: #2563eb; font-weight: 800; }
+  .k-yellow { color: #b45309; font-weight: 800; }
+  .pill-sm {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 4px;
+    vertical-align: middle;
+  }
+  .pill-green { background: #dcfce7; color: #166534; }
+  .pill-blue { background: #dbeafe; color: #1d4ed8; }
+  .pill-amber { background: #fef3c7; color: #92400e; }
+  .pill-red { background: #fee2e2; color: #991b1b; }
+  .pill-purple { background: #f3e8ff; color: #6b21a8; }
+
+  .callout-tip {
+    margin-top: 6px;
+    padding: 6px 8px;
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-left: 3px solid #ca8a04;
+    border-radius: 5px;
+    font-size: 11.3px;
+    color: #713f12;
+  }
+  .callout-warn {
+    margin-top: 6px;
+    padding: 6px 8px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3px solid #dc2626;
+    border-radius: 5px;
+    font-size: 11.3px;
+    color: #7f1d1d;
+  }
+
+  /* 위협 2열 테이블 */
+  .threat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  @media (max-width: 760px) {
+    .grid-2col, .threat-grid {
+      grid-template-columns: 1fr;
+    }
+    .page-card {
+      padding: 16px;
+    }
+  }
+
+  @media print {
+    body {
+      background: #ffffff;
+      padding: 0;
+      font-size: 10.2px;
+      line-height: 1.38;
+    }
+    .top-nav-bar {
+      display: none !important;
+    }
+    .page-card {
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      border: none;
+      box-shadow: none;
+      border-radius: 0;
+    }
+    .aid-title { font-size: 17px; }
+    .flow-banner {
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .sec-head, .callout-tip, .callout-warn, .pill-sm, table.mini-table th {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .grid-2col { gap: 10px; }
+    .col-stack { gap: 8px; }
+    .sec-head { padding: 4px 8px; }
+    .sec-head h2 { font-size: 11.5px; }
+    .sec-body { padding: 6px 8px; }
+    table.mini-table { font-size: 9.6px; }
+    table.mini-table th, table.mini-table td { padding: 2.5px 4px; }
+    .callout-tip, .callout-warn { font-size: 9.8px; padding: 4px 6px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Greenwood.html" class="btn-web">📖 웹 상세 참조표</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">🌿 Greenwood</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 빠른 검색 (예: 황혼, 오로라, 스파이, 잠수함...)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="지우기">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 1 ==================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🌿 그린우드 (Greenwood) – 개인 참조표 <span class="pill-sm pill-green">PAGE 1/2</span></h1>
+        <div class="aid-subtitle">3일 밤 동안 드루이드에게 납치된 신비한 생명체들을 구출해 잠수함에 태우는 전략 엔진·탐사 게임</div>
+      </div>
+      <div class="credits-tag">
+        <strong>1~4인</strong> (1인 '버들' 포함) · <strong>3라운드</strong><br>
+        Feuerland / DiceTree Games (v1.0)
+      </div>
+    </div>
+
+    <!-- 라운드 흐름 배너 -->
+    <div class="flow-banner">
+      <div class="flow-step"><span class="flow-num">1</span> 황혼 <span class="flow-sub">(동시)</span></div>
+      <span class="flow-arrow">▶</span>
+      <div class="flow-step"><span class="flow-num">2</span> 출정 <span class="flow-sub">(동시 · 오로라 미소모)</span></div>
+      <span class="flow-arrow">▶</span>
+      <div class="flow-step"><span class="flow-num">3</span> 밤 <span class="flow-sub">(교대 · 전원 패스까지)</span></div>
+      <span class="flow-arrow">▶</span>
+      <div class="flow-step"><span class="flow-num">4</span> 새벽 <span class="flow-sub">(동시)</span></div>
+      <span class="flow-arrow">▶</span>
+      <div class="flow-step"><span class="flow-num">↺</span> 복귀 <span class="flow-sub">(1·2R 끝에만)</span></div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 좌측 칼럼 -->
+      <div class="col-stack">
+        <!-- 빠른 준비 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>⚙️ 빠른 게임 준비 & 시작 체크</h2>
+            <span class="sec-tag">세팅 요약</span>
+          </div>
+          <div class="sec-body">
+            <ul class="compact">
+              <li><strong>동료 덱:</strong> 기본 모드 = <strong>⚪ 표시 55장</strong>만 사용 <span class="pill-sm pill-purple">클랜</span> 무소속 21장 + 참여 클랜별 18장(오묘묘 0장)</li>
+              <li><strong>공용 보드:</strong> A(20)/B(24) 납치 타일 분류·공개 / 위협 카드 5장 배치(맨 아래 1R용 1장 공개, 첫 게임 1~5번) / I·II 타워 3개 공개, III 타워 3개는 3R 위협 위 뒷면 대기 <em>(기본은 클랜용 타워 1개 제외)</em></li>
+              <li><strong>개인 세팅:</strong> 잠수함 동일 난이도(기본 1, 첫 게임 0) / 사용 가능 <strong>에너지 2 + 스파이 1</strong> (남은 에너지 2 + 스파이 1은 메인 보드 대기) / <strong>승점 5점</strong> / 오로라 0 / 대정령 중앙 / 방어 마커 3개 / 공개 위협에 맞는 <strong>위협 마커</strong> 수령</li>
+              <li><strong>게임 시작:</strong> 동료 카드 <strong>6장</strong> 뽑기 → <strong>1장 영입</strong> + <strong>5장 손패</strong> <span class="pill-sm pill-purple">클랜</span> 시작 영입 동료 위에 즉시 <strong>탐사 토큰</strong> 배치!</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 시간대 1: 황혼 -->
+        <div class="sec-box">
+          <div class="sec-head amber">
+            <h2>1️⃣ 시간대 1 : 황혼 (동시 진행)</h2>
+            <span class="sec-tag">4개 중 3개 실행</span>
+          </div>
+          <div class="sec-body">
+            <ul class="compact">
+              <li><strong>마커 이동:</strong> 1R 아무 칸 / 2·3R <strong>직전 라운드와 다른 칸</strong>에 황혼 마커 배치.</li>
+              <li><strong>효과 사용:</strong> 마커가 없는 <strong>3개 칸 효과</strong>를 원하는 순서대로 사용(생략 가능). <em>("아무 황혼 효과 1개" 보너스는 마커 칸도 선택 가능)</em></li>
+            </ul>
+            <table class="mini-table">
+              <tbody>
+                <tr>
+                  <th style="width:82px;">🤝 동료 영입</th>
+                  <td>손패 1장을 동료 칸(최대 5명)에 배치. 5명 가득 차면 기존 1명 버림 <em>(에너지/스파이는 <strong>자물쇠 구역</strong>으로 → 다음 라운드 회수)</em></td>
+                </tr>
+                <tr>
+                  <th>🌌 오로라 획득</th>
+                  <td>손에서 카드 1장 버리기 → <strong>+1 오로라</strong> <em>(최대 5, 초과 보상 없음)</em></td>
+                </tr>
+                <tr>
+                  <th>🛡️ 위협 방어</th>
+                  <td>공개 위협에 방어 마커 배치 → 우하단 <strong>방어 보너스 즉시 획득</strong> & 해당 위협 면제. <em>(중복 불가; 3개 소진 시 기존 마커 이동 가능, 이전 위협 부활)</em></td>
+                </tr>
+                <tr>
+                  <th>💪 힘 강화</th>
+                  <td>힘 마커 +1칸. 직접 표시=즉시 보상 / 연결 칸=지속 효과 / 지식 저장소=즉시 개방. 끝 칸 초과 강화 시 <strong>빛정령 1마리 구출</strong> <em>(기본)</em></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 시간대 2: 출정 -->
+        <div class="sec-box">
+          <div class="sec-head indigo">
+            <h2>2️⃣ 시간대 2 : 출정 (동시 진행)</h2>
+            <span class="sec-tag">보유 오로라당 1회</span>
+          </div>
+          <div class="sec-body">
+            <ul class="compact">
+              <li>보유한 <strong>1 오로라마다 행동 1회</strong> 수행(원하는 순서·조합). <strong>오로라는 소모하지 않음!</strong> <em>(출정 중 새로 얻은 오로라는 이번 출정 사용 불가)</em></li>
+              <li><strong>🧭 탐사 토큰 제거 <span class="pill-sm pill-red">주문 아님!</span>:</strong> 내 동료 카드 위 탐사 토큰 1개 제거. <em>(밤 단계 '주문 시전' 효과로는 선택 불가)</em></li>
+              <li><strong>✨ 기본 주문 (횟수 무제한):</strong>
+                <br>• <strong>지원 요청:</strong> 카드 1장 뽑기 + 승점 1점
+                <br>• <strong>시야 확장:</strong> 카드 1장 버리기 → 1 숲지식 <em>(오묘묘 없는 4인 클랜 모드는 사용 불가)</em>
+              </li>
+              <li><strong>🌿 내 동료 주문 (출정당 동료별 1회):</strong> 탐사 토큰이 <strong>없는</strong> 내 동료의 주문 부분만 시전. <em>(클랜 모드는 뿌리단 소속)</em></li>
+              <li><strong>📜 고대 주문 <span class="pill-sm pill-purple">클랜</span> (출정당 총 1회):</strong> 메인 보드의 참여 중인 아무 클랜(타 클랜 포함) 고대 주문 1개 시전.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 우측 칼럼 -->
+      <div class="col-stack">
+        <!-- 시간대 3: 밤 -->
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>3️⃣ 시간대 3 : 밤 (교대 진행 · 전원 패스 시 종료)</h2>
+            <span class="sec-tag">차례당 1토큰 or 패스</span>
+          </div>
+          <div class="sec-body">
+            <div class="sub-title">⚡ A. 에너지 사용 (내 대정령 / 동료 능력 활성화)</div>
+            <ul class="compact">
+              <li>에너지·탐사 토큰 없는 내 팀원에 배치해 능력 활성화.</li>
+              <li><strong>기본 대정령 (택1):</strong> <code>카드 3장 + 승점 2점</code> <strong>또는</strong> <code>카드 1장 + (+1 이동력) 탐사</code></li>
+              <li><strong>항목 규칙:</strong> 녹색 밑줄(글머리 기호) 항목은 <strong>순서 자유 · 일부 생략 가능</strong>. 단, 비용/전제 무시 불가 & 한 항목을 끝낸 뒤 다음 항목 진행.</li>
+            </ul>
+
+            <div class="sub-title">🕵️ B. 스파이 사용 (다른 구출팀 능력 복사)</div>
+            <ul class="compact">
+              <li><strong>다른 플레이어의 에너지 위</strong>에 놓아 능력 복사 (모든 효과는 <strong>내 구출팀 기준</strong>, 이미 스파이 있으면 불가).</li>
+              <li><strong>대정령 특례:</strong> 대정령 옆 <strong>인쇄된 에너지 그림</strong> 위에도 배치 가능 → 주인 사용 전 복사 가능 (대정령당 최대 2스파이).</li>
+              <li><span class="pill-sm pill-purple">클랜</span> 상대 동료의 장비·영감도 사용 가능하며, <strong>사용한 클랜 토큰 1개당 주인 +2점</strong> <em>(상대 토큰 버리기는 불가)</em>.</li>
+            </ul>
+
+            <div class="sub-title">🌲 C. 탐사 토큰 사용 (숲 이동 & 숲 행동)</div>
+            <ul class="compact">
+              <li>① 토큰 없는 내 동료(<strong>대정령 불가</strong>)에 탐사 토큰 배치 <em>(능력 효과로 탐사 시에는 미배치)</em>.</li>
+              <li>② <strong>숲지식 이동력(2→3→4)</strong> 이내로 대정령 말 이동 <em>(반드시 출발 칸과 다른 칸 정지, 다른 말 무시)</em>.</li>
+              <li>③ 도착 칸의 <strong>숲 행동 1회</strong> 수행 <em>(부분 수행·생략 가능, 행동 후 재이동 불가)</em>.</li>
+            </ul>
+
+            <div class="sub-title">🗺️ 4가지 숲 행동 요약</div>
+            <table class="mini-table">
+              <tbody>
+                <tr>
+                  <th style="width:74px;">📚 연구</th>
+                  <td><strong>최대 2회 연구.</strong> 회당 손패 1장 버리기 → 버린 카드 색 지식 1개 저장 (<span class="k-red">🔴함정 탐지</span> / <span class="k-blue">🔵환영 간파</span> / <span class="k-yellow">🟡저주 해제</span>). 가득 차면 기존 지식 교체. <em>('비용 없이'=아무 지식, '덱 공개'=덱 맨 위 색)</em></td>
+                </tr>
+                <tr>
+                  <th>🐾 구출</th>
+                  <td><strong>A(작은):</strong> 타일 지식 / <strong>B(큰):</strong> 타일 + 칸 옆 추가 지식(총 3개).<br>① 지식 지불 → ② 납치 타일 잠수함 위 보관 & <strong>승점 획득</strong> → ③ 구출 타일<em>(황금벌새 2개)</em> 잠수함 배치 → ④ 새 타일 보충.</td>
+                </tr>
+                <tr>
+                  <th>✨ 빛정령</th>
+                  <td>아무 색 <strong>빛정령(1칸)</strong> 1개 잠수함 배치 + <em>(선택)</em> 내 지식 1개를 아무 종류 지식으로 교환 <em>('지식 획득' 위협 미발동)</em>.</td>
+                </tr>
+                <tr>
+                  <th>🗼 타워</th>
+                  <td><strong>기본 숲지식(+1)</strong> + 타워 <strong>고유 효과 1회</strong> <em>(순서 자유, 비용 선지불)</em>. 숲지식 트랙 통과/도착 보상 즉시 획득 <em>(끝 고리 반복)</em>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 잠수함 배치 규칙 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>🚤 잠수함 타일 배치 규칙</h2>
+            <span class="sec-tag">생명체 · 빛정령 · 보급품</span>
+          </div>
+          <div class="sec-body">
+            <ul class="compact">
+              <li>격자 맞춤, 겹침/이탈 불가, 회전·뒤집기 자유, 배치 후 이동 불가.</li>
+              <li><strong>첫 타일:</strong> 빨간 시작 칸 반드시 덮기 / <strong>이후:</strong> 기존 타일과 최소 한 면 인접.</li>
+              <li><strong>X 칸:</strong> 배치 불가, 단 완성 보너스 판정 시 <strong>채워진 칸으로 간주</strong>.</li>
+              <li><strong>배치 보너스:</strong> 덮은 칸 보상 즉시 획득 <em>(여러 칸 걸치면 전부 덮어야 획득)</em>.</li>
+              <li><strong>완성 보너스:</strong> 색 구역 완성 시 획득 (난이도 <code>0</code>·<code>3</code> 세로줄 / <code>1</code> 대각선 / <code>2</code> 4모서리).</li>
+              <li><strong>연계 순서:</strong> 동시 발동 시 순서 자유이나, <strong>한 보너스의 연계 보상을 끝까지 처리한 뒤</strong> 다음 보너스로 넘어감.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2 ==================== -->
+  <div class="page-card page-divider">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🌿 그린우드 (Greenwood) – 개인 참조표 <span class="pill-sm pill-green">PAGE 2/2</span></h1>
+        <div class="aid-subtitle">새벽 & 복귀 · 핵심 예외 체크 · 타워 효과 · 위협 15종 · 7개 클랜 완벽 요약</div>
+      </div>
+      <div class="credits-tag">
+        <strong>게임 종료:</strong> 3R 새벽 후 최고 승점<br>
+        동점: 구출 생명체 수(빛정령 제외)
+      </div>
+    </div>
+
+    <div class="grid-2col" style="margin-bottom:10px;">
+      <!-- 좌: 새벽 & 복귀 + 핵심 규칙 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head amber">
+            <h2>4️⃣ 새벽 & ↺ 복귀 단계</h2>
+            <span class="sec-tag">라운드 마무리</span>
+          </div>
+          <div class="sec-body">
+            <div class="sub-title">🌅 시간대 4 : 새벽 (동시 진행)</div>
+            <ul class="compact">
+              <li><strong>남은 토큰 승점:</strong> 미사용 에너지·스파이 <strong>1개당 승점 +1점</strong>.</li>
+              <li><span class="pill-sm pill-purple">양조사들</span> <strong>포션 선반 개방:</strong> 원하는 만큼·순서대로 포션 음용(보관 가능).</li>
+            </ul>
+            <div class="sub-title">↺ 복귀 단계 (1·2라운드 끝에만 · 3R 후 즉시 종료!)</div>
+            <ul class="compact">
+              <li><strong>1. 회수:</strong> 사용한 에너지·스파이(자물쇠 구역 포함) 전부 회수. <strong class="k-red">(※ 탐사 토큰은 회수 안 됨!)</strong></li>
+              <li><strong>2. 타워 교체 (3R 준비 시만):</strong> 기존 타워 전부 제거 → III 타워 3개 무작위 배치.</li>
+              <li><strong>3. 위협 공개 (+2):</strong> 새 위협 2장 공개 & 해당 위협 마커 수령.</li>
+              <li><strong>4. 손패 조정 (5장):</strong> 원하는 만큼 버린 뒤 5장(뿌리단 6장 가능)으로 맞춤 <em>(1회만)</em>.</li>
+              <li><strong>5. 선 마커:</strong> 시계 방향 다음 플레이어에게 전달.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head red">
+            <h2>💡 자주 헷갈리는 핵심 규칙 & 1인 모드</h2>
+            <span class="sec-tag">필수 체크</span>
+          </div>
+          <div class="sec-body">
+            <ul class="compact">
+              <li><strong>위협 최우선 처리:</strong> 조건 해당 시 항상 위협 먼저 적용. 비용(승점/카드) 지불 불가 또는 지식 미보유 시 <strong>행동 자체 불가</strong> <em>(승점 0 미만 불가)</em>.</li>
+              <li><strong>지속 효과 타이밍:</strong> '할 때마다' 지속 효과는 <strong>얻은 차례 미적용</strong>. 단, <strong>지식 저장소 개방</strong>과 <strong>도감</strong>은 즉시 적용!</li>
+              <li><strong>토큰 상한 초과:</strong> 에너지(최대 4) · 스파이(최대 2) 초과 획득 시 <strong>대신 승점 +4점</strong>.</li>
+              <li><strong>1인 모드 ('버들'):</strong> 버들 보드에 에너지 3개. 매 라운드 밤 시작 시 <strong>라운드 수만큼(1R:1 / 2R:2 / 3R:3)</strong> 동료 공개+에너지 배치(스파이 대상) → 밤 종료 시 폐기. <em>(45↓ / 46~65 / 66~85 / 86~104 / <strong>105+ 해방자</strong>)</em></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 우: 타워 효과 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>🗼 타워 효과 전체 요약 (+기본 숲지식 1)</h2>
+            <span class="sec-tag">기본 2 · I/II 7 · III 4</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:68px;">구분</th><th>고유 효과 (기본 숲지식 1과 순서 자유)</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>보드 인쇄<br>(기본 2종)</strong></td>
+                  <td>
+                    • 카드 2장 버리기 → <strong>+1 숲지식</strong><br>
+                    • 보유 지식 2~3개 → <strong>+1</strong> / 4개↑ → <strong>+2 숲지식</strong> <em>(지식 미소모)</em>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>I / II 타워<br>(7종)</strong></td>
+                  <td>
+                    • 승점 1 지불 → <strong>빛정령 1마리 구출</strong><br>
+                    • 지식 1 버리기 → <strong>힘 강화 + 카드 1장</strong><br>
+                    • <strong>승점 3점 + 2칸 이동(이동만)</strong><br>
+                    • 1 오로라 버리기 → <strong>힘 강화 + 카드 1장 + 1회 연구</strong><br>
+                    • <strong>카드 3장 뽑기</strong> &nbsp;|&nbsp; • <strong>주문 1개 시전</strong><br>
+                    • <span class="pill-sm pill-purple">클랜</span> 클랜 토큰 1 버리기 → <strong>카드 1장 + 1 숲지식</strong>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>III 타워<br>(4종)</strong></td>
+                  <td>
+                    • 2 오로라 버리기 → <strong>빛정령 1마리 구출 + 승점 4점</strong><br>
+                    • 1 오로라 + 지식 1 버리기 → <strong>동료 1명 영입</strong><br>
+                    • 1 오로라 + 카드 2 버리기 → <strong>힘 강화 + 1 숲지식</strong><br>
+                    • 카드 1장 버리기 → <strong>승점 5점</strong>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 위협 카드 15종 -->
+    <div class="sec-box" style="margin-bottom:10px;">
+      <div class="sec-head red">
+        <h2>⚠️ 위협 카드 15종 빠른 색인 (방어 마커 배치 시 무효 + 방어 보너스 획득)</h2>
+        <span class="sec-tag">1~5번: 첫 게임 추천</span>
+      </div>
+      <div class="sec-body">
+        <div class="threat-grid">
+          <table class="mini-table" style="margin-top:0;">
+            <thead><tr><th style="width:24px;">#</th><th style="width:76px;">이름</th><th style="width:66px;">발동</th><th>효과</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1</strong></td><td>종말의 예언자</td><td>🕵️ 스파이</td><td>승점 2점 감점</td></tr>
+              <tr><td><strong>2</strong></td><td>흉조</td><td>🗼 타워</td><td>카드 1장 버리기</td></tr>
+              <tr><td><strong>3</strong></td><td>무형의 사슬</td><td>🐾 구출(B)</td><td>큰 생명체 구출 승점 -2</td></tr>
+              <tr><td><strong>4</strong></td><td>영겁의 어둠</td><td>👑 대정령</td><td>카드 1장 버리기 <em>(스파이 포함)</em></td></tr>
+              <tr><td><strong>5</strong></td><td>명계의 보옥</td><td>📚 지식</td><td>차례/단계 첫 지식 획득 시 카드 -1</td></tr>
+              <tr><td><strong>6</strong></td><td>묵월</td><td>📚 지식</td><td>획득 지식 1개당 승점 -1</td></tr>
+              <tr><td><strong>7</strong></td><td>정신 조작</td><td>🐾 구출(B)</td><td>카드 2장 버리기</td></tr>
+              <tr><td><strong>8</strong></td><td>오염된 대지</td><td>🐾 구출(A)</td><td>작은 생명체 대신 빛정령 배치 <em>(승점 정상)</em></td></tr>
+            </tbody>
+          </table>
+          <table class="mini-table" style="margin-top:0;">
+            <thead><tr><th style="width:24px;">#</th><th style="width:76px;">이름</th><th style="width:66px;">발동</th><th>효과</th></tr></thead>
+            <tbody>
+              <tr><td><strong>9</strong></td><td>망령의 속삭임</td><td>👑 대정령</td><td><span class="k-blue">🔵환영 간파</span> 보유 시만 가능 <em>(미소모)</em></td></tr>
+              <tr><td><strong>10</strong></td><td>비열한 배신</td><td>🕵️ 스파이</td><td><span class="k-yellow">🟡저주 해제</span> 보유 시만 가능 <em>(미소모)</em></td></tr>
+              <tr><td><strong>11</strong></td><td>독안개 살포</td><td>🗼 타워</td><td><span class="k-red">🔴함정 탐지</span> 보유 시만 기본 숲지식 획득</td></tr>
+              <tr><td><strong>12</strong></td><td>가시 무덤</td><td>🐾 구출</td><td>출발 위치에서 가장 가까운 생명체만 구출</td></tr>
+              <tr><td><strong>13</strong></td><td>달의 비명</td><td>🗼 타워</td><td>출발 위치에서 가장 가까운 타워만 사용</td></tr>
+              <tr><td><strong>14</strong></td><td>살을 에는 바람</td><td>🥾 이동</td><td>이동력이 3 이상이면 이동력 -1</td></tr>
+              <tr><td><strong>15</strong></td><td>철통 경계</td><td>🥾 이동</td><td>빛정령 칸 <strong>지나칠</strong> 때마다 카드 -1 <em>(정지 제외)</em></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 클랜 모드 7종 요약 -->
+    <div class="sec-box">
+      <div class="sec-head indigo">
+        <h2>🛡️ 클랜 모드 7개 클랜 한눈에 비교</h2>
+        <span class="sec-tag">토큰 획득 기본 비용: 카드 1장 버리기 · 동료당 나침반1+아이템1+영감1</span>
+      </div>
+      <div class="sec-body">
+        <table class="mini-table" style="margin-top:0;">
+          <thead>
+            <tr>
+              <th style="width:82px;">클랜(난이도)</th>
+              <th>고유 능력 & 클랜 토큰 효과</th>
+              <th style="width:155px;">대정령 특수 능력(좌)</th>
+              <th style="width:140px;">고대 주문</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>🔥 태초</strong> (★)</td>
+              <td><strong>영감 불어넣기:</strong> 버린 카드 색 지식을 동료 영감 칸 배치<em>(지식 획득 아님)</em>. 그 동료 구출 시 <strong>일치 지식 1개 영구 할인</strong>(미소모).</td>
+              <td>카드 3장 + 영감 1</td>
+              <td><strong>생명의 불씨:</strong> 영감 1</td>
+            </tr>
+            <tr>
+              <td><strong>🦉 조류-학자</strong> (★)</td>
+              <td><strong>도감 집필:</strong> 맨 왼쪽 빈 저장소 칸에 도감 배치. 도감 옆 저장소 연구 시 <strong>카드 없이 아무 지식</strong> 획득 <em>(즉시 적용)</em>.</td>
+              <td>카드 1 + 도감 1 + 1 숲지식</td>
+              <td><strong>깃털의 인도:</strong> 무료 도감 1</td>
+            </tr>
+            <tr>
+              <td><strong>🔮 자유주의</strong> (★★)</td>
+              <td><strong>마법 아이템 연성:</strong> 무작위 장착 → 능력 활성화 전/후 발동. <strong>5종:</strong> <code>1 숲지식</code> / <code>승점 2</code> / <code>2칸 이동(이동만)</code> / <code>1회 연구</code> / <code>카드 2장</code></td>
+              <td>카드 1 + 아이템 1 + 힘 강화</td>
+              <td><strong>창조적 혼돈:</strong> 카드 1 + 무료 아이템 1</td>
+            </tr>
+            <tr>
+              <td><strong>🌱 뿌리단</strong> (★★)</td>
+              <td><strong>나침반 제작:</strong> 동료 장착 → 그 동료가 타워 행동 시 <strong>추가 +1 숲지식</strong>. <em>(동료 주문 보유 · 힘 3칸 손패 제한 6장)</em></td>
+              <td>카드 4장 + 나침반 1</td>
+              <td><strong>"뿌력":</strong> 카드 1 + 나침반 1</td>
+            </tr>
+            <tr>
+              <td><strong>🧪 양조사들</strong> (★★★)</td>
+              <td><strong>포션 제작:</strong> 선반 낮은 빈칸부터 채움(전원 1번 보유 시작). 새벽 자유 음용:<br><code>1 지혜</code>(1연구/2점) · <code>2 숲</code>(+1숲지식) · <code>3 빛</code>(빛정령1+1점) · <code>4 힘</code>(힘강화/방어1) · <code>5 만능</code>(1~4 복사+1점)</td>
+              <td>카드 1 + 포션 최대 2 + 1회 연구</td>
+              <td><strong>시크릿 레시피:</strong> 카드 2 + 포션 1</td>
+            </tr>
+            <tr>
+              <td><strong>🍄 갓갓해적단</strong> (★★★)</td>
+              <td><strong>보급품 조달:</strong> 버린 카드 색 보급품 잠수함 배치(단품→쌓아 세트; 같은 단품 2개 불가) + <strong>조달 보너스:</strong> <span class="k-blue">🔵식수</span>(+1숲지식) · <span class="k-red">🔴과일</span>(1연구) · <span class="k-yellow">🟡약초</span>(2점 or 카드3)</td>
+              <td>카드 2장 + 보급품 1</td>
+              <td><strong>갓갓 진수성찬:</strong> 보급품 1 + 승점 -1</td>
+            </tr>
+            <tr>
+              <td><strong>🐱 오묘묘</strong> (★)</td>
+              <td>고유 능력·소속 동료·고대 주문 없음 (모방 특화). <em>힘 4칸 도달 시 서로 다른 주문 2개(고대 주문 2개 포함) 시전 가능!</em></td>
+              <td><strong>주문 1개를 최대 2번 시전</strong> <em>(고대 주문 포함)</em></td>
+              <td>없음</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        const matches = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: node => {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== rootNode) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+
+        nodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const lower = text.toLowerCase();
+          let idx = lower.indexOf(qLower);
+          if (idx === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (idx !== -1) {
+            if (idx > last) frag.appendChild(document.createTextNode(text.substring(last, idx)));
+            const m = document.createElement('mark');
+            m.className = 'search-highlight';
+            m.textContent = text.substring(idx, idx + query.length);
+            matches.push(m);
+            frag.appendChild(m);
+            last = idx + query.length;
+            idx = lower.indexOf(qLower, last);
+          }
+          if (last < text.length) frag.appendChild(document.createTextNode(text.substring(last)));
+          if (textNode.parentNode) textNode.parentNode.replaceChild(frag, textNode);
+        });
+        return matches;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(idx) {
+        if (!currentMatches.length) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (idx + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function performSearch(q) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (q || '').trim();
+        if (!trimmed) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length) goToMatch(0);
+        else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          goToMatch(e.shiftKey ? currentIndex - 1 : currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
