@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>미스테아 (Mysthea) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.4px;
+    line-height: 1.42;
+    color: #1e293b;
+    background-color: #f1f5f9;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #1e293b;
+    color: #c4b5fd;
+    border-color: #5b21b6;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #312e81;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #1e1b4b;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #1e1b4b;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #f5f3ff;
+    border-color: #5b21b6;
+    color: #4c1d95;
+  }
+  .badge-game {
+    background: #f5f3ff;
+    color: #4c1d95;
+    border: 1px solid #c4b5fd;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 360px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #5b21b6;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(91, 33, 182, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #64748b; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #4c1d95; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #f5f3ff; border-color: #5b21b6; color: #4c1d95; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #dc2626; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #854d0e;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #4c1d95;
+    color: #ffffff;
+    outline: 2px solid #312e81;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 16px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+  }
+  .page-divider {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #1e1b4b;
+    padding-bottom: 7px;
+    margin-bottom: 9px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 18px;
+    font-weight: 900;
+    color: #1e1b4b;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .aid-subtitle { font-size: 10.8px; color: #475569; font-weight: 600; }
+  .credits-tag {
+    font-size: 10px;
+    color: #312e81;
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (고대비 명시적 색상) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #4c1d95 100%);
+    color: #ffffff;
+    padding: 7px 12px;
+    border-radius: 8px;
+    margin-bottom: 9px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 6px; font-size: 10.8px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #1e1b4b;
+    font-size: 10.5px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.6px; font-weight: 500; color: #e0e7ff; }
+  .flow-arrow { color: #c4b5fd; font-weight: 900; font-size: 12px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 8px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #eef2ff;
+    border-bottom: 1.5px solid #c7d2fe;
+    padding: 4.5px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.purple {
+    background: #f5f3ff;
+    border-bottom-color: #ddd6fe;
+  }
+  .sec-head.gold {
+    background: #fffbeb;
+    border-bottom-color: #fde68a;
+  }
+  .sec-head.red {
+    background: #fef2f2;
+    border-bottom-color: #fecaca;
+  }
+  .sec-head.dark {
+    background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 100%);
+    border-bottom-color: #312e81;
+    color: #ffffff;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 800;
+    color: #1e1b4b;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-head.purple h2 { color: #4c1d95; }
+  .sec-head.gold h2 { color: #92400e; }
+  .sec-head.red h2 { color: #991b1b; }
+  .sec-head.dark h2 { color: #ffffff; }
+  .sec-tag {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    white-space: nowrap;
+  }
+  .sec-head.dark .sec-tag {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .sec-body { padding: 6.5px 9px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 15px; }
+  .sec-body li { margin-bottom: 2.5px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 4px 0; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.4px;
+    margin-top: 3px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #e2e8f0;
+    padding: 3px 5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table th {
+    background: #eef2ff;
+    color: #1e1b4b;
+    font-weight: 800;
+  }
+  table.mini-table tr:nth-child(even) td { background: #f8fafc; }
+  table.mini-table tr.r-red td { background: #fef2f2; }
+  table.mini-table tr.r-yellow td { background: #fffbeb; }
+  table.mini-table tr.r-green td { background: #f0fdf4; }
+  table.mini-table tr.r-blue td { background: #eff6ff; }
+
+  code {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 3px;
+    padding: 0 3.5px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .c-red { color: #b91c1c; font-weight: 800; }
+  .c-yellow { color: #92400e; font-weight: 800; }
+  .c-green { color: #166534; font-weight: 800; }
+  .c-blue { color: #1d4ed8; font-weight: 800; }
+  .c-purple { color: #5b21b6; font-weight: 800; }
+
+  .alert-strip {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3.5px solid #dc2626;
+    border-radius: 6px;
+    padding: 4.5px 7.5px;
+    font-size: 10.3px;
+    margin-top: 4px;
+    color: #7f1d1d;
+  }
+  .tip-strip {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #d97706;
+    border-radius: 6px;
+    padding: 4.5px 7.5px;
+    font-size: 10.3px;
+    margin-top: 4px;
+    color: #78350f;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+    .page-card { padding: 14px; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 9.9px; line-height: 1.34; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .flow-banner, .sec-head, .sec-head.purple, .sec-head.gold, .sec-head.red, .sec-head.dark,
+    table.mini-table th, table.mini-table tr.r-red td, table.mini-table tr.r-yellow td,
+    table.mini-table tr.r-green td, table.mini-table tr.r-blue td,
+    .alert-strip, .tip-strip, .credits-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Mysthea.html" class="btn-web">📖 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">🔮 Mysthea v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 1: 핵심 행동 · 전투 · 유닛 · 세팅 ==================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🔮 미스테아 (Mysthea) — 플레이어 에이드 (1/2)</h1>
+        <div class="aid-subtitle">2~5인 · 90~120분 · 총 3시대 · Martino Chiacchiera &amp; Marta Ciaccasassi (Tabula Games, 2019)</div>
+      </div>
+      <div class="credits-tag">
+        <strong>공식 영문 룰북 v1 기준 교정</strong><br>
+        힘: 군대 1 / 골렘 2 / 요새 2 / 챔피언 3(상처 1)
+      </div>
+    </div>
+
+    <div class="flow-banner">
+      <div class="flow-step"><span class="flow-num">1</span><div>페이즈 1: 시대의 시작 <span class="flow-sub">(9단계·몬스터 출현·에너지 수급)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">2</span><div>페이즈 2: 시대의 흐름 <span class="flow-sub">(이벤트 1장 → 차례: 일반1+특별1)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">3</span><div>페이즈 3: 시대의 끝 <span class="flow-sub">(5번째 지역카드→막턴→경로 해결)</span></div></div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <!-- 일반 액션 3종 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>⚡ 일반 액션 3종 (차례당 필수 1회)</h2>
+            <span class="sec-tag">행동 · 개발 · 명상</span>
+          </div>
+          <div class="sec-body">
+            <p><strong>1. 행동 (Act):</strong> 손의 커맨드 카드 1장을 버림 더미에 내고 아래 <strong>A, B 중 하나 또는 둘 다</strong>를 원하는 순서로 실행:</p>
+            <ul>
+              <li><strong>A. 커맨드 포인트(CP) 사용</strong> <em>(카드 표기 CP 분배, 잔여 소멸)</em>:
+                <br>• <code>1 CP</code> 에너지 +1 <em>(상한 12)</em> / 군대 1 건설 / 군대 1 배치 / 유닛 1 이동
+                <br>• <code>2 CP</code> 골렘 1 건설 / 골렘 1 배치
+                <br>• <strong>배치:</strong> 보드 건설 구역 → <strong>내 챔피언 위치 지역</strong> <em>(요새는 CP 불가)</em>
+                <br>• <strong>이동:</strong> 같은 섬 타 지역 <strong>또는</strong> 인접 섬 같은 유형 지역. <em>(챔피언: 여러 번 / 군대·골렘: 턴당 1회 / 요새: 불가)</em>
+              </li>
+              <li><strong>B. 카드 효과/배치:</strong> <strong>에너지 = 카드 CP</strong> 지불 → 효과 실행(빨강/노랑) 또는 보드 배치(초록 최대 3 / 파랑 최대 5, 종류별 1).</li>
+            </ul>
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th style="width:82px;">카드 유형</th>
+                  <th style="width:94px;">행동(Act) 처리</th>
+                  <th>전투 반응 (비밀 선택 · X = 카드 CP)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="r-red"><td><span class="c-red">빨강 · 전술</span></td><td>즉시 효과 → 버림</td><td><strong>공격 (Attack):</strong> 이번 전투 힘 <code>+X</code></td></tr>
+                <tr class="r-yellow"><td><span class="c-yellow">노랑 · 목표</span></td><td>즉시 득점 → 버림</td><td><strong>후퇴 (Retreat):</strong> 전투 지역 유닛 <code>X</code>회 이동</td></tr>
+                <tr class="r-green"><td><span class="c-green">초록 · 악세서리</span></td><td>보드 배치 (최대 3)</td><td><strong>희생 (Sacrifice):</strong> <code>X + 내 유닛 수</code> 에너지</td></tr>
+                <tr class="r-blue"><td><span class="c-blue">파랑 · 업그레이드</span></td><td>보드 배치 (최대 5)</td><td><strong>방어 (Defence):</strong> <code>X + 내 유닛 수</code> 영광</td></tr>
+              </tbody>
+            </table>
+            <p style="margin-top:5px;"><strong>2. 개발 (Develop)</strong> <em>(에너지 ≥ 1 필수)</em>:</p>
+            <ul>
+              <li>① 시대 덱 맨 위 1장 추가 공개(4장) <strong>또는</strong> 3장을 덱 밑에 넣고 새 3장 공개.</li>
+              <li>② 구매(1장 필수): <code>1 에너지=1장</code> / <code>3 에너지=2장</code> / <code>5 에너지=3장</code> → ③ 3장으로 보충.</li>
+            </ul>
+            <p style="margin-top:4px;"><strong>3. 명상 (Meditate):</strong> <strong>에너지 +3</strong> + 내 유닛 1기 이상 있는 <strong>모든 지역</strong> 보너스:</p>
+            <table class="mini-table">
+              <thead>
+                <tr><th>숲</th><th>강</th><th>안개의 땅</th><th>산</th><th>수정 지역</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>에너지 <strong>+1</strong></td>
+                  <td>영광 <strong>+2</strong></td>
+                  <td>경험치 <strong>+1</strong></td>
+                  <td><strong>요새 1 배치</strong><br><em>(내 유닛 아무 지역)</em></td>
+                  <td>건설/배치 <strong>+1 CP</strong><br><em>(2곳 합산 골렘 가능)</em></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 유닛 & 상처 규칙 -->
+        <div class="sec-box">
+          <div class="sec-head purple">
+            <h2>🛡️ 유닛 4종 &amp; 지역 컨트롤</h2>
+            <span class="sec-tag">동점: 낮은 아티팩트</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table" style="margin-top:0;">
+              <thead>
+                <tr><th>유닛 (수량)</th><th>건설/배치</th><th>힘</th><th>이동 / 제거 및 시대 전환</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>챔피언</strong> (1)</td><td>—</td><td><strong>3</strong> (상처 1)</td><td>턴당 여러 번 · 제거 불가→<strong>상처</strong>(카드 눕힘, 능력 상실, 업그레이드 유지, 다음 시대 회복)</td></tr>
+                <tr><td><strong>군대</strong> (8)</td><td>1 / 1 CP</td><td><strong>1</strong></td><td>턴당 1회 · 제거 시 보드 건설 구역 복귀</td></tr>
+                <tr><td><strong>골렘</strong> (4)</td><td>2 / 2 CP</td><td><strong>2</strong></td><td>턴당 1회 · 제거 시 보드 건설 구역 복귀</td></tr>
+                <tr><td><strong>요새</strong> (4)</td><td>산 명상/카드</td><td><strong>2</strong></td><td>이동 불가 · 공급처 직접 배치 · <strong>2·3시대 시작 시 전원 회수</strong></td></tr>
+              </tbody>
+            </table>
+            <ul style="margin-top:4px;">
+              <li><strong>지역 컨트롤:</strong> 해당 지역 내 총 힘(유닛+업그레이드) 최다 플레이어. 동점 시 <strong>낮은 아티팩트</strong>.</li>
+              <li><strong>자원 한계:</strong> 에너지·경험치 <code>0~12</code>(상한 초과 소멸), 영광 <strong>최소 1</strong>(1 미만 하락 불가).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <!-- 특별 액션 4종 -->
+        <div class="sec-box">
+          <div class="sec-head gold">
+            <h2>✨ 특별 액션 4종 (선택 · 일반 액션 전/후 최대 1회)</h2>
+            <span class="sec-tag">턴당 1종류</span>
+          </div>
+          <div class="sec-body">
+            <ol>
+              <li><strong>악세서리 활성화:</strong> 보드 위 악세서리 1장 효과 실행 <em>(각 악세서리 턴당 1회)</em>.</li>
+              <li><strong>전투 시작</strong> <em>(아티팩트 충전 필요)</em>: 아티팩트 <strong>방전</strong> → 내 유닛과 적이 공존하는 지역에서 전투 실행 <em>(아래 전투 절차 참조)</em>.</li>
+              <li><strong>섬 이동 &amp; 조율 실행</strong> <em>(아티팩트 충전 필요)</em>: 아티팩트 <strong>방전</strong> → 내 챔피언이 있는 섬을 보드 중앙으로 이동 → <em>(선택, 시대당 1회)</em> 일치 문양 조율 카드 획득 및 즉시 득점 → 중앙 섬을 다른 섬 위치에 넣고 기존 섬들을 빈 칸으로 밀어 재배치.</li>
+              <li><strong>조우 (Encounter):</strong> 챔피언과 조우 토큰이 <strong>같은 섬</strong>에 있을 때 XP 지불 <em>(1~6회차: <code>1/2/3/4/5/6 XP</code>, 최대 6회)</em> → 앞면 영광(6~8 GP) 즉시 획득 → 하단 2개 아이콘 중 택1 후 뒷면 보상 해결 → 조우 토큰 시계 방향 이동 → 카드를 챔피언 밑에 보관. <em>(예지 변형: 뒷면 보고 선택)</em></li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 전투 해결 7단계 -->
+        <div class="sec-box">
+          <div class="sec-head red">
+            <h2>⚔️ 전투 해결 7단계 (Start a Battle)</h2>
+            <span class="sec-tag">비밀 반응 · 동점 모두 승리</span>
+          </div>
+          <div class="sec-body">
+            <ol>
+              <li>아티팩트 <strong>방전</strong> <em>(전술 C004/C043/C065·조우 전투는 비방전)</em> 후 적과 공존 지역 지정.</li>
+              <li>참여 플레이어 전원 커맨드 카드 1장(또는 빈손) <strong>비밀 선택 → 동시 공개</strong>.</li>
+              <li><strong>턴 순서대로</strong> 카드 색에 따른 반응 해결 <em>(위 표 참조)</em> → 사용 카드 버림 더미로.</li>
+              <li>각자 총 힘 합산: <code>유닛 기본 힘 + 빨강 반응(+X) + 업그레이드 + 개시 전술 + 챔피언 능력</code>.</li>
+              <li><strong>피해(턴 순서):</strong> 최고 힘 플레이어와의 <strong>힘 차이만큼</strong> 자기 유닛 선택 제거 <em>(보드 건설 구역 복귀; 요새는 공급처; 초과 피해 무시)</em>. 챔피언은 제거 대신 <strong>상처</strong> <em>(이미 상처 입었으면 추가 피해 면역)</em>.</li>
+              <li><strong>영광 보상:</strong> 최고 힘 플레이어(<strong>동점자 전원</strong>)가 <strong>제거된 적 유닛 + 상처 입힌 적 챔피언 + 후퇴한 적 유닛</strong> 1기당 <strong>2 영광 포인트</strong> 획득!</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 초기 세팅 & 2인 신기루 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>🎲 초기 세팅 &amp; 아티팩트 에너지표</h2>
+            <span class="sec-tag">2~5인 세팅</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table" style="margin-top:0;">
+              <thead>
+                <tr><th>아티팩트 (턴 순서)</th><th>I (1st)</th><th>II (2nd)</th><th>III (3rd)</th><th>IV (4th)</th><th>V (5th)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>시대 시작 에너지</strong></td><td><strong>+3</strong></td><td><strong>+4</strong></td><td><strong>+5</strong></td><td><strong>+6</strong></td><td><strong>+7</strong></td></tr>
+              </tbody>
+            </table>
+            <ul style="margin-top:4px;">
+              <li><strong>초기 지급:</strong> 시작 카드(✦) 4색 각 1장(총 4장), 챔피언 1, 에너지 <code>0</code>, XP <code>0</code>, 영광 <code>1</code>, 건설됨(챔피언1·군대2·골렘1), 공급처(군대6·골렘3·요새4).</li>
+              <li><strong>역턴 배치:</strong> 마지막 순번부터 챔피언 없는 섬에 챔피언 배치 + 다른 섬에 조우 토큰 배치.</li>
+              <li><strong>2인 신기루 규칙:</strong> 5개 섬의 서로 다른 5지역에 신기루 토큰 1개씩 배치(챔피언 배치 불가) → 양쪽 챔피언 배치 후 챔피언 없는 3개 섬의 신기루 제거(잔류 2곳 영구 출입·배치 금지).</li>
+            </ul>
+            <div class="alert-strip">
+              <strong>⚠️ 자주 틀리는 규칙:</strong> ① 아티팩트 전원 재충전은 이벤트 경로 <strong>6번째 칸</strong>! (5번째 아님) ② 명상은 <strong>버림 더미를 회수하지 않음</strong> (2·3시대 페이즈 1에 일괄 회수). ③ <strong>C037</strong> 원문은 "골렘 배치 시 3 GP" (팬 한글본 오역 주의!).
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: 페이즈 1/3 · 챔피언 · 조율 · 몬스터 · The Fall ==================== -->
+  <div class="page-card page-divider">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🔮 미스테아 (Mysthea) — 시대 진행 · 도감 · 확장 요약 (2/2)</h1>
+        <div class="aid-subtitle">페이즈 1(9단계) · 페이즈 3(시대의 끝) · 챔피언 7종 · 조율 5종 · 몬스터 7종 · Mysthea: The Fall 협력 확장</div>
+      </div>
+      <div class="credits-tag">
+        <strong>최종 승리:</strong> 3시대 종료 후 최다 영광<br>
+        <strong>동점:</strong> 종료 시 아티팩트 숫자 낮은 순
+      </div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <!-- 페이즈 1 & 페이즈 3 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>🌅 페이즈 1 (시대의 시작 9단계)</h2>
+            <span class="sec-tag">Telron은 1단계 직전!</span>
+          </div>
+          <div class="sec-body">
+            <ol>
+              <li>현재 시대 덱을 개발 구역 맨 왼쪽 배치 <em>(2·3시대: 이전 시대 남은 카드 박스로)</em>.</li>
+              <li>시대 덱 맨 위 <strong>3장</strong> 앞면 공개.</li>
+              <li><em>(2·3시대)</em> 조율 카드 보드 제자리 반환 <strong>(앞뒷면 유지)</strong>.</li>
+              <li>현재 시대 몬스터를 <strong>카드 좌상단 섬 아이콘</strong>과 일치하는 섬에 배치 → 몬스터 카드를 이벤트 덱에 섞고 <strong>앞면</strong> 배치 <em>(1시대 7장 / 2시대 8장 / 3시대 9장)</em>.</li>
+              <li><em>(2·3시대)</em> 상처 입은 챔피언 전부 회복 (수직 복구).</li>
+              <li><em>(2·3시대)</em> 보드 위 모든 요새를 공급처로 회수.</li>
+              <li><em>(2·3시대)</em> 버림 더미의 모든 카드를 손으로 회수.</li>
+              <li><em>(2·3시대)</em> 영광 높은 순으로 아티팩트 <code>I→V</code> 재배정 <em>(동점: 이전 시대 낮은 아티팩트)</em>.</li>
+              <li>모든 아티팩트 <strong>충전</strong> + 아티팩트 값만큼 <strong>에너지 획득</strong> (<code>I=3 ~ V=7</code>).</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head red">
+            <h2>🌑 페이즈 3 (시대의 끝 — 경로 1번부터 해결)</h2>
+            <span class="sec-tag">5번째 지역 카드 + 전원 막턴</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>지역 카드:</strong> 해당 유형 3개 지역의 컨트롤러가 경로 상단 영광 포인트 획득.</li>
+              <li><strong>폭풍 카드:</strong> 경로 영광 무시. 보드 위 <strong>모든 몬스터 동시에 시계 방향 1섬 이동</strong>.</li>
+              <li><strong>몬스터 카드:</strong> 경로 영광 무시. 해당 섬의 <strong>모든 플레이어 힘 총합</strong> vs <strong>몬스터 힘</strong>:
+                <br>• <strong>몬스터 승 (<code>몬스터 &gt; 합산</code>):</strong> 턴 순서대로 참여자 각자 자기 유닛 있는 <strong>1개 지역</strong> 선택 → 해당 지역 자기 유닛 전부 제거(건설 구역 복귀; 챔피언은 상처). 0 GP.
+                <br>• <strong>플레이어 승 (<code>몬스터 ≤ 합산</code>):</strong> 퇴치! 섬 내 개인 힘 순위(동점: 낮은 아티팩트)로 <strong>1위 골드 / 2위 실버 / 3위 브론즈</strong> 보상 <em>(4·5위 없음)</em>.
+                <br>• 전투 후 승패 무관하게 몬스터 <strong>시계 방향 1섬 이동</strong> <em>(고유 행동 우선)</em>.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 조율 카드 5종 -->
+        <div class="sec-box">
+          <div class="sec-head gold">
+            <h2>✨ 조율 카드 5종 (낮 / 밤 — 시대당 1회)</h2>
+            <span class="sec-tag">게임 중 뒤집기 금지</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table" style="margin-top:0;">
+              <thead>
+                <tr><th style="width:68px;">섬 문양</th><th>☀️ 낮 면 (Day)</th><th>🌙 밤 면 (Night)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>수정 (아치)</strong></td><td>보드 위 업그레이드당 <strong>3 GP</strong></td><td>보드 위 악세서리당 <strong>4 GP</strong></td></tr>
+                <tr><td><strong>에너지 (첨탑)</strong></td><td>마주한 조우당 <strong>4 GP</strong></td><td>현재 보유 XP 1당 <strong>2 GP</strong></td></tr>
+                <tr><td><strong>숲 (구름)</strong></td><td>컨트롤 지역당 <strong>3 GP</strong></td><td>내 유닛 1+ 지역당 <strong>1 GP</strong></td></tr>
+                <tr><td><strong>위성 (분화구)</strong></td><td>배치된 군대당 <strong>2 GP</strong></td><td>배치된 골렘당 <strong>3 GP</strong></td></tr>
+                <tr><td><strong>화산 (협곡)</strong></td><td>버림 더미 카드당 <strong>2 GP</strong></td><td><em>(시대 끝)</em> 퇴치 몬스터당 <strong>8 GP</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <!-- 챔피언 7종 -->
+        <div class="sec-box">
+          <div class="sec-head purple">
+            <h2>🦸 챔피언 7종 특수 능력</h2>
+            <span class="sec-tag">상처 시 능력 상실</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table" style="margin-top:0;">
+              <thead>
+                <tr><th style="width:92px;">챔피언</th><th>특수 능력</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Anuth</strong></td><td>위치 지역 전투 시작 또는 몬스터 공격 시 종료까지 힘 <strong>+2</strong></td></tr>
+                <tr><td><strong>Celethe</strong></td><td>위치 섬에서 몬스터 퇴치 시 <strong>보상 2배</strong></td></tr>
+                <tr><td><strong>Sanya</strong></td><td>전투 시작·조우 실행 시 먼저 현재 시대 덱 맨 위 <strong>1장 무료 획득</strong> 가능</td></tr>
+                <tr><td><strong>Telron</strong></td><td>각 시대 시작 직전(회복 전) 상처 없으면 <strong>에너지 +4</strong></td></tr>
+                <tr><td><strong>Leheir</strong></td><td>전투 시작 시 제거·후퇴 유닛(<strong>본인 포함</strong>)·상처 챔피언당 <strong>+1 GP</strong></td></tr>
+                <tr><td><strong>Kolbor &amp; Malabor</strong></td><td>섬 이동 시 문양 무관하게 <strong>남은 아무 조율 카드</strong> 획득 가능</td></tr>
+                <tr><td><strong>CR-2T1</strong></td><td>각 시대 종료 시 컨트롤 중인 지역 <strong>2개당 +3 GP</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 몬스터 7종 -->
+        <div class="sec-box">
+          <div class="sec-head red">
+            <h2>👹 몬스터 7종 (힘 · 보상 · 고유 행동)</h2>
+            <span class="sec-tag">게임당 무작위 3종</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table" style="margin-top:0;">
+              <thead>
+                <tr><th style="width:74px;">몬스터</th><th style="width:24px;">힘</th><th style="width:88px;">금 / 은 / 동</th><th>고유 행동 (초플 생략 권장)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Utcoro</strong></td><td><strong>10</strong></td><td>3/2/1 GP+조우*</td><td>미참여 플레이어 전원 즉시 <strong>-5 GP</strong></td></tr>
+                <tr><td><strong>Boulron</strong></td><td><strong>11</strong></td><td>9/4/2 GP</td><td>공격받는 섬의 <strong>요새 힘 무효</strong></td></tr>
+                <tr><td><strong>Cannibarok</strong></td><td><strong>12</strong></td><td>6/4/2 (GP+E)</td><td>수정 지역 있는 섬 공격 시 <strong>힘 +2 (14)</strong></td></tr>
+                <tr><td><strong>Onygauros</strong></td><td><strong>13</strong></td><td>4/3/2 (GP+CP)</td><td>전원 버림 더미 무작위 1장 제거 또는 사전 <strong>-5 GP</strong></td></tr>
+                <tr><td><strong>Obsidusa</strong></td><td><strong>14</strong></td><td>7/5/3 GP+카드†</td><td>미퇴치 시 다음 섬으로 <strong>이동 안 함</strong></td></tr>
+                <tr><td><strong>Caerulas</strong></td><td><strong>15</strong></td><td>5/4/3 (GP+XP)</td><td>미퇴치 시 시계 방향 이동 후 <strong>즉시 재공격</strong>(2차 후 정지)</td></tr>
+                <tr><td><strong>Kodror</strong></td><td><strong>16</strong></td><td>16/12/8 GP</td><td>이동 시 <strong>섬 자체 위치 교체</strong>. 퇴치 시 시대 끝 영구 제거</td></tr>
+              </tbody>
+            </table>
+            <div class="tip-strip">
+              *Utcoro 조우: <strong>0 XP·섬 무관</strong> 즉시 실행 | †Obsidusa 카드: 현재 시대 덱 맨 위.
+            </div>
+          </div>
+        </div>
+
+        <!-- Mysthea: The Fall 협력 확장 퀵 요약 -->
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>🌋 확장: Mysthea: The Fall (2~5인 / 1인 협력)</h2>
+            <span class="sec-tag">Mysthea + Icaion 합본</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>승리:</strong> 거신(Colossus) 기반 <strong>원시 파편 5개</strong>를 모두 조사하고 직후 <strong>전원 1+ 보유</strong>.</li>
+              <li><strong>패배 (택1):</strong> ① 도시 방어력(99 시작) <code>≤0</code> ② 도시 칸 5곳 적 포위 ③ 부유섬 중 적 0기 발생 <em>(몬스터 제외)</em> ④ 한 색 기계 9기 전멸.</li>
+              <li><strong>낮 페이즈 (일반 최대 3 + 무료 각 1):</strong> 이동(첫 행동 2칸)·수집(최대 6쾀)·도시 보관(최대 5)·적 공격(시대 I→II→III 카드 공개, 우선: 골렘2&gt;군대1&gt;기생충1, 남는 힘→<strong>섬멸 보너스</strong>)·몬스터 공격·거신 조사(파편 값×인접 2색 쌍) / 무료: 기계 활성(수확기 쾀+1·청소기 요새·정제기 적 1 처치)·유물 사용(타인 턴 가능, 턴당 총 1회). <em>(동일 쾀 2 또는 기생충 1 = 야생 쾀 1)</em></li>
+              <li><strong>밤 페이즈 (이벤트 1장):</strong> 지역 1차(내부 돌격+거신 인접 2섬)·2차(일치 모든 섬 방출; 부족 시 -5 DP) / 폭풍(몬스터 출현+내부 5곳 도시 포위+유물 충전) / 거신(인접 기생충 2+도시 피해=기생충×2+몬스터 힘+거신 이동). 한 지역 적 ≥3 시 <strong>적 공격</strong>(수확기→청소기→정제기→도시 -5 DP). 5번째 지역 유형 공개 시 이벤트·파편 리셋!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!matches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function jump(n) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (n + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const t = (q || '').trim();
+        if (!t) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, t)); });
+        if (matches.length) jump(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); jump(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => jump(idx - 1));
+      nextBtn.addEventListener('click', () => jump(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

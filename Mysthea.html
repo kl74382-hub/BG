@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>미스테아 (Mysthea) – 웹 매뉴얼 &amp; 카드·조우·확장 통합 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f1f5f9;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #c4b5fd;
+      border-color: #5b21b6;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #5b21b6;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #4c1d95;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #4c1d95;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-mysthea {
+      background: #f5f3ff;
+      color: #4c1d95;
+      border: 1px solid #c4b5fd;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #5b21b6;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(91, 33, 182, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #4c1d95;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #f5f3ff;
+      border-color: #5b21b6;
+      color: #4c1d95;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f8fafc;
+      color: #1e1b4b;
+      border-color: #818cf8;
+    }
+    .tab-btn.active {
+      background: #1e1b4b;
+      color: #fef08a;
+      border-color: #1e1b4b;
+      box-shadow: 0 2px 8px rgba(30, 27, 75, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #7c3aed;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #1e1b4b;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #1e1b4b;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.purple {
+      background: #f5f3ff;
+      color: #4c1d95;
+      border-color: #c4b5fd;
+    }
+    .pill.indigo {
+      background: #eef2ff;
+      color: #312e81;
+      border-color: #c7d2fe;
+    }
+    .pill.gold {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+    .pill.emerald {
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #a7f3d0;
+    }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #f5f3ff;
+      border-color: #5b21b6;
+      color: #4c1d95;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1e1b4b;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #5b21b6;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #312e81;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #4c1d95 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 110px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #e0e7ff; }
+    .flow-sep { color: #c4b5fd; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #eef2ff;
+      color: #1e1b4b;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-red td { background: #fef2f2 !important; }
+    .row-yellow td { background: #fffbeb !important; }
+    .row-green td { background: #f0fdf4 !important; }
+    .row-blue td { background: #eff6ff !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-left: 4px solid #4338ca;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #1e1b4b;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-red { color: #b91c1c; font-weight: 800; }
+    .c-yellow { color: #92400e; font-weight: 800; }
+    .c-green { color: #166534; font-weight: 800; }
+    .c-blue { color: #1d4ed8; font-weight: 800; }
+    .c-purple { color: #5b21b6; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-red { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-yellow { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-green { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .bt-blue { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .bt-purple { background: #f3e8ff; color: #5b21b6; border: 1px solid #d8b4fe; }
+    .bt-fix { background: #fef2f2; color: #b91c1c; border: 1px solid #f87171; font-size: 10px; }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #1e1b4b;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 필터 바 & 시대별 블록 (어두운 헤더 고대비 명시) */
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 12.2px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover {
+      background: #f5f3ff;
+      color: #4c1d95;
+      border-color: #a78bfa;
+    }
+    .filter-btn.active {
+      background: #1e1b4b;
+      color: #fef08a;
+      border-color: #1e1b4b;
+    }
+
+    .era-block {
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      background: #ffffff;
+    }
+    .era-header {
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: #ffffff;
+    }
+    .era-header.era0 { background: linear-gradient(135deg, #1e293b 0%, #334155 100%); }
+    .era-header.era1 { background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%); }
+    .era-header.era2 { background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%); }
+    .era-header.era3 { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
+    .era-header.enc  { background: linear-gradient(135deg, #064e3b 0%, #047857 100%); }
+    .era-header .era-title {
+      font-size: 15.5px;
+      font-weight: 900;
+      margin: 0;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .era-header .era-meta {
+      font-size: 11.8px;
+      font-weight: 700;
+      color: #f8fafc;
+      background: rgba(15, 23, 42, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .era-body {
+      padding: 12px 14px;
+    }
+
+    /* 확장 배너 (어두운 배경 고대비) */
+    .tf-banner {
+      background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 55%, #7f1d1d 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .tf-banner .tf-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .tf-banner .tf-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #e0e7ff;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #4c1d95;
+      color: #ffffff;
+      outline: 2px solid #1e1b4b;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #5b21b6;
+      box-shadow: 0 0 0 2px rgba(91, 33, 182, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #4c1d95;
+      color: #ffffff;
+      border: 1px solid #3b0764;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: #3b0764; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #f1f5f9; color: #0f172a; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #5b21b6;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #1e1b4b; }
+    .btn-delete-note {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #334155;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 16px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .flow-bar { flex-direction: column; align-items: stretch; }
+      .flow-sep { display: none; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, .filter-bar, #tab-notes { display: none !important; }
+      .card {
+        max-width: 100%;
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+      }
+      .flow-bar, .era-header, .tf-banner, .rule-table th, .row-red td, .row-yellow td,
+      .row-green td, .row-blue td, .info-box, .warn-box, .tip-box, .badge-type, .pill {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Mysthea_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-mysthea">🔮 Mysthea</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·카드·조우·몬스터 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-champions">
+      <span>⚔️ 챔피언 · 조율 · 몬스터</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-cards">
+      <span>🃏 커맨드(80) &amp; 조우(30)</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-thefall">
+      <span>🌋 확장: The Fall (협력)</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">🔮 미스테아 (Mysthea) — 통합 웹 매뉴얼 &amp; 도감</h1>
+      <p class="game-hero-subtitle">수정(Qoam)의 힘으로 떠다니는 5개의 부유섬을 재배치하고, 챔피언·군대·골렘·요새로 지역을 지배하며 거대 몬스터에 맞서는 3시대 하이판타지 구역 지배 &amp; 핸드 관리 전략 게임 (<em>Mysthea: The Fall</em> 협력 확장 완전 수록)</p>
+      <div class="meta-pills">
+        <span class="pill purple">👥 2~5인 (2인 신기루 규칙)</span>
+        <span class="pill indigo">⏱️ 90~120분</span>
+        <span class="pill gold">🗺️ 구역 지배 · 핸드 관리 · 섬 이동</span>
+        <span class="pill emerald">🎨 Martino Chiacchiera &amp; Marta Ciaccasassi</span>
+        <span class="pill">📘 공식 영문 룰북 v1 · The Fall 2020 기준</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">빠른 목차 바로가기 (다른 탭 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-setup" class="chip-link">1. 세팅 &amp; 2인 신기루</a>
+        <a href="#sec-era-flow" class="chip-link">2. 3시대 &amp; 페이즈 1/2</a>
+        <a href="#sec-standard" class="chip-link">3. 일반 액션 (행동·개발·명상)</a>
+        <a href="#sec-special" class="chip-link">4. 특별 액션 &amp; 전투</a>
+        <a href="#sec-units" class="chip-link">5. 유닛 &amp; 상처 챔피언</a>
+        <a href="#sec-era-end" class="chip-link">6. 페이즈 3 &amp; 승리</a>
+        <a href="#sec-audit" class="chip-link">7. 오역·에이드 대조표</a>
+        <a href="#sec-champions" class="chip-link">🦸 챔피언 7종</a>
+        <a href="#sec-attunements" class="chip-link">✨ 조율 5종</a>
+        <a href="#sec-monsters" class="chip-link">👹 몬스터 7종</a>
+        <a href="#sec-cards" class="chip-link">🃏 커맨드 카드 80종</a>
+        <a href="#sec-encounters" class="chip-link">🧭 조우 30종</a>
+        <a href="#sec-thefall" class="chip-link">🌋 The Fall 협력 확장</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content">
+
+      <div class="flow-bar">
+        <div class="flow-node"><strong>페이즈 1: 시대의 시작</strong><span>9단계 세팅 · 몬스터 출현 · 에너지 수급</span></div>
+        <div class="flow-sep">→</div>
+        <div class="flow-node"><strong>페이즈 2: 시대의 흐름</strong><span>이벤트 1장 → 차례 (일반 1 + 특별 1)</span></div>
+        <div class="flow-sep">→</div>
+        <div class="flow-node"><strong>페이즈 3: 시대의 끝</strong><span>5번째 지역카드→막턴→경로 1번부터 해결</span></div>
+      </div>
+
+      <!-- 섹션 1: 게임 준비 -->
+      <h2 id="sec-setup" class="section-header">1. 게임 준비 (Setup) &amp; 2인 신기루 규칙</h2>
+      <ol>
+        <li><strong>보드 &amp; 부유섬 5개:</strong> 게임 보드와 이벤트 보드를 중앙에 놓고, 부유섬 5개를 <strong>아이콘 면이 위로</strong> 오도록 5칸에 무작위 배치합니다. <em>(각 섬 3지역, 총 15지역 = 5유형 × 3곳)</em></li>
+        <li><strong>몬스터 3종:</strong> 몬스터 카드 7장을 섞어 무작위 <strong>3장</strong>을 이벤트 보드(1·2·3시대 칸)에 앞면 배치하고 해당 미니어처를 올립니다. 남은 4종은 박스로 되돌립니다.</li>
+        <li><strong>이벤트 덱 &amp; 조우 덱:</strong> 지역 카드 5장 + 폭풍 카드 1장(총 6장)을 섞어 <strong>앞면으로</strong> 이벤트 덱 칸에 놓습니다. 조우 카드 30장도 섞어 <strong>앞면으로</strong> 조우 덱 칸에 놓습니다.</li>
+        <li><strong>조율 카드 5장:</strong> 모두 <strong>낮(Day)</strong> 면, 모두 <strong>밤(Night)</strong> 면, 또는 혼합 중 합의하여 보드의 5칸에 배치합니다. <strong>게임 중 앞뒷면을 바꿀 수 없습니다.</strong></li>
+        <li><strong>시대 덱 (I / II / III):</strong> 커맨드 카드를 시대별로 분류(각 20장)해 각각 섞어 이벤트 보드의 시대 덱 3칸에 뒷면으로 놓습니다.</li>
+        <li><strong>시작 커맨드 카드 (시대 ✦) &amp; 챔피언:</strong> 시대 ✦ 카드 20장을 4색(빨강/노랑/초록/파랑 각 5장)으로 나누어 섞고, 각 플레이어에게 <strong>색별 1장씩 총 4장</strong>을 비공개 배부합니다. 챔피언 7장 중 1장씩 앞면 배부합니다. <em>(초회 플레이 시 몬스터 고유 행동 생략 권장; 챔피언 능력 사용 여부도 합의)</em></li>
+        <li><strong>개인 보드 &amp; 자원/유닛:</strong>
+          <ul>
+            <li><strong>에너지 토큰 `0` · 경험치 토큰 `0`</strong> <em>(하한 `0`, 상한 `12` — 초과분 소멸)</em></li>
+            <li><strong>영광 토큰 `1`</strong> <em>(하한 `1` — 1 미만으로 떨어지지 않음! 100점 돌파 시 +100/+200 마커 사용)</em></li>
+            <li><strong>개인 보드 건설 구역(길드 배너):</strong> 챔피언 <code>1</code>, 군대 <code>2</code>, 골렘 <code>1</code></li>
+            <li><strong>보드 옆 공급처(미건설):</strong> 군대 <code>6</code>, 골렘 <code>3</code>, 요새 <code>4</code> / 챔피언 카드 위에 조우 토큰 <code>1</code></li>
+          </ul>
+        </li>
+        <li><strong>아티팩트 배정 &amp; 턴 순서:</strong> 인원수만큼 아티팩트(<code>I</code>~<code>V</code>)를 섞어 <strong>충전(밝은 면)</strong>으로 배부합니다. 로마 숫자가 곧 턴 순서(<code>I → V</code>)이자 시대 시작 에너지입니다.</li>
+        <li><strong>초기 배치 (역턴 순서):</strong> 마지막 순번 플레이어부터 역순으로 ① <strong>다른 챔피언이 없는 섬</strong>의 3지역 중 한 곳에 자신의 챔피언 배치, ② <strong>다른 섬</strong>의 지정 칸에 자신의 조우 토큰 배치(여러 플레이어 중복 가능).</li>
+      </ol>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th>아티팩트 (턴 순서)</th><th>I (1st)</th><th>II (2nd)</th><th>III (3rd)</th><th>IV (4th)</th><th>V (5th)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>페이즈 1 시작 시 획득 에너지</strong></td><td><strong>+3</strong></td><td><strong>+4</strong></td><td><strong>+5</strong></td><td><strong>+6</strong></td><td><strong>+7</strong></td></tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>👥 2인 전용: 신기루 토큰 (Mirage Tokens)</h4>
+          <ul>
+            <li>부유섬 배치 직후 5개 섬에 신기루 토큰을 <strong>1개씩</strong> 올리되, 5개가 <strong>서로 다른 5종류 지역</strong>(숲·강·안개·수정·산)에 놓이게 합니다.</li>
+            <li>신기루 토큰이 있는 지역에는 챔피언을 배치할 수 없으며, 게임 내내 유닛 <strong>이동·배치가 영구 금지</strong>됩니다.</li>
+            <li>양 플레이어가 챔피언 배치를 마치면, <strong>챔피언이 없는 3개 섬의 신기루 토큰을 제거</strong>합니다(2개만 게임 끝까지 잔류).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🎯 변형 세팅: 전문가 드래프트 모드</h4>
+          <ul>
+            <li>기본 6번(시작 카드·챔피언 무작위 배부)을 건너뛰고 아티팩트 배정 후 진행합니다.</li>
+            <li>챔피언 1장 + 4색 시작 카드 각 1장(총 5장)을 테이블에 앞면 공개합니다.</li>
+            <li>턴 순서대로 1장씩 드래프트하며, 가져간 자리는 즉시 같은 종류 카드로 보충합니다. 전원이 <strong>챔피언 1 + 4색 각 1장</strong>을 채울 때까지 반복합니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 섹션 2: 3시대 구조 & 페이즈 1/2 -->
+      <h2 id="sec-era-flow" class="section-header">2. 3시대 구조 &amp; 페이즈 1 (시대의 시작) · 페이즈 2 (시대의 흐름)</h2>
+      <p>게임은 총 <strong>3시대(Era I, II, III)</strong>로 진행되며, 각 시대는 <strong>페이즈 1 → 페이즈 2 → 페이즈 3</strong>의 3단계를 거칩니다.</p>
+
+      <h3>🌅 페이즈 1: 시대의 시작 (9단계)</h3>
+      <div class="tip-box">
+        <strong>⏱️ Telron 능력 발동 시점:</strong> Telron의 <code>에너지 +4</code> 능력은 페이즈 1의 맨 처음(<strong>5단계 챔피언 회복보다 먼저</strong>) 상처 입지 않은 상태일 때 발동합니다!
+      </div>
+      <ol>
+        <li><strong>현재 시대 덱 배치:</strong> 현재 시대 커맨드 덱을 개발 구역 맨 왼쪽에 뒷면으로 놓습니다. <em>(2·3시대: 이전 시대 개발 구역에 남은 카드는 모두 박스로 제거)</em></li>
+        <li><strong>개발 카드 공개:</strong> 현재 시대 덱 맨 위 <strong>3장</strong>을 앞면으로 개발 구역에 차례대로 펼칩니다.</li>
+        <li><em>(2·3시대 전용)</em> <strong>조율 카드 반환:</strong> 이전 시대에 획득했던 조율 카드를 <strong>앞뒷면이 바뀌지 않게</strong> 게임 보드 제자리로 되돌립니다.</li>
+        <li><strong>몬스터 출현 &amp; 이벤트 덱 섞기:</strong> 현재 시대 몬스터 미니어처를 <strong>몬스터 카드 좌상단의 섬 아이콘</strong>과 일치하는 섬에 배치합니다. 해당 몬스터 카드를 이벤트 덱과 합쳐 섞은 뒤 <strong>앞면(맨 아래 카드가 위로 보이게)</strong>으로 놓습니다. <em>(1시대 7장 / 2시대 8장 / 3시대 9장 — Kodror 영구 제거 시 예외)</em></li>
+        <li><em>(2·3시대 전용)</em> <strong>챔피언 회복:</strong> 상처 입어 옆으로 누워 있던 모든 챔피언 카드를 수직으로 세워 회복합니다.</li>
+        <li><em>(2·3시대 전용)</em> <strong>요새 전원 회수:</strong> 부유섬에 배치된 모든 요새를 제거하여 각자 개인 보드 옆 공급처로 되돌립니다.</li>
+        <li><em>(2·3시대 전용)</em> <strong>버림 더미 손패 회수:</strong> 버림 더미의 모든 카드를 손으로 되돌립니다. <em>(게임에서 제거된 카드는 복귀 불가; 보드 위 악세서리/업그레이드는 유지)</em></li>
+        <li><em>(2·3시대 전용)</em> <strong>새 턴 순서 결정:</strong> 영광 포인트가 가장 높은 플레이어부터 아티팩트 <code>I → V</code>를 순서대로 받습니다. <strong>동점 시 이전 시대 아티팩트 숫자가 낮은 플레이어 우선.</strong></li>
+        <li><strong>아티팩트 충전 &amp; 에너지 획득:</strong> 모든 아티팩트를 <strong>충전(밝은 면)</strong>으로 뒤집고, 각자 아티팩트에 표시된 에너지 값(<code>I=3, II=4, III=5, IV=6, V=7</code>)만큼 에너지를 얻습니다.</li>
+      </ol>
+
+      <h3>🌀 페이즈 2: 시대의 흐름 (라운드 &amp; 이벤트 경로)</h3>
+      <ul>
+        <li><strong>라운드 시작 (이벤트 공개):</strong> 선 플레이어(<code>I</code>)가 앞면 상태인 이벤트 덱 맨 위 카드를 <strong>이벤트 경로(3×3, 9칸)</strong>의 첫 빈 칸에 순서대로 놓습니다. 효과는 지금이 아니라 <strong>페이즈 3</strong>에 해결됩니다.</li>
+        <li><strong>⚡ 6번째 칸 전원 재충전:</strong> 이벤트 경로의 <strong>6번째 칸</strong>에 카드가 놓이는 즉시, <strong>모든 플레이어는 자신의 아티팩트를 재충전(밝은 면)</strong>할 수 있습니다.</li>
+        <li><strong>🛑 시대 종료 트리거:</strong> <strong>5번째 지역 카드</strong>가 이벤트 경로에 놓이면, 이벤트 덱에 남은 카드 수와 무관하게 <strong>모든 플레이어가 마지막 차례를 1번씩</strong> 마친 뒤 즉시 페이즈 3으로 진입합니다.</li>
+        <li><strong>자기 차례 구성:</strong> 아티팩트 순서(<code>I → V</code>)대로 <strong>일반 액션 1회(필수)</strong>와 <strong>특별 액션 최대 1회(선택, 일반 액션 전 또는 후)</strong>를 수행합니다.</li>
+      </ul>
+
+      <!-- 섹션 3: 일반 액션 3종 -->
+      <h2 id="sec-standard" class="section-header">3. 일반 액션 3종 (차례당 필수 1회)</h2>
+
+      <h3>① 행동 (Act)</h3>
+      <p>손에서 커맨드 카드 1장을 버림 더미에 내려놓고, 아래 <strong>선택 A(커맨드 포인트)</strong>와 <strong>선택 B(카드 효과/배치)</strong> 중 <strong>하나만 하거나 둘 다</strong>를 <strong>원하는 순서</strong>로 수행할 수 있습니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:130px;">명령 (CP 소비)</th><th style="width:110px;">CP 비용</th><th>정확한 규칙 (미사용 CP 소멸 · 동일 명령 반복 가능)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>에너지 획득</strong></td><td><code>1 CP</code></td><td>에너지 포인트 <strong>+1</strong> <em>(상한 12)</em></td></tr>
+          <tr><td><strong>유닛 건설 (Construct)</strong></td><td>군대 <code>1 CP</code><br>골렘 <code>2 CP</code></td><td>보드 옆 공급처의 유닛을 개인 보드의 <strong>건설된 유닛 구역(길드 배너)</strong>으로 이동.</td></tr>
+          <tr><td><strong>유닛 배치 (Deploy)</strong></td><td>군대 <code>1 CP</code><br>골렘 <code>2 CP</code></td><td>보드 건설 구역의 유닛을 <strong>자신의 챔피언이 있는 지역</strong>에 배치.<br><em>※ 요새는 일반 CP로 건설·배치 불가 (산 명상 또는 카드 효과로만 공급처에서 직접 배치)</em></td></tr>
+          <tr><td><strong>이동 (Travel)</strong></td><td><code>1 CP</code> / 회</td><td>유닛 1기를 <strong>같은 섬의 다른 지역</strong> 또는 <strong>인접한 섬의 같은 유형 지역</strong>으로 이동.<br>• <strong>챔피언:</strong> 한 턴에 여러 번 이동 가능 · <strong>군대/골렘:</strong> 각 턴당 1회만 이동 · <strong>요새:</strong> 이동 불가</td></tr>
+        </tbody>
+      </table>
+
+      <p><strong>선택 B — 카드 효과 실행 또는 보드 배치:</strong> <strong>카드에 표기된 커맨드 포인트와 동일한 수치의 에너지 포인트</strong>를 지불합니다.</p>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:135px;">카드 색 / 유형</th><th style="width:165px;">행동(Act) 시 처리</th><th>전투 반응 효과 (비밀 선택 · X = 카드 CP)</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-red">
+            <td><span class="badge-type bt-red">빨강 · 전술 (Tactic)</span></td>
+            <td>즉시 효과 실행 후 버림 더미 유지</td>
+            <td><strong>공격 (Attack):</strong> 전투 종료 시까지 해당 지역 총 힘 <strong>+X</strong></td>
+          </tr>
+          <tr class="row-yellow">
+            <td><span class="badge-type bt-yellow">노랑 · 목표 (Objective)</span></td>
+            <td>즉시 영광/보상 획득 후 버림 더미 유지</td>
+            <td><strong>후퇴 (Retreat):</strong> 전투 지역 내 내 유닛들에 <strong>X회 이동(Travel)</strong> 부여</td>
+          </tr>
+          <tr class="row-green">
+            <td><span class="badge-type bt-green">초록 · 악세서리 (Accessory)</span></td>
+            <td>개인 보드 <strong>악세서리 슬롯</strong>에 배치 <em>(최대 3장, 기존 카드 언제든 교체 버리기 가능)</em></td>
+            <td><strong>희생 (Sacrifice):</strong> <strong>X + (전투 지역 내 내 유닛 수)</strong> 에너지 획득</td>
+          </tr>
+          <tr class="row-blue">
+            <td><span class="badge-type bt-blue">파랑 · 업그레이드 (Upgrade)</span></td>
+            <td>개인 보드 <strong>업그레이드 슬롯</strong>에 배치 <em>(최대 5장: 챔피언/군대/골렘/요새/카드 각 1장, 교체 가능)</em></td>
+            <td><strong>방어 (Defence):</strong> <strong>X + (전투 지역 내 내 유닛 수)</strong> 영광 획득</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>② 개발 (Develop) <em>— 최소 에너지 1 이상 필요</em></h3>
+      <ol>
+        <li><strong>시장 갱신 (택 1):</strong> 현재 시대 덱 맨 위 카드 1장을 <strong>4번째 카드</strong>로 추가 공개 <strong>또는</strong> 공개된 3장을 원하는 순서로 시대 덱 맨 아래에 넣고 <strong>새 카드 3장</strong> 공개.</li>
+        <li><strong>카드 구매 (최소 1장 필수):</strong> 에너지를 지불해 공개 카드를 손으로 가져옵니다 — <code>1 에너지 = 1장</code> / <code>3 에너지 = 2장</code> / <code>5 에너지 = 3장</code>.</li>
+        <li><strong>보충:</strong> 개발 구역이 <strong>3장</strong>이 되도록 시대 덱에서 보충합니다. <em>(덱이 비었으면 남은 공개 카드만 구매 가능)</em></li>
+      </ol>
+
+      <h3>③ 명상 (Meditate)</h3>
+      <p><strong>에너지 +3</strong>을 얻고, 부유섬 위에서 <strong>내 유닛이 1기 이상 있는 모든 지역</strong>마다 아래 보너스를 원하는 순서대로 획득합니다. <em>(주의: 명상은 버림 더미를 회수하지 않습니다!)</em></p>
+      <table class="rule-table">
+        <thead>
+          <tr><th>🌲 숲 (Forest)</th><th>🌊 강 (River)</th><th>🌫️ 안개의 땅 (Land of Myst)</th><th>⛰️ 산 (Mountain)</th><th>💎 수정 지역 (Crystal Field)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>에너지 <strong>+1</strong></td>
+            <td>영광 <strong>+2</strong></td>
+            <td>경험치 <strong>+1</strong></td>
+            <td>공급처에서 <strong>요새 1개 배치</strong><br><em>(산이 아니어도 내 유닛이 있는 <strong>아무 지역</strong> 가능)</em></td>
+            <td><strong>건설/배치 전용 CP +1</strong><br><em>(서로 다른 수정 지역 2곳 CP를 합쳐 골렘 건설/배치 가능)</em></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 섹션 4: 특별 액션 4종 & 전투 -->
+      <h2 id="sec-special" class="section-header">4. 특별 액션 4종 &amp; 전투 해결 절차</h2>
+      <p>자신의 차례에 <strong>일반 액션의 전 또는 후</strong>에 아래 4종 중 최대 <strong>1회</strong>만 수행할 수 있습니다.</p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>1) 악세서리 활성화 (Activate an Accessory)</h4>
+          <p>개인 보드에 배치된 초록 악세서리 카드 1장의 효과를 실행합니다. 각 악세서리 카드는 <strong>턴당 1회</strong>만 발동할 수 있습니다.</p>
+        </div>
+        <div class="mini-card">
+          <h4>3) 섬 이동 &amp; 조율 실행 (Move an Island)</h4>
+          <ol>
+            <li>충전된 아티팩트를 <strong>방전(어두운 면)</strong>으로 뒤집습니다.</li>
+            <li>내 챔피언이 있는 섬을 게임 보드 <strong>중앙</strong>으로 옮깁니다.</li>
+            <li><em>(선택, 시대당 최대 1회)</em> 이동한 섬의 문양과 일치하는 <strong>조율 카드</strong>가 보드에 남아있다면 가져와 즉시 영광 포인트를 얻습니다. <em>(화산 밤 면은 시대 끝 득점)</em></li>
+            <li>중앙의 섬을 <strong>다른 섬의 자리</strong>로 옮기고, 기존 섬들을 빈 자리 방향으로 밀어 5섬 원형을 완성합니다.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h3>2) 전투 시작 (Start a Battle) — 7단계 상세 절차</h3>
+      <ol>
+        <li><strong>아티팩트 방전 &amp; 지역 선택:</strong> 충전된 아티팩트를 <strong>방전</strong>하고, 내 유닛과 상대 유닛이 함께 있는 지역 1곳을 지정합니다. <em>(전술 카드 C004/C043/C065 및 일부 조우로 시작하는 전투는 아티팩트를 방전하지 않음)</em></li>
+        <li><strong>비밀 반응 선택:</strong> 해당 지역에 유닛이 1기 이상 있는 <strong>모든 플레이어</strong>는 손에서 커맨드 카드 1장을 선택해 손으로 덮거나(내지 않으려면 빈손을 덮어 블러핑) 동시에 공개합니다.</li>
+        <li><strong>반응 해결 (턴 순서):</strong> 공개된 카드의 원래 효과·CP는 무시하고, <strong>카드 색상별 전투 반응</strong>(빨강 공격 / 노랑 후퇴 / 초록 희생 / 파랑 방어)을 턴 순서대로 해결한 뒤 모든 반응 카드를 각자 버림 더미로 보냅니다.</li>
+        <li><strong>최종 힘 계산:</strong> 지역에 남은 각 플레이어는 <code>유닛 기본 힘 + 빨강 반응(+X) + 업그레이드 카드 + 전투 개시 전술 보너스 + 챔피언 능력</code>을 합산합니다.</li>
+        <li><strong>피해 할당 (턴 순서):</strong> 지역 내 <strong>최고 힘</strong>과 자신의 힘 <strong>차이만큼</strong> 자신의 유닛을 골라 제거합니다.
+          <ul>
+            <li>제거된 군대/골렘은 개인 보드 <strong>건설 구역</strong>으로(요새는 공급처로) 돌아갑니다.</li>
+            <li>남은 유닛 수보다 많은 피해가 할당되면 <strong>초과 피해는 무시</strong>합니다.</li>
+            <li>챔피언을 피해 대상으로 선택하면 제거 대신 <strong>상처 입은 챔피언</strong>이 됩니다.</li>
+          </ul>
+        </li>
+        <li><strong>영광 포인트 보상:</strong> <strong>가장 힘이 높은 플레이어(동점자 전원!)</strong>는 <strong>제거된 적 유닛 + 상처 입힌 적 챔피언 + 3단계에서 후퇴한 적 유닛</strong> 1기당 <strong>2 영광 포인트</strong>를 받습니다.</li>
+      </ol>
+
+      <h3>4) 조우 (Face an Encounter)</h3>
+      <p>내 챔피언이 <strong>자신의 조우 토큰과 같은 섬</strong>에 있을 때 수행합니다. 게임당 최대 <strong>6회</strong>까지 가능하며 누적 횟수만큼 경험치를 지불합니다.</p>
+      <table class="rule-table">
+        <thead>
+          <tr><th>조우 횟수</th><th>1회차</th><th>2회차</th><th>3회차</th><th>4회차</th><th>5회차</th><th>6회차 (최대)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>필요 경험치 (XP)</strong></td><td><strong>1 XP</strong></td><td><strong>2 XP</strong></td><td><strong>3 XP</strong></td><td><strong>4 XP</strong></td><td><strong>5 XP</strong></td><td><strong>6 XP</strong></td></tr>
+        </tbody>
+      </table>
+      <ol>
+        <li>필요 XP를 지불하고 앞면 조우 덱 맨 위 카드를 가져와 앞면의 <strong>영광 포인트(6~8 GP)를 즉시 획득</strong>합니다.</li>
+        <li>앞면 그림과 하단의 <strong>아이콘 2개 중 하나</strong>를 선언합니다: 👢<strong>신발</strong>(이동·탐험) / 🧰<strong>보물상자</strong>(수집·유지) / 💬<strong>대화</strong>(이야기·이해) / 🪓<strong>도끼</strong>(전투·공격).</li>
+        <li>카드를 뒤집어 선택한 아이콘의 보상을 전부·일부·미사용 중 원하는 대로 즉시 해결합니다(남은 효과 소멸).</li>
+        <li>표시된 숫자만큼 자신의 <strong>조우 토큰을 시계 방향으로 이동</strong>시키고, 사용한 조우 카드를 챔피언 카드 밑에 꽂아 횟수를 기록합니다.</li>
+      </ol>
+      <div class="info-box">
+        <strong>💡 변형 규칙 — 예지 (Premonition):</strong> 무작위성을 줄이고 싶다면 게임 시작 시 전원 합의하에 조우 카드를 <strong>먼저 뒤집어 보상을 확인한 뒤</strong> 원하는 쪽을 선택할 수 있습니다.
+      </div>
+
+      <!-- 섹션 5: 유닛 & 상처 챔피언 -->
+      <h2 id="sec-units" class="section-header">5. 유닛 4종 · 상처 입은 챔피언 · 지역 컨트롤</h2>
+      <table class="rule-table">
+        <thead>
+          <tr><th>유닛</th><th>보유량</th><th>초기 위치</th><th>건설 / 배치 CP</th><th>기본 힘</th><th>이동 &amp; 제거 규칙</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>챔피언 (Champion)</strong></td><td>1기</td><td>세팅 시 섬 배치</td><td>—</td><td><strong>3</strong><br><em>(상처 시 1)</em></td>
+            <td><code>1 CP</code> · <strong>턴당 여러 번</strong> 이동. 절대 제거되지 않고 <strong>상처</strong> 입음.</td>
+          </tr>
+          <tr>
+            <td><strong>군대 (Troop)</strong></td><td>8기</td><td>건설 2 / 공급 6</td><td><code>1 CP</code> / <code>1 CP</code></td><td><strong>1</strong></td>
+            <td><code>1 CP</code> · 턴당 1회 이동. 제거 시 보드 건설 구역으로 복귀.</td>
+          </tr>
+          <tr>
+            <td><strong>골렘 (Golem)</strong></td><td>4기</td><td>건설 1 / 공급 3</td><td><code>2 CP</code> / <code>2 CP</code></td><td><strong>2</strong></td>
+            <td><code>1 CP</code> · 턴당 1회 이동. 제거 시 보드 건설 구역으로 복귀.</td>
+          </tr>
+          <tr>
+            <td><strong>요새 (Fortification)</strong></td><td>4개</td><td>공급처 4</td><td>CP 불가 <em>(산 명상·카드만)</em></td><td><strong>2</strong></td>
+            <td><strong>이동 불가.</strong> 공급처에서 직접 배치. <strong>2·3시대 페이즈 1에 전원 공급처 회수.</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>상처 입은 챔피언 (Wounded Champion):</strong> 미니어처는 지역에 남고 챔피언 카드를 <strong>옆으로 눕힙니다</strong>. 힘이 <code>3 → 1</code>로 감소하고 <strong>특수 능력을 사용할 수 없습니다</strong>. 이미 상처 입은 챔피언은 추가 상처·페널티를 받지 않으며, 보드의 <strong>챔피언 업그레이드 카드는 정상 작동</strong>합니다. 다음 시대 페이즈 1(5단계)에 자동 회복됩니다.</li>
+        <li><strong>동반 이동 (Carrying Units):</strong> 기본 규칙에는 없으며, 파랑 업그레이드 카드 <code>C038</code>(챔피언 동반), <code>C059</code>(군대 동반), <code>C077</code>(골렘 동반) 배치 시에만 이번 턴 미이동 유닛 1기를 함께 이동시킬 수 있습니다. <em>(순간이동 전술/악세서리 C001/C022/C032/C042에서는 동반 불가)</em></li>
+        <li><strong>지역 컨트롤 (Region Control):</strong> 해당 지역 내 유닛과 업그레이드 카드의 <strong>총 힘 합계가 가장 높은 플레이어</strong>가 컨트롤합니다. <strong>동점 시 아티팩트 숫자가 낮은 플레이어</strong>가 컨트롤합니다.</li>
+      </ul>
+
+      <!-- 섹션 6: 페이즈 3 & 최종 승리 -->
+      <h2 id="sec-era-end" class="section-header">6. 페이즈 3 (시대의 끝) &amp; 최종 승리</h2>
+      <p>이벤트 경로의 <strong>1번 칸(2 GP)</strong>부터 놓여 있는 모든 이벤트 카드를 오름차순으로 하나씩 해결합니다.</p>
+      <ul>
+        <li><strong>🗺️ 지역 카드:</strong> 보드 위 해당 유형의 3개 지역을 각각 확인하여, 각 지역의 컨트롤러가 경로 상단에 표시된 영광 포인트를 획득합니다.</li>
+        <li><strong>⛈️ 폭풍 카드:</strong> 경로 상단의 영광 포인트는 무시합니다. 대신 보드 위 <strong>모든 몬스터가 동시에 시계 방향으로 1섬 이동</strong>합니다.</li>
+        <li><strong>👹 몬스터 카드:</strong> 경로 상단의 영광 포인트는 무시합니다. 해당 몬스터가 위치한 섬의 <strong>모든 플레이어 유닛 힘 총합</strong>(섬의 3지역 전체)과 <strong>몬스터 힘(카드 좌상단)</strong>을 비교합니다:
+          <ul>
+            <li><strong>몬스터 승리 (<code>몬스터 힘 &gt; 플레이어 합산 힘</code>):</strong> 턴 순서대로 그 섬에 유닛이 있는 각 플레이어는 자기 유닛이 있는 <strong>지역 1곳</strong>을 골라 그 지역의 자기 유닛을 전부 제거합니다(보드 건설 구역 복귀; 챔피언은 상처). 영광 보상은 없습니다.</li>
+            <li><strong>플레이어 승리 (<code>몬스터 힘 ≤ 플레이어 합산 힘</code>):</strong> 몬스터 퇴치! 섬에 참여한 플레이어들의 개인 총 힘 순위(동점: <strong>낮은 아티팩트</strong>)에 따라 <strong>1위 골드 / 2위 실버 / 3위 브론즈</strong> 보상을 받습니다. <em>(4·5위는 보상 없음)</em></li>
+            <li><strong>공격 후 이동:</strong> 승패와 무관하게 몬스터는 시계 방향 다음 섬으로 1칸 이동합니다. <em>(단, Obsidusa·Caerulas·Kodror는 고유 행동 우선!)</em></li>
+          </ul>
+        </li>
+        <li><strong>🏆 최종 승리 (3시대 페이즈 3 종료 후):</strong> "시대 종료 시" 효과(CR-2T1, 화산 밤 조율 등)를 모두 처리한 뒤 <strong>가장 많은 영광 포인트</strong>를 보유한 플레이어가 승리합니다. <strong>동점 시 게임 종료 시점 아티팩트 숫자가 가장 낮은 플레이어</strong>가 승리합니다.</li>
+      </ul>
+
+      <!-- 섹션 7: 공식 룰북 vs 팬 에이드·번역본 오역/에라타 대조표 -->
+      <h2 id="sec-audit" class="section-header">7. 공식 룰북 vs 기존 팬 에이드 · 한글 번역본 오역 교정표</h2>
+      <div class="warn-box">
+        <strong>⚠️ 자료 교차 검증 결과:</strong> 기존 커뮤니티 배포본(<code>Mysthea_Player_Aid_v2.pdf</code>, <code>Mysthea_Card_List_KR.txt</code>, <code>Mysthea_rule_KR.docx</code>)에서 플레이에 직접 영향을 주는 중대 오역·오기가 다수 발견되어 본 참조표에서는 <strong>공식 영문 룰북(v1) 원문 기준으로 모두 교정</strong>했습니다.
+      </div>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:170px;">출처 / 항목</th><th style="width:230px;">기존 팬 자료의 오류</th><th>공식 영문 룰북 v1 기준 정확한 규칙</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>카드 C037 (1시대 업그레이드)</strong><br><em>Mysthea_Card_List_KR.txt</em></td>
+            <td>C036 텍스트("요새 배치 시 1 XP")가 잘못 복사·붙여넣기됨</td>
+            <td><strong>"골렘을 배치할 때마다 영광 포인트 3을 얻을 수 있다."</strong></td>
+          </tr>
+          <tr>
+            <td><strong>카드 C014 (시작 악세서리)</strong><br><em>Mysthea_Card_List_KR.txt</em></td>
+            <td>"아티팩트 충전하고 4 GP. 하나만 얻을 수 있다"로 오역</td>
+            <td>원문 <code>and/or</code>: <strong>아티팩트 재충전 및/또는 4 GP 획득 (둘 다 가능!)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>카드 C001 / C041 / C058</strong><br><em>Mysthea_Card_List_KR.txt</em></td>
+            <td>C001 "다른 지역" / C041 "최대·무료" 누락 / C058 "각각의" 누락</td>
+            <td>C001 <strong>아무 지역</strong> / C041 <strong>최대 2장·추가 비용 없이</strong> / C058 골렘 <strong>각각</strong> +1 힘</td>
+          </tr>
+          <tr>
+            <td><strong>아티팩트 재충전 칸</strong><br><em>Mysthea_Player_Aid_v2.pdf</em></td>
+            <td>"5번째 이벤트 시작 시 아티팩트 재충전"으로 오기</td>
+            <td>이벤트 경로 <strong>6번째 칸</strong>에 카드가 놓일 때 전원 재충전 (룰북 p.7)</td>
+          </tr>
+          <tr>
+            <td><strong>페이즈 1 9단계 에너지</strong><br><em>Mysthea_Player_Aid_v2.pdf</em></td>
+            <td>아티팩트 재충전만 표기하고 에너지 획득 누락</td>
+            <td>재충전과 함께 아티팩트 값(<strong>I=3, II=4, III=5, IV=6, V=7</strong>) 에너지 획득 (룰북 p.6)</td>
+          </tr>
+          <tr>
+            <td><strong>전술/목표 카드 색상</strong><br><em>Mysthea_rule_KR.docx</em></td>
+            <td>전술(노랑) / 목표(빨강)으로 색상이 뒤바뀌어 표기</td>
+            <td>공식 색상: <strong>전술 = 빨강(공격)</strong> / <strong>목표 = 노랑(후퇴)</strong> (룰북 p.8, p.10)</td>
+          </tr>
+          <tr>
+            <td><strong>폭풍 카드 몬스터 이동</strong><br><em>Mysthea_Player_Aid_v2.pdf</em></td>
+            <td>"이벤트 덱 추가 순서대로 이동"으로 오기</td>
+            <td>보드 위 모든 몬스터가 <strong>동시에</strong> 시계 방향 1섬 이동 (룰북 p.13)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== TAB 2: 챔피언 · 조율 · 몬스터 ==================== -->
+    <div id="tab-champions" class="tab-content" style="display:none;">
+
+      <h2 id="sec-champions" class="section-header">🦸 챔피언 7종 완전 도감</h2>
+      <div class="info-box">
+        챔피언은 기본 힘 <strong>3</strong>이며 1 CP로 턴당 여러 번 이동할 수 있습니다. 전투·몬스터 공격으로 <strong>상처</strong>를 입으면 카드를 옆으로 눕히고 힘이 <strong>1</strong>로 하락하며 <strong>아래 특수 능력을 일시 상실</strong>합니다(다음 시대 페이즈 1에 회복).
+      </div>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:155px;">챔피언</th><th>특수 능력 (공식 룰북 p.14)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Anuth</strong></td><td>자신이 위치한 지역에서 <strong>전투를 시작</strong>하거나, 자신이 위치한 섬이 <strong>몬스터의 공격</strong>을 받을 때 전투/공격 종료 시까지 힘 <strong>+2</strong>를 얻습니다.</td></tr>
+          <tr><td><strong>Celethe</strong></td><td>자신이 위치한 섬이 몬스터의 공격을 받아 <strong>몬스터를 퇴치</strong>했을 때, 자신이 받는 <strong>보상을 2배</strong>로 받습니다.</td></tr>
+          <tr><td><strong>Sanya</strong></td><td><strong>전투를 시작</strong>하거나 <strong>조우를 실행</strong>할 때, 먼저 현재 시대 덱 맨 위 카드 <strong>1장을 비용 없이</strong> 손으로 가져올지 선택할 수 있습니다.</td></tr>
+          <tr><td><strong>Telron</strong></td><td>각 시대의 <strong>맨 처음(페이즈 1 챔피언 회복 전)</strong>에 상처 입지 않은 상태라면 <strong>에너지 +4</strong>를 얻습니다.</td></tr>
+          <tr><td><strong>Leheir</strong></td><td><strong>전투를 시작</strong>할 때, 제거되거나 후퇴한 유닛(<strong>자신의 유닛 포함</strong>) 및 상처 입은 챔피언 1기당 <strong>추가 영광 포인트 +1</strong>을 얻습니다.</td></tr>
+          <tr><td><strong>Kolbor &amp; Malabor</strong></td><td><strong>섬 이동</strong> 시 이동한 섬의 문양과 관계없이 게임 보드에 <strong>남아있는 조율 카드 중 원하는 1장</strong>을 가져올 수 있습니다.</td></tr>
+          <tr><td><strong>CR-2T1</strong></td><td>각 시대의 <strong>종료 시</strong>, 자신이 컨트롤하고 있는 지역 <strong>2개당 추가 영광 포인트 +3</strong>을 얻습니다.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="sec-attunements" class="section-header">✨ 조율 카드 5종 (낮 면 / 밤 면)</h2>
+      <p>각 플레이어는 <strong>시대당 최대 1장</strong>의 조율 카드만 획득할 수 있습니다(이미 획득했어도 섬 이동 자체는 계속 가능). 조율 카드의 앞뒷면은 게임 시작 시 결정하며 게임 중 변경하지 않습니다.</p>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:155px;">섬 문양 (Anomaly)</th><th>☀️ 낮 면 (Day Side)</th><th>🌙 밤 면 (Night Side)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>수정 · 아치/거석</strong><br><em>(Crystal Arch)</em></td>
+            <td>개인 보드에 배치된 <strong>업그레이드 카드</strong> 1장당 <strong>3 GP</strong></td>
+            <td>개인 보드에 배치된 <strong>악세서리 카드</strong> 1장당 <strong>4 GP</strong></td>
+          </tr>
+          <tr>
+            <td><strong>에너지 · 첨탑</strong><br><em>(Pillar / Spire)</em></td>
+            <td>지금까지 마주한 <strong>조우</strong> 1회당 <strong>4 GP</strong></td>
+            <td>현재 보유 중인 <strong>경험치 포인트(XP)</strong> 1당 <strong>2 GP</strong></td>
+          </tr>
+          <tr>
+            <td><strong>숲 · 구름/폭풍눈</strong><br><em>(Storm / Forest)</em></td>
+            <td>현재 자신이 <strong>컨트롤하는 지역</strong> 1곳당 <strong>3 GP</strong></td>
+            <td>내 유닛이 <strong>1기 이상 있는 지역</strong> 1곳당 <strong>1 GP</strong></td>
+          </tr>
+          <tr>
+            <td><strong>위성 · 분화구/구체</strong><br><em>(Satellite / Crater)</em></td>
+            <td>현재 보드에 배치된 내 <strong>군대(Troop)</strong> 1기당 <strong>2 GP</strong></td>
+            <td>현재 보드에 배치된 내 <strong>골렘(Golem)</strong> 1기당 <strong>3 GP</strong></td>
+          </tr>
+          <tr>
+            <td><strong>화산 · 붉은 협곡</strong><br><em>(Volcano / Chasm)</em></td>
+            <td>내 버림 더미에 있는 <strong>커맨드 카드</strong> 1장당 <strong>2 GP</strong></td>
+            <td><strong>이번 시대 종료 시</strong>, 퇴치된 <strong>몬스터</strong> 1마리당 <strong>8 GP</strong> <em>(전투 미참여 몬스터도 포함!)</em></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="sec-monsters" class="section-header">👹 몬스터 7종 완전 도감</h2>
+      <div class="tip-box">
+        게임 준비 시 7종 중 무작위 <strong>3종</strong>만 뽑아 1·2·3시대 칸에 배치합니다(몬스터별 고정 시대는 없음). 첫 플레이에서는 아래 <strong>고유 행동(Unique Behaviour)을 생략</strong>하고 기본 전투·보상만 적용하는 것을 권장합니다.
+      </div>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:140px;">몬스터</th>
+            <th style="width:48px;">힘</th>
+            <th style="width:170px;">보상 (골드 / 실버 / 브론즈)</th>
+            <th>고유 행동 (Unique Behaviour)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Utcoro</strong><br><em>the Swarmer</em></td>
+            <td><strong>10</strong></td>
+            <td>🥇 3 GP + 무료 조우*<br>🥈 2 GP + 무료 조우*<br>🥉 1 GP + 무료 조우*</td>
+            <td>Utcoro가 공격할 때 <strong>전투에 참여하지 않은 모든 플레이어는 즉시 5 GP를 잃습니다</strong>.<br><em>*보상 조우: 챔피언과 조우 토큰의 섬이 달라도 실행 가능하며 <strong>XP 비용 0</strong> (그 외 조우 규칙 동일).</em></td>
+          </tr>
+          <tr>
+            <td><strong>Boulron</strong><br><em>the Reaper</em></td>
+            <td><strong>11</strong></td>
+            <td>🥇 9 GP<br>🥈 4 GP<br>🥉 2 GP</td>
+            <td>공격받는 섬의 모든 플레이어는 <strong>요새(Fortification)의 힘 포인트 혜택을 받지 못합니다</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Cannibarok</strong><br><em>the Qoam Eater</em></td>
+            <td><strong>12</strong></td>
+            <td>🥇 6 GP + 6 에너지<br>🥈 4 GP + 4 에너지<br>🥉 2 GP + 2 에너지</td>
+            <td>공격하는 섬에 <strong>수정 지역(Crystal Field)</strong>이 포함되어 있으면 공격 종료 시까지 <strong>힘 +2 (총 14)</strong>를 얻습니다.</td>
+          </tr>
+          <tr>
+            <td><strong>Onygauros</strong><br><em>the Collector</em></td>
+            <td><strong>13</strong></td>
+            <td>🥇 4 GP + 4 CP<br>🥈 3 GP + 3 CP<br>🥉 2 GP + 2 CP</td>
+            <td>턴 순서대로 <strong>모든 플레이어(미참여자 포함)</strong>는 버림 더미에서 무작위 카드 1장을 뽑아 게임에서 제거하거나, <strong>카드를 보기 전에 5 GP 상실</strong>을 선택해야 합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>Obsidusa</strong><br><em>the Devourer</em></td>
+            <td><strong>14</strong></td>
+            <td>🥇 7 GP + 카드 1장†<br>🥈 5 GP + 카드 1장†<br>🥉 3 GP + 카드 1장†</td>
+            <td>공격 시 <strong>퇴치되지 않으면</strong> 다음 섬으로 이동하지 않고 <strong>공격한 섬에 그대로 남습니다</strong>.<br><em>†카드 1장: 현재 시대 덱의 맨 위에서 획득.</em></td>
+          </tr>
+          <tr>
+            <td><strong>Caerulas</strong><br><em>the Inhabitant from Below</em></td>
+            <td><strong>15</strong></td>
+            <td>🥇 5 GP + 5 XP<br>🥈 4 GP + 4 XP<br>🥉 3 GP + 3 XP</td>
+            <td>공격 시 <strong>퇴치되지 않으면</strong> 격분하여 시계 방향 다음 섬으로 이동해 <strong>즉시 두 번째 공격</strong>을 실행합니다. 두 번째 공격 후에는 다음 행동까지 이동을 멈춥니다.</td>
+          </tr>
+          <tr>
+            <td><strong>Kodror</strong><br><em>the Infestation</em></td>
+            <td><strong>16</strong></td>
+            <td>🥇 16 GP<br>🥈 12 GP<br>🥉 8 GP</td>
+            <td>이동할 때 <strong>자신이 위치한 섬을 시계 방향 다음 섬과 위치 교체</strong>합니다. <strong>퇴치되면</strong> 미니어처를 게임에서 제거하고 이벤트 카드를 뒷면으로 뒤집으며, 해당 시대 종료 시 이벤트 카드도 게임에서 영구 제거합니다.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== TAB 3: 커맨드 카드(80) & 조우(30) ==================== -->
+    <div id="tab-cards" class="tab-content" style="display:none;">
+
+      <h2 id="sec-cards" class="section-header">🃏 커맨드 카드 80종 (C001–C080) &amp; 조우 30종 (EN01–EN30)</h2>
+      <div class="info-box">
+        공식 영문 룰북(pp.19–27) 및 <code>Mysthea_Card_List_KR.txt</code> 영문 원문과 1:1 대조하여 모든 오역·오타·용어 불일치를 교정한 완전 도감입니다. <strong>행동(Act)</strong> 시 카드 효과 실행/배치에 필요한 에너지는 표기된 <strong>CP</strong>와 같습니다.
+      </div>
+
+      <div class="filter-bar">
+        <button type="button" class="filter-btn active" data-era="all">전체 보기</button>
+        <button type="button" class="filter-btn" data-era="era0">✦ 시작 (C001–020)</button>
+        <button type="button" class="filter-btn" data-era="era1">Ⅰ 1시대 (C021–040)</button>
+        <button type="button" class="filter-btn" data-era="era2">Ⅱ 2시대 (C041–060)</button>
+        <button type="button" class="filter-btn" data-era="era3">Ⅲ 3시대 (C061–080)</button>
+        <button type="button" class="filter-btn" data-era="enc">🧭 조우 (EN01–30)</button>
+      </div>
+
+      <!-- ERA 0 (C001-C020) -->
+      <div class="era-block" data-era-block="era0">
+        <div class="era-header era0">
+          <h3 class="era-title">✦ ERA 0 — 시작 커맨드 카드 (C001–C020)</h3>
+          <span class="era-meta">20장 · 전체 2 CP</span>
+        </div>
+        <div class="era-body">
+          <table class="rule-table" style="margin:0;">
+            <thead>
+              <tr><th style="width:58px;">ID</th><th style="width:118px;">유형 (색상)</th><th style="width:42px;">CP</th><th>효과 (영문 원문 대조 교정)</th></tr>
+            </thead>
+            <tbody>
+              <tr class="row-red"><td><strong>C001</strong></td><td><span class="badge-type bt-red">전술 · 빨강</span></td><td><strong>2</strong></td><td>에너지 2를 지불하여 자신의 챔피언을 <strong>아무 지역</strong>으로 이동시킨다. 챔피언은 다른 유닛을 데리고 이동할 수 없다. <span class="badge-type bt-fix">원문 교정</span></td></tr>
+              <tr class="row-red"><td><strong>C002</strong></td><td><span class="badge-type bt-red">전술 · 빨강</span></td><td><strong>2</strong></td><td>에너지 2를 지불하여 경험치 2를 얻고 <strong>개발(Develop)</strong> 액션을 수행한다.</td></tr>
+              <tr class="row-red"><td><strong>C003</strong></td><td><span class="badge-type bt-red">전술 · 빨강</span></td><td><strong>2</strong></td><td>에너지 2를 지불하여 <strong>행동(Act)</strong> 액션을 수행한다.</td></tr>
+              <tr class="row-red"><td><strong>C004</strong></td><td><span class="badge-type bt-red">전술 · 빨강</span></td><td><strong>2</strong></td><td>에너지 2를 지불하여 상대가 1명 이상 있는 아무 지역에서 <strong>전투를 시작</strong>하고 총 힘에 <strong>+2</strong>를 더한다. 이 전투로 아티팩트가 방전되지 않는다.</td></tr>
+              <tr class="row-red"><td><strong>C005</strong></td><td><span class="badge-type bt-red">전술 · 빨강</span></td><td><strong>2</strong></td><td>에너지 2를 지불하여 <strong>명상(Meditate)</strong> 액션을 수행한다.</td></tr>
+              <tr class="row-yellow"><td><strong>C006</strong></td><td><span class="badge-type bt-yellow">목표 · 노랑</span></td><td><strong>2</strong></td><td>에너지 2를 지불하여 자신이 컨트롤하는 <strong>숲 지역</strong>당 영광 포인트 3을 얻는다.</td></tr>
+              <tr class="row-yellow"><td><strong>C007</strong></td><td><span class="badge-type bt-yellow">목표 · 노랑</span></td><td><strong>2</strong></td><td>에너지 2를 지불하여 자신이 컨트롤하는 <strong>안개의 땅 지역</strong>당 영광 포인트 3을 얻는다.</td></tr>
+              <tr class="row-yellow"><td><strong>C008</strong></td><td><span class="badge-type bt-yellow">목표 · 노랑</span></td><td><strong>2</strong></td><td>에너지 2를 지불하여 자신이 컨트롤하는 <strong>강 지역</strong>당 영광 포인트 3을 얻는다.</td></tr>
+              <tr class="row-yellow"><td><strong>C009</strong></td><td><span class="badge-type bt-yellow">목표 · 노랑</span></td><td><strong>2</strong></td><td>에너지 2를 지불하여 자신이 컨트롤하는 <strong>수정 지역</strong>당 영광 포인트 3을 얻는다.</td></tr>
+              <tr class="row-yellow"><td><strong>C010</strong></td><td><span class="badge-type bt-yellow">목표 · 노랑</span></td><td><strong>2</strong></td><td>에너지 2를 지불하여 자신이 컨트롤하는 <strong>산 지역</strong>당 영광 포인트 3을 얻는다.</td></tr>
+              <tr class="row-green"><td><strong>C011</strong></td><td><span class="badge-type bt-green">악세서리 · 초록</span></td><td><strong>2</strong></td><td><em>(보드 상시 · 턴당 1회)</em> 전술 카드 1장을 버려 <strong>행동(Act)</strong> 액션을 수행할 수 있다.</td></tr>
+              <tr class="row-green"><td><strong>C012</strong></td><td><span class="badge-type bt-green">악세서리 · 초록</span></td><td><strong>2</strong></td><td><em>(보드 상시 · 턴당 1회)</em> 목표 카드 1장을 버려 <strong>개발(Develop)</strong> 액션을 수행할 수 있다.</td></tr>
+              <tr class="row-green"><td><strong>C013</strong></td><td><span class="badge-type bt-green">악세서리 · 초록</span></td><td><strong>2</strong></td><td><em>(보드 상시 · 턴당 1회)</em> 악세서리 카드 1장을 버려 <strong>명상(Meditate)</strong> 액션을 수행할 수 있다.</td></tr>
+              <tr class="row-green"><td><strong>C014</strong></td><td><span class="badge-type bt-green">악세서리 · 초록</span></td><td><strong>2</strong></td><td><em>(보드 상시 · 턴당 1회)</em> 업그레이드 카드 1장을 버려 <strong>아티팩트를 재충전 및/또는 영광 포인트 4</strong>를 얻을 수 있다(둘 다 가능). <span class="badge-type bt-fix">원문 교정</span></td></tr>
+              <tr class="row-green"><td><strong>C015</strong></td><td><span class="badge-type bt-green">악세서리 · 초록</span></td><td><strong>2</strong></td><td><em>(보드 상시 · 턴당 1회)</em> 아무 커맨드 카드 1장을 버려 <strong>커맨드 포인트 X</strong>를 얻을 수 있다(X = 버린 카드의 CP).</td></tr>
+              <tr class="row-blue"><td><strong>C016</strong></td><td><span class="badge-type bt-blue">업그레이드 · 요새</span></td><td><strong>2</strong></td><td><em>(상시)</em> 요새를 배치할 때마다 영광 포인트 1과 에너지 포인트 1을 얻는다.</td></tr>
+              <tr class="row-blue"><td><strong>C017</strong></td><td><span class="badge-type bt-blue">업그레이드 · 군대</span></td><td><strong>2</strong></td><td><em>(상시)</em> 군대를 건설할 때마다 경험치 포인트 1을 얻는다.</td></tr>
+              <tr class="row-blue"><td><strong>C018</strong></td><td><span class="badge-type bt-blue">업그레이드 · 골렘</span></td><td><strong>2</strong></td><td><em>(상시)</em> 골렘을 건설할 때마다 <strong>비용 없이 바로 배치</strong>할 수 있다.</td></tr>
+              <tr class="row-blue"><td><strong>C019</strong></td><td><span class="badge-type bt-blue">업그레이드 · 챔피언</span></td><td><strong>2</strong></td><td><em>(상시)</em> 자신의 챔피언에게 힘 포인트 <strong>+2</strong>를 추가한다.</td></tr>
+              <tr class="row-blue"><td><strong>C020</strong></td><td><span class="badge-type bt-blue">업그레이드 · 카드</span></td><td><strong>2</strong></td><td><em>(상시)</em> 업그레이드 카드를 플레이할 때마다 에너지 비용을 지불하지 않고 배치할 수 있다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ERA I (C021-C040) -->
+      <div class="era-block" data-era-block="era1">
+        <div class="era-header era1">
+          <h3 class="era-title">Ⅰ ERA I — 1시대 커맨드 카드 (C021–C040)</h3>
+          <span class="era-meta">20장 · 색별 CP: 1 / 1 / 2 / 3 / 3</span>
+        </div>
+        <div class="era-body">
+          <table class="rule-table" style="margin:0;">
+            <thead>
+              <tr><th style="width:58px;">ID</th><th style="width:118px;">유형 (색상)</th><th style="width:42px;">CP</th><th>효과 (영문 원문 대조 교정)</th></tr>
+            </thead>
+            <tbody>
+              <tr class="row-red"><td><strong>C021</strong></td><td><span class="badge-type bt-red">전술 · 빨강</span></td><td><strong>1</strong></td><td>에너지 1을 지불하여 아티팩트를 재충전한다.</td></tr>
+              <tr class="row-red"><td><strong>C022</strong></td><td><span class="badge-type bt-red">전술 · 빨강</span></td><td><strong>1</strong></td><td>에너지 1을 지불하여 골렘 1기를 <strong>아무 지역</strong>으로 이동시킨다. 골렘은 다른 유닛을 데리고 이동할 수 없다.</td></tr>
+              <tr class="row-red"><td><strong>C023</strong></td><td><span class="badge-type bt-red">전술 · 빨강</span></td><td><strong>2</strong></td><td>에너지 2를 지불하여 아무 지역 1곳을 선택한다. 그 지역의 각 상대로부터 <strong>요새 1개씩</strong>을 제거한다.</td></tr>
+              <tr class="row-red"><td><strong>C024</strong></td><td><span class="badge-type bt-red">전술 · 빨강</span></td><td><strong>3</strong></td><td>에너지 3을 지불하여 군대 1기 및/또는 골렘 1기를 건설한다(둘 다 또는 하나만 선택 가능).</td></tr>
+              <tr class="row-red"><td><strong>C025</strong></td><td><span class="badge-type bt-red">전술 · 빨강</span></td><td><strong>3</strong></td><td>에너지 3을 지불하여 군대 1기 및/또는 골렘 1기를 배치한다(둘 다 또는 하나만 선택 가능).</td></tr>
+              <tr class="row-yellow"><td><strong>C026</strong></td><td><span class="badge-type bt-yellow">목표 · 노랑</span></td><td><strong>1</strong></td><td>에너지 1을 지불하여 영광 포인트 3을 얻는다.</td></tr>
+              <tr class="row-yellow"><td><strong>C027</strong></td><td><span class="badge-type bt-yellow">목표 · 노랑</span></td><td><strong>1</strong></td><td>에너지 1을 지불하고 손의 <strong>전술 카드 1장</strong>을 게임에서 제거하여 <strong>CP X와 경험치 X</strong>를 얻는다(X = 제거 카드 CP).</td></tr>
+              <tr class="row-yellow"><td><strong>C028</strong></td><td><span class="badge-type bt-yellow">목표 · 노랑</span></td><td><strong>2</strong></td><td>에너지 2를 지불하여 현재 배치된 자신의 <strong>요새</strong>마다 영광 포인트 2를 얻는다.</td></tr>
+              <tr class="row-yellow"><td><strong>C029</strong></td><td><span class="badge-type bt-yellow">목표 · 노랑</span></td><td><strong>3</strong></td><td>에너지 3을 지불하여 현재 배치된 자신의 <strong>골렘</strong>마다 영광 포인트 1과 에너지 포인트 1을 얻는다.</td></tr>
+              <tr class="row-yellow"><td><strong>C030</strong></td><td><span class="badge-type bt-yellow">목표 · 노랑</span></td><td><strong>3</strong></td><td>에너지 3을 지불하여 자신이 마주한 <strong>조우</strong>마다 영광 포인트 3을 얻는다.</td></tr>
+              <tr class="row-green"><td><strong>C031</strong></td><td><span class="badge-type bt-green">악세서리 · 초록</span></td><td><strong>1</strong></td><td><em>(보드 상시 · 턴당 1회)</em> 에너지 1을 지불하여 에너지 2를 얻을 수 있다.</td></tr>
+              <tr class="row-green"><td><strong>C032</strong></td><td><span class="badge-type bt-green">악세서리 · 초록</span></td><td><strong>1</strong></td><td><em>(보드 상시 · 턴당 1회)</em> 에너지 1을 지불하여 자신의 챔피언을 <strong>아무 지역</strong>으로 이동시킬 수 있다(동반 이동 불가).</td></tr>
+              <tr class="row-green"><td><strong>C033</strong></td><td><span class="badge-type bt-green">악세서리 · 초록</span></td><td><strong>2</strong></td><td><em>(보드 상시 · 턴당 1회)</em> 경험치 1을 지불하여 영광 포인트 2를 얻을 수 있다.</td></tr>
+              <tr class="row-green"><td><strong>C034</strong></td><td><span class="badge-type bt-green">악세서리 · 초록</span></td><td><strong>3</strong></td><td><em>(보드 상시 · 턴당 1회)</em> 에너지 1을 지불하여 군대 1기를 건설하거나 이동시킬 수 있다.</td></tr>
+              <tr class="row-green"><td><strong>C035</strong></td><td><span class="badge-type bt-green">악세서리 · 초록</span></td><td><strong>3</strong></td><td><em>(보드 상시 · 턴당 1회)</em> 에너지 1을 지불하여 골렘 1기를 건설하거나 이동시킬 수 있다.</td></tr>
+              <tr class="row-blue"><td><strong>C036</strong></td><td><span class="badge-type bt-blue">업그레이드 · 요새</span></td><td><strong>1</strong></td><td><em>(상시)</em> 요새를 배치할 때마다 경험치 포인트 1을 얻을 수 있다.</td></tr>
+              <tr class="row-blue"><td><strong>C037</strong></td><td><span class="badge-type bt-blue">업그레이드 · 골렘</span></td><td><strong>1</strong></td><td><em>(상시)</em> <strong>골렘을 배치할 때마다 영광 포인트 3</strong>을 얻을 수 있다. <span class="badge-type bt-fix">중대 오역 교정</span></td></tr>
+              <tr class="row-blue"><td><strong>C038</strong></td><td><span class="badge-type bt-blue">업그레이드 · 챔피언</span></td><td><strong>2</strong></td><td><em>(상시)</em> 챔피언이 이동할 때마다 같은 지역에 있고 이번 턴 미이동한 자신의 유닛 1기를 함께 데리고 이동할 수 있다(여러 번 이동 시 매번 다른 유닛 가능).</td></tr>
+              <tr class="row-blue"><td><strong>C039</strong></td><td><span class="badge-type bt-blue">업그레이드 · 군대</span></td><td><strong>3</strong></td><td><em>(상시)</em> 군대를 건설할 때마다 <strong>비용 없이 바로 배치</strong>할 수 있다.</td></tr>
+              <tr class="row-blue"><td><strong>C040</strong></td><td><span class="badge-type bt-blue">업그레이드 · 카드</span></td><td><strong>3</strong></td><td><em>(상시)</em> 악세서리 카드를 플레이할 때마다 에너지 비용을 지불하지 않고 배치할 수 있다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ERA II (C041-C060) -->
+      <div class="era-block" data-era-block="era2">
+        <div class="era-header era2">
+          <h3 class="era-title">Ⅱ ERA II — 2시대 커맨드 카드 (C041–C060)</h3>
+          <span class="era-meta">20장 · 색별 CP: 1 / 2 / 3 / 3 / 4</span>
+        </div>
+        <div class="era-body">
+          <table class="rule-table" style="margin:0;">
+            <thead>
+              <tr><th style="width:58px;">ID</th><th style="width:118px;">유형 (색상)</th><th style="width:42px;">CP</th><th>효과 (영문 원문 대조 교정)</th></tr>
+            </thead>
+            <tbody>
+              <tr class="row-red"><td><strong>C041</strong></td><td><span class="badge-type bt-red">전술 · 빨강</span></td><td><strong>1</strong></td><td>에너지 1을 지불하여 현재 시대 덱 맨 위에서 카드를 <strong>최대 2장까지 추가 비용 없이</strong> 뽑는다. <span class="badge-type bt-fix">원문 교정</span></td></tr>
+              <tr class="row-red"><td><strong>C042</strong></td><td><span class="badge-type bt-red">전술 · 빨강</span></td><td><strong>2</strong></td><td>에너지 2를 지불하여 군대 최대 2기를 아무 지역으로 이동시킨다(동반 불가, 서로 다른 지역으로 독립 이동 가능).</td></tr>
+              <tr class="row-red"><td><strong>C043</strong></td><td><span class="badge-type bt-red">전술 · 빨강</span></td><td><strong>3</strong></td><td>에너지 3을 지불하여 상대가 1명 이상 있는 아무 지역에서 <strong>전투를 시작</strong>하고 총 힘에 <strong>+3</strong>을 더한다. 아티팩트가 방전되지 않는다.</td></tr>
+              <tr class="row-red"><td><strong>C044</strong></td><td><span class="badge-type bt-red">전술 · 빨강</span></td><td><strong>3</strong></td><td>에너지 3을 지불하여 아무 지역 1곳을 선택한다. 그 지역의 각 상대로부터 <strong>군대 1기씩</strong>을 제거한다.</td></tr>
+              <tr class="row-red"><td><strong>C045</strong></td><td><span class="badge-type bt-red">전술 · 빨강</span></td><td><strong>4</strong></td><td>에너지 4를 지불하여 내 유닛이 있는 아무 지역 1곳을 선택, 그 지역의 내 모든 유닛(요새 제외)을 다른 아무 지역 1곳으로 이동시킨다(이번 턴 이미 이동한 유닛 제외).</td></tr>
+              <tr class="row-yellow"><td><strong>C046</strong></td><td><span class="badge-type bt-yellow">목표 · 노랑</span></td><td><strong>1</strong></td><td>에너지 1을 지불하고 손의 <strong>목표 카드 1장</strong>을 게임에서 제거하여 <strong>영광 X와 CP X</strong>를 얻는다(X = 제거 카드 CP).</td></tr>
+              <tr class="row-yellow"><td><strong>C047</strong></td><td><span class="badge-type bt-yellow">목표 · 노랑</span></td><td><strong>2</strong></td><td>에너지 2를 지불하여 영광 포인트 5를 얻는다.</td></tr>
+              <tr class="row-yellow"><td><strong>C048</strong></td><td><span class="badge-type bt-yellow">목표 · 노랑</span></td><td><strong>3</strong></td><td>에너지 3을 지불하여 영광 포인트 7을 얻는다.</td></tr>
+              <tr class="row-yellow"><td><strong>C049</strong></td><td><span class="badge-type bt-yellow">목표 · 노랑</span></td><td><strong>3</strong></td><td>에너지 3을 지불하여 현재 배치된 자신의 <strong>군대</strong>마다 영광 포인트 1을 얻는다.</td></tr>
+              <tr class="row-yellow"><td><strong>C050</strong></td><td><span class="badge-type bt-yellow">목표 · 노랑</span></td><td><strong>4</strong></td><td>에너지 4를 지불하여 아티팩트를 재충전 및/또는 <strong>명상(Meditate)</strong> 액션을 수행한다(둘 다 또는 하나만 가능).</td></tr>
+              <tr class="row-green"><td><strong>C051</strong></td><td><span class="badge-type bt-green">악세서리 · 초록</span></td><td><strong>1</strong></td><td><em>(보드 상시 · 턴당 1회)</em> 에너지 1을 지불하여 경험치 1과 영광 포인트 1을 얻을 수 있다.</td></tr>
+              <tr class="row-green"><td><strong>C052</strong></td><td><span class="badge-type bt-green">악세서리 · 초록</span></td><td><strong>2</strong></td><td><em>(보드 상시 · 턴당 1회)</em> 에너지 1을 지불하여 골렘 1기를 건설하거나 배치할 수 있다.</td></tr>
+              <tr class="row-green"><td><strong>C053</strong></td><td><span class="badge-type bt-green">악세서리 · 초록</span></td><td><strong>3</strong></td><td><em>(보드 상시 · 턴당 1회)</em> 에너지 1을 지불하여 군대 1기를 건설하거나 배치할 수 있다.</td></tr>
+              <tr class="row-green"><td><strong>C054</strong></td><td><span class="badge-type bt-green">악세서리 · 초록</span></td><td><strong>3</strong></td><td><em>(보드 상시 · 턴당 1회)</em> 경험치 1을 지불하여 영광 포인트 4를 얻을 수 있다.</td></tr>
+              <tr class="row-green"><td><strong>C055</strong></td><td><span class="badge-type bt-green">악세서리 · 초록</span></td><td><strong>4</strong></td><td><em>(보드 상시 · 턴당 1회)</em> 에너지 1을 지불하여 요새 1개를 배치할 수 있다.</td></tr>
+              <tr class="row-blue"><td><strong>C056</strong></td><td><span class="badge-type bt-blue">업그레이드 · 챔피언</span></td><td><strong>1</strong></td><td><em>(상시)</em> 조우를 실행할 때마다 에너지 포인트 3을 얻을 수 있다.</td></tr>
+              <tr class="row-blue"><td><strong>C057</strong></td><td><span class="badge-type bt-blue">업그레이드 · 카드</span></td><td><strong>2</strong></td><td><em>(상시)</em> 전술 카드를 플레이할 때마다 해당 카드의 에너지 비용을 지불하지 않는다.</td></tr>
+              <tr class="row-blue"><td><strong>C058</strong></td><td><span class="badge-type bt-blue">업그레이드 · 골렘</span></td><td><strong>3</strong></td><td><em>(상시)</em> 자신의 골렘 <strong>각각</strong>에게 힘 포인트 <strong>+1</strong>을 추가한다. <span class="badge-type bt-fix">원문 교정</span></td></tr>
+              <tr class="row-blue"><td><strong>C059</strong></td><td><span class="badge-type bt-blue">업그레이드 · 군대</span></td><td><strong>3</strong></td><td><em>(상시)</em> 자신의 군대 1기가 이동할 때마다 같은 지역에 있고 이번 턴 미이동한 자신의 다른 유닛 1기를 함께 데리고 이동할 수 있다.</td></tr>
+              <tr class="row-blue"><td><strong>C060</strong></td><td><span class="badge-type bt-blue">업그레이드 · 요새</span></td><td><strong>4</strong></td><td><em>(상시)</em> 자신의 요새 <strong>각각</strong>에게 힘 포인트 <strong>+1</strong>을 추가한다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ERA III (C061-C080) -->
+      <div class="era-block" data-era-block="era3">
+        <div class="era-header era3">
+          <h3 class="era-title">Ⅲ ERA III — 3시대 커맨드 카드 (C061–C080)</h3>
+          <span class="era-meta">20장 · 색별 CP: 1 / 2 / 3 / 4 / 5</span>
+        </div>
+        <div class="era-body">
+          <table class="rule-table" style="margin:0;">
+            <thead>
+              <tr><th style="width:58px;">ID</th><th style="width:118px;">유형 (색상)</th><th style="width:42px;">CP</th><th>효과 (영문 원문 대조 교정)</th></tr>
+            </thead>
+            <tbody>
+              <tr class="row-red"><td><strong>C061</strong></td><td><span class="badge-type bt-red">전술 · 빨강</span></td><td><strong>1</strong></td><td>에너지 1을 지불하여 <strong>에너지 포인트 12</strong>를 얻는다.</td></tr>
+              <tr class="row-red"><td><strong>C062</strong></td><td><span class="badge-type bt-red">전술 · 빨강</span></td><td><strong>2</strong></td><td>에너지 2를 지불하여 아무 지역 1곳을 선택한다. 그 지역의 각 상대로부터 <strong>골렘 1기씩</strong>을 제거한다.</td></tr>
+              <tr class="row-red"><td><strong>C063</strong></td><td><span class="badge-type bt-red">전술 · 빨강</span></td><td><strong>3</strong></td><td>에너지 3을 지불하여 이번 시대 이벤트 보드에 이미 놓인 몬스터 1마리를 선택한다. 선택한 몬스터는 <strong>즉시 공격</strong>한다.</td></tr>
+              <tr class="row-red"><td><strong>C064</strong></td><td><span class="badge-type bt-red">전술 · 빨강</span></td><td><strong>4</strong></td><td>에너지 4를 지불하여 아무 지역 1곳을 선택한다. 그 지역의 <strong>모든 상대 챔피언에게 상처</strong>를 입힌다.</td></tr>
+              <tr class="row-red"><td><strong>C065</strong></td><td><span class="badge-type bt-red">전술 · 빨강</span></td><td><strong>5</strong></td><td>에너지 5를 지불하여 상대가 1명 이상 있는 아무 지역에서 <strong>전투를 시작</strong>하고 총 힘에 <strong>+5</strong>를 더한다. 아티팩트가 방전되지 않는다.</td></tr>
+              <tr class="row-yellow"><td><strong>C066</strong></td><td><span class="badge-type bt-yellow">목표 · 노랑</span></td><td><strong>1</strong></td><td>에너지 1을 지불하고 손의 <strong>악세서리 카드 1장</strong>을 게임에서 제거하여 <strong>에너지 X와 영광 X</strong>를 얻는다(X = 제거 카드 CP).</td></tr>
+              <tr class="row-yellow"><td><strong>C067</strong></td><td><span class="badge-type bt-yellow">목표 · 노랑</span></td><td><strong>2</strong></td><td>에너지 2를 지불하고 손의 <strong>업그레이드 카드 1장</strong>을 게임에서 제거하여 <strong>영광 X와 경험치 X</strong>를 얻는다(X = 제거 카드 CP).</td></tr>
+              <tr class="row-yellow"><td><strong>C068</strong></td><td><span class="badge-type bt-yellow">목표 · 노랑</span></td><td><strong>3</strong></td><td>에너지 3을 지불하여 아티팩트를 재충전하고 영광 포인트 4를 얻는다.</td></tr>
+              <tr class="row-yellow"><td><strong>C069</strong></td><td><span class="badge-type bt-yellow">목표 · 노랑</span></td><td><strong>4</strong></td><td>에너지 4를 지불하여 영광 포인트 9를 얻는다.</td></tr>
+              <tr class="row-yellow"><td><strong>C070</strong></td><td><span class="badge-type bt-yellow">목표 · 노랑</span></td><td><strong>5</strong></td><td>에너지 5를 지불하고 손의 <strong>전술·목표·악세서리·업그레이드 각 1장씩(총 4장)</strong>을 게임에서 제거하여 <strong>영광 포인트 16</strong>을 얻는다.</td></tr>
+              <tr class="row-green"><td><strong>C071</strong></td><td><span class="badge-type bt-green">악세서리 · 초록</span></td><td><strong>1</strong></td><td><em>(보드 상시 · 턴당 1회)</em> 손의 악세서리 카드 2장을 게임에서 제거하여 이번 시대 이벤트 보드에 이미 놓인 몬스터 1마리를 선택, <strong>즉시 공격</strong>시킨다.</td></tr>
+              <tr class="row-green"><td><strong>C072</strong></td><td><span class="badge-type bt-green">악세서리 · 초록</span></td><td><strong>2</strong></td><td><em>(보드 상시 · 턴당 1회)</em> 에너지 1을 지불하여 골렘 1기를 배치하거나 이동시킬 수 있다.</td></tr>
+              <tr class="row-green"><td><strong>C073</strong></td><td><span class="badge-type bt-green">악세서리 · 초록</span></td><td><strong>3</strong></td><td><em>(보드 상시 · 턴당 1회)</em> 에너지 1을 지불하여 군대 1기를 배치하거나 이동시킬 수 있다.</td></tr>
+              <tr class="row-green"><td><strong>C074</strong></td><td><span class="badge-type bt-green">악세서리 · 초록</span></td><td><strong>4</strong></td><td><em>(보드 상시 · 턴당 1회)</em> 경험치 1을 지불하여 영광 포인트 6을 얻을 수 있다.</td></tr>
+              <tr class="row-green"><td><strong>C075</strong></td><td><span class="badge-type bt-green">악세서리 · 초록</span></td><td><strong>5</strong></td><td><em>(보드 상시 · 턴당 1회)</em> 손의 아무 카드 1장을 게임에서 제거하여 <strong>영광 포인트 2X</strong>(X를 2번) 얻을 수 있다(X = 제거 카드 CP).</td></tr>
+              <tr class="row-blue"><td><strong>C076</strong></td><td><span class="badge-type bt-blue">업그레이드 · 챔피언</span></td><td><strong>1</strong></td><td><em>(상시)</em> 자신의 챔피언에게 힘 포인트 <strong>+3</strong>을 추가한다.</td></tr>
+              <tr class="row-blue"><td><strong>C077</strong></td><td><span class="badge-type bt-blue">업그레이드 · 골렘</span></td><td><strong>2</strong></td><td><em>(상시)</em> 자신의 골렘 1기가 이동할 때마다 같은 지역에 있고 이번 턴 미이동한 자신의 다른 유닛 1기를 함께 데리고 이동할 수 있다.</td></tr>
+              <tr class="row-blue"><td><strong>C078</strong></td><td><span class="badge-type bt-blue">업그레이드 · 카드</span></td><td><strong>3</strong></td><td><em>(상시)</em> 목표 카드를 플레이할 때마다 해당 카드의 에너지 비용을 지불하지 않는다.</td></tr>
+              <tr class="row-blue"><td><strong>C079</strong></td><td><span class="badge-type bt-blue">업그레이드 · 요새</span></td><td><strong>4</strong></td><td><em>(상시)</em> 요새를 배치할 때마다 영광 포인트 4를 얻는다.</td></tr>
+              <tr class="row-blue"><td><strong>C080</strong></td><td><span class="badge-type bt-blue">업그레이드 · 군대</span></td><td><strong>5</strong></td><td><em>(상시)</em> 자신의 군대 <strong>각각</strong>에게 힘 포인트 <strong>+1</strong>을 추가한다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 조우 카드 30종 (EN01-EN30) -->
+      <div class="era-block" data-era-block="enc" id="sec-encounters">
+        <div class="era-header enc">
+          <h3 class="era-title">🧭 조우 카드 30종 완전 색인 (EN01–EN30)</h3>
+          <span class="era-meta">즉시 GP 획득 + 하단 아이콘 2종 중 택 1</span>
+        </div>
+        <div class="era-body">
+          <table class="rule-table" style="margin:0;">
+            <thead>
+              <tr><th style="width:58px;">ID</th><th style="width:62px;">즉시 GP</th><th>선택지 1 (아이콘 · 보상)</th><th>선택지 2 (아이콘 · 보상)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>EN01</strong></td><td><strong>6 GP</strong></td><td>🪓 <strong>도끼:</strong> 각 상대의 요새 1개 제거</td><td>👢 <strong>신발:</strong> 경험치 +2</td></tr>
+              <tr><td><strong>EN02</strong></td><td><strong>6 GP</strong></td><td>💬 <strong>대화:</strong> 커맨드 포인트(CP) +3</td><td>🧰 <strong>보물상자:</strong> 명상(Meditate)</td></tr>
+              <tr><td><strong>EN03</strong></td><td><strong>6 GP</strong></td><td>👢 <strong>신발:</strong> 군대 1기 + 골렘 1기 건설</td><td>🧰 <strong>보물상자:</strong> 컨트롤하는 수정 지역당 3 GP</td></tr>
+              <tr><td><strong>EN04</strong></td><td><strong>7 GP</strong></td><td>🪓 <strong>도끼:</strong> 컨트롤하는 숲 지역당 3 GP</td><td>💬 <strong>대화:</strong> 경험치 +1 &amp; 챔피언 이동</td></tr>
+              <tr><td><strong>EN05</strong></td><td><strong>7 GP</strong></td><td>👢 <strong>신발:</strong> 커맨드 포인트(CP) +2</td><td>🧰 <strong>보물상자:</strong> 에너지 +1 &amp; 개발(Develop)</td></tr>
+              <tr><td><strong>EN06</strong></td><td><strong>7 GP</strong></td><td>🧰 <strong>보물상자:</strong> 에너지 +3</td><td>👢 <strong>신발:</strong> 현재 시대 덱 맨 위 카드 1장 획득</td></tr>
+              <tr><td><strong>EN07</strong></td><td><strong>8 GP</strong></td><td>🪓 <strong>도끼:</strong> 1 GP &amp; 적 있는 아무 지역 전투 시작</td><td>👢 <strong>신발:</strong> 군대 1기 건설 또는 군대 1기 이동</td></tr>
+              <tr><td><strong>EN08</strong></td><td><strong>8 GP</strong></td><td>💬 <strong>대화:</strong> 에너지 +1 &amp; 커맨드 포인트 +1</td><td>👢 <strong>신발:</strong> 각 상대의 군대 1기 제거</td></tr>
+              <tr><td><strong>EN09</strong></td><td><strong>8 GP</strong></td><td>🧰 <strong>보물상자:</strong> 전술 카드 1장 버려 X GP 획득 (X=CP)</td><td>💬 <strong>대화:</strong> 군대 1기 건설 또는 배치</td></tr>
+              <tr><td><strong>EN10</strong></td><td><strong>7 GP</strong></td><td>💬 <strong>대화:</strong> 컨트롤하는 안개의 땅 지역당 3 GP</td><td>👢 <strong>신발:</strong> 내 골렘 1기+군대 1기 아무 지역으로 이동</td></tr>
+              <tr><td><strong>EN11</strong></td><td><strong>7 GP</strong></td><td>🪓 <strong>도끼:</strong> 각 상대의 골렘 1기 제거</td><td>🧰 <strong>보물상자:</strong> 3 GP 획득</td></tr>
+              <tr><td><strong>EN12</strong></td><td><strong>7 GP</strong></td><td>🧰 <strong>보물상자:</strong> 에너지 +1</td><td>🪓 <strong>도끼:</strong> 아티팩트 재충전 또는 CP +1</td></tr>
+              <tr><td><strong>EN13</strong></td><td><strong>7 GP</strong></td><td>🧰 <strong>보물상자:</strong> 개발(Develop)</td><td>👢 <strong>신발:</strong> 골렘 1기 건설 또는 골렘 1기 이동</td></tr>
+              <tr><td><strong>EN14</strong></td><td><strong>7 GP</strong></td><td>👢 <strong>신발:</strong> CP +1 &amp; 2 GP 획득</td><td>🪓 <strong>도끼:</strong> 각 상대의 골렘 1기 제거</td></tr>
+              <tr><td><strong>EN15</strong></td><td><strong>7 GP</strong></td><td>🧰 <strong>보물상자:</strong> 현재 시대 덱 맨 위 카드 1장 획득</td><td>💬 <strong>대화:</strong> 현재 배치된 내 골렘당 1 GP</td></tr>
+              <tr><td><strong>EN16</strong></td><td><strong>6 GP</strong></td><td>💬 <strong>대화:</strong> 군대 1기 배치 또는 골렘 1기 건설</td><td>🧰 <strong>보물상자:</strong> 에너지 1 지불 → 3 GP 획득</td></tr>
+              <tr><td><strong>EN17</strong></td><td><strong>6 GP</strong></td><td>🪓 <strong>도끼:</strong> 1 GP &amp; 적 있는 아무 지역 전투 시작</td><td>👢 <strong>신발:</strong> 현재 시대 덱 맨 위 카드 1장 획득</td></tr>
+              <tr><td><strong>EN18</strong></td><td><strong>6 GP</strong></td><td>🧰 <strong>보물상자:</strong> 군대 1기 배치 또는 골렘 1기 건설</td><td>🪓 <strong>도끼:</strong> 악세서리 카드 1장 버려 X GP 획득 (X=CP)</td></tr>
+              <tr><td><strong>EN19</strong></td><td><strong>6 GP</strong></td><td>🧰 <strong>보물상자:</strong> 에너지 +2 또는 CP +2</td><td>💬 <strong>대화:</strong> 경험치 +2</td></tr>
+              <tr><td><strong>EN20</strong></td><td><strong>6 GP</strong></td><td>👢 <strong>신발:</strong> 내 챔피언을 원하는 지역으로 이동</td><td>🪓 <strong>도끼:</strong> 이벤트 보드 위 이번 시대 몬스터 1마리 즉시 공격</td></tr>
+              <tr><td><strong>EN21</strong></td><td><strong>6 GP</strong></td><td>💬 <strong>대화:</strong> 골렘 1기 건설 또는 배치</td><td>👢 <strong>신발:</strong> 3 GP &amp; 적 있는 아무 지역 전투 시작</td></tr>
+              <tr><td><strong>EN22</strong></td><td><strong>8 GP</strong></td><td>🧰 <strong>보물상자:</strong> 에너지 1 지불 → 3 GP 획득</td><td>👢 <strong>신발:</strong> 내 군대 2기를 아무 지역으로 이동</td></tr>
+              <tr><td><strong>EN23</strong></td><td><strong>8 GP</strong></td><td>💬 <strong>대화:</strong> 현재 시대 덱 맨 위 카드 1장 획득</td><td>🪓 <strong>도끼:</strong> 업그레이드 카드 1장 버려 X GP 획득 (X=CP)</td></tr>
+              <tr><td><strong>EN24</strong></td><td><strong>8 GP</strong></td><td>👢 <strong>신발:</strong> 골렘 1기 배치 또는 골렘 1기 이동</td><td>💬 <strong>대화:</strong> 컨트롤하는 강 지역당 3 GP</td></tr>
+              <tr><td><strong>EN25</strong></td><td><strong>6 GP</strong></td><td>🪓 <strong>도끼:</strong> 에너지 1 지불 → 2 GP &amp; 경험치 +1</td><td>👢 <strong>신발:</strong> 내 군대/골렘 있는 1개 지역의 모든 군대·골렘을 다른 아무 지역으로 이동</td></tr>
+              <tr><td><strong>EN26</strong></td><td><strong>6 GP</strong></td><td>👢 <strong>신발:</strong> 아티팩트 재충전 &amp; 경험치 +1</td><td>💬 <strong>대화:</strong> 4 GP 획득</td></tr>
+              <tr><td><strong>EN27</strong></td><td><strong>6 GP</strong></td><td>🧰 <strong>보물상자:</strong> 명상(Meditate)</td><td>🪓 <strong>도끼:</strong> 이벤트 보드 위 이번 시대 몬스터 1마리 즉시 공격</td></tr>
+              <tr><td><strong>EN28</strong></td><td><strong>7 GP</strong></td><td>👢 <strong>신발:</strong> 군대 2기 이동</td><td>🪓 <strong>도끼:</strong> 요새 또는 골렘 1개 배치</td></tr>
+              <tr><td><strong>EN29</strong></td><td><strong>7 GP</strong></td><td>🪓 <strong>도끼:</strong> 아티팩트 재충전 &amp; 적 있는 아무 지역 전투 시작</td><td>👢 <strong>신발:</strong> 목표 카드 1장 버려 X GP 획득 (X=CP)</td></tr>
+              <tr><td><strong>EN30</strong></td><td><strong>7 GP</strong></td><td>💬 <strong>대화:</strong> 행동(Act) 실행</td><td>🧰 <strong>보물상자:</strong> 컨트롤하는 산 지역당 3 GP</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: 확장 Mysthea: The Fall (협력) ==================== -->
+    <div id="tab-thefall" class="tab-content" style="display:none;">
+
+      <div class="tf-banner" id="sec-thefall">
+        <h2 class="tf-title">🌋 확장: 미스테아: 더 폴 (Mysthea: The Fall, 2020)</h2>
+        <p class="tf-sub">2~5인 협력 (1인 변형 지원) · 90~120분 · <em>Mysthea</em> 본판 + <em>Icaion</em> 본판 + <em>The Fall</em> 크로스오버 컴파트먼트(Icaion 박스 내장) 합본 게임</p>
+      </div>
+
+      <h3>1. 핵심 구성물 &amp; 세팅 (Getting Ready)</h3>
+      <ul>
+        <li><strong>필요 구성물:</strong> <em>Icaion</em>(게임 보드·이벤트 보드·지역 5·거신 카드 3·쾀 수정 150·비상 전원 5·거신 미니어처+원시 파편 16·시커 7·기생충 25·컬러 받침 5·기계 45기) + <em>Mysthea</em>(부유섬 5·지역 5·폭풍 1·시대 I~III 커맨드 60·요새 20·골렘 20·군대 40·몬스터 4[확장+3]·챔피언 7·아티팩트 5 — <em>※ Mysthea 미니어처의 컬러 링은 모두 제거</em>) + <em>The Fall</em>(캐릭터 카드 14·몬스터 카드 4[확장+3]·참조 카드 5).</li>
+        <li><strong>부유섬 &amp; 적 배치:</strong> 보드 분화구 5곳에 부유섬 5개를 <strong>아이콘 없는 면이 위로</strong> 무작위 배치 → 각 섬의 <strong>서로 다른 유형 지역</strong> 1곳에 <strong>골렘 4기</strong>씩(총 20기), 남은 빈 10개 지역에 <strong>군대 4기</strong>씩(총 40기) 배치. <em>(쾀 수정·기생충 공급처는 무한 간주)</em></li>
+        <li><strong>난이도 · 원시 파편(Primal Shards) · 도시 방어력:</strong> 난이도에 맞는 <strong>원시 파편 10개</strong>를 불투명 주머니에 넣고, 남은 파편 중 1개를 보드 외곽 트랙 <strong><code>99</code>(도시 방어력 DP)</strong>에 배치(나머지 5개 박스 보관). 주머니에서 <strong>5개를 보지 않고 뽑아 거신(Colossus) 받침대에 꽂고</strong>(주머니에 5개 잔류), 거신을 외곽 5개 노드 중 1곳에 무작위 배치.</li>
+        <li><strong>기계 45기 배치:</strong> 이카이온 15개 지역마다 <strong>같은 색상의 기계 3종(수확기·청소기·정제기)</strong> 배치. <strong>같은 유형의 지역 3곳은 모두 동일 색상 기계</strong>여야 함(색상당 9기).</li>
+        <li><strong>캐릭터 드래프트 &amp; 유물(Relic):</strong> 최연장자가 선. 미스테아/이카이온 캐릭터 덱 2더미로 나누어 선이 한 더미에서 뽑고, <strong>다음 플레이어부터 반드시 반대 게임 더미에서 번갈아</strong> 뽑음. 각자 대응 유물 타일(아티팩트 또는 비상 전원)을 <strong>충전 면</strong>으로 받음.</li>
+        <li><strong>초기 위치 &amp; 시작 쾀:</strong> 턴 순서대로 빈 노드에 배치 — <strong>미스테아 챔피언:</strong> 추락한 섬과 이카이온 2지역에 인접한 외곽 5노드 중 1곳 / <strong>이카이온 시커:</strong> 중앙 <strong>도시 5노드</strong> 중 1곳. 시작 노드에 인접한 <strong>2개 지역 색상의 쾀 수정 각 1개(총 2개)</strong> 획득.</li>
+        <li><strong>덱 구성 &amp; 초기 이벤트:</strong> 시대 I·II·III 커맨드 덱 3개, 이벤트 덱 14장(지역 10 + 거신 3 + 폭풍 1), 몬스터 덱 배치 → <strong>몬스터 1마리 즉시 공개·배치</strong> 후 난이도별 초기 이벤트 카드 공개·해결 <em>(세팅 중 폭풍 카드가 나오면 무시하고 다시 뽑은 뒤, 세팅 끝에 덱에 다시 섞음)</em>.</li>
+      </ul>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🎚️ 난이도별 원시 파편 &amp; 초기 이벤트</h4>
+          <table class="rule-table" style="margin:0;">
+            <thead><tr><th>난이도</th><th>파편 1/2/3 (총 10)</th><th>초기 이벤트</th></tr></thead>
+            <tbody>
+              <tr><td><strong>쉬움 (Easy)</strong></td><td>3 / 5 / 2</td><td><strong>2장</strong></td></tr>
+              <tr><td><strong>보통 (Normal)</strong></td><td>2 / 4 / 4</td><td><strong>3장</strong></td></tr>
+              <tr><td><strong>어려움 (Hard)</strong></td><td>1 / 4 / 5</td><td><strong>4장</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mini-card">
+          <h4>🏰 인원별 요새 지급 &amp; 1인 변형</h4>
+          <table class="rule-table" style="margin:0;">
+            <thead><tr><th>인원</th><th>1인당 요새 토큰</th></tr></thead>
+            <tbody>
+              <tr><td><strong>5인 / 4인 / 3인</strong></td><td>자기 색 <strong>1개 / 2개 / 3개</strong></td></tr>
+              <tr><td><strong>2인 (및 1인 변형)</strong></td><td>자기 색 <strong>3개 + 비참여 색 2개 (총 5개)</strong></td></tr>
+            </tbody>
+          </table>
+          <p style="margin:6px 0 0 0; font-size:12px;"><strong>👤 1인 변형:</strong> 2인 세팅 적용, <strong>캐릭터 2명</strong>을 번갈아 조종!</p>
+        </div>
+      </div>
+
+      <h3>2. 낮 페이즈 (Day Phase) — 일반 액션 최대 3회 + 무료 액션 각 1회</h3>
+      <p>일반 액션 6종 중 원하는 조합으로 <strong>최대 3회</strong>(중복 가능) 수행하고, 일반 액션 전후에 <strong>무료 액션 2종을 각 1회</strong> 수행할 수 있습니다.</p>
+      <table class="rule-table">
+        <thead><tr><th style="width:140px;">액션</th><th>정확한 규칙</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. 이동 (Move)</strong></td><td>인접 노드 1칸 이동. <strong>차례의 첫 행동으로 이동 시 최대 2칸!</strong> 요새 칸 통과 시 선택적으로 무료 +1칸; 다른 캐릭터 칸 진입 시 <strong>강제로 무료 +1칸</strong>(겹쳐 멈출 수 없음; 연쇄 가능).</td></tr>
+          <tr><td><strong>2. 수집 (Collect)</strong></td><td>내 노드에 접한 <strong>모든 지역(2~3곳)</strong>에서 해당 색 쾀 수정 1개씩 획득. <strong>개인 보유 한도 최대 6개</strong>(초과분 즉시 반납).</td></tr>
+          <tr><td><strong>3. 도시 보관 (Deposit)</strong></td><td><strong>도시 노드 5곳</strong> 중 하나에 있을 때 개인 쾀을 빈 도시 칸(최대 5칸)에 보관(1회 행동으로 여러 개 가능, 기존 수정 교체 가능, 기생충 보관 불가). 도시의 쾀은 <strong>모든 플레이어 공용</strong>! <em>(적이 포위한 도시 칸은 영구 봉쇄)</em></td></tr>
+          <tr><td><strong>4. 적 공격 (Attack Enemies)</strong></td><td>인접 이카이온 1지역의 적 공격. 해당 지역 색 <strong>쾀 1~3개</strong> 지불 → <strong>시대 I → II → III</strong> 순으로 커맨드 카드 1~3장 공개(중복 시대 불가, 아이콘 무시·<strong>좌상단 힘 숫자 &amp; 배너 색만 사용</strong>). 총 힘으로 적 제거(우선순위: <strong>골렘 2 &gt; 군대 1 &gt; 기생충 1</strong>). 힘 부족 시 공격 실패·행동 낭비.<br>• 처치된 골렘/군대는 <strong>단일 부유섬 1곳</strong>으로 귀환(골렘은 골렘 지역, 군대는 나머지 2지역 분배).<br>• 처치된 <strong>기생충</strong>은 개인 획득(<strong>최대 2기</strong> 보유, 야생 쾀 1로 사용 가능).</td></tr>
+          <tr><td><strong>5. 몬스터 공격 (Attack Monster)</strong></td><td>몬스터 있는 부유섬 인접 시, 그 섬의 <strong>3지역 중 아무 색 쾀</strong>으로 시대 I→II→III 카드 1~3장 공개. <code>총 힘 ≥ 몬스터 힘</code>이면 몬스터 제거(카드 덱 맨 아래). <code>총 힘 &gt; 몬스터 힘</code>이면 <strong>섬멸 보너스</strong> 발동!</td></tr>
+          <tr><td><strong>6. 거신 조사 (Investigate Colossus)</strong></td><td><strong>거신과 같은 노드</strong>에서 거신 받침의 <strong>원시 파편 1개</strong> 뽑아 값(<code>1/2/3</code>) 확인 → 거신 인접 <strong>2개 지역 색 쾀 쌍을 파편 값만큼</strong> 지불(값1=2개, 값2=4개, 값3=6개; 도시 공용 쾀 합산 가능). 성공 시 파편 획득 후 <strong>도시 노드 1곳으로 이동</strong>. 실패 시 쾀 미소비·파편 재삽입·행동 낭비.</td></tr>
+          <tr class="row-green"><td><strong>[무료] 기계 활성화</strong><br><em>(턴당 1회)</em></td><td>인접 지역에 <strong>내 색 기계</strong>가 있을 때 1기 활성: <strong>수확기(Harvester)</strong>=해당 지역 쾀 +1 / <strong>청소기(Scavenger)</strong>=그 지역 노드에 요새 1 건설 / <strong>정제기(Refiner)</strong>=그 지역 적 1기 즉시 처치(골렘&gt;군대&gt;기생충).</td></tr>
+          <tr class="row-purple"><td><strong>[무료] 유물 사용</strong><br><em>(턴당 전체 1회)</em></td><td>충전된 유물을 방전하고 캐릭터 유물 능력 발동. <strong>다른 플레이어 차례에도</strong> 현재 활성 캐릭터가 대상이라면 사용 가능(단, 한 차례에 전체 합쳐 <strong>최대 1개 유물</strong>만 사용).</td></tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>⚡ 섬멸 보너스 (Eradication Bonus)</h4>
+          <p>지역의 <strong>모든 적을 처치</strong>(또는 몬스터 힘을 <strong>초과</strong>해 처치)하고 <strong>힘이 1 이상 남았을 때</strong>, 공개한 커맨드 카드 중 <strong>배너 색 1개</strong> 선택:</p>
+          <ul>
+            <li><span class="c-red">빨강 (번개):</span> 보드 <strong>아무 지역</strong>의 군대 1기 처치</li>
+            <li><span class="c-blue">파랑 (소용돌이):</span> 원하는 색 쾀 1개를 <strong>아무 플레이어</strong>에게 지급</li>
+            <li><span class="c-yellow">노랑 (날개):</span> <strong>아무 캐릭터</strong> 1명을 인접 노드로 1칸 이동</li>
+            <li><span class="c-green">초록 (톱니):</span> 아무 지역의 군대/골렘 1기를 인접 지역으로 이동 <em>(적 공격 미발동)</em></li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>💎 야생 쾀 변환 &amp; 5개 지역 색상</h4>
+          <ul>
+            <li><strong>야생 쾀 규칙:</strong> 쾀을 지불할 때 언제든 개인 보유 <strong>동일 색 쾀 2개 = 원하는 색 쾀 1개</strong> 또는 <strong>기생충 1기 = 원하는 색 쾀 1개</strong>로 대체 가능!</li>
+            <li><strong>5개 지역 &amp; 쾀 색상:</strong> 강(파랑) / 산(주황·갈색) / 숲(초록) / 안개의 땅(회색·투명) / 수정 지역(분홍·자주).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>3. 밤 페이즈 (Night Phase) · 적 공격 · 승패 조건</h3>
+      <ul>
+        <li><strong>🗺️ 지역 카드 — 해당 유형 1번째 공개 (강습):</strong> ① 해당 유형 <strong>내부 지역</strong>으로 인접 외부 3지역에서 적 각 1기 이동 <em>(우선순위: 골렘 &gt; 군대; 기생충 이동 안 함)</em>. ② <strong>거신에 가장 가까운 2개 섬</strong> 중 해당 유형을 가진 섬에서 인접한 <strong>2개 보드 지역에 적 각 1기씩</strong> 방출. ③ 섬에서 2기를 못 내보내면(1기 또는 0기) <strong>도시 방어력 -5 DP</strong>.</li>
+        <li><strong>🗺️ 지역 카드 — 해당 유형 2번째 공개 (침공):</strong> 첫 카드 위에 겹쳐 배치. 보드의 <strong>5개 섬 전체</strong> 중 해당 유형을 가진 모든 섬에서 인접 2개 지역에 적 각 1기씩 방출(부족한 섬마다 <strong>도시 -5 DP</strong>).</li>
+        <li><strong>⛈️ 폭풍 카드:</strong> 몬스터 덱 위 옆에 배치 → ① <strong>몬스터 1마리 공개·배치</strong> ② 내부 5개 지역에서 <strong>도시 칸으로 적 각 1기씩 포위 이동</strong>(빈 칸 없으면 쾀 제거; 포위 적은 제거 불가!) ③ <strong>전원 유물 재충전</strong>.</li>
+        <li><strong>🗿 거신 카드 (아이콘 무시):</strong> ① 거신 인접 2개 지역에 <strong>기생충 각 1기</strong> 배치 ② 도시 피해 = <strong>(보드 전체 기생충 수 × 2) + (현재 모든 몬스터 힘 합계)</strong> <em>(※ Boulron은 고정 10 피해)</em> ③ 주머니에서 원시 파편 1개 뽑아 보드 옆에 공개하고 <strong>값만큼 거신을 시계 방향 이동</strong>.</li>
+        <li><strong>🔄 5번째 마지막 지역 유형 공개 시 리셋:</strong> 효과 해결 후 공개된 모든 이벤트 카드를 이벤트 덱에 다시 섞고, 보드 옆 공개된 원시 파편을 주머니로 반환! <strong>폭풍 카드가 나오지 않았다면 전원 유물 재충전.</strong></li>
+        <li><strong>💥 적 공격 (Enemy Attack):</strong> 이동 후 한 지역에 <strong>적이 3기 이상</strong>이 되면 즉시 발동 (우선순위 순): <strong>a. 수확기 제거 → b. 청소기 제거 → c. 정제기 제거 → d. 기계 없으면 도시 방어력 -5 DP</strong>.</li>
+      </ul>
+
+      <div class="grid-2">
+        <div class="info-box" style="margin:0;">
+          <strong>🏆 승리 조건:</strong> <em>거신 조사</em>로 거신 받침의 <strong>마지막(5번째) 원시 파편</strong>을 획득했고, 직후 <strong>모든 플레이어가 원시 파편을 최소 1개 이상</strong> 보유하면 즉시 승리! <em>(불가능해진 순간 획득 파편 전부 거신에 재삽입)</em>
+        </div>
+        <div class="warn-box" style="margin:0;">
+          <strong>💀 패배 조건 (하나라도 충족 시 즉시 패배):</strong> ① 도시 방어력 <code>≤ 0</code> ② <strong>도시 칸 5곳 모두</strong> 적 포위 ③ 부유섬 중 <strong>적이 0기인 섬</strong> 발생<em>(몬스터 제외)</em> ④ <strong>한 색상의 기계(9기)</strong> 전멸.
+        </div>
+      </div>
+
+      <h3>4. The Fall 몬스터 7종 &amp; 캐릭터 14종 (고유 능력 + 유물 능력)</h3>
+      <table class="rule-table">
+        <thead><tr><th style="width:145px;">몬스터 (기본 4 / 확장 3*)</th><th style="width:45px;">힘</th><th>The Fall 상시/출현 효과</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Onygauros</strong></td><td><strong>9</strong></td><td>플레이 중 <strong>섬멸 보너스</strong> 사용 불가.</td></tr>
+          <tr><td><strong>Caerulas</strong></td><td><strong>6</strong></td><td>플레이 중 <strong>거신 조사(Investigate)</strong> 액션 불가.</td></tr>
+          <tr><td><strong>Utcoro</strong></td><td><strong>6</strong></td><td>출현 시 전원 유물 방전; 제거 전까지 <strong>유물 재충전 불가</strong>.</td></tr>
+          <tr><td><strong>Cannibarok</strong></td><td><strong>7</strong></td><td>출현 시 해당 섬 <strong>군대의 절반(올림)</strong>을 카드 위에 올려 격리(제거 시 섬 복귀).</td></tr>
+          <tr><td><strong>Kodror*</strong></td><td><strong>8</strong></td><td>전원 가능하면 보드 위 <strong>요새 1개 제거</strong>. 플레이 중 <strong>기계 활성화 불가</strong>.</td></tr>
+          <tr><td><strong>Obsidusa*</strong></td><td><strong>7</strong></td><td>출현 시 해당 섬 <strong>모든 골렘</strong>을 카드 위에 올려 격리(제거 시 섬 복귀).</td></tr>
+          <tr><td><strong>Boulron*</strong></td><td><strong>5</strong></td><td>거신 카드 해결 시 도시에 <strong>10 피해</strong>(힘 5 대신 10 적용).</td></tr>
+        </tbody>
+      </table>
+
+      <table class="rule-table">
+        <thead><tr><th style="width:130px;">캐릭터 (출신)</th><th>상시 캐릭터 능력</th><th>유물 능력 (Use the Relic)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Kolbor &amp; Malabor</strong><br><em>(Mysthea)</em></td><td>1액션 소비해 섬 인접 노드 → 가장 가까운 2개 섬의 노드 중 하나로 이동.</td><td>내 노드 인접 지역들 사이에서 적을 자유 재배치 <em>(적 공격 미발동)</em>.</td></tr>
+          <tr><td><strong>Leheir</strong> <em>(Mysthea)</em></td><td>턴당 1회 타인과 쾀 수정 2개씩 동시 교환.</td><td>보드 위 다른 캐릭터 1명과 위치 맞바꿈.</td></tr>
+          <tr><td><strong>CR-2T1</strong> <em>(Mysthea)</em></td><td>기계 활성화 시 같은 지역의 내 다른 기계 1기 추가 활성.</td><td>파괴된 기계 1기를 동종 기계 없는 지역에 복구 배치.</td></tr>
+          <tr><td><strong>Sanya</strong> <em>(Mysthea)</em></td><td>이동(Move) 시 항상 최대 <strong>2칸</strong> 이동 가능.</td><td>다른 캐릭터가 없는 보드의 <strong>아무 노드</strong>로 순간이동.</td></tr>
+          <tr><td><strong>Telron</strong> <em>(Mysthea)</em></td><td>자기 차례 시작 시 이벤트 덱 맨 위 1장 확인 후 복귀.</td><td>거신을 시계 또는 반시계 방향으로 <strong>1노드</strong> 이동.</td></tr>
+          <tr><td><strong>Anuth</strong> <em>(Mysthea)</em></td><td>공격 시 항상 총 힘 <strong>+2</strong>.</td><td>이번 턴 종료까지 공격할 때마다 총 힘 <strong>+2</strong> <em>(고유 능력과 중첩=+4)</em>.</td></tr>
+          <tr><td><strong>Celethe</strong> <em>(Mysthea)</em></td><td>쾀 수집 시 수집한 1개를 원하는 색 쾀으로 교체 가능.</td><td>공급처에서 원하는 색 <strong>쾀 3개</strong> 즉시 획득.</td></tr>
+          <tr class="row-blue"><td><strong>The Lone Survivor</strong><br><em>(Icaion)</em></td><td>공격 시 커맨드 카드를 <strong>시대 III → II → I 역순</strong>으로 공개!</td><td>내 노드 인접한 <strong>각 지역마다 적 1기</strong> 자동 처치.</td></tr>
+          <tr class="row-blue"><td><strong>The Outsider</strong><br><em>(Icaion)</em></td><td>적 공격에서 골렘을 1기 이상 처치하면 자동으로 <strong>섬멸 보너스</strong> 획득.</td><td>거신 조사 성공 시 도시로 되돌아가지 않고 제자리 유지.</td></tr>
+          <tr class="row-blue"><td><strong>The Heir</strong> <em>(Icaion)</em></td><td>기생충 1기 소비 시 야생 쾀 1개 대신 <strong>동일 색 쾀 2개</strong> 생성.</td><td>위치 무관하게 <strong>최대 3개 쾀</strong>을 도시에 보관(Deposit).</td></tr>
+          <tr class="row-blue"><td><strong>The Cursed</strong> <em>(Icaion)</em></td><td>섬멸 보너스 발동 시 공개된 <strong>모든 커맨드 카드</strong>의 보너스를 전부 획득!</td><td>위치 무관하게 아무 몬스터 즉시 공격 <strong>(행동 미소비)</strong>.</td></tr>
+          <tr class="row-blue"><td><strong>The Creature</strong><br><em>(Icaion)</em></td><td>이동(Move) 시 자신 대신 <strong>다른 캐릭터</strong> 이동 가능.</td><td>다른 플레이어 1명의 <strong>유물 능력을 복사</strong>해 실행.</td></tr>
+          <tr class="row-blue"><td><strong>The Machine</strong><br><em>(Icaion)</em></td><td>턴당 1회 아무 <strong>요새 1개</strong>를 현재 위치에서 최대 2노드 이동.</td><td>거신 받침의 원시 파편 1개를 비밀 확인 후 제자리 복귀.</td></tr>
+          <tr class="row-blue"><td><strong>The Criminal</strong><br><em>(Icaion)</em></td><td><strong>갑옷 해제:</strong> 첫 행동 이동 최대 <strong>3칸</strong>.<br><strong>갑옷 착용:</strong> 인접 지역 적 공격 발동 조건이 <strong>4기 이상</strong>으로 완화.</td><td>갑옷을 <strong>착용하거나 해제</strong> <em>(교체형 상체 미니어처; 시작 시 선택)</em>.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>5. 크로니클 게임 시스템 (Chronicle Game System, CGS)</h3>
+      <ul>
+        <li><strong>Mysthea 직후 플레이:</strong> 이전 게임의 캐릭터 유지 + 획득한 커맨드 카드로 <strong>개인 덱</strong>을 구성해 공격 시 3시대 공용 덱 대신 개인 덱에서 최대 3장 공개(소진 시 셔플).</li>
+        <li><strong>Icaion 직후 플레이:</strong> 이전 캐릭터 유지 + 배치했던 기계를 보드에 그대로 남기고 비참여 색 기계만 빈 지역에 고르게 추가 배치. 누구나 <strong>색 무관 모든 기계 활성 가능</strong>하며, <strong>자기 색 기계 활성 시 효과 2배</strong>! 건설된 <strong>불가사의(Wonders)</strong> 보유자는 시작 시 해당 지역 쾀 +1을 받고, 적 공격 시 기계 대신 <strong>불가사의가 방패로 먼저 파괴</strong>됩니다.</li>
+        <li><strong>Mysthea + Icaion 모두 플레이 후:</strong> 위 두 규칙 동시 적용. 선부터 미스테아/이카이온 캐릭터를 번갈아 선택(같은 게임 출신 최대 3명). 남은 공용 커맨드 카드로 3시대 덱 구성(3장 이하 덱은 미사용, 이카이온 시커가 뽑아야 하면 원하는 미스테아 챔피언 개인 덱에서 드로우).</li>
+      </ul>
+    </div>
+
+    <!-- ==================== TAB 5: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="color:#475569;">모임에서 합의한 하우스 룰(예지 조우 변형, 전문가 드래프트, 몬스터 고유 행동 적용 여부 등)이나 전략 메모를 저장하세요. 데이터는 이 브라우저의 로컬 스토리지(<code>mysthea_user_notes</code>)에 자동 보관됩니다.</p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 초플 시 몬스터 고유 행동 생략, 예지 조우 적용 등)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="상세 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">JSON 복원</button>
+          <input type="file" id="importFileInput" accept="application/json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 카드·조우 시대 필터
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const eraBlocks = document.querySelectorAll('.era-block');
+
+      function filterEra(eraKey) {
+        filterBtns.forEach(b => b.classList.toggle('active', b.dataset.era === eraKey));
+        eraBlocks.forEach(block => {
+          block.style.display = (eraKey === 'all' || block.dataset.eraBlock === eraKey) ? 'block' : 'none';
+        });
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => filterEra(btn.dataset.era));
+      });
+
+      // 빠른 목차 칩 클릭 시 탭 & 필터 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+              const parentBlock = target.closest('.era-block');
+              if (parentBlock && parentBlock.style.display === 'none') {
+                filterEra('all');
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+        const parentBlock = target.closest('.era-block');
+        if (parentBlock && parentBlock.style.display === 'none') {
+          filterEra('all');
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'mysthea_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `mysthea_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            const parentBlock = targetEl.closest('.era-block');
+            if (parentBlock && parentBlock.style.display === 'none') filterEra('all');
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>
