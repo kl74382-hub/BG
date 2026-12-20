@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>존 컴퍼니: 제2판 (John Company: Second Edition) — 공식 규칙 &amp; 왕실 AI 통합 웹 매뉴얼</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap');
+
+    :root {
+      --crimson: #7f1d1d;
+      --crimson-dark: #450a0a;
+      --crimson-mid: #991b1b;
+      --crimson-soft: #fef2f2;
+      --navy: #1e293b;
+      --navy-deep: #0f172a;
+      --brass: #92400e;
+      --brass-bright: #d97706;
+      --brass-soft: #fffbeb;
+      --forest: #166534;
+      --forest-soft: #f0fdf4;
+      --purple: #5b21b6;
+      --purple-soft: #f5f3ff;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+      font-size: 14.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ================= 상단 고정 네비게이션 바 ================= */
+    .top-nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(135deg, #0f172a 0%, #450a0a 100%);
+      color: #ffffff;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.3);
+      border-bottom: 2px solid #d97706;
+    }
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.24); color: #ffffff; }
+    .nav-btn.accent {
+      background: #b45309;
+      border-color: #f59e0b;
+      color: #ffffff;
+    }
+    .nav-btn.accent:hover { background: #92400e; color: #ffffff; }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 8px;
+      padding: 4px 10px;
+    }
+    .search-box input {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 13.5px;
+      width: 230px;
+      outline: none;
+      font-family: inherit;
+    }
+    .search-box input::placeholder { color: #e2e8f0; }
+    .search-count {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fef08a;
+      min-width: 46px;
+      text-align: center;
+    }
+    .search-nav-btn {
+      background: rgba(255, 255, 255, 0.18);
+      border: none;
+      color: #ffffff;
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .search-nav-btn:hover { background: rgba(255, 255, 255, 0.32); }
+
+    /* ================= 컨테이너 & 히어로 배너 ================= */
+    .container {
+      max-width: 1160px;
+      margin: 20px auto 48px;
+      padding: 0 16px;
+    }
+    .hero-banner {
+      background: linear-gradient(135deg, #450a0a 0%, #7f1d1d 52%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+      border-bottom: 4px solid #d97706;
+    }
+    .hero-banner h1 {
+      color: #ffffff;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .hero-banner .hero-sub {
+      color: #fef08a;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(254, 240, 138, 0.45);
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 99px;
+    }
+
+    /* ================= 탭 바 ================= */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+    .tab-btn {
+      flex: 1 1 180px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: #f8fafc;
+      color: #334155;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      background: #fee2e2;
+      color: #7f1d1d;
+      border-color: #fca5a5;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #7f1d1d 0%, #450a0a 100%);
+      color: #ffffff;
+      border-color: #450a0a;
+      box-shadow: 0 3px 10px rgba(127, 29, 29, 0.28);
+    }
+    .notes-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 99px;
+      background: #d97706;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ================= 빠른 목차 (TOC) ================= */
+    .toc-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--crimson);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+    .toc-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--crimson);
+      margin-bottom: 8px;
+    }
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .toc-link {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 0.15s;
+    }
+    .toc-link:hover {
+      background: #7f1d1d;
+      border-color: #7f1d1d;
+      color: #ffffff;
+    }
+
+    /* ================= 섹션 카드 ================= */
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      scroll-margin-top: 72px;
+    }
+    .section-header {
+      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+      color: #ffffff;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 3px solid #d97706;
+    }
+    .section-header.crimson {
+      background: linear-gradient(135deg, #450a0a 0%, #7f1d1d 100%);
+      color: #ffffff;
+    }
+    .section-header.brass {
+      background: linear-gradient(135deg, #78350f 0%, #92400e 100%);
+      color: #ffffff;
+    }
+    .section-header.purple {
+      background: linear-gradient(135deg, #3b0764 0%, #5b21b6 100%);
+      color: #ffffff;
+    }
+    .section-header h2 {
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 900;
+      margin: 0;
+    }
+    .section-header .sec-tag {
+      color: #fef08a;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.45);
+      padding: 3px 10px;
+      border-radius: 99px;
+      border: 1px solid rgba(254, 240, 138, 0.35);
+    }
+    .section-body {
+      padding: 18px 20px;
+    }
+
+    h3.sub-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--crimson);
+      margin: 16px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid #fecaca;
+    }
+    h3.sub-title:first-child { margin-top: 0; }
+    h4.mini-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 12px 0 6px;
+    }
+
+    p { margin-bottom: 8px; }
+    ul, ol { padding-left: 20px; margin-bottom: 10px; }
+    li { margin-bottom: 4px; }
+
+    /* ================= 테이블 ================= */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 10px 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: #ffffff;
+    }
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 800;
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 2px solid #94a3b8;
+      border-right: 1px solid #cbd5e1;
+    }
+    th:last-child, td:last-child { border-right: none; }
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      vertical-align: top;
+      color: var(--text);
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) td { background: #f8fafc; }
+    .center { text-align: center; }
+
+    /* 성향 헤더 컬러 (고대비 보장) */
+    th.st-bull { background: #7f1d1d; color: #ffffff; text-align: center; }
+    th.st-stag { background: #854d0e; color: #ffffff; text-align: center; }
+    th.st-lion { background: #b91c1c; color: #ffffff; text-align: center; }
+    th.st-bear { background: #9a3412; color: #ffffff; text-align: center; }
+    th.st-peacock { background: #5b21b6; color: #ffffff; text-align: center; }
+
+    /* ================= 그리드 & 콜아웃 ================= */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 10px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 10px 0;
+    }
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .info-box h4 {
+      color: var(--navy-deep);
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .callout {
+      background: var(--brass-soft);
+      border-left: 4px solid #b45309;
+      border-radius: 0 8px 8px 0;
+      padding: 11px 14px;
+      margin: 10px 0;
+      font-size: 13.8px;
+      color: #1e293b;
+    }
+    .callout.danger {
+      background: var(--crimson-soft);
+      border-left-color: var(--crimson-mid);
+    }
+    .callout.success {
+      background: var(--forest-soft);
+      border-left-color: var(--forest);
+    }
+    .callout.purple {
+      background: var(--purple-soft);
+      border-left-color: var(--purple);
+    }
+
+    /* 배지 / 필 */
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+    .b-red { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .b-green { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .b-amber { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .b-blue { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .b-purple { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
+    .b-navy { background: #e2e8f0; color: #0f172a; border: 1px solid #94a3b8; }
+
+    /* 왕실 청탁 큐브 표시 */
+    .cube-give {
+      display: inline-block;
+      background: #991b1b;
+      color: #ffffff;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 12px;
+    }
+    .cube-get {
+      display: inline-block;
+      background: #1d4ed8;
+      color: #ffffff;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 12px;
+    }
+    .cube-must {
+      display: inline-block;
+      background: #450a0a;
+      color: #fef08a;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    /* ================= 하우스 룰 & 메모 탭 ================= */
+    .notes-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .note-form-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .note-input, .note-select, .note-textarea {
+      font-family: inherit;
+      font-size: 13.5px;
+      border: 1px solid #94a3b8;
+      border-radius: 7px;
+      padding: 8px 10px;
+      background: #ffffff;
+      color: var(--text);
+    }
+    .note-input { flex: 1 1 220px; }
+    .note-select { min-width: 150px; font-weight: 700; }
+    .note-textarea { width: 100%; min-height: 82px; resize: vertical; }
+    .btn-primary {
+      background: var(--crimson);
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--crimson-dark); color: #ffffff; }
+    .btn-outline {
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #94a3b8;
+      border-radius: 7px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-outline:hover { background: #f1f5f9; }
+    .note-list { display: flex; flex-direction: column; gap: 10px; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--crimson);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .note-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .note-item-title { font-weight: 800; font-size: 14.5px; color: var(--navy-deep); }
+    .note-item-body { white-space: pre-wrap; font-size: 13.8px; color: var(--text); margin-bottom: 6px; }
+    .note-item-meta { font-size: 11.5px; color: var(--muted); }
+
+    /* ================= 검색 하이라이트 ================= */
+    mark.search-hl {
+      background: #fde047;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+    mark.search-hl.active-hl {
+      background: #ea580c;
+      color: #ffffff;
+    }
+
+    /* ================= 반응형 & 인쇄 ================= */
+    @media (max-width: 820px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .hero-banner { padding: 18px; }
+      .hero-banner h1 { font-size: 21px; }
+      .search-box input { width: 150px; }
+    }
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body { background: #ffffff; font-size: 10pt; }
+      .top-nav-bar, .tab-bar, .toc-box { display: none !important; }
+      .container { max-width: none; margin: 0; padding: 0; }
+      .tab-panel { display: none !important; }
+      .tab-panel.active { display: block !important; }
+      .section-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 상단 고정 네비게이션 바 -->
+  <nav class="top-nav-bar">
+    <div class="nav-group">
+      <a class="nav-btn" href="index.html">🏠 전체 허브</a>
+      <a class="nav-btn accent" href="JohnCompany_player_aid_v1.0_KO.html">📄 A4 요약 참조표</a>
+      <button type="button" class="nav-btn" onclick="window.print()">🖨️ 현재 탭 인쇄</button>
+    </div>
+    <div class="search-box">
+      <span style="color:#fef08a;">🔍</span>
+      <input type="text" id="searchInput" placeholder="전체 탭 규칙 검색 (/)" autocomplete="off" />
+      <span id="searchCount" class="search-count"></span>
+      <button type="button" class="search-nav-btn" id="prevMatch" title="이전 결과 (Shift+Enter)">▲</button>
+      <button type="button" class="search-nav-btn" id="nextMatch" title="다음 결과 (Enter)">▼</button>
+      <button type="button" class="search-nav-btn" id="clearSearch" title="초기화 (Esc)">✕</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- 히어로 배너 -->
+    <header class="hero-banner">
+      <h1>존 컴퍼니: 제2판 (John Company: Second Edition)</h1>
+      <div class="hero-sub">영국 동인도 회사의 흥망과 가문의 야망 — 공식 규칙서 v1.1 · 무역 독점 해제 · 왕실 핸드북 v1.1 완전 참조 매뉴얼</div>
+      <div class="meta-badges">
+        <span class="meta-badge">👥 1~6인 (베스트 4~5인)</span>
+        <span class="meta-badge">⚖️ BGG 웨이트 4.45</span>
+        <span class="meta-badge">📚 히트 게임즈 한국어판 v1.1</span>
+        <span class="meta-badge">👑 1~2인 왕실 AI 완역 수록</span>
+        <span class="meta-badge">🏢 1710 · 1758 · 1813 시나리오</span>
+      </div>
+    </header>
+
+    <!-- 탭 바 -->
+    <div class="tab-bar" id="tab-bar" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="tab-manual" onclick="switchTab('tab-manual')">📖 규칙 및 참조표</button>
+      <button type="button" class="tab-btn" data-tab="tab-deregulation" onclick="switchTab('tab-deregulation')">🏢 무역 독점 해제 &amp; 상회</button>
+      <button type="button" class="tab-btn" data-tab="tab-crown" onclick="switchTab('tab-crown')">👑 왕실 AI (1~2인)</button>
+      <button type="button" class="tab-btn" data-tab="tab-notes" onclick="switchTab('tab-notes')">📝 하우스 룰 &amp; 메모 <span id="notesBadge" class="notes-badge">0</span></button>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- TAB 1: 규칙 및 참조표 -->
+    <!-- ================================================================== -->
+    <div id="tab-manual" class="tab-panel active">
+      <div class="toc-box">
+        <div class="toc-title">빠른 섹션 이동</div>
+        <div class="toc-links">
+          <a class="toc-link" href="#sec-setup">1. 시나리오·세팅·협상</a>
+          <a class="toc-link" href="#sec-round">2. 라운드 9단계 · 사교·가문</a>
+          <a class="toc-link" href="#sec-hiring">3. 고용 및 조직도</a>
+          <a class="toc-link" href="#sec-company">4. 회사 운영 전 직책</a>
+          <a class="toc-link" href="#sec-revenue">5. 보너스 &amp; 수익</a>
+          <a class="toc-link" href="#sec-india">6. 인도 이벤트 &amp; 지역 손실</a>
+          <a class="toc-link" href="#sec-parliament">7. 의회 소집 &amp; 유지</a>
+          <a class="toc-link" href="#sec-scoring">8. 게임 종료 &amp; 최종 점수</a>
+        </div>
+      </div>
+
+      <!-- 1. 시나리오 · 세팅 · 지도 · 협상 -->
+      <section class="section-card" id="sec-setup">
+        <div class="section-header crimson">
+          <h2>1. 시나리오 · 초기 세팅 · 인도 지도 · 협상과 거래</h2>
+          <span class="sec-tag">규칙서 p.2~8</span>
+        </div>
+        <div class="section-body">
+          <h3 class="sub-title">시나리오 4종 비교</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>시나리오</th>
+                  <th>권장 플레이어 / 숙련도</th>
+                  <th>무역 독점 해제</th>
+                  <th>특징 및 세팅 참고</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1710년</strong></td>
+                  <td>첫 플레이 · 입문 권장</td>
+                  <td><span class="badge b-navy">불가 (독점 유지)</span></td>
+                  <td>동인도 회사 초기 성장기. 기본 규칙 습득에 최적화.</td>
+                </tr>
+                <tr>
+                  <td><strong>1710년 (긴 버전)</strong></td>
+                  <td>숙련자 (최대 8라운드)</td>
+                  <td><span class="badge b-amber">투표로 해제 가능</span></td>
+                  <td>1710년 세팅으로 시작하되 라운드가 길고 무역 독점 해제 투표 적용.</td>
+                </tr>
+                <tr>
+                  <td><strong>1758년</strong></td>
+                  <td>1710년 2회 이상 경험 권장</td>
+                  <td><span class="badge b-amber">투표로 해제 가능</span></td>
+                  <td>중반기 제국 확장 시나리오. 독점 상태에서 시작하며 평판/부채로 해제 투표 가능.</td>
+                </tr>
+                <tr>
+                  <td><strong>1813년</strong></td>
+                  <td>최상급 (5~6인 최적)</td>
+                  <td><span class="badge b-red">시작 시 이미 해제</span></td>
+                  <td>처음부터 무역 독점 해제 및 상회(사설 무역) 규칙 전면 적용.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-title">공통 초기 세팅 요약 (1~13단계)</h3>
+          <div class="grid-2">
+            <div class="info-box">
+              <h4>게임 보드 &amp; 트랙 준비</h4>
+              <ul>
+                <li><strong>회사 자금</strong>: <strong>£5</strong> 칸에 마커 배치.</li>
+                <li><strong>권력 마커 4종</strong>(운송·제조·사교·회사 주식): 보드 표시 칸에 배치.</li>
+                <li><strong>승점 마커</strong>: 전원 <strong>0</strong> 칸. <strong>약탈금 토큰</strong>: <strong>£ 면</strong>이 보이게 각 지역 배치(£4~£9).</li>
+                <li><strong>시나리오 카드 적용</strong>: 회사 평판·부채·관구 금고·통과된 법·군대 연대·인도 지역 타워/돔/깃발/코끼리·시작 연도(라운드 마커 &amp; 총리 다이얼) 세팅.</li>
+                <li><strong>사교 시즌 진열대</strong>: 명성·모략 덱에서 <strong>3장</strong> 배치(명성 앞면 공개 / 모략 뒷면 비공개).</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>가문 구성물 &amp; 준비 카드 분배</h4>
+              <ul>
+                <li><strong>가문 기본 지급</strong>: 가문 구성원 18명, 승점 마커 1, <strong>계약 증서 5장</strong>, 유리 기회 마커 1, 가문 보드 1, 상회 큐브 2, 상회 전략 카드 4장.</li>
+                <li><strong>준비 카드 분배</strong>: 기본 12장 분배(<strong>5인 +3장, 6인 +6장</strong> 추가). 선택 규칙으로 3장씩 받아 1장 선택 후 왼쪽으로 넘기는 드래프트 가능.</li>
+                <li><strong>무한 자원</strong>: 자금(£), 트로피·통과 법 토큰, 주사위, 연대, 회사 자금, 승점, 투표수는 공급 제한 없음.</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3 class="sub-title">인도 지도 핵심 개념 (8개 지역 &amp; 제국)</h3>
+          <ul>
+            <li><strong>전력</strong>: 지역에 쌓인 <strong>타워 층수</strong> = 전력 (돔 자체는 전력 미포함). 어두운 테두리 무역 거점 = <strong>모항</strong>.</li>
+            <li><strong>자주권 지역</strong>(별 큰 깃발 또는 깃발 없는 돔): 위기 시 <strong>침공</strong> 수행. / <strong>종속 지역</strong>(작은 깃발 또는 돔 없음): 위기 시 <strong>반란</strong> 수행.</li>
+            <li><strong>제국</strong>: 수도(별 깃발) 1곳 + 종속 지역 1곳 이상. 침공 시 공격·방어 모두 <strong>제국 전체 전력 합산</strong>. 수도만 남으면 제국 해체(깃발 회수).</li>
+            <li><strong>코끼리 위치</strong>: 지역 <strong>경계</strong> 위 = 침공 임박(꼬리=공격, 머리=방어) / 지역 <strong>중앙</strong> 또는 수도 방향 = 반란 임박.</li>
+          </ul>
+
+          <h3 class="sub-title">협상과 거래 (Negotiation)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th style="width:20%;">구분</th><th>해당 자산 및 상세 규칙</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge b-green">거래 가능</span></td>
+                  <td>사업체(조선소·작업장·사치품·명성 사업체), <strong>비공개 모략 카드</strong>(소유자가 혼자 확인 후 비공개로 거래 가능), 가문 금고 자금(£), <strong>회사·상회 주식</strong>(가문 토큰 교체 — 단, <strong>의장 슬롯 주식은 거래 불가</strong>), <strong>계약 증서 5장</strong>(청구로 강제 이행, 최종 점수 계산 시 청구 불가).</td>
+                </tr>
+                <tr>
+                  <td><span class="badge b-red">거래 불가</span></td>
+                  <td>직책 보유자, 서기, 장교, 연금 수령자, <strong>배우자 카드</strong>, 통과한 법 토큰, <strong>공개된 모략 카드</strong>, 총리 다이얼, 트로피 토큰.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout danger">
+            <strong>협상 3대 철칙</strong>: ① <strong>즉시 이전만 구속력 있음</strong>(미래 약속은 비구속적). ② <strong>황금률</strong> — 이전된 자산은 같은 라운드에 두 번 활성화할 수 없음(예: 의회 투표 후 넘긴 사업체 재투표 불가). ③ 게임이 종료되면 협상·계약 증서 청구·모략 카드 사용 즉시 중단.
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 라운드 9단계 · 사교 시즌 · 가문 -->
+      <section class="section-card" id="sec-round">
+        <div class="section-header">
+          <h2>2. 라운드 9단계 · I. 사교 시즌 · II. 가문 단계</h2>
+          <span class="sec-tag">규칙서 p.10~14</span>
+        </div>
+        <div class="section-body">
+          <div class="callout">
+            <strong>라운드 순서</strong>: <strong>I. 사교 시즌</strong><em>(1라운드 생략)</em> → <strong>II. 가문</strong> → <em>(독점 해제 시 상회 단계)</em> → <strong>III. 고용</strong> → <strong>IV. 회사 운영</strong> → <strong>V. 보너스</strong> → <strong>VI. 수익</strong> → <strong>VII. 인도 이벤트</strong> → <strong>VIII. 의회 소집</strong> → <strong>IX. 유지 및 재정비</strong><em>(마지막 라운드 생략)</em>
+          </div>
+
+          <h3 class="sub-title">I. 사교 시즌 (1라운드 생략)</h3>
+          <div class="grid-3">
+            <div class="info-box">
+              <h4>1) 인력 감소 (전원 동시)</h4>
+              <ul>
+                <li>보유 직책 카드당 주사위 1개 굴림.</li>
+                <li>카드의 <strong>피로 큐브 1개당 +1</strong>.</li>
+                <li><strong>의장 직책은 추가로 +1</strong> (중압감).</li>
+                <li><span class="badge b-green">1–2</span> 무사</li>
+                <li><span class="badge b-amber">3–4</span> 피로 큐브 +1</li>
+                <li><span class="badge b-red">5 이상</span> 은퇴 → 연금 수령자 영역 이동, 직책 카드 공석면 뒤집기, 피로 제거.</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>2) 은퇴 (의장부터 시계)</h4>
+              <ul>
+                <li>의장이 공석이면 <strong>직전 의장</strong>부터 시계 방향.</li>
+                <li>연금 수령자마다 은퇴 보상 1곳 선택, 좌상단 비용 지불, 토큰 배치 및 승점 획득.</li>
+                <li>비용은 은행에 바로 내지 않고 <strong>보드 옆에 보관</strong>(명성 순서 판별 후 단계 끝 납부).</li>
+                <li>대부분 <strong>유지비</strong>와 <strong>창문세 아이콘</strong> 포함.</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>3) 명성 카드 (은퇴 지출 순)</h4>
+              <ul>
+                <li><strong>순서</strong>: 은퇴 지출 최다 → 창문 아이콘 최다(이번 은퇴 포함) → 총리 기준 시계.</li>
+                <li>1명+ 은퇴 시 진열대에서 <strong>반드시 1장 획득 또는 폐기</strong>(비공개 모략 비밀 확인 가능).</li>
+                <li>전원 선택 후 잔여 카드 폐기·<strong>3장 보충</strong>(아무도 안 뽑아도 교체).</li>
+                <li>미은퇴 연금 수령자는 공급처 반환.</li>
+              </ul>
+            </div>
+          </div>
+
+          <h4 class="mini-title">명성 &amp; 모략 카드 3유형</h4>
+          <ul>
+            <li><strong>배우자</strong>: 승점 + 영구 제약 조건 + 누적 <strong>은퇴 할인</strong>(사교 시즌마다 1회, 최종 점수 계산 때 1회 사용 가능; 본인만 사용). <strong>이전 불가</strong>. 제약으로 사업체/주식 처분 시 획득 즉시 협상으로 해결(<em>바이올렛 에핑엄</em>으로 반환된 조선소의 편성 선박은 보드에 잔류, 잔류 중 재구매 불가).</li>
+            <li><strong>명성 사업체</strong>: 특수 능력 + 해당 유형 사업체로 권력·정책 적용. <strong>이전 가능</strong>.</li>
+            <li><strong>모략 카드</strong>: 일회성 효과. 공개 사용 시 이전 불가. 게임 종료 시 <strong>공개·비공개 모두 권력 점수에 포함</strong>.</li>
+          </ul>
+
+          <h3 class="sub-title">II. 가문 단계 (의장부터 시계)</h3>
+          <p>기회 마커를 가문 행동 1곳에 놓고 실행합니다. 단계 시작 시 <strong>이미 그 칸에 기회 마커가 있었다면 2회 수행 가능</strong>합니다. 가장 최근 통과한 법의 <strong>추가 행동</strong>은 1회 추가 가능하지만 2회 효과 미적용·기회 마커 이동 없음.</p>
+          <div class="callout danger">
+            <strong>가문 구성원 토큰 고갈 시</strong>: 토큰을 놓아야 하는데 공급처에 없다면 <strong>은퇴 보상 영역에서 회수</strong>하고 해당 은퇴 보상의 <strong>승점을 즉시 차감</strong>합니다. (상회 주식 발행에도 동일 적용)
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>가문 행동</th><th class="center">비용</th><th>유형</th><th>효과 및 세부 규칙</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>서기 선발</strong></td><td class="center">무료</td><td>인력</td><td>관구 3곳 중 1곳에 서기 1명 배치. <strong>공석 직책이 4개 이상이면 추가로 +1명</strong> 배치(기회 마커 2회와 합쳐 최대 3명).</td></tr>
+                <tr><td><strong>장교 선발</strong></td><td class="center">무료</td><td>인력</td><td>장교 후보생 영역에 가문 구성원 1명 배치.</td></tr>
+                <tr><td><strong>사치품 구매</strong></td><td class="center">£4</td><td>사교 사업체</td><td>보유 중 <strong>+2 승점</strong>, 창문세 아이콘 보유.</td></tr>
+                <tr><td><strong>조선소 구매</strong></td><td class="center">£2</td><td>운송 사업체</td><td>표시 칸에 해당 선박 배치. 선박 편성 시 매 라운드 보너스 <strong>£1</strong>. 편성 무관 의회 <strong>1표</strong>.</td></tr>
+                <tr><td><strong>작업장 구매</strong></td><td class="center">£5</td><td>제조 사업체</td><td>매 라운드 보너스 <strong>£1</strong>, 의회 <strong>2표</strong>, 회사 파산 시 <strong>+1 승점</strong>.</td></tr>
+                <tr><td><strong>주식 주문</strong></td><td class="center">칸 비용</td><td>주식</td><td>이사회 위 주식 거래소 빈 칸에 배치하고 해당 비용 납부.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>회사 신규 주식 발행</strong>: 전원 가문 행동 종료 후, <strong>회사 부채 1칸당</strong> 주식 거래소 최우측 토큰 1명을 이사회로 이동하고 부채 1칸 하락(반복). 부채가 0이 된 뒤 남은 거래소 토큰은 순서를 유지하며 오른쪽 끝으로 정렬합니다.</p>
+        </div>
+      </section>
+
+      <!-- 3. 고용 -->
+      <section class="section-card" id="sec-hiring">
+        <div class="section-header">
+          <h2>3. III. 고용 단계 및 회사 조직도</h2>
+          <span class="sec-tag">규칙서 p.14~16</span>
+        </div>
+        <div class="section-body">
+          <ul>
+            <li><strong>진행 순서</strong>: 공석 직책 카드 뒷면 숫자 <strong>오름차순</strong>으로 처리. 고용권자가 공석이거나 적격 후보가 없으면 건너뜀.</li>
+            <li><strong>족벌주의</strong>: 자기 가문 구성원을 고용하려면 <strong>해당 후보군에 속한 다른 모든 플레이어의 구두 동의</strong>가 필요합니다. (<em>의장 선출 및 군사 담당관의 사령관 임명에는 미적용</em>)</li>
+            <li><strong>승진</strong>: 기존 직책 보유자를 상위 직책으로 승진시키면, 기존 직책 카드는 뒷면(공석)으로 뒤집어 오름차순 위치에 삽입하고 <strong>피로 큐브를 새 직책 카드로 이동</strong>합니다.</li>
+          </ul>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th style="width:16%;">직책</th><th style="width:18%;">고용권자</th><th>후보군 및 특수 규칙</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>의장</strong></td>
+                  <td>이사회 (과반 선거)</td>
+                  <td>회사 주주 중 <strong>전체 주식의 과반(&gt;50%)</strong> 지지를 확보한 첫 후보가 즉시 당선. 기존 의장이 필요 과반수를 먼저 선언. 당선자는 의장 슬롯에 본인 주식 1주 이동(회사 주식 수에 포함되나 <strong>거래 및 상회 투자 불가</strong>). 과반 실패 시 기존 의장이 주주 중 자유 지명(본인 가능, 족벌주의 없음). 이사회가 공석이면 기존 의장이 공급처(또는 은퇴 보상) 토큰으로 유임.</td>
+                </tr>
+                <tr>
+                  <td><strong>무역 이사</strong><br><em>(인도 총독)</em></td>
+                  <td>의장</td>
+                  <td><strong>의장·총독을 제외한 직책 보유자</strong> 중 고용. 모든 직책이 공석이면 서기 중 고용. <em>(주의: 사령관은 직책 보유자가 아님!)</em></td>
+                </tr>
+                <tr>
+                  <td><strong>운송 관리관</strong></td>
+                  <td>의장</td>
+                  <td>서기 중 고용.</td>
+                </tr>
+                <tr>
+                  <td><strong>군사 담당관</strong></td>
+                  <td>의장</td>
+                  <td>관구 군대의 <strong>사령관 → (없으면) 장교 → (없으면) 장교 후보생</strong> 순으로 고용.</td>
+                </tr>
+                <tr>
+                  <td><strong>관구장</strong></td>
+                  <td>무역 이사 / 인도 총독</td>
+                  <td>해당 관구 관할 <strong>서기 또는 총독</strong> 중 고용.</td>
+                </tr>
+                <tr>
+                  <td><strong>총독</strong></td>
+                  <td>해당 관구장</td>
+                  <td>해당 관구의 <strong>서기 또는 장교</strong> 중 고용(총독 겹침 토큰 위에 배치; 사령관은 장교가 아니므로 불가). <em>인도 총독 존재 시 총독 직위 소멸.</em></td>
+                </tr>
+                <tr>
+                  <td><strong>중국 통상감독관</strong></td>
+                  <td>의장</td>
+                  <td>서기 중 고용. 중국 무역 개방(특사 성공 또는 법 통과) 즉시 신설·고용.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 회사 운영 -->
+      <section class="section-card" id="sec-company">
+        <div class="section-header crimson">
+          <h2>4. IV. 회사 운영 단계 (성공 판정 &amp; 전 직책 행동)</h2>
+          <span class="sec-tag">규칙서 p.17~26</span>
+        </div>
+        <div class="section-body">
+          <p>게임 보드의 <strong>붉은 진행선을 따라 왼쪽에서 오른쪽 순서</strong>로 각 직책이 행동합니다. 성공 가능성이 0이거나 무의미한 행동은 선언할 수 없습니다.</p>
+
+          <h3 class="sub-title">성공 판정 절차 및 확률표</h3>
+          <div class="grid-2">
+            <div class="info-box">
+              <h4>판정 결과 (가장 낮은 눈 1개 기준)</h4>
+              <ul>
+                <li><strong>1. 자원 결정 → 2. 페널티 차감 → 3. 주사위 굴림</strong></li>
+                <li><span class="badge b-green">1–2 성공</span>: 행동 성공!</li>
+                <li><span class="badge b-amber">3–4 실패</span>: 자원 소모, 남은 자원으로 재시도 가능.</li>
+                <li><span class="badge b-red">5–6 대실패</span>: 직책 행동 <strong>즉시 중단</strong>, 보유자 공급처 반환, 직책 공석화, 피로 큐브 전부 제거.</li>
+              </ul>
+            </div>
+            <div class="table-wrap" style="margin:0;">
+              <table>
+                <thead>
+                  <tr><th>주사위</th><th class="center">1d</th><th class="center">2d</th><th class="center">3d</th><th class="center">4d</th><th class="center">5d</th><th class="center">6d</th><th class="center">7d</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>성공 (1–2)</strong></td><td class="center">33%</td><td class="center">56%</td><td class="center">70%</td><td class="center">80%</td><td class="center">87%</td><td class="center">91%</td><td class="center">94%</td></tr>
+                  <tr><td><strong>실패 (3–4)</strong></td><td class="center">33%</td><td class="center">33%</td><td class="center">26%</td><td class="center">19%</td><td class="center">13%</td><td class="center">9%</td><td class="center">6%</td></tr>
+                  <tr><td><strong>대실패 (5–6)</strong></td><td class="center">33%</td><td class="center">11%</td><td class="center">4%</td><td class="center">1%</td><td class="center">&lt;1%</td><td class="center">&lt;1%</td><td class="center">&lt;1%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <h3 class="sub-title">본부 직책 (의장 · 무역 이사 · 인도 총독 · 운송 관리관 · 군사 담당관)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:18%;">직책</th><th>상세 행동 절차</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>의장</strong></td>
+                  <td>
+                    ① <strong>부채 조달</strong>: 부채 마커를 1칸 전진할 때마다 회사 자금 <strong>+£5</strong>. <strong>최대 3칸까지 자유</strong>, 4칸 이상은 전진마다 이사회 주식 과반 승인 필요.<br>
+                    ② <strong>회사 자금 할당</strong>: <strong>회사 자금 전액(£0까지)</strong>을 원하는 직책 금고들에 배분해야 함(할당 중 추가 부채 조달 가능).
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>무역 이사</strong></td>
+                  <td>
+                    ① <strong>특사 (반복 가능)</strong>: 직책 금고 £1당 주사위 1개(페널티 없음). 성공 시 <strong>비지배 지역의 폐쇄 무역 거점 1개 개방</strong> 또는 <strong>중국 무역 개방</strong>(즉시 의장이 중국 통상감독관 고용).<br>
+                    ② <strong>이동 (최대 2회)</strong>: 서기 1명(관구 간) 또는 선박 1척(해양 구역·중국 금고 간) 이동.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>인도 총독</strong><br><em>(인도 총독법 통과 시)</em></td>
+                  <td>
+                    • 법 통과 즉시 <strong>모든 총독은 연금 수령자</strong>가 되며 총독 겹침·건조 중 선박 제거. 무역 이사 카드→인도 총독 교체(피로 승계, 무역 이사 순번·금고 사용).<br>
+                    • 차례 시작 시 <strong>회사 지배 지역마다 회사 자금 +£3</strong>.<br>
+                    • <strong>통치하기 (최대 1회 성공, 실패 시 재시도 가능)</strong>: £1당 주사위 1개(페널티 없음). 굴림에서 <strong>결과 <code>6</code>이 나올 때마다 모든 회사 지배 지역에 불만 +1</strong>.<br>
+                    • <strong>성공 시</strong>: 회사 지배 지역당 개인 <strong>£1</strong> 수령 + <strong>각 회사 지배 지역마다 반드시 1가지 선택</strong>: ① <em>선박 건조</em>(회사 선박 1척 아무 해역·중국 배치) / ② <em>연대 배치</em>(아무 군대 1곳에 연대 1) / ③ <em>세금 징수</em>(회사 자금 +£2 또는 본인 제외 타 직책 금고 +£2 후 지배 지역에 불만 +1; 같은 라운드 반복 시 서로 다른 지역에 불만 배치).<br>
+                    • <strong>비성공 시</strong>: 모든 회사 지배 지역에 불만 +1.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>운송 관리관</strong></td>
+                  <td>
+                    금고에 <strong>£2 이하가 남을 때까지</strong> 반드시 지출하여 선박을 배치(아무 해역·중국 금고):<br>
+                    • <strong>추가 선박 임대 (£2)</strong>: 단기 선박(유지 단계에 반납).<br>
+                    • <strong>조선소 선박 편성 (£3)</strong>: 플레이어 조선소의 선박 편성(<strong>소유자 동의 불필요</strong>).<br>
+                    • <strong>회사 선박 구매 (£5)</strong>: <strong>모든 조선소에 선박이 0척일 때만</strong> 가능.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>군사 담당관</strong></td>
+                  <td>
+                    ① <strong>이동 (최대 2회)</strong>: 군대 간 장교 또는 연대 이동(도착 군대 최상단 배치).<br>
+                    ② <strong>장교 후보생 전원 임명</strong>: 원하는 관구 군대에 배치.<br>
+                    ③ <strong>사령관 임명</strong>: 사령관이 공석이거나 현재 사령관보다 <strong>엄격히 더 많은 장교 토큰을 가진 가문</strong>이 있으면 최다 보유 가문으로 교체(동률 시 자유 선택, 족벌주의 없음; 강등된 사령관은 군대 최상단 복귀).
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-title">관구 운영 (봄베이 → 마드라스 → 벵골) &amp; 중국 통상감독관</h3>
+          <p>관구장이 해당 관구 내 <strong>관구장(무역) · 사령관 · 총독(들)</strong>의 행동 순서를 자유롭게 정합니다. 관구장이 공석이면 의장이 순서만 결정합니다(현지 동맹 승인 및 무역 불가).</p>
+          <div class="grid-2">
+            <div class="info-box">
+              <h4>관구장 — 무역 (최대 1회 성공)</h4>
+              <ol>
+                <li><strong>지역 선언</strong>: 기반 지역 필수 포함, 연결 가능하고 충분한 선박이 있어야 함.</li>
+                <li><strong>판정</strong>: 금고 £1당 주사위 1개, <strong>기반 지역 외 선언 지역마다 -1개</strong>.</li>
+                <li><strong>무역 거점 해결</strong>: 선박 1척당 서기 1명 배치(모항 시작, 연속 연결, 선언 지역 내만, 타 관구 기반 불가; 서기 부족 시 해결 토큰 사용; 타 관구 서기와 맞닿으면 관구 구분 토큰).</li>
+                <li><strong>정산</strong>: 거점 총액만큼 <strong>회사 자금 증가</strong>. 보너스로 <strong>관구장은 거점당 £1</strong>, 각 플레이어는 <strong>배치된 자기 서기당 £1</strong> 은행 수령.</li>
+              </ol>
+            </div>
+            <div class="info-box">
+              <h4>총독 — 행정 (축소 주사위 저장고)</h4>
+              <ul>
+                <li>총독 카드의 주사위 저장고를 굴림(페널티 없음). <strong>굴릴 때마다 저장고 -1</strong>.</li>
+                <li><strong>성공 시</strong>: 개인 <strong>£1</strong> 수령(<strong>직전 굴림이 실패였다면 £2!</strong>) + 1가지 선택:
+                  <ul>
+                    <li><strong>회사 선박 건조</strong>: 1성공 시 지역 배치, 2성공 시 해역 이동.</li>
+                    <li><strong>연대 배치</strong>: 소속 관구 군대에 연대 1 추가.</li>
+                    <li><strong>세금 징수</strong>: 회사 자금 or 관구장 금고에 <strong>£2</strong>(분할 불가; 같은 라운드 2회차부터 불만 +1).</li>
+                  </ul>
+                </li>
+                <li><strong>비성공 시</strong>: 해당 지역에 불만 +1. (대실패·주사위 0·자발적 중단 시 종료)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="info-box" style="margin-top:10px;">
+            <h4>사령관 — 현지 동맹 &amp; 배치하기 (반복 가능)</h4>
+            <ul>
+              <li><strong>현지 동맹 매수</strong>: 관구장 동의를 얻어 관구장 금고로 군대 영역의 동맹 매수(라운드당 1회 사용, 전력 분할 불가).</li>
+              <li><strong>목표 선택</strong>: 기반 지역·관할 지배 지역·인접 지역(타 관구 기반·지배 지역 불가; 회사 지배 지역은 폐쇄 거점이나 불만이 있어야 함).</li>
+              <li><strong>전력·판정</strong>: 소진한 장교·연대(각 1d) + 동맹(인쇄 전력) <strong>− 목표 지역 전력</strong>(제국이면 제국 전체 합산; 회사 지배 지역은 0).</li>
+              <li><strong>손실 판정</strong>: 소진한 <strong>장교마다 1d6</strong> 굴림(연대 제외) — <strong><code>6</code>마다 장교 공급처 반환</strong>.</li>
+              <li><strong>성공 시 4단계</strong>:
+                <ol>
+                  <li><strong>약탈금 분배</strong>: <code>타워 층수 × £4 + 약탈금 토큰(£4~£9)</code> (최소 <code>생존 장교 수 + 1</code> 보장). 사령관부터 시계 방향으로 1회전마다 <strong>사령관(+1몫 + 자기 장교당 £1) → 타 플레이어(자기 장교당 £1) → 은행(소진 연대·동맹 토큰당 £1, 동맹 인쇄 전력 무관)</strong> 반복 분배.</li>
+                  <li><strong>트로피</strong>: 타워 층수당 트로피 1개 획득. 타워·돔 제거(수도였으면 제국 깃발 전부 회수).</li>
+                  <li><strong>질서 수립</strong>: 모든 무역 거점 개방 및 불만 큐브 전원 제거.</li>
+                  <li><strong>총독부 수립 (비지배 지역일 때)</strong>: 지배 토큰을 뒤집어 관구 상단에 배치, 총독 겹침 및 공석 총독 카드 추가(침공된 지역에 코끼리가 있으면 중앙으로 이동).</li>
+                </ol>
+              </li>
+              <li><strong>대실패 시</strong>: 보유 트로피 <strong>절반(올림) 반납</strong> 및 사령관 공급처 반환.</li>
+            </ul>
+          </div>
+
+          <div class="callout success" style="margin-top:10px;">
+            <strong>중국 통상감독관 (벵골 관구 직후)</strong>: 금고에 선박만 보관 가능(폭풍·경비·이벤트·법에서 <strong>동쪽 해역</strong> 취급). 회사 지배 지역에 수출 아이콘이 1개 이상 있을 때만 1회 판정 가능(금고 선박당 1d). 성공 시 모든 회사 지배 지역의 <strong>수출 아이콘당 회사 자금 +£4, 개인 보너스 +£1</strong>.
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 보너스 & 수익 -->
+      <section class="section-card" id="sec-revenue">
+        <div class="section-header">
+          <h2>5. V. 보너스 &amp; VI. 수익 단계</h2>
+          <span class="sec-tag">규칙서 p.27</span>
+        </div>
+        <div class="section-body">
+          <div class="grid-2">
+            <div class="info-box">
+              <h4>V. 보너스 단계</h4>
+              <ul>
+                <li>선박이 편성된 <strong>조선소 1개당 £1</strong>.</li>
+                <li>보유 <strong>작업장 1개당 £1</strong> (투자면으로 뒤집힌 작업장 제외).</li>
+              </ul>
+              <h4 style="margin-top:12px;">VI-1. 회사 경비 &amp; 긴급 대출</h4>
+              <ul>
+                <li><strong>경비 항목 (각 £1)</strong>: 회사 부채 칸 수 + 모든 군대 연대 + 모든 장교(<strong>사령관 제외</strong>) + 3해역 선박(중국 금고 포함).</li>
+                <li><strong>긴급 대출</strong>: 자금 부족 시 모든 경비를 충당할 때까지 <code>부채 +1, 자금 +£5</code> 반복(최우측에서도 대출 가능, 증가 부채 경비 미발생, 완료 후 자금 0).</li>
+                <li><strong>공개 망신</strong>: 긴급 대출 <strong>1~2회 → 평판 -1</strong> / <strong>3회 이상 → 평판 -2</strong>.</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>VI-2. 기대치 확인 &amp; VI-3. 배당금 지급</h4>
+              <ul>
+                <li><strong>기대치 확인</strong>: 현재 회사 자금 &lt; 현재 평판 아래 기대치 → <strong>평판 -1</strong>.</li>
+                <li><strong>배당금 지급 (의장 결정)</strong>: 1회 지급 비용 = <strong>회사 주식 총수 (의장 슬롯 포함)</strong>. 지급 시 주주 전원 주식당 £1 수령. 여러 회 가능.</li>
+                <li><strong>대중의 지지</strong>: 이번 라운드 총 배당 지급액 &gt; 기대치 → <strong>평판 +1</strong>.</li>
+              </ul>
+              <div class="callout danger" style="margin-top:10px;">
+                <strong>회사 파산</strong>: 평판 마커가 평판 트랙 <strong>가장 왼쪽 칸</strong>에 도달하면 회사 즉시 파산 → 최종 점수 계산으로 이동!
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. 인도 이벤트 -->
+      <section class="section-card" id="sec-india">
+        <div class="section-header crimson">
+          <h2>6. VII. 인도 이벤트 · 폭풍 · 위기 · 지역 손실 · 코끼리 행진</h2>
+          <span class="sec-tag">규칙서 p.28~33</span>
+        </div>
+        <div class="section-body">
+          <h3 class="sub-title">폭풍 주사위 &amp; 기본 규칙</h3>
+          <ul>
+            <li><strong>폭풍 판정</strong>: 지정된 해양 구역(폭풍 3개 면이면 3해역 모두)의 <strong>플레이어 선박</strong>(회사·추가 선박 제외)마다 1d6: <strong>1–2 무사</strong> / <strong>3–4 손상</strong>(이미 손상이면 침몰) / <strong>5–6 침몰</strong>(조선소 온전면 복귀).</li>
+            <li><strong>인도 이벤트 수</strong>: 폭풍 해결 후 주사위에 적힌 숫자만큼 타일 공개·해결. 발생 위치는 대부분 <strong>현재 덱 맨 위 타일 뒷면의 지역</strong>.</li>
+            <li><strong>서기 손실</strong>: 무역 거점이 폐쇄되면 그 위의 서기는 공급처 반환(해결 토큰이면 폐쇄면으로 뒤집음).</li>
+            <li><strong>연쇄 작용</strong>: 폐쇄해야 하는데 해당 지역 거점이 이미 전부 폐쇄된 경우, 연결된 모든 개방 거점 폐쇄(이미 폐쇄면 그 지역 최북단 개방 거점 폐쇄; 전부 폐쇄면 추가 연쇄). <em>타일 1장당 각 지역은 연쇄를 최대 1회만 일으킴(영향은 중복 가능).</em></li>
+          </ul>
+
+          <h3 class="sub-title">인도 이벤트 타일 7종</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:16%;">이벤트</th><th>발생 위치</th><th>상세 효과</th></tr></thead>
+              <tbody>
+                <tr><td><strong>혼란</strong></td><td>덱 맨 위 지역</td><td>최북단 개방 무역 거점 폐쇄. 전부 폐쇄 시 연쇄 작용.</td></tr>
+                <tr><td><strong>횡재</strong></td><td>덱 맨 위 + 인접</td><td>해당 지역 및 경계가 맞닿은 모든 인접 지역의 거점에 있는 자기 서기마다 은행에서 <strong>£1</strong>.</td></tr>
+                <tr><td><strong>섞기</strong></td><td>—</td><td>코끼리 행진 → 남은 덱 + 섞기 타일 셔플 → 버림 더미 셔플해 덱 맨 위에 뒷면 배치(덱이 비었으면 코끼리 행진을 마지막에).</td></tr>
+                <tr><td><strong>지도자</strong></td><td>덱 맨 위 지역</td><td>자주권이면 타워 <strong>+1층</strong> / 종속이면 폭발 기호 수정치로 <strong>반란</strong> 해결(반란 성공한 지배 지역 중앙에 코끼리가 있으면 코끼리 선회).</td></tr>
+                <tr><td><strong>평화</strong></td><td>코끼리 위치</td><td>경계 연결 거점 개방 + 인접 비지배 타워 +1층(지역 중앙이면 전 거점 개방·불만 전부 제거) → <strong>코끼리 행진</strong>.</td></tr>
+                <tr><td><strong>위기</strong></td><td>코끼리 위치<br>(꼬리→머리)</td><td>
+                  • <strong>침공 (공격=자주권)</strong>: 공격 제국 + 수정치 &gt; 방어 제국 → 깃발 교체(방어 수도 함락 시 제국 파멸, 공격자 깃발 없으면 별 깃발로 새 제국), <strong>제국의 야망</strong> 발동. 실패 시 공격자 타워 -1층.<br>
+                  • <strong>반란 (공격=종속)</strong>: 종속 + 수정치 &gt; 수도(제국 타지역 무관) → 독립(깃발 반납) + 공격 지역 전 거점 폐쇄(연쇄 가능). 실패 시 수도 타워 -1층.<br>
+                  • 해결 후 <strong>코끼리 행진</strong>.
+                </td></tr>
+                <tr><td><strong>외세 침공</strong></td><td>폭풍 해역 대응<br>(서=봄베이·남=마드라스·동=벵골)</td><td>폭풍 주사위 굴림(폭풍 없으면 덱 맨 위 지역; 모두 폭풍이면 3곳 각각). 지역마다 <strong>1d6 = 침공 전력</strong>. 함락 시 전 거점 폐쇄(연쇄) + 깃발 반납(수도면 제국 깃발 전부) + 회사 지배면 돔 복구 + 지역 전력을 <strong>침공 전력 절반(내림)</strong>으로 조정. 지배 지역 중앙 코끼리 시 ● 모양 선회.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-title">회사에 대한 공격 &amp; 지역 손실 5단계</h3>
+          <div class="grid-2">
+            <div class="info-box">
+              <h4>회사에 대한 공격 해결</h4>
+              <ul>
+                <li><strong>해결 순서</strong>: ① <strong>주 위기</strong>(위기 전력 + 해당 지역 불만 수) 먼저 → ② 봄베이→마드라스→벵골 순으로 불만이 있는 다른 모든 회사 지배 지역에 추가 반란(전력 = 불만 수).</li>
+                <li><strong>방어</strong>: 소속 사령관(공석 시 군사 담당관→의장; 대행은 트로피 증감 없음)이 위기 전력만큼 병력 소진.</li>
+                <li><strong>방어 성공</strong>: 불만 전원 제거 + 사령관 <strong>트로피 +1</strong> (주 위기가 실패 침공이면 공격자 타워 -1층).</li>
+                <li><strong>방어 실패</strong>: 아래 <strong>지역 손실 5단계</strong> 수행.</li>
+              </ul>
+            </div>
+            <div class="info-box" style="border-color:#fca5a5;background:#fef2f2;">
+              <h4 style="color:#991b1b;">지역 손실 5단계</h4>
+              <ol>
+                <li><strong>사령관 명예 실추</strong>: 보유 트로피 <strong>절반(올림) 반납</strong> + 사령관 공급처 반환.</li>
+                <li><strong>장교 패주</strong>: 해당 군대 장교마다 1d6 — <strong><code>6</code>이면 제거</strong>.</li>
+                <li><strong>총독 제명</strong>: 총독 카드 미사용 덱 반환, 보유자·피로 큐브 공급처 반환.</li>
+                <li><strong>현지 통치권 회복</strong>: 겹침·회사 선박·불만 제거, 1층 타워+돔 배치(침공 성공 깃발 포함), 지배 토큰 약탈금 안 보이게 반환(침공 위기면 전 거점 폐쇄/연쇄).</li>
+                <li><strong>회사 굴욕</strong>: <strong>이번 라운드 손실 지역 누적 수만큼 평판 하락</strong>(1번째 -1, 2번째 추가 -2…). 파산 시 인도 이벤트 마무리 후 최종 점수 계산.</li>
+              </ol>
+            </div>
+          </div>
+
+          <h4 class="mini-title">코끼리 행진 규칙</h4>
+          <ul>
+            <li><strong>이동 목적지</strong>: 침공 위기가 성공했다면 <strong>제국의 야망</strong> 발동 → 덱 맨 위를 무시하고 <strong>성공한 수도 지역</strong>으로 이동. 그 외에는 덱 맨 위 지역으로 이동.</li>
+            <li><strong>배치 자세</strong>: 회사 지배 지역 → <strong>중앙</strong> / 종속 지역 → 자주권 방향 <strong>경계(반란 임박)</strong> / 자주권 지역 → 타일 인쇄 모양(원·삼각·사각) 경계에서 반대편 지역 방향(이미 종속된 이웃이면 시계 방향 첫 비종속 이웃; 모든 이웃이 종속된 <em>완성된 제국</em>이면 선회 화살표 모양 경계에서 수도 방향).</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 7. 의회 소집 & 유지 -->
+      <section class="section-card" id="sec-parliament">
+        <div class="section-header">
+          <h2>7. VIII. 의회 소집 &amp; IX. 유지 및 재정비</h2>
+          <span class="sec-tag">규칙서 p.34~36</span>
+        </div>
+        <div class="section-body">
+          <h3 class="sub-title">VIII. 의회 소집</h3>
+          <ol>
+            <li><strong>법안 선택</strong>: 총리가 법 덱에서 1장씩 최대 3장 공개 후 1장 선택(나머지 폐기). <strong>딜레마 카드가 나오면 즉시 멈추고 반드시 선택</strong>.</li>
+            <li><strong>정책 선택</strong>: 총리 다이얼을 시계/반시계로 회전해 법 하단 아이콘과 일치하는 첫 칸 선택.
+              <ul>
+                <li><strong>세금</strong>: 보유 목표당 은행에 £1 납부(미납 시 공급처 반환, 의장 포함; 반환 조선소의 편성 선박은 보드 잔류). <strong>창문세</strong> 칸은 은퇴 보상·사업체의 창문 아이콘마다 £1 추가 납부(미납 시 반환).</li>
+                <li><strong>보너스</strong>: 보유 목표당 은행에서 £1 수령.</li>
+                <li><strong>권력</strong>: 목표 권력 마커를 한 칸 위 마커와 교환(이미 최상위면 다른 두 마커 교환).</li>
+              </ul>
+            </li>
+            <li><strong>투표</strong>: 초기 지지도(법 우하단) 세팅 → 총리부터 시계 방향 투표. <strong>£1 = 1표</strong> + 카드 투표 아이콘(옆으로 돌려 표시). 전원 1회전 후 총리가 추가 회전 or 개표 결정(아무도 안 던지면 즉시 개표).
+              <ul>
+                <li><strong>반대파</strong>: 반대표를 던지면 이후 찬성 불가. <strong>총리는 일반 법에 반대 불가</strong>(단, “나의 사업체로 투표하라” 서약 청구 시 사용 가능). 최다 반대표 = <strong>반대파 대표</strong>(동률 시 기존 대표 유지). 동의 얻은 대리 반대 투표는 반대파 대표 집계에 합산.</li>
+              </ul>
+            </li>
+            <li><strong>개표</strong>:
+              <ul>
+                <li><span class="badge b-red">-1 이하 (부결)</span>: 법 폐기, 딜레마 “부결 시” 효과 해결 → <strong>반대파 대표가 새 총리</strong>(다이얼 획득) → 새 총리가 선택 정책을 <strong>인접 1칸으로 이동해 그 칸 효과 해결</strong>.</li>
+                <li><span class="badge b-green">0 이상 (가결)</span>: 법 통과(보드 옆 배치) → 총리가 <strong>통과한 법 토큰(+1 권력)</strong> 획득 → 선택 정책 해결 + 법 즉각 효과 적용.</li>
+              </ul>
+            </li>
+          </ol>
+
+          <div class="callout purple">
+            <strong>무역 독점 해제 특별 회기 (1758 / 긴 1710)</strong>: 라운드 시작 전(사교 시즌 전) 회사 평판 또는 부채가 <strong>줄무늬 칸</strong>이면 총리가 선택 개시, <strong>별 칸</strong>이면 <strong>필수 개시</strong>. 정책 연계 없음, 총리도 반대 가능. <strong>통과 시</strong> 부채 절반(2칸당 1칸) 하락 + 평판 <code>S</code> 칸 이동 + 총리 통과 법 토큰 + 상회 규칙 발동. <strong>부결 시</strong> 총리 유지·법 유지·이사회 주식 승점 토큰 상승(최대 ±3).
+          </div>
+
+          <h3 class="sub-title">IX. 유지 및 재정비</h3>
+          <ul>
+            <li><strong>은퇴 유지비</strong>: 은퇴 보상에 놓인 구성원마다 우측 표시 금액 납부(미납 시 구성원 공급처 반환 + 해당 승점 차감; 타 플레이어에게 자금 빌리기 가능).</li>
+            <li><strong>보드 정비 (마지막 라운드 생략)</strong>: ① 서기 관할 관구 복귀 → ② 무역 거점 해결·관구 구분 토큰 반납 → ③ 모든 추가 선박 반납 → ④ 소진된 장교·연대 활성화, 활성화된 현지 동맹 소진 → ⑤ 라운드 마커 전진.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 8. 게임 종료 & 최종 점수 -->
+      <section class="section-card" id="sec-scoring">
+        <div class="section-header brass">
+          <h2>8. 게임 종료 및 최종 점수 계산</h2>
+          <span class="sec-tag">규칙서 p.9 · p.37</span>
+        </div>
+        <div class="section-body">
+          <p>시나리오 최종 라운드 종료 시, 또는 회사 평판 마커가 <strong>가장 왼쪽 칸(회사 파산)</strong>에 도달하면 게임이 종료됩니다. 종료 즉시 협상·계약 증서 청구·모략 카드 사용 금지.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:18%;">순서</th><th>점수 계산 절차</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>0. 상회 정산</strong><br><em>(독점 해제 시)</em></td>
+                  <td>보유 상회 주식 1주 / 채무자의 감옥 토큰 1개당 해당 상회 가치만큼 승점 증감(전체 합산 후 <strong>소수점 내림</strong>). 이어서 회사 성패와 무관하게 주주 전원 <strong>특별 은퇴 1회</strong> 수행(명성 카드 없음).</td>
+                </tr>
+                <tr>
+                  <td><strong>1. 권력 보상</strong></td>
+                  <td>권력 합산: <strong>권력 트랙</strong>(사업체·명성 사업체·회사 주식; 하단 2칸=0) + <strong>통과한 법 토큰(+1)</strong> + <strong>총리(+2)</strong> + <strong>카드</strong>(공개·비공개 모략 전부 + 배우자 1종) + <strong>트로피(+1)</strong>.<br>최종 라운드 기준 보드 권력 보상표의 1·2등 승점 획득. <strong>1등 동률→모두 2등 점수(2등 없음) / 2등 동률→보상 없음</strong>. <em>(1인 게임: 1등만 득점)</em></td>
+                </tr>
+                <tr>
+                  <td><strong>2. 이사회·작업장</strong></td>
+                  <td><strong>회사 존속</strong>: 주식당 이사회 표시 승점 <strong>획득</strong>. / <strong>회사 파산</strong>: 주식당 표시 승점 <strong>차감</strong> + 비투자 작업장당 <strong>+1 승점</strong>(0점 미만 가능).</td>
+                </tr>
+                <tr>
+                  <td><strong>3. 최종 은퇴 / 파산</strong></td>
+                  <td><strong>회사 존속</strong>: 전원 인력 감소 판정 후 연금 수령자 최종 은퇴(명성 카드 없음). / <strong>회사 파산</strong>: <strong>회사 파산 카드 1장</strong> 공개·해결. <em>(1인 게임 파산 시 핸드북 라운드별 감점표만 적용)</em></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            <strong>최종 동점 처리</strong>: ① <strong>창문 아이콘</strong>이 가장 많은 플레이어 → ② <strong>총리 기준 시계 방향</strong>으로 더 먼저인 플레이어 승리.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- TAB 2: 무역 독점 해제 & 상회 -->
+    <!-- ================================================================== -->
+    <div id="tab-deregulation" class="tab-panel">
+      <section class="section-card" id="sec-deregulation">
+        <div class="section-header brass">
+          <h2>🏢 무역 독점 해제 &amp; 상회 (Private Firms) 완전 규칙</h2>
+          <span class="sec-tag">규칙서 p.37~42</span>
+        </div>
+        <div class="section-body">
+          <p>1813년 시나리오(시작 시 적용), 또는 1758년 / 긴 1710년 시나리오에서 <strong>무역 독점 해제 투표가 가결</strong>되면 즉시 적용됩니다. 가문 단계 종료 후·고용 단계 전에 <strong>상회 단계(상회 투자 → 상회 전략)</strong>가 삽입됩니다.</p>
+
+          <h3 class="sub-title">1. 상회의 두 금고 &amp; 설립·투자</h3>
+          <div class="grid-2">
+            <div class="info-box">
+              <h4>런던 금고 vs 인도 금고</h4>
+              <ul>
+                <li><strong>런던 금고</strong>: 투자금 수령, 경비 지불, 선박 편성·무역 입찰에 사용. <em>(가문 금고와 자금 이전 불가!)</em></li>
+                <li><strong>인도 금고</strong>: 인도 무역 수익 수령, 경비 지불 및 <strong>배당금 지급 전용</strong>. 수익 단계 종료 시 잔액은 런던 금고로 이동.</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>회사 주식 사용 2대 제한</h4>
+              <ul>
+                <li><strong>약한 회사 주식</strong>: 회사 평판 또는 부채가 <strong>줄무늬 칸</strong>에 있으면 회사 주식으로 상회 설립·투자 불가.</li>
+                <li><strong>미성숙 회사 주식</strong>: <strong>이번 라운드에 발행된 회사 주식</strong>은 투자 불가(거래로 회피 불가).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:18%;">상회 투자 행동</th><th>절차 및 제약 (정해진 순서 없음; 시점 갈등: 상회 내=경영자, 상회 간=총리)</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>상회 설립하기</strong></td>
+                  <td>상회를 경영하지 않는 플레이어가 <strong>회사 주식 1주 반납</strong> 또는 <strong>작업장 1개 투자면 뒤집기</strong> → 가문 보드를 상회 인가증 면으로 뒤집고 공급처 토큰 1개(첫 주식) 배치, 가치 트랙 최좌측에 큐브 배치, 은행에서 <strong>£5를 런던 금고</strong>에 추가.</td>
+                </tr>
+                <tr>
+                  <td><strong>이사회·작업장 투자</strong></td>
+                  <td>경영자 동의하에 회사 주식 1주 반납 또는 작업장 투자면 뒤집기 → 은행에서 <strong>£5 런던 금고 추가</strong> + 상회 주식 1주 획득(<strong>최대 10주</strong>; 10주 도달 후에도 투자는 가능하나 주식 미발행). 투자된 작업장은 보너스·파산 승점 상실.</td>
+                </tr>
+                <tr>
+                  <td><strong>선박 매입</strong></td>
+                  <td>런던 금고에서 은행에 <strong>£3</strong> 지불해 조선소 선박 편성(<strong>소유자 동의 필수</strong>). 회사 내 플레이어 선박은 소유자 동의하에 <strong>온전 £3 / 손상 £2</strong>를 <strong>운송 관리관 금고</strong>에 지불하고 매입 가능. <em>(회사·추가 선박 매입 불가)</em></td>
+                </tr>
+                <tr>
+                  <td><strong>적대적 인수</strong></td>
+                  <td>미경영 플레이어가 대상 상회 <strong>과반 주주 동의</strong> 확보 → 본인 보드 뒤집고 동일 가치·배당 칸에 큐브 배치, 선박·금고·주식 인수. 기존 경영자는 가문 면 복귀.</td>
+                </tr>
+                <tr>
+                  <td><strong>합병</strong></td>
+                  <td>참여 모든 상회의 <strong>모든 주주 동의 필수</strong>(단일 즉시 이전으로 구속력 있음). 최고 가치 상회가 주도 상회(동률 협의). 합병 후 10주 초과분은 소유자 동의하에 반납. 피인수 상회는 자산 이관 후 가문 면 복귀.</td>
+                </tr>
+                <tr>
+                  <td><strong>상회 해체</strong></td>
+                  <td>모든 주주 동의 시 또는 경비 미납 시 해체: 주식 토큰 전원 <strong>채무자의 감옥(-1점/개)</strong> 이동, 선박 소속 조선소 반환, 가문 면 복귀(투자된 작업장은 투자면 유지).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-title">2. 상회 전략 · 무역 우선권 · 무역 거점 해결</h3>
+          <ul>
+            <li><strong>비공개 전략 입찰</strong>: 모든 경영자가 동시에 해양 구역·모항(선박 1척+ 있으면 모항 폐쇄 상태여도 가능)과 런던 금고 입찰액을 비밀 선택 후, <strong>입찰액만 공개</strong>(전략 카드는 뒷면 유지). 1라운드 1회 시도.</li>
+            <li><strong>현행 유지 전략</strong>: 돈 미배치. 무역·배당·폭풍 피해 없음(경비는 납부!). <strong>기존 배당금 큐브 위치를 그대로 유지</strong>해 다음 특별 은퇴 한도 보존.</li>
+            <li><strong>무역 우선권 계산</strong>: 관구 운영 시작 시 해당 관구 전략 상회가 카드를 공개하고 입찰액만큼 주사위 굴림(은행 납부). 성공 1개+ 시 무역 가능. 관구장도 무역 성공 시 동일 계산:
+              <div class="callout"><strong>무역 우선권 = 총 선박 수 − 성공(1~2) 주사위 개수</strong> (음수 가능 · <strong>낮을수록 먼저 해결!</strong> 동률 시 운영 관구장 결정, 관구장 공석/실패 시 의장 마커 결정 후 사령관·총독 뒤 상회 해결)</div>
+            </li>
+            <li><strong>상회 거점 해결</strong>: 보유 <strong>선박 수 + 1개</strong>의 개방 거점 해결(모항 연결 필수, 해결 토큰 표시) → 인도 금고 추가. <strong>이미 해결된 거점</strong>도 재해결 가능하나 표시 금액의 <strong>절반(내림)</strong>만 획득(회사↔상회 상호 적용).</li>
+            <li><strong>상회 가치 상승</strong>: 이번 라운드 인도 금고에 추가된 <strong>£6마다 가치 마커 +1칸</strong>. (가치 1~10 트랙 승점: <code>1:-1, 2:0, 3:½, 4:½, 5:1, 6:1, 7:1, 8:1½, 9:1½, 10:2</code>)</li>
+          </ul>
+
+          <h3 class="sub-title">3. 상회 경비 · 배당금 · 특별 은퇴 · 폭풍</h3>
+          <div class="grid-2">
+            <div class="info-box">
+              <h4>상회 경비 (수익 시작 시, 회사 경비 전)</h4>
+              <ul>
+                <li><strong>순서</strong>: 무역 우선권 순 → 나머지 상회(동률: 창문 최다 → 총리 시계).</li>
+                <li><strong>비용</strong>: 선박 1척당 <strong>£1</strong> + <strong><code>max(상회 주식 수, 상회 가치)</code></strong> £1 (런던·인도 금고 합산 지불 가능).</li>
+                <li><strong>긴급 투자</strong>: 미납 시 타 플레이어 투자로 충당(남은 돈 소멸, <strong>긴급 투자 1회당 가치 -1칸</strong>). 10주여도 가능(신규 주식 미발행).</li>
+                <li><strong>긴급 합병</strong>: 상대 상회가 본인 경비 + 위기 상회 잔여 경비를 모두 지불하는 조건으로 합병 가능.</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>상회 배당금 &amp; 특별 은퇴</h4>
+              <ul>
+                <li><strong>배당금</strong>: 반드시 <strong>인도 금고</strong>에서만 지급. 1회당 주식당 £1 + <strong>경영자 £1</strong>. 경영자 동의하에 주주가 특정 주식 배당을 포기하는 <strong>선택적 배당</strong> 가능.</li>
+                <li>총 배당액을 회사 자금 트랙에 <strong>상회 배당금 큐브</strong>로 기록(현행 유지는 유지) → 인도 금고 잔액은 런던 금고 이동.</li>
+                <li><strong>특별 은퇴</strong>: 사교 시즌(및 최종 점수 계산) 시 상회 주주라면 공급처 토큰 1개로 <strong>추가 은퇴 1회</strong> 가능(한도 = 보유 상회 중 최고 배당금 큐브 금액; 배우자 할인 가능; 0칸/미배치 상회 불가).</li>
+                <li><strong>폭풍</strong>: 전략에 지정한 해역에 있는 것으로 간주(현행 유지는 면역).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- TAB 3: 왕실 AI (1~2인) -->
+    <!-- ================================================================== -->
+    <div id="tab-crown" class="tab-panel">
+      <div class="toc-box">
+        <div class="toc-title">왕실 AI (1~2인) 빠른 이동</div>
+        <div class="toc-links">
+          <a class="toc-link" href="#sec-crown-setup">1. 준비 · 난이도 · AI 덱 · 청탁</a>
+          <a class="toc-link" href="#sec-crown-phases">2. 전 단계 왕실 행동표 (5성향)</a>
+          <a class="toc-link" href="#sec-crown-laws">3. 왕실의 투표 계획 (25종 법안)</a>
+        </div>
+      </div>
+
+      <!-- 1. 준비 · 난이도 · AI 덱 · 청탁 -->
+      <section class="section-card" id="sec-crown-setup">
+        <div class="section-header purple">
+          <h2>👑 1. 1~2인 게임 준비 · 난이도 · AI 덱 · 청탁 규칙</h2>
+          <span class="sec-tag">규칙서 p.43~46 · 왕실 핸드북 v1.1</span>
+        </div>
+        <div class="section-body">
+          <div class="grid-2">
+            <div class="info-box">
+              <h4>1~2인 게임 세팅</h4>
+              <ul>
+                <li><strong>왕실 가문 보드</strong> 사용 + 가문 구성원 <strong>36명</strong>(한 가지 색상부터 소진).</li>
+                <li><strong>왕실 계약 큐브 12개 균등 분배</strong>: 1인 게임 <strong>6개씩</strong> / 2인 게임 <strong>4개씩</strong>.</li>
+                <li><strong>자리 순서</strong>: 왕실은 의장 기준 마지막 순서(왕실이 의장이면 다음 플레이어 바로 앞).</li>
+                <li><strong>1인 준비 카드</strong>: 12장 중 3장씩 뽑아 <code>본인 1 : 왕실 2</code> × 4회 = <strong>본인 4장 / 왕실 8장</strong>(무작위 분배 가능).</li>
+                <li><strong>2인 준비 카드</strong>: 3인 세팅. 각자 3장 뽑아 <code>본인 2 : 왕실 1</code> × 2회 = <strong>전원 4장씩</strong>.</li>
+                <li><strong>플레이어 버튼 (2인)</strong>: AI 카드 손가락 방향 플레이어가 시작 보유. 왕실이 두 플레이어 중 선택·충돌 해결 시 버튼 보유자 선택 후 <strong>즉시 상대에게 넘김</strong>(협상으로 양도 가능).</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>난이도 4단계 &amp; AI 덱 6요소</h4>
+              <ul>
+                <li><strong>쉬움</strong>: 계약 증서 5장으로 계약 큐브 거래 가능(왕실 보드 참조).</li>
+                <li><strong>보통</strong>: 계약 증서로 계약 큐브 거래 불가.</li>
+                <li><strong>어려움</strong>: 보통 + 왕실에게 계약 큐브 <strong>+4개</strong>(2인 시 각 2개씩 제공).</li>
+                <li><strong>전문가</strong>: 어려움 + 왕실에게 준비 카드 <strong>+3장</strong>.</li>
+              </ul>
+              <h4 style="margin-top:10px;">AI 덱 해독 (시작 시 1장 공개해 성향 배치)</h4>
+              <ul>
+                <li><strong>관구 우선순위</strong>: 뒷면 덱 맨 위의 <strong>검은 화살표(1순위) → 흰 화살표(2순위) → 나머지</strong>.</li>
+                <li><strong>방향</strong>: 손가락 방향(시계/반시계).</li>
+                <li><strong>3장 중 선택</strong>: AI 카드 상단 <strong>음영 위치</strong>(불가 시 오른쪽 순환).</li>
+                <li><strong>성향 변경표</strong>: 현재 회사 기대치(£4 / £6 / £8+)에 해당하는 아이콘.</li>
+                <li><strong>지역 우선순위</strong>: AI 카드 하단 왼쪽→오른쪽 순서.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout purple">
+            <strong>청탁 &amp; 계약 큐브 규칙</strong>: <span class="cube-give">-X</span> = 플레이어가 왕실에게 큐브 X개 지불 / <span class="cube-get">+X</span> = 왕실이 플레이어에게 큐브 X개 지급 / <span class="cube-must">의무</span> = 조건 충족 시 반드시 수행. 명시된 단계 중에만 가능하며 반복 가능(비용 전액 필요; 왕실 큐브 부족 시 있는 만큼만 수령). 2인 게임에서는 언제든 플레이어 간 계약 큐브 거래 가능.<br>
+            <strong>표현 정의</strong>: “가장 많은” = 동률 포함 최소 1개 이상 / “가장 적은” = 0개 포함 동률 포함 / “가장 긴/짧은 무역 경로” = 선박 수 무관 한 번에 해결 가능한 최대 무역 거점 수.
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 전 단계 왕실 행동표 -->
+      <section class="section-card" id="sec-crown-phases">
+        <div class="section-header crimson">
+          <h2>👑 2. 왕실 핸드북 v1.1 전 단계 행동 &amp; 5성향 참조표</h2>
+          <span class="sec-tag">왕실 핸드북 p.2~15</span>
+        </div>
+        <div class="section-body">
+          <p>왕실의 5가지 성향은 트랙 왼쪽에서 오른쪽 순으로 <span class="badge b-red">① 황소(S)</span> · <span class="badge b-amber">② 사슴</span> · <span class="badge b-red">③ 사자</span> · <span class="badge b-amber">④ 곰</span> · <span class="badge b-purple">⑤ 공작</span> 입니다.</p>
+
+          <h3 class="sub-title">무역 독점 해제 투표 · 사교 시즌 · 가문 · 상회 단계 (p.2~3)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:20%;">단계 / 항목</th>
+                  <th class="st-bull">① 황소 (S)</th>
+                  <th class="st-stag">② 사슴</th>
+                  <th class="st-lion">③ 사자</th>
+                  <th class="st-bear">④ 곰</th>
+                  <th class="st-peacock">⑤ 공작</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>독점 해제 투표</strong><br><em>(의무 아니면 미개시, 마지막 반대 1회)</em></td>
+                  <td class="center">최대 <strong>£6</strong></td>
+                  <td class="center">최대 <strong>£5</strong></td>
+                  <td class="center">최대 <strong>£4</strong></td>
+                  <td class="center">최대 <strong>£3</strong></td>
+                  <td class="center">최대 <strong>£2</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>가문 행동 우선순위</strong><br><em>(1인 2회 / 2인 1회; 왼→오, 불가 시 건너뜀)</em></td>
+                  <td>1. 주식 주문<br>2. 조선소 구매<br>3. 서기 선발<br>4. 서기 선발<br>5. 장교 선발</td>
+                  <td>1. 주식 주문<br>2. 서기 선발<br>3. 조선소 구매<br>4. 서기 선발<br>5. 장교 선발</td>
+                  <td>1. 조선소 구매<br>2. 장교 선발<br>3. 서기 선발<br>4. 장교 선발</td>
+                  <td>1. 장교 선발<br>2. 사치품 구매<br>3. 작업장 구매<br>4. 장교 선발<br>5. 서기 선발</td>
+                  <td>1. 작업장 구매<br>2. 사치품 구매<br>3. 장교 선발<br>4. 장교 선발<br>5. 서기 선발</td>
+                </tr>
+                <tr>
+                  <td><strong>상회 투자</strong><br><em>(왕실 회사 과반 시; 상회 과반 되면 금지)</em></td>
+                  <td colspan="2" class="center">투자하지 않음<br><span class="cube-give">-2</span> 상회에 1회 투자</td>
+                  <td colspan="3" class="center">상회에 1회 투자 (회사 주식→작업장 순)<br><span class="cube-give">-X</span> <em>[1인]</em> 투자 거부 (X=상회 가치)</td>
+                </tr>
+                <tr>
+                  <td><strong>고용: 왕실 주식 1주 가져오기</strong></td>
+                  <td class="center"><span class="cube-give">-6</span></td>
+                  <td colspan="2" class="center"><span class="cube-give">-4</span></td>
+                  <td colspan="2" class="center"><span class="cube-give">-3</span></td>
+                </tr>
+                <tr>
+                  <td><strong>고용: 왕실에게 주식 1주 주기</strong></td>
+                  <td class="center"><span class="cube-get">+2</span></td>
+                  <td colspan="3" class="center"><span class="cube-give">-3</span></td>
+                  <td class="center"><span class="cube-give">-4</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <ul>
+            <li><strong>사교 시즌 청탁</strong>: 은퇴 전 <span class="cube-give">-2</span> 왕실 금고에서 £1 획득 / 은퇴 후 <span class="cube-give">-1</span> 왕실 금고에서 £1 획득 / <span class="cube-give">-5</span> 왕실 사업체 명성 카드 획득 / <span class="cube-give">-4</span> 왕실 비공개 모략 카드 획득(사전 확인 불가).</li>
+            <li><strong>왕실 은퇴·명성</strong>: 1명씩 남은 금고 <strong>절반(올림) 이하</strong> 최고 승점 은퇴(£2 칸은 명성 카드 얻을 때만; 어려움/전문가 최종 은퇴는 전액 사용). 특별 은퇴는 지불 가능 최고 승점 1회. 명성 카드는 AI 음영 위치 선택(배우자는 할인·승점만 적용, 모략 비공개, 사업체 활성, “~할 수 있다”/동의 요구는 거절).</li>
+            <li><strong>가문 세부</strong>: 공석 4+ 시 왕실 서기 없는 공석 관구에 자유 서기 선발. 추가 행동은 목록 행동과 일치하면 추가 행동으로 간주(1인 최대 3회), 끝나고 미수행이면 시도. 주식 주문은 최저 비용 최우측 칸. 서기 선발 우선순위: ① 왕실 서기 없는 공석 관구 → ② 왕실 서기 최소 왕실 관구 → ③ 왕실 서기 최소 관구 → ④ AI 관구 우선순위.</li>
+            <li><strong>상회 단계 청탁</strong>: 왕실은 설립 안 함, 해체·합병 항상 동의. 플레이어 상회 설립 시 <span class="cube-must">의무 -3</span>(보유 최대치). 선박 매입 동의 <span class="cube-give">-2</span>, 회사 보유 왕실 선박 재구매 동의 <span class="cube-give">-2</span>. <em>[2인]</em> 적대적 인수 동의 <span class="cube-give">-X</span>(X=왕실 상회 주식 수).</li>
+            <li><strong>고용 &amp; 의장 선출</strong>: 신규 주식 발행 후 왕실 과반 시 플레이어 £1 제공 → <span class="cube-get">+1</span>. 왕실 과반(또는 동률 기존 의장) 시 자가 선출 — 매수 <span class="cube-give">-3</span>(독점 해제 시 <strong>-12</strong>). 플레이어 과반이 왕실 의장 투표 → <span class="cube-get">+3</span>(독점 해제 시 <strong>+6</strong>). <em>[2인]</em> 왕실 비과반 시 지지 요청 <span class="cube-give">-X</span>(X=왕실 주식 수). 플레이어 고용 시 족벌주의 동의 <span class="cube-give">-2</span>, 왕실 구성원 우선 고용 <span class="cube-get">+1</span>. 왕실 고용 시(항상 자기 가문 우선; 후보 서기→장교→총독 순; 무역 이사/인도 총독은 의장에서 AI 방향 첫 적격자): <em>[1인]</em> 왕실 큐브 2+면 족벌주의 동의 필수 <span class="cube-get">+2</span>, <em>[2인]</em> 양측 후보 시 둘 다 동의하면 각 <span class="cube-get">+1</span>, 왕실 대신 고용 결정 <span class="cube-give">-3</span>.</li>
+          </ul>
+
+          <h3 class="sub-title">IV. 회사 운영 — 의장 · 무역 이사 · 인도 총독 · 운송 · 군사 (p.4~9)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:20%;">직책 / 항목</th>
+                  <th class="st-bull">① 황소 (S)</th>
+                  <th class="st-stag">② 사슴</th>
+                  <th class="st-lion">③ 사자</th>
+                  <th class="st-bear">④ 곰</th>
+                  <th class="st-peacock">⑤ 공작</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>플레이어 의장: 4번째 부채 동의</strong><br><em>(초과마다 -1; 시작 시 <span class="cube-must">의무 -1</span>)</em></td>
+                  <td class="center"><span class="cube-give">-1</span></td>
+                  <td class="center"><span class="cube-give">-2</span></td>
+                  <td class="center"><span class="cube-give">-3</span></td>
+                  <td class="center"><span class="cube-give">-4</span></td>
+                  <td class="center"><span class="cube-give">-6</span></td>
+                </tr>
+                <tr>
+                  <td><strong>플레이어 의장: 왕실 직책 할당 <span class="cube-get">+1</span></strong></td>
+                  <td class="center">£3 할당</td>
+                  <td colspan="3" class="center">£4 할당</td>
+                  <td class="center">£5 할당</td>
+                </tr>
+                <tr>
+                  <td><strong>왕실 의장: 부채 조달</strong><br><em>(행동 전 새 AI 카드 성향 설정)</em></td>
+                  <td colspan="2" class="center">개방 모항 있는 관구마다 +1<br>더 전진 <span class="cube-give">-1</span> / 덜 전진 <span class="cube-give">-2</span></td>
+                  <td class="center">선박 2척 미만 해역마다 +1<br>더 <span class="cube-give">-2</span> / 덜 <span class="cube-give">-2</span></td>
+                  <td class="center">왕실 사령관 or 군대 과반 관구마다 +1<br>더 <span class="cube-give">-2</span> / 덜 <span class="cube-give">-1</span></td>
+                  <td class="center">전진 안 함<br>더 <span class="cube-give">-3</span> / 덜 —</td>
+                </tr>
+                <tr>
+                  <td><strong>왕실 의장: 자금 할당</strong><br><em>(절차 전 특정 직책 ≤£3 요청 <span class="cube-give">-1</span>; 잔금 운송 관리관)</em></td>
+                  <td>1. 개방 모항 관구 £4<br>2. 무역이사/총독 £5</td>
+                  <td>1. 개방 모항 왕실관구 £4<br>2. 왕실서기 관구 £1<br>3. 무역이사/총독 £3</td>
+                  <td>1. 선박&lt;2 해역 관구당 운송 £5<br>2. 최다선박 왕실관구 £4<br>3. 무역이사/총독 £3<br>4. 왕실서기 관구 £1</td>
+                  <td>1. 왕실 군대 과반 관구 £4<br>2. 왕실 총독 관구 £2<br>3. 왕실 인도총독 £4<br>4. 왕실서기 관구 £2</td>
+                  <td>1. 왕실 사령관/장교과반 관구 £5<br>2. 왕실 총독 관구 £2<br>3. 왕실 인도총독 £5</td>
+                </tr>
+                <tr>
+                  <td><strong>무역 이사 (왕실/플레이어)</strong><br><em>(왕실 특사 £3 반복; 목표 <span class="cube-give">-1</span> / 중국 <span class="cube-give">-3</span>)</em></td>
+                  <td colspan="2" class="center">특사 금액 조정 <span class="cube-give">-2</span><br>플레이어 개방·균형 <span class="cube-get">+1</span></td>
+                  <td class="center">특사 조정 <span class="cube-give">-1</span><br>플레이어 <span class="cube-get">+1</span></td>
+                  <td colspan="2" class="center">특사 금액 조정 <span class="cube-give">-1</span><br>플레이어 개방·균형 —</td>
+                </tr>
+                <tr>
+                  <td><strong>왕실 무역 이사: 이동 2회</strong><br><em>(막기 <span class="cube-give">-1</span> / 지정 이동 <span class="cube-give">-2</span>; 선박순: 회사→온전→왕실→플레이어)</em></td>
+                  <td>1. 최단→최장 왕실서기<br>2. 최단→최장 선박<br>3. 최장→최단 플 서기</td>
+                  <td>1. 최단→최장 선박<br>2. 최소선박→최다 왕실서기<br>3. 최장→최단 플 서기</td>
+                  <td>1. 왕실서기 최소→최다 선박<br>2. 최소선박→최다 왕실서기<br>3. 왕실서기 최소→중국 선박<br>4. 플서기 최다→최소 선박</td>
+                  <td>1. 플 관구→왕실관구 선박<br>2. 최소선박→최다 왕실서기<br>3. 플 관구→왕실관구 왕실서기</td>
+                  <td>1. 플 관구→왕실관구 왕실서기<br>2. 왕실서기 최소→최다 선박(×2)<br>4. 플 관구→왕실관구 플 서기</td>
+                </tr>
+                <tr>
+                  <td><strong>왕실 인도 총독: 통치</strong><br><em>(주사위 ±1 <span class="cube-give">-1</span> / 결과변경 <span class="cube-give">-2</span>; 플 인도총독 금고·연대·선박 각 <span class="cube-get">+1</span>)</em></td>
+                  <td class="center"><strong>5d</strong><br>세금 징수</td>
+                  <td class="center"><strong>3d</strong><br>세금 징수</td>
+                  <td class="center"><strong>3d</strong><br>회사 선박 건조</td>
+                  <td class="center"><strong>3d</strong><br>연대 배치</td>
+                  <td class="center"><strong>2d</strong><br>연대 배치</td>
+                </tr>
+                <tr>
+                  <td><strong>왕실 운송: 회사 선박 구매</strong><br><em>(임대 잔금 £2 남기기 <span class="cube-give">-1</span>; 편성 지정 <span class="cube-give">-1</span>; 배치 지정 <span class="cube-give">-1</span>)</em></td>
+                  <td class="center">안 삼<br>구매 <span class="cube-give">-1</span><br>추가 <span class="cube-give">-1</span></td>
+                  <td class="center">1척 구매<br>안 삼 <span class="cube-give">-2</span><br>추가 <span class="cube-give">-1</span></td>
+                  <td class="center">최대한 구매<br>원하는 수 <span class="cube-give">-3</span><br>추가 —</td>
+                  <td class="center">1척 구매<br>안 삼 <span class="cube-give">-1</span><br>추가 <span class="cube-give">-2</span></td>
+                  <td class="center">안 삼<br>구매 <span class="cube-give">-2</span><br>추가 <span class="cube-give">-2</span></td>
+                </tr>
+                <tr>
+                  <td><strong>왕실 운송: 선박 놓기</strong></td>
+                  <td>최장 개방경로(왕실관구 우선)</td>
+                  <td>최장 개방경로(왕실서기 최다 우선)</td>
+                  <td>왕실관구(없으면 최다서기 관구)</td>
+                  <td>왕실서기 최다 관구</td>
+                  <td>중국 우선(불가 시 왕실서기 최다)</td>
+                </tr>
+                <tr>
+                  <td><strong>왕실 군사 담당관</strong><br><em>(이동 2회: 연대→왕실장교→플장교; 지정·방지 각 <span class="cube-give">-1</span>; 임명 지정 <span class="cube-give">-1</span>; 플 사령관 임명 <span class="cube-get">+1</span>)</em></td>
+                  <td colspan="2" class="center">이동: 플 관구→왕실 관구<br><em>임명: 왕실관구→선박→총독→과반달성→동률→유지→사령관</em></td>
+                  <td class="center">이동: 최소선박→최다선박<br><em>임명: 좌측과 동일</em></td>
+                  <td colspan="2" class="center">이동: 플 사령관→왕실 사령관 군대<br><em>임명: 과반달성→동률→유지→총독→사령관→왕실관구→선박</em></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-title">IV~VIII. 관구 운영 · 수익 · 의회 · 1인 게임 종료 (p.10~15)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:20%;">직책 / 단계</th>
+                  <th class="st-bull">① 황소 (S)</th>
+                  <th class="st-stag">② 사슴</th>
+                  <th class="st-lion">③ 사자</th>
+                  <th class="st-bear">④ 곰</th>
+                  <th class="st-peacock">⑤ 공작</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>왕실 총독: 행정</strong><br><em>(주사위 ±1 <span class="cube-give">-1</span> / 안 함 <span class="cube-give">-3</span> / 결과변경 <span class="cube-give">-2</span>; 플 총독 세금·선박·연대 각 <span class="cube-get">+1</span>)</em></td>
+                  <td class="center"><strong>3d</strong><br>세금 징수</td>
+                  <td class="center"><strong>2d</strong><br>세금 징수</td>
+                  <td class="center"><strong>2d</strong><br>회사 선박 건조</td>
+                  <td class="center"><strong>2d</strong><br>연대 창설</td>
+                  <td class="center"><strong>1d</strong><br>연대 창설</td>
+                </tr>
+                <tr>
+                  <td><strong>플레이어 사령관 청탁</strong></td>
+                  <td colspan="2" class="center">동맹 동의 <span class="cube-give">-2</span><br>비지배 — / 지배 <span class="cube-get">+1</span></td>
+                  <td class="center">동맹 동의 <span class="cube-give">-1</span><br>비지배 <span class="cube-get">+1</span> / 지배 <span class="cube-get">+1</span></td>
+                  <td colspan="2" class="center">동맹 동의 <strong>0</strong><br>비지배 <span class="cube-get">+1</span> / 지배 —</td>
+                </tr>
+                <tr>
+                  <td><strong>왕실 사령관: 현지 동맹 &amp; 목표</strong><br><em>(목표 지정 <span class="cube-give">-2</span> / 플 관구 동의 <span class="cube-get">+1</span>)</em></td>
+                  <td colspan="2" class="center">동맹 매수 안 함(추가 <span class="cube-give">-2</span>)<br><em>목표: 폐쇄기반→폐쇄지배→비지배기반→인접</em></td>
+                  <td class="center">전력3+ 최저가 매수(추가 <span class="cube-give">-2</span>, 고가/안함 <span class="cube-give">-1</span>)<br><em>목표: 비지배기반→인접→폐쇄지배</em></td>
+                  <td colspan="2" class="center">전력2+ 최고가 매수(추가/저가 <span class="cube-give">-1</span>, 안함 <span class="cube-give">-2</span>)<br><em>목표: 사자와 동일</em></td>
+                </tr>
+                <tr>
+                  <td><strong>왕실 사령관: 배치 주사위</strong><br><em>(±1 <span class="cube-give">-1</span> / 토큰교환 <span class="cube-give">-X</span>)</em></td>
+                  <td class="center">비지배 <strong>6d</strong><br>지배 <strong>2d</strong></td>
+                  <td class="center">비지배 <strong>5d</strong><br>지배 <strong>3d</strong></td>
+                  <td class="center">비지배 <strong>4d</strong><br>지배 <strong>4d</strong></td>
+                  <td class="center">비지배 <strong>3d</strong><br>지배 <strong>5d</strong></td>
+                  <td class="center">비지배 <strong>2d</strong><br>지배 <strong>6d</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>왕실 사령관: 다시 배치</strong></td>
+                  <td colspan="2" class="center">안 함 (실행 요청 <span class="cube-give">-2</span>)</td>
+                  <td class="center">안 함 (실행 <span class="cube-give">-1</span>)</td>
+                  <td colspan="2" class="center">다시 배치 함 (중단 요청 <span class="cube-give">-1</span>)</td>
+                </tr>
+                <tr>
+                  <td><strong>왕실 관구장: 무역 주사위</strong><br><em>(순서변경 <span class="cube-give">-1</span> / ±1 <span class="cube-give">-1</span> / 플 서기 우선 <span class="cube-give">-1</span>; 잔금 +£3; 플 관구장 왕실서기 X명 <span class="cube-get">+X</span>)</em></td>
+                  <td class="center"><strong>2d</strong></td>
+                  <td class="center"><strong>3d</strong></td>
+                  <td class="center"><strong>4d</strong></td>
+                  <td class="center"><strong>5d</strong></td>
+                  <td class="center"><strong>6d</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>왕실 중국 통상감독관</strong><br><em>(주사위 ±1 <span class="cube-give">-1</span>)</em></td>
+                  <td class="center"><strong>1d</strong></td>
+                  <td colspan="2" class="center"><strong>2d</strong></td>
+                  <td colspan="2" class="center"><strong>3d</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>왕실 의장: 배당금 잔액 기준</strong><br><em>(최소 1회 시도, £X 남으면 추가 지급)</em></td>
+                  <td class="center"><strong>£0</strong><br>덜 <span class="cube-give">-2</span> / 더 <span class="cube-give">-1</span></td>
+                  <td class="center"><strong>£2</strong><br>덜 <span class="cube-give">-2</span> / 더 <span class="cube-give">-1</span></td>
+                  <td class="center"><strong>£4</strong><br>덜 <span class="cube-give">-1</span> / 더 <span class="cube-give">-2</span></td>
+                  <td class="center"><strong>£6</strong><br>덜 <span class="cube-give">-1</span> / 더 <span class="cube-give">-2</span></td>
+                  <td class="center"><strong>£8</strong><br>덜 <span class="cube-give">-1</span> / 더 <span class="cube-give">-2</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid-2">
+            <div class="info-box">
+              <h4>수익 · 인도 이벤트 · 의회 소집 (왕실)</h4>
+              <ul>
+                <li><strong>상회 긴급 투자</strong>: 기본 미투자(<span class="cube-give">-4</span>로 투자 요청, 왕실이 경영자보다 많아지면 불가). 상회 배당금에서 왕실이 타 플레이어 이상 수령 시 <span class="cube-get">+X</span>(왕실 주식 수, 최대 3).</li>
+                <li><strong>인도 이벤트</strong>: 왕실 사령관 방어 시 플레이어(2인: 버튼 보유자)가 소진 토큰 선택.</li>
+                <li><strong>의회 투표</strong>: 왕실 항상 선투표(모든 사업체 표 사용 + 금고 규모 추가 표: <code>£0–3: 0표 / £4–6: 1표 / £7–10: 2표 / £11–14: 3표 / £15+: 4표</code>).</li>
+                <li><strong>성향 변경 (투표 전 6d6 vs 회사 평판 0~7)</strong>: 성공≥평판(우+1), 성공&gt;평판(우+1), 실패+대실패≤평판(좌+1), 실패+대실패&lt;평판(좌+1).</li>
+                <li><strong>왕실 총리</strong>: AI 음영 위치 법안 선택(딜레마 즉시 중단; 멈추기 <span class="cube-give">-2</span> / 건너뛰기 <span class="cube-give">-2</span>). 왕실은 총리여도 반대·반대파 대표 가능! 정책은 <code>(왕실 영향 − 플레이어 영향)</code>(세금은 ×-1)이 큰 쪽 선택(변경 <span class="cube-give">-4</span>).</li>
+                <li><strong>왕실 특혜</strong>: 세금·유지비 부족 시 <strong>회사 자금(필요 시 긴급 대출)</strong>으로 충당!</li>
+                <li><strong>유지 1인 청탁</strong>: 왕실 관구에 플레이어 서기 1+ 있는데 무역 복귀 서기가 0명이면 <span class="cube-get">+1</span>.</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>1인 게임 종료 &amp; 회사 파산 시 승점 조정표</h4>
+              <p><strong>1인 게임</strong>에서는 권력 보상의 <strong>1등 위치일 때만 승점 획득</strong>. 회사가 파산하면 일반 파산 카드 대신 <strong>오직 아래 표로만</strong> 플레이어 승점을 조정합니다.</p>
+              <div class="table-wrap" style="margin:6px 0 0;">
+                <table>
+                  <thead>
+                    <tr><th>시나리오 / 라운드</th><th class="center">1</th><th class="center">2</th><th class="center">3</th><th class="center">4</th><th class="center">5</th><th class="center">6</th><th class="center">7</th><th class="center">8</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>1710년</strong></td><td class="center">-5</td><td class="center">-4</td><td class="center">-3</td><td class="center">-2</td><td class="center">-1</td><td class="center">0</td><td class="center">0</td><td class="center">0</td></tr>
+                    <tr><td><strong>1758년</strong></td><td class="center">—</td><td class="center">—</td><td class="center">-5</td><td class="center">-4</td><td class="center">-3</td><td class="center">-2</td><td class="center">-1</td><td class="center">—</td></tr>
+                    <tr><td><strong>1813년</strong></td><td class="center">—</td><td class="center">—</td><td class="center">—</td><td class="center">—</td><td class="center">-4</td><td class="center">-3</td><td class="center">-2</td><td class="center">-1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 왕실의 투표 계획 25종 -->
+      <section class="section-card" id="sec-crown-laws">
+        <div class="section-header purple">
+          <h2>👑 3. 왕실의 투표 계획 (전체 25종 법안 완전 색인)</h2>
+          <span class="sec-tag">왕실 핸드북 p.16</span>
+        </div>
+        <div class="section-body">
+          <p>주의: 왕실의 경우 “가장 많이”라는 표현은 <strong>왕실이 최소 1개 이상 보유</strong>하고 있으며 <strong>동률인 경우를 포함</strong>합니다.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th style="width:24%;">법 이름</th><th style="width:38%;background:#dcfce7;color:#14532d;">찬성 (Aye)</th><th style="width:38%;background:#fee2e2;color:#7f1d1d;">반대 (Nay)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>군비 지출</strong></td><td>곰, 공작</td><td>황소, 사슴, 사자</td></tr>
+                <tr><td><strong>관리 위원회</strong></td><td>왕실이 총리인 경우 (첫 기회에 플레이어를 직책에서 제거)</td><td>그 밖의 경우</td></tr>
+                <tr><td><strong>캘리코법</strong></td><td>왕실이 작업장을 가장 많이 보유한 경우</td><td>그 밖의 경우</td></tr>
+                <tr><td><strong>회사의 정부 지원</strong></td><td>곰, 공작</td><td>황소, 사슴, 사자</td></tr>
+                <tr><td><strong>채무 조정</strong></td><td>황소, 사슴</td><td>사자, 곰, 공작</td></tr>
+                <tr><td><strong>중국에 사절단 파견</strong></td><td>사자, 곰, 공작</td><td>황소, 사슴</td></tr>
+                <tr><td><strong>인도 총독</strong></td><td>왕실이 무역 이사인 경우</td><td>그 밖의 경우</td></tr>
+                <tr><td><strong>인클로저법</strong></td><td>왕실이 은퇴 보상을 가장 많이 보유한 경우</td><td>그 밖의 경우</td></tr>
+                <tr><td><strong>산업 보조금</strong></td><td>사자, 곰, 공작</td><td>황소, 사슴</td></tr>
+                <tr><td><strong>대중은 참정권을 원한다!</strong></td><td>그 밖의 경우</td><td>왕실이 부패 선거구를 가장 많이 보유한 경우</td></tr>
+                <tr><td><strong>군대 감시</strong></td><td>왕실이 총리인 경우 (해당 군대에 왕실 장교 있으면 비왕실 사령관 항상 강등)</td><td>그 밖의 경우</td></tr>
+                <tr><td><strong>낡은 생각에 포장만 다시!</strong></td><td colspan="2" class="center">왕실이 총리인 경우, 법을 무작위로 선택합니다.</td></tr>
+                <tr><td><strong>대중은 탄핵을 요구한다!</strong></td><td>왕실이 총리인 경우 (진행선 왼→오 첫 플레이어 직책 선택; 모두 왕실이면 무작위)</td><td>그 밖의 경우</td></tr>
+                <tr><td><strong>인도 기근 구호를 요구한다!</strong></td><td>그 밖의 경우</td><td>왕실이 해당 정책을 가장 많이 보유한 경우</td></tr>
+                <tr><td><strong>왕실의 비호</strong></td><td>왕실이 사치품을 가장 많이 보유한 경우</td><td>그 밖의 경우</td></tr>
+                <tr><td><strong>세포이 징병</strong></td><td>사자, 곰, 공작</td><td>황소, 사슴</td></tr>
+                <tr><td><strong>선박 보조금</strong></td><td>황소, 사슴, 사자</td><td>곰, 공작</td></tr>
+                <tr><td><strong>임기 제한</strong></td><td>그 밖의 경우</td><td>왕실이 의장인 경우</td></tr>
+                <tr><td><strong>무역 규정</strong></td><td>곰, 공작</td><td>황소, 사슴, 사자</td></tr>
+                <tr><td><strong>재무 개혁</strong></td><td>황소, 사슴</td><td>사자, 곰, 공작</td></tr>
+                <tr><td><strong>프랑스와 전쟁!</strong></td><td>왕실이 총리인 경우 (플레이어 선박/장교 → 회사 선박 → 왕실 선박/장교 순 선택)</td><td>그 밖의 경우</td></tr>
+                <tr><td><strong>창문세 폐지</strong></td><td>공작</td><td>황소, 사슴, 사자, 곰</td></tr>
+                <tr><td><strong>서기 부패 개혁</strong></td><td>황소</td><td>사슴, 사자, 곰, 공작</td></tr>
+                <tr><td><strong>서기 특혜</strong></td><td>왕실이 무역 거점에 현재 서기를 가장 많이 보유한 경우</td><td>그 밖의 경우</td></tr>
+                <tr><td><strong>자민다르 세금</strong></td><td>왕실이 총독을 가장 많이 보유한 경우</td><td>그 밖의 경우</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- TAB 4: 하우스 룰 & 메모 -->
+    <!-- ================================================================== -->
+    <div id="tab-notes" class="tab-panel">
+      <section class="section-card">
+        <div class="section-header">
+          <h2>📝 하우스 룰 &amp; 플레이 메모</h2>
+          <span class="sec-tag">브라우저 자동 저장 (localStorage)</span>
+        </div>
+        <div class="section-body">
+          <div class="notes-toolbar">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <select id="noteFilter" class="note-select">
+                <option value="all">전체 카테고리</option>
+                <option value="하우스 룰">하우스 룰</option>
+                <option value="자주 틀리는 규칙">자주 틀리는 규칙</option>
+                <option value="전략 메모">전략 메모</option>
+                <option value="시나리오 기록">시나리오 기록</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-outline" id="exportNotesBtn">📤 JSON 내보내기</button>
+              <label class="btn-outline" style="cursor:pointer;">
+                📥 JSON 불러오기
+                <input type="file" id="importNotesInput" accept="application/json" style="display:none;" />
+              </label>
+            </div>
+          </div>
+
+          <form id="noteForm" class="note-form">
+            <div class="note-form-row">
+              <select id="noteCategory" class="note-select">
+                <option value="하우스 룰">하우스 룰</option>
+                <option value="자주 틀리는 규칙">자주 틀리는 규칙</option>
+                <option value="전략 메모">전략 메모</option>
+                <option value="시나리오 기록">시나리오 기록</option>
+              </select>
+              <input type="text" id="noteTitle" class="note-input" placeholder="메모 제목 (예: 1758년 5인 테이블 드래프트 규칙)" required />
+            </div>
+            <textarea id="noteContent" class="note-textarea" placeholder="규칙 보충, 자주 놓치는 에러플 주의사항, 그룹 하우스 룰 등을 자유롭게 기록하세요." required></textarea>
+            <div style="display:flex;justify-content:flex-end;gap:8px;">
+              <button type="button" class="btn-outline" id="cancelEditBtn" style="display:none;">취소</button>
+              <button type="submit" class="btn-primary" id="saveNoteBtn">💾 메모 저장</button>
+            </div>
+          </form>
+
+          <div id="noteList" class="note-list"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'john_company_user_notes';
+
+      // ================= 탭 전환 =================
+      window.switchTab = function (tabId) {
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        const panel = document.getElementById(tabId);
+        const btn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+        if (panel) panel.classList.add('active');
+        if (btn) btn.classList.add('active');
+      };
+
+      function openSectionById(secId) {
+        const el = document.getElementById(secId);
+        if (!el) return;
+        const panel = el.closest('.tab-panel');
+        if (panel && !panel.classList.contains('active')) {
+          window.switchTab(panel.id);
+        }
+        setTimeout(() => {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 40);
+      }
+
+      // ================= 크로스-탭 전체 검색 =================
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      const searchRoot = document.querySelector('.container');
+      let marks = [];
+      let currentIdx = -1;
+
+      function clearHighlights() {
+        searchRoot.querySelectorAll('mark.search-hl').forEach(m => {
+          const parent = m.parentNode;
+          parent.replaceChild(document.createTextNode(m.textContent), m);
+          parent.normalize();
+        });
+        marks = [];
+        currentIdx = -1;
+        searchCount.textContent = '';
+      }
+
+      function runSearch(query) {
+        clearHighlights();
+        const q = query.trim();
+        if (!q) return;
+        const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp(escaped, 'gi');
+        const panels = document.querySelectorAll('.tab-panel');
+        panels.forEach(panel => {
+          const walker = document.createTreeWalker(panel, NodeFilter.SHOW_TEXT, {
+            acceptNode(node) {
+              const p = node.parentElement;
+              if (!p) return NodeFilter.FILTER_REJECT;
+              if (['SCRIPT', 'STYLE', 'INPUT', 'TEXTAREA', 'SELECT', 'OPTION'].includes(p.tagName)) {
+                return NodeFilter.FILTER_REJECT;
+              }
+              return NodeFilter.FILTER_ACCEPT;
+            }
+          });
+          const textNodes = [];
+          let n;
+          while ((n = walker.nextNode())) {
+            if (n.nodeValue && re.test(n.nodeValue)) textNodes.push(n);
+            re.lastIndex = 0;
+          }
+          textNodes.forEach(tn => {
+            const frag = document.createDocumentFragment();
+            let last = 0;
+            tn.nodeValue.replace(re, (match, offset) => {
+              if (offset > last) frag.appendChild(document.createTextNode(tn.nodeValue.slice(last, offset)));
+              const m = document.createElement('mark');
+              m.className = 'search-hl';
+              m.textContent = match;
+              frag.appendChild(m);
+              last = offset + match.length;
+            });
+            if (last < tn.nodeValue.length) frag.appendChild(document.createTextNode(tn.nodeValue.slice(last)));
+            tn.parentNode.replaceChild(frag, tn);
+          });
+        });
+
+        marks = Array.from(searchRoot.querySelectorAll('mark.search-hl'));
+        if (marks.length > 0) goToMatch(0);
+        else searchCount.textContent = '0건';
+      }
+
+      function goToMatch(idx) {
+        if (!marks.length) return;
+        marks.forEach(m => m.classList.remove('active-hl'));
+        currentIdx = (idx + marks.length) % marks.length;
+        const target = marks[currentIdx];
+        const panel = target.closest('.tab-panel');
+        if (panel && !panel.classList.contains('active')) {
+          window.switchTab(panel.id);
+        }
+        target.classList.add('active-hl');
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        searchCount.textContent = `${currentIdx + 1}/${marks.length}`;
+      }
+
+      searchInput.addEventListener('input', () => runSearch(searchInput.value));
+      nextBtn.addEventListener('click', () => goToMatch(currentIdx + 1));
+      prevBtn.addEventListener('click', () => goToMatch(currentIdx - 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        clearHighlights();
+        searchInput.focus();
+      });
+
+      document.addEventListener('keydown', e => {
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (document.activeElement === searchInput) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            goToMatch(e.shiftKey ? currentIdx - 1 : currentIdx + 1);
+          } else if (e.key === 'Escape') {
+            searchInput.value = '';
+            clearHighlights();
+            searchInput.blur();
+          }
+        }
+      });
+
+      // ================= 하우스 룰 & 메모 (localStorage) =================
+      const noteForm = document.getElementById('noteForm');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteTitle = document.getElementById('noteTitle');
+      const noteContent = document.getElementById('noteContent');
+      const noteList = document.getElementById('noteList');
+      const noteFilter = document.getElementById('noteFilter');
+      const notesBadge = document.getElementById('notesBadge');
+      const saveNoteBtn = document.getElementById('saveNoteBtn');
+      const cancelEditBtn = document.getElementById('cancelEditBtn');
+      const exportNotesBtn = document.getElementById('exportNotesBtn');
+      const importNotesInput = document.getElementById('importNotesInput');
+
+      let notes = [];
+      let editingId = null;
+
+      function loadNotes() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          notes = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(notes)) notes = [];
+        } catch (e) {
+          notes = [];
+        }
+      }
+
+      function saveNotes() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        } catch (e) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderNotes() {
+        notesBadge.textContent = notes.length;
+        const filter = noteFilter.value;
+        const filtered = filter === 'all' ? notes : notes.filter(n => n.category === filter);
+        if (!filtered.length) {
+          noteList.innerHTML = '<div class="info-box" style="text-align:center;color:#475569;">저장된 메모가 없습니다. 위 입력창에서 하우스 룰이나 플레이 메모를 추가해 보세요.</div>';
+          return;
+        }
+        noteList.innerHTML = filtered.map(n => `
+          <div class="note-item">
+            <div class="note-item-head">
+              <div>
+                <span class="badge b-amber">${escapeHtml(n.category)}</span>
+                <span class="note-item-title" style="margin-left:6px;">${escapeHtml(n.title)}</span>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn-outline" style="padding:3px 9px;font-size:12px;" onclick="editNote('${n.id}')">수정</button>
+                <button type="button" class="btn-outline" style="padding:3px 9px;font-size:12px;color:#991b1b;border-color:#fca5a5;" onclick="deleteNote('${n.id}')">삭제</button>
+              </div>
+            </div>
+            <div class="note-item-body">${escapeHtml(n.content)}</div>
+            <div class="note-item-meta">저장 시각: ${escapeHtml(n.updatedAt || n.createdAt || '')}</div>
+          </div>
+        `).join('');
+      }
+
+      window.editNote = function (id) {
+        const target = notes.find(n => n.id === id);
+        if (!target) return;
+        editingId = id;
+        noteCategory.value = target.category;
+        noteTitle.value = target.title;
+        noteContent.value = target.content;
+        saveNoteBtn.textContent = '✏️ 메모 수정 완료';
+        cancelEditBtn.style.display = 'inline-block';
+        noteTitle.focus();
+      };
+
+      window.deleteNote = function (id) {
+        if (!confirm('이 메모를 삭제하시겠습니까?')) return;
+        notes = notes.filter(n => n.id !== id);
+        saveNotes();
+        renderNotes();
+      };
+
+      cancelEditBtn.addEventListener('click', () => {
+        editingId = null;
+        noteForm.reset();
+        saveNoteBtn.textContent = '💾 메모 저장';
+        cancelEditBtn.style.display = 'none';
+      });
+
+      noteForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        if (!title || !content) return;
+        const now = new Date().toLocaleString('ko-KR');
+        if (editingId) {
+          notes = notes.map(n => n.id === editingId ? { ...n, category: noteCategory.value, title, content, updatedAt: now } : n);
+          editingId = null;
+          saveNoteBtn.textContent = '💾 메모 저장';
+          cancelEditBtn.style.display = 'none';
+        } else {
+          notes.unshift({ id: 'n_' + Date.now(), category: noteCategory.value, title, content, createdAt: now, updatedAt: now });
+        }
+        saveNotes();
+        noteForm.reset();
+        renderNotes();
+      });
+
+      noteFilter.addEventListener('change', renderNotes);
+
+      exportNotesBtn.addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'JohnCompany_notes.json';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      importNotesInput.addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!Array.isArray(parsed)) throw new Error('배열 형식 아님');
+            notes = parsed;
+            saveNotes();
+            renderNotes();
+            alert(`메모 ${notes.length}건을 불러왔습니다.`);
+          } catch (err) {
+            alert('올바른 JSON 메모 파일이 아닙니다.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // ================= 초기화 & 딥링크 (?q=, #sec-) =================
+      loadNotes();
+      renderNotes();
+
+      const params = new URLSearchParams(window.location.search);
+      const initialQuery = params.get('q');
+      const initialHash = window.location.hash ? window.location.hash.slice(1) : '';
+      if (initialHash) openSectionById(initialHash);
+      if (initialQuery) {
+        searchInput.value = initialQuery;
+        runSearch(initialQuery);
+      }
+
+      window.addEventListener('hashchange', () => {
+        const h = window.location.hash ? window.location.hash.slice(1) : '';
+        if (h) openSectionById(h);
+      });
+    })();
+  </script>
+</body>
+</html>

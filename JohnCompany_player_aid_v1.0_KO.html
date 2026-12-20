@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>존 컴퍼니: 제2판 (John Company: 2nd Ed.) — A4 플레이어 참조표 v1.0</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap');
+
+    :root {
+      --primary: #7f1d1d;
+      --primary-dark: #450a0a;
+      --navy: #1e293b;
+      --navy-deep: #0f172a;
+      --brass: #92400e;
+      --brass-bg: #fffbeb;
+      --crimson-bg: #fef2f2;
+      --slate-bg: #f8fafc;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --muted: #475569;
+      --success: #166534;
+      --success-bg: #f0fdf4;
+      --danger: #991b1b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      background: #e2e8f0;
+      color: var(--text);
+      font-size: 9.2pt;
+      line-height: 1.38;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 상단 고정 네비게이션 바 */
+    .top-nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(135deg, #0f172a 0%, #450a0a 100%);
+      color: #ffffff;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.28);
+      border-bottom: 2px solid #b45309;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.24); color: #ffffff; }
+    .nav-btn.primary-action {
+      background: #b45309;
+      border-color: #f59e0b;
+      color: #ffffff;
+    }
+    .nav-btn.primary-action:hover { background: #92400e; color: #ffffff; }
+    .nav-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 6px;
+      padding: 3px 8px;
+    }
+    .nav-search-input {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 12.5px;
+      width: 190px;
+      outline: none;
+      font-family: inherit;
+    }
+    .nav-search-input::placeholder { color: #cbd5e1; }
+    .nav-search-count {
+      font-size: 11px;
+      color: #fef08a;
+      font-weight: 700;
+      min-width: 36px;
+      text-align: center;
+    }
+    .nav-step-btn {
+      background: rgba(255,255,255,0.16);
+      border: none;
+      color: #ffffff;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .nav-step-btn:hover { background: rgba(255,255,255,0.28); }
+
+    /* A4 페이지 시트 */
+    .pages-wrap {
+      max-width: 210mm;
+      margin: 14px auto 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sheet {
+      background: #ffffff;
+      width: 210mm;
+      min-height: 297mm;
+      padding: 8.5mm 9mm;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
+      border-radius: 3px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* 페이지 헤더 배너 */
+    .sheet-header {
+      background: linear-gradient(135deg, #450a0a 0%, #7f1d1d 55%, #1e293b 100%);
+      color: #ffffff;
+      padding: 7px 11px;
+      border-radius: 6px;
+      border-bottom: 2.5px solid #d97706;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sheet-header h1,
+    .sheet-header h2,
+    .sheet-header .title-main {
+      color: #ffffff;
+      font-size: 13pt;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .sheet-header .title-sub {
+      color: #fef08a;
+      font-size: 8.2pt;
+      font-weight: 600;
+      margin-top: 1px;
+    }
+    .sheet-header .page-tag {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(254, 240, 138, 0.5);
+      color: #fef08a;
+      font-size: 8pt;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    /* 그리드 레이아웃 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6.5px;
+      align-items: start;
+    }
+    .grid-2-wide {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 6.5px;
+      align-items: start;
+    }
+
+    /* 카드 컴포넌트 */
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      overflow: hidden;
+      background: #ffffff;
+      break-inside: avoid;
+    }
+    .box-head {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 3.5px 8px;
+      font-size: 9pt;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .box-head.crimson { background: var(--primary); color: #ffffff; }
+    .box-head.brass { background: #78350f; color: #ffffff; }
+    .box-head h3, .box-head span { color: #ffffff; }
+    .box-head .head-note {
+      font-size: 7.4pt;
+      font-weight: 600;
+      color: #fef08a;
+    }
+    .box-body {
+      padding: 5.5px 7px;
+      font-size: 8.3pt;
+      line-height: 1.36;
+    }
+
+    /* 테이블 */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8pt;
+      margin: 2px 0;
+    }
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 800;
+      text-align: left;
+      padding: 3px 5px;
+      border: 1px solid #cbd5e1;
+      white-space: nowrap;
+    }
+    td {
+      padding: 2.8px 5px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+      color: var(--text);
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .center { text-align: center; }
+
+    /* 리스트 & 강조 */
+    ul.tight {
+      padding-left: 14px;
+      margin: 2px 0;
+    }
+    ul.tight li { margin-bottom: 2px; }
+    .pill {
+      display: inline-block;
+      padding: 0.5px 5px;
+      border-radius: 3px;
+      font-weight: 800;
+      font-size: 7.5pt;
+      vertical-align: baseline;
+    }
+    .pill-red { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .pill-green { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .pill-amber { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .pill-navy { background: #e2e8f0; color: #0f172a; border: 1px solid #94a3b8; }
+
+    .callout {
+      background: var(--brass-bg);
+      border-left: 3px solid #b45309;
+      padding: 4px 6.5px;
+      margin-top: 4px;
+      font-size: 7.9pt;
+      border-radius: 0 4px 4px 0;
+    }
+    .callout.danger {
+      background: var(--crimson-bg);
+      border-left-color: var(--danger);
+    }
+
+    /* 검색 하이라이트 */
+    mark.search-hl {
+      background: #fde047;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+    mark.search-hl.active-hl {
+      background: #f97316;
+      color: #ffffff;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body { background: #ffffff; margin: 0; padding: 0; }
+      .top-nav-bar { display: none !important; }
+      .pages-wrap { margin: 0; gap: 0; max-width: none; }
+      .sheet {
+        width: auto;
+        min-height: auto;
+        padding: 0;
+        box-shadow: none;
+        border-radius: 0;
+        page-break-after: always;
+      }
+      .sheet:last-child { page-break-after: auto; }
+    }
+    @media screen and (max-width: 860px) {
+      .pages-wrap { max-width: 100%; margin: 8px; }
+      .sheet { width: 100%; min-height: auto; padding: 12px; }
+      .grid-2, .grid-2-wide { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 상단 고정 바 -->
+  <nav class="top-nav-bar">
+    <div class="nav-left">
+      <a class="nav-btn" href="index.html">🏠 허브</a>
+      <a class="nav-btn" href="JohnCompany.html">📖 전체 웹 매뉴얼</a>
+      <button type="button" class="nav-btn primary-action" onclick="window.print()">🖨️ A4 인쇄</button>
+    </div>
+    <div class="nav-search-wrap">
+      <span style="color:#fef08a;font-size:12px;">🔍</span>
+      <input type="text" id="searchInput" class="nav-search-input" placeholder="참조표 내 검색 (/)" autocomplete="off" />
+      <span id="searchCount" class="nav-search-count"></span>
+      <button type="button" class="nav-step-btn" id="prevMatch" title="이전 (Shift+Enter)">▲</button>
+      <button type="button" class="nav-step-btn" id="nextMatch" title="다음 (Enter)">▼</button>
+    </div>
+  </nav>
+
+  <main class="pages-wrap" id="printableContent">
+    <!-- ================= PAGE 1 ================= -->
+    <section class="sheet">
+      <header class="sheet-header">
+        <div>
+          <div class="title-main">존 컴퍼니: 제2판 (John Company: Second Edition)</div>
+          <div class="title-sub">핵심 규칙 · 라운드 흐름 · 회사 운영 플레이어 참조표 (히트 게임즈 규칙서 v1.1 기준)</div>
+        </div>
+        <div class="page-tag">A4 SHEET 1 / 2</div>
+      </header>
+
+      <!-- 상단: 라운드 9단계 + 판정 확률 -->
+      <div class="grid-2-wide">
+        <div class="box">
+          <div class="box-head crimson">
+            <h3>라운드 진행 9단계</h3>
+            <span class="head-note">I단계는 1라운드 생략</span>
+          </div>
+          <div class="box-body">
+            <table>
+              <thead>
+                <tr><th style="width:24%;">단계</th><th>진행 요약</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>I. 사교 시즌</strong></td><td>인력 감소(동시) → 은퇴(의장 시계) → 명성 카드(은퇴 지출 순). <em>(1라운드 생략)</em></td></tr>
+                <tr><td><strong>II. 가문</strong></td><td>의장 시계로 기회 마커 배치·행동(같은 칸 <strong>2회</strong>) + 최근 통과 법 추가 행동 → 신규 주식 발행</td></tr>
+                <tr><td><em>(상회 단계)</em></td><td><em>무역 독점 해제 시:</em> 설립·투자·선박 매입·인수·합병 → 비공개 전략 입찰</td></tr>
+                <tr><td><strong>III. 고용</strong></td><td>공석 직책 카드 뒷면 숫자 <strong>오름차순</strong> 고용 (의장 과반 선거 최우선, 족벌주의·승진)</td></tr>
+                <tr><td><strong>IV. 회사 운영</strong></td><td>붉은 진행선 <strong>왼→오</strong> 순서 수행 (의장→무역 이사/인도 총독→운송→군사→관구 3곳→중국)</td></tr>
+                <tr><td><strong>V. 보너스</strong></td><td>편성 선박이 있는 조선소당 <strong>£1</strong> + 보유 작업장당 <strong>£1</strong> (투자된 작업장 제외)</td></tr>
+                <tr><td><strong>VI. 수익</strong></td><td><em>(상회 경비·배당)</em> → 회사 경비(부족 시 긴급 대출) → 기대치 확인 → 배당금 지급</td></tr>
+                <tr><td><strong>VII. 인도 이벤트</strong></td><td>폭풍 주사위 → 지정 수만큼 인도 이벤트 타일 해결 + 코끼리 행진</td></tr>
+                <tr><td><strong>VIII. 의회 소집</strong></td><td>총리 법안 선택(최대 3장, 딜레마 강제) → 정책 회전 → 투표 → 개표(가결/부결·정권교체)</td></tr>
+                <tr><td><strong>IX. 유지·재정비</strong></td><td>은퇴 유지비 지불 → 서기 복귀, 추가 선박 반납, 병력 활성화, 동맹 소진 <em>(최종 라운드 생략)</em></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="box">
+            <div class="box-head">
+              <h3>성공 판정 &amp; 확률표</h3>
+              <span class="head-note">가장 낮은 주사위 1개 기준</span>
+            </div>
+            <div class="box-body">
+              <ul class="tight">
+                <li><span class="pill pill-green">1–2 성공</span> 행동 성공</li>
+                <li><span class="pill pill-amber">3–4 실패</span> 실패 (자원 있으면 재시도 가능)</li>
+                <li><span class="pill pill-red">5–6 대실패</span> 즉시 중단, 보유자 공급처 반환, 직책 공석, 피로 제거</li>
+              </ul>
+              <table>
+                <thead>
+                  <tr><th>주사위</th><th class="center">1d</th><th class="center">2d</th><th class="center">3d</th><th class="center">4d</th><th class="center">5d</th><th class="center">6d</th><th class="center">7d</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>성공</strong></td><td class="center">33%</td><td class="center">56%</td><td class="center">70%</td><td class="center">80%</td><td class="center">87%</td><td class="center">91%</td><td class="center">94%</td></tr>
+                  <tr><td><strong>실패</strong></td><td class="center">33%</td><td class="center">33%</td><td class="center">26%</td><td class="center">19%</td><td class="center">13%</td><td class="center">9%</td><td class="center">6%</td></tr>
+                  <tr><td><strong>대실패</strong></td><td class="center">33%</td><td class="center">11%</td><td class="center">4%</td><td class="center">1%</td><td class="center">&lt;1%</td><td class="center">&lt;1%</td><td class="center">&lt;1%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="box">
+            <div class="box-head brass">
+              <h3>협상과 거래 핵심 규칙</h3>
+              <span class="head-note">종료 시 협상 즉시 중단</span>
+            </div>
+            <div class="box-body">
+              <ul class="tight">
+                <li><strong>거래 가능</strong>: 사업체(명성 사업체 포함), 비공개 모략 카드(혼자 확인 후 비공개 거래), 가문 자금(£), 주식(<strong>의장 슬롯 주식 불가</strong>), 계약 증서 5장(청구로 강제, 최종 점수 계산 시 불가).</li>
+                <li><strong>거래 불가</strong>: 직책 보유자, 서기, 장교, 연금 수령자, 배우자, 통과 법, 공개 모략, 총리 다이얼, 트로피.</li>
+                <li><strong>황금률</strong>: 즉시 이전만 구속력 있음. <strong>이전된 자산은 같은 라운드 2회 활성화 불가</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 중단: 사교 시즌 + 가문 행동 -->
+      <div class="grid-2">
+        <div class="box">
+          <div class="box-head">
+            <h3>I. 사교 시즌 &amp; 명성 카드</h3>
+            <span class="head-note">의장 인력 감소 +1</span>
+          </div>
+          <div class="box-body">
+            <ul class="tight">
+              <li><strong>인력 감소</strong>: 직책당 1d6 + 피로 큐브당 +1 (의장 +1). <strong>1–2</strong> 무사 / <strong>3–4</strong> 피로 +1 / <strong>5+</strong> 은퇴(연금 수령자, 공석, 피로 제거).</li>
+              <li><strong>은퇴</strong>: 의장(전임자) 시계. 은퇴 비용은 보드 옆에 보관(순서 판별 후 종료 시 납부). 배우자 할인은 사교 시즌 1회·최종 점수 1회 누적 적용.</li>
+              <li><strong>명성 카드</strong>: 은퇴 지출 최다 → 창문 최다(신규 포함) → 총리 시계. 1명+ 은퇴 시 진열대 1장 <strong>필수 선택 또는 폐기</strong>(비공개 모략 확인 가능). 종료 후 남은 카드 폐기·3장 보충(아무도 안 뽑아도 교체). 미은퇴 연금 수령자 공급처 반환.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-head">
+            <h3>II. 가문 행동 6종 &amp; 신규 주식</h3>
+            <span class="head-note">같은 칸 마커 2회</span>
+          </div>
+          <div class="box-body">
+            <table>
+              <thead><tr><th>행동</th><th class="center">비용</th><th>효과 및 참고</th></tr></thead>
+              <tbody>
+                <tr><td><strong>서기 선발</strong></td><td class="center">무료</td><td>관구 3곳 중 1명 (공석 4개+ 시 <strong>+1명</strong>)</td></tr>
+                <tr><td><strong>장교 선발</strong></td><td class="center">무료</td><td>장교 후보생 영역 1명 배치</td></tr>
+                <tr><td><strong>사치품</strong></td><td class="center">£4</td><td><strong>+2 승점</strong>, 창문세 아이콘, 사교 사업체</td></tr>
+                <tr><td><strong>조선소</strong></td><td class="center">£2</td><td>선박 배치, 편성 시 보너스 £1, <strong>1표</strong>, 운송</td></tr>
+                <tr><td><strong>작업장</strong></td><td class="center">£5</td><td>보너스 £1, <strong>2표</strong>, 파산 시 +1점, 제조</td></tr>
+                <tr><td><strong>주식 주문</strong></td><td class="center">칸값</td><td>거래소 배치 → 부채 1당 최우측 1명 이사회 편입·부채 -1</td></tr>
+              </tbody>
+            </table>
+            <div class="callout">가문 토큰 부족 시 <strong>은퇴 보상에서 회수하며 해당 승점 차감</strong>. 최근 통과 법의 추가 행동은 2회 불가·마커 미이동.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 하단: III. 고용 & IV. 회사 운영 전체표 -->
+      <div class="box">
+        <div class="box-head crimson">
+          <h3>III. 고용 (뒷면 숫자 오름차순) &amp; IV. 회사 운영 직책표 (붉은 진행선 왼→오)</h3>
+          <span class="head-note">족벌주의: 후보군 타 플레이어 전원 구두 동의 (의장 제외)</span>
+        </div>
+        <div class="box-body">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:13%;">직책</th>
+                <th style="width:20%;">고용권자 / 후보군</th>
+                <th>회사 운영 행동 (무의미한 행동 불가 · 승진 시 피로 이동)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>의장</strong></td>
+                <td>이사회 과반 선거 (실패 시 기존 의장 자유 지명, 족벌주의 없음)</td>
+                <td>① <strong>부채 조달</strong>: 3칸까지 자유(칸당 +£5), 4칸+ 이사회 과반 동의. ② <strong>회사 자금 전액</strong>을 직책 금고들에 할당(중간 추가 대출 가능). 의장 슬롯 주식은 거래·상회 투자 불가.</td>
+              </tr>
+              <tr>
+                <td><strong>무역 이사</strong></td>
+                <td>의장 / 의장·총독 제외 직책자 (전원 공석 시 서기; 사령관 불가)</td>
+                <td>① <strong>특사</strong>(반복, £1=1d, 0페널티): 비지배 지역 폐쇄 거점 1개 개방 또는 중국 개방(즉시 감독관 고용). ② <strong>이동 최대 2회</strong>: 서기 1명(관구 간) 또는 선박 1척(해역·중국 금고 간).</td>
+              </tr>
+              <tr>
+                <td><strong>인도 총독</strong><br><em>(법 통과 시)</em></td>
+                <td>의장 / 무역 이사 교체 (모든 총독 즉시 연금 수령자)</td>
+                <td>무역 이사 순번·금고 사용. 시작 시 지배 지역당 회사 자금 <strong>+£3</strong>. <strong>통치</strong>(£1=1d, 결과 <code>6</code>마다 모든 지배지역 불만 +1; 최대 1회 성공): 지배지역당 개인 £1 + 지역마다 <strong>선박 건조 / 연대 배치 / 세금 £2</strong>(회사 or 타 금고, 중복 시 다른 지역 불만+1). 비성공 시 모든 지배지역 불만 +1.</td>
+              </tr>
+              <tr>
+                <td><strong>운송 관리관</strong></td>
+                <td>의장 / 서기</td>
+                <td>금고 <strong>£2 이하</strong> 될 때까지 필수 지출: <strong>추가 선박 임대 £2</strong>(유지 단계 반환) / <strong>조선소 선박 편성 £3</strong>(소유자 동의 불필요) / <strong>회사 선박 구매 £5</strong>(조선소 선박 0일 때만). 아무 해역·중국 배치.</td>
+              </tr>
+              <tr>
+                <td><strong>군사 담당관</strong></td>
+                <td>의장 / 사령관→장교→후보생</td>
+                <td>① <strong>이동 최대 2회</strong>(장교/연대, 도착 군대 최상단). ② 후보생 전원 관구 군대 임명. ③ <strong>사령관 임명</strong>(공석 또는 현재 사령관보다 토큰 많은 가문 존재 시; 동률 자유, 강등 시 최상단).</td>
+              </tr>
+              <tr>
+                <td><strong>관구장</strong><br><em>(봄베이·마드라스·벵골)</em></td>
+                <td>무역 이사(인도 총독) / 해당 관구 서기·총독</td>
+                <td>관구 내 행동 순서 결정(총독·사령관·무역; 공석 시 의장이 순서만 결정). <strong>무역</strong>(최대 1회 성공): 기반 포함 지역 선언 → £1=1d, <strong>기반 외 지역당 -1d</strong>. 성공 시 선박당 서기 1명(모항 연결, 부족 시 해결 토큰, 타 관구 기반 불가) → 회사 자금 획득, <strong>관구장 거점당 £1 / 서기 소유자 £1</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>사령관</strong></td>
+                <td>군사 담당관 임명</td>
+                <td>관구장 자금으로 현지 동맹 매수(1회 사용, 분할 불가). <strong>배치</strong>(반복): 기반·지배·인접 지역(타 관구 기반·지배 불가). 장교·연대(1d)+동맹 − 목표 전력(제국 합산, 지배지역 0). <strong>손실 판정</strong>: 소진 장교당 1d(<code>6</code> 제거). 성공 시 <strong>약탈금</strong>(층×£4+토큰, 최소 생존장교+1; 사령관+1몫→장교1→은행 연대·동맹당1) + <strong>트로피</strong>(층당1) + 질서 수립 + <strong>총독부 수립</strong>. 대실패: 트로피 절반(올림) 반납·사령관 제거.</td>
+              </tr>
+              <tr>
+                <td><strong>총독</strong></td>
+                <td>관구장 / 해당 지역 서기·장교(사령관 제외)</td>
+                <td>축소 주사위 저장고 굴림(0페널티). 성공 시 개인 <strong>£1</strong>(직전 실패 시 <strong>£2</strong>) + 택1: <strong>선박 건조</strong>(2성공 시 해역 이동) / <strong>연대 배치</strong> / <strong>세금 £2</strong>(회사 or 관구장, 2회차+ 불만+1). 비성공 시 불만 +1. 매번 주사위 -1.</td>
+              </tr>
+              <tr>
+                <td><strong>중국 통상감독관</strong></td>
+                <td>의장 / 서기</td>
+                <td>벵골 관구 후 행동. 금고 선박당 1d(1회 시도, 지배지역 수출 아이콘 필수): 성공 시 수출 아이콘당 <strong>회사 +£4, 개인 +£1</strong>. 금고 선박은 동쪽 해역 취급.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 2 ================= -->
+    <section class="sheet">
+      <header class="sheet-header">
+        <div>
+          <div class="title-main">존 컴퍼니: 제2판 — 수익 · 인도 이벤트 · 의회 · 상회 · 최종 점수</div>
+          <div class="title-sub">VI~IX단계 · 지역 손실 · 무역 독점 해제(상회) · 최종 점수 및 1~2인 왕실 요약</div>
+        </div>
+        <div class="page-tag">A4 SHEET 2 / 2</div>
+      </header>
+
+      <!-- 상단: 수익 + 의회 소집 -->
+      <div class="grid-2">
+        <div class="box">
+          <div class="box-head crimson">
+            <h3>VI. 수익 &amp; V. 보너스 &amp; IX. 유지</h3>
+            <span class="head-note">평판 최좌측=즉시 파산</span>
+          </div>
+          <div class="box-body">
+            <ul class="tight">
+              <li><strong>V. 보너스</strong>: 선박 편성 조선소당 £1 + 비투자 작업장당 £1.</li>
+              <li><strong>VI-1. 경비</strong>: 부채 + 연대 + 장교(사령관 제외) + 3해역 선박(중국 포함) 각 <strong>£1</strong>.
+                <br>• <strong>긴급 대출</strong>: 부족 시 부채+1, +£5 반복(해결 후 자금 0, 추가 부채 경비 없음). <strong>1~2회 평판 -1 / 3회+ 평판 -2</strong>.</li>
+              <li><strong>VI-2. 기대치 확인</strong>: 회사 자금 &lt; 평판 기대치 → 평판 <strong>-1</strong>.</li>
+              <li><strong>VI-3. 배당금 지급</strong>: 1회당 <strong>회사 주식 수(의장 포함)</strong>만큼 자금 차감, 주당 £1 지급. 총 배당액 &gt; 기대치 → 평판 <strong>+1</strong>.</li>
+              <li><strong>IX. 유지·재정비</strong>: 은퇴 보상 유지비 납부(미납 시 토큰 회수·승점 차감). 서기 복귀, 해결/구분 토큰·추가 선박 반납, 소진 장교·연대 활성화, 현지 동맹 소진, 라운드 마커 전진.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-head">
+            <h3>VIII. 의회 소집 &amp; 무역 독점 해제 투표</h3>
+            <span class="head-note">-1 이하 부결 / 0+ 가결</span>
+          </div>
+          <div class="box-body">
+            <ul class="tight">
+              <li><strong>법·정책 선택</strong>: 총리가 최대 3장 공개 후 1장 선택(<strong>딜레마 즉시 강제</strong>). 다이얼을 시계/반시계로 돌려 일치 첫 칸 선택:
+                <br>• <strong>세금</strong>: 목표당 £1(미납 시 반납, 의장 포함). <strong>창문세</strong> 칸은 창문당 £1 추가.
+                <br>• <strong>보너스</strong>: 목표당 £1 수령. <strong>권력</strong>: 해당 마커 1칸 상승(최고면 타 마커 2개 교환).</li>
+              <li><strong>투표</strong>: 총리부터 시계. £1=1표, 카드 투표 아이콘(옆으로 돌림). <strong>반대표 던지면 찬성 불가</strong>(총리 일반 법 반대 불가). 최다 반대표=<strong>반대파 대표</strong>.</li>
+              <li><strong>개표</strong>: <strong>-1 이하 부결</strong>(딜레마 부결 효과→반대파 대표 새 총리→정책 인접 1칸 이동 실행) / <strong>0+ 가결</strong>(총리 통과 법 토큰 +1권력→정책+법 효과).</li>
+              <li><strong>무역 독점 해제 투표</strong>(1758/긴 1710): 라운드 시작 전 평판/부채가 줄무늬면 선택, <strong>별 칸이면 필수</strong>. 정책 무관·총리 반대 가능·부결 시 총리 유지·주식 승점 +1(최대 ±3). 통과 시 부채 절반(2당 1) 하락, 평판 <code>S</code> 이동.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 중단: VII. 인도 이벤트 & 지역 손실 -->
+      <div class="box">
+        <div class="box-head crimson">
+          <h3>VII. 인도 이벤트 · 폭풍 · 위기 · 지역 손실</h3>
+          <span class="head-note">폐쇄 거점 서기는 공급처 반환</span>
+        </div>
+        <div class="box-body">
+          <div class="grid-2" style="gap:6px;">
+            <div>
+              <table>
+                <thead><tr><th style="width:22%;">타일</th><th>효과 (위치 = 대부분 덱 맨 위 뒷면 지역)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>폭풍 주사위</strong></td><td>지정 해역(또는 3해역 모두) <strong>플레이어 선박</strong>당 1d6: 1–2 무사 / 3–4 손상(이미 손상이면 침몰) / 5–6 침몰(조선소 온전 복귀).</td></tr>
+                  <tr><td><strong>혼란</strong></td><td>최북단 개방 거점 폐쇄. 이미 모두 폐쇄 시 <strong>연쇄 작용</strong>(연결 개방 거점 폐쇄, 폐쇄 시 해당 지역 최북단; 이벤트당 지역별 1회 발동).</td></tr>
+                  <tr><td><strong>횡재</strong></td><td>해당 지역 + 인접 지역 무역 거점의 본인 서기마다 <strong>£1</strong>.</td></tr>
+                  <tr><td><strong>섞기</strong></td><td>코끼리 행진 → 남은 덱+섞기 셔플 → 버림 더미 셔플해 덱 위에 올림.</td></tr>
+                  <tr><td><strong>지도자</strong></td><td>자주권이면 타워 +1층 / 종속이면 수정치 적용 <strong>반란</strong>(성공 중앙 시 선회).</td></tr>
+                  <tr><td><strong>평화</strong></td><td>코끼리 경계 연결 거점 개방 + 인접 비지배 타워 +1층(중앙이면 전 거점 개방·불만 제거) → 코끼리 행진.</td></tr>
+                  <tr><td><strong>외세 침공</strong></td><td>폭풍 주사위 해역(서=봄베이, 남=마드라스, 동=벵골; 없으면 덱 맨 위)에 1d6 전력 침공. 함락 시 거점 폐쇄·깃발 반납·전력=주사위 절반(내림).</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <ul class="tight">
+                <li><strong>위기 (코끼리 꼬리=공격, 머리=방어 → 해결 후 코끼리 행진)</strong>:
+                  <br>• <strong>침공(자주권)</strong>: 공격 제국+수정치 &gt; 방어 제국 → 깃발 교체(수도 함락 시 제국 파멸, 깃발 없으면 새 제국), <strong>제국의 야망</strong>(코끼리 성공 수도로 이동). 실패 시 공격 타워 -1층.
+                  <br>• <strong>반란(종속)</strong>: 종속+수정치 &gt; 수도(제국 타지역 무관) → 독립+전 거점 폐쇄. 실패 시 수도 타워 -1층.</li>
+                <li><strong>회사 공격</strong>: <strong>주 위기</strong>(위기 전력+불만) 먼저 → 봄베이→마드라스→벵골 순 불만 지역 추가 반란(전력=불만 수). 사령관(공석 시 군사 담당관→의장, 대행은 트로피 변동 없음) 병력 소진 방어. 방어 성공 시 불만 제거 + 트로피 +1.</li>
+              </ul>
+              <div class="callout danger">
+                <strong>지역 손실 5단계</strong>: ① 사령관 트로피 <strong>절반(올림) 반납·제거</strong> → ② 해당 군대 장교당 1d(<code>6</code> 제거) → ③ 총독 제명(피로 제거) → ④ 겹침·선박·불만 제거, 1층 돔·지배토큰 회수(침공 위기면 거점 폐쇄) → ⑤ <strong>이번 라운드 누적 손실 지역 수만큼 평판 하락</strong>(1번째 -1, 2번째 추가 -2…).
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 하단: 무역 독점 해제(상회) + 최종 점수 + 1~2인 왕실 요약 -->
+      <div class="grid-2">
+        <div class="box">
+          <div class="box-head brass">
+            <h3>무역 독점 해제 &amp; 상회 (1758 / 긴 1710 / 1813)</h3>
+            <span class="head-note">상회 주식 최대 10주</span>
+          </div>
+          <div class="box-body">
+            <ul class="tight">
+              <li><strong>설립·투자</strong>: 회사 주식 1주 반납(줄무늬 칸·당 라운드 발행 주식 불가) 또는 작업장 투자면 뒤집기 → <strong>런던 금고 +£5</strong>, 상회 주식 +1.</li>
+              <li><strong>선박·인수·합병</strong>: 조선소 선박 £3(동의 필요), 회사 내 플레이어 선박 온전 £3/손상 £2(운송 금고 납부). 적대적 인수(과반 주주 동의), 합병(전 주주 동의).</li>
+              <li><strong>상회 전략·무역</strong>: 비공개 해양+입찰액(또는 <em>현행 유지</em>: 무역·배당·폭풍 없음, 배당 큐브 유지). <strong>무역 우선권 = 선박 수 − 성공(1~2) 주사위 수</strong>(낮을수록 선행). <strong>선박+1개</strong> 거점 해결(기해결 거점은 금액 절반 내림). 인도 금고 <strong>£6당 상회 가치 +1칸</strong>.</li>
+              <li><strong>상회 경비·배당</strong>: 수익 시작 시 우선권 순으로 선박당 £1 + <code>max(주식 수, 가치)</code> £1. 미납 시 긴급 투자(가치 -1/회) 또는 해체(주식 전원 <strong>채무자의 감옥 -1점/개</strong>). 인도 금고로 배당(경영자 +1주, 선택적 포기 가능) → 잔액 런던 금고 이동. 총 배당액 한도로 다음 사교 시즌·최종 점수 시 <strong>특별 은퇴 1회</strong>(공급처 토큰 사용, 배우자 할인 가능).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="box">
+            <div class="box-head">
+              <h3>최종 점수 계산 순서</h3>
+              <span class="head-note">동점: 창문 → 총리 시계</span>
+            </div>
+            <div class="box-body">
+              <ul class="tight">
+                <li><strong>0. <em>(독점 해제 시)</em> 상회</strong>: 상회 주식·채무자의 감옥 승점 합산 후 <strong>소수점 내림</strong> + 주주 전원 <strong>특별 은퇴 1회</strong>(명성 카드 없음).</li>
+                <li><strong>1. 권력 보상</strong>: 권력 트랙(사업체+주식, 하단 2칸=0) + 통과 법(+1) + 총리(+2) + 카드(모략 앞/뒤 모두+배우자) + 트로피(+1). 최종 라운드 표 1·2등 승점 (1등 동률→모두 2등 점수 / 2등 동률→없음).</li>
+                <li><strong>2. 이사회·작업장</strong>: 존속 시 주식당 <strong>+승점</strong> / 파산 시 주식당 <strong>−승점</strong> + 비투자 작업장당 <strong>+1점</strong>(음수 가능).</li>
+                <li><strong>3. 마무리</strong>: 존속 시 전원 인력 감소 + 최종 은퇴(명성 카드 없음) / 파산 시 <strong>회사 파산 카드 1장</strong>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="box">
+            <div class="box-head navy">
+              <h3>1~2인 왕실 AI 핵심 요약</h3>
+              <span class="head-note">상세표는 웹 매뉴얼 왕실 탭</span>
+            </div>
+            <div class="box-body">
+              <ul class="tight">
+                <li><strong>5성향 (왼→오)</strong>: <span class="pill pill-red">황소(S)</span> → <span class="pill pill-amber">사슴</span> → <span class="pill pill-red">사자</span> → <span class="pill pill-amber">곰</span> → <span class="pill pill-navy">공작</span>.</li>
+                <li><strong>준비</strong>: 왕실 구성원 36명, 계약 큐브 12개 균등 분배(1인 6개씩 / 2인 4개씩). 1인 준비카드 4:8, 2인 각 4장 + 플레이어 버튼.</li>
+                <li><strong>의회 성향 변경</strong>: 6d6 vs 회사 평판(0~7). 성공≥평판(+1우), &gt;평판(+1우), 실패+대실패≤평판(+1좌), &lt;평판(+1좌).</li>
+                <li><strong>1인 종료</strong>: 권력 보상 <strong>1등만</strong> 득점. 파산 시 라운드별 감점표만 적용(1710: -5~0 / 1758: -5~-1 / 1813: -4~-1).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const input = document.getElementById('searchInput');
+      const countEl = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const container = document.getElementById('printableContent');
+      let marks = [];
+      let currentIdx = -1;
+
+      function clearHighlights() {
+        container.querySelectorAll('mark.search-hl').forEach(m => {
+          const parent = m.parentNode;
+          parent.replaceChild(document.createTextNode(m.textContent), m);
+          parent.normalize();
+        });
+        marks = [];
+        currentIdx = -1;
+        countEl.textContent = '';
+      }
+
+      function highlight(query) {
+        clearHighlights();
+        const q = query.trim();
+        if (!q) return;
+        const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp(escaped, 'gi');
+        const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+        const textNodes = [];
+        let node;
+        while ((node = walker.nextNode())) {
+          if (node.nodeValue && re.test(node.nodeValue)) textNodes.push(node);
+          re.lastIndex = 0;
+        }
+        textNodes.forEach(tn => {
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          tn.nodeValue.replace(re, (match, offset) => {
+            if (offset > last) frag.appendChild(document.createTextNode(tn.nodeValue.slice(last, offset)));
+            const m = document.createElement('mark');
+            m.className = 'search-hl';
+            m.textContent = match;
+            frag.appendChild(m);
+            last = offset + match.length;
+          });
+          if (last < tn.nodeValue.length) frag.appendChild(document.createTextNode(tn.nodeValue.slice(last)));
+          tn.parentNode.replaceChild(frag, tn);
+        });
+        marks = Array.from(container.querySelectorAll('mark.search-hl'));
+        if (marks.length > 0) goTo(0);
+        else countEl.textContent = '0건';
+      }
+
+      function goTo(idx) {
+        if (!marks.length) return;
+        marks.forEach(m => m.classList.remove('active-hl'));
+        currentIdx = (idx + marks.length) % marks.length;
+        marks[currentIdx].classList.add('active-hl');
+        marks[currentIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        countEl.textContent = `${currentIdx + 1}/${marks.length}`;
+      }
+
+      input.addEventListener('input', () => highlight(input.value));
+      nextBtn.addEventListener('click', () => goTo(currentIdx + 1));
+      prevBtn.addEventListener('click', () => goTo(currentIdx - 1));
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== input) {
+          e.preventDefault();
+          input.focus();
+        } else if (document.activeElement === input) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            goTo(e.shiftKey ? currentIdx - 1 : currentIdx + 1);
+          } else if (e.key === 'Escape') {
+            input.value = '';
+            clearHighlights();
+            input.blur();
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
