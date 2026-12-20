@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>월드 오더 (World Order) – 통합 웹 매뉴얼 &amp; 확장·오토마·FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f1f5f9;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #93c5fd;
+      border-color: #1d4ed8;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f2942;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #091a2b;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #1e3a5f;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-worldorder {
+      background: #eff6ff;
+      color: #0f2942;
+      border: 1px solid #93c5fd;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #1d4ed8;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #1e3a8a;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #eff6ff;
+      border-color: #1d4ed8;
+      color: #1e3a8a;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f8fafc;
+      color: #0f2942;
+      border-color: #60a5fa;
+    }
+    .tab-btn.active {
+      background: #0f2942;
+      color: #fef08a;
+      border-color: #0f2942;
+      box-shadow: 0 2px 8px rgba(15, 41, 66, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #1d4ed8;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #0f2942;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #0f2942;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.navy    { background: #eff6ff; color: #0f2942; border-color: #93c5fd; }
+    .pill.crimson { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+    .pill.gold    { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .pill.green   { background: #f0fdf4; color: #166534; border-color: #86efac; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #eff6ff;
+      border-color: #1d4ed8;
+      color: #0f2942;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f2942;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #1d4ed8;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.crimson {
+      color: #7f1d1d;
+      border-bottom-color: #b91c1c;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f2942;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #0f2942 0%, #1e3a5f 60%, #7f1d1d 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 110px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #f1f5f9; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #eff6ff;
+      color: #0f2942;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-green td { background: #f0fdf4 !important; }
+    .row-amber td { background: #fffbeb !important; }
+    .row-red td   { background: #fef2f2 !important; }
+    .row-blue td  { background: #eff6ff !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #1d4ed8;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #0f2942;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-green { color: #166534; font-weight: 800; }
+    .c-amber { color: #92400e; font-weight: 800; }
+    .c-red   { color: #b91c1c; font-weight: 800; }
+    .c-blue  { color: #1d4ed8; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-green { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .bt-amber { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-red   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-blue  { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .bt-navy  { background: #e2e8f0; color: #0f2942; border: 1px solid #94a3b8; }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f2942;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 강대국 카드 (어두운 헤더 고대비 명시) */
+    .faction-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .faction-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faction-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .faction-header.usa    { background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%); }
+    .faction-header.eu     { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
+    .faction-header.russia { background: linear-gradient(135deg, #1e293b 0%, #475569 100%); }
+    .faction-header.china  { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
+    .faction-header .faction-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .faction-header .faction-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+    }
+    .faction-body {
+      padding: 10px 13px;
+      font-size: 12.6px;
+    }
+
+    /* 확장 배너 (어두운 배경 고대비 명시) */
+    .exp-banner {
+      background: linear-gradient(135deg, #0f2942 0%, #1e3a5f 55%, #7f1d1d 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner.diplomacy {
+      background: linear-gradient(135deg, #0f2942 0%, #1e3a8a 55%, #065f46 100%);
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f1f5f9;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #f8fafc;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #0f2942;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #0f2942;
+      color: #ffffff;
+      outline: 2px solid #1d4ed8;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #1d4ed8;
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #0f2942;
+      color: #ffffff;
+      border: 1px solid #091a2b;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #1e3a5f; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #eff6ff; border-color: #1d4ed8; color: #0f2942; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0f2942;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #0f2942; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .faction-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .exp-banner, .faction-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .badge-type, .pill,
+      .row-green td, .row-amber td, .row-red td, .row-blue td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="WorldOrder_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-worldorder">🌐 World Order</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·확장·오토마·FAQ 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-turmoil">
+      <span>🌍 혼란에 빠진 세계</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-diplomacy">
+      <span>🏛️ 외교와 지배 &amp; 오토마</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 FAQ</span>
+      <span class="tab-count">14</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">
+        <span>🌐 월드 오더 (World Order)</span>
+      </h1>
+      <p class="game-hero-subtitle">
+        2010년대 4대 세계 강대국(미합중국·유럽연합·러시아 연방·중화인민공화국)의 외교·경제·군사·내정 패권 경쟁 — 기본 규칙서 + 확장 2종(혼란에 빠진 세계 · 외교와 지배) + 공식 FAQ 통합 참조표
+      </p>
+      <div class="meta-pills">
+        <span class="pill navy">👥 2~4인 (오토마 1~4인)</span>
+        <span class="pill crimson">🔄 총 6라운드 (3R·6R 점수)</span>
+        <span class="pill green">🗺️ 덱빌딩 · 구역 영향력 · 지정학</span>
+        <span class="pill gold">✍️ V. Timotheou · V. Bagiartakis · D. Siakampenis</span>
+        <span class="pill">📘 한국어판 v1.0 (히트 게임즈)</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (클릭 시 해당 탭 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-setup" class="chip-link">1. 세팅 &amp; 2/3인</a>
+        <a href="#sec-round" class="chip-link">2. 라운드 &amp; 준비</a>
+        <a href="#sec-actions" class="chip-link">3. 8대 기본 행동</a>
+        <a href="#sec-resources" class="chip-link">4. 7종 자원 &amp; 무역</a>
+        <a href="#sec-influence" class="chip-link">5. 영향력 · 연구 · 자동</a>
+        <a href="#sec-scoring" class="chip-link">6. 정산 · 위협 · 점수 · 4강대국</a>
+        <a href="#sec-turmoil-sp" class="chip-link">⚡ 스마트 파워</a>
+        <a href="#sec-turmoil-events" class="chip-link">🗞️ 이벤트 5종 &amp; 입찰</a>
+        <a href="#sec-turmoil-edge" class="chip-link">🌍 지연·페널티·오토마 호환</a>
+        <a href="#sec-automa" class="chip-link">🤖 오토마 (보통/어려움)</a>
+        <a href="#sec-objectives" class="chip-link">🎯 초강대국 목표 &amp; 추가 카드</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 FAQ 14선</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 (기본 게임) ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+
+      <div class="flow-bar">
+        <div class="flow-node"><strong>1. 준비 단계</strong><span>2~6R만 진행<br>(6장·공개·순서·생산·집중)</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>2. 행동 단계</strong><span>각 4차례 → 연구(6R 제외)<br>→ 자동 영향력(2~3인)</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>[확장] 이벤트</strong><span>혼란에 빠진 세계<br>(공용 우→좌 · 전용 차례순)</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>3. 정산 단계</strong><span>투자·번영도·위협 해결<br>→ 3R/6R 점수 계산</span></div>
+      </div>
+
+      <!-- 1. 게임 구성 및 초기 세팅 -->
+      <h2 id="sec-setup" class="section-header">1. 게임 구성 및 초기 세팅 (19단계 &amp; 2/3인 규칙)</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📦 공용 게임판 세팅 (1~7단계)</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li>중앙에 <strong>주요 게임판</strong> 배치.</li>
+            <li><strong>일반 국가 카드(76장)</strong>를 7개 지역별 분류·셔플해 왼쪽 칸 앞면 배치 → 각 맨 위 1장을 오른쪽 칸으로 이동(지역마다 항상 <strong>2장 공개</strong>).</li>
+            <li>각 지역 칸 표시 색상에 맞춰 <strong>시작 영향력 큐브</strong> 배치(현지 세력 검은 큐브 2개 포함). 라운드 마커를 <code>1</code>칸에 배치.</li>
+            <li><strong>우위 토큰 3개</strong>를 인원수에 맞는 면(<code>2인</code> / <code>3인 이상</code>)으로 배치.</li>
+            <li><strong>시장 능력 카드(66장)</strong> 셔플 후 아래쪽 뒷면 배치, <strong>6장 공개</strong>해 한 열 구성(<strong>시장</strong>).</li>
+            <li><strong>성장 카드(20장)</strong> 이름별 분류, 위쪽에 레벨 오름차순 배치.<br>
+              • <strong>3인:</strong> 1레벨 카드 각 1장씩 제거.<br>
+              • <strong>2인:</strong> 1~4레벨 카드 각 1장씩 제거.</li>
+            <li>코인(<strong>오르디스</strong> 85개), 군사 기지(24), FDI(24) 토큰을 <strong>공급처</strong>로 배치.</li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>🏛️ 강대국 &amp; 개인 세팅 (8~19단계)</h4>
+          <ol start="8" style="margin:0; padding-left:18px;">
+            <li>강대국 선택(<strong>2인 제한:</strong> 1명은 미국/EU 중 택1, 다른 1명은 러시아/중국 중 택1. 3~4인 제한 없음).</li>
+            <li>각 트랙 <strong>시작 생산량 칸(색칠 칸)</strong>에 생산량 큐브 배치.</li>
+            <li><strong>내정</strong> 집중 분야 칸에 집중 분야 마커, 번영도 1칸에 번영도 마커 배치.</li>
+            <li>자원 트랙에 <strong>자원 마커 6개</strong>를 각 시작 생산량 칸에 배치. <strong>군대 토큰</strong>은 시작 군대 생산량만큼 개인판 상단 배치(트랙 아님).</li>
+            <li>시작 국가 카드(앞면)·무역 협정·상업 카드(자원 기호 앞면)·시작 자금 배치.</li>
+            <li><strong>시작 능력 카드(12장):</strong> 셔플해 무작위 6장 더미 2개 → 1더미 선택(손패), 나머지 셔플해 능력 덱. <em>(초플 추천: 제목 옆 <code>→</code> 화살표 표시 6장 선택)</em></li>
+            <li><strong>전략 자산 카드(5장):</strong> 무작위 3장 뽑아 <strong>2장 선택</strong>(앞면) → 두 카드의 <strong>시작 승점 합</strong>을 승점 트랙에 표시.</li>
+            <li><strong>초기 차례 순서:</strong> 시작 승점 <strong>높은 순</strong>(동점: 시작 자금 적은 순).</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>📌 2인/3인 게임 자동 영향력 카드 준비:</strong> 4인 게임에서는 사용하지 않습니다. 2~3인 게임에서는 <strong>자동 영향력 카드(20장)</strong>를 섞어 2장을 공개하고, 미참여 강대국 국기 옆에 해당 색 영향력 큐브(탱크 표시가 있으면 군대 토큰도 함께)를 미리 올려둡니다.
+      </div>
+
+      <!-- 2. 6라운드 구조 & 준비 단계 -->
+      <h2 id="sec-round" class="section-header">2. 6라운드 구조 &amp; 준비 단계 (2~6라운드)</h2>
+      <p>게임은 총 <strong>6라운드</strong> 동안 진행되며, <strong>3라운드와 6라운드 종료 시</strong> 점수 계산을 실시합니다. <strong>1라운드에는 준비 단계를 생략</strong>하고(전원 내정 집중 분야 지속 능력 적용) 곧바로 행동 단계로 진입합니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:140px;">준비 단계 절차</th><th>세부 규칙</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>① 카드 뽑기</strong></td><td>자기 능력 덱에서 <strong>6장</strong> 뽑음. 덱이 떨어지면 버림 더미를 섞어 새 덱을 만들어 6장이 될 때까지 계속 뽑음.</td></tr>
+          <tr><td><strong>② 국가 카드 공개</strong></td><td>지역마다 왼쪽 국가 더미 맨 위 1장을 오른쪽 더미 맨 위로 이동. 왼쪽 더미 마지막 카드를 옮겼다면 오른쪽 더미 전체를 왼쪽으로 옮긴 뒤 맨 위 1장을 오른쪽에 놓음.</td></tr>
+          <tr><td><strong>③ 차례 순서 결정</strong></td><td>모든 마커를 트랙 아래로 내린 뒤, <strong>현재 승점이 가장 적은 플레이어부터</strong> 원하는 칸 선택.<br><em>동률 우선순위:</em> 보유 자금이 적은 플레이어 → 시작 자금이 적었던 플레이어.</td></tr>
+          <tr><td><strong>④ 기초 자원 생산</strong></td><td>3종 기초 자원(<strong>에너지 · 원자재 · 식량</strong>)을 모두 각 생산량만큼 생산해 자원 마커 전진.</td></tr>
+          <tr><td><strong>⑤ 집중 분야 선택</strong></td><td><strong>내정 · 외교 · 군사</strong> 중 1곳으로 마커 이동 후 지시사항 순서대로 수행.<br>• 생산량 상승 지시: 비용 지불 후 생산량 큐브 1칸 전진. <strong>기초 자원(에너지·원자재·식량)</strong> 생산량을 올렸다면 <strong>즉시 해당 기초 자원 1개 획득</strong>.<br>• 고급 자원 생산 지시: 생산량 이하만큼, 각 개당 표시된 <strong>추가 필요 자원</strong> 지불해 생산.<br>• 마지막(<code>•</code> 표시 없는) 항목은 이번 라운드 전체에 적용되는 <strong>지속 능력</strong>.</td></tr>
+        </tbody>
+      </table>
+
+      <!-- 3. 행동 단계: 8대 기본 행동 -->
+      <h2 id="sec-actions" class="section-header">3. 행동 단계: 8대 기본 행동 (외교 · 경제 · 군사 · 내정)</h2>
+      <p>차례 순서대로 돌아가며 각자 <strong>총 4번의 차례</strong>를 진행합니다. 자기 차례에는 아래 3가지 중 하나를 선택합니다(자기 앞에 놓은 카드 더미 개수가 진행한 차례 횟수 이정표 역할; 한 차례에 여러 장을 내면 같은 더미 위에 겹침).</p>
+      <ul>
+        <li><strong>능력 카드 1장 플레이:</strong> 손에서 1장을 자기 앞에 앞면으로 내려놓고 할 수 있는 만큼 효과 해결(버림 더미에 넣지 않고 앞에 유지).</li>
+        <li><strong>전략 자산 카드 / 행정 명령 1장 플레이:</strong> (가능하다면) 손패 능력 카드 1장을 자기 앞에 <strong>뒷면</strong>으로 놓고, 앞면 전략 자산(또는 행정 명령) 1장 해결 후 뒷면으로 뒤집음(행정 명령은 상자로 반환).</li>
+        <li><strong>패스:</strong> (가능하다면) 손패 능력 카드 1장을 자기 앞에 <strong>뒷면</strong>으로 놓고 <strong><code>10 오르디스</code></strong> 획득.</li>
+      </ul>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:92px;">분류 / 행동</th><th>상세 해결 절차 및 예외 규칙</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td><span class="badge-type bt-green">외교</span><br><strong>관계 개선</strong></td>
+            <td>
+              • 게임판의 선택 가능한 국가 카드(지역별 2더미 맨 위) 중 1장 선택 → 좌상단 육각형 <strong>가치만큼 외교력</strong> 지불 후 내 앞에 앞면 배치(협력국 획득).<br>
+              • <strong>협력국 할인:</strong> 동일 지역에 보유한 준비 상태 협력국을 소진(뒷면)하면 각 <strong>가치만큼 외교력 할인</strong>.<br>
+              • <strong>더미 유지:</strong> 한쪽 더미 마지막 카드를 가져가면 남은 더미 맨 위 카드를 빈 칸으로 이동(항상 2장 유지).<br>
+              • <strong>시작 국가 중복:</strong> 내 앞에 이미 있는 국가와 관계 개선 시, 새 카드를 기존 카드 위에 앞면으로 겹쳐 <strong>두 카드의 무역 기호가 모두 보이게</strong> 배치(기존 기지/FDI 유지). 기존 카드가 <strong>준비 상태</strong>였다면 해당 지역에 <strong>영향력 +1</strong>. 이후 1장의 카드로 간주(특성은 맨 위 카드, 기존 카드는 무역 기호만 참조).<br>
+              • <strong>관계 불가:</strong> 우상단에 자기 강대국 국기 <strong>사선 표시</strong>가 있으면 선택 불가(예: 미국은 이란 불가).
+            </td>
+          </tr>
+          <tr class="row-green">
+            <td><span class="badge-type bt-green">외교</span><br><strong>교섭</strong></td>
+            <td>
+              • 협력국을 <strong>1개 이상 보유한 지역</strong> 1곳 선택 → 지역 표시 <strong>외교력</strong> 지불 → 해당 지역에 <strong>영향력 +1</strong> 및 내 <strong>교섭 토큰 1개</strong> 배치(공급처에 없으면 게임판의 내 교섭 토큰 1개 이동 가능).<br>
+              • 동일 지역 협력국 소진 시 각 가치만큼 할인. <strong>외교 집중 분야</strong> 선택 시 교섭 외교력 <strong><code>-2</code> 할인</strong>.<br>
+              • 한 지역에 교섭 토큰 개수 제한 없음(어느 플레이어든 여러 개 배치 가능).
+            </td>
+          </tr>
+          <tr class="row-amber">
+            <td><span class="badge-type bt-amber">경제</span><br><strong>무역</strong></td>
+            <td>
+              • 무역 협정 카드에 표시된 횟수(<code>2회</code> 또는 <code>3회</code>)만큼 수출 거래 및 수입 거래 수행.<br>
+              • <strong>중복 금지:</strong> 한 번의 무역 행동 내 각 자원 종류는 <strong>1회만 사용 가능</strong>(동일 자원 2회 수출/수입 불가, 수출한 자원을 같은 행동에서 다시 수입 불가).<br>
+              • <strong>수출 거래 (1종류 선택):</strong> 모든 협력국 카드 하단 <strong>큰 영역</strong>의 해당 자원 기호 총합까지 판매(협력국의 준비/소진 상태 무관).<br>
+              • <strong>수입 거래 (1종류 선택):</strong> 모든 협력국 카드 하단 <strong>작은 영역(화살표)</strong>의 해당 자원 기호 + 내 <strong>무역 협정 카드</strong>의 해당 자원 기호(타 플레이어 수입) 합산까지 구입. 협력국 구입 비용은 공급처로, 타 플레이어 구입 비용은 해당 플레이어에게 지불.<br>
+              • <strong>타 플레이어 수입 규칙:</strong> 대상 플레이어에게 앞면 <strong>상업 카드</strong>가 있으면 그 카드를 뒷면으로 뒤집고 획득. 없으면 대상의 <strong>개인판 보유 자원</strong>에서 구입(상대는 거래 거부 불가). 둘 다 없으면 구입 불가.<br>
+              • <strong>수입 외교력 보너스:</strong> 1명 이상의 <strong>실제 플레이어</strong>와 수입 성사 시 <strong>외교력 +1</strong>(거래 횟수·인원 무관). 단, 2/3인 미참여 강대국 구입(항상 가능) 및 러시아 상업 카드(3개 표시)에서 3개 미만 부분 구입 시 외교력 없음.
+            </td>
+          </tr>
+          <tr class="row-amber">
+            <td><span class="badge-type bt-amber">경제</span><br><strong>투자</strong></td>
+            <td>
+              • 내 앞의 <strong>준비 상태</strong> 협력국 1개 선택 → 가치 아래 표시된 <strong>투자 자금</strong> 지불 → 카드 <strong>소진</strong> → 해당 카드 위에 <strong>FDI 토큰 1개</strong> 배치 → 해당 국가 지역에 <strong>영향력 +1</strong>.<br>
+              • 별도 언급이 없으면 <strong>각 국가당 1회만</strong> 투자 가능.
+            </td>
+          </tr>
+          <tr class="row-red">
+            <td><span class="badge-type bt-red">군사</span><br><strong>이동</strong></td>
+            <td>
+              • 개인판 또는 주요 게임판의 내 <strong>군대 토큰 1개</strong>를 <strong>자신의 관심 구역</strong>(원형 국기 표시 지역) 또는 <strong>자신의 군사 기지가 건설된 지역</strong>으로 이동 → <strong><code>5 오르디스</code></strong> 지불.
+            </td>
+          </tr>
+          <tr class="row-red">
+            <td><span class="badge-type bt-red">군사</span><br><strong>기지 건설</strong></td>
+            <td>
+              • 내 앞의 <strong>준비 상태</strong> 협력국 중 하단에 <strong>군사 기지 기호 + 내 국기</strong>가 있는 국가 1개 선택 → 카드 <strong>소진</strong> → <strong>군사 기지 토큰 1개</strong> 배치.<br>
+              • <strong>개인판</strong>에서 해당 국가 <strong>가치 이하(최소 1개 이상)</strong>만큼 군대 토큰을 그 국가 지역으로 이동.<br>
+              • 비용: <strong>기지 건설 <code>5 오르디스</code> + 이동한 군대마다 <code>5 오르디스</code></strong>.<br>
+              • 해당 국가 지역에 <strong>영향력 +1</strong>(이동 군대 수와 무관). 개인판에 군대가 없거나 비용 부족 시 수행 불가. 각 국가당 1회 제한.
+            </td>
+          </tr>
+          <tr class="row-blue">
+            <td><span class="badge-type bt-blue">내정</span><br><strong>성장 카드 획득</strong></td>
+            <td>
+              • 비용 지불 후 선택 가능한 성장 카드 1장 획득(즉시 카드 승점 획득).<br>
+              • 최초 <strong>1레벨</strong> 획득, 이후 이전 획득 카드보다 <strong>정확히 +1레벨</strong> 높은 카드만 선택 가능.<br>
+              • <strong>활성화 시점:</strong> 카드 레벨보다 이른 라운드에 획득 가능(승점 즉시 획득)하나, <strong>지속 능력은 카드 레벨과 동일한 라운드가 되었을 때부터 적용</strong>. 더미가 소진되면 획득 불가.
+            </td>
+          </tr>
+          <tr class="row-blue">
+            <td><span class="badge-type bt-blue">내정</span><br><strong>생산</strong></td>
+            <td>
+              • 7종 자원 중 자유 조합 생산(기초 자원은 생산량만큼, 고급 자원은 생산량 이하로 각 개당 추가 자원 지불).<br>
+              • <strong>연쇄 생산 가능:</strong> 한 행동에서 먼저 생산한 기초 자원으로 같은 행동의 고급 자원 비용 지불 가능.<br>
+              • <strong>상업 카드 복구:</strong> 자기 상업 카드에 표시된 종류의 자원을 생산할 때마다 해당 상업 카드들을 <strong>모두 앞면으로 복구</strong>.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 4. 7종 자원 & 무역 단가표 -->
+      <h2 id="sec-resources" class="section-header">4. 7종 자원 · 무역 단가표 &amp; 10개 초과 처리</h2>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th>자원 종류</th><th>분류</th><th style="width:90px;">수출 수익</th><th style="width:90px;">수입 비용</th><th>10개 초과 처리 &amp; 생산/활용 핵심</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>에너지 · 원자재 · 식량</strong></td><td>기초 (3종)</td><td><strong><code>5 오르디스</code></strong></td><td><strong><code>3 오르디스</code></strong></td><td>10칸 유지, 초과 1개당 <strong><code>+3 오르디스</code></strong>. 집중 분야로 생산량 상승 시 즉시 +1 획득.</td></tr>
+          <tr><td><strong>소비재 · 서비스</strong></td><td>고급 (2종)</td><td><strong><code>15 오르디스</code></strong></td><td><strong><code>10 오르디스</code></strong></td><td>10칸 유지, 초과 1개당 <strong><code>+10 오르디스</code></strong>. 추가 필요 자원 지불 생산(소비재=에너지+원자재 등 개인판 참조). 번영도는 소비재 소모.</td></tr>
+          <tr><td><strong>외교력</strong></td><td>고급</td><td>—</td><td>—</td><td><strong>10개 초과분 모두 상실!</strong> 생산 시 1개당 <code>3 오르디스</code> 지불.</td></tr>
+          <tr><td><strong>군대 토큰</strong></td><td>고급</td><td><strong><code>20 오르디스</code></strong></td><td>—</td><td><strong>구성품·상한 제한 없음</strong>(부족 시 대체품 사용). <strong>개인판 위 군대만 수출 가능</strong>(게임판 위 군대 절대 판매 불가).</td></tr>
+        </tbody>
+      </table>
+
+      <!-- 5. 영향력 · 연구 절차 · 자동 영향력 -->
+      <h2 id="sec-influence" class="section-header">5. 영향력 (영구·임시·초기화) · 연구 절차 · 자동 영향력</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📍 영향력 추가 · 전환 · 초기화</h4>
+          <ul>
+            <li><strong>영구 영향력 칸 (가로줄 위):</strong> 게임 종료까지 영구 유지. 모두 채워지면 일반 규칙으로는 추가 불가(특정 효과로 영구 추가 지시 시 비어 있는 칸이 없어도 기존 영구 큐브 옆에 배치).</li>
+            <li><strong>임시 영향력 칸 (가로줄 아래):</strong> 비어 있는 <strong>가장 왼쪽 칸</strong>부터 배치(보통 높은 즉시 승점). 모두 채워진 상태에서 추가 시 <strong>맨 왼쪽 큐브 제거 → 나머지 전부 왼쪽 1칸 이동 → 새 큐브 맨 오른쪽 배치(즉시 승점 0)</strong>.</li>
+            <li><strong>임시 → 영구 전환:</strong> 해당 큐브를 가로줄 위로 이동(빈 영구 칸 또는 기존 옆, 승점 0) → 오른쪽에 있던 임시 큐브들을 왼쪽 1칸 이동(승점 0).</li>
+            <li><strong>임시 영향력 초기화:</strong> 내 임시 큐브 1개 제거 → 오른쪽 큐브들 왼쪽 1칸 이동 → 제거한 큐브를 빈 임시 칸 중 맨 왼쪽에 재배치(승점 0, 밀려남 방지). 오른쪽에 다른 큐브가 없으면 무효.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🔬 연구 절차 (행동 후, 6R 생략)</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li>자기 앞에 놓은 능력 카드를 모두 버림 더미로 이동.</li>
+            <li>손에 남은 카드(보통 2장) 공개 → 상단 보너스 획득 + 하단 <strong>연구(<code>🔍</code>) 합산</strong>. <strong>내정 집중 분야</strong> 선택 시 <strong><code>+2🔍</code></strong>.</li>
+            <li><strong>협력국 소진 지원:</strong> 준비 상태 협력국을 소진하면 각 <strong>가치만큼 추가 <code>🔍</code></strong> 획득.</li>
+            <li><strong>시장 구매/교체:</strong> 비용만큼 <code>🔍</code> 지불해 원하는 만큼 구매(즉시 <strong>자기 능력 덱 맨 위</strong>에 배치). <code>2🔍</code> 지불로 시장 맨 오른쪽 3장 버리고 교체 가능(횟수 무관). 빈 자리는 왼쪽 카드를 오른쪽으로 밀고 맨 왼쪽에 새 카드 공개.</li>
+            <li>미사용 <code>🔍</code> 소멸, 공개 카드 버림.</li>
+            <li><strong>인원별 시장 정리:</strong> 전원 종료 후 <strong>3인</strong>=맨 오른쪽 1장 / <strong>2인</strong>=맨 오른쪽 2장 버리고 보충.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>🤖 자동 영향력 추가 (2인/3인 게임 전용, 연구 직후):</strong>
+        공개된 자동 영향력 카드 2장의 영향력 큐브(+군대 토큰)를 표시 지역에 배치합니다. 배치 순서는 <strong>빈 영구 칸 우선 → 없으면 빈 임시 칸 맨 왼쪽</strong>입니다. 해당 줄에 실제 플레이 중인 강대국 원형 국기가 표시되어 있다면, 그 플레이어는 앞면 <strong>상업 카드 1장을 뒤집고 <code>10 오르디스</code></strong>를 획득합니다(앞면 상업 카드가 없으면 무시). 이후 다음 라운드를 위해 새 자동 영향력 카드 2장을 뽑아 미리 큐브/군대를 올려둡니다.
+      </div>
+
+      <!-- 6. 정산 단계 · 위협 해결 · 점수 계산 & 4대 강대국 -->
+      <h2 id="sec-scoring" class="section-header">6. 정산 단계 · 위협 해결 · 점수 계산 &amp; 4대 강대국 · 행정 명령</h2>
+
+      <h3>① 투자 수익 &amp; ② 번영도 올리기</h3>
+      <ul>
+        <li><strong>투자 수익:</strong> FDI 토큰이 놓인 내 협력국마다 <strong><code>가치 × 2 오르디스</code></strong> 획득. 그 후 게임판의 내 교섭 토큰을 원하는 만큼 버릴 수 있으며, 1개 버릴 때마다 해당 지역 <strong>내 협력국 1개당 <code>5 오르디스</code></strong> 획득.</li>
+        <li><strong>번영도 올리기:</strong> 마커 옆 표시 소비재를 지불해 다음 칸 전진(도착 칸 승점·자금 즉시 획득). 소비재가 충분해도 <strong>매 라운드 최대 1칸</strong>만 이동 가능.</li>
+      </ul>
+
+      <h3>③ 위협 해결</h3>
+      <ul>
+        <li>각 플레이어는 <strong>자신의 관심 구역(주요 게임판에 자기 원형 국기가 작게 표시된 모든 지역)</strong>을 확인합니다.</li>
+        <li>해당 지역에서 <strong><code>다른 플레이어의 위협 &gt; 내 방어력</code></strong>인 플레이어 <strong>1명당 승점 2점 상실</strong>(기본 위협 = 상대 군대 수, 기본 방어력 = 내 군대 수).</li>
+        <li><strong>군사 집중 분야:</strong> 내 군대가 있는 지역마다 내 위협 <strong><code>+1</code></strong>, 내 관심 구역 모든 지역에서 내 방어력 <strong><code>+1</code></strong>(해당 지역에 내 군대가 0개여도 적용).</li>
+        <li><strong>교섭 토큰 방어:</strong> 내 관심 구역에 있는 내 교섭 토큰 1개를 버리면 이번 라운드 해당 지역 <strong>내 협력국 1개당 방어력 <code>+2</code></strong>.</li>
+        <li><strong>NATO 회원국 (미국 · 유럽연합):</strong> 서로의 위협을 완전히 무시합니다.</li>
+      </ul>
+
+      <h3>④ 점수 계산 (3라운드 &amp; 6라운드 전용) &amp; 게임 종료</h3>
+      <ol>
+        <li><strong>지역 점수 계산:</strong> <strong>영구 영향력 칸이 모두 채워진 지역에서만</strong> 진행! 내 영향력 큐브(영구+임시) 1개당 <strong>1점</strong> + 우위 보너스(지역별 표 참조).<br>
+          • <em>동률:</em> 해당 지역 <strong>군대 토큰이 더 많은 플레이어</strong>가 상위 → 군대도 동률이면 <strong>동률자 전원 해당 범위의 가장 낮은 등수 점수</strong> 획득.<br>
+          • 검은 큐브(현지 세력)는 별개 플레이어(군대 0개)로 간주해 순위/동률에 포함.</li>
+        <li><strong>우위 토큰 3종:</strong> <strong>자금 최다</strong>(3인+: <code>5-3-1</code>) · <strong>게임판 위 군대 최다</strong>(개인판/미참여 제외, <code>6-3-1</code>) · <strong>협력국 최다</strong>(<code>7-4-2</code>). 동률 시 가장 낮은 등수 점수. <strong>2인 게임</strong>은 1등만 득점(동률 시 0점).</li>
+        <li><strong>강대국 고유 점수 능력 적용:</strong> 아래 4대 강대국 카드 참조.</li>
+        <li><strong>6라운드 종료 추가 점수:</strong> 미사용 전략 자산 카드당 <strong><code>+2점</code></strong> / *(행정 명령 모듈)* 미사용 행정 명령 카드 <strong><code>+3점</code></strong>.</li>
+        <li><strong>최종 승리 &amp; 동점:</strong> 승점 최다 승리(100점 초과 시 마커 뒤집기) → 6라운드 <strong>지역 1등 우위 보너스</strong> 최다 → 게임판 위 <strong>총 영향력 큐브</strong> 최다 → 공동 승리.</li>
+      </ol>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th>7개 지역</th><th>영구 칸</th><th>임시 칸 (좌→우)</th><th>우위 보너스</th><th>비고</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>유럽</strong></td><td>4칸 (1·1·1·1)</td><td>4칸 (5·4·3·2)</td><td><code>9-6-3-1</code></td><td>관심 구역: 미국·EU·러시아</td></tr>
+          <tr><td><strong>중동-북아프리카</strong></td><td>2칸 (1·1)</td><td>5칸 (5·4·3·2·1)</td><td><code>10-7-4-2</code></td><td>교섭 비용 6 외교력 · 최대 5임시</td></tr>
+          <tr><td><strong>동아시아-태평양</strong></td><td>2칸 (1·1)</td><td>4칸 (4·3·2·1)</td><td><code>9-6-2</code></td><td>중국·미국 등 격전지</td></tr>
+          <tr><td><strong>중앙아시아</strong></td><td>2칸 (1·1)</td><td>4칸 (4·3·2·1)</td><td><code>8-4-2</code></td><td>관심 구역: 러시아·중국</td></tr>
+          <tr><td><strong>남아시아</strong></td><td>2칸 (1·1)</td><td>4칸 (4·3·2·1)</td><td><code>8-5-2</code></td><td>인도·파키스탄 등</td></tr>
+          <tr><td><strong>아메리카</strong></td><td>2칸 (1·1)</td><td>4칸 (4·3·2·1)</td><td><code>7-4-2</code></td><td>—</td></tr>
+          <tr><td><strong>아프리카</strong></td><td>2칸 (1·1)</td><td>4칸 (4·3·2·1)</td><td><code>7-4-2</code></td><td>EU 시작 큐브(<code>4</code>칸, 시작 시 미득점)</td></tr>
+        </tbody>
+      </table>
+
+      <div class="faction-grid">
+        <div class="faction-card">
+          <div class="faction-header usa">
+            <h4 class="faction-title">🇺🇸 미합중국 (파란색)</h4>
+            <span class="faction-badge">군대 17 · 교섭 3</span>
+          </div>
+          <div class="faction-body">
+            • <strong>NATO 회원국:</strong> 유럽연합의 위협 무시.<br>
+            • <strong>초강대국 지위 (3R·6R):</strong> 미국 영향력 큐브가 최다(동률 포함)인 지역 수가 3개 이하이면 불이익:<br>
+            <code>0지역: -12점</code> · <code>1지역: -8점</code> · <code>2지역: -5점</code> · <code>3지역: -2점</code> (4지역+ 불이익 없음)
+          </div>
+        </div>
+        <div class="faction-card">
+          <div class="faction-header eu">
+            <h4 class="faction-title">🇪🇺 유럽연합 (노란색)</h4>
+            <span class="faction-badge">군대 12 · 교섭 3</span>
+          </div>
+          <div class="faction-body">
+            • <strong>NATO 회원국:</strong> 미국의 위협 무시.<br>
+            • 교섭 토큰 3개를 활용한 높은 외교·방어 유연성.<br>
+            • 아프리카 시작 영향력 칸의 <code>4</code>는 시작 시 득점하지 않음(해당 큐브 제거 후 첫 배치자용).
+          </div>
+        </div>
+        <div class="faction-card">
+          <div class="faction-header russia">
+            <h4 class="faction-title">🇷🇺 러시아 연방 (하얀색)</h4>
+            <span class="faction-badge">군대 17 · 교섭 2</span>
+          </div>
+          <div class="faction-body">
+            • <strong>영향권 확보 (3R·6R):</strong> 자신의 관심 구역 내 지역 중 러시아 <strong>군대 토큰이 가장 많은(동률 포함, 최소 1개 이상 보유 필수)</strong> 지역마다 <strong><code>+2점</code></strong> 획득.
+          </div>
+        </div>
+        <div class="faction-card">
+          <div class="faction-header china">
+            <h4 class="faction-title">🇨🇳 중화인민공화국 (빨간색)</h4>
+            <span class="faction-badge">군대 14 · 교섭 2</span>
+          </div>
+          <div class="faction-body">
+            • <strong>글로벌 FDI 네트워크 (6R 게임 종료 시):</strong> FDI 토큰을 1개 이상 보유한 지역 수에 따라 추가 승점:<br>
+            <code>3지역: +2</code> · <code>4지역: +3</code> · <code>5지역: +4</code> · <code>6지역: +6</code> · <code>7지역: +8점</code>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>📜 선택 모듈: 행정 명령 (4장):</strong> 세팅 시 소속 강대국 행정 명령 카드 1장을 받습니다. 자기 차례에 능력 카드 대신 손패 1장을 뒷면으로 내려놓고 행정 명령 카드에 나열된 행동 중 1개를 수행한 뒤 상자로 반환합니다. 게임 종료 시까지 <strong>사용하지 않았다면 마지막 점수 계산에서 <code>+3점</code></strong>을 획득합니다.
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: 확장 1 - 혼란에 빠진 세계 ==================== -->
+    <div id="tab-turmoil" class="tab-content" style="display:none;">
+      <div class="exp-banner">
+        <h2 class="exp-title">🌍 확장: 혼란에 빠진 세계 (World in Turmoil)</h2>
+        <p class="exp-sub">2010년 이후 실제 국제 지정학 사건에서 영감을 받은 60장의 이벤트 카드(1시대 22 · 2시대 22 · 연쇄 16)와 신규 자원 '스마트 파워' 추가 확장 (규칙서 v1.0)</p>
+      </div>
+
+      <h2 id="sec-turmoil-sp" class="section-header crimson">1. 게임 준비 &amp; 스마트 파워 (Smart Power)</h2>
+      <ul>
+        <li><strong>추가 세팅 (기본 8단계 후):</strong> 주요 게임판 옆에 이벤트 게임판 배치(각 플레이어 스마트 파워 영역 아래 카드 공간 확보). 이벤트 카드를 <strong>1시대(22)·2시대(22)·연쇄(16)</strong> 세 더미로 분류(1·2시대만 셔플, 연쇄는 섞지 않음). 작은 카드(효과 14·입찰 6·국가 3) 분류.</li>
+        <li><strong>시작 스마트 파워:</strong> 각자 이벤트 게임판 자신의 스마트 파워 영역에 <strong>자기 큐브 2개</strong> 배치 + 플레이어 요약 카드 1장 수령. 확장 추가 큐브 배분, 검은 큐브(10개)는 중립 영향력용으로 옆에 보관.</li>
+        <li><strong>초기 이벤트 배치:</strong> 1시대 더미에서 <strong>2장</strong> 뽑아 게임판에 배치. 단 한 명에게만 영향을 미치는 <strong>플레이어 전용 이벤트</strong>가 나오면 해당 플레이어 아래 공간에 놓고 1장 추가 드로우(동일 플레이어 전용 이벤트가 2장째 나오면 방금 뽑은 카드를 버리고 새로 뽑음). 최종: 공용 2장 + 전용 0~4장(플레이어당 최대 1장).</li>
+      </ul>
+
+      <h3>⚡ 스마트 파워(SP) 6대 행동 강화 &amp; 점수 계산</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:110px;">강화 행동</th><th style="width:110px;">지불 한도</th><th>스마트 파워(SP) 효과</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-green"><td><strong>관계 개선</strong></td><td>원하는 만큼</td><td>지불한 <strong>1 SP마다 필요 외교력 1 감소</strong> (외교력 대신 SP 지불 가능).</td></tr>
+          <tr class="row-green"><td><strong>교섭</strong></td><td><strong>최대 1 SP</strong></td><td>해당 지역에 보유한 <strong>내 협력국 수만큼 필요 외교력 감소</strong>.</td></tr>
+          <tr class="row-amber"><td><strong>무역</strong></td><td>원하는 만큼</td><td>지불한 <strong>1 SP마다 서로 다른 지역 1곳</strong>을 선택해, 그 지역의 선택 가능한 국가들을 내 협력국으로 간주(무역 기호 포함, 관계 불가국 제외).</td></tr>
+          <tr class="row-amber"><td><strong>투자</strong></td><td><strong>최대 1 SP</strong></td><td>투자 <strong>전 또는 후</strong> 1 SP 지불해 해당 협력국을 <strong>준비 상태로 전환</strong>(소진국을 준비시켜 투자하거나, 투자 직후 다시 준비 상태로 복구).</td></tr>
+          <tr class="row-red"><td><strong>이동</strong></td><td>군대당 1 SP</td><td>관심 구역 외 지역이나 내 기지가 없는 지역 포함 <strong>원하는 지역으로 이동</strong>(여러 군대 이동 시에도 군대당 1 SP).</td></tr>
+          <tr class="row-red"><td><strong>기지 건설</strong></td><td><strong>최대 1 SP</strong></td><td>기지 건설 직후 1 SP 지불 → 개인판이나 다른 지역에서 해당 국가 지역으로 <strong>군대 1개 추가 이동(이동 비용 무료)</strong>.</td></tr>
+        </tbody>
+      </table>
+      <div class="info-box">
+        <strong>🏆 스마트 파워 점수 계산 (3R · 6R):</strong> 우위 토큰과 동일한 방식으로 계산합니다. <strong>3~4인:</strong> 1등 <strong><code>5점</code></strong> / 2등 <strong><code>3점</code></strong> / 3등 <strong><code>1점</code></strong> (동률 시 가장 낮은 등수 점수). <strong>2인:</strong> 1등 <strong><code>3점</code></strong> (동률 시 0점).
+      </div>
+
+      <h2 id="sec-turmoil-events" class="section-header crimson">2. 이벤트 단계 &amp; 5종 이벤트 해결 규칙</h2>
+      <p><strong>발생 시점:</strong> <strong>행동 단계를 마친 즉시, 정산 단계 직전</strong>에 진행합니다.</p>
+      <ol>
+        <li><strong>해결 순서:</strong> 이벤트 게임판 <strong>맨 오른쪽 칸 → 왼쪽</strong> 순으로 공용 이벤트 해결 → 현재 라운드 <strong>차례 순서대로</strong> 아래쪽 플레이어 전용 이벤트 해결. (별도 언급 없으면 명시된 플레이어만 영향; 국기가 세로선으로 구분되면 각자 진영, 구분 없으면 한 진영으로 상의).</li>
+        <li><strong>연쇄/효과 카드 준비:</strong> 이벤트 해결 전에 호출되는 연쇄/효과 카드를 미리 찾아두어 결과를 인지하고 결정할 수 있게 함. 같은 연쇄 카드는 별도 언급이 없으면 <strong>게임당 1회만</strong> 해결.</li>
+        <li><strong>다음 라운드 이벤트 보충:</strong> 대기 중인 연쇄 이벤트를 맨 왼쪽 첫 칸부터 배치 → 다음 라운드 시대 더미에서 <strong>2장</strong> 드로우(공용 칸 최대 3장, 부족하면 적게 뽑음; <strong>1~3R = 1시대, 4~6R = 2시대 → 3R 종료 시 2시대에서 뽑음!</strong>). 전용 이벤트 중복 시 해당 플레이어가 둘 중 1장을 선택해 버리고 1장 새로 뽑음.</li>
+      </ol>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:95px;">이벤트 종류</th><th>해결 규칙 및 핵심 디테일</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>① 의사결정</strong></td><td>참여 플레이어 각자 상단 지시를 따를지 결정 → 선택에 따른 결과 효과 적용. 타인의 행동을 보고 결정하고 싶다면 이번 라운드 <strong>차례 순서대로</strong> 진행.</td></tr>
+          <tr><td><strong>② 상호합의</strong></td><td>영향받는 플레이어가 <strong>2명이면 모두 동의·기여</strong>해야 성사(한쪽이라도 불가 시 미합의, 미기여자는 합의 주장 불가). <strong>3명 이상이면 최소 2명 동의·기여</strong> 필요(미참여자 보상 없음).</td></tr>
+          <tr class="row-red">
+            <td><strong>③ 입찰</strong></td>
+            <td>
+              • <strong>진영 합산:</strong> 카드 명시 진영별 대결(다인 진영은 개별 비밀 입찰 후 공개 합산).<br>
+              • <strong>큐브 비밀 입찰:</strong> 각자 <strong>공급처의 영향력 큐브</strong>를 손에 쥐어 동시 공개(큐브 1개 = 실제 입찰 단위 1개; 최대 횟수 준수; 후속 행동·비용을 <strong>실제로 지불/수행 가능해야만</strong> 입찰 가능).<br>
+              • <strong>확정 지불:</strong> 공개 즉시 승패와 무관하게 입찰한 비용·이동을 반드시 수행.<br>
+              • <strong>스마트 파워 획득:</strong> <strong>승리 진영</strong>=실제 손에 쥔 큐브 <strong>절반(내림)</strong> / <strong>패배 진영</strong>=실제 손에 쥔 큐브 <strong>전부</strong>를 SP 영역에 배치(카드 수정치 추가분은 SP 미지급).<br>
+              • <strong>0입찰 규칙:</strong> 0입찰자는 소속 진영이 승리해도 <strong>자신에게 적용되는 효과/보상 무시</strong>(타인/일반 효과는 적용). <strong>양 진영 총 입찰이 모두 0</strong>이면(수정치 없음) 동률이 아니라 <strong>무효 버림</strong>.<br>
+              • <strong>동률 처리 (카드 명시 없을 시):</strong> ① 이벤트 지역(들) 영향력 최다 플레이어 소속 진영 → ② 승점 최다(해결 전) → ③ 자금 최다 → ④ 시작 자금 최다.<br>
+              • <strong>카드 위 군대 이동:</strong> 이벤트 카드를 추가 지역으로 간주(개인판/타 지역에서 이동, 이동당 <code>5 오르디스</code>) → 이벤트 완전 해결 직후 카드 위 군대를 <strong>즉시 이벤트 지역으로 배치</strong>(정산 위협 해결 전 반영!).<br>
+              • <strong>가상 입찰:</strong> 전원 공개 후 표시 범위의 입찰 카드를 섞어 1장 뽑아 비교.
+            </td>
+          </tr>
+          <tr><td><strong>④ 조건 확인</strong></td><td>특정 조건 충족 여부 확인. 해결 도중 행동으로 조건을 채울 수 없으며, <strong>반드시 해결 이전(동일/이전 라운드)에 이미 충족</strong>되어 있어야 함.</td></tr>
+          <tr><td><strong>⑤ 전환점</strong></td><td>플레이어 직접 상호작용 없음. <strong>이벤트 게임판에 놓는 즉시</strong> 지시사항 해결(예: 아랍의 봄 → 연쇄 이벤트 4장 중 무작위 1장 배치).</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="sec-turmoil-edge" class="section-header crimson">3. 특수 처리 규칙 &amp; 2/3인 · 오토마 호환</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>⚠️ 지연 · 부족 페널티 · 영향력 제거 · 카드 교체</h4>
+          <ul>
+            <li><strong>플레이어 전용 이벤트 지연:</strong> 해결 시 <strong><code>1 SP</code> 지불</strong>로 다음 라운드 연기 가능. 단, <strong>마지막 라운드(6R) 및 '지연 불가' 표시 이벤트는 불가</strong>.</li>
+            <li><strong>자금/자원 부족 페널티:</strong> 버려야 할 구성물이 부족하면 가능한 만큼 버린 뒤, 버릴 수 없는 <strong><code>외교력 1</code> / <code>SP 1</code> / <code>5 오르디스</code>마다 승점 -1점</strong>.</li>
+            <li><strong>영향력 제거 우선순위 (별도 언급 없을 시):</strong> ① 임시 영향력 중 가장 왼쪽 → ② 시작 영향력 중 선택 → ③ 영구 영향력 중 선택.</li>
+            <li><strong>영구→임시 전환 우선순위:</strong> ① 시작 영향력 1개 → ② 영구 영향력 중 선택(임시 칸 배치, 승점 0; 빈 임시 칸 없으면 게임에서 제거).</li>
+            <li><strong>시작 영향력 제거 후 점수 계산:</strong> 제거된 시작 영향력 칸은 남은 게임 동안 무시(점수 계산 영향 없음). 단, <strong>영구 영향력 칸(가로줄 위 '1' 칸)</strong> 큐브가 제거되면 다시 사용 가능하며, <strong>빈 영구 칸이 있으면 해당 지역 점수 계산 안 함!</strong></li>
+            <li><strong>국가 카드 교체/탐색:</strong> 게임판·협력국에 있으면 즉시 새 카드로 교체; 지역 더미에 있으면 교체 후 더미 셔플 &amp; 2장 공개.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🤖 2/3인 미참여 플레이어 &amp; 오토마 이벤트 호환</h4>
+          <ul>
+            <li><strong>입찰 카드(6장) 사용:</strong> 이벤트 우하단 숫자 범위 또는 <code>✔/✘</code> 조합 카드만 모아 섞은 뒤 1장 뽑아 결정.</li>
+            <li><strong>기본 2/3인 미참여 플레이어:</strong> 세팅 시 미참여 SP 미배치(이벤트 드로우 장수는 4인 동일). 공용 이벤트가 미참여만 대상이면 버림. <strong>미참여 전용 이벤트</strong>는 해결 대신 해당 지역에 <strong>자동 영향력 +1</strong> 후 버림(다수 지역은 무작위 1곳). 미참여는 자원 보상/비용(SP 포함) 무시, 단 군대 이동은 공급처에서 배치(복합 입찰 시 입찰값 절반 내림=군대 이동). 괄호 수정치 <code>(+2)</code>는 뽑은 숫자에 가산(0이면 상호합의 미동의).</li>
+            <li><strong>오토마 이벤트 호환:</strong> 오토마 자원 비용/보상은 자금 환산(<code>외교력 5</code> / <code>소비재·서비스·군대 10</code> / <code>기초 3</code>). 카드 위 군대 이동 시 해당 지역에서 먼저 가져오고 부족분은 공급처. 복수 실행 가능 의사결정은 1회만 실행. 비용 일부라도 지불 불가 시 미참여. 괄호 수정치 무시(실제 게임 상태 수정치 적용). <strong>오토마 전용 이벤트</strong>는 무시하고 해당 지역 영향력 +1.</li>
+            <li><strong>오토마 스마트 파워:</strong> 오토마는 SP로 행동 강화 안 함 → 대신 <strong>이벤트 단계 끝마다 SP 절반(내림) 지불하고 동수 승점 획득!</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: 확장 2 - 외교와 지배 & 오토마 ==================== -->
+    <div id="tab-diplomacy" class="tab-content" style="display:none;">
+      <div class="exp-banner diplomacy">
+        <h2 class="exp-title">🏛️ 확장: 외교와 지배 (Diplomacy &amp; Dominance)</h2>
+        <p class="exp-sub">1~3인용 오토마 시스템(보통/어려움), 초강대국 목표 32장, 추가 성장 카드 20장, 전략 자산 12장, 상호작용 강화 시장 능력 카드 8장 수록 (규칙서 v1.0)</p>
+      </div>
+
+      <h2 id="sec-automa" class="section-header">1. 오토마 (1인~3인 게임, 보통 / 어려움) 완전 가이드</h2>
+      <p>1인 게임(오토마 1~3개 상대) 또는 2~3인 게임의 빈자리를 채웁니다. 오토마는 <strong>플레이어 개인판과 자원을 사용하지 않으며</strong>, 군대 토큰(무제한·무료 생산 간주)을 제외한 모든 자원 비용과 보상을 <strong>자금(오르디스)</strong>으로 환산합니다. 협력국을 소진하지 않으며 교섭 토큰도 절대 놓지 않습니다.</p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>⚙️ 오토마 세팅 &amp; 자원 환산표</h4>
+          <ul>
+            <li>각 오토마 플레이어 카드, 셔플한 시작 능력 덱(12장), 시작 국가, 시작 자금, 번영도 마커, 군대·영향력 큐브 배치.</li>
+            <li>점수 마커 <strong><code>10점</code></strong> 칸 배치(행정 명령 모듈 사용 시 카드 대신 <strong><code>+3점</code></strong> 추가 시작). 초기 순서: 시작 승점 동일하므로 <strong>시작 자금 많은 오토마부터</strong> 왼쪽 배치.</li>
+            <li>오토마 게임판 <strong>관계 개선 · 투자 · 기지 건설</strong> 칸에 생산량 큐브 1개씩, <strong>내정</strong> 집중 분야 배치.</li>
+            <li>라운드 트랙 <strong><code>2 · 4 · 6</code>칸</strong>에 생산량 큐브 1개씩 배치(<strong>어려움: <code>5</code>칸 추가</strong>). 매 라운드 해당 칸 큐브를 플레이어 카드 <strong>행동 큐브 우선순위</strong> 순(1→2→3, 어려움 4번째는 1순위)으로 배치.</li>
+            <li><strong>자원 → 자금 환산:</strong> <code>외교력 = 5</code> / <code>소비재 · 서비스 · 군대 = 10</code> / <code>에너지 · 원자재 · 식량 = 3</code> / <code>성장 카드 기타 기호 = 15</code>.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🔄 준비 단계 &amp; 행동 결정 로직</h4>
+          <ul>
+            <li><strong>카드 뽑기:</strong> 생략. <strong>차례 순서:</strong> 항상 가능한 칸 중 <strong>맨 오른쪽 칸</strong> 선택.</li>
+            <li><strong>집중 분야 (오토마 결정 카드 1장씩):</strong><br>
+              • <strong>내정:</strong> <code>현재 라운드 × 10 오르디스</code>, 연구 절차 <code>+2🔍</code>.<br>
+              • <strong>외교:</strong> <code>현재 라운드 × 5 오르디스</code>, 교섭 <code>-5</code> 할인, 즉시 <strong>관심 구역 외 국가 1곳 관계 개선</strong>(오토마 게임판 큐브 미이동).<br>
+              • <strong>군사:</strong> <code>현재 라운드 × 3 오르디스</code>, 군대 보유 모든 지역 위협 <code>+1</code>, 관심 구역 방어 <code>+1</code>.</li>
+            <li><strong>행동 단계 (카드 1장 뽑아 색/기호만 확인):</strong><br>
+              • <strong>외교/경제/군사:</strong> 해당 가로줄 <strong>왼쪽 칸에 큐브 있으면</strong> 왼쪽 행동 수행 후 큐브 1개 오른쪽 이동 / <strong>없으면</strong> 오른쪽 행동 수행 후 해당 줄 큐브 <strong>전부 왼쪽 복귀</strong>. 자금 부족 시 <strong>무역</strong> 수행(무역 칸 큐브 전부 왼쪽 투자 칸 이동).<br>
+              • <strong>내정:</strong> 성장 카드 획득(불가 시 <code>+30 오르디스</code>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🎯 오토마 7대 행동 우선순위 및 세부 규칙</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:92px;">행동</th><th>대상 선택 우선순위 &amp; 처리 규칙</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td><strong>관계 개선</strong></td>
+            <td>자동 영향력 카드 1장으로 지역 결정 → ① 오토마 시작 국가 ② 기지 건설 가능 국가 ③ 지불 가능 선 최고 가치 ④ 왼쪽 국가.<br>비용: 필요 외교력당 <code>5 오르디스</code>(동일 지역 협력국 할인 없음; 보유 <code>15</code> 미만이면 지불 가능국만 대상). 불가 시 무역(실제 수행 행동 기준으로 큐브 이동). 시작 국가 교체 시 기존 시작 카드는 상자로 반환하고 영향력 +1.</td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>교섭</strong></td>
+            <td>자동 영향력 카드로 협력국 있는 지역 결정. 필요 외교력당 <code>5</code> - 해당 지역 보유 협력국당 <code>5</code>(외교 집중 시 추가 <code>-5</code>). 불가 시 다른 지역 재추첨 → 전부 불가 시 무역. <strong>교섭 토큰 절대 미배치</strong>.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>무역</strong></td>
+            <td>협력국 카드 하단 수출 기호당 <code>+5 오르디스</code> → 결정 카드 1장 뽑아 해당 줄에 표시된 타 플레이어(실플레이어/타 오토마)와 무역: 상대 <code>+10</code>(실플레이어는 상업 카드 1장 뒤집기; 모두 뒤집혔으면 무역 안 함), 오토마 <code>+5</code>.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>투자</strong></td>
+            <td>자동 영향력 카드로 협력국 있고 한도 미달 지역 선택 → 국가 카드 대신 <code>15 오르디스</code> 지불해 해당 지역 협력국 열 아래 FDI 토큰 배치(<strong>지역당 한도: 협력국 수 + 1</strong>). 모든 지역 한도 도달 시 <strong>관계 개선</strong> / 자금 부족 시 <strong>무역</strong>.</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>이동</strong></td>
+            <td><code>5 오르디스</code> 지불해 공급처 군대 1개 배치(부족 시 무역): ① 관심 구역 내 위협받는 지역(위협-방어 격차 최소) ② 관심 구역 내 군대 배치 시 타인 새로 위협하는 지역(타인 군대 더 많은 곳 → 위협 대상 최다) ③ 관심 구역 외 이동 가능 지역 중 위협 대상 최다 ④ 이동 가능 무작위.</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>기지 건설</strong></td>
+            <td>협력국 있고 한도 미달 지역 중 이동과 동일한 4단계 우선순위로 선택 → <code>10 오르디스</code> 지불해 공급처 군대 1개 + 협력국 열 아래 기지 토큰 1개(<strong>한도: 협력국 수 + 1</strong>). 전원 한도 도달 시 <strong>기지 가능국 무작위 관계 개선</strong> / 불가 시 무역.<br><strong>[어려움]</strong> 지역 결정 후 자동 영향력 카드 1장 뽑아 오토마 줄에 탱크 기호 있으면 <code>5 오르디스</code> 지불해 군대 1개 추가 이동!</td>
+          </tr>
+          <tr class="row-blue">
+            <td><strong>성장 카드</strong></td>
+            <td>적합 레벨 카드 비용을 자금 환산(지불 가능 카드 중 무작위 1장, 불가 시 <code>+30 오르디스</code>). 능력은 얻지 않고 <strong><code>카드 승점 + 카드 레벨</code>점</strong> 획득(예: 3레벨 6점 카드 = 총 9점).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>📌 오토마 연구 · 정산 · 영향력 · 시장 카드 · 난이도 비교</h3>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🔬 연구 · 정산 · 무작위 · 플레이어와 무역</h4>
+          <ul>
+            <li><strong>연구:</strong> 덱 2장 공개(보너스 자금·<code>🔍</code> 획득; 2R·4R 끝 소진 시 12장 재셔플). 추가 <code>🔍</code> = 협력국 3개당 <code>+1</code> + 내정 집중 <code>+2</code>. 지불 가능 <strong>최고가 카드 1장</strong> 구매(동가: 시장 우선순위 → 더 나중에 추가된 카드)해 <strong>덱 맨 위</strong> 배치. 남은 <code>🔍</code>당 시장 맨 끝 카드 1장 버림.</li>
+            <li><strong>정산:</strong> FDI당 <code>5 오르디스</code> → 번영도 다음 칸 자금 있으면 지불·전진·득점 → 위협 해결은 일반 동일.</li>
+            <li><strong>오토마와 무역 (플레이어):</strong> 오토마는 항상 플레이어가 수입하려는 자원을 보유한 것으로 간주(비용을 오토마에게 지불, 실플레이어 무역과 동일하게 <strong>외교력 +1</strong> 획득!).</li>
+            <li><strong>무작위 결정:</strong> 2지선다(A/B)는 결정 카드 좌하단(별), 3지선다(I/II/III)는 우하단(원) 참조.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🔥 보통 vs 어려움 난이도 차이 4가지</h4>
+          <table class="mini-table" style="width:100%; border-collapse:collapse; font-size:12px;">
+            <thead>
+              <tr><th style="border:1px solid #cbd5e1; padding:4px 6px; background:#eff6ff; color:#0f2942;">항목</th><th style="border:1px solid #cbd5e1; padding:4px 6px; background:#eff6ff; color:#0f2942;">보통</th><th style="border:1px solid #cbd5e1; padding:4px 6px; background:#fef2f2; color:#991b1b;">어려움</th></tr>
+            </thead>
+            <tbody>
+              <tr><td style="border:1px solid #cbd5e1; padding:4px 6px;"><strong>라운드 큐브</strong></td><td style="border:1px solid #cbd5e1; padding:4px 6px;">2·4·6칸</td><td style="border:1px solid #cbd5e1; padding:4px 6px;"><strong>5칸 추가</strong>(4번째=1순위 칸)</td></tr>
+              <tr><td style="border:1px solid #cbd5e1; padding:4px 6px;"><strong>기지 건설</strong></td><td style="border:1px solid #cbd5e1; padding:4px 6px;">군대 1개</td><td style="border:1px solid #cbd5e1; padding:4px 6px;">자동 카드 탱크 시 <code>5</code> 내고 <strong>+1개</strong></td></tr>
+              <tr><td style="border:1px solid #cbd5e1; padding:4px 6px;"><strong>자기 큐브 밀어내기</strong></td><td style="border:1px solid #cbd5e1; padding:4px 6px;">절대 안 함(타 지역 선택)</td><td style="border:1px solid #cbd5e1; padding:4px 6px;">대신 <strong>영구 영향력</strong> 배치(만석도 가능)</td></tr>
+              <tr><td style="border:1px solid #cbd5e1; padding:4px 6px;"><strong>시장 카드 (다음R 첫 차례)</strong></td><td style="border:1px solid #cbd5e1; padding:4px 6px;">큐브 표시 1기호만 실행 → <strong>폐기</strong> + 1장 추가 플레이</td><td style="border:1px solid #cbd5e1; padding:4px 6px;">2기호 이상이면 <strong>모두 실행</strong> → 폐기 + 1장 추가 플레이</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:6px; font-size:12px;">※ 영구/임시 모두 가능 시 결정 카드 현재 라운드 칸 확인(위 검은 네모=영구, 아래=임시 맨 왼쪽).</p>
+        </div>
+      </div>
+
+      <h2 id="sec-objectives" class="section-header">2. 초강대국 목표 (32장) &amp; 추가 카드 모듈</h2>
+      <ul>
+        <li><strong>초강대국 목표 (강대국당 8장, 총 32장):</strong> 세팅 시 전략 자산과 <strong>동시에</strong> 목표 3장을 뽑아 <strong>2장 선택</strong>. 첫 점수 계산(3R)에 지역·우위 점수 후 <strong>2장 중 1장</strong> 선택해 득점, 6R에 나머지 1장 득점.
+          <br>• 임무 내 세로선(<code>|</code>): <strong>왼쪽=3R 기준 / 오른쪽=6R 기준</strong>.
+          <br>• <strong>"가장 많이"</strong>=동률 가능 / <strong>"더 많이 보유"</strong>=실제 초과 필수(동률 불가).
+          <br>• <strong>오토마:</strong> 세팅 시 미보유 → 3R·6R마다 목표 2장 뽑아 달성 임무 득점 후 버림(오토마가 규칙상 수행 불가한 자원·생산량·덱 장수·교섭 토큰 임무는 <strong>자동 달성</strong> 간주).</li>
+        <li><strong>추가 성장 카드 (2세트 20장):</strong> 기본 대체 또는 혼합 2가지 방식(① 레벨별 4능력 중 무작위 2능력 사본 전체 사용 ② 레벨별 전부 섞어 인원수만큼 공개, 단 1레벨 +2장 / 5레벨 총 2장).
+          <br>• <em>지도부 교체:</em> 비용 기호는 손패 1장 버리기.
+          <br>• <em>자원 효율화:</em> 다기호 카드 버릴 시 각 기호 자원 획득, 단 3기호 카드 <strong>'전략 재검토'는 2종류만 선택</strong>.</li>
+        <li><strong>추가 시장 능력 카드 (4종×2장 = 8장):</strong> 상호작용 강화. 전원 합의로 혼합하며, <strong>1인/오토마 게임에서는 절대 사용 불가!</strong></li>
+        <li><strong>추가 전략 자산 카드 (강대국당 3장, 총 12장):</strong> 세팅 전 강대국별 기본 전략 자산에 섞어 사용. (확장 카드에는 지구본 식별 기호 표시)</li>
+      </ul>
+    </div>
+
+    <!-- ==================== TAB 4: 공식 FAQ 14선 ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+      <h2 id="sec-faq" class="section-header">⚠️ 공식 자주 묻는 질문 (기본 규칙서 p.22~23 · 14선)</h2>
+
+      <h3>📘 규칙 질문 (5문항)</h3>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-navy">Q1</span> 한 지역에 교섭 토큰을 여러 개 놓을 수 있나요?</div>
+        <div class="faq-a"><strong>그렇습니다.</strong> 한 지역에 놓을 수 있는 교섭 토큰 개수에는 제한이 없습니다(어느 플레이어든 가능).</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-navy">Q2</span> 전략 자산 카드를 플레이하면 승점을 잃거나 획득하나요?</div>
+        <div class="faq-a"><strong>그렇지 않습니다.</strong> 카드에 표시된 승점은 각 플레이어의 <strong>시작 승점을 결정할 때만</strong> 사용합니다. 플레이할 때는 승점을 잃거나 얻지 않습니다(카드 텍스트 지시는 별도). 단, 마지막 점수 계산에서 <strong>사용하지 않은 전략 자산 카드마다 승점 2점</strong> 보너스를 획득합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-navy">Q3</span> 효과에서 '영구 영향력 1 추가'를 지시할 때, 대신 임시 영향력 칸에 놓아도 되나요?</div>
+        <div class="faq-a"><strong>그렇지 않습니다.</strong> 비어 있는 영구 영향력 칸이 없더라도 반드시 지시에 따라 가로줄 위 영구 영향력 구역에 놓아야 합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-navy">Q4</span> 효과로 다른 카드를 추가 플레이할 때, 전략 자산/행정 명령 카드도 플레이할 수 있나요?</div>
+        <div class="faq-a"><strong>그렇습니다.</strong> 자기 차례에 일반적으로 사용할 수 있는 카드(능력·전략 자산·행정 명령) 모두 가능합니다. 단, 전략 자산이나 행정 명령을 플레이하려면 일반 규칙대로 손에서 능력 카드 1장을 뒷면으로 내려놓아야 합니다(손패가 0장이면 내려놓지 않아도 됨).</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-navy">Q5</span> 아프리카의 유럽연합 시작 영향력 칸에 '4'가 표시되어 있는데, 시작 시 4점을 얻나요?</div>
+        <div class="faq-a"><strong>그렇지 않습니다.</strong> 다른 임시 영향력이 없을 때 어떤 효과로 이 시작 영향력 큐브가 제거되는 상황을 대비한 표시입니다. 제거된 뒤 누군가가 아프리카 첫 번째 임시 칸에 큐브를 놓으면 4점을 획득합니다.</div>
+      </div>
+
+      <h3>🃏 능력 카드 질문 (3문항)</h3>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">Q6</span> [핵심 경제 파트너] 소진되지 않은 국가 카드도 선택할 수 있나요?</div>
+        <div class="faq-a"><strong>그렇습니다.</strong> 이미 준비 상태인 카드를 준비 상태로 변경하는 것은 아무 일도 일어나지 않은 것과 같으므로, 나머지 효과(소진시키지 않고 투자)를 그대로 적용합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-green">Q7</span> [새로운 전략적 파트너] 기지 기호 아래 자기 강대국 국기가 없어도 기지를 건설할 수 있나요?</div>
+        <div class="faq-a"><strong>건설할 수 없습니다.</strong> 해당 국가에 기지를 건설할 때는 반드시 일반 규칙(자기 강대국 국기 표시 필수)을 따라야 합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">Q8</span> [성장 전략] '3종류의 자원을 생산합니다' 선택 시 동일 자원을 두 번 이상 생산할 수 있나요?</div>
+        <div class="faq-a"><strong>그렇지 않습니다.</strong> 반드시 서로 다른 종류의 자원을 생산해야 합니다.</div>
+      </div>
+
+      <h3>⭐ 전략 자산 카드 질문 (2문항)</h3>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">Q9</span> [유라시아 (러시아 관련 자산)] 2/3인 게임에서 러시아를 아무도 플레이하지 않으면 어떻게 되나요?</div>
+        <div class="faq-a">러시아가 미참여 강대국이라면, 러시아는 항상 <strong>남은 지역에 영향력 큐브 1개</strong>를 추가합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">Q10</span> [급속한 산업화] 동일한 종류의 생산량을 두 번 이상 올릴 수 있나요?</div>
+        <div class="faq-a"><strong>그렇지 않습니다.</strong> 반드시 서로 다른 2종류/3종류의 생산량을 올려야 합니다.</div>
+      </div>
+
+      <h3>🏛️ 성장 카드 질문 (4문항)</h3>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">Q11</span> [1레벨 산업 개발] 동일 자원 생산량을 2번 올리거나, 기초 자원 상승 시 즉시 자원 1개를 얻나요?</div>
+        <div class="faq-a"><strong>둘 다 아닙니다.</strong> 반드시 서로 다른 2종류의 생산량을 올려야 하며, 기초 자원 생산량 상승 시 즉시 자원 1개 획득은 <strong>집중 분야를 선택할 때 올리는 경우에만</strong> 적용됩니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">Q12</span> [2레벨 지식 이전] 준비 단계(집중 분야 선택 전 등)에도 이 능력을 사용할 수 있나요?</div>
+        <div class="faq-a"><strong>그렇습니다.</strong> 라운드 내에 카드를 사용할 수 있는 정확한 시점은 정해져 있지 않습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">Q13</span> [2레벨 행정 간소화] 준비 단계(집중 분야 선택 전 등)에도 이 능력을 사용할 수 있나요?</div>
+        <div class="faq-a"><strong>그렇습니다.</strong> 라운드 내 사용 시점 제한이 없습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">Q14</span> [3레벨 외교 개시 &amp; 4레벨 전략적 우위] 추가 1 외교력 할인 가능 여부 / 첫 차례 획득 시 즉시 발동 여부</div>
+        <div class="faq-a">
+          • <strong>외교 개시:</strong> 추가 <code>1 외교력</code>은 능력 비용이므로 협력국 소진으로 <strong>할인받을 수 없으며</strong> 개인판에서 직접 지불해야 합니다(단, 각 국가 카드 자체 비용은 일반 규칙대로 협력국 소진 할인 가능).<br>
+          • <strong>전략적 우위:</strong> 라운드의 첫 번째 차례에 획득했다면(4라운드 이후) <strong>즉시 활성화</strong>되므로, 획득한 바로 그 차례에 카드 1장을 추가로 플레이할 수 있습니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 5: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="color:#475569; margin-bottom:14px;">
+        브라우저 로컬 스토리지(<code>world_order_user_notes</code>)에 자동 저장됩니다. 테이블별 하우스 룰, 강대국 전략, 확장 조합 메모를 기록하고 JSON으로 백업/복원하세요.
+      </p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목을 입력하세요 (예: 2인 확장 조합 규칙)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 자세히 적어두세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">📤 JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">📥 JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'world_order_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `world_order_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>
