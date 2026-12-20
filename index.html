@@ -232,6 +232,45 @@
     .control-select:hover {
       border-color: #0284c7;
     }
+    .sort-group {
+      display: inline-flex;
+      align-items: stretch;
+    }
+    .sort-group .control-select {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+      border-right: none;
+    }
+    .sort-dir-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 5px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 0 6px 6px 0;
+      background: #f8fafc;
+      color: #334155;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .sort-dir-btn:hover {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #0369a1;
+    }
+    .sort-dir-btn.is-desc {
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+      color: #0369a1;
+    }
+    .sort-dir-btn.is-desc:hover {
+      background: #bae6fd;
+      border-color: #0284c7;
+    }
     .view-toggle {
       display: inline-flex;
       background: #f1f5f9;
@@ -844,12 +883,14 @@
       const savedViewMode = loadPref('automanual_view_mode', 'detailed');
       const savedPageSize = loadPref('automanual_page_size', '5');
       const savedSortBy = loadPref('automanual_sort_by', 'default');
+      const savedSortDir = loadPref('automanual_sort_dir', 'asc');
 
       const state = {
         initialFilter: 'all', // 'all' | '0-9' | 'ㄱ'..'ㅎ' | 'A'..'Z'
         viewMode: (savedViewMode === 'compact' || savedViewMode === 'detailed') ? savedViewMode : 'detailed',
         pageSize: ['5', '10', '20', 'all'].includes(savedPageSize) ? savedPageSize : '5',
         sortBy: ['default', 'ko', 'en'].includes(savedSortBy) ? savedSortBy : 'default',
+        sortDir: (savedSortDir === 'asc' || savedSortDir === 'desc') ? savedSortDir : 'asc',
         currentPage: 1
       };
 
@@ -944,18 +985,21 @@
           if (KO_CONSONANTS.includes(state.initialFilter)) mode = 'ko';
           else if (EN_LETTERS.includes(state.initialFilter)) mode = 'en';
         }
+        const dir = state.sortDir === 'desc' ? -1 : 1;
         if (mode === 'ko') {
           arr.sort((a, b) => {
             const ma = bookMetaMap.get(a.id);
             const mb = bookMetaMap.get(b.id);
-            return (ma ? ma.koTitle : a.title).localeCompare(mb ? mb.koTitle : b.title, 'ko');
+            return dir * (ma ? ma.koTitle : a.title).localeCompare(mb ? mb.koTitle : b.title, 'ko');
           });
         } else if (mode === 'en') {
           arr.sort((a, b) => {
             const ma = bookMetaMap.get(a.id);
             const mb = bookMetaMap.get(b.id);
-            return (ma ? ma.enTitle : a.title).localeCompare(mb ? mb.enTitle : b.title, 'en', { sensitivity: 'base' });
+            return dir * (ma ? ma.enTitle : a.title).localeCompare(mb ? mb.enTitle : b.title, 'en', { sensitivity: 'base' });
           });
+        } else if (dir === -1) {
+          arr.reverse();
         }
         return arr;
       }
@@ -1115,11 +1159,14 @@
               ${isFiltered ? `<button type="button" class="active-filter-badge" id="clearInitialFilter" title="글자 필터 해제">'${escapeHtml(state.initialFilter)}' 시작 ✕</button>` : ''}
             </div>
             <div class="list-controls">
-              <select id="sortSelect" class="control-select" title="정렬 기준">
-                <option value="default" ${state.sortBy === 'default' ? 'selected' : ''}>등록순</option>
-                <option value="ko" ${state.sortBy === 'ko' ? 'selected' : ''}>가나다순</option>
-                <option value="en" ${state.sortBy === 'en' ? 'selected' : ''}>A-Z순</option>
-              </select>
+              <div class="sort-group">
+                <select id="sortSelect" class="control-select" title="정렬 기준">
+                  <option value="default" ${state.sortBy === 'default' ? 'selected' : ''}>등록순</option>
+                  <option value="ko" ${state.sortBy === 'ko' ? 'selected' : ''}>가나다순</option>
+                  <option value="en" ${state.sortBy === 'en' ? 'selected' : ''}>A-Z순</option>
+                </select>
+                <button type="button" id="sortDirBtn" class="sort-dir-btn${state.sortDir === 'desc' ? ' is-desc' : ''}" aria-pressed="${state.sortDir === 'desc'}" title="${state.sortDir === 'asc' ? '현재 오름차순 (클릭하여 내림차순으로 변경)' : '현재 내림차순 (클릭하여 오름차순으로 변경)'}">${state.sortDir === 'asc' ? '↑ 오름' : '↓ 내림'}</button>
+              </div>
               <select id="pageSizeSelect" class="control-select" title="페이지당 표시 개수">
                 <option value="5" ${state.pageSize === '5' ? 'selected' : ''}>5개씩</option>
                 <option value="10" ${state.pageSize === '10' ? 'selected' : ''}>10개씩</option>
@@ -1342,6 +1389,14 @@
               headerBar.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
           }
+          return;
+        }
+
+        if (e.target.closest('#sortDirBtn')) {
+          state.sortDir = (state.sortDir === 'asc') ? 'desc' : 'asc';
+          savePref('automanual_sort_dir', state.sortDir);
+          state.currentPage = 1;
+          renderDefaultView();
           return;
         }
 
