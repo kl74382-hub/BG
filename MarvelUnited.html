@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>마블 유나이티드 (Marvel United) – 통합 웹 매뉴얼 &amp; 4대 확장·1인 모드·공식 FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f1f5f9;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #fef08a;
+      border-color: #b91c1c;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #991b1b;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #7f1d1d;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #b91c1c;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-marvel {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 360px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #b91c1c;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #991b1b;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #fef2f2;
+      border-color: #b91c1c;
+      color: #991b1b;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f8fafc;
+      color: #0f2347;
+      border-color: #93c5fd;
+    }
+    .tab-btn.active {
+      background: #0f2347;
+      color: #fef08a;
+      border-color: #0f2347;
+      box-shadow: 0 2px 8px rgba(15, 35, 71, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #b91c1c;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #991b1b;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #0f2347;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.navy    { background: #eff6ff; color: #0f2347; border-color: #93c5fd; }
+    .pill.crimson { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+    .pill.gold    { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .pill.green   { background: #f0fdf4; color: #166534; border-color: #86efac; }
+    .pill.purple  { background: #faf5ff; color: #6b21a8; border-color: #d8b4fe; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #fef2f2;
+      border-color: #b91c1c;
+      color: #991b1b;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f2347;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #991b1b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.navy {
+      color: #0f2347;
+      border-bottom-color: #1d4ed8;
+    }
+    h2.section-header.purple {
+      color: #581c87;
+      border-bottom-color: #7e22ce;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f2347;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시적 색상) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #0f2347 0%, #1e3a8a 52%, #991b1b 100%);
+      color: #ffffff;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 110px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #f8fafc; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #eff6ff;
+      color: #0f2347;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-green td { background: #f0fdf4 !important; }
+    .row-amber td { background: #fffbeb !important; }
+    .row-red td   { background: #fef2f2 !important; }
+    .row-blue td  { background: #eff6ff !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #1d4ed8;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #0f2347;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-green  { color: #166534; font-weight: 800; }
+    .c-amber  { color: #92400e; font-weight: 800; }
+    .c-red    { color: #b91c1c; font-weight: 800; }
+    .c-blue   { color: #1d4ed8; font-weight: 800; }
+    .c-purple { color: #6b21a8; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.8px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-green  { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .bt-amber  { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-red    { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-blue   { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .bt-navy   { background: #e2e8f0; color: #0f2347; border: 1px solid #94a3b8; }
+    .bt-purple { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f2347;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 어두운 헤더 카드 (고대비 명시적 색상 필수) */
+    .villain-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+      margin: 12px 0 16px 0;
+    }
+    .villain-header {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: #ffffff;
+    }
+    .villain-header.goblin { background: linear-gradient(135deg, #14532d 0%, #581c87 100%); }
+    .villain-header.ronan  { background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 100%); }
+    .villain-header.killm  { background: linear-gradient(135deg, #18181b 0%, #854d0e 100%); }
+    .villain-header.loki   { background: linear-gradient(135deg, #064e3b 0%, #0f2347 100%); }
+    .villain-header .villain-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .villain-header .villain-hp {
+      font-size: 11px;
+      font-weight: 800;
+      color: #fef08a;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .villain-body {
+      padding: 12px 14px;
+      font-size: 12.8px;
+    }
+
+    /* 확장 배너 (어두운 배경 고대비 명시적 색상) */
+    .exp-banner {
+      background: linear-gradient(135deg, #0f2347 0%, #1e3a8a 52%, #991b1b 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 22px 0 16px 0;
+      scroll-margin-top: 76px;
+    }
+    .exp-banner.spider { background: linear-gradient(135deg, #7f1d1d 0%, #1e3a8a 60%, #14532d 100%); }
+    .exp-banner.gotg   { background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 55%, #9a3412 100%); }
+    .exp-banner.bp     { background: linear-gradient(135deg, #09090b 0%, #312e81 55%, #78350f 100%); }
+    .exp-banner.asgard { background: linear-gradient(135deg, #0f2347 0%, #065f46 55%, #92400e 100%); }
+    .exp-banner.solo   { background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 60%, #0369a1 100%); }
+    .exp-banner.errata { background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 55%, #0f2347 100%); }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 18.5px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.6px;
+      color: #f8fafc;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #f8fafc;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #0f2347;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 검색 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #991b1b;
+      color: #ffffff;
+      outline: 2px solid #0f2347;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #991b1b;
+      box-shadow: 0 0 0 2px rgba(153, 27, 27, 0.14);
+    }
+    .note-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-primary {
+      background: #0f2347;
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: #1e3a8a; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 12.2px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #f1f5f9; border-color: #94a3b8; }
+    .note-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f2347;
+    }
+    .btn-delete-note {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    .footer-note {
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: 11.5px;
+      color: #64748b;
+      padding: 4px 0 18px 0;
+    }
+
+    @media (max-width: 720px) {
+      body { padding: 10px; }
+      .card { padding: 20px 18px; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes, .footer-note {
+        display: none !important;
+      }
+      .card {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        max-width: 100%;
+      }
+      .flow-bar, .exp-banner, .villain-header, .badge-type, .pill, .rule-table th {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <nav class="top-nav-bar" aria-label="상단 도구 바">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="MarvelUnited_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-marvel">🛡️ Marvel United</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·확장·FAQ 검색 (단축키 /)" aria-label="본문 검색">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" title="이전 검색 결과 (Shift+Enter)" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" title="다음 검색 결과 (Enter)" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="tab-manual" role="tab">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-solo" role="tab">
+      <span>👤 S.H.I.E.L.D. 1인 모드</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-expansions" role="tab">
+      <span>🧩 4대 확장 &amp; 도전 모드</span>
+      <span class="tab-count">4</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq" role="tab">
+      <span>⚠️ 공식 에라타 &amp; FAQ</span>
+      <span class="tab-count">34</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes" role="tab">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <main class="card">
+    <!-- 히어로 헤더 -->
+    <header class="game-hero">
+      <h1 class="game-hero-title">🛡️ 마블 유나이티드 (Marvel United)</h1>
+      <p class="game-hero-subtitle">히어로들이 스토리라인을 이어가며 서로의 행동 기호를 공유하고, 3대 임무를 완수해 빌런의 최종 계획을 저지하는 협력 전략 보드게임</p>
+      <div class="meta-pills">
+        <span class="pill crimson">👥 1~4인 협력 (배신자 도전 3~4인)</span>
+        <span class="pill navy">⏱ 약 40분 · 14세 이상</span>
+        <span class="pill gold">⚡ 스토리라인 카드 연계 · 액션 포인트</span>
+        <span class="pill green">🎨 Andrea Chiarvesio · Eric M. Lang</span>
+        <span class="pill purple">📘 본판 + 4확장 + 공식 FAQ 2.1 (2022.01.07)</span>
+      </div>
+    </header>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (클릭 시 해당 탭 자동 이동)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-overview" class="chip-link">1. 개요·승패</a>
+        <a href="#sec-setup" class="chip-link">2. 게임 준비</a>
+        <a href="#sec-turn-order" class="chip-link">3. 차례 순서·압박</a>
+        <a href="#sec-villain" class="chip-link">4. 빌런 차례·과포화</a>
+        <a href="#sec-hero" class="chip-link">5. 히어로 차례·아이콘</a>
+        <a href="#sec-missions" class="chip-link">6. 3대 임무·완료</a>
+        <a href="#sec-damage" class="chip-link">7. 피해·KO·무적</a>
+        <a href="#sec-challenges" class="chip-link">8. 기본 도전 과제</a>
+        <a href="#sec-solo" class="chip-link">👤 1인 모드</a>
+        <a href="#sec-exp-spider" class="chip-link">🕷️ Spider-Verse</a>
+        <a href="#sec-exp-gotg" class="chip-link">🚀 가오갤 Remix</a>
+        <a href="#sec-exp-bp" class="chip-link">🐾 블랙 팬서</a>
+        <a href="#sec-exp-asgard" class="chip-link">⚡ 아스가르드</a>
+        <a href="#sec-errata" class="chip-link">🚨 MADAME HYDRA 에라타</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 FAQ 34선</a>
+      </div>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- TAB 1: 규칙 및 참조표 (#tab-manual)                    -->
+    <!-- ===================================================== -->
+    <section id="tab-manual" class="tab-content" style="display: block;">
+
+      <div class="flow-bar">
+        <div class="flow-node">
+          <strong>1. 빌런 차례</strong>
+          <span>최종 계획 카드 1장 해결</span>
+        </div>
+        <div class="flow-sep">➜</div>
+        <div class="flow-node">
+          <strong>2. 히어로 차례 (×3)</strong>
+          <span>1임무 완료 후엔 ×2로 가속</span>
+        </div>
+        <div class="flow-sep">➜</div>
+        <div class="flow-node">
+          <strong>3. 2개 임무 완료</strong>
+          <span>빌런 직접 공격 해금!</span>
+        </div>
+        <div class="flow-sep">➜</div>
+        <div class="flow-node">
+          <strong>4. 빌런 체력 0</strong>
+          <span>히어로 팀 즉시 승리</span>
+        </div>
+      </div>
+
+      <!-- 섹션 1: 개요, 구성품, 승리 & 패배 -->
+      <h2 id="sec-overview" class="section-header">1. 게임 개요 · 구성품 · 승리 &amp; 패배</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📦 기본 게임 핵심 구성품</h4>
+          <ul>
+            <li><strong>히어로 7명</strong> (각 카드 12장 = 84장): <code>Captain America</code>, <code>Iron Man</code>, <code>Black Widow</code>, <code>Hulk</code>, <code>Captain Marvel</code>, <code>Ant-Man</code>, <code>Wasp</code></li>
+            <li><strong>빌런 3명</strong> (대시보드 3장, 각 최종 계획 12장=36장, 각 위협 6장=18장): <code>Red Skull</code> (초플 추천), <code>Taskmaster</code>, <code>Ultron</code></li>
+            <li><strong>보드·카드:</strong> 임무 안내 보드 1장, 장소 카드 8장, 임무 카드 3장, 도전 과제 카드 3장</li>
+            <li><strong>토큰:</strong> 빌런 트랙 마커 1, 위협 6, 체력 35, 위기 18, 갱단/시민 36, 무적 4, 행동 토큰 57 (영웅 21·공격 12·이동 12·만능 12)</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🏆 승리 &amp; 💀 패배 조건</h4>
+          <p><span class="badge-type bt-green">승리</span> <strong>3개 임무 중 최소 2개를 완료</strong>한 뒤, 빌런 대시보드 위의 <strong>체력 토큰을 모두 제거</strong>하면 즉시 승리합니다.</p>
+          <p><span class="badge-type bt-red">패배</span> 아래 조건 중 <strong>하나라도 해당</strong>하면 빌런의 최종 계획이 달성되어 즉시 패배합니다:</p>
+          <ul>
+            <li>빌런 대시보드의 <strong>‘사악한 음모(사악한 계획)’</strong> 조건이 달성된 경우</li>
+            <li>빌런이 최종 계획 카드를 뽑아야 하는데 <strong>최종 계획 더미가 빈 경우</strong></li>
+            <li>어떤 히어로가 차례를 시작할 때 <strong>자신의 카드 더미와 손 모두가 빈 경우</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 섹션 2: 게임 준비 -->
+      <h2 id="sec-setup" class="section-header">2. 게임 준비 (8단계 Setup)</h2>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 7%;">단계</th>
+            <th style="width: 24%;">준비 항목</th>
+            <th>세부 세팅 방법</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1</strong></td>
+            <td><strong>임무 안내 보드 &amp; 임무 카드</strong></td>
+            <td>임무 안내 보드를 중앙에 놓고, <strong>임무 카드 3장</strong>(시민 구조 9칸 · 갱단 소탕 9칸 · 위협 제거 4칸)을 보드 아래쪽 3칸에 순서 무관하게 배치합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td><strong>빌런 대시보드 &amp; 체력</strong></td>
+            <td>상대할 빌런을 선택해 임무 안내 보드 위쪽에 놓습니다(첫 플레이는 <strong>RED SKULL</strong> 추천). 인원수(히어로 수)에 맞는 <strong>체력 토큰</strong>을 대시보드에 올리고, 트랙이 있다면 <strong>빌런 트랙 마커를 “0” 칸</strong>에 놓습니다.</td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td><strong>장소 카드 6장 &amp; 초기 배치</strong></td>
+            <td>무작위로 <strong>장소 카드 6장</strong>을 골라 임무 안내 보드 주변에 원형으로 배치합니다. 각 장소 상단 칸에 표시된 희미한 아이콘대로 <strong>시민/갱단 토큰</strong>을 채웁니다.</td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td><strong>위협 카드 6장 &amp; 부하 체력</strong></td>
+            <td>빌런의 <strong>위협 카드 6장</strong>을 섞어 각 장소 아래쪽(차례 종료 효과가 가려지게)에 앞면으로 1장씩 놓고, 각 위협 옆에 <strong>위협 토큰 1개</strong>씩 배치합니다. <strong>부하</strong> 위협 카드에는 표시된 숫자만큼 <strong>체력 토큰</strong>을 올립니다.</td>
+          </tr>
+          <tr>
+            <td><strong>5</strong></td>
+            <td><strong>공급처 구성</strong></td>
+            <td>남은 모든 토큰은 종류별로 구분하여 탁자 한쪽에 공급처로 둡니다. *(토큰 공급처는 무제한으로 간주)*</td>
+          </tr>
+          <tr>
+            <td><strong>6</strong></td>
+            <td><strong>최종 계획 덱 &amp; 빌런 피규어</strong></td>
+            <td>빌런의 <strong>최종 계획 카드 12장</strong>을 섞어 아무 장소 카드 옆에 뒷면 더미로 두고, 그 장소에 <strong>빌런 피규어</strong>를 놓습니다.</td>
+          </tr>
+          <tr>
+            <td><strong>7</strong></td>
+            <td><strong>히어로 선택 &amp; 시작 위치</strong></td>
+            <td>각 플레이어가 히어로 1명씩을 선택해 <strong>빌런의 정반대(맞은편) 장소</strong>에 모든 히어로 피규어를 배치합니다. 각자 해당 히어로 카드 12장을 섞어 개인 덱으로 둡니다.</td>
+          </tr>
+          <tr>
+            <td><strong>8</strong></td>
+            <td><strong>시작 손패 &amp; 게임 개시</strong></td>
+            <td>각 플레이어는 개인 덱에서 <strong>3장</strong>을 뽑아 손에 듭니다(손패 제한 없음). <strong>첫 번째 빌런 차례</strong>로 게임을 시작합니다!</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="tip-box">
+        <strong>💡 초플 필수 팁:</strong> 게임을 시작하기 전 모든 플레이어가 <strong>빌런 대시보드(쾅! · 과포화 · 사악한 음모)</strong>와 <strong>6장의 위협 카드 내용</strong>을 함께 미리 숙지해 두는 것이 매우 중요합니다.
+      </div>
+
+      <!-- 섹션 3: 차례 순서 & 조여오는 압박 -->
+      <h2 id="sec-turn-order" class="section-header">3. 차례 순서 &amp; 조여오는 압박</h2>
+      <p>게임은 언제나 <strong>빌런의 차례</strong>로 시작합니다. 첫 빌런 차례가 끝난 뒤 플레이어들은 상의해 <strong>첫 번째로 행동할 히어로</strong>를 정하고, 이후 끝날 때까지 시계 방향으로 히어로 차례를 진행합니다.</p>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 28%;">진행 구간</th>
+            <th style="width: 27%;">스토리라인 리듬</th>
+            <th>세부 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-blue">
+            <td><strong>초반 (임무 0개 완료)</strong></td>
+            <td><strong>빌런 1 ➜ 히어로 3</strong></td>
+            <td>스토리라인에 <strong>히어로 카드 3장</strong>이 추가될 때마다, 새로운 최종 계획 카드 1장을 뽑아 스토리라인 끝에 추가하고 해결합니다.</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>조여오는 압박 (1번째 임무 완료 후~)</strong></td>
+            <td><strong>빌런 1 ➜ 히어로 2</strong></td>
+            <td>최초로 임무 1개가 완료되면 즉시 압박이 시작됩니다. 그 시점부터 스토리라인에 <strong>히어로 카드 2장</strong>이 추가될 때마다 최종 계획 카드 1장을 해결합니다!</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 섹션 4: 빌런 차례 -->
+      <h2 id="sec-villain" class="section-header">4. 빌런 차례 (4단계 위→아래 순서 해결)</h2>
+      <p>최종 계획 카드 더미 맨 위에서 <strong>1장</strong>을 뽑아 스토리라인의 오른쪽 끝에 앞면으로 놓습니다. 카드에 표시된 요소들을 <strong>반드시 위에서부터 아래로, 한 번에 하나씩</strong> 순서대로 실행합니다.</p>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 22%;">단계</th>
+            <th>해결 규칙 및 주의사항</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>① 빌런 이동</strong></td>
+            <td>달리 명시되지 않았다면 카드에 적힌 숫자만큼 빌런을 <strong>시계 방향</strong>으로 이동합니다.<br>이동을 멈춘 최종 목적지 장소(<strong>이동 0 포함</strong>)에 <strong>이동 멈춤 기호(⟳)</strong>가 있는 위협 카드가 있다면, 그 위협 카드 효과를 <strong>즉시 해결</strong>합니다.</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>② 쾅! (BAM!) 활성화</strong></td>
+            <td>최종 계획 카드에 <strong>쾅!</strong> 기호가 있으면, <strong>빌런 대시보드의 쾅! 효과</strong>뿐만 아니라 현재 공개되어 있는 <strong>모든 위협 카드의 쾅! 효과</strong>도 활성화합니다. *(보통 히어로에게 피해를 입히거나 음모를 진전시킵니다.)*</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>③ 갱단 / 시민 추가 &amp; 과포화</strong></td>
+            <td>카드 하단의 3칸 그림은 <strong>[왼쪽 인접 장소] · [빌런의 현재 장소(중앙)] · [오른쪽 인접 장소]</strong>를 뜻합니다.<br>• <strong>시계 방향 순서</strong>로 각 장소에 토큰을 추가하며, 한 장소 안에서는 <strong>항상 갱단 먼저, 그다음 시민</strong>을 놓습니다.<br>• 장소 칸의 희미한 시민/갱단 아이콘은 세팅 전용이므로 게임 중에는 <strong>빈 칸 어디든 구분 없이</strong> 놓습니다.<br>• <strong>과포화(Overflow):</strong> 토큰을 놓을 빈 칸이 없으면 해당 토큰은 공급처로 되돌아가고, <strong>빌런 대시보드의 과포화 효과</strong>를 발동합니다!</td>
+          </tr>
+          <tr>
+            <td><strong>④ 특수 효과</strong></td>
+            <td>최종 계획 카드에 별도의 특수 효과 텍스트가 적혀 있다면, 가능한 경우 <strong>가장 마지막</strong>에 해결합니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 섹션 5: 히어로 차례 -->
+      <h2 id="sec-hero" class="section-header">5. 히어로 차례 (4단계) &amp; 4대 행동 아이콘</h2>
+      <p>차례인 플레이어는 아래 <strong>4단계</strong>를 순서대로 수행합니다.</p>
+      <ol>
+        <li><strong>카드 뽑기:</strong> 개인 히어로 덱 맨 위에서 <strong>1장</strong>을 뽑아 손으로 가져옵니다. *(KO 상태였다면 피규어를 세우고 <strong>4장</strong>을 뽑음. 덱이 바닥났으면 뽑지 않음. 손패 제한 없음.)*</li>
+        <li><strong>카드 사용하기:</strong> 손에서 히어로 카드 <strong>1장</strong>을 골라 스토리라인 맨 오른쪽에 앞면으로 놓습니다.</li>
+        <li><strong>행동 해결하기:</strong> <strong>방금 낸 내 카드 하단의 기호</strong> + <strong>스토리라인에서 바로 직전에 놓인 히어로 카드 하단의 기호</strong>를 모두 합쳐 <strong>원하는 순서대로</strong> 수행합니다.
+          <ul>
+            <li>사이에 빌런의 최종 계획 카드가 끼어 있더라도 <strong>무시하고 직전 히어로 카드의 기호를 사용</strong>합니다.</li>
+            <li>게임의 첫 번째 히어로 차례에는 직전 히어로 카드가 없으므로 자신의 카드 기호만 사용합니다.</li>
+            <li><strong>특수 효과는 오직 방금 카드를 낸 현재 히어로만</strong> 사용 가능하며(다른 히어로는 공유 불가), 행동 전/중/후 원하는 타이밍에 해결할 수 있습니다.</li>
+            <li><strong>행동 토큰:</strong> 보유 중인 행동 토큰(이동·공격·영웅·만능)은 행동 해결 단계 중 언제든 버리고 해당 행동을 수행할 수 있습니다. 남은 토큰은 다음 차례 이후에도 계속 보관합니다.</li>
+          </ul>
+        </li>
+        <li><strong>장소 효과 (차례 종료 시):</strong> 현재 히어로가 위치한 장소에 <strong>위협 카드가 없다면</strong>(제거되어 공개되었다면), 그 장소 카드 하단의 <strong>“차례 종료 시” 효과</strong>를 사용할 수 있습니다. *(한 차례에 오직 1곳의 장소 효과만 사용 가능 — 이동 효과로 다른 장소로 옮겨도 새 장소 효과는 사용 불가!)*</li>
+      </ol>
+
+      <h3>🎯 4대 기본 행동 아이콘 요약</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 18%;">아이콘</th>
+            <th style="width: 22%;">행동명</th>
+            <th>효과 및 세부 조건</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td><span class="badge-type bt-green">👟 이동</span></td>
+            <td><strong>이동 (Move)</strong></td>
+            <td>히어로 피규어를 시계/반시계 어느 방향이든 <strong>인접한 장소 1곳</strong>으로 이동합니다.</td>
+          </tr>
+          <tr class="row-red">
+            <td><span class="badge-type bt-red">💥 공격</span></td>
+            <td><strong>공격 (Attack)</strong></td>
+            <td>현재 히어로가 있는 장소의 <strong>적 1명에게 피해 1</strong>을 입힙니다.<br>• <strong>갱단:</strong> (특별 위협이 없다면) 피해 1로 즉시 소탕 → 갱단 소탕 임무 칸에 배치.<br>• <strong>부하(위협 카드):</strong> 체력 토큰 1개 제거 → 체력 0이 되면 위협 제거.<br>• <strong>빌런:</strong> <strong>임무 2개 이상 완료 후에만 가능!</strong> 빌런 대시보드 체력 토큰 1개 제거.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><span class="badge-type bt-amber">⭐ 영웅 행동</span></td>
+            <td><strong>영웅 행동 (Heroic)</strong></td>
+            <td>다음 둘 중 하나를 선택합니다.<br>• 현재 장소의 <strong>시민 1명 구조</strong> → 시민 구조 임무 칸에 배치.<br>• 현재 장소의 위협 카드 빈 칸에 <strong>영웅 행동 토큰 1개</strong> 놓기(보통 3개 채우면 위협 제거; 일부 위협은 다른 행동 토큰 요구).</td>
+          </tr>
+          <tr class="row-blue">
+            <td><span class="badge-type bt-blue">⚡ 만능</span></td>
+            <td><strong>만능 행동 (Wild)</strong></td>
+            <td><strong>이동 · 공격 · 영웅 행동</strong> 중 원하는 1가지로 자유롭게 사용합니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 섹션 6: 3대 임무 & 임무 완료 -->
+      <h2 id="sec-missions" class="section-header">6. 3대 임무 수행 &amp; 임무 완료 해제 효과</h2>
+      <p>매 게임마다 <strong>시민 구조(9칸) · 갱단 소탕(9칸) · 위협 제거(4칸)</strong> 3개의 임무가 있으며, <strong>순서에 상관없이</strong> 완료할 수 있습니다. 이미 완료되어 치워진 임무에 해당하는 토큰을 얻으면 공급처로 버리지만, 과포화 방지 및 장소 효과 해금을 위해 계속 수행할 가치가 있습니다.</p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📌 위협 제거 2가지 방식</h4>
+          <ul>
+            <li><strong>부하 위협 카드:</strong> <span class="c-red">공격</span>으로 부하 위의 <strong>체력 토큰을 모두 제거</strong>합니다.</li>
+            <li><strong>기타 위협 카드:</strong> <span class="c-amber">영웅 행동</span> 등으로 카드 빈 칸(보통 3칸)을 <strong>행동 토큰으로 모두 채웁니다</strong>.</li>
+            <li><strong>제거 처리:</strong> 위협 카드를 게임에서 치우고 위의 토큰은 공급처로 반납 → <strong>해당 장소의 차례 종료 효과 영구 해금</strong> → 옆에 있던 <strong>위협 토큰</strong>을 「위협 제거」 임무 칸에 놓습니다.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🔓 임무 완료 단계별 보너스 (왼쪽부터 해제)</h4>
+          <p>임무 카드의 빈 칸이 모두 차면 그 카드를 제거(토큰 반납)하고 남은 카드를 오른쪽으로 밀어 왼쪽 칸의 효과를 해제합니다:</p>
+          <ol>
+            <li><strong>1번째 임무 완료:</strong> <span class="c-red">조여오는 압박 발동!</span> 빌런이 히어로 카드 <strong>2장마다</strong> 행동합니다.</li>
+            <li><strong>2번째 임무 완료:</strong> <span class="c-green">빌런 공격 해금!</span> 지금부터 빌런에게 직접 피해를 입힐 수 있습니다.</li>
+            <li><strong>3번째 임무 완료 (선택):</strong> 필수 아님. 완료 시 <strong>모든 히어로가 즉시 카드 1장씩</strong> 뽑습니다.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 섹션 7: 히어로 피해, KO, 추가 규칙 -->
+      <h2 id="sec-damage" class="section-header">7. 히어로 피해 · KO · 무적 · 위기 &amp; 추가 규칙</h2>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 22%;">규칙 항목</th>
+            <th>세부 처리 방법</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-red">
+            <td><strong>히어로 피해</strong></td>
+            <td>피해 <strong>1</strong>을 받을 때마다, 손에서 카드 <strong>1장</strong>을 골라 자신의 히어로 카드 더미 <strong>맨 밑</strong>에 넣습니다.</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>KO (기절) &amp; 연쇄 쾅!</strong></td>
+            <td>
+              • 손에 있던 <strong>마지막 카드</strong>를 버려 손이 0장이 되면 즉시 <strong>KO</strong>됩니다.<br>
+              • <strong>처리:</strong> ① 히어로 피규어를 <strong>눕힙니다</strong>(다음 차례까지 <strong>좋거나 나쁜 모든 게임 효과에서 무시</strong>됨) → ② 즉시 <strong>빌런 대시보드의 쾅! 효과만</strong> 해결합니다(부하 쾅!은 미발동. 단, 이로 인해 다른 히어로가 연쇄 KO될 수 있음!).<br>
+              • <strong>복귀:</strong> KO된 히어로의 <strong>다음 차례 시작 시</strong> 피규어를 세우고, 카드 뽑기 단계에서 1장 대신 <strong>4장</strong>을 뽑습니다.<br>
+              • <em>예외:</em> 자신의 차례에 손의 마지막 카드를 <strong>사용</strong>한 경우, <strong>이번 차례의 모든 단계를 마친 뒤</strong> KO 처리됩니다.
+            </td>
+          </tr>
+          <tr class="row-blue">
+            <td><strong>무적 토큰</strong></td>
+            <td>히어로 카드에 “다음 차례까지 피해를 받지 않음”이 있으면 무적 토큰을 히어로 옆에 둡니다. <strong>자신의 다음 차례가 시작될 때(차례 시작 직전)</strong> 제거됩니다.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>위기 토큰</strong></td>
+            <td>특정 빌런/위협 카드의 특수 페널티를 표시합니다. 각 카드 및 대시보드에 적힌 문구대로 배치·제거·적용합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>동등한 상황 &amp; 무제한 토큰</strong></td>
+            <td>• 조건이 동률/동등할 때는 <strong>플레이어들이 원하는 대로 결정</strong>합니다.<br>• 토큰 공급처는 <strong>무제한</strong>으로 간주하며, 부족하면 대체품을 사용합니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 섹션 8: 기본 도전 과제 -->
+      <h2 id="sec-challenges" class="section-header">8. 기본 도전 과제 (난이도 조절 3단계)</h2>
+      <p>게임 준비 시 각 플레이어의 히어로 카드 더미에서 아래 카드를 제거하여 난이도를 높일 수 있습니다. 확장팩의 도전 모드들과 자유롭게 조합 가능합니다.</p>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 24%;">도전 과제명</th>
+            <th style="width: 24%;">난이도</th>
+            <th>준비 시 덱 조정 규칙 (모든 플레이어 공통)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>일반 도전 과제</strong></td>
+            <td><span class="badge-type bt-green">보통 (Moderate)</span></td>
+            <td>자신의 히어로 카드 더미에서 <strong>[만능 ⚡ 1개]</strong> 카드 <strong>1장</strong>을 제거합니다.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>어려운 도전 과제</strong></td>
+            <td><span class="badge-type bt-amber">어려움 (Hard)</span></td>
+            <td>자신의 히어로 카드 더미에서 <strong>[만능 ⚡⚡ 2개]</strong> 카드 <strong>1장</strong>을 제거합니다.</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>영웅적 도전 과제</strong></td>
+            <td><span class="badge-type bt-red">영웅적 (Heroic)</span></td>
+            <td>자신의 히어로 카드 더미에서 <strong>[만능 ⚡ 1개] 카드 1장</strong>과 <strong>[만능 ⚡⚡ 2개] 카드 1장</strong>(총 2장)을 모두 제거합니다.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="info-box">
+        <strong>📌 FAQ 확인:</strong> Captain Marvel처럼 덱에 만능 아이콘 카드가 여러 장 있는 히어로라도, 도전 과제로 제거할 때는 지정된 유형의 카드 <strong>딱 1장만</strong> 제거합니다.
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- TAB 2: S.H.I.E.L.D. 1인 모드 (#tab-solo)               -->
+    <!-- ===================================================== -->
+    <section id="tab-solo" class="tab-content" style="display: none;">
+      <div id="sec-solo" class="exp-banner solo">
+        <h2 class="exp-title">👤 S.H.I.E.L.D. 1인 플레이 규칙 (Solo Mode)</h2>
+        <p class="exp-sub">혼자서 히어로 3명으로 구성된 S.H.I.E.L.D. 팀을 지휘하며 빌런에 맞서는 공식 솔로 규칙입니다.</p>
+      </div>
+
+      <h3>1. 게임 준비 시 달라지는 점</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 26%;">항목</th>
+            <th>1인 플레이 전용 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-blue">
+            <td><strong>통합 덱 구성</strong></td>
+            <td>히어로 <strong>3명</strong>을 선택하고, 3명의 히어로 카드(총 36장)를 <strong>하나의 더미로 모두 섞습니다</strong>. *(카드 뒷면이 다른 것은 정상이며, 다음 카드를 예측하는 전략적 이점으로 활용할 수 있습니다!)*</td>
+          </tr>
+          <tr>
+            <td><strong>빌런 체력 기준</strong></td>
+            <td>빌런 대시보드의 체력 토큰은 <strong>3인 플레이 기준</strong>으로 세팅합니다.</td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>시작 손패</strong></td>
+            <td>3장이 아닌 <strong>5장</strong>을 뽑아 손에 들고 시작합니다. *(기본/확장 도전 과제와 함께 사용 가능)*</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>2. 플레이 중 특별 규칙</h3>
+      <ul>
+        <li><strong>자유 히어로 선택:</strong> 매 차례마다 손에 든 <strong>아무 히어로 카드나</strong> 사용할 수 있으며, 직전에 쓴 것과 <strong>같은 히어로의 카드</strong>를 연속으로 내도 됩니다.</li>
+        <li><strong>직전 카드 기호 공유:</strong> 일반 규칙처럼 바로 직전 스토리라인 히어로 카드의 하단 기호도 함께 사용합니다. *(같은 히어로 카드라도 직전 카드의 <strong>특수 효과</strong>는 여전히 사용 불가!)*</li>
+        <li><strong>현재 차례 히어로:</strong> 방금 사용한 카드의 히어로가 이번 차례를 진행하는 히어로로 간주됩니다.</li>
+        <li><strong>“다른 플레이어” = 자신:</strong> 카드에 적힌 “다른 플레이어” 효과는 플레이어 본인을 지칭합니다.</li>
+        <li><strong>“자신” vs 플레이어 소유권:</strong>
+          <ul>
+            <li>“자신”이라는 표현은 <strong>그 카드의 히어로</strong>를 가리킵니다(예: 무적 토큰은 그 히어로가 자기 카드를 다시 낼 때까지 해당 히어로에게만 유지).</li>
+            <li>반면 <strong>행동 토큰과 손의 카드들은 플레이어 소유</strong>입니다. 따라서 행동 토큰은 <strong>어느 히어로의 차례에나</strong> 자유롭게 쓸 수 있고, 여러 히어로가 동시에 피해를 입어도 손에서 히어로 구분 없이 아무 카드 조합으로 덱 맨 밑에 버리면 됩니다.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="warn-box">
+        <strong>💀 1인 모드 치명적 패배 조건 — KO = 즉시 패배!</strong><br>
+        다인 플레이와 달리 1인 모드에서는 손의 마지막 카드를 잃어 <strong>KO되는 순간 즉시 게임에서 패배</strong>합니다! (손패 관리가 최우선입니다.)
+      </div>
+
+      <h3>3. 1인 모드 자주 헷갈리는 공식 FAQ 요약</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 36%;">상황</th>
+            <th>공식 판정 (FAQ 2.1)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>같은 장소의 히어로 3명이 모두 피해 1을 받을 때</td>
+            <td>총 <strong>피해 3</strong>을 입습니다. 히어로 구분 없이 손에서 3장을 골라 통합 덱 맨 밑에 넣습니다.</td>
+          </tr>
+          <tr>
+            <td>“손에 3장이 될 때까지 뽑기” (Avengers 저택 등)</td>
+            <td>문구 그대로 적용합니다. 손에 이미 3장 이상 있다면 효과가 없습니다.</td>
+          </tr>
+          <tr>
+            <td>세 번째 임무 완료 시 카드 뽑기</td>
+            <td>히어로가 3명이므로 <strong>총 3장</strong>을 뽑습니다.</td>
+          </tr>
+          <tr>
+            <td>STARK 연구소 (스토리라인 내 자신의 카드와 교환)</td>
+            <td>손 카드는 플레이어 소유이므로, 스토리라인에 놓인 <strong>현재 히어로의 카드</strong>를 손에 든 <strong>아무 카드</strong>와 교환할 수 있습니다.</td>
+          </tr>
+          <tr>
+            <td>한 히어로가 무적일 때 다른 히어로가 피해를 입은 경우</td>
+            <td>무적 토큰은 그 히어로의 다음 카드 사용 시까지 유지되지만, 다른 히어로가 입은 피해로 버리는 카드는 <strong>무적 히어로의 카드를 골라 버려도 됩니다</strong>(손패는 플레이어 소유).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- TAB 3: 4대 확장 & 도전 모드 (#tab-expansions)           -->
+    <!-- ===================================================== -->
+    <section id="tab-expansions" class="tab-content" style="display: none;">
+
+      <div class="info-box">
+        <strong>🧩 확장팩 호환 규칙:</strong> 아래 4개 확장은 기본 게임의 토큰·임무 보드와 조합해 단독 테마로 플레이하거나, <strong>다른 모든 마블 유나이티드 확장의 히어로·빌런·장소·도전 과제와 자유롭게 섞어서</strong> 플레이할 수 있습니다.
+      </div>
+
+      <!-- 확장 1: Enter the Spider-Verse -->
+      <div id="sec-exp-spider" class="exp-banner spider">
+        <h2 class="exp-title">🕷️ 확장 1: Enter the Spider-Verse</h2>
+        <p class="exp-sub">히어로 3명 (Spider-Man · Ghost-Spider · Miles Morales) · 빌런 Green Goblin · 뉴욕 장소 6곳 · 시크릿 아이덴티티 도전</p>
+      </div>
+
+      <div class="villain-card">
+        <div class="villain-header goblin">
+          <h3 class="villain-title">🎃 빌런: GREEN GOBLIN</h3>
+          <span class="villain-hp">별도 위협 덱 · 대시보드 뒷면 특별 준비 참조</span>
+        </div>
+        <div class="villain-body">
+          <ul>
+            <li><strong>특별 규칙 (대시보드 뒷면 준비 포함):</strong> 게임 시작 시 위협 카드를 장소에 깔지 않고 별도 <strong>위협 덱</strong>으로 둡니다. 위협이 제거되면 위협 토큰을 임무 카드에 놓습니다. 대시보드 위에 <strong>시민 토큰</strong>이 남아 있는 한 Green Goblin은 <strong>피해를 입지 않습니다</strong>. 히어로가 빌런과 같은 장소에서 <strong>영웅 행동 2개(⭐⭐)</strong>를 사용해 대시보드의 시민 1명을 구조할 수 있습니다.</li>
+            <li><strong>쾅! (BAM!):</strong> 빌런과 같은 장소의 히어로들에게 피해 1. 위협 카드 1장을 뽑아 시계 방향으로 <strong>위협 카드가 없는 다음 장소</strong>에 배치합니다. *(※ 새로 공개된 위협 카드의 쾅!은 이번 턴에 발동하지 않음 — FAQ 2.1)*</li>
+            <li><strong>과포화:</strong> 어떤 장소에 시민/갱단이 1개 이상 올라갈 수 없으면, 위협 카드 1장을 뽑아 시계 방향으로 위협 카드가 없는 다음 장소에 놓습니다.</li>
+            <li><strong>사악한 계획 (패배):</strong> <strong>모든 장소(6곳)에 위협 카드가 놓이면</strong> 히어로 즉시 패배!</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>📸 도전 모드: 시크릿 아이덴티티 도전 (기자 토큰 3 · 노출 토큰 12)</h3>
+      <ul>
+        <li><strong>준비:</strong> <strong>기자 토큰</strong>을 히어로 시작 장소의 <strong>인접 두 장소에 각 1개</strong>, <strong>빌런 시작 장소에 1개</strong> 배치합니다(총 3개).</li>
+        <li><strong>노출 조건:</strong> 기자 토큰이 있는 장소에서 히어로가 <strong>[이동 👟] 외의 다른 행동</strong>을 수행하면(히어로 특수 효과 포함) <strong>노출 토큰 1개</strong>를 받습니다. *(차례 종료 장소 효과는 행동으로 치지 않음. 한 차례 최대 1개 획득.)*</li>
+        <li><strong>기자 따돌리기:</strong> 자신의 차례에 <strong>[영웅 행동 ⭐]</strong>으로 원하는 기자 토큰을 그 토큰의 인접 장소로 보낼 수 있습니다(히어로가 같은 장소에 있을 필요 없음). <span class="c-red">단, 기자와 같은 장소에서 기자를 보내는 것도 행동이므로 노출 토큰 1개를 받습니다!</span></li>
+        <li><strong>비밀 신분 공개 (노출 토큰 3개 달성 시):</strong>
+          <ol>
+            <li>즉시 <strong>피해 1</strong>을 입습니다.</li>
+            <li><strong>다음 차례</strong>에 자신의 히어로 카드를 스토리라인에 <strong>뒷면</strong>으로 놓습니다(아무 효과 없음, 단 직전 히어로 카드의 기호는 사용 가능).</li>
+            <li>일단 신분이 공개된 히어로는 <strong>더 이상 노출 토큰을 받지 않습니다</strong>.</li>
+          </ol>
+        </li>
+      </ul>
+
+      <h3>🗺️ Enter the Spider-Verse 장소 카드 6곳 (차례 종료 효과)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width: 26%;">장소명</th><th>차례 종료 시 효과 (위협 제거 후 해금)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>브루클린 다리</strong></td><td>원하는 장소에 시민 1개를 추가할 수 있습니다. 그렇게 하면 이 장소에서 시민 1개를 구조합니다.</td></tr>
+          <tr><td><strong>Daily Bugle</strong></td><td>최종 계획 카드 더미 맨 위의 카드를 공개합니다. 원하면 그 카드를 더미 맨 밑에 넣을 수 있습니다.</td></tr>
+          <tr><td><strong>Osborn 연구실</strong></td><td><span class="badge-type bt-red">💥 공격 토큰</span> 1개를 획득할 수 있습니다.</td></tr>
+          <tr><td><strong>OsCorp 타워</strong></td><td><span class="badge-type bt-green">👟 이동 토큰</span> 1개를 획득할 수 있습니다.</td></tr>
+          <tr><td><strong>퀸즈</strong></td><td>손에 카드가 <strong>1~2장</strong> 있다면, 카드 1장을 뽑을 수 있습니다.</td></tr>
+          <tr><td><strong>미드타운 고등학교</strong></td><td><span class="badge-type bt-amber">⭐ 영웅 행동 토큰</span> 1개를 획득할 수 있습니다.</td></tr>
+        </tbody>
+      </table>
+
+      <!-- 확장 2: Guardians of the Galaxy Remix -->
+      <div id="sec-exp-gotg" class="exp-banner gotg">
+        <h2 class="exp-title">🚀 확장 2: Guardians of the Galaxy Remix</h2>
+        <p class="exp-sub">히어로 3명 (Star-Lord · Rocket · Groot) · 빌런 Ronan · 은하계 장소 6곳 · 플랜 B 도전</p>
+      </div>
+
+      <div class="villain-card">
+        <div class="villain-header ronan">
+          <h3 class="villain-title">🔨 빌런: RONAN (The Accuser)</h3>
+          <span class="villain-hp">체력 2인: 5 / 3인: 9 / 4인: 12 · KO 토큰 4개</span>
+        </div>
+        <div class="villain-body">
+          <ul>
+            <li><strong>특별 규칙:</strong> 히어로들은 <strong>KO될 때마다 KO 토큰 1개</strong>를 받습니다.</li>
+            <li><strong>쾅! (BAM!):</strong> 빌런과 같은 장소에 있는 <strong>히어로 1명에게 피해 2</strong>를 입힙니다(히어로들이 선택).</li>
+            <li><strong>과포화:</strong> 어떤 장소에 1개 이상의 시민/갱단이 올라갈 수 없다면, <strong>올라갈 수 없는 토큰 1개마다</strong> 히어로 1명을 선택해 <strong>피해 2</strong>를 입힙니다(히어로들이 선택).</li>
+            <li><strong>사악한 계획 (패배):</strong> 히어로들이 도합해서 <strong>KO 토큰 4개</strong>를 갖고 있으면 즉시 패배!</li>
+            <li><strong>주요 위협 예시 (탈옥):</strong> 이 장소를 벗어나려는 히어로들은 [이동 👟] 대신에 <strong>[공격 💥]</strong>을 사용해야 합니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>📋 도전 모드: 플랜 B 도전 (플랜 B 임무 카드 3장)</h3>
+      <ul>
+        <li><strong>준비:</strong> 기본 게임의 임무 카드 3장 대신, 본 확장에 포함된 <strong>플랜 B 임무 카드 3장</strong>을 임무 안내 보드에 배치합니다.</li>
+        <li><strong>규칙:</strong> 일반 임무와 동일한 방식으로 채우지만, 완료하기 위해 <strong>원래보다 더 많은 빈 칸</strong>을 채워야 합니다.</li>
+        <li><strong>대체 승리 조건:</strong> 평소처럼 빌런을 처치해 승리할 수도 있고, <strong>플랜 B 임무 카드 3장을 모두 완료하는 즉시 승리</strong>할 수도 있습니다!</li>
+      </ul>
+
+      <h3>🗺️ Guardians of the Galaxy Remix 장소 카드 6곳</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width: 26%;">장소명</th><th>차례 종료 시 효과 (위협 제거 후 해금)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Kyln</strong></td><td>손에서 카드 1장을 선택해 자신의 덱 맨 밑에 넣고, 공급처에서 토큰 1개를 가져와 원하는 위협 카드에 놓을 수 있습니다.</td></tr>
+          <tr><td><strong>Collector의 박물관</strong></td><td>행동 토큰 1개를 내고 카드를 1장 뽑을 수 있습니다.</td></tr>
+          <tr><td><strong>Morag</strong></td><td><span class="badge-type bt-blue">⚡ 만능 토큰</span> 1개를 획득할 수 있습니다.</td></tr>
+          <tr><td><strong>Xandar</strong></td><td>손에 가진 카드가 <strong>3장이 될 때까지</strong> 카드를 뽑을 수 있습니다.</td></tr>
+          <tr><td><strong>Knowhere</strong></td><td>행동 토큰 1개를 내고 <span class="c-green">이동</span> · <span class="c-red">공격</span> · <span class="c-amber">영웅 행동</span> 토큰 중 <strong>2개</strong>를 선택해 획득할 수 있습니다.</td></tr>
+          <tr><td><strong>The Milano</strong></td><td>원하는 장소로 이동할 수 있습니다.</td></tr>
+        </tbody>
+      </table>
+
+      <!-- 확장 3: Rise of the Black Panther -->
+      <div id="sec-exp-bp" class="exp-banner bp">
+        <h2 class="exp-title">🐾 확장 3: Rise of the Black Panther</h2>
+        <p class="exp-sub">히어로 3명 (Black Panther · Shuri · Winter Soldier) · 빌런 Killmonger · 와칸다 장소 6곳 · 위험에 처한 장소 도전</p>
+      </div>
+
+      <div class="villain-card">
+        <div class="villain-header killm">
+          <h3 class="villain-title">🐆 빌런: KILLMONGER</h3>
+          <span class="villain-hp">체력 2인: 6 / 3인: 9 / 4인: 12</span>
+        </div>
+        <div class="villain-body">
+          <ul>
+            <li><strong>쾅! (BAM!):</strong> 빌런이 있는 장소의 모든 히어로에게 <strong>피해 1</strong>을 입힙니다. 그리고 그 장소 가장 왼쪽의 시민/갱단을 <strong>위기 토큰으로 대체</strong>해서 놓습니다.</li>
+            <li><strong>과포화:</strong> 어떤 장소에 1개 이상의 시민/갱단이 올라갈 수 없다면, <strong>빌런이 있는 장소 가장 왼쪽의 시민/갱단</strong>을 위기 토큰으로 대체해서 놓습니다.</li>
+            <li><strong>사악한 계획 (패배):</strong> <strong>4개 이상의 장소에 위기 토큰이 있다면</strong> 히어로 즉시 패배!</li>
+            <li><strong>주요 위협 예시 (용병들):</strong> 이 장소에 있는 갱단은 <strong>피해 2</strong>를 입혀야 소탕할 수 있습니다(한 차례에 입혀야 함).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>📍 도전 모드: 위험에 처한 장소 도전 (위험에 처한 장소 토큰 8개 — 1~4번 각 1쌍)</h3>
+      <ul>
+        <li><strong>준비:</strong> 각 히어로는 번호가 일치하는 토큰 <strong>1쌍(2개)</strong>을 받습니다. 히어로들은 <strong>서로 다른 장소</strong>를 하나씩 골라 토큰 1개를 그 장소에 놓고, 나머지 1개는 자신의 히어로 덱 옆에 둡니다.</li>
+        <li><strong>과포화 연동 페널티:</strong> 빌런이 위험에 처한 장소 토큰이 놓인 장소에 시민/갱단을 놓아야 하는데 <strong>빈 칸이 없다면</strong>, 일치하는 토큰을 가진 히어로는 <strong>피해 1</strong>을 입습니다. *(일반적인 빌런 과포화 효과도 함께 적용됩니다!)*</li>
+      </ul>
+
+      <h3>🗺️ Rise of the Black Panther 장소 카드 6곳</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width: 26%;">장소명</th><th>차례 종료 시 효과 (위협 제거 후 해금)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Golden City</strong></td><td>원하는 장소로 이동할 수 있습니다.</td></tr>
+          <tr><td><strong>Great Mound</strong></td><td>손에서 카드 1장을 선택해 자신의 덱 맨 밑에 넣고, <strong>아무 위기 토큰 1개</strong>를 제거할 수 있습니다.</td></tr>
+          <tr><td><strong>Jabari 마을</strong></td><td><span class="badge-type bt-blue">⚡ 만능 토큰</span> 1개를 획득할 수 있습니다.</td></tr>
+          <tr><td><strong>왕궁</strong></td><td>자신의 카드 더미를 모두 살펴서 1장을 찾아 빼놓은 뒤, 남은 카드를 섞고 그 카드를 <strong>더미 맨 위</strong>에 놓을 수 있습니다.</td></tr>
+          <tr><td><strong>Shuri의 연구실</strong></td><td>손에 가진 카드가 <strong>3장이 될 때까지</strong> 카드를 뽑을 수 있습니다.</td></tr>
+          <tr><td><strong>Warrior Falls</strong></td><td>이 장소에서 <span class="badge-type bt-red">💥 공격</span>을 <strong>1번</strong> 할 수 있습니다.</td></tr>
+        </tbody>
+      </table>
+
+      <!-- 확장 4: Tales of Asgard -->
+      <div id="sec-exp-asgard" class="exp-banner asgard">
+        <h2 class="exp-title">⚡ 확장 4: Tales of Asgard</h2>
+        <p class="exp-sub">히어로 3명 (Thor · Valkyrie · Korg) · 빌런 Loki · 아스가르드 장소 6곳 · 혼자 있는 히어로 · 배신자 도전 (3~4인)</p>
+      </div>
+
+      <div class="villain-card">
+        <div class="villain-header loki">
+          <h3 class="villain-title">🦌 빌런: LOKI</h3>
+          <span class="villain-hp">체력 2인: 3 / 3인: 5 / 4인: 7</span>
+        </div>
+        <div class="villain-body">
+          <ul>
+            <li><strong>특별 규칙 (KO 시 덱 가속):</strong> 히어로가 KO되면 빌런은 쾅! 효과를 해결하지 <strong>않습니다</strong>. 대신 <strong>최종 계획 카드를 1장 더 뽑아서 스토리라인에 뒷면</strong>으로 놓습니다!</li>
+            <li><strong>쾅! (BAM!):</strong> 빌런과 같은 장소에 있는 모든 히어로들에게 <strong>피해 1</strong>을 입힙니다.</li>
+            <li><strong>과포화 (체력 회복/초과):</strong> 어떤 장소에 1개 이상의 시민/갱단이 올라갈 수 없다면, 빌런은 <strong>체력 토큰을 추가로 1개 얻습니다</strong>(시작 체력보다 더 많아질 수 있음!).</li>
+            <li><strong>주요 위협 예시 (환각):</strong> 이 장소에 있는 동안, 빌런은 <strong>어떤 피해도 입지 않습니다</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>🧍 신규 용어 — “혼자 있는 히어로”:</strong> 같은 장소에 <strong>다른 히어로가 없는 히어로</strong>를 뜻합니다. <strong>빌런과 같은 장소에 있더라도 다른 히어로만 없다면 ‘혼자 있는 히어로’로 간주</strong>합니다.
+      </div>
+
+      <h3>🗡️ 도전 모드: 배신자 도전 (3~4인 전용 · 충성 카드 4장 · 불신 토큰 4개)</h3>
+      <ol>
+        <li><strong>준비:</strong> 모든 플레이어에게 <strong>충성 카드 1장씩</strong> 뒷면 배분(3인 게임에서는 ‘충직한 자’ 1장 제거) + <strong>불신 토큰 1개</strong> + <strong>[만능 ⚡ 토큰] 1개</strong>씩 지급합니다. 각자 자기 충성 카드만 몰래 확인합니다. <strong>‘배신자’</strong>는 히어로들이 패배하면 승리합니다!</li>
+        <li><strong>불신 해소 (진행 중):</strong> 자신의 차례에 앞의 <strong>불신 토큰을 버리기 위해</strong> 스토리라인에 히어로 카드를 <strong>뒷면</strong>으로 놓을 수 있습니다(아무 효과 없음, 단 직전 히어로 카드의 기호는 여전히 사용 가능).</li>
+        <li><strong>정체 폭로 (2번째 임무 완료 즉시!):</strong>
+          <ul>
+            <li>모든 플레이어가 <strong>동시에</strong> 배신자라고 생각하는 플레이어를 손가락으로 지목한 뒤, 전원 충성 카드를 공개합니다.</li>
+            <li>배신자를 정확히 맞춘 모든 ‘충직한 자’ 히어로는 <strong>[만능 ⚡ 토큰] 1개</strong>를 얻습니다.</li>
+            <li>아직 자신 앞에 <strong>불신 토큰이 남아 있는 ‘충직한 자’ 히어로</strong>는 그 즉시 <strong>KO될 때까지 피해를 입습니다</strong>(현재 무적 상태가 아니라면).</li>
+          </ul>
+        </li>
+        <li><strong>배신자 빌런 합류:</strong> 배신자는 자신의 히어로 카드·구성품을 게임에서 제거하고 이제부터 <strong>빌런 역할</strong>을 직접 조종합니다! 최종 계획 카드를 쓸 때마다 <strong>더미 맨 위 2장을 보고 1장을 스토리라인에 추가, 1장은 더미 맨 밑</strong>에 넣습니다(1장만 남으면 바로 사용).</li>
+      </ol>
+
+      <h3>🗺️ Tales of Asgard 장소 카드 6곳</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width: 26%;">장소명</th><th>차례 종료 시 효과 (위협 제거 후 해금)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Heimdall의 관측소</strong></td><td>다른 아무 장소에 있는 히어로들을 원하는 만큼 선택해 <strong>이 장소로 이동</strong>시킬 수 있습니다.</td></tr>
+          <tr><td><strong>Odin의 금고</strong></td><td>손에 카드가 <strong>1~2장</strong> 있다면, 카드 1장을 뽑을 수 있습니다.</td></tr>
+          <tr><td><strong>Bifrost Bridge</strong></td><td>이 장소의 <strong>모든 히어로</strong>를 다른 장소 1곳으로 이동시킬 수 있습니다.</td></tr>
+          <tr><td><strong>Asgardian 궁전</strong></td><td>원하는 장소에 <strong>시민 그리고/혹은 갱단</strong>을 각각 최대 2개씩까지 추가할 수 있습니다.</td></tr>
+          <tr><td><strong>알현실</strong></td><td>다른 히어로들을 원하는 만큼 선택해 각자 <strong>현재 있는 장소와 인접한 장소</strong>로 이동시킬 수 있습니다.</td></tr>
+          <tr><td><strong>Valhalla</strong></td><td>손에서 카드를 원하는 만큼 골라 자신의 덱 맨 밑에 넣고, 방금 넣은 장수만큼 새로 뽑을 수 있습니다. <strong>(손패를 전부 넣어도 KO되지 않음!)</strong></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- TAB 4: 공식 에라타 & FAQ (#tab-faq)                    -->
+    <!-- ===================================================== -->
+    <section id="tab-faq" class="tab-content" style="display: none;">
+      <div id="sec-errata" class="exp-banner errata">
+        <h2 class="exp-title">🚨 공식 에라타 &amp; FAQ 2.1 (총 34항목)</h2>
+        <p class="exp-sub">보드엠팩토리 공식 FAQ 2.1 (2022.01.07) · MADAME HYDRA 공식 수정 카드 · CMON / BGG 공식 룰 확인 통합</p>
+      </div>
+
+      <div class="warn-box">
+        <strong>🚨 [공식 에라타 #1] 본판 Red Skull 위협 카드 — “MADAME HYDRA” (체력 5) 쾅! 효과 수정</strong><br>
+        • <strong>기존 오표기:</strong> “이 장소에 있는 모든 히어로들은 <s>피해 2</s>를 받습니다. 누구라도 (다른 장소에 있어도) <s>위기 토큰 2개</s>를 혼자 받으면 이 효과를 막을 수 있습니다.”<br>
+        • <strong>공식 수정안 (수정 카드 배포):</strong> “이 장소에 있는 모든 히어로들은 <strong>피해 1</strong>을 받습니다. 누구라도 (다른 장소에 있어도) <strong>위기 토큰 1개</strong>를 혼자 받으면 이 효과를 막을 수 있습니다.”
+      </div>
+
+      <h2 id="sec-faq" class="section-header">⚠️ 공식 FAQ 33문 33답 (분야별 정리)</h2>
+
+      <h3>1. 일반 규칙 &amp; 과포화 · 행동 · KO (Q2 ~ Q17)</h3>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-navy">Q2 · 과포화</span> 한 장소에 여러 명의 시민/갱단을 추가해야 하는데 빈 칸이 없으면 과포화는 몇 번 일어나나요?</div>
+        <div class="faq-a">원칙상 <strong>1번</strong>입니다. 단, <code>ULTRON</code>·<code>RED SKULL</code>·<code>RONAN</code>처럼 과포화 문구에 <strong>“추가하지 못하는 시민/갱단 1개마다”</strong>라고 명시된 빌런은 못 올리는 토큰마다 과포화가 발동합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-navy">Q3 · 과포화</span> 2~3곳 이상의 장소에 시민이나 갱단을 추가하지 못하면 과포화는 몇 번 일어나나요?</div>
+        <div class="faq-a">추가를 못 하는 <strong>장소마다 1번씩</strong> 일어납니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-navy">Q4 · 장소 칸</span> 게임 중 시민/갱단을 추가할 때 장소 카드 칸에 희미하게 표시된 아이콘을 따라야 하나요?</div>
+        <div class="faq-a"><strong>아닙니다.</strong> 그 아이콘은 게임 시작 전 세팅 전용이며, 게임 중에는 의미가 없습니다(어느 빈 칸에나 자유 배치).</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-navy">Q5 · 순서</span> 히어로의 행동 아이콘과 특수 효과는 원하는 순서대로 처리할 수 있나요?</div>
+        <div class="faq-a"><strong>네.</strong> 현재 플레이어 카드의 특수 효과를 먼저 처리한 뒤 다른 아이콘 행동들을 하거나, 행동 중간·마지막에 처리할 수 있습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-navy">Q6 · 행동 토큰</span> 카드의 아이콘 행동을 사용하지 않으면 대신 행동 토큰을 받을 수 있나요?</div>
+        <div class="faq-a"><strong>아닙니다.</strong> 행동 토큰은 오직 히어로 특수 효과나 장소 효과로만 획득합니다. 모든 행동을 다 쓸 필요는 없지만, 안 쓴다고 보상을 받지는 않습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-navy">Q7 · 갱단</span> 피해 2를 입혀야 소탕되는 위협 아래의 갱단에게 이번 차례 1피해, 다음 차례 1피해를 나눠 줄 수 있나요?</div>
+        <div class="faq-a"><strong>안 됩니다.</strong> 갱단은 체력이 없으며 소탕되거나 살아있거나 둘 중 하나뿐입니다. 따라서 <strong>모든 피해(2)를 한 차례에</strong> 입혀야 합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-navy">Q8 · 임무</span> 차례 중에 두 번째 임무를 완료했고 아직 행동이 남았습니다. 바로 빌런을 공격할 수 있나요?</div>
+        <div class="faq-a"><strong>네.</strong> 빌런과 같은 장소에 있고 사용할 공격 행동이 남아 있다면 그 차례에 즉시 공격 가능합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">Q9 · KO</span> 2명 이상의 히어로가 동시에 KO되면 빌런의 ‘쾅!’ 효과가 여러 번 발동되나요?</div>
+        <div class="faq-a"><strong>네.</strong> 히어로가 KO될 때마다 빌런의 ‘쾅!’ 효과를 각각 발동합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">Q10 · KO</span> 히어로가 KO될 때 부하 위협 카드의 ‘쾅!’ 효과도 발동되나요?</div>
+        <div class="faq-a"><strong>아닙니다.</strong> 오직 <strong>빌런 대시보드의 ‘쾅!’ 효과만</strong> 발동됩니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">Q11 · KO</span> KO되어 누워 있는 히어로가 행동 토큰을 받거나 다른 효과로 이동될 수 있나요?</div>
+        <div class="faq-a"><strong>아닙니다.</strong> KO된 히어로는 좋은 효과든 나쁜 효과든 가리지 않고 모든 게임 효과에서 완전히 무시됩니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">Q12 · 도전 과제</span> Captain Marvel처럼 만능 아이콘 카드가 여러 장 있는 히어로는 도전 과제에서 해당 카드를 전부 제거하나요?</div>
+        <div class="faq-a"><strong>1장만</strong> 제거합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">Q13 · 무적</span> 무적 토큰을 가진 히어로가 “누군가 피해를 받아 다른 불이익을 막는 효과”에 자원할 수 있나요?</div>
+        <div class="faq-a"><strong>가능합니다.</strong> 무적 토큰이 있는 동안에는 다음 차례까지 피해를 입지 않으므로, 그렇게 지원하고도 피해를 받지 않습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">Q14 · 무적</span> 무적 토큰을 가진 채 ‘차례 시작 시 피해’ 위협이 있는 장소에서 차례를 시작하면 피해를 입나요?</div>
+        <div class="faq-a"><strong>네.</strong> 무적 토큰은 차례 시작 <strong>직전</strong>에 사라지고 해당 위협은 차례 시작 즉시 발동하므로, 토큰을 잃은 뒤 피해를 받습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">Q15 · 타이밍</span> 손에 카드 1장만 남은 상태로 ‘차례 시작 시 피해’ 위협 장소에서 차례를 시작하면 어떻게 되나요?</div>
+        <div class="faq-a">해당 위협이 카드 뽑기 전에 즉시 발동하므로 <strong>카드를 뽑기 전에 KO</strong>되어 <strong>이번 차례를 건너뜁니다</strong>. 다음 차례 시작 시에는 손에 카드가 없어 해당 위협의 영향을 받지 않고, 정상적으로 카드 4장을 뽑아 진행합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-navy">Q16 · 위협</span> 위협 카드를 제거했는데 그 장소에 위협 토큰이 없으면 위협 임무에 못 놓나요?</div>
+        <div class="faq-a">재배치 효과 등으로 위협 토큰이 없는 위협 카드를 제거했다면 <strong>대체 토큰</strong>을 위협 임무 카드에 놓습니다. 참고로 위협 카드가 다른 장소로 이동하면 그 자리의 위협 토큰도 함께 이동합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-navy">Q17 · 아이콘</span> 위협 카드의 ‘빌런 이동 멈춤(⟳)’ 효과는 최종 계획 카드에 같은 아이콘이 있을 때만 발동하나요?</div>
+        <div class="faq-a"><strong>아닙니다.</strong> 최종 계획 카드에 아이콘이 없더라도, 빌런이 이동을 마친 장소(이동 0 포함)의 위협 카드에 해당 아이콘이 있다면 즉시 발동합니다. *(최종 계획 카드의 빌런 아이콘은 토큰 추가 시 기준 위치 표시용입니다.)*</div>
+      </div>
+
+      <h3>2. 장소 · 히어로 · 빌런 · 확장 &amp; BGG 공식 판정 (Q18 ~ Q34)</h3>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-green">Q18 · 장소</span> S.H.I.E.L.D. 본부 효과로 다른 히어로가 가진 위기 토큰도 제거할 수 있나요?</div>
+        <div class="faq-a"><strong>네.</strong> 게임판이나 히어로 위에 있는 ‘아무 위기 토큰’ 1개를 제거할 수 있습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-green">Q19 · 장소</span> STARK 연구소 효과로 스토리라인에 뒷면으로 놓인 카드를 교환할 수 있나요?</div>
+        <div class="faq-a"><strong>아닙니다.</strong> 앞면으로 놓인 카드만 교환할 수 있습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">Q20 · 1인</span> S.H.I.E.L.D. 1인 모드에서 빌런 체력은 몇 인 기준으로 맞추나요?</div>
+        <div class="faq-a">히어로 <strong>3명 플레이 시의 체력</strong>을 사용합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">Q21 · 1인</span> 1인 모드에서 획득한 행동 토큰은 그 히어로의 차례에만 써야 하나요?</div>
+        <div class="faq-a"><strong>아닙니다.</strong> 행동 토큰은 플레이어 소유로 간주하므로 <strong>아무 히어로의 차례</strong>에나 사용할 수 있습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">Q22 · 1인</span> 1인 모드에서 같은 장소의 히어로 3명이 모두 피해 1을 받으면 카드를 몇 장 버리나요?</div>
+        <div class="faq-a">총 <strong>피해 3</strong>을 입습니다. 히어로 구분 없이 손에서 3장을 골라 통합 덱 맨 밑에 넣습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">Q23 · 1인</span> 1인 모드에서 “손에 3장이 될 때까지 뽑기”(Avengers 저택, Iron Man 전력 충전)는 다르게 적용되나요?</div>
+        <div class="faq-a"><strong>아닙니다.</strong> 쓰여진 그대로 손에 3장이 될 때까지 뽑으며, 이미 3장 이상이라면 효과가 없습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">Q24 · 1인</span> 1인 모드에서 세 번째 임무를 완료하면 카드를 몇 장 뽑나요?</div>
+        <div class="faq-a">히어로가 3명이므로 <strong>3장</strong>을 뽑습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">Q25 · 1인</span> 1인 모드 STARK 연구소에서 현재 히어로의 카드가 손에 없다면 어떻게 교환하나요?</div>
+        <div class="faq-a">손 카드는 플레이어 소유이므로, 스토리라인에 놓인 <strong>현재 히어로의 카드</strong>를 손에 있는 <strong>아무 카드</strong>와 교환할 수 있습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">Q26 · 1인</span> 1인 모드에서 “자신의 다음 차례까지 무적” 효과는 어떻게 적용되나요?</div>
+        <div class="faq-a">그 히어로가 다음 자기 카드를 낼 때까지 무적 토큰을 유지합니다. 단, 다른 히어로가 피해를 입을 때 버리는 카드로 무적인 히어로의 카드를 버려도 됩니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">Q27 · 히어로</span> HULK ‘HULK 스매쉬!’의 “이 장소의 다른 모두에게 피해 1”의 정확한 범위는?</div>
+        <div class="faq-a">HULK를 제외한 해당 장소의 <strong>모든 히어로, 모든 갱단, 모든 부하, 모든 빌런(2번째 임무 완료 시)</strong>에게 피해 1을 입힙니다. 이때 <strong>시민은 구조되는 것이 아니라 버려집니다</strong>.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">Q28 · 빌런</span> TASKMASTER — 한 장소에 시민 1명과 갱단 1명을 둘 다 못 놓으면 위기 토큰을 2개 놓나요?</div>
+        <div class="faq-a"><strong>아닙니다.</strong> “1개 이상을 놓을 수 없는 경우”이므로 과포화가 일어난 <strong>장소마다 위기 토큰 1개</strong>만 놓습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">Q29 · 빌런</span> RED SKULL — MADAME HYDRA / CROSSBONES의 위기 토큰 방어는 전원이 받아야 하나요?</div>
+        <div class="faq-a"><strong>아닙니다.</strong> 장소와 무관하게 <strong>히어로 1명만</strong> 위기 토큰(1~2개)을 받으면 그 장소의 <strong>모든 히어로</strong>가 피해를 모면합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">Q30 · 빌런</span> RED SKULL — ‘HYDRA 만세!’ 카드는 히어로 또는 시민만 있는 장소에서도 발동하나요?</div>
+        <div class="faq-a"><strong>아닙니다.</strong> 히어로와 시민이 <strong>함께 있는 장소들에서만</strong> 발동합니다. 해당 장소의 히어로는 피해 1을 입고 시민은 버려지며, 버려진 시민 수만큼 공포 트랙이 전진합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">Q31 · 빌런</span> RED SKULL — 빌런 ‘쾅!’ 시 영웅이 피해를 입어야만 공포 트랙이 2칸 전진하나요?</div>
+        <div class="faq-a"><strong>아닙니다.</strong> 그 장소에 히어로가 없더라도 ‘쾅!’은 적용되며 공포 트랙은 <strong>2칸 전진</strong>합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">Q32 · 확장</span> Enter the Spider-Verse — KRAVEN ‘쾅!’에서 다른 적합 장소가 없고 현재 장소에만 히어로가 있다면?</div>
+        <div class="faq-a">이동하지 않아도 피해를 줍니다(한 바퀴를 돌아 원래 장소로 온 것으로 간주해 현재 장소 히어로들에게 피해 1).</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">Q33 · 확장</span> Enter the Spider-Verse — GREEN GOBLIN ‘쾅!’으로 새로 배치된 위협 카드의 ‘쾅!’도 바로 발동하나요?</div>
+        <div class="faq-a"><strong>아닙니다.</strong> ‘쾅!’ 발동은 그 시점에 이미 공개되어 있던 카드들로 한정되므로, 새로 배치된 위협 카드의 ‘쾅!’은 이번에는 적용하지 않습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">Q34 · BGG/CMON 공식</span> Helicarrier·Golden City 같은 차례 종료 이동 효과로 “차례 종료 시 피해” 위협 장소로 이동하면 피해를 입나요?</div>
+        <div class="faq-a"><strong>입지 않습니다.</strong> 차례 종료 장소 효과 해결로 도착한 시점은 이미 “차례 종료 시” 트리거 타이밍을 지난 뒤이므로 해당 위협 피해를 받지 않습니다. <em>(출처: CMON/BGG 공식 룰 확인)</em></div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- TAB 5: 하우스 룰 & 메모 (#tab-notes) ★필수              -->
+    <!-- ===================================================== -->
+    <section id="tab-notes" class="tab-content" style="display: none;">
+      <h2 class="section-header navy">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p>이 브라우저의 <code>localStorage</code>에 마블 유나이티드 전용 메모(추천 히어로 조합, 빌런 공략, 확장 믹스 세팅 등)를 저장하고 JSON으로 백업/복원할 수 있습니다.</p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: Ronan 상대 추천 히어로 조합)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 입력하세요..."></textarea>
+        <div class="note-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <div style="display:flex; gap:6px;">
+            <button type="button" id="btnExportNotes" class="btn-secondary">JSON 백업</button>
+            <button type="button" id="btnImportNotes" class="btn-secondary">JSON 복원</button>
+            <input type="file" id="importFileInput" accept=".json" style="display:none;">
+          </div>
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    AutoManual 표준 보드게임 참조표 v1.0 · 마블 유나이티드 (Marvel United) · 본판 규칙서 + 4대 확장 규칙서 + 보드엠팩토리 공식 FAQ 2.1 기준
+  </footer>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function () {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function (node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (
+                parent.classList.contains('top-nav-bar') ||
+                parent.classList.contains('tab-bar') ||
+                parent.tagName === 'SCRIPT' ||
+                parent.tagName === 'STYLE'
+              ) {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (
+          e.key === '/' &&
+          document.activeElement !== searchInput &&
+          document.activeElement.tagName !== 'INPUT' &&
+          document.activeElement.tagName !== 'TEXTAREA'
+        ) {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'marvel_united_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `marvel_united_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

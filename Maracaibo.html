@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>마라카이보 (Maracaibo) – 통합 웹 매뉴얼 &amp; 캠페인·솔로·FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #eef5f7;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #b6d0d8;
+      box-shadow: 0 4px 16px rgba(12, 59, 74, 0.1);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #fef08a;
+      border-color: #0c3b4a;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0c3b4a;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #072630;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #135368;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-maracaibo {
+      background: #ecfeff;
+      color: #0c3b4a;
+      border: 1px solid #67e8f9;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #0e7490;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(14, 116, 144, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #0c3b4a;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #ecfeff;
+      border-color: #0e7490;
+      color: #0c3b4a;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #b91c1c;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #b6d0d8;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f0f9ff;
+      color: #0c3b4a;
+      border-color: #0e7490;
+    }
+    .tab-btn.active {
+      background: #0c3b4a;
+      color: #fef08a;
+      border-color: #0c3b4a;
+      box-shadow: 0 2px 8px rgba(12, 59, 74, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #b45309;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(12, 59, 74, 0.08);
+      border: 1px solid #d5e4e9;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #0c3b4a;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #0c3b4a;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.teal    { background: #ecfeff; color: #0c3b4a; border-color: #67e8f9; }
+    .pill.amber   { background: #fffbeb; color: #92400e; border-color: #fcd34d; }
+    .pill.crimson { background: #fff1f2; color: #9f1239; border-color: #fda4af; }
+    .pill.emerald { background: #ecfdf5; color: #065f46; border-color: #6ee7b7; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f5fafb;
+      border: 1px solid #cde2e8;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #0c3b4a;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #b6d0d8;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1e293b;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #ecfeff;
+      border-color: #0e7490;
+      color: #0c3b4a;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0c3b4a;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #0e7490;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.amber {
+      color: #78350f;
+      border-bottom-color: #b45309;
+    }
+    h2.section-header.crimson {
+      color: #881337;
+      border-bottom-color: #be123c;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0c3b4a;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #0c3b4a 0%, #155e75 58%, #92400e 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 110px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #f8fafc; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #d5e4e9;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #0c3b4a;
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .rule-table.light-head th {
+      background: #e6f4f7;
+      color: #0c3b4a;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fbfc;
+    }
+    .row-green td  { background: #ecfdf5 !important; }
+    .row-amber td  { background: #fffbeb !important; }
+    .row-red td    { background: #fff1f2 !important; }
+    .row-blue td   { background: #eff6ff !important; }
+    .row-teal td   { background: #ecfeff !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #ecfeff;
+      border: 1px solid #a5f3fc;
+      border-left: 4px solid #0e7490;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #0c3b4a;
+    }
+    .warn-box {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-left: 4px solid #be123c;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #881337;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #b45309;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-green { color: #065f46; font-weight: 800; }
+    .c-amber { color: #92400e; font-weight: 800; }
+    .c-red   { color: #9f1239; font-weight: 800; }
+    .c-blue  { color: #1d4ed8; font-weight: 800; }
+    .c-teal  { color: #0c3b4a; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-green { background: #dcfce7; color: #065f46; border: 1px solid #6ee7b7; }
+    .bt-amber { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-red   { background: #ffe4e6; color: #9f1239; border: 1px solid #fda4af; }
+    .bt-blue  { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .bt-teal  { background: #cffafe; color: #0c3b4a; border: 1px solid #67e8f9; }
+    .bt-brown { background: #f3e8d2; color: #713f12; border: 1px solid #d6b98c; }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fbfc;
+      border: 1px solid #cde2e8;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0c3b4a;
+      border-bottom: 1px solid #d5e4e9;
+      padding-bottom: 5px;
+    }
+
+    /* 국가/기능 카드 (어두운 헤더 고대비 명시) */
+    .nation-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0 16px 0;
+    }
+    .nation-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .nation-header {
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .nation-header.france  { background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%); }
+    .nation-header.spain   { background: linear-gradient(135deg, #881337 0%, #be123c 100%); }
+    .nation-header.england { background: linear-gradient(135deg, #334155 0%, #475569 100%); }
+    .nation-header .nation-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .nation-header .nation-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+    }
+    .nation-body {
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+
+    /* 배너 (어두운 배경 고대비 명시) */
+    .exp-banner {
+      background: linear-gradient(135deg, #0c3b4a 0%, #155e75 55%, #92400e 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner.solo {
+      background: linear-gradient(135deg, #1e293b 0%, #0c3b4a 55%, #065f46 100%);
+    }
+    .exp-banner.faq {
+      background: linear-gradient(135deg, #7f1d1d 0%, #9f1239 55%, #78350f 100%);
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f8fafc;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #f5fafb;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #0c3b4a;
+      border-bottom: 1px solid #d5e4e9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #713f12;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #0c3b4a;
+      color: #ffffff;
+      outline: 2px solid #0e7490;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f5fafb;
+      border: 1px solid #cde2e8;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #0e7490;
+      box-shadow: 0 0 0 2px rgba(14, 116, 144, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #0c3b4a;
+      color: #ffffff;
+      border: 1px solid #072630;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #155e75; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #ecfeff; border-color: #0e7490; color: #0c3b4a; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0c3b4a;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #0c3b4a; }
+    .btn-delete-note {
+      border: 1px solid #fecdd3;
+      background: #fff1f2;
+      color: #9f1239;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #ffe4e6; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .nation-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .exp-banner, .nation-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .badge-type, .pill,
+      .row-green td, .row-amber td, .row-red td, .row-blue td, .row-teal td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Maracaibo_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-maracaibo">⛵ Maracaibo</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="항해·전투·함선·레거시·진·FAQ 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-campaign">
+      <span>🗺️ 캠페인 &amp; 레거시</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-solo">
+      <span>🤖 1인 솔로 (진)</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 에라타 &amp; FAQ</span>
+      <span class="tab-count">12</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">
+        <span>⛵ 마라카이보 (Maracaibo)</span>
+      </h1>
+      <p class="game-hero-subtitle">
+        17세기 카리브해 패권 다툼 속 항해자·모험가의 대서사 — 항해 론델·카드 엔진·전투·탐험·함선 향상·캠페인 레거시·솔로 오토마('진') &amp; 공식 FAQ 통합 참조표
+      </p>
+      <div class="meta-pills">
+        <span class="pill teal">👥 1~4인 (솔로 '진' 포함)</span>
+        <span class="pill amber">⏱️ 30~120분 · 총 4라운드</span>
+        <span class="pill emerald">🧭 론델 이동 · 핸드 관리 · 태블로 · 캠페인</span>
+        <span class="pill crimson">✍️ Alexander Pfister</span>
+        <span class="pill">📘 한국어판 KEd1 (보드엠 팩토리)</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (클릭 시 해당 탭 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-setup" class="chip-link">1. 세팅 &amp; 2인 규칙</a>
+        <a href="#sec-turn" class="chip-link">2. 차례 흐름 (A·B·C)</a>
+        <a href="#sec-actions" class="chip-link">3. 주 행동 &amp; 전투·탐험</a>
+        <a href="#sec-ship" class="chip-link">4. 함선 향상 · 경력 · 고급 건물</a>
+        <a href="#sec-cards" class="chip-link">5. 카드 효과 · 시너지 · 수입</a>
+        <a href="#sec-scoring" class="chip-link">6. 중간 &amp; 최종 점수 계산</a>
+        <a href="#sec-campaign" class="chip-link">7. 캠페인 &amp; 이야기 카드</a>
+        <a href="#sec-legacy" class="chip-link">8. 레거시 타일(L1~L25) &amp; 퀘스트</a>
+        <a href="#sec-solo" class="chip-link">9. 1인 솔로 모드 ('진')</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 에라타 &amp; FAQ 12선</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+
+      <div class="flow-bar">
+        <div class="flow-node"><strong>단계 A) 항해</strong><span>화살표 따라 1~7칸 이동<br>(정지 표식 필수 멈춤)</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>단계 B) 주 행동</strong><span>도시/마을/퀘스트/부하/귀항 1개<br>+ 자유 행동(계획·경력) 무제한</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>단계 C) 카드 뽑기</strong><span>카드 수 제한(4→6)까지 보충<br>(공개 카드 1더블룬 / 덱 무료)</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>귀항 트리거</strong><span>1~3R: 21a → 중간 계산<br>4R: 22 → 최종 계산</span></div>
+      </div>
+
+      <!-- 1. 구성물 및 게임 준비 -->
+      <h2 id="sec-setup" class="section-header">1. 구성물 및 게임 준비 (16단계 &amp; 2인 변경점)</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🗺️ 게임 보드 세팅 (1~8단계)</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>게임 보드</strong> 배치, <strong>전투 토큰(25개)</strong> 섞어 2더미 뒷면 배치.</li>
+            <li><strong>퀘스트 타일(24개)</strong> 섞어 연한 배경 앞면으로 배치 → <strong>3개</strong>를 하단 <strong>탐험가 트랙</strong> 지정 칸에 앞면 배치.</li>
+            <li><strong>도시 타일(13개):</strong>
+              <br>• <strong>2인:</strong> 마라카이보를 <code>마라카이보 도시 타일</code>로 덮음. (3~4인은 상자 보관)
+              <br>• 인원수 맞는 타일 중 <strong>전투/특수 아이콘 그려진 2개 + 무작위 2개</strong> = 총 4개를 섞어 <code>4(푸에르토플라타) · 5(산토도밍고) · 13(포트 로얄) · 14(카르타헤나)</code>에 배치.</li>
+            <li><strong>프로젝트 카드(157장):</strong> A 카드(56장)와 B 카드(101장) 분리 후 각각 셔플 → 각 플레이어에게 <strong>A 카드 8장</strong> 분배 → <strong>B 카드 무작위 40장</strong> + 남은 A 카드를 함께 셔플(나머지 B는 상자 보관) → 맨 위 <strong>4장</strong>을 <strong>공용 카드 영역</strong>에 공개.</li>
+            <li><strong>공용 공급처:</strong> 더블룬(58개, 수량 무제한), 시너지 토큰(20개), 점수 토큰(100/200점, 4개) 배치.</li>
+            <li><strong>고급 건물(8장):</strong> 섞어 4장을 보드 상단 I~IV에 배치 — <code>I</code>만 앞면, <code>II~IV</code>는 뒷면 <em>(변형: 4장 모두 앞면 공개 가능)</em>.</li>
+            <li><strong>소유권 마커(39개, 국당 13개):</strong> 영향력 트랙 왼쪽에 색별 배치 — <strong>맨 왼쪽 칸 1개</strong>, 나머지 칸 <strong>2개씩</strong>.<br>
+              <em>(프랑스=파랑, 스페인=빨강, 영국=하양 · 가져올 때 항상 맨 왼쪽부터!)</em></li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>⚓ 개인 준비 &amp; 첫 선택 (9~16단계)</h4>
+          <ol start="9" style="margin:0; padding-left:18px;">
+            <li><strong>함선 보드</strong> 각 1장, 12개 향상 구역마다 <strong>디스크 2개씩(총 24개)</strong> 배치.</li>
+            <li><strong>색깔 목재 구성물 배치:</strong>
+              <br>• 점수 마커 → 점수 트랙 <code>0</code>
+              <br>• 함선 → <code>아바나</code> / 탐험가 → 탐험가 트랙 시작 칸
+              <br>• 영향력 마커 3개 → 각 국가 영향력 트랙 <code>0</code>
+              <br>• 전투 마커 → 함선 보드 전투 트랙 <code>1</code>
+              <br>• 수입 마커 → 더블룬 수입 <code>8</code> / 점수 수입 <code>0</code></li>
+            <li><strong>추가 개인 구성물:</strong> 피규어 <strong>2개</strong>(남은 3개는 경력 카드, 나머지 3개는 공용 공급처), 경력 카드 <strong>2장</strong>, 요약 카드 <strong>1장</strong>.</li>
+            <li><strong>시작 플레이어 &amp; 초기 자금:</strong> 가장 최근에 배를 탄 사람부터 시계 방향으로 <code>8 / 9 / 10 / 11 더블룬</code> 획득.</li>
+            <li><strong>모드 선택(14단계):</strong>
+              <br>• <strong>일반 게임:</strong> <code>75번</code> 이야기 카드 배치 후 지시대로 퀘스트 배치(15번 + 인원수별 18·19번). 숙련 시 <code>76·77번</code> 사용 가능.
+              <br>• <strong>캠페인:</strong> <code>01번</code> 이야기 카드 + 1번 이야기 타일(15번) + 퀘스트 배치(16번, 4인 시 19번 추가).</li>
+            <li><strong>시작 8장 처리(15단계):</strong> 손패 <strong>4장</strong> + 함선 계획 칸 <strong>1장</strong> + 버린 더미 <strong>3장</strong>.</li>
+            <li><strong>경력 카드 선택(16단계):</strong> 2장 중 <strong>1장 동시 선택</strong> 후 공용 공급처 피규어 <strong>3개</strong>를 경력 카드 각 임무 칸에 배치.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <strong>⚠️ 2인 게임 필수 초기 소유권 마커 배치 (8단계):</strong> 2인 게임(솔로 포함)에서는 세팅 직후 즉시 <strong>빨강(스페인) 1개를 6번 마을(산후안)</strong>, <strong>하양(영국) 1개를 7번 마을(세인트키츠)</strong>, <strong>파랑(프랑스) 1개를 8번 마을(마르티니크)</strong>에 배치합니다(각 국가 맨 왼쪽 칸의 마커 사용).
+      </div>
+
+      <!-- 2. 차례 흐름 -->
+      <h2 id="sec-turn" class="section-header">2. 차례 흐름: A) 항해 → B) 주 행동 &amp; 자유 행동 → C) 카드 뽑기</h2>
+      <p>게임은 총 <strong>4라운드</strong>로 진행됩니다. 어느 한 플레이어가 <strong>21a(1~3R)</strong> 또는 <strong>22(4R)</strong> 귀항 칸에 도착해 차례를 마치면 즉시 라운드가 종료되어 중간/최종 점수 계산을 진행합니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:125px;">단계</th><th>핵심 규칙 및 제한 사항</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-teal">
+            <td><strong>단계 A)<br>항해 (1~7칸)</strong></td>
+            <td>
+              • <strong>이동력 7</strong> 내에서 화살표 방향으로 <strong>최소 1칸 ~ 최대 7칸</strong> 이동(남은 이동력 소멸, 역주행 불가).<br>
+              • <strong>지역 구분:</strong> 하얀 원 옆에 행동 양피지가 있으면 <strong>도시</strong>, 없으면 <strong>마을</strong>. 같은 지역에 여러 함선 공존 가능.<br>
+              • <strong>필수 정지(손바닥 표식):</strong> 정지 표식이 있는 지역(귀항 칸 20·21a·21b·22 등)은 <strong>절대 건너뛸 수 없으며</strong> 도달 즉시 이동 종료.
+            </td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>단계 B)<br>주 행동 1개<br>+ 자유 행동</strong></td>
+            <td>
+              • 함선 위치에 따라 가능한 주 행동 중 <strong>단 1개만</strong> 수행(생략 가능):<br>
+              &nbsp;&nbsp;① <strong>도시 행동</strong>(도시일 때: 배달 최대 1개 → 명시 행동) ② <strong>마을 행동</strong>(마을일 때: 이동력 <code>1~3</code>→1회 / <code>4~6</code>→2회 / <code>7</code>→3회)<br>
+              &nbsp;&nbsp;③ <strong>퀘스트 달성</strong>(퀘스트/이야기 타일이 있을 때) ④ <strong>부하 행동</strong>(내 부하가 있을 때 1명 선택) ⑤ <strong>귀항 칸 행동</strong>(20·21a·21b·22)<br>
+              • <strong>자유 행동 (주 행동 전·중·후 횟수 무제한):</strong><br>
+              &nbsp;&nbsp;① 손패 카드 1장을 함선 <strong>계획 영역(최대 3칸)</strong>에 추가 — 손패 제한 미포함, 추후 <strong>구매만 가능</strong>(상품·제품·버리기 불가).<br>
+              &nbsp;&nbsp;② 조건을 충족한 <strong>경력 임무 1개 완수</strong>.
+            </td>
+          </tr>
+          <tr class="row-blue">
+            <td><strong>단계 C)<br>카드 뽑기</strong></td>
+            <td>
+              • <strong>카드 수 제한</strong>(시작 <code>4장</code>, 함선 향상 시 <code>6장</code>)까지 보충. 덱이 떨어지면 버린 더미를 섞어 새 덱 구성.<br>
+              • 뒷면 덱 뽑기=<strong>무료</strong> / 공용 카드 영역 공개 카드 가져오기=<strong>장당 1 더블룬</strong>(해당 함선 향상 시 <strong>무료</strong>).<br>
+              • 뽑기가 끝난 뒤 공용 카드 영역이 <strong>4장</strong>이 되도록 보충하고 차례 종료.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 3. 주 행동 상세 -->
+      <h2 id="sec-actions" class="section-header">3. 주 행동 상세: 도시 · 전투 · 탐험 · 마을 · 퀘스트 · 부하 · 귀항</h2>
+
+      <h3>🏙️ 도시 행동 (2단계 구조)</h3>
+      <p>도시 행동은 <strong>① 시장에 상품 배달(선택, 최대 1개) → ② 도시에 명시된 행동 수행(선택)</strong>으로 구성됩니다. 둘 중 하나만 해도 되지만 둘 다 할 경우 <strong>반드시 배달 먼저</strong> 수행합니다. 시장 빈 칸에 일치하는 상품 카드를 손에서 버리고 <strong>함선 보드 디스크 1개</strong>를 해당 시장 칸에 놓습니다.</p>
+
+      <table class="rule-table light-head">
+        <thead>
+          <tr><th style="width:170px;">도시 행동 유형</th><th>세부 효과</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>전투</strong></td><td>전투 토큰 1개 공개 → 동맹 국가 선택 → 전투 행동 수행 (아래 상세 참고)</td></tr>
+          <tr><td><strong>탐험 X</strong></td><td>탐험가 트랙에서 탐험가를 1~X칸 전진 → 도착 칸 보상 획득 (아래 상세 참고)</td></tr>
+          <tr><td><strong>영향력 1 + 마을 행동 1</strong></td><td>원하는 국가 영향력 1 획득 후 마을 행동 1회</td></tr>
+          <tr><td><strong>전투 점수 1 + 디스크 제거</strong></td><td>전투 점수 1 획득 후 함선 보드에서 원하는 디스크 1개 게임에서 제거</td></tr>
+          <tr><td><strong>전투 점수 3</strong></td><td>전투 점수 3 획득 (트랙 상한 8 초과분 소멸)</td></tr>
+          <tr><td><strong>2 더블룬 + 마을 행동 1</strong></td><td>공용 공급처에서 2 더블룬 획득 후 마을 행동 1회</td></tr>
+          <tr><td><strong>전투 점수 1 + 영향력 1</strong></td><td>전투 점수 1 및 원하는 국가 영향력 1 획득</td></tr>
+          <tr><td><strong>나침반당 마을 행동</strong></td><td><strong>이번 차례 시작 시</strong> 보유한 나침반 표식(함선 보드+구매 카드) 1개당 마을 행동 1회</td></tr>
+          <tr><td><strong>전투 토큰당 1점</strong></td><td>함선 보드에 놓인 전투 토큰마다 1점 획득</td></tr>
+          <tr><td><strong>전부 버리고 4 더블룬</strong></td><td>손패 카드를 모두 버릴 수 있음(최소 1장 이상 버릴 경우 4 더블룬 획득)</td></tr>
+          <tr><td><strong>4 더블룬 / 부하당 2점</strong></td><td>4 더블룬 획득 <strong>또는</strong> 카리브해에 배치된 내 부하마다 2점 획득</td></tr>
+          <tr><td><strong>전투 점수 2 → 영향력 1 + 6더블룬</strong></td><td>전투 점수 2를 지불하면 원하는 국가 영향력 1 및 6 더블룬 획득</td></tr>
+        </tbody>
+      </table>
+
+      <h3>⚔️ 전투 행동 &amp; 3대 강대국 영향력</h3>
+      <div class="nation-grid">
+        <div class="nation-card">
+          <div class="nation-header france">
+            <h4 class="nation-title">🇫🇷 프랑스</h4>
+            <span class="nation-badge">파란색 · 13개</span>
+          </div>
+          <div class="nation-body">2인 시작 시 <strong>8번(마르티니크)</strong> 배치. 솔로 동률 최우선 국가.</div>
+        </div>
+        <div class="nation-card">
+          <div class="nation-header spain">
+            <h4 class="nation-title">🇪🇸 스페인</h4>
+            <span class="nation-badge">빨간색 · 13개</span>
+          </div>
+          <div class="nation-body">2인 시작 시 <strong>6번(산후안)</strong> 배치. 솔로 동률 2순위 국가.</div>
+        </div>
+        <div class="nation-card">
+          <div class="nation-header england">
+            <h4 class="nation-title">🇬🇧 영국</h4>
+            <span class="nation-badge">하얀색 · 13개</span>
+          </div>
+          <div class="nation-body">2인 시작 시 <strong>7번(세인트키츠)</strong> 배치. 솔로 동률 3순위 국가.</div>
+        </div>
+      </div>
+
+      <ul>
+        <li><strong>전투 절차:</strong> 두 더미 중 전투 토큰 1개 공개(두 더미 모두 소진 시 3국 전투력 모두 <code>3</code> 고정) → <strong>전투 동맹 국가 1곳</strong> 선택 → 토큰의 즉시 비용 지불 또는 보상 획득(더블룬/영향력 1/점수/공급처 피규어 1개—바로 사용 가능).</li>
+        <li><strong>전투 수정치(토큰 상단):</strong> 보드(도시·마을·레거시 타일)에 소유권 마커가 <strong>가장 많은 국가</strong>와 동맹 시 전투력 <code>-2</code> / <strong>가장 적은 국가</strong>와 동맹 시 <code>+3</code> (<strong>동률이면 미적용</strong>).</li>
+        <li><strong>전투력 보충:</strong> 함선 보드 <strong>전투 점수(상한 8)</strong> 또는 개인 <strong>피규어(공용 공급처 반납)</strong>를 원하는 만큼 지불해 <strong>개당 전투력 +1</strong>. <em>(반대로 남은 전투력을 전투 점수/피규어로 환전 불가!)</em></li>
+        <li><strong>전투 행동 규칙:</strong> 모든 행동은 선택한 동맹 국가에만 적용, <strong>각 전투 행동은 차례당 1회씩만</strong> 가능, 전투력이 0 미만이 되는 행동 불가. 종료 후 전투 토큰을 함선 보드에 뒤집어 보관(남은 전투력 소멸).</li>
+      </ul>
+
+      <table class="rule-table light-head">
+        <thead>
+          <tr><th style="width:155px;">전투 행동</th><th style="width:105px;">필요 전투력</th><th>효과 및 제한</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>영향력 획득 (기본)</strong></td><td><code>2</code> 또는 <code>5</code></td><td>동맹 국가 영향력 <code>+1</code> (전투력 2) 또는 <code>+2</code> (전투력 5). 둘 중 택1.</td></tr>
+          <tr><td><strong>정복 / 추방 (기본)</strong></td><td><code>4</code> 또는 <code>6</code></td><td>보드의 깃발 1곳 선택: 빈 깃발 <strong>정복(4)</strong> / 타국 마커 제거 <strong>추방(6)</strong>(자국 마커 추방 불가) → 동맹 국가 공급처 맨 왼쪽 마커 배치 + <strong>깃발 보상 즉시 획득</strong> + 동맹 국가 <strong>영향력 +1</strong>.</td></tr>
+          <tr class="row-amber"><td><strong>마을 정복/추방 (함선)</strong></td><td><code>2</code> 또는 <code>5</code></td><td>함선 향상 해금 시: 마을 선택(도시 불가) → 빈 마을(2) / 타국 추방(5) → 마커 배치 + 영향력 +1 + 그 마을 내 <strong>자신 부하당 3더블룬, 타인 부하당 1더블룬</strong>.</td></tr>
+          <tr class="row-blue"><td><strong>카드 추가 전투 행동</strong></td><td><code>1</code> 또는 <code>2</code></td><td>카드 효과로 해금: <code>전투력 2 → 영향력 1 + X점</code> / <code>전투력 1 → 3더블룬(+시너지 시 2점)</code>.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>👑 영향력 트랙 최대치 초과 보너스:</strong> 영향력 마커가 트랙 맨 오른쪽 칸에 도달한 뒤 추가로 영향력을 올려야 하면, 마커는 그대로 두고 <strong>초과 1칸마다 즉시 2점</strong>을 획득합니다.
+      </div>
+
+      <h3>🧭 탐험 · 🏘️ 마을 행동 · 📜 퀘스트 · 🧑‍✈️ 부하 행동 · ⚓ 귀항</h3>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🧭 탐험 (탐험가 트랙)</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li>최소 1칸 ~ 최대 X칸 전진(후진 불가, 갈림길 선택 가능).</li>
+            <li><strong>다른 탐험가 칸 &amp; 이미 달성된 빈 퀘스트 칸</strong>은 이동력 소모 없이 <strong>건너뜀</strong>.</li>
+            <li><strong>도착 칸 보상만</strong> 획득(지나온 칸 보상 없음). 퀘스트 칸 도착 시 즉시 비용 지불해 달성 가능(미보충).</li>
+            <li><strong>경계선 통과 즉시 보상:</strong><br>
+              • <span class="c-red">빨간 선:</span> 원하는 <strong>한 국가 영향력 +3</strong>(분할 불가)<br>
+              • <span class="c-blue">파란 선</span> / <span class="c-green">초록 선:</span> 최초 <strong>4점</strong>, 이후 <strong>2점</strong></li>
+            <li><strong>마지막 칸(복수 수용):</strong> 선착순 <code>10 / 8 / 6 / 4점</code> + 즉시 <strong>마을 행동 1회</strong>. 이후 탐험 이동 무시.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🏘️ 마을 행동 &amp; ⚓ 귀항 칸</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>기본 횟수:</strong> 이동력 <code>1~3</code>→1회 / <code>4~6</code>→2회 / <code>7</code>→3회 <em>(함선 향상 시 2~4→2회, 5+→3회)</em>. 동일 행동 반복 가능.</li>
+            <li><strong>기본 선택지 3종:</strong><br>
+              ① 손패/계획 영역 <strong>카드 1장 구매</strong> (또는 <strong>고급 건물 투자</strong>)<br>
+              ② <strong>1 더블룬</strong> 획득<br>
+              ③ 손패 카드 <strong>모두 버림</strong>(최소 1장) → <strong>2 더블룬</strong> (즉시 드로우 없음)</li>
+            <li><strong>귀항 칸 (건너뛰기·배달 불가):</strong><br>
+              • <code>20번</code>: 전투 행동 1회 <strong>또는</strong> 탐험가 2칸 전진<br>
+              • <code>21a/21b번</code>: <strong>3점</strong> (1~3R: 차례 종료 시 <strong>중간 계산</strong>)<br>
+              • <code>22번(4R만)</code>: <strong>5점</strong> (차례 종료 시 <strong>최종 계산</strong>)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>🧑‍✈️ 부하 행동 &amp; 미사용 부하 +2점 규칙 (매우 중요!):</strong><br>
+        카드로 지역에 배치한 피규어(부하)가 있는 지역에 멈추면 주 행동으로 부하 행동 1개를 수행할 수 있습니다. <strong>부하를 사용하지 않고 지나치면 미사용 부하 1명마다 즉시 2점</strong>을 받습니다:<br>
+        ① 부하 지역보다 <strong>낮은 번호 → 높은 번호</strong>로 건너뛸 때 &nbsp;|&nbsp; ② 부하 지역에 멈췄지만 <strong>다른 주 행동</strong>(도시·마을·퀘스트·다른 부하)을 할 때 &nbsp;|&nbsp; ③ 라운드 종료로 아바나 귀환 시 <strong>현재 함선보다 높은 번호 지역</strong>에 부하가 남아 있을 때.
+      </div>
+
+      <p><strong>📜 퀘스트 달성:</strong> 퀘스트 타일이 있는 지역에서 상단 비용(상품/제품 카드 버리기·더블룬·피규어 반납·전투 점수·이동력 4+ 등)을 지불하고 하단 보상(<strong>나침반 표식당 배수 보상</strong> 포함 — 시작 시 함선 보드에 기본 나침반 1개 보유)을 획득합니다. 달성 타일은 함선 퀘스트 트랙 왼쪽부터 뒤집어 배치하며, <strong>4번째 달성 시 즉시 +3점, 5번째부터 매번 +2점</strong>을 추가로 얻습니다.</p>
+
+      <!-- 4. 함선 향상, 경력 카드, 고급 건물 -->
+      <h2 id="sec-ship" class="section-header">4. 함선 향상 (12구역) · 경력 카드 · 고급 건물 (8종)</h2>
+
+      <h3>⛵ 함선 보드 12개 향상 구역 (디스크 2개 모두 제거 시 해금)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:80px;">유형</th><th style="width:165px;">해금 조건</th><th>해금 효과</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-red"><td><span class="badge-type bt-red">지속</span></td><td>기본 해금 가능</td><td><strong>마을 행동 이동력 완화:</strong> 주 행동으로 마을 행동 시 이동력 <code>2~4</code>→2회, <code>5+</code>→3회 (타 효과/부하 행동 제외)</td></tr>
+          <tr class="row-red"><td><span class="badge-type bt-red">지속</span></td><td>기본 해금 가능</td><td><strong>카드 수 제한 증가:</strong> 손패 상한 <code>4장 → 6장</code></td></tr>
+          <tr class="row-red"><td><span class="badge-type bt-red">즉시+지속</span></td><td>기본 해금 가능</td><td>즉시 <strong>3점</strong> 획득 + 공용 카드 영역 공개 카드를 <strong>비용 없이(0 더블룬)</strong> 획득</td></tr>
+          <tr><td><span class="badge-type bt-brown">즉시</span></td><td>기본 해금 가능</td><td>즉시 <strong>5 더블룬</strong> 획득</td></tr>
+          <tr><td><span class="badge-type bt-brown">즉시</span></td><td>기본 해금 가능</td><td>즉시 <strong>3점</strong> 획득</td></tr>
+          <tr><td><span class="badge-type bt-brown">즉시</span></td><td><strong>"3점" 구역 해금 후</strong></td><td>즉시 <strong>6점</strong> 획득</td></tr>
+          <tr class="row-red"><td><span class="badge-type bt-red">지속</span></td><td>기본 해금 가능</td><td><strong>새 전투 행동 (마을 정복/추방):</strong> 빈 마을 <code>전투력 2</code> / 타국 추방 <code>전투력 5</code> → 마커 배치 + 영향력 1 + 내 부하당 3더블룬 + 타인 부하당 1더블룬</td></tr>
+          <tr class="row-red"><td><span class="badge-type bt-red">지속</span></td><td>기본 해금 가능</td><td><strong>새 마을 행동 ①:</strong> 전투 점수 <code>1</code> + <code>1 더블룬</code> 획득</td></tr>
+          <tr class="row-red"><td><span class="badge-type bt-red">지속</span></td><td><strong>마을 행동 ① 해금 후</strong></td><td><strong>새 마을 행동 ②:</strong> 손에서 <strong>동일 상품 3개</strong>(제품 불가) 버림 → <code>2 더블룬</code> + <code>2점</code></td></tr>
+          <tr class="row-amber"><td><span class="badge-type bt-red">지속</span></td><td><strong>4개 구역 완료 후</strong></td><td><strong>새 마을 행동 ③:</strong> 함선이 있는 <strong>빈 마을</strong>에 원하는 국가 소유권 마커 배치 → 그 국가 영향력 <code>1</code> + <code>1 더블룬</code></td></tr>
+          <tr class="row-amber"><td><span class="badge-type bt-brown">즉시</span></td><td><strong>4개 구역 완료 후</strong></td><td><strong>3택1 보상:</strong> ① 탐험가 3칸까지 이동(보상 획득) / ② <code>4 더블룬 + 4점</code> / ③ 영향력 마커 1개를 <strong>다음 귀족 계급(빨간 칸)</strong>까지 이동</td></tr>
+          <tr class="row-amber"><td><span class="badge-type bt-brown">즉시</span></td><td><strong>6개 구역 완료 후</strong></td><td>즉시 <strong>10점</strong> 획득</td></tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🎖️ 경력 카드 (3개 임무 · 자유 행동)</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li>순서 무관하게 3개 임무 완수 가능(각 임무 1회 제한).</li>
+            <li><strong>위쪽(낮은 조건):</strong> 더블룬 + 임무 칸 <strong>피규어 1개</strong> 획득.</li>
+            <li><strong>아래쪽(높은 조건):</strong> 기다렸다가 달성 시 더블룬 + 피규어 + <strong>추가 승점</strong> 획득.</li>
+            <li><strong>3개 모두 완수(제독 승급):</strong> 즉시 <strong>2 더블룬 + 2점</strong>, 카드를 뒤집어 함선 윗부분에 끼워 돛대 연장.</li>
+            <li><strong>임무 조건 유형(22쪽):</strong> 전투 토큰 X개 / 퀘스트 타일 X개(이야기 포함) / 한 국가 영향력 X+ / 두 국가 각각 영향력 X+(합산 불가) / 함선 향상 X개 / 탐험가 경계선 통과 / 시너지 토큰 X개 / 보드 부하 X명.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🏛️ 고급 건물 (8종 중 4장 사용)</h4>
+          <p style="margin-bottom:6px;">라운드 시작(1장) 및 1·2·3R 종료 시 1장씩 공개. 카드 구매 대신 투자(명시 더블룬 + <strong>공급처 피규어 1개</strong> 배치, 동일 건물 중복 불가). <strong>첫 투자자 즉시 +2점</strong>, 해당 시너지 토큰 미보유 시 획득.</p>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>수도원:</strong> 탐험가 통과 경계선당 <code>4점</code></li>
+            <li><strong>궁전:</strong> 함선 퀘스트 타일(이야기 포함)당 <code>2점</code></li>
+            <li><strong>교회:</strong> 보드 위 내 부하당 <code>4점</code> <strong>(최대 16점)</strong></li>
+            <li><strong>요새:</strong> 공급처 남은 피규어 + 남은 전투 점수당 <code>2점</code></li>
+            <li><strong>대사원:</strong> 보유 시너지 토큰당 <code>3점</code></li>
+            <li><strong>군사기지:</strong> 함선 전투 토큰당 <code>2점</code></li>
+            <li><strong>학술원:</strong> 완료한 함선 향상당 <code>2점</code></li>
+            <li><strong>대성당:</strong> 최종 더블룬 수입 마커 점수의 <strong>2배 추가</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5. 카드 효과, 시너지, 수입 트랙 -->
+      <h2 id="sec-cards" class="section-header">5. 카드 효과 · 시너지 토큰 · 수입 트랙 · 구매 조건</h2>
+
+      <p>손패 카드는 ① <strong>상품</strong>(담배·옥수수·설탕, 사각 테두리) 배달/지불, ② <strong>제품</strong>(약초·지도·서적·망원경) 지불, ③ <strong>프로젝트 카드 구매</strong>(마을 행동·중간/최종 계산) 중 하나로 사용합니다. 같은 효과의 카드는 <strong>모두 중첩</strong>됩니다.</p>
+
+      <table class="rule-table light-head">
+        <thead>
+          <tr><th style="width:120px;">배경색 / 구분</th><th>역할 및 핵심 아이콘 요약</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td><span class="badge-type bt-green">초록색</span><br><strong>수입 효과</strong></td>
+            <td>구매 즉시 더블룬/점수 수입 트랙 전진. <strong>시너지 조건부 수입</strong>은 해당 시너지 토큰(5종, 각 1개 상한)을 보유해야 적용되며, <strong>나중에 시너지 토큰을 얻으면 즉시 소급 적용</strong>!</td>
+          </tr>
+          <tr class="row-red">
+            <td><span class="badge-type bt-red">빨간색</span><br><strong>지속 &amp; 추가 행동</strong></td>
+            <td>
+              • <strong>영구 제품:</strong> 버리지 않고 언제든 해당 제품 1개로 대체 &nbsp;|&nbsp; <strong>카드 할인:</strong> 카드/고급 건물 <code>-X 더블룬</code>(최소 0)<br>
+              • <strong>전투 전 전투 점수 +1</strong>(차례당 1회) &nbsp;|&nbsp; <strong>나침반 표식</strong>(퀘스트 보상 배수 증가) &nbsp;|&nbsp; <strong>탐험 +1칸</strong><br>
+              • <strong>탐험 추월 강탈:</strong> 타 플레이어 탐험가 건너뛸 때마다 1점 강탈(0점 대상 불가)<br>
+              • <strong>부하 지역 도착 보상:</strong> 누군가(자신 포함) 내 부하 지역에 멈추면 1점 또는 2더블룬(부하 수 무관)<br>
+              • <strong>언제든 피규어 1 → 전투 점수 2</strong> &nbsp;|&nbsp; <strong>특정 국가 동맹 시 전투 점수 +2</strong> &nbsp;|&nbsp; <strong>추방 시 +3점</strong><br>
+              • <strong>새 마을 행동:</strong> <em>[마지막 마을 행동]</em> 지도 2 → 2점+탐험 2 / 지도 2 → 3더블룬+탐험 2 / 서적 2 → X더블룬+X점 &nbsp;|&nbsp; 동일 상품 2개 → 4더블룬<br>
+              • <strong>새 전투 행동:</strong> 전투력 2 → 영향력 1+X점 / 전투력 1 → 3더블룬(+시너지 시 2점)
+            </td>
+          </tr>
+          <tr class="row-blue">
+            <td><span class="badge-type bt-blue">파란색</span><br><strong>부하 행동</strong></td>
+            <td>구매 시 공급처 피규어 1개를 명시 번호 지역에 배치(함선 위치 무관, 피규어 없으면 구매 불가). 다음 차례부터 그 지역에 멈춰 순서대로 실행(3점+5더블룬, 피규어+디스크 제거+마을, 영향력+마을 2, 전투 점수/3점 + <strong>1~3칸 추가 항해 후 추가 주 행동</strong>, 동일 상품 3개 교환, 전투 점수 2 지불[피규어 불가] → 더블룬+마을 등).</td>
+          </tr>
+          <tr class="row-amber">
+            <td><span class="badge-type bt-brown">갈색</span><br><strong>즉각적인 효과</strong></td>
+            <td>구매 즉시 1회 발동: 국가 영향력 +2 / 시너지 토큰 획득 / 빈 마을에 마커 배치(보상 없음) / 디스크 1 제거 / 원하는 영향력 +1 / 퀘스트 타일 1장 카드에 놓기(마지막 마을 행동으로 1회 달성) / 전투 토큰·부하·퀘스트·나침반·시너지·영향력 3+ 국가 비례 득점 / 피규어 2 획득 / 빈 마을 마커+다음 귀족 계급 / 피규어 영구 배치당 더블룬 수입 +2 / 전투 점수 X.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>📈 수입 트랙 상한 초과 규칙 (14~15쪽):</strong><br>
+        • <strong>더블룬 수입 마커(상한 34):</strong> 34칸 도달 후 추가 더블룬 수입은 모두 <strong>점수 수입</strong>으로 전환됩니다.<br>
+        • <strong>점수 수입 마커(상한 20):</strong> 20칸에 도달하면 즉시 <strong>남은 점수 계산 횟수(중간+최종) × 20점</strong>을 획득한 뒤 마커를 <code>0</code>칸으로 되돌리고 초과분만큼 전진합니다. (예: 3R 중 22칸 → 즉시 2회×20=40점 획득 후 2칸 배치)
+      </div>
+
+      <!-- 6. 중간 & 최종 점수 계산 -->
+      <h2 id="sec-scoring" class="section-header">6. 중간 점수 계산 (1~3R) &amp; 최종 점수 계산 (4R)</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🔄 중간 점수 계산 (1~3라운드 · 21a 도달)</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>트리거 플레이어부터 시계 방향:</strong><br>
+              ① 손/계획 영역 <strong>프로젝트 카드 1장 구매</strong>(단계 C처럼 다시 뽑기) 또는 <strong>고급 건물 투자</strong> &nbsp;<em>또는</em>&nbsp; ② <strong>2점 획득</strong>.</li>
+            <li><strong>수입 획득:</strong> 더블룬 수입 + 점수 수입 획득. <em>(더블룬 트랙에 적힌 승점은 최종 계산 전용!)</em></li>
+            <li><strong>배달 디스크 제거:</strong> 모든 도시 시장의 배달 완료 디스크를 <strong>게임에서 제거</strong>.</li>
+            <li><strong>공용 카드 교체:</strong> 4장 모두 버리고 새로 4장 공개(좌→우).</li>
+            <li><strong>다음 고급 건물 공개</strong> (II → III → IV).</li>
+            <li><strong>퀘스트 보충 / 이야기 확인:</strong> 일반(75~77)은 인원별 새 퀘스트 배치 / 캠페인은 이야기 카드 조건 확인 및 뒷면 낭독.</li>
+            <li><strong>아바나 귀환:</strong> 모든 함선을 아바나로 이동 <em>(현재 위치보다 높은 번호의 미사용 부하당 +2점 잊지 마세요!)</em>. 다음 라운드 선플레이어는 <strong>트리거 플레이어의 왼쪽 사람</strong>.</li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>🏆 최종 점수 계산 (4라운드 · 22 도달)</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>마지막 구매/투자 또는 2점:</strong> 트리거부터 시계 방향 1회. <em>(이 단계 <strong>전·후</strong> 모두 자유 행동으로 경력 임무 완수 가능!)</em></li>
+            <li><strong>수입 트랙 점수:</strong> 점수 수입 트랙 점수 + <strong>더블룬 수입 트랙 위치의 승점</strong>(더블룬 미지급).</li>
+            <li><strong>카드 &amp; 고급 건물 점수:</strong> 내 카드 영역의 구매 카드 + 투자한 고급 건물 점수 <em>(손패·계획 영역 제외)</em>.</li>
+            <li><strong>국가별 최다 영향력:</strong> 각 국가 1위에게 <strong>3점</strong> (동률 전원 3점, 단 <strong>0칸 제외</strong>).</li>
+            <li><strong>국가별 귀족 계급 × 국가 가중치:</strong><br>
+              <code>국가 가중치 = 해당 국가 공급처 빈 칸 수 + 최다 보너스</code><br>
+              • <strong>최다 보너스(보드 위 소유권 마커 수):</strong> 1위 <code>+2</code>, 2위 <code>+1</code><br>
+              • 동률 처리: 1위 2국 → 둘 다 <code>+2</code>, 3위 <code>0</code> / 3국 동률 → 모두 <code>+2</code><br>
+              • <strong>귀족 계급:</strong> 영향력 트랙에서 마지막 도달한 <strong>빨간 칸 아래 숫자</strong>.</li>
+            <li><strong>승리:</strong> 최고 점수 승리 (동률 시 <strong>공동 승리</strong>).</li>
+          </ol>
+        </div>
+      </div>
+
+    </div><!-- /#tab-manual -->
+
+    <!-- ==================== TAB 2: 캠페인 & 레거시 ==================== -->
+    <div id="tab-campaign" class="tab-content" style="display:none;">
+      <div class="exp-banner">
+        <h2 class="exp-title">🗺️ 캠페인 모드 &amp; 레거시 타일(L1~L25) 완전 가이드</h2>
+        <p class="exp-sub">이야기 카드(77장) · 이야기 타일(4개) · 레거시 타일(23개) · 보관소(빨간 줄 지퍼백)를 통해 카리브해 지도와 규칙이 진화합니다.</p>
+      </div>
+
+      <h2 id="sec-campaign" class="section-header amber">7. 캠페인 진행 규칙 &amp; 이야기 카드 유형</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📖 캠페인 세팅 &amp; 이어하기</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>첫 게임:</strong> 일반 14단계 생략 → 이야기 타일 1~4 오름차순 적재(<code>1</code>이 위) → 레거시 타일 뒷면 대기 → <strong>01번 이야기 카드</strong> 배치(1번 이야기 타일→15번, 퀘스트→16번 / 4인은 19번 추가).</li>
+            <li><strong>이어하기(2번째 게임~):</strong> 보관소(지퍼백)에서 이전 이야기 카드·레거시 타일을 모두 꺼내 보드에 복원. 이전 게임에 추가된 <strong>C 카드(90~99번)</strong>는 5단계에서 <strong>A 카드와 함께</strong> 셔플.</li>
+            <li><strong>특정 장 시작:</strong> <code>80~89번</code> 카드 선택(예: 80번=2장, 81번=3장)해 지시대로 레거시 타일·C 카드 세팅.</li>
+            <li><strong>비캠페인 변형:</strong> <code>75번</code>(기본), <code>76·77번</code>(레거시 타일 활용 단판).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>📜 이야기 카드 해결 &amp; 보관소 규칙</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>이야기 타일 획득:</strong> 이야기 퀘스트 달성 시 타일을 함선 퀘스트 트랙에 추가(모든 규칙에서 <strong>일반 퀘스트 타일로 간주</strong>).</li>
+            <li><strong>라운드 종료 확인:</strong> 조건 충족 시 달성자(디스크 채우기 조건이면 라운드 종료자)가 뒷면 낭독(복수 충족 시 <strong>번호 오름차순</strong>). 선택지는 <strong>다수결</strong>(동률 시 낭독자 결정).</li>
+            <li><strong>낭독 후:</strong> 읽은 사람 함선 아래에 뒷면 끼움(돛대 장식). 새 이야기 카드 호출 시 즉시 적용(단, <strong>최종 계산 중 공개되면 지시 미적용 → 다음 게임 시작 시 적용</strong>).</li>
+            <li><strong>충돌 우선순위:</strong> 2장의 이야기 카드가 동일 레거시 타일 요구 시 <strong>더 높은 번호 우선</strong>(낮은 번호 제거).</li>
+            <li><strong>게임 종료 보관:</strong> 보드 위 레거시 타일(디스크는 상자 반환)과 이야기 카드를 보관소(지퍼백)에 보관. C 카드는 프로젝트 더미에 유지.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 id="sec-legacy" class="section-header amber">8. 레거시 타일(L1~L25) 효과 &amp; 퀘스트 요약</h2>
+      <div class="tip-box">
+        <strong>💡 스포일러 주의 안내 (23쪽):</strong> 캠페인 진행 중이라면 해당 레거시 타일이 실제로 게임에 등장했을 때만 아래 표에서 해당 번호를 참조하세요.
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:95px;">레거시 타일</th><th>적용 효과 및 특수 규칙 (규칙서 24쪽)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>L1</strong></td><td><strong>푸에르토카베사스 도시화:</strong> 즉시 퀘스트 칸에 퀘스트 1개 배치. 도시 행동으로 상품 1개 배달 후 퀘스트 달성 가능(달성 시 새 퀘스트 보충). 기존 마을 소유권 마커는 깃발로 이동.</td></tr>
+          <tr><td><strong>L2 · L8 · L18</strong></td><td><strong>험난한 항로:</strong> 해당 경로 이동 시 기존 이동력 1 대신 <strong>이동력 3</strong> 필요 (최대 이동력 7은 동일).</td></tr>
+          <tr class="row-red"><td><strong>L3</strong></td><td><strong>카르타헤나 전염병 (해골 표식):</strong> 기존 도시 타일·소유권 마커 제거. L3가 있는 동안 카르타헤나에서 도시/마을 행동 및 소유권 마커 배치 불가. <em>(퀘스트 보상으로 해골 타일 제거 시 인원수 맞는 도시 타일 무작위 1개를 카르타헤나에 배치)</em></td></tr>
+          <tr class="row-blue"><td><strong>L4</strong></td><td><strong>신규 도시 (탐험 11번 칸 해금):</strong> 탐험가가 <strong>11번 칸</strong> 도달/통과 전에는 항해·마커 배치 불가. 도시 행동: 상품 1 배달 → <strong>전투 점수 3 획득 후 즉시 전투 행동 1회</strong>.</td></tr>
+          <tr><td><strong>L5</strong></td><td><strong>피규어 지원 지역:</strong> 함선이 이 지역에서 이동을 멈추면 주 행동 전에 공용 공급처에서 <strong>자신 피규어 1개</strong> 획득(주 행동 종류 무관).</td></tr>
+          <tr class="row-amber"><td><strong>L6</strong></td><td><strong>은빛 함대 (새 전투 행동 '은빛 함대 호위'):</strong> 전투력 <code>10</code> 또는 <code>11</code> 소모 → 해당 숫자 칸에 동맹 국가 마커 배치 → <strong>영향력 3 + 8 더블룬</strong> 획득. 놓인 마커는 <strong>추방 불가</strong>(2칸 다 차면 종료).</td></tr>
+          <tr class="row-blue"><td><strong>L7</strong></td><td><strong>신규 도시 (탐험 4번 칸 해금):</strong> 탐험가가 <strong>4번 칸</strong> 도달/통과 전에는 항해·마커 배치 불가. 진출입 시 <strong>이동력 3</strong> 필요. 도시 행동: 상품 1 배달 → <strong>마을 행동 2회 + 선택적으로 공급처 피규어 1 반납 시 5점</strong>.</td></tr>
+          <tr class="row-amber"><td><strong>L9</strong></td><td><strong>금광 (새 전투 행동 '금광 점령'):</strong> 탐험가 <strong>5번 칸</strong> 도달/통과 필요. 전투력 <code>8</code> 소모 → 8번 칸에 동맹 국가 마커 배치 → <strong>12 더블룬</strong> 획득. <strong>추방 불가</strong>(1칸 차면 종료).</td></tr>
+          <tr class="row-green"><td><strong>L10 ~ L17</strong></td><td><strong>디스크 투입 건설 타일:</strong> 이 지역에 멈추면 주 행동 전 명시 비용 지불(<strong>L10은 무료</strong>) → 보상 획득 + 함선 디스크 1개를 타일에 배치(함선 향상 즉시 발동). 마지막 칸 채우면 사용 불가. 라운드 종료 시 이야기 카드 조건 확인.<br>• <strong>L11 추가 규칙:</strong> 지나갈 때 <code>2 더블룬</code> 통행료 지불(못 내면 반드시 정지 후 주 행동 1회).</td></tr>
+          <tr class="row-red"><td><strong>L20 ~ L23</strong></td><td><strong>폐쇄 마을 (해골 표식):</strong> 이 지역에 멈춰도 <strong>마을 행동 불가</strong>(부하 행동·퀘스트 달성은 가능). 해골 제거 퀘스트 보상으로 제거 가능.</td></tr>
+          <tr class="row-teal"><td><strong>L25</strong></td><td><strong>보너스 지역:</strong> 함선이 이 지역으로 항해하면 <strong>6점</strong> 획득.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>📜 퀘스트 &amp; 이야기 퀘스트 요구조건 · 보상 아이콘 (23쪽)</h3>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>💰 요구조건 (상단 / 좌측)</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>전투 점수 1 또는 2 지불</strong> <em>(피규어로 대체 불가!)</em></li>
+            <li><strong>특정 제품 카드 2장</strong> 손에서 버림</li>
+            <li><strong>특정 상품 카드 2장</strong> 손에서 버림</li>
+            <li><strong>2 더블룬</strong> 지불 / <strong>피규어 1개</strong> 공용 공급처 반납</li>
+            <li>이번 차례 항해에 <strong>이동력 4 이상</strong> 사용</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🎁 보상 (하단 / 우측)</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li>이야기 타일 획득 / X 더블룬 / X점 / <strong>나침반 표식당 점수·더블룬</strong></li>
+            <li>원하는 국가 영향력 1 / 스페인 영향력 2 / 전투 점수 X</li>
+            <li>공용 공급처 피규어 1개 / 함선 디스크 2개 제거</li>
+            <li>즉시 전투 행동 1회 / 탐험가 2칸 전진</li>
+            <li><strong>해골 레거시 타일(L3, L20~L23) 1개 게임에서 제거</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div><!-- /#tab-campaign -->
+
+    <!-- ==================== TAB 3: 1인 솔로 모드 (진) ==================== -->
+    <div id="tab-solo" class="tab-content" style="display:none;">
+      <div class="exp-banner solo">
+        <h2 class="exp-title">🤖 1인 솔로 모드: 가상 상대 '진(Jean)' 오토마</h2>
+        <p class="exp-sub">오토마 카드 15장(A/B/C 등급)과 오토마 보드(함선 보드 뒷면)로 5단계 난이도의 카리브해 대결을 펼칩니다.</p>
+      </div>
+
+      <h2 id="sec-solo" class="section-header">9. 솔로 모드 준비 · 난이도 · 오토마 행동 · 최종 점수</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>⚙️ 솔로 준비 (2인 게임 기반 변경점)</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>2인 게임</strong>대로 세팅(마라카이보 타일 덮기 + 6·7·8번 마커 배치 포함).</li>
+            <li><strong>진의 구성물:</strong> 함선·탐험가·점수 마커(0)·영향력 마커 3개(0)만 사용. <em>(피규어·더블룬·전투 점수·시작 프로젝트 카드 없음)</em></li>
+            <li><strong>오토마 보드:</strong> 함선 보드 뒷면 사용. 하단 트랙 점수 표식 상단 칸(노란 칸 및 사이 칸마다)에 <strong>디스크 1개씩</strong> 배치.</li>
+            <li><strong>선플레이어:</strong> 항상 <strong>당신</strong>이 시작 플레이어.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🎚️ 난이도별 오토마 카드(A/B/C) 구성</h4>
+          <table class="rule-table light-head" style="margin:0;">
+            <thead>
+              <tr><th>난이도</th><th>A 카드</th><th>B 카드</th><th>C 카드</th><th>합계</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>매우 쉬움</strong></td><td>5</td><td>0</td><td>0</td><td>5장</td></tr>
+              <tr><td><strong>쉬움</strong></td><td>5</td><td>0</td><td>1</td><td>6장</td></tr>
+              <tr class="row-teal"><td><strong>보통</strong></td><td>5</td><td>1</td><td>1</td><td>7장</td></tr>
+              <tr><td><strong>어려움</strong></td><td>4</td><td>2</td><td>1</td><td>7장</td></tr>
+              <tr class="row-red"><td><strong>매우 어려움</strong></td><td>3</td><td>3</td><td>1</td><td>7장</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3>⛵ 진의 차례 진행 (카드 1장 공개 → 이동 → 정지 처리 → 카드 행동)</h3>
+      <ol>
+        <li><strong>함선 이동:</strong> 명시 칸수만큼 전진(갈림길은 카드 화살표 위/아래 방향). <strong>퀘스트가 없는 모든 마을은 칸으로 세지 않고 무시</strong>(항상 도시·퀘스트 지역·정지 표식 칸에서만 멈춤). 정지 표식(귀항 20·21a·21b·22 등)은 건너뛰기 불가.</li>
+        <li><strong>퀘스트 지역 정지:</strong> 비용 없이 퀘스트(또는 이야기) 타일을 오토마 보드에 추가(여러 개면 먼저 놓인 것) → <strong>즉시 진의 차례 종료!</strong> <em>(이야기 퀘스트를 진이 달성하면 라운드 종료 시 당신이 뒷면 낭독)</em></li>
+        <li><strong>도시(귀항 포함) 정지:</strong>
+          <br>• 시장 빈 칸 있음 → 오토마 보드 디스크 행 <strong>맨 왼쪽 디스크 1개</strong>를 시장에 배달.
+          <br>• 시장 빈 칸 없음(또는 귀항 칸) → 공용 카드 영역에서 명시 번호(<code>1.</code>=맨 왼쪽) 카드를 가져와 오토마 보드 옆에 뒷면 적재 후 보충.</li>
+        <li><strong>오토마 카드 행동 수행 (위치한 도시와 무관):</strong>
+          <ul>
+            <li><strong>영향력:</strong> 명시 국가 영향력 +1 (트랙 끝 초과 시 영향력당 2점).</li>
+            <li><strong>디스크 제거:</strong> 맨 왼쪽 디스크 1개 게임에서 제거 (카드에 따라 3R부터 +4점 또는 항상 +4점).</li>
+            <li><strong>탐험가 이동:</strong> 2칸 전진(일부 카드: +4점, 3R부터 4칸). 범위 내 퀘스트가 있으면 거기서 정지, 그 외 최단 경로. 진은 칸/경계선/끝점 보상을 얻지 않지만 <strong>당신의 선착 보너스 기회를 없앰</strong>.</li>
+            <li><strong>퀘스트 획득:</strong> 퀘스트 더미에서 1개 추가 (카드에 따라 3R부터 +4점 또는 +3점).</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="info-box">
+        <strong>⚔️ 진의 특수 전투 행동 4단계 (17쪽):</strong><br>
+        <strong>(1)</strong> 전투 토큰 1개 공개(비용·즉시 보상 무시).<br>
+        <strong>(2) 수정 전투력 계산:</strong> <code>토큰 기본 전투력 + 진의 귀족 계급 − 당신의 귀족 계급 ± 토큰 수정치</code> → 최고 국가 선택 <em>(동률: 기본 전투력 높은 국 → 프랑스 &gt; 스페인 &gt; 영국 순)</em>.<br>
+        <strong>(3) 정복:</strong> 가장 낮은 번호의 <strong>빈 도시</strong> 정복(깃발 보상 무시) → 없으면 가장 낮은 번호 <strong>빈 마을</strong> → 둘 다 없으면 마커 제거. <em>('전사' 카드는 빈 마을 우선 정복)</em><br>
+        <strong>(4) 보상:</strong> 카드 명시 보상(동맹 국가 영향력 +2 또는 영향력 +3 및 +2점) 획득 후 전투 토큰을 오토마 보드에 보관.
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>💰 진의 수입 &amp; 레거시 타일 호환</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>중간/최종 1단계:</strong> 진은 카드 구매·2점 획득 안 함.</li>
+            <li><strong>수입 단계:</strong> 오토마 보드 <strong>빈 칸 중 가장 높은 숫자</strong> 점수 + 보드 옆 <strong>수집 카드당 1점</strong> 획득.</li>
+            <li><strong>L4·L7:</strong> 진의 탐험가가 해당 칸 도달/통과 시에만 항해·정복 가능.</li>
+            <li><strong>L2·L5·L6·L8·L9·L10~L25:</strong> 진은 무시.</li>
+            <li><strong>L10~L17 배치 시:</strong> 상자에서 디스크 1개 추가 (<strong>L11~L17</strong>은 1개 더 추가, 2인 규칙 동일).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🏆 솔로 최종 점수 계산 (진의 보너스)</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li>기본 국가 최다 영향력(3점) 및 귀족 계급×가중치는 일반과 동일 계산.</li>
+            <li><strong>퀘스트 기본:</strong> 진의 퀘스트 타일당 <strong>5점</strong>.</li>
+            <li><strong>퀘스트 비교:</strong> 진이 많음 <code>+10</code> / 3개 많음 <code>+20</code> / 4개+ 많음 <code>+30점</code>.</li>
+            <li><strong>함선 향상 비교 (진의 빈 칸 vs 내 향상 수):</strong> 많음 <code>+10</code> / 3개 많음 <code>+20</code> / 4개+ 많음 <code>+30점</code>.</li>
+            <li><strong>탐험가 비교:</strong> 진이 앞섬 <code>+10</code> / 8~10칸 앞섬 <code>+20</code> / 11칸+ 앞섬 <code>+30점</code>. <em>(다른 경로면 다음 경계선까지 남은 칸 수가 적은 쪽이 앞섬, 동률 시 0점)</em></li>
+          </ul>
+        </div>
+      </div>
+    </div><!-- /#tab-solo -->
+
+    <!-- ==================== TAB 4: 공식 에라타 & FAQ ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+      <div class="exp-banner faq">
+        <h2 class="exp-title">⚠️ 공식 에라타 &amp; 자주 묻는 규칙 Q&amp;A (12선)</h2>
+        <p class="exp-sub">BoardGameGeek(ID: 276025) · Game's Up 공식 정정 문서(Correction_102019_EN) · 한국어 공식 규칙서(보드엠 KEd1) 검증 정리</p>
+      </div>
+
+      <h2 id="sec-faq" class="section-header crimson">10. 공식 에라타 · 구성물 확인 · 핵심 규칙 Q&amp;A</h2>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">공식 에라타 · Game's Up / BGG</span> Q1. 영문 1쇄 카드·규칙서 공식 정정(Correction_102019_EN) 대상은?</div>
+        <div class="faq-a">영문 초판에서 경력 카드 <code>Adventure</code>, 프로젝트 카드 <code>Martyr</code>(2장), 그리고 영문 규칙서 일부 누락 문구에 오식이 발견되어 퍼블리셔(Game's Up / Capstone Games)가 공식 수정 PDF(<code>Correction_102019_EN.pdf</code>)를 배포했고, 이후 인쇄본 및 미니 확장 <em>La Armada</em>에 수정 실물 카드가 동봉되었습니다. 한국어판(보드엠 KEd1)은 후속 인쇄 기준이 반영되어 있습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">공식 확인 · 규칙서 2쪽 / BGG</span> Q2. 이야기 카드 번호가 01~99인데 중간 번호가 빠져 있습니다. 누락인가요?</div>
+        <div class="faq-a"><strong>누락이 아닙니다.</strong> 이야기 카드는 총 <strong>77장</strong>(기본 69장 + C 카드 8장)이며, 규칙서 2쪽 각주와 BGG 공식 FAQ에 명시된 대로 <code>23, 26, 33, 39, 40, 47, 51, 53, 57, 60, 61, 63, 65, 66, 67, 69, 72, 74, 78, 79, 97, 98</code>번은 애초에 존재하지 않는 의도적 결번입니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">공식 에라타 · BGG</span> Q3. 영문 초기 규칙서의 '10 더블룬 증서'는 어디에 있나요?</div>
+        <div class="faq-a">개발 막판에 10 더블룬 증서는 삭제되고 <strong>100/200점 점수 토큰 4개</strong>로 교체되었습니다. 더블룬은 구성물 수량 제한이 없으므로 게임 중 부족하면 대체 구성물을 사용합니다(규칙서 1쪽).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-teal">규칙 FAQ · 9쪽 / BGG</span> Q4. 부하를 사용하지 않을 때 2점을 받는 정확한 조건 3가지는?</div>
+        <div class="faq-a">다음 세 경우마다 미사용 부하 <strong>1명당 즉시 2점</strong>을 획득합니다: ① 부하가 있는 지역보다 <strong>낮은 번호 → 높은 번호</strong>로 항해해 건너뛸 때, ② 부하가 있는 지역에 멈췄지만 <strong>다른 주 행동</strong>(도시·마을·퀘스트·같은 지역의 다른 부하)을 수행해 해당 부하를 쓰지 않았을 때, ③ 라운드 종료로 아바나로 돌아갈 때 <strong>현재 함선 위치보다 높은 번호 지역</strong>에 부하가 남아 있을 때.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-teal">규칙 FAQ · 5·13쪽 / BGG</span> Q5. 계획 영역에 올려둔 카드를 상품 배달이나 퀘스트 비용으로 쓰거나 버릴 수 있나요?</div>
+        <div class="faq-a"><strong>불가능합니다.</strong> 자유 행동으로 계획 영역(최대 3칸)에 올린 카드는 손패로 간주하지 않으며 카드 수 제한에도 포함되지 않습니다. 오직 나중에 <strong>구매하는 용도</strong>로만 사용할 수 있고, 구매하기 전까지는 상품·제품·버리기·카드 효과 적용 모두 불가능합니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-teal">규칙 FAQ · 5쪽 / BGG</span> Q6. 도시 행동에서 상품을 2개 배달하거나, 도시 행동 먼저 하고 배달해도 되나요?</div>
+        <div class="faq-a"><strong>둘 다 불가능합니다.</strong> 손에 일치하는 상품 카드가 여러 장 있어도 도시 행동당 <strong>최대 1개만</strong> 배달할 수 있습니다. 배달과 도시 명시 행동은 각각 생략할 수 있지만, 둘 다 수행한다면 <strong>반드시 ① 상품 배달 → ② 도시 행동</strong> 순서를 지켜야 합니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-teal">규칙 FAQ · 6쪽 / BGG</span> Q7. 전투에서 남은 전투력을 전투 점수나 피규어로 바꿀 수 있나요?</div>
+        <div class="faq-a"><strong>불가능합니다.</strong> 함선 전투 점수(상한 8)나 개인 피규어를 소모해 개당 전투력 +1을 추가하는 것은 가능하지만, 역방향 환전은 금지됩니다. 또한 어떤 전투 행동이든 <strong>전투력이 0 미만이 되면 수행 불가</strong>이며, 각 전투 행동은 차례당 1회만 수행하고 남는 전투력은 행동 종료 시 소멸합니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-teal">규칙 FAQ · 14쪽 / BGG</span> Q8. 시너지 토큰 없이 조건부 수입 카드를 먼저 샀는데, 나중에 시너지를 얻으면?</div>
+        <div class="faq-a"><strong>즉시 소급 적용</strong>됩니다. 나중에 해당 시너지 토큰을 획득하는 순간, 이미 보유 중인 모든 프로젝트 카드의 해당 시너지 조건부 수입을 확인해 수입 트랙 마커를 즉시 전진시킵니다. 단, 시너지 토큰은 5종류 각 1개까지만 보유할 수 있습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-teal">규칙 FAQ · 14~15쪽</span> Q9. 더블룬 수입(34칸) 또는 점수 수입(20칸)이 트랙 끝을 넘어가면 어떻게 되나요?</div>
+        <div class="faq-a">더블룬 수입이 <code>34</code>칸을 초과하면 초과분은 모두 <strong>점수 수입 증가</strong>로 전환됩니다. 점수 수입이 <code>20</code>칸에 도달하면 즉시 <strong>남은 점수 계산 횟수(중간+최종) × 20점</strong>을 획득한 뒤 마커를 <code>0</code>칸으로 되돌리고 남은 증가분만큼 전진합니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-teal">규칙 FAQ · 11쪽</span> Q10. 4라운드 종료 후 최종 점수 계산 중에도 경력 카드 임무를 완수할 수 있나요?</div>
+        <div class="faq-a"><strong>네, 가능합니다.</strong> 최종 점수 계산 1단계(마지막 카드 1장 구매/고급 건물 투자/2점)의 <strong>전과 후 모두</strong> 자유 행동으로 경력 임무를 완수할 수 있습니다. 따라서 임무 보상으로 받은 더블룬으로 마지막 카드를 사거나, 마지막 카드 구매 효과로 임무를 완수하는 것이 모두 허용됩니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">주의 규칙 · 19·21·23쪽</span> Q11. '마지막 마을 행동으로'와 '전투 점수 지불(피규어 불가)'은 어떻게 다른가요?</div>
+        <div class="faq-a"><code>마지막 마을 행동으로</code>가 붙은 행동(지도 2·서적 2·카드 위 퀘스트 달성 등)을 실행하면 <strong>남은 마을 행동 횟수가 있더라도 즉시 종료</strong>됩니다(부하 행동으로 얻은 마을 행동 포함). 또한 퀘스트·카드 구매 조건·부하 행동에 <code>전투 점수 지불(피규어로는 불가)</code>이 표시된 경우, 전투 시와 달리 피규어를 반납해 전투 점수를 대신할 수 없습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">주의 규칙 · 2·18쪽</span> Q12. 솔로 모드 최종 비교에서 탐험가가 서로 다른 갈림길에 있으면 누가 앞선 건가요?</div>
+        <div class="faq-a">두 탐험가가 서로 다른 경로(우회로 vs 최단 경로)에 있을 때는 <strong>다음 경계선까지 도달하는 데 필요한 칸 수가 더 적은 탐험가</strong>가 '더 앞에 있다'고 판정합니다. 칸 수가 같으면 동률로 간주해 진은 점수를 획득하지 않습니다.</div>
+      </div>
+    </div><!-- /#tab-faq -->
+
+    <!-- ==================== TAB 5: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header">📝 하우스 룰 &amp; 개인 메모 관리</h2>
+      <p>모임에서 합의한 하우스 룰, 캠페인 진행 현황 메모, 자주 헷갈리는 카드 상호작용 등을 브라우저(<code>LocalStorage</code>)에 안전하게 저장하고 JSON으로 백업/복원할 수 있습니다.</p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 캠페인 2장 보관소 기록, 모임 룰 합의)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="상세 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div><!-- /#tab-notes -->
+
+  </div><!-- /.card -->
+
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'maracaibo_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f5fafb; border:1px dashed #b6d0d8; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `maracaibo_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

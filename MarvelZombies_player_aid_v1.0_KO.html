@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>마블 좀비 (Marvel Zombies) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.2px;
+    line-height: 1.42;
+    color: #18181b;
+    background-color: #f4f4f5;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #d4d4d8;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #18181b;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #3f3f46;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover { background-color: #27272a; color: #bef264; border-color: #84cc16; }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #7f1d1d;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #450a0a;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover { background-color: #991b1b; color: #fef08a; }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #27272a;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #d4d4d8;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover { background-color: #fef2f2; border-color: #b91c1c; color: #7f1d1d; }
+  .badge-game {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #fafafa;
+    border: 1px solid #d4d4d8;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 360px;
+  }
+  .search-box:focus-within { border-color: #b91c1c; background: #ffffff; box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.16); }
+  .search-icon { font-size: 13px; color: #52525b; user-select: none; }
+  #searchInput { border: none; background: transparent; outline: none; font-family: inherit; font-size: 12.5px; color: #18181b; width: 100%; min-width: 70px; }
+  .search-count { font-size: 11px; color: #991b1b; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn { border: 1px solid #d4d4d8; background: #ffffff; border-radius: 4px; cursor: pointer; padding: 2px 6px; font-size: 10px; color: #27272a; height: 22px; }
+  .search-nav-btn:hover:not(:disabled) { background: #fef2f2; border-color: #b91c1c; color: #991b1b; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn { border: none; background: transparent; color: #71717a; cursor: pointer; font-size: 14px; padding: 0 2px; display: none; line-height: 1; }
+  .search-clear-btn:hover { color: #dc2626; }
+
+  mark.search-highlight { background-color: #fef08a; color: #713f12; padding: 0 2px; border-radius: 2px; }
+  mark.search-highlight.active-match { background-color: #7f1d1d; color: #ffffff; outline: 2px solid #dc2626; }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 15px 19px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e4e4e7;
+  }
+  .page-divider {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #7f1d1d;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title { font-size: 17.5px; font-weight: 900; color: #7f1d1d; margin: 0; letter-spacing: -0.4px; }
+  .aid-subtitle { font-size: 10.6px; color: #52525b; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.8px;
+    color: #7f1d1d;
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시적 색상) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #18181b 0%, #450a0a 58%, #14532d 100%);
+    color: #ffffff;
+    padding: 7px 11px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 6px; font-size: 10.6px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #7f1d1d;
+    font-size: 10.2px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.4px; font-weight: 500; color: #e4e4e7; }
+  .flow-arrow { color: #bef264; font-weight: 900; font-size: 12px; }
+
+  /* 2단 그리드 */
+  .grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; align-items: start; }
+  .col-stack { display: flex; flex-direction: column; gap: 8px; }
+
+  /* 섹션 박스 */
+  .sec-box { border: 1px solid #d4d4d8; border-radius: 8px; overflow: hidden; background: #ffffff; }
+  .sec-head {
+    background: #fef2f2;
+    border-bottom: 1.5px solid #fecaca;
+    padding: 4.5px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.zombie { background: #f0fdf4; border-bottom-color: #bbf7d0; }
+  .sec-head.shield { background: #eff6ff; border-bottom-color: #bfdbfe; }
+  .sec-head.amber  { background: #fffbeb; border-bottom-color: #fde68a; }
+  .sec-head.dark {
+    background: linear-gradient(135deg, #18181b 0%, #3f3f46 100%);
+    border-bottom-color: #09090b;
+    color: #ffffff;
+  }
+  .sec-head.crimson {
+    background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%);
+    border-bottom-color: #450a0a;
+    color: #ffffff;
+  }
+  .sec-head h2 { margin: 0; font-size: 11.8px; font-weight: 800; color: #7f1d1d; }
+  .sec-head.zombie h2  { color: #14532d; }
+  .sec-head.shield h2  { color: #1e3a8a; }
+  .sec-head.amber h2   { color: #92400e; }
+  .sec-head.dark h2    { color: #ffffff; }
+  .sec-head.crimson h2 { color: #ffffff; }
+  .sec-tag {
+    font-size: 9.2px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #27272a;
+    border: 1px solid #d4d4d8;
+    white-space: nowrap;
+  }
+  .sec-head.dark .sec-tag,
+  .sec-head.crimson .sec-tag {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fef08a;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .sec-body { padding: 6px 8.5px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 15px; }
+  .sec-body li { margin-bottom: 2.3px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 4px 0; }
+
+  /* 미니 표 */
+  table.mini-table { width: 100%; border-collapse: collapse; font-size: 10px; margin-top: 3px; }
+  table.mini-table th, table.mini-table td { border: 1px solid #d4d4d8; padding: 2.8px 5px; text-align: left; vertical-align: top; }
+  table.mini-table th { background: #18181b; color: #ffffff; font-weight: 800; }
+  table.mini-table.light th { background: #fef2f2; color: #7f1d1d; }
+  table.mini-table tr:nth-child(even) td { background: #fafafa; }
+  table.mini-table tr.r-red td    { background: #fef2f2; }
+  table.mini-table tr.r-orange td { background: #fff7ed; }
+  table.mini-table tr.r-yellow td { background: #fefce8; }
+  table.mini-table tr.r-blue td   { background: #eff6ff; }
+  table.mini-table tr.r-green td  { background: #f0fdf4; }
+
+  code { background: #f4f4f5; border: 1px solid #d4d4d8; border-radius: 3px; padding: 0 3.5px; font-family: inherit; font-size: 9.7px; font-weight: 700; color: #18181b; }
+  .c-red   { color: #991b1b; font-weight: 800; }
+  .c-green { color: #166534; font-weight: 800; }
+  .c-blue  { color: #1e40af; font-weight: 800; }
+  .c-amber { color: #92400e; font-weight: 800; }
+
+  .alert-strip {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3.5px solid #b91c1c;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 9.9px;
+    margin-top: 4px;
+    color: #7f1d1d;
+  }
+  .tip-strip {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-left: 3.5px solid #15803d;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 9.9px;
+    margin-top: 4px;
+    color: #14532d;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+    .page-card { padding: 14px; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 9.6px; line-height: 1.32; }
+    .top-nav-bar { display: none !important; }
+    .page-card { max-width: 100%; box-shadow: none; border: none; border-radius: 0; padding: 0; margin: 0; }
+    .flow-banner, .sec-head, .sec-head.zombie, .sec-head.shield, .sec-head.amber, .sec-head.dark, .sec-head.crimson,
+    table.mini-table th, table.mini-table tr.r-red td, table.mini-table tr.r-orange td,
+    table.mini-table tr.r-yellow td, table.mini-table tr.r-blue td, table.mini-table tr.r-green td,
+    .alert-strip, .tip-strip, .credits-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="MarvelZombies.html" class="btn-web">📖 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">🧟 Marvel Zombies v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 1: 핵심 규칙 · 라운드 · 전투 · 배고픔 · 적 단계 ==================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🧟 마블 좀비 (Marvel Zombies) — 플레이어 에이드 (1/2)</h1>
+        <div class="aid-subtitle">1~6인 협력 (기본 4좀비 히어로) · 좀비 모드 코어 규칙 요약 · CMON / 보드엠 팩토리 v1.0</div>
+      </div>
+      <div class="credits-tag">
+        <strong>코어 규칙서 + CMON FAQ v2.0 반영</strong><br>
+        즉시 승리: 모든 목표 달성 / 패배: 종료 단계 제거 1명+
+      </div>
+    </div>
+
+    <div class="flow-banner">
+      <div class="flow-step"><span class="flow-num">1</span><div>플레이어 단계 <span class="flow-sub">(전원 배고픔 +1 → 토큰 초록면 → 자유 순서 활성화)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">2</span><div>적 단계 <span class="flow-sub">(1. 적·행인 활성화 → 2. 시작 지점부터 시계방향 발생)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">3</span><div>종료 단계 <span class="flow-sub">(종료 효과 → 좀비 히어로 1명+ 제거 시 패배!)</span></div></div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <!-- 세팅 & 위험 레벨 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>⚙️ 초기 세팅 &amp; 위험 레벨 (XP)</h2>
+            <span class="sec-tag">4좀비 기본 / 5~6인 추가규칙</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>행인 배치:</strong> 별도 지시 없으면 <strong>비밀 임무 카드 2장 제거</strong> → 행인 아이콘마다 1장 뒷면 배치.</li>
+              <li><strong>대시보드:</strong> 위험 <code>파랑 0</code> · 체력 <code>5</code>(맨 오른쪽) · 배고픔 <code>0</code> · 활성화 토큰 <code>초록면</code>.</li>
+            </ul>
+            <table class="mini-table">
+              <thead><tr><th>위험 레벨</th><th>XP</th><th>혜택</th><th>적 발생 규칙</th></tr></thead>
+              <tbody>
+                <tr class="r-blue"><td><span class="c-blue">파란색</span></td><td>0~6</td><td>행동 3 + 기본 기술</td><td rowspan="4" style="vertical-align:middle; background:#fff;">발생 카드마다 <strong>최고 XP 좀비 히어로의 레벨 줄</strong> 적용!</td></tr>
+                <tr class="r-yellow"><td><span class="c-amber">노란색</span></td><td>7~18</td><td><strong>+1 행동 (총 4행동)</strong></td></tr>
+                <tr class="r-orange"><td><strong>주황색</strong></td><td>19~42</td><td>주황색 기술 1개</td></tr>
+                <tr class="r-red"><td><span class="c-red">빨간색</span></td><td>43+</td><td>빨간색 기술 1개</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 플레이어 단계 & 5대 행동 -->
+        <div class="sec-box">
+          <div class="sec-head zombie">
+            <h2>🎯 플레이어 단계: 5대 행동 (기본 3행동)</h2>
+            <span class="sec-tag">조기 종료 가능</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>이동:</strong> 인접 1칸(대각선 불가). <strong>같은 구역 적 1명당 추가 행동 <code>+1</code></strong> 필요! 적이 있는 구역 진입 시 <strong>이동 행동 즉시 종료</strong>(다칸 이동 기술도 중단).</li>
+              <li><strong>문 열기:</strong> 같은 구역 닫힌 문 개방(다시 못 닫음; 색상 문은 조건 충족 필요). <strong>건물 최초 개방 시</strong> 발생 아이콘 구역마다 원하는 순서로 적 발생 → 행인 전부 공개.</li>
+              <li><strong>특성 획득:</strong> <strong>차례당 1회</strong>. 최대 2장 보유(초과 시 교체/폐기). 일회용(조건 충족 시 2장 동시 사용 가능).</li>
+              <li><strong>공격:</strong> 고유 공격(근접/원거리) 또는 공통 <strong>포식 공격</strong>.</li>
+              <li><strong>목표물 상호작용:</strong> 같은 구역 목표물 획득/활성화 또는 Avengers Sign 사격.</li>
+            </ul>
+            <div class="tip-strip">
+              <strong>시야선(LoS):</strong> 거리=직선 무제한 / 건물 내=통로 인접 1칸만 / 건물→거리=열린 문 너머 직선 무제한 / 거리→건물=인접 첫 방만. 닫힌 문 차단 · <strong>대각선 불가</strong> · 피규어 차단 안 함.
+            </div>
+          </div>
+        </div>
+
+        <!-- 배고픔 & 굶주림 -->
+        <div class="sec-box">
+          <div class="sec-head crimson">
+            <h2>🩸 배고픔 트랙 &amp; 굶주림 (배고픔 4)</h2>
+            <span class="sec-tag">화력 ↑ vs 광기 위험</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>자동 상승:</strong> 매 플레이어 단계 시작 시 전원 배고픔 <code>+1</code>.</li>
+              <li><strong>추가 주사위:</strong> 모든 공격(근접·원거리·포식) 시 <strong>현재 배고픔만큼 주사위 추가</strong>.</li>
+              <li><strong>주사위 눈 <code>1</code>:</strong> 공격 종료 후(재굴림 뒤) 나온 <code>1</code>마다 배고픔 <code>+1</code> (<em>+1 보정으로 명중해도 눈이 1이면 배고픔 상승!</em> 단, 포식 성공 시 0 초기화로 무시).</li>
+              <li><strong>배고픔 올리는 기술:</strong> 별도 표시 없으면 <code>+1</code>. 배고픔 4에서는 사용 불가!</li>
+            </ul>
+            <div class="alert-strip">
+              <strong>🔥 굶주림 상태 (배고픔 4):</strong> 오직 <strong><code>이동</code></strong>과 <strong><code>포식 공격</code></strong>만 가능(추가 행동 포함)! <strong>차례 종료 시 굶주림이면 자동 부상 1</strong>. (단, 행동 도중 굶주림 진입 시 해당 행동은 완료; 탈출구 탈출 등 비행동 미션 효과는 가능!)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <!-- 전투 & 목표 우선순위 -->
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>⚔️ 전투 · 목표 우선순위 · 포식 공격</h2>
+            <span class="sec-tag">오인사격 없음 / 명중 누적 불가</span>
+          </div>
+          <div class="sec-body">
+            <p style="font-size:9.8px; color:#52525b;"><strong>모 아니면 도:</strong> 1회 공격에서 강인함 이상 명중 시 제거(누적 불가). 같은 구역 적 있어도 원거리 타 구역 사격 가능(경로 적 무시).</p>
+            <table class="mini-table">
+              <thead><tr><th>순위</th><th>대상</th><th>행동</th><th>강인함</th><th>XP</th></tr></thead>
+              <tbody>
+                <tr class="r-red"><td><strong>1</strong></td><td><strong>슈퍼 히어로</strong></td><td><strong>2</strong></td><td>카드 확인</td><td>강인함</td></tr>
+                <tr class="r-orange"><td><strong>2</strong></td><td><strong>경호원</strong></td><td>1</td><td><strong>2</strong></td><td>1</td></tr>
+                <tr class="r-yellow"><td><strong>3</strong></td><td><strong>순찰대원</strong></td><td>1</td><td>1</td><td>1</td></tr>
+                <tr class="r-blue"><td><strong>4</strong></td><td><strong>특수 요원</strong></td><td><strong>2</strong></td><td>1</td><td>1</td></tr>
+                <tr class="r-green"><td><strong>5</strong></td><td><strong>행인</strong></td><td>1</td><td>1 <strong>(포식만!)</strong></td><td>0(미션)</td></tr>
+              </tbody>
+            </table>
+            <ul style="margin-top:4px;">
+              <li><strong>포식 공격 (근접 취급):</strong> <strong>대상 1명만 제거</strong>(초과 명중 버림) → 제거 시 <strong>배고픔 즉시 <code>0</code></strong>! <strong>행인은 오직 포식 공격으로만 제거</strong>(행인 카드 1장 영구 능력 장착, 초과 시 교체/폐기).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 적 단계: 활성화 & 발생 -->
+        <div class="sec-box">
+          <div class="sec-head shield">
+            <h2>🛡️ 적 단계: 활성화 · 분열 · 발생</h2>
+            <span class="sec-tag">발생 1부터 시계방향</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>적 공격:</strong> 같은 구역 적 전원 자동 명중(<strong>각 부상 1</strong>, 같은 구역 좀비끼리 합의 분배; 피해 낭비돼도 전원 합류). 체력 0 → 제거(종료 단계 패배).</li>
+              <li><strong>적 이동:</strong> 공격 못 한 적 1칸 이동 — ① 시야선 닿는 가장 가까운 좀비 → ② 최단 경로(경로 없으면 정지, <strong>문 못 염</strong>). 동거리/복수 경로 시 <strong>종류별 균등 분열</strong>(나머지 플레이어 결정).</li>
+              <li><strong>2회 행동:</strong> 전원 1차 행동 후 <strong>특수 요원·슈퍼 히어로만 2차 행동</strong>.</li>
+              <li><strong>발생 카드 6종:</strong> 일반 / <strong>급습!</strong>(방금 배치된 적 즉시 활성화) / <strong>추가 활성화!</strong>(배치 없이 보드 위 해당 종류 전원 활성화) / <strong>호위 받는 행인!</strong>(행인+경호원) / 특수 행동 / <strong>슈퍼 히어로!</strong>(상시 능력).</li>
+              <li><strong>피규어 소진:</strong> 남은 피규어 배치 후 <strong>해당 종류 적 전원 추가 활성화 1회</strong>(연쇄 가능!).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 행인 3유형 & Avengers Sign -->
+        <div class="sec-box">
+          <div class="sec-head amber">
+            <h2>👥 행인 3유형 &amp; Avengers Sign</h2>
+            <span class="sec-tag">호위 규칙 최우선</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>전투원 행인 (전투 아이콘):</strong> 순찰대원처럼 1행동 공격/이동(단, 급습·추가 활성화 영향 없음).</li>
+              <li><strong>비전투원 행인:</strong> 공격 안 함. <strong>가장 가까운 발생 지점</strong>으로 이동(좀비 방해 무시) → 도달 시 탈출(제거).</li>
+              <li><strong>호위 받는 행인:</strong> 경호원과 함께 좀비 향해 이동(경호원 추가 활성화 동반, 전투원은 함께 공격). 경호원 없으면 이동 불가 → <strong>적 단계 끝에 경호원 없으면 그 구역에 경호원 1명 자동 발생!</strong> 비전투원도 발생 지점에서 탈출 안 함.</li>
+              <li><strong>Avengers Sign:</strong> 같은 구역에서 특별 원거리(<code>0–2</code>, <code>4+</code>) — 대상 구역 <strong>적 수만큼 주사위</strong>(슈퍼 히어로 무시, 추가 주사위 미적용). <strong>2회 한정</strong>(손상→제거).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: 16개 미션 일람 & CMON 공식 FAQ v2.0 핵심 ==================== -->
+  <div class="page-card page-divider">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🗺️ 마블 좀비 — 미션 가이드(16) &amp; 공식 FAQ 핵심 (2/2)</h1>
+        <div class="aid-subtitle">좀비 모드 MZ0~MZ10 · 히어로 모드 MH1~MH5 (X-Men 레지스탕스 필요) · CMON FAQ v2.0</div>
+      </div>
+      <div class="credits-tag">
+        <strong>탈출구 공통 규칙</strong><br>
+        차례 종료 시 탈출구 + 적 없음 = 무료 탈출
+      </div>
+    </div>
+
+    <div class="sec-box" style="margin-bottom:8px;">
+      <div class="sec-head crimson">
+        <h2>🧟 좀비 모드 미션 11선 (MZ0 ~ MZ10)</h2>
+        <span class="sec-tag">코어 규칙서 p.23~35</span>
+      </div>
+      <div class="sec-body">
+        <table class="mini-table light" style="margin-top:0;">
+          <thead>
+            <tr><th style="width:74px;">미션</th><th style="width:54px;">난이도</th><th style="width:94px;">타일</th><th>목표 · 핵심 특수 규칙 · [5~6인 추가]</th></tr>
+          </thead>
+          <tbody>
+            <tr class="r-green"><td><strong>MZ0</strong> 공복감</td><td>쉬움/25m</td><td>8R, 3V</td><td>① 모든 행인 포식(탈출=패배) ② 전원 탈출. 파란 목표물(+5 XP) 전 파란 문 잠금.</td></tr>
+            <tr class="r-green"><td><strong>MZ1</strong> 허기</td><td>쉬움/25m</td><td>3R,5R,8R,9V</td><td>모든 행인 포식(탈출=패배) &amp; 목표물 전부 → 전원 탈출. 행인·목표물 +5 XP. [5~6인: 초록 발생 활성]</td></tr>
+            <tr class="r-green"><td><strong>MZ2</strong> 타워</td><td>쉬움/45m</td><td>1R,2V,4V,5V,6V,7R</td><td>① 비밀 #1 행인 포식(탈출=패배; 공개 시 초록·파랑 발생 활성, 포식 시 초록·파랑 문 개방) ② 빨간 목표물 2개 ③ 전원 탈출. 빨간 문 영구 봉쇄. 포식·목표물 +5 XP. Sign 사용. [5~6인: 초기 전체 선발생]</td></tr>
+            <tr class="r-yellow"><td><strong>MZ3</strong> 생텀</td><td>보통/45m</td><td>1V,3R,5R,6R,7V,8R</td><td>① Wong 포식 ② Strange 제거 ③ 전원 탈출. 행인은 진입 시 공개. <strong>Wong 포식 전 Strange 제거 시 종료 단계 부활!</strong> Strange 제거 전 빨간 문 잠금. [5~6인: 초록 발생 활성]</td></tr>
+            <tr class="r-yellow"><td><strong>MZ4</strong> 장비들</td><td>보통/60m</td><td>1R,2V,3R,4R,5R,6V,7R,8V,9V</td><td>전원 목표물 1+ &amp; 행인 1+ 포식 → 전원 탈출. <strong>모든 행인 비전투원 + 1구역 추가 이동!</strong> 포식·목표물 +5 XP. Sign 사용. [5~6인: 초록 발생 활성]</td></tr>
+            <tr class="r-yellow"><td><strong>MZ5</strong> 오스코프</td><td>보통/45m</td><td>2V,3V,4V,5R,8R,9V</td><td>① 빨강 2개(Oscorp 문 개방) ② 초록·파랑(파란 문 개방 + 행인 카드 1장 장착) ③ 전원 탈출. 빨간 문 영구 봉쇄. 모든 목표물 +5 XP. [5~6인: 초록 발생 활성]</td></tr>
+            <tr class="r-yellow"><td><strong>MZ6</strong> 헬스키친</td><td>보통/60m</td><td>2R,3R,5R,6R,7R,9R</td><td>① 빨강 전부 &amp; 초록(탈출구 생성) 획득 ② 전원 탈출. 비밀 #1·#2 공개 시 목표물 1개 확인+새 행인. 파랑/초록 획득 시 동색 발생 지점에 <strong>슈퍼 히어로 즉시 발생+활성</strong>! 목표물 +5 XP. [5~6인: 화살표 빨강 발생 활성]</td></tr>
+            <tr class="r-orange"><td><strong>MZ7</strong> 분할정복</td><td>어려움/120m</td><td>1V,2V,3V,4R,5R,6R,7R,8V</td><td>전원 행인 1+ 포식 &amp; 1명+ 빨강 레벨 도달. 시작 구역 동수 분할. 빨강 +5 XP / 초록·파랑 <strong>전원 +5 XP</strong>. <strong>파랑·노랑이 Thor 제거 시 종료 단계 부활!</strong> Sign 사용. [5~6인: 동색 목표물 시 파랑·초록 발생 활성]</td></tr>
+            <tr class="r-orange"><td><strong>MZ8</strong> 함정</td><td>어려움/30m</td><td>1V,2V,4V,6V</td><td>① 파란 목표물(전원 +5 XP &amp; 파란 문 개방) ② 전원 탈출. 파란 문 외 거리 불가. 빨강 +5 XP. 파랑·초록 발생은 해당 타일 문 개방 시 활성. [5~6인: 화살표 발생 추가]</td></tr>
+            <tr class="r-orange"><td><strong>MZ9</strong> 인구조절</td><td>어려움/60m</td><td>1R,3R,5R,6R,7R,9V</td><td>① 목표 행인 5명 전원 포식(목표물 아래 숨김, +5 XP) ② 보드 슈퍼 히어로 0명. <strong>행인 포식마다 그 구역에 슈퍼 히어로 즉시 발생!</strong> [5~6인: 파랑·초록 발생 활성]</td></tr>
+            <tr class="r-red"><td><strong>MZ10</strong> 멀티버스</td><td>매우어려움/120m</td><td>1R,2R,3R,4V,5V,6R,7R,8V,9V</td><td>모든 목표물(+5 XP) &amp; 비밀 #1·#2 획득. 슈퍼 히어로 6명 초기 배치(문 열기 전 비활성). 레벨업 시 순찰대원 3 발생(비밀 #1 획득 시 무시). 비밀 #2 획득 시 일반 공격 주사위 +1. Sign 사용. [5~6인: 파랑·초록 활성]</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 히어로 모드 요약 -->
+      <div class="sec-box">
+        <div class="sec-head shield">
+          <h2>🦸 히어로 모드 5선 (MH1~MH5)</h2>
+          <span class="sec-tag">X-Men 레지스탕스 필요</span>
+        </div>
+        <div class="sec-body">
+          <table class="mini-table light" style="margin-top:0;">
+            <thead><tr><th style="width:68px;">미션</th><th>목표 &amp; 특수 규칙 요약</th></tr></thead>
+            <tbody>
+              <tr><td><strong>MH1</strong> 시작지점<br>보통/45m</td><td>1명/나머지 분산 시작. 파랑+초록 획득 → 파란 문 개방 &amp; 동색 발생 활성 → 전원 탈출. 목표물 +5 XP.</td></tr>
+              <tr><td><strong>MH2</strong> 구조작전<br>쉬움/25m</td><td>이동 불가 목표 행인 1명 구조(전원 +5 XP, 포식/폐기 시 패배) → 전원 탈출. 파란 문 개방 시 파랑·초록 활성.</td></tr>
+              <tr><td><strong>MH3</strong> 희망징표<br>쉬움/45m</td><td>파랑·초록 획득(전원 +5 XP &amp; 동색 발생 제거) → Avengers Sign을 탈출구로 운반/투척.</td></tr>
+              <tr><td><strong>MH4</strong> 스타크<br>쉬움/25m</td><td>갇힌 행인 2명 구조(포식/폐기 패배) → 전원 탈출. 빨강 2=빨간 문, 파랑+초록=파랑·초록 문 개방.</td></tr>
+              <tr><td><strong>MH5</strong> 도박<br>어려움/90m</td><td>모든 목표물 → 전원 탈출. 좀비 Hulk 주황/빨강만 완전 제거. 빨강 라운드 Hulk 비활성, 파랑·초록 무료 특성.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CMON 공식 FAQ v2.0 핵심 -->
+      <div class="sec-box">
+        <div class="sec-head dark">
+          <h2>⚠️ CMON 공식 FAQ v2.0 핵심 10선</h2>
+          <span class="sec-tag">BGG ID: 339487</span>
+        </div>
+        <div class="sec-body">
+          <ul>
+            <li><strong>행동 중 굶주림:</strong> 진행 중인 행동은 끝까지 완료(다음 행동부터 제한).</li>
+            <li><strong>굶주림 + 비행동:</strong> 탈출구 무료 탈출 등 비행동 미션 조건은 가능!</li>
+            <li><strong>배고픔 증가 공격:</strong> <strong>올린 뒤의 배고픔 수치</strong>만큼 추가 주사위.</li>
+            <li><strong>재굴림/트리거 한도:</strong> 별도 명시 없으면 발동 조건당 <strong>1회만</strong> 사용.</li>
+            <li><strong>포식=근접 공격:</strong> 근접 공격 수정 기술·특성은 포식에도 적용.</li>
+            <li><strong>보정된 눈 <code>1</code>:</strong> +1 보정으로 명중해도 <strong>배고픔 +1은 그대로 발동</strong>.</li>
+            <li><strong>XP 판정:</strong> 기술·Avengers Sign 제거도 XP 획득(화재 토큰 제외). 강인함 임시 감소 제거 시 <strong>인쇄 강인함만큼 XP</strong>.</li>
+            <li><strong>제거 불가 적:</strong> 상위 우선순위 적이 제거 불가면 하위 적 공격 불가.</li>
+            <li><strong>추가 행인:</strong> "모든 행인 포식" 목표는 <strong>게임 중 추가 발생한 행인 포함</strong>.</li>
+            <li><strong>기본 원칙:</strong> 주사위 상한 없음 · 모든 문은 닫힘 시작 · <strong>발생 ≠ 구역 진입</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!matches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function jump(n) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (n + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const t = (q || '').trim();
+        if (!t) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, t)); });
+        if (matches.length) jump(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); jump(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => jump(idx - 1));
+      nextBtn.addEventListener('click', () => jump(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

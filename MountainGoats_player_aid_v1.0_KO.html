@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>마운틴 고트 (Mountain Goats) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.4px;
+    line-height: 1.44;
+    color: #1e293b;
+    background-color: #f0f5f3;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #1e293b;
+    color: #a7f3d0;
+    border-color: #059669;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #064e3b;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #022c22;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #047857;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #ecfdf5;
+    border-color: #047857;
+    color: #064e3b;
+  }
+  .badge-game {
+    background: #ecfdf5;
+    color: #064e3b;
+    border: 1px solid #6ee7b7;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 360px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #047857;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(4, 120, 87, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #64748b; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #065f46; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #ecfdf5; border-color: #047857; color: #064e3b; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #dc2626; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #854d0e;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #064e3b;
+    color: #ffffff;
+    outline: 2px solid #059669;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 16px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #064e3b;
+    padding-bottom: 7px;
+    margin-bottom: 9px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 18px;
+    font-weight: 900;
+    color: #064e3b;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.6px; color: #475569; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.8px;
+    color: #064e3b;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #064e3b 0%, #14532d 55%, #1e293b 100%);
+    color: #ffffff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 6px; font-size: 10.8px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #064e3b;
+    font-size: 10.4px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.5px; font-weight: 500; color: #e2e8f0; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 12px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 9px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #ecfdf5;
+    border-bottom: 1.5px solid #a7f3d0;
+    padding: 5px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.amber { background: #fffbeb; border-bottom-color: #fde68a; }
+  .sec-head.red   { background: #fef2f2; border-bottom-color: #fecaca; }
+  .sec-head.sky   { background: #f0f9ff; border-bottom-color: #bae6fd; }
+  .sec-head.dark  {
+    background: linear-gradient(135deg, #064e3b 0%, #14532d 100%);
+    border-bottom-color: #022c22;
+    color: #ffffff;
+  }
+  .sec-head.crimson {
+    background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%);
+    border-bottom-color: #450a0a;
+    color: #ffffff;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 800;
+    color: #064e3b;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-head.amber h2   { color: #92400e; }
+  .sec-head.red h2     { color: #991b1b; }
+  .sec-head.sky h2     { color: #075985; }
+  .sec-head.dark h2    { color: #ffffff; }
+  .sec-head.crimson h2 { color: #ffffff; }
+  .sec-tag {
+    font-size: 9.4px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    white-space: nowrap;
+  }
+  .sec-head.dark .sec-tag,
+  .sec-head.crimson .sec-tag {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .sec-body { padding: 7px 9px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 16px; }
+  .sec-body li { margin-bottom: 3px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 5px 0; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.4px;
+    margin-top: 3px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #cbd5e1;
+    padding: 3.5px 5.5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table th {
+    background: #ecfdf5;
+    color: #064e3b;
+    font-weight: 800;
+  }
+  table.mini-table tr:nth-child(even) td { background: #f8fafc; }
+  table.mini-table tr.r-green td { background: #f0fdf4; }
+  table.mini-table tr.r-amber td { background: #fffbeb; }
+  table.mini-table tr.r-sky td   { background: #f0f9ff; }
+
+  .m-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    font-size: 10.2px;
+    font-weight: 900;
+    color: #ffffff;
+  }
+  .m-5  { background: #15803d; }
+  .m-6  { background: #b45309; }
+  .m-7  { background: #9a3412; }
+  .m-8  { background: #334155; }
+  .m-9  { background: #0369a1; }
+  .m-10 { background: #0f766e; }
+
+  code {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 3px;
+    padding: 0 3.5px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .alert-strip {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3.5px solid #dc2626;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 10.2px;
+    margin-top: 5px;
+    color: #7f1d1d;
+  }
+  .tip-strip {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #d97706;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 10.2px;
+    margin-top: 5px;
+    color: #78350f;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+    .page-card { padding: 14px; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 10.2px; line-height: 1.38; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .flow-banner, .sec-head, .sec-head.amber, .sec-head.red, .sec-head.sky, .sec-head.dark, .sec-head.crimson,
+    table.mini-table th, table.mini-table tr.r-green td, table.mini-table tr.r-amber td, table.mini-table tr.r-sky td,
+    .m-badge, .alert-strip, .tip-strip, .credits-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="MountainGoats.html" class="btn-web">📖 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">🐐 Mountain Goats v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- A4 1페이지 완결 플레이어 에이드 -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🐐 마운틴 고트 (Mountain Goats) — 플레이어 에이드</h1>
+        <div class="aid-subtitle">2~4인 · 10분 · 주사위 조합 등반 &amp; 정상 쟁탈 레이스 · 한 장 요약표 v1.0</div>
+      </div>
+      <div class="credits-tag">
+        <strong>Stefan Risthaus</strong> · 보드엠 팩토리<br>
+        BoardGameTables.com (Allplay) · BGG #305985
+      </div>
+    </div>
+
+    <!-- 차례 흐름 배너 -->
+    <div class="flow-banner">
+      <div class="flow-step">
+        <span class="flow-num">1</span>
+        <div>주사위 4개 굴리기<div class="flow-sub">1이 2개+ → 1개 빼고 변경</div></div>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">
+        <span class="flow-num">2</span>
+        <div>자유 그룹 묶기<div class="flow-sub">그룹당 1~4개 자유 구성</div></div>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">
+        <span class="flow-num">3</span>
+        <div>산양 위로 이동<div class="flow-sub">합 5~10 해당 산 1칸↑</div></div>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">
+        <span class="flow-num">4</span>
+        <div>정상 득점 &amp; 보너스<div class="flow-sub">상대 내쫓기 · 6종 세트</div></div>
+      </div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열: 세팅, 산 구조, 차례 진행 -->
+      <div class="col-stack">
+
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>📦 게임 준비 &amp; 인원수별 토큰 조정</h2>
+            <span class="sec-tag">2~4인 세팅</span>
+          </div>
+          <div class="sec-body">
+            <ol>
+              <li><strong>산 카드 18장</strong>을 숫자별(<code>5~10</code>) 세로 열로 배치(<strong>검은 원 바탕 카드</strong>가 맨 꼭대기).</li>
+              <li>각 산 세로의 맨 위에 해당 숫자의 <strong>점수 토큰</strong> 쌓기.</li>
+              <li><strong>보너스 점수 토큰 4개</strong>(<code>15 · 12 · 9 · 6점</code>)를 근처에 배치.</li>
+              <li>각자 자기 색 <strong>산양 미플 6개</strong>를 각 산 세로 <strong>맨 밑(카드 아래 출발 위치)</strong>에 1마리씩 배치.</li>
+            </ol>
+            <div class="alert-strip">
+              <strong>인원별 토큰 제거:</strong> <strong>4인</strong>=전부 사용(57개) · <strong>3인</strong>=종류별 <strong>1개씩 제거</strong>(51개) · <strong>2인</strong>=종류별 <strong>2개씩 제거</strong>(45개)
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>🏔️ 6개 산(5~10) 카드 수 &amp; 점수 토큰 표</h2>
+            <span class="sec-tag">높을수록 짧고 고점</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th style="width:40px;">산</th>
+                  <th style="width:68px;">등반 칸</th>
+                  <th style="width:52px;">4인</th>
+                  <th style="width:44px;">3인</th>
+                  <th style="width:44px;">2인</th>
+                  <th>비고</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="r-green"><td><span class="m-badge m-5">5</span></td><td>4장 (4칸)</td><td>12개</td><td>11개</td><td>10개</td><td>단독 <code>[5]</code> 가능</td></tr>
+                <tr class="r-amber"><td><span class="m-badge m-6">6</span></td><td>4장 (4칸)</td><td>11개</td><td>10개</td><td>9개</td><td>단독 <code>[6]</code> 가능</td></tr>
+                <tr><td><span class="m-badge m-7">7</span></td><td>3장 (3칸)</td><td>10개</td><td>9개</td><td>8개</td><td>2주사위 최빈값</td></tr>
+                <tr><td><span class="m-badge m-8">8</span></td><td>3장 (3칸)</td><td>9개</td><td>8개</td><td>7개</td><td>중거리 고득점</td></tr>
+                <tr class="r-sky"><td><span class="m-badge m-9">9</span></td><td>2장 (2칸)</td><td>8개</td><td>7개</td><td>6개</td><td>최단 2칸 등정</td></tr>
+                <tr class="r-sky"><td><span class="m-badge m-10">10</span></td><td>2장 (2칸)</td><td>7개</td><td>6개</td><td>5개</td><td>최고점 · 소진 빠름</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head amber">
+            <h2>🎲 차례 진행 &amp; '1' 특수 규칙</h2>
+            <span class="sec-tag">주사위 4개 자유 조합</span>
+          </div>
+          <div class="sec-body">
+            <ol>
+              <li><strong>주사위 4개 굴리기:</strong> 결과 중 <strong><code>1</code> 눈금이 2개 이상</strong>이면 <strong><code>1</code> 1개만 남기고 나머지 <code>1</code>들을 원하는 눈금(1~6)</strong>으로 변경 가능.</li>
+              <li><strong>자유 그룹 묶기:</strong> 4개를 원하는 조합으로 묶음. 그룹당 <strong>1~4개 개수 제한 없음</strong>. 같은 합계 그룹을 여러 개 만들어도 됨.</li>
+              <li><strong>산양 이동:</strong> 각 그룹 눈의 합(<code>5~10</code>)에 해당하는 산의 내 산양을 <strong>1칸씩 위로</strong> 이동. <strong>5~10 범위 밖</strong> 합계는 무시.</li>
+              <li>모든 그룹 사용 후 시계 방향 다음 사람 차례.</li>
+            </ol>
+            <div class="tip-strip">
+              <strong>예시:</strong> 주사위 <code>5, 3, 3, 6</code> → <code>[5]=5</code>, <code>[3+3]=6</code>, <code>[6]=6</code> → 5번 산 1칸↑ + 6번 산 2칸↑!
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 오른쪽 열: 정상 규칙, 보너스, 종료 및 동점, 핵심 FAQ -->
+      <div class="col-stack">
+
+        <div class="sec-box">
+          <div class="sec-head crimson">
+            <h2>👑 산 꼭대기(검은 원) 규칙 &amp; 밀어내기</h2>
+            <span class="sec-tag">정상엔 단 1마리만!</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>오르는 길 공유:</strong> 일반 칸(출발 위치 포함)에는 산양이 <strong>여러 마리 함께</strong> 있을 수 있음.</li>
+              <li><strong>정상 단독 점유:</strong> <strong>맨 꼭대기(검은 원 바탕)</strong>에는 <strong>단 1마리</strong>만 존재 가능.</li>
+              <li><strong>정상 도착 &amp; 내쫓기:</strong> 내 산양이 꼭대기에 도착하면 즉시 <strong>해당 산 점수 토큰 1개</strong> 획득. 그 자리에 있던 <strong>상대 산양은 맨 바닥(카드 아래 출발 위치)으로 내쫓김</strong>.</li>
+              <li><strong>이미 정상일 때 (연속 득점):</strong> 내 산양이 이미 꼭대기에 있는데 그 숫자 그룹이 나왔다면 이동 없이 <strong>점수 토큰을 또 획득</strong>(한 차례에 여러 번 나오면 여러 개 획득).</li>
+              <li><strong>토큰 소진 시:</strong> 점수 토큰이 떨어진 산에서는 더 이상 토큰을 못 받음(이동·내쫓기·동점 대비 점유는 가능).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head sky">
+            <h2>🏆 보너스 점수 토큰 (6종 세트)</h2>
+            <span class="sec-tag">15 · 12 · 9 · 6점</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>점수 토큰 6종류(<code>5, 6, 7, 8, 9, 10</code>)를 각 1개 이상</strong> 모은 순간, 남아 있는 보너스 토큰 중 <strong>가장 높은 점수 토큰</strong>을 즉시 획득.</li>
+              <li><strong>중복 획득 가능:</strong> 이미 보너스를 받은 사람도 6종 세트를 <strong>또 모으면(각 2개 이상)</strong> 남은 최고 보너스 토큰을 추가로 획득!</li>
+              <li><strong>반납 없음:</strong> 모은 일반 점수 토큰은 소모하지 않고 그대로 최종 점수에 합산.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>🏁 게임 종료 조건 &amp; 동점 처리</h2>
+            <span class="sec-tag">균등 차례 진행</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>종료 발동 (둘 중 하나):</strong>
+                <br>① <strong>보너스 점수 토큰 4개</strong>가 모두 소진, <strong>OR</strong>
+                <br>② <strong>일반 점수 토큰 중 3종류</strong>가 모두 소진.</li>
+              <li><strong>마지막 차례:</strong> 조건 충족 시 <strong>시작 플레이어 바로 전 사람까지</strong> 진행하여 <strong>전원 동일한 차례 수</strong>를 마친 뒤 종료.</li>
+              <li><strong>승리:</strong> 일반 점수 토큰 + 보너스 점수 토큰 총합 최다 승리.</li>
+              <li><strong>동점 처리:</strong>
+                <br>① <strong>맨 꼭대기(정상)에 있는 산양 미플이 더 많은</strong> 사람
+                <br>② <strong>더 높은 숫자의 산 꼭대기</strong>에 산양이 있는 사람</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head red">
+            <h2>⚠️ 플레이 중 필수 체크 (FAQ 핵심)</h2>
+            <span class="sec-tag">오류 방지</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><code>1</code>이 2개+ 나와도 <strong>최소 1개의 <code>1</code>은 남겨야 함</strong>(전부 변경 불가).</li>
+              <li>내쫓긴 산양은 1번째 카드가 아니라 <strong>카드 바깥 맨 밑 출발 위치</strong>로 복귀.</li>
+              <li>한 차례에 정상 바로 아래에서 같은 숫자 2그룹 → <strong>도착(1개) + 유지(1개) = 총 2개</strong> 즉시 획득.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!matches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function jump(n) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (n + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const t = (q || '').trim();
+        if (!t) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, t)); });
+        if (matches.length) jump(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); jump(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => jump(idx - 1));
+      nextBtn.addEventListener('click', () => jump(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

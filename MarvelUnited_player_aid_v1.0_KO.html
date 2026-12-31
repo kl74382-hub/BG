@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>마블 유나이티드 (Marvel United) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.2px;
+    line-height: 1.42;
+    color: #1e293b;
+    background-color: #f1f5f9;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #1e293b;
+    color: #fef08a;
+    border-color: #b91c1c;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #991b1b;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #7f1d1d;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #b91c1c;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #fef2f2;
+    border-color: #b91c1c;
+    color: #991b1b;
+  }
+  .badge-game {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 340px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #b91c1c;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #64748b; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #991b1b; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #fef2f2; border-color: #b91c1c; color: #991b1b; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #dc2626; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #854d0e;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #991b1b;
+    color: #ffffff;
+    outline: 2px solid #0f2347;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 15px 19px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+  }
+  .page-divider {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #991b1b;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 17.5px;
+    font-weight: 900;
+    color: #0f2347;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.5px; color: #475569; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.8px;
+    color: #0f2347;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시적 색상) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #0f2347 0%, #1e3a8a 52%, #991b1b 100%);
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 7px 12px;
+    margin-bottom: 9px;
+    flex-wrap: wrap;
+  }
+  .flow-step { text-align: center; flex: 1; min-width: 110px; }
+  .flow-step strong { display: block; font-size: 11.4px; color: #fef08a; font-weight: 800; }
+  .flow-step span { font-size: 9.8px; color: #f8fafc; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 14px; }
+
+  /* 섹션 제목 */
+  .sec-bar {
+    background: #0f2347;
+    color: #ffffff;
+    font-size: 11.6px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 5px;
+    margin: 9px 0 6px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sec-bar.red    { background: #991b1b; color: #ffffff; }
+  .sec-bar.purple { background: #581c87; color: #ffffff; }
+  .sec-bar.green  { background: #14532d; color: #ffffff; }
+  .sec-bar span.sub { font-size: 9.8px; color: #fef08a; font-weight: 700; }
+
+  /* 그리드 & 테이블 */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; margin-bottom: 6px; }
+  .box {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 7px 9px;
+    background: #ffffff;
+  }
+  .box.tint-blue  { background: #eff6ff; border-color: #bfdbfe; }
+  .box.tint-red   { background: #fef2f2; border-color: #fecaca; }
+  .box.tint-amber { background: #fffbeb; border-color: #fde68a; }
+  .box h4 {
+    margin: 0 0 4px 0;
+    font-size: 11.2px;
+    font-weight: 800;
+    color: #0f2347;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 2px;
+  }
+  .box ul, .box ol { margin: 0; padding-left: 15px; }
+  .box li { margin-bottom: 2.5px; }
+
+  table.aid-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.6px;
+    margin-bottom: 7px;
+  }
+  table.aid-table th, table.aid-table td {
+    border: 1px solid #cbd5e1;
+    padding: 4px 6px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.aid-table th {
+    background: #eff6ff;
+    color: #0f2347;
+    font-weight: 800;
+  }
+  table.aid-table tr:nth-child(even) td { background: #f8fafc; }
+
+  .pill {
+    display: inline-block;
+    font-size: 9.8px;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .p-green  { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  .p-red    { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  .p-amber  { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+  .p-blue   { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+  .p-navy   { background: #e2e8f0; color: #0f2347; border: 1px solid #94a3b8; }
+
+  .errata-strip {
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    border-left: 4px solid #b91c1c;
+    border-radius: 5px;
+    padding: 6px 9px;
+    margin-bottom: 7px;
+    color: #7f1d1d;
+    font-size: 10.5px;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    body {
+      background: #ffffff;
+      padding: 0;
+      font-size: 10.2px;
+      line-height: 1.35;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      box-shadow: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      max-width: 100%;
+    }
+    .flow-banner, .sec-bar, .pill, .box, table.aid-table th, .errata-strip {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+  <!-- 상단 고정 내비게이션 -->
+  <nav class="top-nav-bar" aria-label="에이드 도구 바">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="MarvelUnited.html" class="btn-web">📖 통합 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">🛡️ Marvel United v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 빠른 검색 (/)" aria-label="에이드 검색">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== PAGE 1: 기본 게임 핵심 참조표 ==================== -->
+  <article class="page-card">
+    <header class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🛡️ 마블 유나이티드 (Marvel United) — 플레이어 에이드</h1>
+        <div class="aid-subtitle">1~4인 협력 · 약 40분 · 기본 게임 + 4대 확장(Spider-Verse · 가오갤 · 블랙 팬서 · 아스가르드) + 1인 모드 + 공식 FAQ 2.1</div>
+      </div>
+      <div class="credits-tag">
+        <strong>v1.0 (KO) · Page 1 / 2</strong><br>
+        Andrea Chiarvesio · Eric M. Lang (CMON / 보드엠)
+      </div>
+    </header>
+
+    <div class="flow-banner">
+      <div class="flow-step"><strong>① 빌런 차례 (선공)</strong><span>최종 계획 1장 위→아래 해결</span></div>
+      <div class="flow-arrow">➜</div>
+      <div class="flow-step"><strong>② 히어로 차례 ×3</strong><span>1임무 완료 후엔 ×2로 가속!</span></div>
+      <div class="flow-arrow">➜</div>
+      <div class="flow-step"><strong>③ 임무 2개 완료</strong><span>빌런 직접 공격 해금</span></div>
+      <div class="flow-arrow">➜</div>
+      <div class="flow-step"><strong>④ 빌런 체력 0</strong><span>히어로 팀 즉시 승리</span></div>
+    </div>
+
+    <div class="sec-bar">1. 초기 세팅 8단계 &amp; 승패 조건 <span class="sub">초플 추천 빌런: RED SKULL</span></div>
+    <div class="grid-2">
+      <div class="box">
+        <h4>⚙️ 세팅 요약</h4>
+        <ol>
+          <li><strong>임무 안내 보드</strong> 중앙 + 임무 카드 3장(시민 9·갱단 9·위협 4칸) 배치.</li>
+          <li><strong>빌런 대시보드</strong> 위쪽 배치 + 인원별 체력 토큰 (+트랙 마커 “0”).</li>
+          <li>무작위 <strong>장소 카드 6장</strong> 원형 배치 + 표시된 칸에 시민/갱단 세팅.</li>
+          <li>빌런 <strong>위협 카드 6장</strong> 섞어 각 장소 하단에 앞면 배치 + 위협 토큰 1개씩(부하는 체력 토큰 배치).</li>
+          <li>빌런 <strong>최종 계획 12장</strong> 섞어 아무 장소 옆 배치 + <strong>빌런 피규어</strong>.</li>
+          <li>히어로 피규어 전원 <strong>빌런 맞은편 장소</strong> 배치 + 개인 덱(12장) 셔플 후 <strong>3장 드로우</strong> → 빌런 차례 시작!</li>
+        </ol>
+      </div>
+      <div class="box tint-red">
+        <h4>🏆 승리 &amp; 💀 패배 조건</h4>
+        <ul>
+          <li><span class="pill p-green">승리</span> <strong>임무 최소 2개 완료</strong> 후 빌런 대시보드의 <strong>체력 토큰을 모두 제거</strong>.</li>
+          <li><span class="pill p-red">패배 ①</span> 빌런 대시보드의 <strong>사악한 음모(계획)</strong> 조건 달성.</li>
+          <li><span class="pill p-red">패배 ②</span> 빌런이 최종 계획 카드를 뽑아야 하는데 <strong>더미가 빈 경우</strong>.</li>
+          <li><span class="pill p-red">패배 ③</span> 어떤 히어로가 차례 시작 시 <strong>자신의 덱과 손 모두가 빈 경우</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec-bar red">2. 빌런 차례 (4단계: 위 → 아래 순서대로) <span class="sub">게임 시작 항상 빌런 선공</span></div>
+    <table class="aid-table">
+      <thead>
+        <tr><th style="width:20%;">단계</th><th>해결 방법 및 주의사항</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 빌런 이동</strong></td>
+          <td>표시 숫자만큼 <strong>시계 방향</strong> 이동. 멈춘 장소(<strong>0 이동 포함</strong>) 위협 카드에 <strong>이동 멈춤 기호(⟳)</strong>가 있으면 즉시 발동.</td>
+        </tr>
+        <tr>
+          <td><strong>② 쾅! (BAM!)</strong></td>
+          <td>카드에 쾅!이 있으면 <strong>빌런 대시보드 쾅!</strong> + 현재 공개된 <strong>모든 위협 카드의 쾅!</strong> 발동.</td>
+        </tr>
+        <tr>
+          <td><strong>③ 갱단/시민 추가</strong></td>
+          <td><strong>[왼쪽 인접 · 빌런 장소(중앙) · 오른쪽 인접]</strong> 순(시계 방향)으로 추가. 장소마다 <strong>갱단 먼저 → 시민 다음</strong>. 게임 중 칸 아이콘 무시(빈 칸 자유 배치). <strong>빈 칸 없으면</strong> 토큰 반납 + <strong>빌런 과포화 발동</strong>(원칙 장소당 1회; <em>Ultron·Red Skull·Ronan은 못 놓은 토큰마다!</em>).</td>
+        </tr>
+        <tr>
+          <td><strong>④ 특수 효과</strong></td>
+          <td>최종 계획 카드에 텍스트 특수 효과가 있으면 가장 마지막에 해결.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="sec-bar">3. 히어로 차례 (4단계) &amp; 4대 행동 아이콘 <span class="sub">차례 리듬: 히어로 3회 → (1임무 후) 2회마다 빌런 1회</span></div>
+    <div class="grid-2">
+      <div class="box">
+        <h4>🃏 차례 진행 4단계</h4>
+        <ol>
+          <li><strong>카드 뽑기:</strong> 덱에서 <strong>1장</strong> 드로우 (KO 상태면 세우고 <strong>4장</strong>; 손패 제한 없음).</li>
+          <li><strong>카드 사용:</strong> 손에서 1장을 스토리라인 맨 오른쪽에 앞면 배치.</li>
+          <li><strong>행동 해결:</strong> <strong>내 카드 + 직전 히어로 카드(빌런 카드 무시)</strong>의 하단 기호 전체를 자유 순서로 사용. 특수 효과는 <strong>내 카드 것만</strong> 자유 타이밍 사용. 보유 행동 토큰 언제든 소모 가능.</li>
+          <li><strong>장소 효과:</strong> 위협이 없는 장소에서 종료 시 <strong>차례 종료 효과</strong> 사용 (차례당 1곳만).</li>
+        </ol>
+      </div>
+      <div class="box">
+        <h4>🎯 4대 행동 아이콘</h4>
+        <ul>
+          <li><span class="pill p-green">👟 이동</span> 인접한 장소 1곳으로 이동(양방향).</li>
+          <li><span class="pill p-red">💥 공격</span> 같은 장소 적 1명에게 피해 1: 갱단 소탕 / 부하 체력 -1 / <strong>빌런 체력 -1 (2임무 완료 후)</strong>.</li>
+          <li><span class="pill p-amber">⭐ 영웅</span> 같은 장소 시민 1명 구조 <strong>또는</strong> 위협 카드에 영웅 토큰 1개 배치(보통 3개로 제거).</li>
+          <li><span class="pill p-blue">⚡ 만능</span> 이동·공격·영웅 중 원하는 1가지 수행.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec-bar">4. 임무 완료 보너스 · 히어로 피해 &amp; KO · 기본 도전 과제</div>
+    <div class="grid-3">
+      <div class="box tint-blue">
+        <h4>🔓 임무 완료 해제 (순서 무관)</h4>
+        <ul>
+          <li><strong>1번째 완료:</strong> 빌런 압박 시작 (히어로 <strong>2장마다</strong> 빌런 행동).</li>
+          <li><strong>2번째 완료:</strong> 지금부터 <strong>빌런 직접 공격 가능</strong>(같은 차례 즉시 가능).</li>
+          <li><strong>3번째 완료(선택):</strong> 모든 히어로 즉시 <strong>카드 1장 드로우</strong>.</li>
+        </ul>
+      </div>
+      <div class="box tint-red">
+        <h4>💔 피해 · KO · 무적</h4>
+        <ul>
+          <li><strong>피해 1:</strong> 손패 1장을 개인 덱 <strong>맨 밑</strong>에 넣음.</li>
+          <li><strong>KO (손 0장):</strong> 피규어 눕힘(<strong>모든 효과 무시</strong>) + <strong>빌런 쾅!만</strong> 즉시 발동(연쇄 가능). 다음 차례에 세우고 <strong>4장 드로우</strong>.</li>
+          <li><strong>무적:</strong> 다음 차례 <strong>시작 직전</strong> 제거.</li>
+        </ul>
+      </div>
+      <div class="box tint-amber">
+        <h4>🔥 기본 도전 과제 (덱 조정)</h4>
+        <ul>
+          <li><strong>일반:</strong> 덱에서 <code>[만능 ⚡]</code> 카드 1장 제거.</li>
+          <li><strong>어려움:</strong> 덱에서 <code>[만능 ⚡⚡]</code> 카드 1장 제거.</li>
+          <li><strong>영웅적:</strong> <code>[만능 ⚡]</code> 1장 + <code>[만능 ⚡⚡]</code> 1장 모두 제거.</li>
+          <li><em>(다수 보유 히어로도 1장만 제거)</em></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== PAGE 2: 1인 모드 · 4대 확장 · 핵심 에라타/FAQ ==================== -->
+  <article class="page-card page-divider">
+    <header class="aid-header">
+      <div class="aid-title-wrap">
+        <h2 class="aid-title">🧩 마블 유나이티드 — 1인 모드 · 4대 확장 · 공식 에라타/FAQ</h2>
+        <div class="aid-subtitle">S.H.I.E.L.D. 1인 규칙 + Enter the Spider-Verse · Guardians of the Galaxy Remix · Rise of the Black Panther · Tales of Asgard</div>
+      </div>
+      <div class="credits-tag">
+        <strong>v1.0 (KO) · Page 2 / 2</strong><br>
+        공식 FAQ 2.1 (2022.01.07) 반영
+      </div>
+    </header>
+
+    <div class="sec-bar green">5. S.H.I.E.L.D. 1인 플레이 규칙 <span class="sub">KO 시 즉시 패배!</span></div>
+    <table class="aid-table">
+      <thead>
+        <tr><th style="width:20%;">구분</th><th>1인 전용 핵심 규칙</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>준비 변경점</strong></td>
+          <td>히어로 <strong>3명</strong> 선택 후 카드 36장을 <strong>하나의 통합 덱</strong>으로 셔플(뒷면 정보 활용 가능) · 빌런 체력 <strong>3인 기준</strong> · 시작 손패 <strong>5장</strong> 드로우.</td>
+        </tr>
+        <tr>
+          <td><strong>진행 · 소유권</strong></td>
+          <td>매 차례 손패 중 아무 히어로 카드나 사용(동일 히어로 연속 가능; 직전 카드 <em>특수 효과는 여전히 불가</em>). <strong>행동 토큰·손패 = 플레이어 소유</strong>(아무 히어로 차례 사용/피해 시 아무 카드 버림). “다른 플레이어”=자신 / “자신”=해당 히어로(무적은 그 히어로만 유지). 3번째 임무 완료 시 <strong>3장 드로우</strong>. <strong>KO = 즉시 패배!</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="sec-bar purple">6. 4대 확장 빌런 &amp; 전용 도전 모드 요약 <span class="sub">모든 확장 자유 믹스 가능</span></div>
+    <table class="aid-table">
+      <thead>
+        <tr>
+          <th style="width:18%;">확장 / 히어로</th>
+          <th style="width:41%;">빌런 핵심 규칙 (체력 · 쾅! · 과포화 · 패배)</th>
+          <th style="width:41%;">전용 도전 모드 &amp; 핵심 장소</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>🕷️ Spider-Verse</strong><br>Spider-Man<br>Ghost-Spider<br>Miles Morales</td>
+          <td><strong>Green Goblin:</strong> 위협을 별도 덱으로 두고 시작. 대시보드에 시민 있으면 <strong>피해 면역</strong>(같은 장소 ⭐⭐로 구조). <strong>쾅!/과포화:</strong> 시계 방향 위협 없는 다음 장소에 위협 1장 배치(+쾅! 시 같은 장소 피해 1). <strong>패배:</strong> 6곳 모두 위협 배치.</td>
+          <td><strong>시크릿 아이덴티티:</strong> 기자 3개 배치(히어로 인접2+빌런1). 기자 장소에서 👟 외 행동 시 노출+1(차례당 최대1; ⭐로 원거리 이동 가능, 같은 장소서 이동 시 노출+1). <strong>노출 3:</strong> 피해 1 + 다음 차례 뒷면 플레이(이후 면역).<br><em>장소:</em> Daily Bugle(최종계획 덱조작), Osborn(💥), OsCorp(👟), 미드타운(⭐), 퀸즈(1~2장→+1장), 브루클린 다리.</td>
+        </tr>
+        <tr>
+          <td><strong>🚀 가오갤 Remix</strong><br>Star-Lord<br>Rocket<br>Groot</td>
+          <td><strong>Ronan (5/9/12):</strong> 히어로 KO마다 KO 토큰 획득. <strong>쾅!:</strong> 같은 장소 히어로 1명 피해 2(히어로 선택). <strong>과포화:</strong> 못 올린 토큰 <strong>1개마다</strong> 히어로 1명 피해 2. <strong>패배:</strong> 도합 KO 토큰 4개. <em>(위협 탈옥: 탈출 시 👟 대신 💥)</em></td>
+          <td><strong>플랜 B 도전:</strong> 기본 임무 대신 칸이 더 많은 플랜 B 임무 3장 사용. 빌런 처치 외에 <strong>플랜 B 3장 모두 완료 시 즉시 승리!</strong><br><em>장소:</em> Morag(⚡), The Milano(자유이동), Xandar(3장까지 뽑기), Knowhere(토큰1→👟💥⭐ 중 2), Kyln(카드1 밑→위협토큰1), Collector(토큰1→+1장).</td>
+        </tr>
+        <tr>
+          <td><strong>🐾 블랙 팬서</strong><br>Black Panther<br>Shuri<br>Winter Soldier</td>
+          <td><strong>Killmonger (6/9/12):</strong> <strong>쾅!:</strong> 같은 장소 전원 피해 1 + 맨 왼쪽 시민/갱단을 위기 토큰으로 대체. <strong>과포화:</strong> 빌런 장소 맨 왼쪽 시민/갱단을 위기 토큰으로 대체. <strong>패배:</strong> 4곳 이상 장소에 위기 토큰. <em>(용병들: 갱단 피해 2 필요)</em></td>
+          <td><strong>위험에 처한 장소:</strong> 각자 번호 쌍 토큰 1개씩 서로 다른 장소에 배치. 그 장소 과포화 시 해당 히어로 <strong>피해 1</strong>(일반 과포화 동시 적용).<br><em>장소:</em> Golden City(자유이동), Great Mound(카드1 밑→위기1 제거), Jabari(⚡), 왕궁(덱 서치 맨위), Shuri 연구실(3장까지), Warrior Falls(💥1).</td>
+        </tr>
+        <tr>
+          <td><strong>⚡ 아스가르드</strong><br>Thor<br>Valkyrie<br>Korg</td>
+          <td><strong>Loki (3/5/7):</strong> KO 시 쾅! 대신 <strong>최종 계획 1장 뒷면 추가</strong>! <strong>쾅!:</strong> 같은 장소 전원 피해 1. <strong>과포화:</strong> 체력 토큰 +1(시작 체력 초과 가능). <em>(환각: 빌런 피해 면역 / 혼자 있는 히어로: 다른 히어로 없음, 빌런 동석 무관)</em></td>
+          <td><strong>배신자 도전 (3~4인):</strong> 충성 비밀 배분 + 불신 1 + ⚡ 1. 차례에 뒷면 플레이로 불신 제거. <strong>2번째 임무 완료 즉시:</strong> 동시 지목→공개. 맞춘 충직자 ⚡+1 / 불신 남은 충직자 즉시 KO 피해. 배신자는 히어로 제거 후 빌런 조종(2장 보고 1장 사용·1장 밑).<br><em>장소:</em> Valhalla(손패 임의 멀리건, 전부 넣어도 KO 안됨), Bifrost, 관측소, 금고, 궁전, 알현실.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="sec-bar red">7. 공식 에라타 &amp; 실전 빈출 FAQ 체크리스트 <span class="sub">공식 FAQ 2.1 + CMON/BGG</span></div>
+    <div class="errata-strip">
+      <strong>🚨 [필수 에라타] 본판 Red Skull 위협 카드 “MADAME HYDRA” (체력 5):</strong> 쾅! 효과를 “이 장소 모든 히어로 <s>피해 2</s> / 누구라도 <s>위기 2</s>로 방어” → <strong>“피해 1 / 누구라도 위기 토큰 1개로 방어”</strong>로 수정 적용! (장소 무관 히어로 1명만 받으면 전원 방어)
+    </div>
+    <table class="aid-table">
+      <thead>
+        <tr><th style="width:26%;">상황 / 쟁점</th><th>공식 판정</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>피해 2 필요 갱단</strong></td><td>갱단은 체력이 없어 피해 누적 불가 — <strong>한 차례에 피해 2를 모두</strong> 입혀야 소탕됨.</td></tr>
+        <tr><td><strong>KO &amp; 부하 쾅! / 동시 KO</strong></td><td>KO 시 <strong>빌런 대시보드 쾅!만</strong> 발동(부하 쾅! X). 2명 이상 동시 KO면 <strong>KO된 히어로마다</strong> 쾅! 발동.</td></tr>
+        <tr><td><strong>무적 vs 차례 시작 피해</strong></td><td>무적은 <strong>차례 시작 직전</strong> 소멸 → ‘차례 시작 시 피해’ 위협은 무적 사라진 뒤 피해를 입힘! (손 1장이면 뽑기 전 KO→차례 스킵)</td></tr>
+        <tr><td><strong>무적 &amp; 피해 대리 지원</strong></td><td>무적 토큰 보유 히어로도 “누군가 피해를 받아 불이익을 막는 효과”에 지원 가능하며, 피해도 받지 않음.</td></tr>
+        <tr><td><strong>HULK 스매쉬! / Red Skull</strong></td><td>HULK 제외 같은 장소 모든 히어로·갱단·부하·빌런(2임무 후) 피해 1, <strong>시민은 버려짐</strong>. Red Skull 쾅!은 <strong>히어로 없어도 공포 +2</strong>.</td></tr>
+        <tr><td><strong>Green Goblin / Kraven</strong></td><td>Green Goblin 쾅!으로 <strong>새로 놓인 위협 카드의 쾅!은 이번 턴 미발동</strong>. Kraven은 다른 적합 장소 없으면 현재 장소에 피해.</td></tr>
+        <tr><td><strong>미사용 행동 / 장소 이동</strong></td><td>남은 행동 아이콘은 토큰으로 교환 불가. 차례 종료 장소 효과로 ‘차례 종료 시 피해’ 위협 장소로 이동 시 <strong>피해 없음</strong>(타이밍 경과).</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const p = mark.parentNode;
+          if (p) { p.replaceChild(document.createTextNode(mark.textContent), mark); p.normalize(); }
+        });
+      }
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: n => (!n.textContent || !n.textContent.trim()) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const text = tn.textContent, tLower = text.toLowerCase();
+          let idx = tLower.indexOf(qLower);
+          if (idx === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (idx !== -1) {
+            if (idx > last) frag.appendChild(document.createTextNode(text.substring(last, idx)));
+            const m = document.createElement('mark');
+            m.className = 'search-highlight';
+            m.textContent = text.substring(idx, idx + query.length);
+            matches.push(m);
+            frag.appendChild(m);
+            last = idx + query.length;
+            idx = tLower.indexOf(qLower, last);
+          }
+          if (last < text.length) frag.appendChild(document.createTextNode(text.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return matches;
+      }
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!currentMatches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+      function goToMatch(i) {
+        if (!currentMatches.length) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) currentMatches[currentIndex].classList.remove('active-match');
+        currentIndex = (i + currentMatches.length) % currentMatches.length;
+        const t = currentMatches[currentIndex];
+        t.classList.add('active-match');
+        t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+      function performSearch(q) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (q || '').trim();
+        if (!trimmed) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { currentMatches = currentMatches.concat(highlightText(c, trimmed)); });
+        if (currentMatches.length) goToMatch(0);
+        else updateUI();
+      }
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); goToMatch(e.shiftKey ? currentIndex - 1 : currentIndex + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; performSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; performSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>맨덤의 던전 (Dungeon of Mandom) – 통합 웹 매뉴얼 &amp; 몬스터·아이템·FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1c1917;
+      background-color: #f5f5f4;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #d6d3d1;
+      box-shadow: 0 4px 16px rgba(28, 25, 23, 0.08);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #1c1917;
+      color: #fafaf9;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #44403c;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #292524;
+      color: #fef08a;
+      border-color: #b91c1c;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #991b1b;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #7f1d1d;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #b91c1c;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-mandom {
+      background: #fef2f2;
+      color: #7f1d1d;
+      border: 1px solid #fca5a5;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fafaf9;
+      border: 1px solid #d6d3d1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #991b1b;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(153, 27, 27, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #78716c;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #1c1917;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #991b1b;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #d6d3d1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #44403c;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #fef2f2;
+      border-color: #991b1b;
+      color: #7f1d1d;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #a8a29e;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #d6d3d1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #44403c;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #fef2f2;
+      color: #7f1d1d;
+      border-color: #f87171;
+    }
+    .tab-btn.active {
+      background: #1c1917;
+      color: #fef08a;
+      border-color: #1c1917;
+      box-shadow: 0 2px 8px rgba(28, 25, 23, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e7e5e4;
+      color: #44403c;
+    }
+    .tab-btn.active .tab-count {
+      background: #b91c1c;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(28, 25, 23, 0.06);
+      border: 1px solid #e7e5e4;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #991b1b;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #1c1917;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #57534e;
+      margin: 0 0 12px 0;
+      line-height: 1.55;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f5f5f4;
+      color: #44403c;
+      border: 1px solid #d6d3d1;
+    }
+    .pill.crimson { background: #fef2f2; color: #7f1d1d; border-color: #fca5a5; }
+    .pill.obsidian { background: #292524; color: #fef08a; border-color: #1c1917; }
+    .pill.amber   { background: #fffbeb; color: #92400e; border-color: #fcd34d; }
+    .pill.green   { background: #f0fdf4; color: #166534; border-color: #86efac; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #fafaf9;
+      border: 1px solid #e7e5e4;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #57534e;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #d6d3d1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #292524;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #fef2f2;
+      border-color: #991b1b;
+      color: #7f1d1d;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1c1917;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #991b1b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.amber {
+      color: #78350f;
+      border-bottom-color: #d97706;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #7f1d1d;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f5f5f4;
+      border: 1px solid #e7e5e4;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1c1917;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #1c1917 0%, #450a0a 55%, #991b1b 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 110px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #fafaf9; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 다크 배너 (어두운 배경 내 제목 명시적 흰색) */
+    .dark-banner {
+      background: linear-gradient(135deg, #1c1917 0%, #450a0a 60%, #7f1d1d 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .dark-banner h2.banner-title,
+    .dark-banner h3.banner-title {
+      margin: 0 0 6px 0;
+      font-size: 18px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .dark-banner .banner-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f5f5f4;
+    }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e7e5e4;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #292524;
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #fafaf9;
+    }
+    .row-green td { background: #f0fdf4 !important; }
+    .row-amber td { background: #fffbeb !important; }
+    .row-red td   { background: #fef2f2 !important; }
+    .row-stone td { background: #f5f5f4 !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #f5f5f4;
+      border: 1px solid #d6d3d1;
+      border-left: 4px solid #292524;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #1c1917;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+    .success-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid #16a34a;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #14532d;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-green { color: #166534; font-weight: 800; }
+    .c-amber { color: #92400e; font-weight: 800; }
+    .c-red   { color: #b91c1c; font-weight: 800; }
+    .c-dark  { color: #1c1917; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.8px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-torch  { background: #fffbeb; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-grail  { background: #eff6ff; color: #1e40af; border: 1px solid #93c5fd; }
+    .bt-spear  { background: #f0fdf4; color: #166534; border: 1px solid #86efac; }
+    .bt-sword  { background: #faf5ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .bt-armor  { background: #f5f5f4; color: #1c1917; border: 1px solid #a8a29e; }
+    .bt-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    /* 2단 & 3단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0 16px 0;
+    }
+    .action-card {
+      border: 1px solid #d6d3d1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .action-card-head {
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      color: #ffffff;
+    }
+    .action-card-head.crimson  { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
+    .action-card-head.obsidian { background: linear-gradient(135deg, #1c1917 0%, #44403c 100%); }
+    .action-card-head.amber    { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
+    .action-card-head.green    { background: linear-gradient(135deg, #14532d 0%, #15803d 100%); }
+    .action-card-head h3.ac-title,
+    .action-card-head h4.ac-title {
+      margin: 0;
+      font-size: 13.8px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .action-card-head .ac-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .action-card-body {
+      padding: 11px 13px;
+      font-size: 12.7px;
+    }
+
+    .mini-card {
+      background: #fafaf9;
+      border: 1px solid #d6d3d1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 13.8px;
+      font-weight: 800;
+      color: #1c1917;
+      border-bottom: 1px solid #e7e5e4;
+      padding-bottom: 5px;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #d6d3d1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #fafaf9;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #1c1917;
+      border-bottom: 1px solid #e7e5e4;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #292524;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #991b1b;
+      color: #ffffff;
+      outline: 2px solid #1c1917;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #fafaf9;
+      border: 1px solid #e7e5e4;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #1c1917;
+      background: #ffffff;
+      border: 1px solid #d6d3d1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #991b1b;
+      box-shadow: 0 0 0 2px rgba(153, 27, 27, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #991b1b;
+      color: #ffffff;
+      border: 1px solid #7f1d1d;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #b91c1c; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #44403c;
+      border: 1px solid #d6d3d1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #fef2f2; border-color: #991b1b; color: #7f1d1d; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #d6d3d1;
+      border-left: 4px solid #991b1b;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #1c1917; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #78716c;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1c1917;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .dark-banner, .action-card-head, .rule-table th,
+      .info-box, .warn-box, .tip-box, .success-box, .badge-type, .pill,
+      .row-green td, .row-amber td, .row-red td, .row-stone td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="DungeonOfMandom_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-mandom">⚔️ Dungeon of Mandom</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·아이템·몬스터·FAQ 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-codex">
+      <span>👹 몬스터·아이템 도감</span>
+      <span class="tab-count">13+6</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 Q&amp;A &amp; FAQ</span>
+      <span class="tab-count">7</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">
+        <span>⚔️ 맨덤의 던전 (Dungeon of Mandom)</span>
+      </h1>
+      <p class="game-hero-subtitle">
+        왕의 땅(Kingdom)이 아닌 시민의 땅 맨덤(Mandom) — 단 한 명의 용사에게 던전을 떠넘기며 장비를 빼앗고 몬스터를 쌓아 올리는 극한의 치킨 게임·블러핑·푸시유어럭 카드 게임
+      </p>
+      <div class="meta-pills">
+        <span class="pill obsidian">👥 2~4인용</span>
+        <span class="pill crimson">⏱️ 약 30분 · 10세+</span>
+        <span class="pill amber">🎭 치킨 게임 · 블러핑 · 심리전</span>
+        <span class="pill green">✍️ 우에스기 마사토 (Oink Games)</span>
+        <span class="pill">📘 한글판 2판 (보드엠 팩토리) v1.0</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (클릭 시 해당 탭 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-overview" class="chip-link">1. 개요 &amp; 구성품</a>
+        <a href="#sec-setup" class="chip-link">2. 게임 준비</a>
+        <a href="#sec-turn" class="chip-link">3. 차례 진행 (3행동)</a>
+        <a href="#sec-dungeon" class="chip-link">4. 던전 도전 &amp; 판정</a>
+        <a href="#sec-next-end" class="chip-link">5. 새 라운드 &amp; 종료</a>
+        <a href="#sec-items" class="chip-link">🛡️ 용사 &amp; 6종 아이템</a>
+        <a href="#sec-monsters" class="chip-link">👹 8종 13장 몬스터 도감</a>
+        <a href="#sec-threat" class="chip-link">📊 장비별 위협 분석</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 Q&amp;A &amp; FAQ 7선</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+
+      <!-- 라운드 전체 흐름 배너 -->
+      <div class="flow-bar">
+        <div class="flow-node">
+          <strong>1. 준비</strong>
+          <span>13장 덱·용사·6장비 배치</span>
+        </div>
+        <div class="flow-sep">➜</div>
+        <div class="flow-node">
+          <strong>2. 눈치 싸움 (입찰)</strong>
+          <span>던전 추가 / 장비 제거 / 패스</span>
+        </div>
+        <div class="flow-sep">➜</div>
+        <div class="flow-node">
+          <strong>3. 던전 도전</strong>
+          <span>최후 1명 진입 · 몬스터 공개</span>
+        </div>
+        <div class="flow-sep">➜</div>
+        <div class="flow-node">
+          <strong>4. 승패 &amp; 리셋</strong>
+          <span>2승 즉시 승리 / 2패 탈락</span>
+        </div>
+      </div>
+
+      <!-- 섹션 1: 개요 및 구성품 -->
+      <h2 id="sec-overview" class="section-header">1. 게임 개요 및 구성품</h2>
+      <div class="info-box">
+        <strong>🎯 핵심 목표:</strong> 매 라운드 플레이어들은 던전에 들어갈 단 한 명의 <strong>용사</strong>를 결정합니다. 던전에서 살아남으면 <span class="c-green">성공 토큰 1개</span>를 얻고, 살아남지 못하면 <span class="c-red">실패(요약 카드 빨간 면 뒤집기)</span>합니다. <strong>누군가 2번 성공하면 즉시 승리</strong>하며, <strong>2번 실패하면 게임에서 탈락</strong>합니다. 1명을 제외한 전원이 탈락해도 남은 1명이 즉시 승리합니다.
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:155px;">구성품</th>
+            <th style="width:68px;">수량</th>
+            <th>기능 및 핵심 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>용사 타일</strong></td>
+            <td><strong>1개</strong></td>
+            <td>던전에 들어갈 용사를 표시. 기본 체력 <strong>HP 3</strong> 보유. <span class="c-red">다른 아이템들과 달리 절대 제거 불가!</span></td>
+          </tr>
+          <tr>
+            <td><strong>아이템 타일</strong></td>
+            <td><strong>6개</strong></td>
+            <td><strong>방어구 2종</strong>(갑옷 HP+5, 방패 HP+3) + <strong>무기 4종</strong>(횃불, 성배, 창, 용사의 검). 몬스터에 대항.</td>
+          </tr>
+          <tr>
+            <td><strong>몬스터 카드</strong></td>
+            <td><strong>13장</strong></td>
+            <td>8종류(공격력 1~7, 9), 종류별 1장 또는 2장 구성. 각 카드에 공격 수치와 대응 무기 아이콘 표기.</td>
+          </tr>
+          <tr>
+            <td><strong>요약 카드</strong></td>
+            <td><strong>4장</strong></td>
+            <td><strong>앞면(흰색)</strong>: 몬스터 8종 공격력·대응 무기 요약. <strong>뒷면(붉은색)</strong>: 던전 <strong>1회 실패</strong> 상태 표시.</td>
+          </tr>
+          <tr>
+            <td><strong>성공 토큰</strong></td>
+            <td><strong>4개</strong></td>
+            <td>던전 성공 시 1개 획득. <strong>이미 1개를 가진 플레이어가 또 성공하면 즉시 승리!</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 섹션 2: 게임 준비 -->
+      <h2 id="sec-setup" class="section-header">2. 게임 준비 (세팅)</h2>
+      <ol>
+        <li><strong>몬스터 덱 구성:</strong> 13장의 몬스터 카드를 잘 섞어 하나의 덱으로 만든 뒤 <strong>뒷면(비공개)</strong>으로 테이블 중앙에 놓습니다.</li>
+        <li><strong>중앙 배치:</strong> <code>용사 타일(HP 3)</code>, <code>아이템 타일 6개</code>(모두 공개), <code>몬스터 카드 덱</code>을 테이블 중앙에 놓습니다. 선택된 몬스터 카드들을 쌓아 둘 <strong>'던전' 공간</strong>도 비워 둡니다.</li>
+        <li><strong>개인 요약 카드 &amp; 성공 토큰:</strong> 각 플레이어는 요약 카드 1장을 받아 <strong>흰색 면(정상 상태)</strong>이 위로 보이게 앞에 놓습니다. 테이블 중앙에 <strong>참가 인원수만큼</strong> 성공 토큰을 배치합니다.
+          <ul>
+            <li><strong>2인 플레이:</strong> 성공 토큰 2개, 요약 카드 2장 사용 (나머지 제외)</li>
+            <li><strong>3인 플레이:</strong> 성공 토큰 3개, 요약 카드 3장 사용 (나머지 제외)</li>
+            <li><strong>4인 플레이:</strong> 성공 토큰 4개, 요약 카드 4장 모두 사용</li>
+          </ul>
+        </li>
+        <li><strong>선 플레이어 결정:</strong> 먼저 시작할 플레이어를 정하고 시계방향으로 진행합니다.</li>
+      </ol>
+
+      <!-- 섹션 3: 차례 진행 -->
+      <h2 id="sec-turn" class="section-header">3. 차례 진행: 3가지 행동 중 택 1</h2>
+      <p>선 플레이어부터 시계방향으로 돌아가며 아래 <strong>3가지 행동 중 정확히 1가지</strong>를 수행합니다. <strong>한 명을 제외하고 모든 플레이어가 패스할 때까지</strong> 계속 반복합니다.</p>
+
+      <div class="grid-3">
+        <div class="action-card">
+          <div class="action-card-head crimson">
+            <h3 class="ac-title">1-A. 던전에 넣기</h3>
+            <span class="ac-tag">카드 확인 후</span>
+          </div>
+          <div class="action-card-body">
+            <p>덱 맨 위 몬스터 카드를 <strong>자신만 확인</strong>한 뒤, <strong>던전 자리에 비공개(뒤집어)</strong> 내려놓습니다.</p>
+            <ul>
+              <li>이미 던전에 카드가 있다면 <strong>약간 엇갈리게 겹쳐 놓아</strong> 던전에 총 몇 장이 쌓였는지 모두가 셀 수 있게 합니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <div class="action-card-head obsidian">
+            <h3 class="ac-title">1-B. 몬스터 제거</h3>
+            <span class="ac-tag">카드 확인 후</span>
+          </div>
+          <div class="action-card-body">
+            <p>확인한 몬스터 카드를 자기 앞에 <strong>비공개로</strong> 내려놓고, <strong>즉시 아이템 타일 1개</strong>를 골라 자기 앞으로 가져옵니다.</p>
+            <ul>
+              <li>가져온 카드와 타일은 <strong>제거된 것으로 간주</strong>(이번 라운드 미사용).</li>
+              <li><strong>아이템 타일</strong>은 모두가 볼 수 있지만, <strong>제거한 몬스터 카드</strong>는 오직 가져온 본인만 다시 볼 수 있습니다.</li>
+              <li><span class="c-red">용사 타일은 가져올 수 없습니다!</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <div class="action-card-head amber">
+            <h3 class="ac-title">2. 패스 (Pass)</h3>
+            <span class="ac-tag">카드 보기 전</span>
+          </div>
+          <div class="action-card-body">
+            <p>몬스터 카드를 <strong>보기 전에</strong> 패스를 선언합니다.</p>
+            <ul>
+              <li>아무 행동도 하지 않고 즉시 다음 플레이어 차례로 넘어갑니다.</li>
+              <li>패스하면 <strong>이번 라운드에서 완전히 빠지며</strong> 던전에도 들어가지 않습니다.</li>
+              <li>다음 라운드가 시작되면 다시 참여합니다.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <strong>⚠️ 중요 제약 2가지 (반드시 확인!):</strong>
+        <ul style="margin:6px 0 0 0;">
+          <li><strong>몬스터 덱 고갈 시 강제 패스:</strong> 만약 몬스터 카드 덱 13장이 다 떨어졌다면, 이후 차례가 돌아오는 플레이어들은 카드를 뽑을 수 없고 <strong>오로지 패스만</strong> 할 수 있습니다.</li>
+          <li><strong>아이템 고갈 &amp; 패스 착각 금지:</strong> <code>1-B. 몬스터 제거하기</code>를 실행해도 라운드에서 빠지는(패스하는) 것이 아닙니다! 또한 남은 아이템 타일이 0개라면 더 이상 <code>1-B</code>를 고를 수 없으므로, 패스하거나 카드를 뽑아 무조건 던전에 넣어야 합니다.</li>
+        </ul>
+      </div>
+
+      <!-- 섹션 4: 던전으로의 도전 -->
+      <h2 id="sec-dungeon" class="section-header">4. 던전으로의 도전 &amp; 승패 판정</h2>
+      <p>플레이어 중 <strong>한 명만 남기고 모두 패스</strong>했다면, 남은 한 명이 이번 라운드의 <strong>'용사'</strong>가 되어 즉시 던전 도전을 시작합니다.</p>
+
+      <ol>
+        <li><strong>장비 및 초기 HP 계산:</strong> 제거되지 않고 테이블 중앙에 <strong>남아 있는 아이템 타일 전부</strong>와 <strong>용사 타일(기본 HP 3)</strong>을 가지고 들어갑니다.
+          <ul>
+            <li>남은 <strong>갑옷(+5)</strong>·<strong>방패(+3)</strong>의 수치를 기본 <strong>HP 3</strong>에 더해 이번 도전의 시작 HP를 확정합니다 (최대 <code>HP 11</code>).</li>
+            <li><span class="c-red">한 번 소진된 체력은 던전 도중 회복되지 않습니다.</span></li>
+          </ul>
+        </li>
+        <li><strong>'용사의 검' 사전 지명 (보유 시 필수!):</strong> 남은 아이템 중 <strong>'용사의 검'</strong>이 있다면, <strong>던전 카드를 1장도 공개하기 전에</strong> 몬스터 종류 <strong>1가지 이름</strong>을 선언합니다.
+          <ul>
+            <li>대응 무기가 없는 <strong>'골렘(5)'</strong>이나 <strong>'마왕(7)'</strong>도 지명할 수 있습니다!</li>
+            <li>지명한 몬스터는 이번 도전에서 몇 번 등장하든 모두 피해 없이 무찌릅니다.</li>
+          </ul>
+        </li>
+        <li><strong>몬스터 순차 공개 &amp; 전투 해결:</strong> 던전에 비공개로 쌓여 있는 몬스터 카드를 <strong>하나씩 차례로 공개</strong>합니다.
+          <ul>
+            <li><strong>대응 무기 보유 시:</strong> 해당 몬스터를 즉시 무찌릅니다 (HP 피해 0). <strong>무기 아이템은 던전에 있는 동안 몇 번이라도 계속 사용 가능</strong>합니다.</li>
+            <li><strong>대응 무기 없을 시:</strong> 몬스터에게 피해를 입어 <strong>현재 HP에서 해당 몬스터의 공격 수치만큼 뺍니다.</strong></li>
+            <li><strong>주의 1 (해골전사):</strong> <code>해골전사(2)</code>는 <strong>횃불</strong>과 <strong>성배</strong> 중 <strong>하나만</strong> 갖고 있어도 무찌를 수 있습니다.</li>
+            <li><strong>주의 2 (골렘·마왕):</strong> <code>골렘(5)</code>과 <code>마왕(7)</code>은 기본 대응 무기가 없습니다 (용사의 검으로 지명하지 않는 한 무조건 HP 피해!).</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="grid-2">
+        <div class="success-box" style="margin:0;">
+          <strong>🏆 1. 도전 성공 (HP 1 이상 생존)</strong>
+          <p style="margin:6px 0 0 0;">던전의 모든 몬스터가 공개된 이후에도 <strong>용사의 HP가 남아 있다면(1 이상)</strong> 성공입니다! 즉시 <strong>성공 토큰 1개</strong>를 가져갑니다.<br><strong>★ 이미 성공 토큰 1개가 있는 플레이어가 또 성공하면 즉시 게임 승리!</strong></p>
+        </div>
+        <div class="warn-box" style="margin:0;">
+          <strong>💀 2. 도전 실패 (HP 0 이하)</strong>
+          <p style="margin:6px 0 0 0;">몬스터의 공격으로 <strong>용사의 HP가 0 이하</strong>가 되면 즉시 실패입니다! 자신의 <strong>요약 카드를 빨간 면</strong>으로 뒤집습니다.<br><strong>★ 이미 빨간 면(1회 실패)인 플레이어가 또 실패하면 즉시 게임에서 패배(탈락)!</strong></p>
+        </div>
+      </div>
+
+      <!-- 섹션 5: 새로운 라운드 & 게임 종료 -->
+      <h2 id="sec-next-end" class="section-header">5. 새로운 라운드 &amp; 게임 종료</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🔄 새로운 라운드 시작 규칙</h4>
+          <ul>
+            <li><strong>전면 초기화:</strong> 13장 몬스터 카드를 다시 모두 모아 섞고, 아이템 타일 6개와 용사 타일을 중앙에 원래대로 배치합니다.</li>
+            <li><strong>다음 선 플레이어:</strong> 원칙적으로 직전 라운드에서 <strong>던전에 도전했던 플레이어</strong>가 새 라운드의 선이 됩니다.</li>
+            <li><strong>도전자 탈락 시:</strong> 만약 직전 라운드 도전자가 2회 실패로 <strong>패배(탈락)</strong>했다면, 그 <strong>다음 시계방향 순서의 생존 플레이어</strong>부터 시작합니다.</li>
+            <li><strong>탈락자 처리:</strong> 두 번 실패한 패자는 더 이상 게임에 참여하지 않습니다.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>👑 게임 종료 및 승리 조건</h4>
+          <ul>
+            <li><strong>조건 ① (2회 성공):</strong> 플레이어 중 누군가가 <strong>성공을 두 번 달성</strong>(성공 토큰 2개)하면 그 즉시 해당 플레이어의 승리로 게임 종료!</li>
+            <li><strong>조건 ② (최후의 생존자):</strong> <strong>단 한 명의 플레이어만 남기고 모두가 패배(탈락)</strong>한 경우에도, 남은 최후의 1인이 즉시 승리하며 게임 종료!</li>
+          </ul>
+          <div class="tip-box" style="margin:8px 0 0 0; padding:8px 10px; font-size:12px;">
+            💡 <strong>핵심 심리:</strong> 이미 1실패(빨간 면)인 상대를 억지로 던전에 몰아넣어 탈락시키거나, 반대로 상대가 1성공일 때 안전한 던전을 절대 넘겨주지 않는 것이 핵심입니다.
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /#tab-manual -->
+
+    <!-- ==================== TAB 2: 몬스터·아이템 도감 ==================== -->
+    <div id="tab-codex" class="tab-content" style="display:none;">
+
+      <div class="dark-banner">
+        <h2 class="banner-title">👹 맨덤의 던전 완전 도감: 용사 · 6종 아이템 · 8종 13장 몬스터</h2>
+        <p class="banner-sub">한글판 2판 공식 구성품 및 요약 카드(MONSTERS) 기준 — 모든 공격력, 장수, 대응 무기 및 장비 제거 시 잔여 위협 수치 총정리</p>
+      </div>
+
+      <!-- 용사 & 6종 아이템 -->
+      <h2 id="sec-items" class="section-header">🛡️ 용사 타일 &amp; 6종 아이템 타일 완전 해설</h2>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:110px;">타일명</th>
+            <th style="width:82px;">구분</th>
+            <th style="width:130px;">효과 / 대응 대상</th>
+            <th>세부 규칙 및 전략적 가치</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-stone">
+            <td><strong>용사</strong></td>
+            <td><span class="badge-type bt-danger">제거 불가</span></td>
+            <td><strong>기본 HP 3</strong></td>
+            <td>모든 도전의 기본 체력. <strong>1-B 행동으로 절대 가져갈 수 없습니다.</strong> 방어구가 모두 제거되어도 최소 HP 3으로 진입합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>갑옷</strong></td>
+            <td><span class="badge-type bt-armor">방어구</span></td>
+            <td><strong>HP +5</strong></td>
+            <td>단일 최대 체력 보너스. 용사(3)+갑옷(5)=<code>HP 8</code>, 방패까지 있으면 최대 <code>HP 11</code>. 소진된 체력은 회복되지 않습니다.</td>
+          </tr>
+          <tr>
+            <td><strong>방패</strong></td>
+            <td><span class="badge-type bt-armor">방어구</span></td>
+            <td><strong>HP +3</strong></td>
+            <td>용사(3)+방패(3)=<code>HP 6</code>. 골렘(5) 1마리를 체력으로 버틸 수 있는 경계선(HP 6 vs 5)을 만들어 주는 핵심 방어구.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>횃불</strong></td>
+            <td><span class="badge-type bt-torch">무기 (무제한)</span></td>
+            <td><strong>고블린(1)·해골전사(2)·오크(3)</strong></td>
+            <td><strong>공격력 1~3 저레벨 6장</strong>(총 피해 12)을 전량 무력화. 13장 중 거의 절반을 막아주는 고효율 무기.</td>
+          </tr>
+          <tr>
+            <td><strong>성배</strong></td>
+            <td><span class="badge-type bt-grail">무기 (무제한)</span></td>
+            <td><strong>해골전사(2)·뱀파이어(4)·사신(6)</strong></td>
+            <td><strong>짝수 공격력(2·4·6) 5장</strong>(총 피해 18)을 전량 무력화. 중~상급 몬스터(뱀파이어·사신) 피해 차단에 결정적.</td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>창</strong></td>
+            <td><span class="badge-type bt-spear">무기 (무제한)</span></td>
+            <td><strong>드래곤(9)</strong></td>
+            <td>최강 몬스터 <code>드래곤(9)</code> 1장 전용 카운터. 창이 제거되면 드래곤 등장 시 용사의 검 지명이 없는 한 치명상(9 피해).</td>
+          </tr>
+          <tr>
+            <td><strong>용사의 검</strong></td>
+            <td><span class="badge-type bt-sword">무기 (사전 지명)</span></td>
+            <td><strong>지명한 1종류 전부</strong></td>
+            <td><strong>던전 진입 전</strong> 몬스터 1종류 이름을 선언. <strong>골렘(5)·마왕(7)</strong>처럼 대응 무기가 없는 몬스터도 완벽 차단! 같은 종류가 2장(예: 골렘 2장) 있어도 모두 무찌릅니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 8종 13장 몬스터 도감 -->
+      <h2 id="sec-monsters" class="section-header">👹 몬스터 카드 전체 도감 (8종류 · 총 13장 · 총 공격력 52)</h2>
+      <div class="info-box">
+        <strong>📌 암기 팁:</strong> 공격력 <strong>1~5는 각 2장씩</strong>(10장), 공격력 <strong>6·7·9는 각 1장씩</strong>(3장) = <strong>총 13장</strong>입니다. (공격력 <strong>8</strong>은 존재하지 않습니다!)
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:58px;">공격력</th>
+            <th style="width:105px;">몬스터 이름</th>
+            <th style="width:62px;">장수</th>
+            <th style="width:135px;">대응 무기</th>
+            <th style="width:72px;">합산 피해</th>
+            <th>특징 및 주의사항</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1</strong></td>
+            <td><strong>고블린</strong></td>
+            <td>2장</td>
+            <td><span class="badge-type bt-torch">🔥 횃불</span></td>
+            <td>2</td>
+            <td>가장 약하지만 횃불이 없을 때 누적 1~2 피해로 체력 1 차이를 갈라놓음.</td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td><strong>해골전사</strong></td>
+            <td>2장</td>
+            <td><span class="badge-type bt-torch">🔥 횃불</span> 또는 <span class="badge-type bt-grail">🏆 성배</span></td>
+            <td>4</td>
+            <td><strong>주의 1:</strong> 횃불과 성배 중 <strong>하나만</strong> 있어도 무력화! 둘 다 제거되어야 피해 발생.</td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td><strong>오크</strong></td>
+            <td>2장</td>
+            <td><span class="badge-type bt-torch">🔥 횃불</span></td>
+            <td>6</td>
+            <td>횃불이 빠지면 기본 용사(HP 3)를 단번에 쓰러뜨리는 위험한 중견 몬스터.</td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td><strong>뱀파이어</strong></td>
+            <td>2장</td>
+            <td><span class="badge-type bt-grail">🏆 성배</span></td>
+            <td>8</td>
+            <td>2장 합산 8 피해. 성배가 제거되면 방어구 없이는 감당하기 매우 까다로움.</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>5</strong></td>
+            <td><strong>골렘</strong></td>
+            <td>2장</td>
+            <td><span class="badge-type bt-danger">❌ 대응 무기 없음</span></td>
+            <td><strong>10</strong></td>
+            <td><strong>주의 2:</strong> 기본 무기로 못 막으며 <strong>2장</strong> 존재! <code>용사의 검</code> 1순위 지명 후보.</td>
+          </tr>
+          <tr>
+            <td><strong>6</strong></td>
+            <td><strong>사신</strong></td>
+            <td>1장</td>
+            <td><span class="badge-type bt-grail">🏆 성배</span></td>
+            <td>6</td>
+            <td>1장뿐이지만 성배 제거 후 등장하면 6 피해로 갑옷(+5)만으로도 아슬아슬.</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>7</strong></td>
+            <td><strong>마왕</strong></td>
+            <td>1장</td>
+            <td><span class="badge-type bt-danger">❌ 대응 무기 없음</span></td>
+            <td><strong>7</strong></td>
+            <td><strong>주의 2:</strong> 기본 무기 없음! 갑옷(+5)이 사라지면 HP 최대 6이라 <code>용사의 검</code> 없이는 즉사.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>9</strong></td>
+            <td><strong>드래곤</strong></td>
+            <td>1장</td>
+            <td><span class="badge-type bt-spear">🔱 창</span></td>
+            <td><strong>9</strong></td>
+            <td>단일 최고 공격력(9). <code>창</code>이 사라졌을 때 갑옷+방패가 모두 있어야만 체력(11)으로 버팀.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 장비 조합별 잔여 위협 분석 -->
+      <h2 id="sec-threat" class="section-header amber">📊 장비 보유 상태별 잔여 위협 &amp; 생존 기준표</h2>
+      <p>특정 장비가 남아 있거나 제거되었을 때, 던전에 <strong>아직 안 뽑힌/들어간 몬스터들</strong> 중 실제로 HP 피해를 주는 최대 위협을 빠르게 가늠할 수 있는 참조표입니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:185px;">상황 (남은 장비)</th>
+            <th style="width:110px;">시작 HP</th>
+            <th>무력화 불가 몬스터 (잠재 위협)</th>
+            <th>실전 판단 포인트</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td><strong>풀장비 (6개 전부 보유)</strong></td>
+            <td><strong>HP 11</strong></td>
+            <td>골렘(5×2), 마왕(7) → <strong>용사의 검</strong>으로 1종 제거 가능</td>
+            <td>용사의 검으로 <strong>골렘</strong> 지명 시 최대 피해는 마왕(7)뿐 → <span class="c-green">100% 생존 보장!</span> (어떤 조합이든 통과)</td>
+          </tr>
+          <tr>
+            <td><strong>방패(-3)만 제거</strong></td>
+            <td><strong>HP 8</strong></td>
+            <td>골렘(5×2), 마왕(7) (용사의 검 보유)</td>
+            <td>용사의 검으로 <strong>골렘</strong> 지명 시 최대 피해 7 &lt; HP 8 → <span class="c-green">여전히 100% 생존!</span></td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>갑옷(-5) 제거</strong></td>
+            <td><strong>HP 6</strong></td>
+            <td>골렘(5×2), 마왕(7) (용사의 검 보유)</td>
+            <td>마왕(7) 1방에 사망하므로 <strong>마왕 지명</strong> vs <strong>골렘 지명</strong> 심리전 돌입! (골렘 2장이면 마왕 지명해도 10 피해)</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>창 제거 (나머지 보유)</strong></td>
+            <td><strong>HP 11</strong></td>
+            <td>골렘(5×2), 마왕(7), <strong>드래곤(9)</strong></td>
+            <td>용사의 검 선택지가 골렘·마왕·드래곤 3파전으로 확대. <code>드래곤(9)</code>이 1-B로 이미 빠졌는지 기억하는 것이 핵심!</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>갑옷·방패 모두 제거</strong></td>
+            <td><strong>HP 3</strong></td>
+            <td>공격력 3 이상 미대응 몬스터 단 1장에 즉사</td>
+            <td>대응 무기(횃불·성배·창·용사의 검)가 완벽히 막아주지 못하는 오크(3) 이상 1장만 나와도 즉시 실패!</td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div><!-- /#tab-codex -->
+
+    <!-- ==================== TAB 3: 공식 Q&A & FAQ ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+
+      <div class="dark-banner">
+        <h2 class="banner-title">⚠️ 공식 룰북 주의사항 &amp; BGG FAQ (7선)</h2>
+        <p class="banner-sub">맨덤의 던전 한글판 2판 공식 룰북 명시 주의사항 및 BoardGameGeek (Dungeon of Mandom / Welcome to the Dungeon, BGG #150312) 공식 Q&amp;A 검증 항목</p>
+      </div>
+
+      <h2 id="sec-faq" class="section-header">❓ 자주 묻는 규칙 질문 &amp; 공식 판정</h2>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-danger">Q1 · BGG 공식 Q&amp;A</span>
+          <span>1-B(몬스터 제거 + 아이템 제거)를 선택하면 자동으로 패스(라운드 탈퇴)되나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>아니요!</strong> 몬스터를 제거하고 아이템 타일 1개를 가져오는 것은 <strong>턴 행동일 뿐 패스가 아닙니다.</strong> 차례가 끝나면 시계방향 다음 플레이어에게 넘어가며, 본인은 계속 이번 라운드에 참여 중인 상태입니다. 라운드에서 빠지려면 다음 자기 차례에 카드를 보기 전 명시적으로 <strong>패스</strong>를 선언해야 합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-danger">Q2 · 룰북 &amp; BGG 공식 Q&amp;A</span>
+          <span>몬스터 1장을 제거할 때 아이템을 2개 이상 가져오거나, 아이템이 0개일 때도 제거할 수 있나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>둘 다 불가능합니다.</strong> <code>1-B</code>를 선택하면 뽑은 몬스터 1장당 중앙의 아이템 타일을 <strong>정확히 1개만</strong> 가져와야 합니다(용사 타일은 절대 가져올 수 없음). 만약 6개의 아이템 타일이 이미 모두 제거되어 중앙에 남은 아이템이 없다면, 더 이상 <code>1-B</code>를 선택할 수 없으므로 <strong>패스</strong>하거나 카드를 뽑아 <strong>무조건 던전에 넣어야</strong> 합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-amber">Q3 · 룰북 &amp; BGG 공식 Q&amp;A</span>
+          <span>던전에 몬스터 카드가 0장인 상태로 다른 전원이 패스하면 어떻게 되나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>즉시 던전 성공!</strong> 던전에 몬스터가 0장 쌓인 상태로 최후의 1인이 남았다면, 빈 던전에 진입해 피해를 전혀 받지 않고 용사의 체력(최소 HP 3)이 1 이상 남아 있으므로 <strong>즉시 성공 토큰 1개</strong>를 획득합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-torch">Q4 · 공식 룰북 명시</span>
+          <span>몬스터 카드 덱 13장이 모두 바닥나면 어떻게 진행하나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>이후 모든 플레이어는 오로지 패스만 해야 합니다.</strong> 덱에 남은 카드가 없어 더 이상 카드를 확인할 수 없으므로, 차례가 돌아오는 플레이어들은 순서대로 패스해야 하며 마지막에 남은 단 한 명이 즉시 던전에 도전합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-sword">Q5 · 공식 룰북 &amp; BGG Q&amp;A</span>
+          <span>몬스터 공개 순서가 승패에 영향을 주나요? '용사의 검'은 언제 지명하며 몇 번 쓸 수 있나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>공개 순서는 최종 승패에 영향을 주지 않습니다.</strong> 모든 무기 아이템은 던전 안에서 횟수 제한 없이 계속 적용되며 HP 회복 규칙도 없기 때문입니다. 단, <strong>'용사의 검'</strong>을 보유했다면 반드시 <strong>던전 카드를 1장도 공개하기 전에</strong> 몬스터 종류 1가지를 미리 선언해야 합니다. 선언한 몬스터가 던전에 2장(예: 골렘 2장) 들어 있어도 <strong>모두 피해 없이 무찌릅니다.</strong>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-grail">Q6 · 공식 룰북 명시</span>
+          <span>제거된 몬스터 카드나 던전에 쌓인 카드를 도중에 다시 확인할 수 있나요?</span>
+        </div>
+        <div class="faq-a">
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>1-B로 제거한 몬스터 카드:</strong> <strong>오직 그 카드를 가져온 플레이어 본인만</strong> 라운드 도중 다시 들여다볼 수 있습니다. (반면 가져온 <strong>아이템 타일</strong>은 모두가 볼 수 있게 둡니다.)</li>
+            <li><strong>던전 더미의 몬스터 카드:</strong> 도전이 시작될 때까지 <strong>아무도 내용을 볼 수 없습니다.</strong> 다만 카드를 약간 엇갈리게 겹쳐 놓아 <strong>던전에 총 몇 장이 쌓였는지</strong>는 모든 플레이어가 언제든 확인할 수 있습니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-spear">Q7 · 공식 룰북 명시</span>
+          <span>라운드가 끝난 뒤 다음 선 플레이어는 누구이며, 탈락자는 어떻게 되나요?</span>
+        </div>
+        <div class="faq-a">
+          직전 라운드에서 <strong>던전에 도전했던 플레이어</strong>가 다음 라운드의 선 플레이어가 됩니다(성공·1회 실패 모두 동일). 단, 그 도전자가 2회 실패(이미 빨간 면 상태에서 재실패)로 <strong>패배·탈락</strong>했다면 게임에서 완전히 제외되며, 그 <strong>시계방향 다음 생존 플레이어</strong>가 새 라운드를 시작합니다.
+        </div>
+      </div>
+
+    </div><!-- /#tab-faq -->
+
+    <!-- ==================== TAB 4: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header">📝 하우스 룰 &amp; 개인 메모 관리</h2>
+      <p style="color:#57534e; font-size:12.8px;">
+        이 브라우저의 로컬 저장소(<code>dungeon_of_mandom_user_notes</code>)에 자동 저장됩니다. 모임 전용 하우스 룰, 전략 메모, 플레이 기록을 자유롭게 기록하고 JSON으로 백업/복원하세요.
+      </p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목을 입력하세요 (예: 2인전 하우스 룰, 용사의 검 팁)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="상세 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div><!-- /#tab-notes -->
+
+  </div><!-- /.card -->
+
+  <script>
+    (function() {
+      // 1. 탭 제어 (switchTab)
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'dungeon_of_mandom_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#fafaf9; border:1px dashed #d6d3d1; border-radius:8px; color:#78716c;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `dungeon_of_mandom_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

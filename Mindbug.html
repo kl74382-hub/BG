@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>마인드버그 (Mindbug) – 통합 웹 매뉴얼 &amp; 킹 오브 도쿄·2:2 다인전·FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f3f0ff;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #d8b4fe;
+      box-shadow: 0 4px 16px rgba(46, 16, 101, 0.1);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #1e1b4b;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #312e81;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #312e81;
+      color: #fef08a;
+      border-color: #6d28d9;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #4c1d95;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #2e1065;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #6d28d9;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-mindbug {
+      background: #f3e8ff;
+      color: #4c1d95;
+      border: 1px solid #c084fc;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #faf5ff;
+      border: 1px solid #d8b4fe;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #6d28d9;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(109, 40, 217, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #4c1d95;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #f3e8ff;
+      border-color: #6d28d9;
+      color: #4c1d95;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #d8b4fe;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #3b0764;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #faf5ff;
+      color: #2e1065;
+      border-color: #9333ea;
+    }
+    .tab-btn.active {
+      background: #2e1065;
+      color: #fef08a;
+      border-color: #2e1065;
+      box-shadow: 0 2px 8px rgba(46, 16, 101, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #ede9fe;
+      color: #4c1d95;
+    }
+    .tab-btn.active .tab-count {
+      background: #7c3aed;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(46, 16, 101, 0.08);
+      border: 1px solid #e9d5ff;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #4c1d95;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #2e1065;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.purple  { background: #f3e8ff; color: #4c1d95; border-color: #c084fc; }
+    .pill.emerald { background: #ecfdf5; color: #065f46; border-color: #6ee7b7; }
+    .pill.crimson { background: #fff1f2; color: #9f1239; border-color: #fda4af; }
+    .pill.amber   { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #faf5ff;
+      border: 1px solid #e9d5ff;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #4c1d95;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #d8b4fe;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #3b0764;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #f3e8ff;
+      border-color: #6d28d9;
+      color: #2e1065;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #2e1065;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #7c3aed;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.kot {
+      color: #881337;
+      border-bottom-color: #be123c;
+    }
+    h2.section-header.multi {
+      color: #065f46;
+      border-bottom-color: #059669;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #3b0764;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f3e8ff;
+      border: 1px solid #d8b4fe;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #3b0764;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #2e1065 0%, #4c1d95 55%, #065f46 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-bar.kot {
+      background: linear-gradient(135deg, #4c0519 0%, #881337 55%, #78350f 100%);
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 110px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #f8fafc; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #f3e8ff;
+      color: #2e1065;
+      font-weight: 800;
+    }
+    .rule-table.kot th {
+      background: #fff1f2;
+      color: #881337;
+    }
+    .rule-table.multi th {
+      background: #ecfdf5;
+      color: #065f46;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-purple td  { background: #faf5ff !important; }
+    .row-emerald td { background: #ecfdf5 !important; }
+    .row-amber td   { background: #fffbeb !important; }
+    .row-crimson td { background: #fff1f2 !important; }
+    .row-blue td    { background: #eff6ff !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #f5f3ff;
+      border: 1px solid #c4b5fd;
+      border-left: 4px solid #6d28d9;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #2e1065;
+    }
+    .warn-box {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-left: 4px solid #be123c;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #881337;
+    }
+    .tip-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-left: 4px solid #059669;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #064e3b;
+    }
+
+    /* 뱃지 */
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-purple  { background: #ede9fe; color: #4c1d95; border: 1px solid #c4b5fd; }
+    .bt-emerald { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+    .bt-amber   { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-crimson { background: #ffe4e6; color: #9f1239; border: 1px solid #fda4af; }
+    .bt-blue    { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #2e1065;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 키워드 카드 (어두운 헤더 고대비 명시) */
+    .kw-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .kw-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .kw-card.full {
+      grid-column: 1 / -1;
+    }
+    .kw-header {
+      padding: 8px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .kw-header.frenzy    { background: linear-gradient(135deg, #881337 0%, #be123c 100%); }
+    .kw-header.hunter    { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
+    .kw-header.poisonous { background: linear-gradient(135deg, #064e3b 0%, #047857 100%); }
+    .kw-header.sneaky    { background: linear-gradient(135deg, #2e1065 0%, #6d28d9 100%); }
+    .kw-header.tough     { background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%); }
+    .kw-header .kw-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .kw-header .kw-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+    }
+    .kw-body {
+      padding: 10px 13px;
+      font-size: 12.6px;
+    }
+
+    /* 확장 배너 (어두운 배경 고대비 명시) */
+    .exp-banner {
+      background: linear-gradient(135deg, #4c0519 0%, #881337 55%, #92400e 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner.multi {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #2e1065 100%);
+    }
+    .exp-banner.faq {
+      background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 60%, #7c2d12 100%);
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f8fafc;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #faf5ff;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #2e1065;
+      border-bottom: 1px solid #e9d5ff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #2e1065;
+      color: #ffffff;
+      outline: 2px solid #7c3aed;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #faf5ff;
+      border: 1px solid #e9d5ff;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #6d28d9;
+      box-shadow: 0 0 0 2px rgba(109, 40, 217, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #4c1d95;
+      color: #ffffff;
+      border: 1px solid #2e1065;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #6d28d9; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #f3e8ff; border-color: #6d28d9; color: #2e1065; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #4c1d95;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #2e1065; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .kw-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .exp-banner, .kw-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .badge-type, .pill,
+      .row-purple td, .row-emerald td, .row-amber td, .row-crimson td, .row-blue td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Mindbug_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-mindbug">🧠 Mindbug</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="키워드·격발·킹오브도쿄·다인전·FAQ 검색 (/)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-kot">
+      <span>🦖 킹 오브 도쿄 (KoT)</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-multi">
+      <span>👥 2:2 다인전 규칙</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 에라타 &amp; FAQ</span>
+      <span class="tab-count">12</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">🧠 마인드버그 <span style="font-size:17px; font-weight:700; color:#6d28d9;">(Mindbug: First Contact)</span></h1>
+      <p class="game-hero-subtitle">
+        혼종 괴물을 소환해 맞붙는 초고밀도 1:1 카드 대전! 단 2마리의 마인드버그로 상대가 낸 최강의 크리처를 가로채는 극한의 심리전 &amp; 킹 오브 도쿄 · 2:2 다인전 통합 참조표
+      </p>
+      <div class="meta-pills">
+        <span class="pill purple">👥 2인 (다인전 4인 2:2)</span>
+        <span class="pill emerald">⏱️ 15~25분</span>
+        <span class="pill crimson">⚔️ 핸드 매니지먼트 · 블러핑 · 1:1 듀얼</span>
+        <span class="pill amber">🎨 Richard Garfield 외 3인</span>
+        <span class="pill">📘 한국어판 규칙서 · KoT · 다인전 · BGG FAQ v1.0</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (다른 탭 섹션도 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-setup" class="chip-link">1. 구성물 &amp; 세팅</a>
+        <a href="#sec-turn" class="chip-link">2. 차례·플레이·마인드버그·공격</a>
+        <a href="#sec-keywords" class="chip-link">3. 5대 핵심 키워드</a>
+        <a href="#sec-triggers" class="chip-link">4. 격발·핵심 개념·용어</a>
+        <a href="#sec-exp-keywords" class="chip-link">5. 진화/영원 너머에 키워드</a>
+        <a href="#sec-kot-setup" class="chip-link">🦖 KoT 세팅</a>
+        <a href="#sec-kot-dice" class="chip-link">🎲 KoT 주사위 공격</a>
+        <a href="#sec-kot-power" class="chip-link">⚡ KoT 파워 카드 구매</a>
+        <a href="#sec-multi-rules" class="chip-link">👥 2:2 다인전 &amp; 카드 FAQ</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 FAQ (12선)</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 기본 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content">
+
+      <!-- 1. 게임 개요 · 구성물 & 5단계 준비 -->
+      <h2 id="sec-setup" class="section-header">1. 게임 목표 · 구성물 &amp; 5단계 게임 준비</h2>
+
+      <div class="flow-bar">
+        <div class="flow-node">
+          <strong>1. 마인드버그</strong>
+          <span>각자 2장 앞면 배치</span>
+        </div>
+        <div class="flow-sep">➔</div>
+        <div class="flow-node">
+          <strong>2. 덱 분배</strong>
+          <span>크리처 10장씩 개인 덱</span>
+        </div>
+        <div class="flow-sep">➔</div>
+        <div class="flow-node">
+          <strong>3. 시작 손패</strong>
+          <span>덱에서 5장 드로우</span>
+        </div>
+        <div class="flow-sep">➔</div>
+        <div class="flow-node">
+          <strong>4. 체력 &amp; 선공</strong>
+          <span>체력 3 · 비사용 카드 위력 대결</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📦 기본판 구성물 &amp; 승리 목표</h4>
+          <ul>
+            <li><strong>구성물:</strong> 크리처 카드 <code>48장</code> · 마인드버그 카드 <code>4장</code> · 체력 트래커 <code>2개</code> · 규칙 요약 카드 <code>2장</code> · 규칙서 1부.</li>
+            <li><strong>승리 목표:</strong> <strong>상대방의 체력을 <code>0</code>으로 낮추는 즉시 승리!</strong> (또는 상대방이 자기 차례에 수행할 수 있는 행동이 없을 때 즉시 승리).</li>
+            <li><strong>체력 규칙:</strong> 시작 체력은 <code>3</code>이며 <strong>최대 체력 상한은 없습니다</strong>(3을 초과해 회복 가능).</li>
+            <li><strong>크리처 위력 하한:</strong> 어떤 감소 효과를 받아도 <strong>크리처의 위력은 항상 최소 <code>1</code></strong>입니다(1 미만 불가).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>⚙️ 5단계 세팅 &amp; 선공 결정</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>마인드버그 분배:</strong> 각자 마인드버그 카드 <code>2장</code>을 자기 앞에 앞면으로 배치.</li>
+            <li><strong>(진화 너머에 사용 시)</strong> 모든 양면 진화 카드(2/3단계)를 덱에 섞지 않고 옆으로 치워 둠.</li>
+            <li><strong>덱 분배:</strong> 크리처 카드를 섞어 각자 <strong>뒷면으로 <code>10장</code>씩</strong> 나누어 개인 덱 형성(나머지는 <strong>비사용 카드 더미</strong>로 옆에 보관).</li>
+            <li><strong>시작 손패:</strong> 자기 덱에서 <code>5장</code>을 뽑아 손에 듦(손패 상한 없음).</li>
+            <li><strong>시작 체력 &amp; 선공:</strong> 체력 트래커를 <code>3</code>으로 설정. 비사용 카드 더미에서 각자 무작위 1장을 공개해 <strong>위력이 더 높은 플레이어가 선공</strong>(동점이면 결정될 때까지 반복).</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <strong>🃏 손패 5장 즉시 보충 규칙 (최우선 해결!):</strong>
+        언제든 손에 든 카드가 <strong>5장 미만</strong>이 될 때마다, <strong>그 즉시 5장이 될 때까지</strong> 자기 덱에서 카드를 뽑습니다. 이 보충은 <strong>마인드버그 사용 선언이나 플레이 효과 격발보다 먼저</strong> 해결됩니다! 자기 덱이 다 떨어졌다면 추가로 뽑지 않으며(버린 카드 더미를 다시 섞지 않음), 손패 상한은 없습니다.
+      </div>
+
+      <!-- 2. 차례 진행: 플레이 & 마인드버그 vs 공격 -->
+      <h2 id="sec-turn" class="section-header">2. 차례 진행: 카드 1장 플레이하기 vs 크리처 1마리로 공격하기</h2>
+
+      <p>플레이어들은 번갈아가며 차례를 갖습니다. 자기 차례에는 아래 <strong>2가지 행동 중 1가지를 반드시 선택</strong>해 수행해야 합니다(<code>진화 너머에</code> 확장 사용 시 3번째 선택지 <code>행동</code> 활성화 가능). <strong>어느 행동도 수행할 수 없다면 즉시 패배합니다.</strong></p>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:135px;">차례 행동</th><th>세부 진행 절차 및 핵심 규칙</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-purple">
+            <td><span class="badge-type bt-purple">행동 1</span><br><strong>카드 1장 플레이하기</strong></td>
+            <td>
+              1. 손에서 카드 1장을 선택해 테이블에 앞면으로 내려놓아 상대방이 내용을 읽을 수 있게 보여줍니다.<br>
+              2. <strong>즉시 손패 보충:</strong> 손패가 5장 미만이면 마인드버그 판단 전에 자기 덱에서 5장이 될 때까지 보충합니다.<br>
+              3. <strong>상대방의 마인드버그 결정 (2가지 선택지):</strong><br>
+              &nbsp;&nbsp;• <strong>선택지 1 (미사용 / 잔여 0장):</strong> 카드를 <strong>내 플레이 영역</strong>에 놓고 <code>플레이:</code> 효과가 있다면 내가 해결 → 차례 종료.<br>
+              &nbsp;&nbsp;• <strong>선택지 2 (마인드버그 사용!):</strong> 상대방이 자기 마인드버그 1장을 뒷면으로 뒤집어 소비하고 <strong>대신 그 카드를 상대방의 플레이 영역에 플레이</strong>합니다. <code>플레이:</code> 효과도 <strong>상대방이 해결</strong>합니다. 그 직후 <strong>당신은 추가로 1번 더 행동(기본판: 추가 차례 1번 / KoT 개정: 이번 차례 추가 행동 1번)</strong>합니다!
+            </td>
+          </tr>
+          <tr class="row-crimson">
+            <td><span class="badge-type bt-crimson">행동 2</span><br><strong>크리처 1마리로 공격하기</strong></td>
+            <td>
+              1. 내 플레이 영역의 아군 크리처 1마리를 선택해 공격 선언.<br>
+              2. <strong>방어 선언 전 격발:</strong> 공격 크리처의 <code>공격:</code> 효과(및 KoT 주사위 굴림)를 <strong>상대방이 방어 여부를 결정하기 전에</strong> 먼저 해결합니다. (<code>사냥꾼</code> 사용 여부도 이때 결정)<br>
+              3. <strong>상대방의 방어 결정:</strong><br>
+              &nbsp;&nbsp;• <strong>방어 포기:</strong> 상대방이 <strong>체력 1을 잃습니다</strong>(체력 0이 되면 즉시 승리!).<br>
+              &nbsp;&nbsp;• <strong>적 크리처 1마리로 방어:</strong> 양쪽 위력을 비교해 <strong>위력이 낮은 크리처가 쓰러져</strong> 조종자의 버린 카드 더미로 이동합니다. <strong>위력이 같다면 둘 다 쓰러집니다.</strong><br>
+              4. <strong>광폭 2차 공격:</strong> 공격 크리처에 <code>광폭</code>이 있고 첫 공격 후에도 플레이 영역에 살아남았다면 1번 더 공격할 수 있습니다.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>🧠 마인드버그 3대 절대 규칙:</strong>
+        ① <strong>손에서 일반 플레이 행동으로 낸 카드</strong>에만 마인드버그 사용 가능(<code>퇴비 용</code> 등 카드 효과로 버린 더미 등에서 플레이 영역에 들어온 크리처에는 사용 불가).<br>
+        ② <strong>이미 플레이 영역에 있는 크리처</strong>나 <strong>상대방이 방금 마인드버그로 탈취한 크리처</strong>에는 마인드버그 사용(되뺏기) 불가.<br>
+        ③ 마인드버그로 조종권이 바뀐 크리처가 쓰러지면 <strong>현재 조종자의 버린 카드 더미</strong>로 가며, <code>쓰러짐:</code> 효과도 현재 조종자가 해결합니다. (양측 버린 카드 더미는 언제든 열람 가능)
+      </div>
+
+      <!-- 3. 5대 핵심 키워드 -->
+      <h2 id="sec-keywords" class="section-header">3. 5대 핵심 키워드 완전 정리</h2>
+
+      <div class="kw-grid">
+        <div class="kw-card">
+          <div class="kw-header frenzy">
+            <h4 class="kw-title">🔥 광폭 (Frenzy)</h4>
+            <span class="kw-badge">2회 공격</span>
+          </div>
+          <div class="kw-body">
+            • 차례마다 <strong>두 번 공격</strong>할 수 있습니다.<br>
+            • <strong>조건:</strong> 첫 번째 공격이 끝난 후에도 해당 크리처가 <strong>플레이 영역에 남아 있어야</strong> 두 번째 공격이 가능합니다.<br>
+            • <code>공격:</code> 효과나 KoT 주사위 굴림이 있다면 매 공격마다 각각 격발합니다.
+          </div>
+        </div>
+        <div class="kw-card">
+          <div class="kw-header hunter">
+            <h4 class="kw-title">🎯 사냥꾼 (Hunter)</h4>
+            <span class="kw-badge">방어 강제</span>
+          </div>
+          <div class="kw-body">
+            • 공격할 때 <strong>적 크리처 1마리를 지목</strong>해 이번 공격을 강제로 방어하게 할 수 있습니다.<br>
+            • <strong>선택 사항:</strong> 발동하지 않고 일반 공격할 수도 있으나, 발동했다면 상대 플레이어를 직접 공격할 수 없습니다.<br>
+            • <strong>제한 무시:</strong> 평소 방어할 수 없는 크리처(예: <code>문어끼리</code>로 위력 4 이하 방어 불가 상태)도 사냥꾼으로 지목 가능!
+          </div>
+        </div>
+        <div class="kw-card">
+          <div class="kw-header poisonous">
+            <h4 class="kw-title">☠️ 독성 (Poisonous)</h4>
+            <span class="kw-badge">전투 동반 처치</span>
+          </div>
+          <div class="kw-body">
+            • 이 크리처로 <strong>전투를 해결하는 동안</strong>, 맞붙은 적 크리처는 위력과 무관하게 <strong>항상 쓰러집니다</strong>.<br>
+            • 적 크리처의 위력이 아군 독성 크리처의 위력 <strong>이상</strong>이라면, 아군 독성 크리처도 함께 쓰러집니다.<br>
+            • <strong>vs 강인:</strong> 미소진 <code>강인</code> 크리처와 싸울 때는(독성 위력이 더 높아도) 강인 크리처는 쓰러지지 않고 <strong>소진만 됩니다</strong>.
+          </div>
+        </div>
+        <div class="kw-card">
+          <div class="kw-header sneaky">
+            <h4 class="kw-title">🥷 교활 (Sneaky)</h4>
+            <span class="kw-badge">전용 방어</span>
+          </div>
+          <div class="kw-body">
+            • 이 크리처의 공격은 <strong>교활 키워드를 가진 적 크리처로만</strong> 방어할 수 있습니다.<br>
+            • 반대로, 교활 키워드를 가진 내 크리처는 <strong>일반(비교활) 적 크리처의 공격도 정상적으로 방어</strong>할 수 있습니다.<br>
+            • 대응법: 맞교활 방어, <code>사냥꾼</code> 저격, 특수 처치 능력(<code>캥거루사우루스 렉스</code>, <code>폭탄 두꺼비</code>, <code>어미 하피</code> 등).
+          </div>
+        </div>
+        <div class="kw-card full">
+          <div class="kw-header tough">
+            <h4 class="kw-title">🛡️ 강인 (Tough)</h4>
+            <span class="kw-badge">1회 생존 · 소진</span>
+          </div>
+          <div class="kw-body">
+            • <strong>미소진 상태</strong>일 때 쓰러지려 한다면(전투든 카드 효과든 무관), 쓰러뜨리는 대신 <strong>소진(카드를 90° 가로 회전)</strong>시킵니다.<br>
+            • <strong>소진 상태의 의미:</strong> 이미 강인이 1회 소비되었다는 표식일 뿐, <strong>공격·방어·능력 사용에 아무런 제약이 없습니다!</strong> 소진된 상태에서 다시 쓰러지려 하면 정상적으로 버린 카드 더미로 갑니다.<br>
+            • <strong>주의:</strong> 쓰러지는 대신 소진될 때는 <code>쓰러짐:</code> 능력이 격발되지 않습니다. 또한 다른 카드 효과로 적의 소진된 강인 크리처를 가져와 조종해도 소진 상태는 풀리지 않습니다.
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 격발 능력 · 핵심 개념 · 게임 용어 -->
+      <h2 id="sec-triggers" class="section-header">4. 격발 · 상시 능력 · 핵심 개념 &amp; 게임 용어</h2>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:120px;">구분</th><th>발동 시점 및 세부 처리</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-purple">
+            <td><strong>플레이:</strong></td>
+            <td>크리처가 <strong>플레이 영역에 들어올 때</strong> 격발(손에서 낸 것뿐 아니라 버린 카드 더미에서 효과로 플레이할 때도 격발). 상대가 마인드버그를 쓰면 <strong>상대방이 해결</strong>. 단, 이미 플레이 영역에 있는 크리처를 '가져와 조종'하거나 '진화'할 때는 격발 안 함.</td>
+          </tr>
+          <tr class="row-crimson">
+            <td><strong>공격:</strong></td>
+            <td>크리처가 <strong>공격할 때</strong> 격발. 반드시 <strong>상대방이 방어할지 결정하기 전에</strong> 먼저 해결합니다. (<code>광폭</code>으로 2회 공격 시 매 공격마다 격발)</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>쓰러짐:</strong></td>
+            <td>전투 또는 카드 효과로 크리처가 <strong>쓰러질 때</strong> 조종자가 해결. <strong>미격발 주의:</strong> 조종권 탈취·손으로 복귀·손에서 버림·강인으로 소진될 때는 격발하지 않습니다. (기본판: 버린 더미 이동 전 격발 / KoT 개정판: 버린 더미 이동 직후 격발)</td>
+          </tr>
+          <tr class="row-emerald">
+            <td><strong>상시 능력</strong></td>
+            <td>격발 문구(<code>플레이</code>·<code>공격</code>·<code>쓰러짐</code>·<code>행동</code>)가 없는 능력. 플레이 영역에 존재하고 명시된 조건을 만족하는 동안 <strong>항상 자동 적용</strong>됩니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>⚖️ 3대 핵심 판정 원칙</h4>
+          <ul>
+            <li><strong>부분 해결 원칙:</strong> 효과는 할 수 있는 데까지 최대한 해결하고, 불가능한 부분은 무시합니다(예: 손에 1장뿐인데 2장 버리라고 하면 1장만 버리고 나머지 무시).</li>
+            <li><strong>선택 주체 원칙:</strong> 별도 명시가 없으면 <strong>해당 행위를 직접 수행하는 플레이어</strong>가 선택합니다(예: "적 크리처 1마리 쓰러뜨림"→내가 선택 / "상대방이 카드 1장 버림"→상대방이 버릴 카드 선택).</li>
+            <li><strong>동시점 효과 원칙:</strong> 둘 이상의 효과가 동시에 발생하면(예: 동귀어진) <strong>활성화 플레이어가 해결 순서</strong>를 정합니다. 반드시 <strong>하나의 효과를 끝까지 해결한 후</strong> 다음 효과를 처리하며, 중간에 끼어들 수 없습니다.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>📚 주요 게임 용어</h4>
+          <ul>
+            <li><strong>아군 / 적 크리처:</strong> 내 플레이 영역 = 아군, 상대 플레이 영역 = 적. 수식어 없이 <code>크리처</code>라고만 쓰면 아군·적 모두 포함. 손/버린 더미의 크리처는 <code>카드</code>라 칭함.</li>
+            <li><strong>버립니다:</strong> 손에서 자기 버린 카드 더미로 보냄.</li>
+            <li><strong>훔칩니다:</strong> 상대방의 손에서 카드를 가져와 내 손에 듦.</li>
+            <li><strong>(가져와) 조종합니다:</strong> 해당 크리처를 내 플레이 영역으로 옮김. <strong>소진·부여 등 현재 상태를 유지하며 <code>플레이:</code> 효과 미격발.</strong></li>
+            <li><strong>비사용 카드 더미:</strong> 세팅 후 남은 크리처 카드 더미(뒷면 보관). 뽑기 효과 시 맨 위에서 손으로 가져옴.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>💡 초보자를 위한 4대 전술 조언 (공식 규칙서 수록):</strong>
+        ① 카드를 내기 전 <strong>"상대가 이 카드에 마인드버그를 쓰면 내가 대응할 수 있는가?"</strong>를 항상 먼저 계산하세요.
+        ② 상대가 마인드버그를 쓰면 나에게 <strong>추가 행동 기회</strong>가 생기므로, 이를 노린 함정/블러핑도 핵심 전술입니다.
+        ③ 마인드버그 2장을 초반에 모두 소진하면 후반 상대의 핵심 크리처에 매우 취약해지니 아껴 쓰세요.
+        ④ 교활 크리처는 맞교활 외에도 <code>사냥꾼</code>, 처치 효과(<code>캥거루사우루스 렉스</code>·<code>폭탄 두꺼비</code>·<code>어미 하피</code>), <code>상어게개문어미라</code> 등으로 충분히 대응 가능합니다.
+      </div>
+
+      <!-- 5. 독립 확장 공용 키워드 (기본 규칙서 공식 수록) -->
+      <h2 id="sec-exp-keywords" class="section-header">5. 독립 확장 추가 키워드 요약 (&lt;진화 너머에&gt; · &lt;영원 너머에&gt;)</h2>
+      <p>기본 규칙서에 정식 수록된 2개 독립 확장(<code>진화 너머에</code>, <code>영원 너머에</code>) 혼합 플레이용 핵심 키워드입니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:140px;">키워드 / 용어</th><th style="width:110px;">수록 확장</th><th>규칙 및 처리 방법</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-blue">
+            <td><strong>행동:</strong></td>
+            <td><span class="badge-type bt-blue">진화 너머에</span></td>
+            <td>이 크리처가 플레이 상태일 때, 자기 차례에 <strong>카드 플레이 / 공격 대신</strong> 차례를 소비해 행동 효과를 활성화할 수 있습니다. <strong>아무 작용도 하지 못한다면 활성화 불가</strong>합니다.</td>
+          </tr>
+          <tr class="row-blue">
+            <td><strong>진화 (I → II → III)</strong></td>
+            <td><span class="badge-type bt-blue">진화 너머에</span></td>
+            <td>우측 상단 <code>I</code> 표시가 있는 1단계 카드만 덱에 섞고, 앞뒷면 <code>2/3단계</code> 양면 카드는 세팅 시 옆에 치워 둡니다.<br>
+            • <strong>1→2단계:</strong> 1단계 카드 위에 양면 카드의 2단계 면을 올려둠 / <strong>2→3단계:</strong> 3단계 면으로 뒤집음.<br>
+            • 진화해도 <strong>동일한 크리처로 간주</strong>(소진·부여 카드 등 상태 유지, <code>플레이:</code> 효과 미격발).<br>
+            • 플레이 영역을 벗어나면(쓰러짐·손 복귀 등) <strong>1단계로 초기화</strong>되며 2/3단계 양면 카드는 다시 옆으로 치워 둡니다.</td>
+          </tr>
+          <tr class="row-emerald">
+            <td><strong>버린 카드 더미에서:</strong></td>
+            <td><span class="badge-type bt-emerald">영원 너머에</span></td>
+            <td>이 카드가 <strong>당신의 버린 카드 더미에 있는 동안</strong> 항상 활성화되는 특수 상시 능력입니다(카드 명칭 위 추가 문구 상자). 버린 더미에 놓일 때 모두가 볼 수 있도록 카드를 <strong>살짝 위로 빼둡니다</strong>(예: <code>축복받은 호랑쥐</code>).</td>
+          </tr>
+          <tr class="row-emerald">
+            <td><strong>카드 X장 부여</strong></td>
+            <td><span class="badge-type bt-emerald">영원 너머에</span></td>
+            <td><strong>양쪽 버린 카드 더미들</strong>에서 아무 카드나 최대 X장(내 더미+상대 더미 혼합 가능)을 가져와 대상 크리처 밑에 <strong>뒷면으로 끼워 넣습니다</strong>.<br>
+            • <strong>부여된 카드 1장당 위력 <code>+1</code></strong>.<br>
+            • 부여받은 크리처가 플레이 영역을 나가면 부여된 카드도 모두 <strong>당신의 버린 카드 더미</strong>로 보냅니다. 부여된 카드는 게임 중 누구든 언제나 확인 가능.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== TAB 2: 마인드버그 x 킹 오브 도쿄 ==================== -->
+    <div id="tab-kot" class="tab-content" style="display:none;">
+      <div class="exp-banner">
+        <h2 class="exp-title">🦖 마인드버그 x 킹 오브 도쿄 (Mindbug x King of Tokyo)</h2>
+        <p class="exp-sub">킹 오브 도쿄의 전설적 괴수, 공격 주사위 굴림, 에너지 큐브, 즉발 파워 카드가 결합된 단독/혼합 호환 세트 (한국어판 규칙서 v1.0)</p>
+      </div>
+
+      <h2 id="sec-kot-setup" class="section-header kot">1. 구성물 · 게임 준비 &amp; 타 세트 혼합 규칙</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📦 KoT 전용 구성물</h4>
+          <ul>
+            <li>크리처 카드 <code>32장</code> (주사위 굴림 아이콘 1~2개 포함)</li>
+            <li><strong>파워 카드 <code>16장</code></strong> (에너지 비용 + 즉발 효과)</li>
+            <li><strong>특수 주사위 <code>2개</code></strong> (마인드버그 색상과 일치)</li>
+            <li><strong>에너지 큐브 <code>20개</code></strong> (제한 없는 자원, 부족 시 동전 등 대체)</li>
+            <li>마인드버그 카드 <code>4장</code> · 체력 트래커 <code>2개</code> · 요약 카드 <code>4장</code></li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>⚙️ 추가 세팅 (타 세트 혼합 시에도 필수!)</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>마인드버그 &amp; 주사위:</strong> 각자 마인드버그 2장 + 같은 색 <strong>주사위 1개</strong> 수령.</li>
+            <li><strong>파워 카드 시장:</strong> 파워 카드 16장을 섞어 덱으로 두고, <strong>맨 위 3장을 앞면으로 공개</strong>(옆에 버린 파워 카드 더미 공간 확보).</li>
+            <li><strong>에너지 큐브:</strong> 공급처에 모아 둠(<strong>시작 시 0개</strong>).</li>
+            <li><strong>크리처 덱 &amp; 선공:</strong> 기본판과 동일(각자 10장 덱·5장 손패·체력 3). 단, 선공 결정 시 공개한 비사용 카드는 <strong>모두가 볼 수 있게 앞면으로 옆에 둠</strong>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h2 id="sec-kot-dice" class="section-header kot">2. 주사위 굴림 아이콘 &amp; 공격 시 주사위 해결</h2>
+
+      <div class="flow-bar kot">
+        <div class="flow-node">
+          <strong>1. 공격 선언</strong>
+          <span>아이콘 1개=1주사위 / 2개=2주사위</span>
+        </div>
+        <div class="flow-sep">➔</div>
+        <div class="flow-node">
+          <strong>2. 선택 재굴림</strong>
+          <span>최대 1회 (2개면 1개만 유지 가능)</span>
+        </div>
+        <div class="flow-sep">➔</div>
+        <div class="flow-node">
+          <strong>3. 주사위 효과 해결</strong>
+          <span>방어 결정·공격 효과보다 먼저!</span>
+        </div>
+        <div class="flow-sep">➔</div>
+        <div class="flow-node">
+          <strong>4. 방어 &amp; 전투</strong>
+          <span>상대 방어 여부 결정 및 전투 해결</span>
+        </div>
+      </div>
+
+      <ul>
+        <li><strong>굴림 시점:</strong> 문구 상자 왼쪽 위에 <strong>주사위 굴림 아이콘</strong>이 있는 크리처로 공격할 때, <strong>상대방이 방어 여부를 결정하기 전</strong>(타 세트와 혼합 시 <code>공격:</code> 효과 등 다른 효과 처리보다도 먼저!) 굴립니다.</li>
+        <li><strong>주사위 개수:</strong> 아이콘 1개 = 내 주사위 <code>1개</code> / 아이콘 2개 = 내 주사위 + 상대 주사위 총 <code>2개</code> 굴림(결과 합산).</li>
+        <li><strong>재굴림 규칙:</strong> 결과가 마음에 들지 않으면 <strong>1번만 다시 굴릴 수 있으며</strong>, 재굴림 결과가 최종 확정됩니다. 주사위 2개일 때는 <strong>2개 모두</strong> 다시 굴리거나 <strong>1개는 유지하고 1개만</strong> 다시 굴릴 수 있습니다.</li>
+        <li><strong>해결 규칙:</strong> 주사위 2개 결과는 <strong>공격자가 원하는 순서대로</strong> 해결할 수 있지만, <strong>일부 결과만 포기(미해결)할 수는 없습니다</strong>.</li>
+      </ul>
+
+      <table class="rule-table kot">
+        <thead>
+          <tr><th style="width:120px;">주사위 눈</th><th style="width:95px;">수치</th><th>즉시 적용 효과</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-crimson">
+            <td><strong>💪 성장</strong></td>
+            <td><code>+1</code> / <code>+2</code> / <code>+3</code></td>
+            <td>공격 중인 이 크리처는 <strong>이번 차례에</strong> 나온 눈만큼 <strong>추가 위력</strong>을 갖습니다.</td>
+          </tr>
+          <tr class="row-emerald">
+            <td><strong>⚡ 에너지</strong></td>
+            <td><code>1개</code> / <code>2개</code></td>
+            <td>나온 눈만큼 <strong>에너지 큐브</strong>를 획득해 자기 앞에 둡니다(사용 전까지 영구 보관, 구성물 제한 없음).</td>
+          </tr>
+          <tr class="row-purple">
+            <td><strong>✋ 버림</strong></td>
+            <td><code>1장</code></td>
+            <td><strong>상대방 한 명</strong>이 자기 손에서 카드 1장을 선택해 버립니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="sec-kot-power" class="section-header kot">3. 파워 카드 구매하기 &amp; 개정 차례 행동 규칙</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>⚡ 파워 카드 구매 규칙 (무료 추가 행동!)</h4>
+          <ul>
+            <li><strong>구매 시점:</strong> 오직 <strong>당신의 차례 시작 시(어떠한 행동·효과도 해결하기 전)</strong>에만 구매 가능합니다! 차례 도중이나 상대 차례에는 절대 구매 불가.</li>
+            <li><strong>차례 행동 비소비:</strong> 파워 카드 구매는 차례 행동을 쓰지 않으며, 일반 차례 행동(플레이/공격)에 <strong>추가로 수행</strong>합니다.</li>
+            <li><strong>구매 절차:</strong>
+              <ol style="margin:4px 0 0 0; padding-left:16px;">
+                <li>좌상단 비용만큼 에너지 큐브 지불.</li>
+                <li>파워 카드 덱 맨 위 카드로 <strong>빈 자리를 즉시 보충</strong>(항상 3장 공개 유지, 덱 소진 시 미보충).</li>
+                <li>구매한 카드의 <strong>즉발 효과를 해결</strong>한 뒤 <strong>버린 파워 카드 더미</strong>에 앞면으로 놓음(언제든 열람 가능).</li>
+              </ol>
+            </li>
+            <li><strong>연속 구매:</strong> 에너지가 충분하다면 새로 공개된 카드를 포함해 <strong>차례 시작 시 원하는 만큼 여러 장 구매</strong>할 수 있습니다.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🔄 KoT 개정 규칙 주의사항 (기본판과 차이!)</h4>
+          <ul>
+            <li><strong>마인드버그 탈취 시 '추가 차례 행동':</strong> KoT 규칙서에서는 상대가 내 카드에 마인드버그를 사용했을 때 "추가 차례"가 아니라 <strong>"이번 차례에 추가로 차례 행동을 한 번 더 수행"</strong>으로 명확히 규정합니다.</li>
+            <li><strong>파워 카드 재구매 불가:</strong> 따라서 마인드버그로 탈취당해 한 번 더 행동할 때는 '새로운 차례의 시작'이 아니므로, <strong>파워 카드를 다시 구매할 수 없습니다!</strong></li>
+            <li><strong>쓰러짐 격발 시점:</strong> KoT 규칙서(p.19)에서는 <code>쓰러짐:</code> 효과가 플레이 영역에서 조종자의 버린 카드 더미로 <strong>이동한 직후</strong>에 격발하는 것으로 명시합니다.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: 2:2 다인전 규칙 ==================== -->
+    <div id="tab-multi" class="tab-content" style="display:none;">
+      <div class="exp-banner multi">
+        <h2 class="exp-title">👥 마인드버그 2:2 다인 게임 규칙 (태그 팀 변형)</h2>
+        <p class="exp-sub">4명이 2명씩 팀을 이뤄 팀 체력 3을 공유하며 싸우는 공식 다인전 규칙서 (실험 규칙 · 팀원 마인드버그 허용!)</p>
+      </div>
+
+      <h2 id="sec-multi-rules" class="section-header multi">1. 2:2 팀전 세팅 · 진행 차이 &amp; 탈락 규칙</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🪑 팀 구성 &amp; 세팅</h4>
+          <ul>
+            <li><strong>좌석 배치:</strong> 4명이 2:2 팀을 이루며, <strong>팀원끼리 맞은편</strong>에 앉고 각자의 좌우에 상대 팀원이 앉도록 배치.</li>
+            <li><strong>팀 공유 체력:</strong> 각 팀은 <strong>체력 <code>3</code>을 공유</strong>합니다. 상대 팀 체력을 <code>0</code>으로 낮추는 즉시 승리!</li>
+            <li><strong>개인 구성물:</strong> 각자 <code>시작 손패 5장</code> + <code>개인 덱 5장</code>(총 10장) + <code>개인 버린 카드 더미</code> + <strong><code>마인드버그 2장</code></strong>(기본판 1개만 보유 시 각자 1장으로 가능; 2개 보유 시 크리처 카드를 합쳐 섞어 사용 권장).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>💀 플레이어 탈락 &amp; 팀 패배</h4>
+          <ul>
+            <li><strong>개인 탈락:</strong> 자기 차례에 수행할 수 있는 행동(카드 플레이 / 크리처 공격 / 크리처 행동)이 없으면 해당 플레이어는 <strong>즉시 탈락</strong>합니다.</li>
+            <li><strong>탈락 처리:</strong> 탈락한 플레이어의 플레이 영역 및 손에 있는 <strong>모든 크리처 카드를 게임에서 제거</strong>합니다.</li>
+            <li><strong>속행 및 패배:</strong> 한 명이 탈락해도 남은 팀원이 게임을 계속 이어갈 수 있습니다. 단, <strong>팀원 둘 다 탈락하면 팀 패배!</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🔄 1:1과 달라지는 플레이 · 공격 · 용어 규칙</h3>
+      <table class="rule-table multi">
+        <thead>
+          <tr><th style="width:130px;">항목</th><th>2:2 다인전 전용 규칙</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-purple">
+            <td><strong>플레이 &amp; 마인드버그</strong></td>
+            <td>시계 방향으로 차례를 진행합니다. 카드 플레이 시 <strong>다른 모든 플레이어(같은 팀원 포함!)</strong>에게 마인드버그 기회가 주어집니다.<br>
+            • <strong>우선권 순서 (시계 방향):</strong> 왼쪽 상대 → 맞은편 <strong>내 팀원</strong> → 오른쪽 상대.<br>
+            • 누구든(팀원 포함) 마인드버그를 써서 가져가면 원래 플레이한 사람은 <strong>추가 차례 1번</strong>을 얻습니다. 전원 패스 시 본인 영역에 배치.</td>
+          </tr>
+          <tr class="row-crimson">
+            <td><strong>공격 &amp; 방어 우선권</strong></td>
+            <td>공격 선언 시 <strong>시계 방향 순서대로</strong> 상대 팀원에게 방어 기회가 돌아갑니다(<strong>같은 팀원은 방어 불가</strong>).<br>
+            • 왼쪽 상대가 방어 패스 → 오른쪽 상대가 방어 결정. 둘 다 방어하지 않으면 <strong>상대 팀 체력 -1</strong>.</td>
+          </tr>
+          <tr class="row-emerald">
+            <td><strong>아군 / 적 크리처</strong></td>
+            <td>• <strong>아군 크리처:</strong> 오직 <strong>당신의 플레이 영역</strong>에 있는 크리처만 지칭(<strong>팀원의 크리처는 아군 크리처가 아님!</strong>).<br>
+            • <strong>적 크리처:</strong> 상대 팀원 2명 중 누구든 조종하는 크리처.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>'상대방' 지칭 규칙</strong></td>
+            <td>• <strong>플레이 · 공격 · 쓰러짐 효과:</strong> 당신이 <strong>상대 팀원 중 1명을 선택</strong>해 적용(예: <code>엄니 돋친 갈취꾼</code>으로 버릴 상대 선택).<br>
+            • <strong>지속(상시) 효과:</strong> <strong>상대 팀원 둘 다</strong>에게 적용(예: <code>문어끼리</code>의 위력 4 이하 방어 불가).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>📌 2:2 다인전 공식 카드 FAQ (다인 규칙서 p.5 수록)</h3>
+      <table class="rule-table multi">
+        <thead>
+          <tr><th style="width:155px;">카드명</th><th>2:2 다인전 공식 판정</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>쓸쓸한 예티</strong></td><td>당신의 플레이 영역에 있는 유일한 크리처가 쓸쓸한 예티라면, <strong>당신 팀원이 크리처를 갖고 있더라도</strong> <code>+5 위력</code>과 <code>광폭</code>을 얻습니다.</td></tr>
+          <tr><td><strong>캥거루사우루스 렉스</strong></td><td>위력이 4 이하인 <strong>모든 상대 팀원(양쪽 모두)의 크리처</strong>를 쓰러뜨립니다.</td></tr>
+          <tr><td><strong>달팽이 하이드라</strong></td><td>효과 활성화 시 비교할 <strong>상대방 1명을 선택</strong>합니다. 그 상대방보다 당신의 크리처 수가 적다면, 플레이 영역의 아무 크리처 1마리를 쓰러뜨립니다(<strong>비교 당사자가 아닌 다른 상대 팀원의 크리처도 선택 가능</strong>).</td></tr>
+          <tr><td><strong>뇌파리 / 어미 하피</strong></td><td>상대 크리처뿐 아니라 <strong>당신 팀원의 크리처를 가져와 조종할 수도 있습니다</strong>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== TAB 4: 공식 에라타 & FAQ ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+      <div class="exp-banner faq">
+        <h2 class="exp-title">⚠️ 마인드버그 공식 FAQ &amp; 핵심 규칙 Q&amp;A (12선)</h2>
+        <p class="exp-sub">한국어판 기본 규칙서 · 킹 오브 도쿄 개정 규칙서 · Nerdlab Games / BGG 공식 FAQ에서 교차 검증된 핵심 판정 모음</p>
+      </div>
+
+      <h2 id="sec-faq" class="section-header">공식 FAQ &amp; 룰 명확화 (Rule Clarifications)</h2>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">Q1 · 드로우</span> 손패 5장 보충은 언제 이루어지나요? 덱이 다 떨어지면 버린 더미를 다시 섞나요?</div>
+        <div class="faq-a">
+          <strong>[공식 규칙서 p.8 / BGG 공식 FAQ]</strong> 손패가 5장 미만이 되는 <strong>즉시</strong> 자기 덱에서 5장까지 보충합니다. 이는 <strong>상대방의 마인드버그 사용 선언이나 카드의 <code>플레이:</code> 효과 격발보다 먼저</strong> 처리됩니다. 또한 개인 덱이 소진되더라도 <strong>버린 카드 더미를 절대로 다시 섞지 않습니다</strong>. 남은 손패와 필드의 크리처만으로 끝까지 싸웁니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">Q2 · 마인드버그</span> 퇴비 용으로 버린 더미에서 소환한 카드나, 방금 마인드버그로 뺏긴 카드에도 마인드버그를 쓸 수 있나요?</div>
+        <div class="faq-a">
+          <strong>[공식 규칙서 p.10 / BGG 공식 FAQ]</strong> <strong>모두 불가합니다.</strong> 마인드버그는 오직 상대방이 <strong>차례 행동으로 손에서 카드를 플레이할 때</strong>만 사용할 수 있습니다. ① 카드 효과(예: <code>퇴비 용</code>)로 플레이 영역에 들어온 크리처, ② 이미 플레이 영역에 있는 크리처, ③ 방금 상대가 마인드버그로 탈취해 간 크리처(되뺏기)에는 마인드버그를 사용할 수 없습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-crimson">Q3 · 버전 차이</span> 상대가 내 카드에 마인드버그를 쓰면 '추가 차례'인가요, '추가 차례 행동'인가요? (KoT 파워 카드 재구매 여부)</div>
+        <div class="faq-a">
+          <strong>[기본판 p.9 vs KoT 규칙서 p.10~11 / Nerdlab 공식 개정]</strong> 기본판 규칙서는 "추가 차례 1번"으로 표기하지만, <code>킹 오브 도쿄</code> 및 <code>배틀프루트</code> 등 최신 개정 규칙에서는 <strong>"이번 차례에 추가로 차례 행동을 1번 더 수행"</strong>하는 것으로 공식 정비되었습니다. 따라서 <strong>킹 오브 도쿄에서는 마인드버그를 당해 추가 행동을 얻더라도 '차례 시작 시점'이 다시 오지 않으므로 파워 카드를 추가로 구매할 수 없습니다.</strong>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">Q4 · 조종권</span> 마인드버그로 탈취한 크리처의 '플레이:'·'쓰러짐:' 효과와 버린 카드 더미는 누구에게 귀속되나요?</div>
+        <div class="faq-a">
+          <strong>[공식 규칙서 p.10, 17 / BGG 공식 FAQ]</strong> 모두 <strong>현재 조종자(마인드버그로 탈취한 플레이어)</strong>에게 귀속됩니다. 탈취 즉시 상대방이 마치 자기 손에서 낸 것처럼 <code>플레이:</code> 효과를 해결하며, 추후 그 크리처가 쓰러지면 <strong>현재 조종자의 버린 카드 더미</strong>에 들어가고 <code>쓰러짐:</code> 효과도 현재 조종자가 해결합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">Q5 · 쓰러짐</span> '쓰러짐:' 능력은 어떤 상황에서 격발되지 않나요?</div>
+        <div class="faq-a">
+          <strong>[공식 규칙서 p.17 / KoT p.19]</strong> 아래 4가지 경우에는 크리처가 쓰러진 것이 아니므로 <strong><code>쓰러짐:</code> 능력이 격발되지 않습니다</strong>:<br>
+          ① 상대방이 카드 효과로 크리처의 조종권을 가져갈 때 · ② 크리처가 손으로 되돌아갈 때 · ③ 손에서 버린 카드 더미로 버려질 때 · ④ <code>강인</code> 키워드로 인해 쓰러지는 대신 소진될 때.<br>
+          <em>(참고: 기본판은 버린 더미 이동 전, KoT 개정 규칙서는 버린 더미 이동 직후 격발로 표기됩니다.)</em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-emerald">Q6 · 독성 vs 강인</span> 위력이 더 높은 '독성' 크리처가 미소진 '강인' 크리처와 싸우면 강인이 한 번에 죽나요?</div>
+        <div class="faq-a">
+          <strong>[공식 규칙서 p.16 / BGG 공식 FAQ]</strong> <strong>아니요, 소진되기만 합니다!</strong> 높은 위력과 독성 조건이 동시에 충족되더라도 전투 해결은 <strong>단 1회의 쓰러짐 판정</strong>으로 처리됩니다. 따라서 소진 상태가 아닌 <code>강인</code> 크리처는 쓰러지지 않고 90° 회전(소진)만 되며 살아남습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">Q7 · 사냥꾼</span> '사냥꾼'은 방어 불가 제한을 뚫고 지목할 수 있나요? 반드시 사용해야 하나요?</div>
+        <div class="faq-a">
+          <strong>[공식 규칙서 p.13 / Nerdlab 공식 FAQ]</strong> <code>사냥꾼</code>은 <strong>선택 능력</strong>입니다. 사용하기로 하면 평소 방어할 수 없는 적 크리처(예: <code>문어끼리</code>로 위력 4 이하 방어 불가 제한을 받는 크리처)도 지목해 강제 방어시킬 수 있습니다. 단, 사냥꾼을 발동하면 플레이어를 직접 공격할 수 없으므로, 상대가 방어할 수 없는 상황이라면 사냥꾼을 <strong>쓰지 않고</strong> 직접 공격하는 것이 유리합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-crimson">Q8 · 광폭</span> '광폭' 크리처가 두 번 공격할 때 '공격:' 능력이나 KoT 주사위도 두 번 발동하나요?</div>
+        <div class="faq-a">
+          <strong>[공식 규칙서 p.12, KoT p.20 / BGG 공식 FAQ]</strong> <strong>네, 매 공격마다 발동합니다!</strong> 첫 공격 후에도 플레이 영역에 살아남아 두 번째 공격을 선언하면, <code>공격:</code> 격발 능력과 KoT 주사위 굴림 모두 두 번째 공격 시에도 정상적으로 새로 해결합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">Q9 · 동시점</span> 두 크리처가 동시에 쓰러져 양쪽의 '쓰러짐:' 효과가 동시에 발생하면 순서는 어떻게 되나요?</div>
+        <div class="faq-a">
+          <strong>[공식 규칙서 p.4 / BGG 공식 FAQ]</strong> <strong>활성화 플레이어(현재 차례인 플레이어)</strong>가 어떤 효과를 먼저 해결할지 순서를 결정합니다. 언제나 <strong>하나의 효과를 온전히 끝까지 해결한 뒤</strong>에 다음 효과를 처리하며, 한 효과 해결 도중에 다른 효과가 끼어들지 못합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">Q10 · 효과 선택</span> "상대방 한 명은 카드 1장을 버립니다"처럼 버릴 카드는 누가 고르나요? 손에 카드가 부족하면요?</div>
+        <div class="faq-a">
+          <strong>[공식 규칙서 p.4, 20 / BGG 공식 FAQ]</strong> 별도 명시가 없으면 <strong>행위를 수행하는 플레이어</strong>가 선택합니다. 따라서 "상대방이 버립니다"는 <strong>상대방이 직접 버릴 카드를 고릅니다</strong>(반대로 "적 크리처 1마리를 쓰러뜨립니다"는 내가 수행하므로 내가 고름). 손에 요구 수보다 적은 카드만 있으면 <strong>있는 카드만 전부 버리고 나머지는 무시</strong>합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-emerald">Q11 · 탈취 &amp; 진화</span> 카드 효과로 적 크리처를 '가져와 조종'하거나 '진화'시키면 소진 상태가 풀리고 '플레이:'가 격발되나요?</div>
+        <div class="faq-a">
+          <strong>[공식 규칙서 p.20, 22]</strong> <strong>둘 다 아닙니다.</strong> <code>뇌파리</code> 등의 효과로 이미 플레이 영역에 있는 크리처를 가져와 조종하거나, <code>진화 너머에</code>에서 1→2→3단계로 진화할 때는 <strong>현재 상태(소진, 부여된 카드 등)를 그대로 유지하며 <code>플레이:</code> 효과도 격발되지 않습니다.</strong>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-crimson">Q12 · 위력 하한 &amp; 행동 불가</span> 위력이 0이 될 수 있나요? 손패와 필드 크리처가 둘 다 비면 어떻게 되나요?</div>
+        <div class="faq-a">
+          <strong>[공식 규칙서 p.7~8 / BGG 공식 FAQ]</strong> 크리처의 위력은 어떤 감소 효과를 받아도 <strong>절대 1 미만으로 내려가지 않습니다(최소 위력 1)</strong>. 또한 자기 차례에 손에서 플레이할 카드도 없고 공격할(또는 <code>행동:</code>할) 크리처도 없어 <strong>차례 행동을 수행할 수 없다면, 체력이 남아 있더라도 즉시 패배</strong>합니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 5: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 id="sec-notes" class="section-header">📝 나만의 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="color:#475569; margin-bottom:14px;">
+        세트 혼합 조합(기본판 + 킹 오브 도쿄 등), 프로모 카드 룰링, 우리 모임 하우스 룰을 저장하세요. 모든 메모는 이 브라우저의 <code>localStorage</code>에 자동 저장되며 JSON 백업/복원이 가능합니다.
+      </p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 기본판 + 킹 오브 도쿄 혼합 덱 밸런스 규칙)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="상세 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">📤 JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">📥 JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 전환 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'mindbug_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#faf5ff; border:1px dashed #d8b4fe; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill purple" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `mindbug_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>매지카부 (Magicaboo) – 통합 웹 매뉴얼 &amp; 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f1f5f9;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #fef08a;
+      border-color: #4f46e5;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #1e1b4b;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #131135;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #312e81;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-magicaboo {
+      background: #eef2ff;
+      color: #1e1b4b;
+      border: 1px solid #a5b4fc;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #4338ca;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(67, 56, 202, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #312e81;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #eef2ff;
+      border-color: #4338ca;
+      color: #1e1b4b;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f8fafc;
+      color: #1e1b4b;
+      border-color: #818cf8;
+    }
+    .tab-btn.active {
+      background: #1e1b4b;
+      color: #fef08a;
+      border-color: #1e1b4b;
+      box-shadow: 0 2px 8px rgba(30, 27, 75, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #991b1b;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #1e1b4b;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #1e1b4b;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.indigo  { background: #eef2ff; color: #1e1b4b; border-color: #a5b4fc; }
+    .pill.crimson { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+    .pill.gold    { background: #fef3c7; color: #78350f; border-color: #fcd34d; }
+    .pill.sky     { background: #e0f2fe; color: #0c4a6e; border-color: #7dd3fc; }
+    .pill.green   { background: #f0fdf4; color: #166534; border-color: #86efac; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #eef2ff;
+      border-color: #4338ca;
+      color: #1e1b4b;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1e1b4b;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #4338ca;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.crimson {
+      color: #991b1b;
+      border-bottom-color: #dc2626;
+    }
+    h2.section-header.sky {
+      color: #0c4a6e;
+      border-bottom-color: #0284c7;
+    }
+    h2.section-header.green {
+      color: #14532d;
+      border-bottom-color: #16a34a;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #1e1b4b;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #991b1b 100%);
+      color: #ffffff;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 120px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.4px; color: #f8fafc; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #eef2ff;
+      color: #1e1b4b;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-green td { background: #f0fdf4 !important; }
+    .row-amber td { background: #fffbeb !important; }
+    .row-red td   { background: #fef2f2 !important; }
+    .row-sky td   { background: #f0f9ff !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-left: 4px solid #4338ca;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #1e1b4b;
+    }
+    .sky-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 4px solid #0284c7;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #0c4a6e;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-indigo  { color: #312e81; font-weight: 800; }
+    .c-crimson { color: #991b1b; font-weight: 800; }
+    .c-gold    { color: #92400e; font-weight: 800; }
+    .c-sky     { color: #0369a1; font-weight: 800; }
+    .c-green   { color: #166534; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-indigo  { background: #e0e7ff; color: #1e1b4b; border: 1px solid #a5b4fc; }
+    .bt-crimson { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-gold    { background: #fef3c7; color: #78350f; border: 1px solid #fcd34d; }
+    .bt-sky     { background: #e0f2fe; color: #0c4a6e; border: 1px solid #7dd3fc; }
+    .bt-green   { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+
+    /* 역할 카드 (어두운 헤더 고대비 명시) */
+    .role-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 12px 0 18px 0;
+    }
+    .role-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .role-header {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .role-header.magician {
+      background: linear-gradient(135deg, #1e1b4b 0%, #991b1b 100%);
+    }
+    .role-header.audience {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%);
+    }
+    .role-header h3.role-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .role-header .role-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fef08a;
+      background: rgba(15, 23, 42, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 1.5px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .role-body {
+      padding: 12px 14px;
+      font-size: 12.8px;
+    }
+
+    /* 테마 배너 (어두운 배경 고대비 명시) */
+    .variant-banner {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 60%, #1e1b4b 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 12px 0 16px 0;
+    }
+    .variant-banner h3.variant-title {
+      margin: 0 0 5px 0;
+      font-size: 16.5px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+    .variant-banner p.variant-sub {
+      margin: 0;
+      font-size: 12.6px;
+      color: #f1f5f9;
+    }
+
+    /* 주문 콜아웃 */
+    .chant-banner {
+      background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      text-align: center;
+    }
+    .chant-banner .chant-text {
+      font-size: 19px;
+      font-weight: 900;
+      color: #fef08a;
+      letter-spacing: 1px;
+      margin: 0 0 3px 0;
+    }
+    .chant-banner .chant-desc {
+      font-size: 12.2px;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    /* 2단 미니 카드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 13.8px;
+      font-weight: 800;
+      color: #1e1b4b;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #1e1b4b;
+      color: #ffffff;
+      outline: 2px solid #4338ca;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #4338ca;
+      box-shadow: 0 0 0 2px rgba(67, 56, 202, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #1e1b4b;
+      color: #ffffff;
+      border: 1px solid #131135;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #312e81; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #eef2ff; border-color: #4338ca; color: #1e1b4b; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #1e1b4b;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #1e1b4b; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .role-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .variant-banner, .chant-banner, .role-header, .rule-table th,
+      .info-box, .sky-box, .warn-box, .tip-box, .badge-type, .pill,
+      .row-green td, .row-amber td, .row-red td, .row-sky td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Magicaboo_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-magicaboo">🎩 Magicaboo</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·마술 트릭·구름 규칙 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" title="이전 결과 (Shift+Enter)" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" title="다음 결과 (Enter)" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">🎩 매지카부 (Magicaboo)</h1>
+      <p class="game-hero-subtitle">
+        결전의 날! 마술 보자기 아래에서 사라진 장난감 1개를 누구보다 빠르게 찾아내어 가장 많은 별을 따내는 관찰·기억·순발력 마술 경연 게임
+      </p>
+      <div class="meta-pills">
+        <span class="pill indigo">👥 3~5인</span>
+        <span class="pill crimson">⏱️ 약 10분</span>
+        <span class="pill green">🎂 4세 이상</span>
+        <span class="pill gold">🧠 관찰 · 기억력 · 순발력</span>
+        <span class="pill sky">🎨 BLOB / Simon Douchy</span>
+        <span class="pill">📘 한국어판 공식 규칙서 v1.0 (MTS Games / Blue Orange)</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">📌 빠른 섹션 이동</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-overview" class="chip-link">🎩 개요 &amp; 구성품</a>
+        <a href="#sec-setup" class="chip-link">⚙️ 게임 준비</a>
+        <a href="#sec-flow" class="chip-link">✨ 마술 트릭 진행</a>
+        <a href="#sec-scoring" class="chip-link">⭐ 판정 &amp; 게임 종료</a>
+        <a href="#sec-cloud" class="chip-link">☁️ 추가 규칙: 구름</a>
+        <a href="#sec-easy" class="chip-link">🌱 쉬운 게임 변형</a>
+        <a href="#sec-checklist" class="chip-link">📌 핵심 규칙 체크</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content">
+
+      <!-- 1. 게임 개요 및 구성품 -->
+      <h2 id="sec-overview" class="section-header">🎩 1. 게임 개요 및 구성품</h2>
+      <div class="info-box">
+        <strong>🎯 게임 목표:</strong> 전국 최고의 마술사들이 올해의 마술 경연 대회에 모였습니다! 마술사가 펼치는 트릭을 잘 지켜보고 <strong>무슨 장난감이 사라졌는지 가장 먼저 찾아내어</strong> 다른 마술사 친구보다 <strong>별 토큰을 더 많이</strong> 따내야 합니다.
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 28%;">구성품</th>
+            <th style="width: 14%;">수량</th>
+            <th>용도 및 특징</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>목재 장난감</strong></td>
+            <td><strong>10개</strong></td>
+            <td>탁자 가운데 한 군데 모아두고, 매 라운드 마술사가 이 중 1개를 보자기로 숨김</td>
+          </tr>
+          <tr>
+            <td><strong>양면 사진 타일</strong></td>
+            <td><strong>10개</strong></td>
+            <td>앞면: <code>장난감 면</code>(기본 게임용) / 뒷면: <code>구름 면</code>(추가 규칙: 구름용). 장난감 10개 주변에 둘러 배치</td>
+          </tr>
+          <tr>
+            <td><strong>마술 보자기</strong></td>
+            <td><strong>1개</strong></td>
+            <td>현재 라운드의 마술사가 소유. 모든 장난감을 덮은 뒤 보자기 위로 장난감 1개를 감아쥐어 들어 올림</td>
+          </tr>
+          <tr>
+            <td><strong>별 토큰</strong></td>
+            <td><strong>15개</strong></td>
+            <td>승점(점수) 겸 게임 타이머. 플레이어 수에 따라 9/12/15개만 사용하며 모두 소진 시 게임 종료</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 2. 게임 준비 -->
+      <h2 id="sec-setup" class="section-header">⚙️ 2. 게임 준비 &amp; 인원별 세팅</h2>
+      <ol>
+        <li><strong>목재 장난감 배치:</strong> 목재 장난감 10개를 탁자 가운데에 펼쳐 놓습니다. 이때 <strong>마술 보자기로 모든 장난감을 한 번에 덮을 수 있도록</strong> 한 군데 모아둡니다.</li>
+        <li><strong>사진 타일 배치:</strong> 장난감 10개 주변으로 양면 사진 타일 10개를 둥글게 둘러 놓습니다. 모든 사진 타일은 <strong>장난감이 보이는 면</strong>이 위로 오도록 놓습니다.</li>
+        <li><strong>별 토큰 더미 준비:</strong> 플레이어 수에 맞춰 아래 표의 개수만큼 별 토큰을 한데 쌓아 둡니다. (남는 별 토큰은 상자에 되돌려 놓습니다.)</li>
+        <li><strong>첫 번째 마술사 결정:</strong> <strong>마술쇼를 가장 최근에 본 플레이어</strong>가 첫 번째 마술사가 되어 <code>마술 보자기</code>를 가져갑니다. 나머지 플레이어들은 모두 <code>관객</code>이 됩니다.</li>
+      </ol>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 22%;">플레이어 수</th>
+            <th style="width: 26%;">사용 별 토큰 수</th>
+            <th style="width: 24%;">총 라운드(트릭) 수</th>
+            <th>비고</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-sky">
+            <td><strong>3인</strong></td>
+            <td><span class="c-gold">⭐ 별 9개</span></td>
+            <td>총 9회 마술 트릭</td>
+            <td>모든 플레이어가 공평하게 3회씩 마술사 수행</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>4인</strong></td>
+            <td><span class="c-gold">⭐ 별 12개</span></td>
+            <td>총 12회 마술 트릭</td>
+            <td>모든 플레이어가 공평하게 3회씩 마술사 수행</td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>5인</strong></td>
+            <td><span class="c-gold">⭐ 별 15개</span></td>
+            <td>총 15회 마술 트릭</td>
+            <td>별 토큰 15개 전부 사용 (각 3회씩 마술사 수행)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 3. 게임 방법 (마술 트릭) -->
+      <h2 id="sec-flow" class="section-header crimson">✨ 3. 라운드 진행: 마술 트릭</h2>
+      <p>게임은 여러 라운드에 걸쳐 진행하며, 각 라운드를 <strong>“마술 트릭”</strong>이라고 부릅니다.</p>
+
+      <div class="flow-bar">
+        <div class="flow-node">
+          <strong>① 보자기 덮기</strong>
+          <span>마술사가 모든 장난감을<br>보자기로 완전히 덮음</span>
+        </div>
+        <div class="flow-sep">➜</div>
+        <div class="flow-node">
+          <strong>② 매-지-카-부우우!</strong>
+          <span>보자기 위로 1개 감아쥐고<br>“부우우!”에 함께 들어 올림</span>
+        </div>
+        <div class="flow-sep">➜</div>
+        <div class="flow-node">
+          <strong>③ 사라진 장난감 찾기</strong>
+          <span>관객들이 일치하는<br>사진 타일에 재빨리 손 올림</span>
+        </div>
+        <div class="flow-sep">➜</div>
+        <div class="flow-node">
+          <strong>④ 판정 &amp; 교대</strong>
+          <span>별 1개 지급 → 장난감 복귀<br>왼쪽 플레이어에게 보자기 전달</span>
+        </div>
+      </div>
+
+      <div class="chant-banner">
+        <p class="chant-text">“매– 지– 카– 부우우!”</p>
+        <p class="chant-desc">마지막 <strong>“부우우!”</strong>를 외치는 순간, 쥔 보자기와 장난감 1개를 함께 들어 올려 마술을 완성합니다!</p>
+      </div>
+
+      <div class="role-grid">
+        <div class="role-card">
+          <div class="role-header magician">
+            <h3 class="role-title">🎩 마술사의 행동</h3>
+            <span class="role-badge">매 트릭 1명</span>
+          </div>
+          <div class="role-body">
+            <ol>
+              <li><strong>장난감 덮기:</strong> 마술 보자기로 탁자 위의 모든 장난감을 조심스럽게 덮습니다. 모두 덮이지 않으면 장난감을 살짝 모아 다 덮이도록 정리합니다.</li>
+              <li><strong>보자기 위로 감아쥐기:</strong> <strong>한 손으로 보자기 위를 더듬어가며</strong> 보자기 밑의 장난감 중 <strong>1개</strong>를 가볍게 쥡니다.</li>
+              <li><strong>들어 올리기:</strong> <em>“매- 지- 카- 부우우!”</em>라고 외치며, 마지막 <em>“부우우!”</em>에 쥔 보자기와 장난감을 함께 들어 올립니다.</li>
+              <li><strong>정답 공개:</strong> 모든 관객이 사진 타일에 손을 올린 뒤 물어보면, 보자기 속에 숨긴 장난감을 공개합니다.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="role-card">
+          <div class="role-header audience">
+            <h3 class="role-title">👀 관객의 행동</h3>
+            <span class="role-badge">나머지 전원</span>
+          </div>
+          <div class="role-body">
+            <ol>
+              <li><strong>남은 장난감 확인:</strong> 마술사가 보자기를 들어 올리고 <em>“부우우!”</em>라고 말하는 순간, 탁자 가운데에 <strong>아직 남아 있는 장난감</strong>을 빠르게 살핍니다.</li>
+              <li><strong>사진 타일에 손 올리기:</strong> 사라진 장난감이 무엇인지 알아냈다면, 재빨리 <strong>그 장난감이 그려진 사진 타일</strong> 위에 손을 올려놓습니다.</li>
+              <li><strong>정답 확인 요청:</strong> <strong>모든 관객이 사진 타일에 손을 올려놓았다면</strong>, 마술사에게 사라진 장난감이 무엇인지 물어봅니다.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <strong>⚠️ 마술사 필수 주의사항 (보자기 쥐는 법):</strong><br>
+        보자기 <strong>밑으로 손을 넣어서</strong> 장난감을 쥐는 것이 아닙니다! 반드시 <strong>보자기 위에서 더듬어 보자기로 감아쥐고</strong> 함께 들어 올려야 합니다.
+      </div>
+
+      <!-- 4. 판정 규칙 및 게임 종료 -->
+      <h2 id="sec-scoring" class="section-header">⭐ 4. 별 토큰 판정 &amp; 게임 종료</h2>
+      <p>매 마술 트릭마다 정확히 <strong>플레이어 1명</strong>이 <strong>별 토큰 1개</strong>를 획득합니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 28%;">판정 상황</th>
+            <th style="width: 22%;">별 토큰 획득자</th>
+            <th>세부 판정 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td><strong>정답 타일 단독 선택</strong></td>
+            <td><span class="badge-type bt-green">⭐ 해당 관객 (+1)</span></td>
+            <td>사라진 장난감과 일치하는 사진 타일에 손을 놓았다면, 마술사에게서 별 토큰 1개를 받습니다.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>정답 타일 중복 선택</strong></td>
+            <td><span class="badge-type bt-gold">⭐ 가장 먼저 놓은 관객 (+1)</span></td>
+            <td>한 사진 타일에 손을 놓은 관객이 <strong>두 명 이상</strong>이라면, 그중 <strong>가장 먼저 손을 놓은 관객</strong>이 별 토큰 1개를 받습니다.</td>
+          </tr>
+          <tr>
+            <td><strong>잘못된 타일 선택</strong></td>
+            <td><span class="badge-type bt-indigo">획득 없음 (0)</span></td>
+            <td>잘못된 사진 타일에 손을 놓은 관객은 이번 트릭에서 별을 따내지 못합니다.</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>모든 관객이 오답 선택</strong></td>
+            <td><span class="badge-type bt-crimson">⭐ 마술사 (+1)</span></td>
+            <td>관객 전원이 잘못된 사진 타일에 손을 놓았다면, 완벽한 트릭을 선보인 <strong>마술사가 별 1개</strong>를 따냅니다!</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🔄 다음 마술 트릭 준비 (라운드 정리)</h4>
+          <ol>
+            <li>플레이어 1명이 별 토큰 1개를 가져가면 마술 트릭이 끝납니다.</li>
+            <li>마술사는 숨겼던 장난감을 <strong>탁자 가운데로 되돌려 놓습니다.</strong></li>
+            <li><strong>왼쪽(시계 방향)</strong>에 앉은 플레이어에게 마술 보자기를 넘깁니다.</li>
+            <li>보자기를 받은 플레이어가 새 마술사가 되어 다음 트릭을 펼칩니다.</li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>🏆 게임 종료 및 승리 조건</h4>
+          <ul>
+            <li><strong>종료 시점:</strong> 탁자에 쌓아둔 <strong>별 토큰이 모두 떨어지면</strong> 게임이 즉시 끝납니다.</li>
+            <li><strong>승자 결정:</strong> 별 토큰을 <strong>가장 많이 모은 플레이어</strong>가 마술 경연 대회에서 승리합니다.</li>
+            <li><strong>동점 처리:</strong> 최다 별 보유자가 여러 명이면 <strong>공동 승리</strong>합니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5. 추가 규칙: 구름 -->
+      <h2 id="sec-cloud" class="section-header sky">☁️ 5. 추가 규칙: 구름 (기억력 심화 모드)</h2>
+      <div class="variant-banner">
+        <h3 class="variant-title">☁️ 구름 규칙 (Cloud Variant)</h3>
+        <p class="variant-sub">
+          기본 규칙에 익숙해졌다면 적용해 보세요! 트릭에 쓰인 장난감의 사진 타일이 구름 면으로 뒤집히며, 관객들은 구름 뒤에 어떤 장난감이 숨어 있는지 기억해야 합니다.
+        </p>
+      </div>
+
+      <h3>① 라운드 종료 시 타일 뒤집기 (마술사 준비 단계)</h3>
+      <p>다음 마술사의 트릭을 위해 준비할 때, 마술사는 숨겼던 장난감을 탁자 가운데로 되돌려 놓은 다음 <strong>되돌려 놓은 장난감과 일치하는 사진 타일 1개</strong>를 반대 면으로 뒤집습니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 34%;">현재 사진 타일 상태</th>
+            <th style="width: 14%;">변경</th>
+            <th>라운드 준비 후 상태 및 의미</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-sky">
+            <td><strong>장난감 면</strong>이 보이고 있었다면</td>
+            <td><strong>🔄 뒤집기</strong></td>
+            <td><strong>구름 면</strong>으로 뒤집습니다. 관객들은 이 구름 타일이 어떤 장난감인지 기억해 두어야 합니다!</td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>구름 면</strong>이 보이고 있었다면</td>
+            <td><strong>🔄 뒤집기</strong></td>
+            <td><strong>장난감 면</strong>으로 다시 뒤집어 공개합니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>② 구름 면 타일이 정답일 때의 선택 &amp; 확인 절차</h3>
+      <ol>
+        <li><strong>구름 타일 선택:</strong> 사라진 장난감의 사진 타일이 보이지 않는다면 구름 면으로 뒤집혀 있는 경우입니다. 기본 규칙과 똑같이, <strong>일치한다고 생각하는 구름 타일 위에 손을 놓습니다.</strong></li>
+        <li><strong>혼자서 비밀 확인:</strong> <strong>모두가 타일을 하나씩 선택한 후</strong>, 구름 타일을 선택한 관객은 <strong>혼자서 타일의 장난감 면을 빠르게 확인</strong>해 봅니다.</li>
+        <li><strong>일치한 경우 (정답):</strong>
+          <ul>
+            <li><span class="c-green">별 토큰 1개</span>를 따냅니다! (같은 타일에 여러 명이 손을 놓았다면 가장 먼저 놓은 관객이 획득)</li>
+            <li>확인한 타일은 일단 <strong>다시 구름 면이 보이도록 되돌려 놓습니다.</strong></li>
+            <li>이후 마술사가 다음 트릭을 준비할 때, 위 <strong>① 규칙에 따라 일치하는 타일이 다시 장난감 면으로 뒤집힙니다.</strong></li>
+          </ul>
+        </li>
+        <li><strong>잘못된 타일을 선택한 경우 (오답):</strong>
+          <ul>
+            <li>별을 따내지 못하며, 확인한 타일은 <strong>그대로 구름 면이 보이도록 되돌려 놓습니다.</strong> (다른 사람에게 들키지 않게 조용히 기억해 두면 다음 라운드에 유리합니다!)</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="sky-box">
+        <strong>💡 구름 규칙 진행 순서 요약:</strong><br>
+        모두 타일 선택 완료 → 마술사 정답 공개 &amp; 구름 타일 선택자는 <strong>혼자서 장난감 면 빠르게 확인 후 구름 면으로 복귀</strong> → 별 1개 지급 → 마술사가 숨긴 장난감을 가운데로 되돌림 → <strong>그 장난감과 일치하는 타일만 반대 면으로 뒤집음</strong>(장난감↔구름) → 왼쪽 플레이어에게 보자기 전달!
+      </div>
+
+      <!-- 6. 난이도 조절: 쉬운 게임 -->
+      <h2 id="sec-easy" class="section-header green">🌱 6. 난이도 조절: 쉬운 게임</h2>
+      <div class="tip-box">
+        <strong>🧸 어린 플레이어와 함께할 때 (쉬운 게임):</strong><br>
+        게임을 좀 더 쉽게 즐기려면, 목재 장난감 10개를 모두 사용하지 말고 <strong>일부만 사용</strong>하세요. 사용하지 않는 장난감 및 <strong>그와 일치하는 사진 타일</strong>을 짝지어 게임 상자로 되돌려 놓으면 됩니다. (나머지 규칙과 별 토큰 수는 동일하게 진행)
+      </div>
+
+      <!-- 7. 핵심 규칙 체크리스트 -->
+      <h2 id="sec-checklist" class="section-header">📌 7. 핵심 규칙 확인 포인트 &amp; 실수 방지</h2>
+      <p>공식 규칙서 기준에서 플레이 중 자주 헷갈리는 포인트를 정리했습니다. <em>(참고: BGG 공식 에라타/FAQ는 현재 등록된 항목이 없습니다.)</em></p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 28%;">상황 / 질문</th>
+            <th>공식 규칙서 기준 정답</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>보자기를 덮을 때 장난감이 삐져나오면?</strong></td>
+            <td>보자기로 모든 장난감을 덮을 수 없다면, 장난감을 옮겨서 <strong>모두 다 덮을 수 있도록</strong> 한 군데 모은 뒤 진행합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>보자기 밑으로 손을 넣어 쥐어도 되나요?</strong></td>
+            <td><strong>아니요.</strong> 보자기 밑으로 손을 넣지 않고, <strong>한 손으로 보자기 위를 더듬어 보자기로 감아쥔 채</strong> 들어 올려야 합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>한 관객이 맞히자마자 정답을 확인하나요?</strong></td>
+            <td><strong>아니요.</strong> <strong>모든 관객이 사진 타일에 손을 올려놓은 뒤</strong> 마술사에게 사라진 장난감이 무엇인지 물어봅니다.</td>
+          </tr>
+          <tr>
+            <td><strong>같은 타일에 두 명 이상 손을 올렸다면?</strong></td>
+            <td>그 타일이 정답일 경우, <strong>가장 먼저 손을 놓은 관객 1명</strong>만 별 토큰 1개를 받습니다.</td>
+          </tr>
+          <tr>
+            <td><strong>관객이 아무도 못 맞히면 별은 어떻게 되나요?</strong></td>
+            <td>모든 관객이 잘못된 타일에 손을 놓았다면, <strong>마술사가 별 토큰 1개</strong>를 따냅니다.</td>
+          </tr>
+          <tr>
+            <td><strong>구름 규칙에서 잘못 고른 구름 타일은 뒤집어 공개하나요?</strong></td>
+            <td><strong>아니요.</strong> 혼자서 장난감 면을 빠르게 확인한 뒤 <strong>그대로 구름 면이 보이도록</strong> 되돌려 놓습니다. 라운드 정리 시 뒤집는 타일은 오직 <strong>이번에 사라졌던 장난감의 타일</strong>뿐입니다.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== TAB 2: 하우스 룰 & 메모 ==================== -->
+    <div id="tab-notes" class="tab-content" style="display: none;">
+      <h2 class="section-header" style="margin-top: 0;">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="color: #475569; font-size: 13px; margin-bottom: 14px;">
+        어린이 연령별 추천 장난감 개수, 우리 집 하우스 룰, 가족 기록 등을 자유롭게 저장하세요. 메모는 현재 브라우저의 <code>localStorage</code>에 안전하게 보관됩니다.
+      </p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 4~5세 추천 세팅, 구름 규칙 하우스 룰)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">📤 JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">📥 JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display: none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'magicaboo_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `magicaboo_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>
