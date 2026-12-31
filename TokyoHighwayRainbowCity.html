@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>도쿄 하이웨이 무지개 도시 (Tokyo Highway: Rainbow City) – 통합 웹 매뉴얼 &amp; 임무·랜드마크 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f1f5f9;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 실시간 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #7dd3fc;
+      border-color: #0284c7;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0c4a6e;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #082f49;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #0369a1;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-thrc {
+      background: #e0f2fe;
+      color: #0c4a6e;
+      border: 1px solid #7dd3fc;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #0284c7;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #0c4a6e;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #0c4a6e;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f8fafc;
+      color: #0c4a6e;
+      border-color: #38bdf8;
+    }
+    .tab-btn.active {
+      background: #0c4a6e;
+      color: #fef08a;
+      border-color: #0c4a6e;
+      box-shadow: 0 2px 8px rgba(12, 74, 110, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+      position: relative;
+      overflow: hidden;
+    }
+    .rainbow-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #e11d48 0%, #f59e0b 25%, #10b981 50%, #0284c7 75%, #7c3aed 100%);
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #0c4a6e;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: #0c4a6e;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.sky     { background: #e0f2fe; color: #0c4a6e; border-color: #7dd3fc; }
+    .pill.emerald { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+    .pill.amber   { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .pill.rose    { background: #ffe4e6; color: #9f1239; border-color: #fda4af; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #0c4a6e;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0c4a6e;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #0284c7;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.emerald {
+      color: #065f46;
+      border-bottom-color: #059669;
+    }
+    h2.section-header.amber {
+      color: #92400e;
+      border-bottom-color: #d97706;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0c4a6e;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시적 색상) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #1e293b 0%, #0c4a6e 60%, #065f46 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 120px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.4px; color: #f1f5f9; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #e0f2fe;
+      color: #0c4a6e;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-blue td    { background: #eff6ff !important; }
+    .row-emerald td { background: #ecfdf5 !important; }
+    .row-amber td   { background: #fffbeb !important; }
+    .row-rose td    { background: #fff1f2 !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 4px solid #0284c7;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #0c4a6e;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-blue    { color: #0369a1; font-weight: 800; }
+    .c-emerald { color: #047857; font-weight: 800; }
+    .c-amber   { color: #92400e; font-weight: 800; }
+    .c-red     { color: #b91c1c; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-blue    { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .bt-emerald { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+    .bt-amber   { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-rose    { background: #ffe4e6; color: #9f1239; border: 1px solid #fda4af; }
+    .bt-slate   { background: #e2e8f0; color: #1e293b; border: 1px solid #94a3b8; }
+
+    /* 2단 / 3단 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0c4a6e;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 임무 카드 / 랜드마크 카드 (어두운·채도 높은 헤더 고대비 명시) */
+    .mission-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .mission-header {
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      color: #ffffff;
+    }
+    .mission-header.blue    { background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%); }
+    .mission-header.emerald { background: linear-gradient(135deg, #065f46 0%, #047857 100%); }
+    .mission-header.amber   { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
+    .mission-header .mission-title {
+      margin: 0;
+      font-size: 13.8px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .mission-header .mission-pts {
+      font-size: 11px;
+      font-weight: 800;
+      color: #fef08a;
+      background: rgba(15, 23, 42, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 1.5px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .mission-body {
+      padding: 10px 12px;
+      font-size: 12.6px;
+      color: #1e293b;
+    }
+
+    /* 배너 (어두운 배경 고대비 명시) */
+    .exp-banner {
+      background: linear-gradient(135deg, #1e293b 0%, #0c4a6e 55%, #047857 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner.landmark {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #0369a1 100%);
+    }
+    .exp-banner.faq {
+      background: linear-gradient(135deg, #1e293b 0%, #334155 55%, #9a3412 100%);
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f1f5f9;
+    }
+
+    /* 자동차 10종 태그 그리드 */
+    .car-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 10px 0 16px 0;
+    }
+    .car-chip {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .car-chip.starter {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #0c4a6e;
+    }
+    .car-chip small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #f8fafc;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #0c4a6e;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #0c4a6e;
+      color: #ffffff;
+      outline: 2px solid #0284c7;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #0c4a6e;
+      color: #ffffff;
+      border: 1px solid #082f49;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #e0f2fe; border-color: #0284c7; color: #0c4a6e; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0c4a6e;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #0c4a6e; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .car-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .rainbow-bar, .flow-bar, .exp-banner, .mission-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .badge-type, .pill, .car-chip,
+      .row-blue td, .row-emerald td, .row-amber td, .row-rose td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="TokyoHighwayRainbowCity_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-thrc">🌈 Tokyo Highway</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="기본·임무·랜드마크·Q&A 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-missions">
+      <span>🎯 임무 규칙 &amp; 랜드마크</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 Q&amp;A &amp; 실수 방지</span>
+      <span class="tab-count">6</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+    <div class="rainbow-bar"></div>
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">
+        <span>🌈 도쿄 하이웨이 무지개 도시 (Tokyo Highway: Rainbow City)</span>
+      </h1>
+      <p class="game-hero-subtitle">
+        도쿄 수도고속도로의 복잡한 입체 교차로에서 영감을 받은 3D 고속도로 건설 게임 — 기본 규칙 + 임무 규칙(11종) + 특별 구성물 &amp; 랜드마크(아사쿠사·요트 항구·놀이공원) 통합 참조표
+      </p>
+      <div class="meta-pills">
+        <span class="pill sky">👥 2~4인 (8세 이상)</span>
+        <span class="pill emerald">⏱️ 기본 30분+ · 임무 40분+</span>
+        <span class="pill amber">🏗️ 덱스터리티 · 입체 도로 건설</span>
+        <span class="pill rose">✍️ Naotaka Shimamoto · Yoshiaki Tomioka</span>
+        <span class="pill">📘 한국어판 v1.0 (HIT Games / itten)</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (클릭 시 해당 탭 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-setup" class="chip-link">1. 구성물 &amp; 세팅</a>
+        <a href="#sec-turn" class="chip-link">2. 차례 행동 &amp; 도로 놓기</a>
+        <a href="#sec-car" class="chip-link">3. 자동차 놓기 조건</a>
+        <a href="#sec-special" class="chip-link">4. 분기점 · 출구 · 벌칙</a>
+        <a href="#sec-zones" class="chip-link">5. 구역 활용 &amp; 기본 종료</a>
+        <a href="#sec-mission-rules" class="chip-link">6. 임무 규칙 개요 &amp; 종료</a>
+        <a href="#sec-missions-base" class="chip-link">7. 기본 임무 11종 &amp; 자동차 10종</a>
+        <a href="#sec-landmarks" class="chip-link">8. 특별 구성물 &amp; 랜드마크 3종</a>
+        <a href="#sec-faq" class="chip-link">9. 공식 Q&amp;A &amp; 실수 방지</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 (기본 규칙) ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+
+      <div class="flow-bar">
+        <div class="flow-node"><strong>① 기둥 건설</strong><span>기준점에서 ±1단 높이<br>(노란 분기점은 예외)</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>② 도로 건설</strong><span>기준점 ↔ 새 기둥 연결<br>(타 도로·기둥 접촉 금지)</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>③ 자동차 놓기</strong><span>상대 도로 위/아래<br>최초 교차 시 필수 배치</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>차례 종료</strong><span>배치 완료 후 기둥·도로<br>·자동차 위치 조정 불가</span></div>
+      </div>
+
+      <!-- 1. 구성물 및 게임 준비 -->
+      <h2 id="sec-setup" class="section-header">1. 구성물 및 게임 준비 (기본 규칙)</h2>
+      <p>서로의 고속도로를 이리저리 가로지르며 자신만의 입체 고속도로를 건설하고, 기본 규칙에서는 <strong>가장 먼저 자신의 자동차를 모두 고속도로에 놓으면 승리</strong>합니다. <em>(*구성물 배치 시 동봉된 집게를 활용하세요.)</em></p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📦 기본 구성물 목록</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>자동차:</strong> <code>10종 × 4색</code> (총 40대, 세단 포함)</li>
+            <li><strong>건설 재료:</strong> 도로 막대 <code>36개</code>, 회색 기둥 <code>80개</code>, 노란 기둥 <code>8개</code></li>
+            <li><strong>도시 구성물:</strong> 건물 <code>3개</code>, 타워 <code>1개</code></li>
+            <li><strong>구역 구성물:</strong> 개발 구역 <code>5개</code>, 공항 구역 <code>1개</code>, 무지개 구역 <code>1개</code>, 녹지대 <code>1개</code></li>
+            <li><strong>기타:</strong> 규칙서 1부, 임무판 1부, 집게 1개</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🚦 게임 준비 4단계</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>구성물 가져가기:</strong> 색상 1종 선택 후 아래 표대로 자동차·재료 수령.</li>
+            <li><strong>진입로 건설:</strong> 도로 막대 1개 + 회색 기둥 1개로 진입로 건설 → 기둥 윗면 중심부 간 거리를 <strong>도로 막대 1개 길이</strong>로 균일 배치 → 진입로 위에 <strong>세단 1개</strong> 배치.</li>
+            <li><strong>선 플레이어 결정:</strong> 가장 최근에 <strong>무지개를 본 사람</strong>부터 시계 방향.</li>
+            <li><strong>도시 구성물 놓기:</strong> 돌아가며 1개씩 테이블에 배치(아래 원칙 준수).</li>
+          </ol>
+        </div>
+      </div>
+
+      <h3>📊 플레이어 수별 건설 재료 &amp; 진입로 배치표</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:70px;">인원</th>
+            <th>자동차 (기본)</th>
+            <th>자동차 (임무)</th>
+            <th>회색 기둥</th>
+            <th>노란 기둥</th>
+            <th>도로 막대</th>
+            <th>시작 진입로 기둥 배치 형태</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>2명</strong></td>
+            <td><code>10대</code></td>
+            <td class="c-blue">10대</td>
+            <td><code>30개</code></td>
+            <td><code>3개</code></td>
+            <td><code>15개</code></td>
+            <td>마주보는 1직선 (두 기둥 중심 거리 = 막대 1개)</td>
+          </tr>
+          <tr>
+            <td><strong>3명</strong></td>
+            <td><code>8대*</code></td>
+            <td class="c-blue">10대</td>
+            <td><code>25개</code></td>
+            <td><code>2개</code></td>
+            <td><code>12개</code></td>
+            <td>정삼각형 꼭짓점 (모든 인접 기둥 거리 = 막대 1개)</td>
+          </tr>
+          <tr>
+            <td><strong>4명</strong></td>
+            <td><code>7대*</code></td>
+            <td class="c-blue">10대</td>
+            <td><code>20개</code></td>
+            <td><code>2개</code></td>
+            <td><code>9개</code></td>
+            <td>정사각형 꼭짓점 (인접 기둥 거리 = 막대 1개)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:12px; color:#475569; margin-top:-8px;">* <strong>“세단”</strong>은 자동차 10종 중 하나에 속합니다. 3인(8대)·4인(7대) 기본 규칙에서는 모든 플레이어가 <strong>세단을 포함한 동일한 조합의 자동차</strong>를 각자 가지고 시작해야 합니다.</p>
+
+      <div class="info-box">
+        <strong>🏙️ 도시 구성물 놓기 5대 원칙:</strong>
+        <ul style="margin:6px 0 0 0; padding-left:18px;">
+          <li><strong>개발 구역 최우선:</strong> 돌아가며 <strong>개발 구역 5개를 먼저 모두 놓은 뒤</strong> 나머지 도시 구성물(건물 3·타워 1·공항·무지개·녹지대)을 놓습니다.</li>
+          <li><strong>건물·타워 배치 제한:</strong> 건물과 타워는 <strong>개발 구역에만</strong> 놓을 수 있습니다.</li>
+          <li><strong>개발 구역당 1개:</strong> 각 개발 구역에는 건물 1개 <em>또는</em> 타워 1개만 놓을 수 있습니다(구역 내 원하는 위치 가능, 구역 밖 이탈 금지).</li>
+          <li><strong>최소 이격 거리:</strong> 개발 구역을 놓을 때는 다른 개발 구역, 도로, 기둥에서 <strong>최소 기둥 1개만큼 거리</strong>를 두어야 합니다.</li>
+          <li><strong>고정 원칙:</strong> 이렇게 놓은 도시 구성물은 게임 동안 <strong>절대 움직일 수 없습니다</strong>.</li>
+        </ul>
+      </div>
+
+      <!-- 2. 차례 행동 & 도로 막대 놓기 -->
+      <h2 id="sec-turn" class="section-header">2. 차례 행동 &amp; 도로 막대 놓기 규칙</h2>
+      <p>자신의 차례에는 아래 3단계를 순서대로 수행합니다. 새 기둥이나 도로를 놓을 때 문제가 생겼다면 <strong>자신의 차례를 마치기 전에 반드시 해결</strong>해야 하며, 차례가 끝나면 기둥·도로·자동차의 위치를 더 이상 조정할 수 없습니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:140px;">단계</th><th>상세 규칙</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>① 기둥 건설하기</strong></td>
+            <td>
+              • <strong>기준점</strong>(자신의 이전 차례에 놓은 기둥 또는 도로 분기점)에서 도로 막대가 닿는 거리라면 어디든 새 기둥 건설 가능(도로 막대로 거리 측정 가능).<br>
+              • <strong>높이 제한:</strong> 새 기둥 높이는 기준점보다 <strong>반드시 정확히 1단 높거나 1단 낮아야 함</strong>.<br>
+              • 기준점과 <strong>동일 높이 불가</strong>, <strong>2단 이상 차이 불가</strong> <em>(예외: 4. 도로 분기점 건설 참고)</em>.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>② 도로 건설하기</strong></td>
+            <td>
+              • 기준점과 ①에서 건설한 새 기둥 사이에 도로 막대 1개 배치.<br>
+              • ①에서 방금 놓은 새 기둥의 위치는 도로 막대를 놓으면서 조절할 수 있지만, <strong>이전 차례에 놓은 기준점은 건드릴 수 없음</strong>.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>③ 자동차 놓기</strong></td>
+            <td>
+              • ②에서 건설한 새 도로가 <strong>자동차 놓기 조건</strong>을 충족한다면 해당 도로의 원하는 위치에 <strong>반드시 자동차를 놓아야 함</strong>.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>🚧 도로 막대 놓기 4대 필수 기준</h3>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4 style="color:#047857;">✅ 허용 (OK)</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li>도로 막대의 끝부분이 <strong>기둥 윗면 위</strong>에 안정적으로 놓인 경우.</li>
+            <li>도로 막대의 끝부분이 <strong>연결하는 자신의 도로 막대 끝 위</strong>에 얹혀 놓인 경우.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4 style="color:#b91c1c;">❌ 금지 (불가)</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li>도로 막대 끝부분이 기둥/연결 막대를 벗어나 허공에 떠 있는 경우.</li>
+            <li>바로 위에서 보았을 때 <strong>기둥 윗면에서 도로 막대끼리 교차</strong>하게 놓는 경우 <em>(*자신의 기둥에도 동일 적용!)</em>.</li>
+            <li><strong>순환하는 도로</strong>(자기 도로에 다시 이어 닫힌 고리)를 건설하는 경우.</li>
+            <li><strong>다른 도로나 기둥을 건드리는</strong> 경우(접촉 금지).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3. 자동차 놓기 조건 -->
+      <h2 id="sec-car" class="section-header">3. 자동차 놓기 조건 (교차 판정)</h2>
+      <p>자신의 새 도로 막대를 <strong>다른 플레이어의 도로 막대</strong>와 교차하게 놓았을 때, 아래 두 조건 중 하나에 해당하면 그 새 도로 위에 자신의 자동차를 올려놓습니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:120px;">구분</th><th>조건 및 세부 판정</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-blue">
+            <td><strong>조건 A (위로 교차)</strong></td>
+            <td>다른 플레이어의 도로 막대 <strong>위로</strong> 자신의 도로 막대가 <strong>처음으로</strong> 교차하는 경우 → 자동차 <code>1대</code> 배치.</td>
+          </tr>
+          <tr class="row-emerald">
+            <td><strong>조건 B (아래로 교차)</strong></td>
+            <td>다른 플레이어의 도로 막대 <strong>아래로</strong> 자신의 도로 막대가 <strong>처음으로</strong> 교차하는 경우 → 자동차 <code>1대</code> 배치.</td>
+          </tr>
+          <tr>
+            <td><strong>다중 교차 (복수 배치)</strong></td>
+            <td>자신의 새 도로 1개가 여러 개의 상대 도로를 위 또는 아래로 <strong>“처음으로” 동시에 교차</strong>하면, 조건을 충족하는 <strong>각 상대 도로마다 1대씩</strong> 자신의 도로에 배치 가능 <em>(예: 상대 도로 2개를 동시에 최초 교차 → 자동차 2대 배치)</em>.</td>
+          </tr>
+          <tr>
+            <td><strong>기타 기본 원칙</strong></td>
+            <td>
+              • 자동차는 조건을 충족한 <strong>이번 차례의 새 도로</strong> 위 원하는 위치에 배치합니다.<br>
+              • <strong>이전 차례에 건설한 도로</strong>에는 자동차를 놓을 수 없습니다.<br>
+              • 자동차 놓기 조건을 충족하지 않더라도, 다른 도로와 교차하게 도로 막대를 건설하는 것 자체는 가능합니다.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="warn-box">
+        <strong>⚠️ 자동차를 놓을 수 없는 대표 사례 (규칙서 p.3 참고):</strong>
+        <ul style="margin:6px 0 0 0; padding-left:18px;">
+          <li><strong>이미 위로 교차된 도로:</strong> 파란 도로가 분홍 도로 <em>위로</em> 교차했으나, 이미 다른 도로가 그 분홍 도로 위로 교차하고 있다면 “처음”이 아니므로 배치 불가.</li>
+          <li><strong>이미 아래로 교차된 도로:</strong> 파란 도로가 분홍 도로 <em>아래로</em> 교차했으나, 이미 다른 도로가 그 분홍 도로 아래로 교차하고 있다면 “처음”이 아니므로 배치 불가.</li>
+          <li><strong>흔히 하는 실수 (이미 교차한 상대 도로 2개 통과):</strong> 파란 도로가 분홍 도로 (a), (b) 2개를 교차하더라도, (a)가 이미 (b)와 교차한 상태라면 (b) 쪽만 “첫 번째” 교차로 인정되어 자동차를 <strong>1개만</strong> 놓을 수 있습니다.</li>
+        </ul>
+      </div>
+
+      <!-- 4. 도로 분기점 · 고속도로 출구 · 벌칙 -->
+      <h2 id="sec-special" class="section-header">4. 도로 분기점 · 고속도로 출구 · 벌칙</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🟡 도로 분기점 건설 (노란 기둥)</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>배치 조건:</strong> 노란 기둥은 단독으로 놓을 수 없으며, <strong>항상 1개 이상의 회색 기둥과 함께 놓고 가장 위</strong>에 있어야 함(최소 2단 높이).</li>
+            <li><strong>① 높이 제한 무시:</strong> 기준점과의 ±1단 높이 차이 규칙을 무시하고 원하는 높이(동일 높이, 2단 이상 차이 가능)로 건설 가능. 연속 차례로 여러 분기점 건설도 가능하나, <strong>일단 회색 기둥을 놓으면 다시 ±1단 규칙</strong> 적용.</li>
+            <li><strong>② 고속도로 나누기:</strong> 분기점을 통해 연속된 차례에서 <strong>기준점을 두 개</strong> 만들어 도로를 둘로 나눌 수 있음. 단, <strong>한 분기점으로 하나의 갈림길만</strong> 생성 가능(기존 갈림길을 또 나누려면 새 분기점 사용).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🛣️ 고속도로 출구 건설</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>건설 조건:</strong> <strong>기둥 1개 높이의 기준점</strong>에서만 건설 가능. 도로 막대의 한쪽 끝이 기둥 없이 <strong>테이블 바닥</strong>에 놓임.</li>
+            <li><strong>기본 보너스:</strong> 출구 건설 시 보너스로 <strong>자동차 1개</strong> 배치.</li>
+            <li><strong>교차 추가 보너스:</strong> 출구 도로가 상대 도로 위/아래를 최초 교차하면 평소처럼 <strong>자동차 1개 추가</strong> 배치(총 2대 이상 가능!).</li>
+            <li><strong>주의:</strong> 출구에는 도로를 <strong>추가로 연결할 수 없음</strong>(막다른 끝). 게임 후반엔 분기점으로 먼저 확장한 뒤 건설하는 것이 유리.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <strong>💥 벌칙 (구성물 떨어뜨리기):</strong>
+        게임 진행 중 <strong>다른 플레이어의</strong> 기둥·도로·자동차를 떨어뜨리면, 떨어진 구성물 <strong>개수와 관계없이</strong> 해당 플레이어에게 <strong>자신의 기둥 1개(회색 또는 노란색 중 선택)</strong>를 건네주어야 합니다. 떨어진 구성물은 모든 플레이어가 함께 다시 제자리에 놓은 뒤 게임을 이어갑니다. <strong>자신이 놓은 구성물을 떨어뜨린 경우에는 아무런 벌칙도 받지 않습니다.</strong>
+      </div>
+
+      <!-- 5. 구역 활용 & 기본 규칙 게임 종료 -->
+      <h2 id="sec-zones" class="section-header">5. 구역 활용 &amp; 기본 규칙 게임 종료</h2>
+
+      <h3>🗺️ 구역별 기둥 · 출구 · 도로 허용 여부</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:130px;">구역 종류</th>
+            <th style="width:90px;">기둥 건설</th>
+            <th style="width:90px;">출구 건설</th>
+            <th>세부 제한 및 활용 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-emerald">
+            <td><strong>개발 구역 (5개)</strong></td>
+            <td class="c-emerald">가능 ⭕</td>
+            <td class="c-emerald">가능 ⭕</td>
+            <td>기둥을 개발 구역에 놓을 때 <strong>해당 개발 구역을 벗어나면 안 됨</strong>. 건물/타워가 놓인 구역에도 빈 공간에 배치 가능.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>녹지대 · 공항 구역</strong></td>
+            <td class="c-red">불가 ❌</td>
+            <td class="c-emerald">가능 ⭕</td>
+            <td>고속도로 출구는 놓을 수 있지만 기둥은 불가. 도로 막대는 <strong>건물, 항공기, 나무 위에 놓을 수 없음</strong>.</td>
+          </tr>
+          <tr class="row-blue">
+            <td><strong>무지개 구역</strong></td>
+            <td class="c-red">불가 ❌</td>
+            <td class="c-red">불가 ❌</td>
+            <td>기둥과 출구 모두 놓을 수 없음. 도로 막대는 <strong>무지개 아치를 통과</strong>하게 건설 가능.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>🏁 기본 규칙 게임 종료 조건</h3>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🏆 ① 자동차를 모두 사용한 경우</h4>
+          <p style="margin:0;">자신의 고속도로에 자신이 가진 <strong>모든 자동차를 놓은 플레이어가 즉시 승리</strong>합니다! 승자는 게임을 종료하고, 나머지 플레이어들은 계속 진행하여 자동차를 다 사용하는 순서대로 순위를 정합니다. 자동차가 남은 플레이어가 <strong>1명만 남으면</strong> 게임이 완전히 종료됩니다.</p>
+        </div>
+        <div class="mini-card">
+          <h4>⚠️ ② 건설 재료를 모두 소진한 경우</h4>
+          <p style="margin:0;">자신의 차례에 필요한 기둥이나 도로 막대가 없으면 <strong>차례를 건너뜁니다</strong>. 이후 다른 모든 플레이어가 차례를 마친 후 그중 <strong>벌칙을 받은 플레이어가 없다면 패배하며 탈락</strong>합니다.<br><em>(*단, 누군가 차례를 건너뛴 플레이어의 구성물을 떨어뜨려 벌칙으로 기둥을 건네주면 재료가 다시 생겼으므로 게임 계속 참여 가능!)</em></p>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>🌉 배경 이야기 — 도쿄 고속도로 건설의 시작 (규칙서 p.6):</strong>
+        1962년 도심 교통 혼잡 완화를 위해 4.5 km 길이로 개통된 도쿄 수도고속도로는 1964년 도쿄 올림픽을 앞두고 저비용 매입 부지에 급히 건설되며 독창적이고 복잡한 입체 구조를 갖추게 되었고, 오늘날 총 310 km에 이르는 세계 유일의 입체 고속도로망으로 발전했습니다.
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: 임무 규칙 & 랜드마크 ==================== -->
+    <div id="tab-missions" class="tab-content" style="display:none;">
+
+      <div class="exp-banner">
+        <h2 class="exp-title">🎯 임무 규칙 (Mission Rules) &amp; 특별 랜드마크 확장</h2>
+        <p class="exp-sub">2~4인 · 40분 이상 · 8세 이상 — 기본 규칙에 임무판을 더해 최다 승점으로 승부하는 전략 모드와 특별 구성물 랜드마크 3종 규칙</p>
+      </div>
+
+      <!-- 6. 임무 규칙 준비·진행·종료 -->
+      <h2 id="sec-mission-rules" class="section-header">6. 임무 규칙 준비 · 진행 · 종료</h2>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:140px;">구분</th><th>기본 규칙과의 차이점 및 세부 규정</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>① 게임 준비</strong></td>
+            <td>기본 규칙과 동일하게 준비하되, <strong>플레이어 수에 관계없이 각자 10대의 자동차(10종 전부)</strong>를 가지고 시작합니다. <strong>임무판 1부</strong>를 모두가 잘 볼 수 있는 곳에 세워둡니다. *(회색·노란 기둥 및 도로 막대 개수는 인원별 표와 동일)*</td>
+          </tr>
+          <tr>
+            <td><strong>② 임무 색상 구분</strong></td>
+            <td>
+              • <span class="badge-type bt-blue">파란색 임무</span>: 임무를 달성한 <strong>횟수에 따라</strong> 누적 점수 계산.<br>
+              • <span class="badge-type bt-emerald">초록색 임무</span>: 달성 횟수와 관계없이 <strong>한 번만</strong> 점수 계산.<br>
+              • <span class="badge-type bt-amber">노란색 임무</span>: <strong>게임 중 임무를 달성하는 즉시</strong> 효력 발생.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>③ 게임 종료 조건</strong></td>
+            <td>
+              아래 조건 중 <strong>한 가지</strong>를 충족하면 종료가 발동됩니다:<br>
+              1) <strong>모든 플레이어가 도로 막대를 모두 사용한 경우.</strong><br>
+              2) <strong>한 플레이어가 자신의 자동차를 모두 사용한 경우.</strong><br>
+              ▶ 이때 <strong>현재 진행 중인 라운드에 모든 플레이어가 자신의 차례를 마치면</strong> 게임이 종료됩니다.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>④ 승패 및 동점 처리</strong></td>
+            <td>게임 박스 뒷면의 점수 도로(또는 특별 구성물 점수판)에 각자 자동차로 점수를 표시해 계산합니다. <strong>점수가 가장 높은 플레이어가 승리</strong>합니다. <strong>동점 시:</strong> 고속도로에 <strong>더 많은 자동차를 놓은</strong> 플레이어 승리.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>⑤ 기둥 소진 시 예외</strong></td>
+            <td><strong>기본 규칙과 달리 바로 게임에서 지지 않습니다!</strong> 자신의 차례가 되었을 때 <strong>임무판 옆에 있는 도로 막대 1개를 사용</strong>할 수 있습니다(이후 이 도로 막대는 다시 사용할 수 없습니다). 그 다음 차례에 다른 플레이어가 벌칙으로 기둥을 주면 다시 정상적으로 게임에 참여할 수 있습니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 7. 기본 임무판 11종 & 자동차 10종 도감 -->
+      <h2 id="sec-missions-base" class="section-header">7. 기본 임무판 11종 &amp; 자동차 10종 도감</h2>
+
+      <h3>🔵 파란색 임무 (4종 — 달성 횟수에 따라 누적 득점)</h3>
+      <div class="grid-2">
+        <div class="mission-card">
+          <div class="mission-header blue">
+            <h4 class="mission-title">🚗 드라이브 (자동차 놓기)</h4>
+            <span class="mission-pts">개당 1점</span>
+          </div>
+          <div class="mission-body">도로에 놓은 <strong>자동차 1개마다 1점</strong>을 얻습니다. *(진입로에 놓은 시작 세단 포함)*</div>
+        </div>
+        <div class="mission-card">
+          <div class="mission-header blue">
+            <h4 class="mission-title">🏗️ 개발 (개발 구역에 기둥 놓기)</h4>
+            <span class="mission-pts">구역당 1점</span>
+          </div>
+          <div class="mission-body">기둥을 놓은 <strong>개발 구역마다 1점</strong>을 얻습니다. 한 플레이어가 한 개발 구역에 기둥을 여러 개 놓아도 <strong>1점</strong>으로 계산합니다.</div>
+        </div>
+        <div class="mission-card">
+          <div class="mission-header blue">
+            <h4 class="mission-title">🏢 건물 (건물 에워싸기)</h4>
+            <span class="mission-pts">1점 × 건물 수</span>
+          </div>
+          <div class="mission-body">연결된 도로로 둘러싸인 건물(들)은 <strong>1점 × 건물 수</strong>로 계산합니다. 위에서 바라보았을 때 도로가 교차하며 해당 건물(들)을 완전히 둘러싸야 합니다. <strong>8자</strong>로 여러 건물을 에워싼 경우에도 유효합니다.</div>
+        </div>
+        <div class="mission-card">
+          <div class="mission-header blue">
+            <h4 class="mission-title">🧱 기둥 재고 (재고)</h4>
+            <span class="mission-pts">5개당 1점</span>
+          </div>
+          <div class="mission-body">공급처에 남아있는 기둥 <strong>5개(노란색 기둥 포함)마다 1점</strong>을 얻습니다.</div>
+        </div>
+      </div>
+
+      <h3>🟢 초록색 임무 (6종 — 달성 횟수와 무관하게 1회만 득점)</h3>
+      <div class="grid-2">
+        <div class="mission-card">
+          <div class="mission-header emerald">
+            <h4 class="mission-title">🚦 교통 체증 (줄지어 놓은 자동차)</h4>
+            <span class="mission-pts">2점</span>
+          </div>
+          <div class="mission-body">자동차를 놓은 도로가 <strong>3개 이상 연속</strong>하여 연결된 경우 2점. <strong>Y 모양</strong>으로 갈라진 도로도 해당. *(추가 연결해도 점수 상승 없음)*</div>
+        </div>
+        <div class="mission-card">
+          <div class="mission-header emerald">
+            <h4 class="mission-title">🌈 무지개 (무지개 통과하기)</h4>
+            <span class="mission-pts">2점</span>
+          </div>
+          <div class="mission-body">무지개를 통과한 도로에 <strong>자동차를 놓은 경우</strong> 2점. *(같은 플레이어가 그 도로에 자동차를 1개 이상 놓아도 추가 점수 없음)*</div>
+        </div>
+        <div class="mission-card">
+          <div class="mission-header emerald">
+            <h4 class="mission-title">✈️ 공항 구역 출구 건설하기</h4>
+            <span class="mission-pts">2점</span>
+          </div>
+          <div class="mission-body"><strong>공항 구역에 출구</strong>를 건설하면 2점. *(같은 플레이어가 공항 구역에 출구를 2개 이상 건설해도 추가 점수 없음)*</div>
+        </div>
+        <div class="mission-card">
+          <div class="mission-header emerald">
+            <h4 class="mission-title">🌳 녹지대 출구 건설하기</h4>
+            <span class="mission-pts">2점</span>
+          </div>
+          <div class="mission-body"><strong>녹지대에 출구</strong>를 건설하면 2점. *(같은 플레이어가 녹지대에 출구를 2개 이상 건설해도 추가 점수 없음)*</div>
+        </div>
+        <div class="mission-card">
+          <div class="mission-header emerald">
+            <h4 class="mission-title">🗼 타워 (타워 에워싸기)</h4>
+            <span class="mission-pts">건물 점수 ×2</span>
+          </div>
+          <div class="mission-body">연결된 도로가 타워를 에워싼 경우 해당 플레이어의 <strong>건물 점수는 2배</strong>가 됩니다. *(만약 에워싼 건물이 하나도 없다면 타워로 점수를 얻을 수 없음)*</div>
+        </div>
+        <div class="mission-card">
+          <div class="mission-header emerald">
+            <h4 class="mission-title">📏 최고 높이 (가장 높이 쌓은 기둥)</h4>
+            <span class="mission-pts">2점</span>
+          </div>
+          <div class="mission-body"><strong>회색 기둥</strong>을 가장 높이 쌓았다면 2점. <strong>노란색 기둥을 사용한 경우는 제외</strong>합니다. *(동점일 경우 해당하는 플레이어 모두 2점 획득)*</div>
+        </div>
+      </div>
+
+      <h3>🟡 노란색 임무 (1종 — 게임 중 달성 즉시 효력 발생)</h3>
+      <div class="mission-card" style="margin-bottom:16px;">
+        <div class="mission-header amber">
+          <h4 class="mission-title">🚙 같은 종류의 자동차 놓기</h4>
+          <span class="mission-pts">즉시 기둥 1개 획득</span>
+        </div>
+        <div class="mission-body">
+          플레이어 B가 자동차를 놓은 도로의 위나 아래로 플레이어 A가 도로를 교차하여 건설하고, 그 위에 <strong>플레이어 B가 놓은 자동차와 같은 종류</strong>를 놓으면 <strong>플레이어 B는 플레이어 A에게 기둥을 1개</strong> 주어야 합니다.<br>
+          <span style="color:#78350f; font-size:12px;">* 차례마다 각 플레이어로부터(동일한 자동차가 위 또는 아래에 놓인 경우) <strong>1개의 기둥만</strong> 받을 수 있으며, 상대 플레이어에게 남은 기둥이 하나도 없으면 기둥을 받을 수 없습니다.</span>
+        </div>
+      </div>
+
+      <h3>🚘 자동차 10종 도감 (4가지 색상별 각 1대씩)</h3>
+      <div class="car-grid">
+        <div class="car-chip starter">1. 세단<small>★ 진입로 시작 배치</small></div>
+        <div class="car-chip">2. 스포츠카<small>낮은 쿠페형</small></div>
+        <div class="car-chip">3. 전기차<small>소형 해치백</small></div>
+        <div class="car-chip">4. 푸드트럭<small>상자형 트럭</small></div>
+        <div class="car-chip">5. 승합차<small>패밀리 밴</small></div>
+        <div class="car-chip">6. 리무진<small>긴 차체 세단</small></div>
+        <div class="car-chip">7. 택배차<small>배송 화물차</small></div>
+        <div class="car-chip">8. 건설트럭<small>덤프/작업차</small></div>
+        <div class="car-chip">9. 점보 트레일러<small>대형 트레일러</small></div>
+        <div class="car-chip">10. 고속버스<small>긴 대형 버스</small></div>
+      </div>
+
+      <!-- 8. 특별 구성물 & 랜드마크 추가 임무 3종 -->
+      <h2 id="sec-landmarks" class="section-header emerald">8. 특별 구성물 &amp; 랜드마크 추가 임무 3종</h2>
+
+      <div class="exp-banner landmark">
+        <h3 class="exp-title" style="font-size:16.5px;">✨ 특별 구성물 &amp; 랜드마크 팩 (특별 규칙서 v1.0)</h3>
+        <p class="exp-sub">편의 컴포넌트 4종(점수판·특별 자·기둥 보관판·추가 임무판)과 신규 목재 랜드마크 3종(아사쿠사·요트 항구·놀이공원) 포함</p>
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:140px;">특별 구성물</th><th>용도 및 특징</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>점수판</strong></td><td>임무 규칙 점수 계산에 활용할 수 있는 전용 점수 트랙판.</td></tr>
+          <tr><td><strong>특별 자</strong></td><td>도로 <strong>막대 2개 거리</strong>를 측정할 수 있는 접이식 자(전략 수립 시 유용).</td></tr>
+          <tr><td><strong>기둥 보관판</strong></td><td>보유 중인 회색·노란 기둥 개수를 한눈에 쉽게 파악할 수 있는 개인 보관판.</td></tr>
+          <tr><td><strong>추가 임무판</strong></td><td>새로운 랜드마크 3종으로 구성된 추가 임무 규칙 안내판.</td></tr>
+          <tr><td><strong>목재 랜드마크 3종</strong></td><td><strong>아사쿠사</strong>(5층탑) · <strong>요트 항구</strong>(요트 2척) · <strong>놀이공원</strong>(관람차·성).</td></tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>📍 랜드마크 배치 규칙:</strong> 아사쿠사, 요트 항구, 놀이공원은 다른 구역 구성물과 동일한 방식으로 배치합니다. <strong>단, 요트 항구의 경우 다른 개발 구역 중 한 곳과 인접하게만 놓을 수 있습니다.</strong>
+      </div>
+
+      <div class="grid-3">
+        <div class="mission-card">
+          <div class="mission-header emerald">
+            <h4 class="mission-title">⛩️ 아사쿠사</h4>
+            <span class="mission-pts">2점</span>
+          </div>
+          <div class="mission-body">
+            <p style="margin:0 0 6px 0;"><strong>5층탑에 가장 가까이 자동차를 놓은</strong> 플레이어가 <strong>2점</strong>을 얻습니다.</p>
+            <ul style="margin:0; padding-left:16px; font-size:12px;">
+              <li><strong>금지:</strong> 이 구역 위를 가로지르는 도로 건설 불가(바로 위에서 보았을 때 구역 위 통과 금지). 출구도 건설 불가.</li>
+              <li><strong>동점:</strong> 2명 이상 조건 충족 시 해당 플레이어 <strong>모두 2점씩</strong> 획득.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mission-card">
+          <div class="mission-header emerald">
+            <h4 class="mission-title">⛵ 요트 항구</h4>
+            <span class="mission-pts">2점</span>
+          </div>
+          <div class="mission-body">
+            <p style="margin:0 0 6px 0;"><strong>요트 항구에 인접한 개발 구역</strong>에 놓여 있는 기둥에 <strong>연결된 도로에 자동차를 놓으면 2점</strong>을 얻습니다.</p>
+            <ul style="margin:0; padding-left:16px; font-size:12px;">
+              <li>기둥이나 출구는 바다에 놓을 수 없음.</li>
+              <li>한 플레이어가 자동차 2개 이상 놓아도 추가 점수 없음.</li>
+              <li><strong>“개발” 구역 점수로 추가 1점</strong> 획득 가능(중복 인정!).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mission-card">
+          <div class="mission-header emerald">
+            <h4 class="mission-title">🎡 놀이공원</h4>
+            <span class="mission-pts">2 또는 3점</span>
+          </div>
+          <div class="mission-body">
+            <p style="margin:0 0 6px 0;">놀이공원 구역의 <strong>연두색 부분에 출구를 건설</strong>하면 <strong>2점</strong>을 얻습니다.</p>
+            <ul style="margin:0; padding-left:16px; font-size:12px;">
+              <li><strong>협동 보너스:</strong> 만약 <strong>2명 이상</strong>이 출구를 건설한 경우, 해당하는 플레이어 <strong>모두 3점</strong>을 얻게 됩니다!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: 공식 Q&A & 실수 방지 ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+      <div class="exp-banner faq">
+        <h2 class="exp-title">⚠️ 공식 규칙서 Q&amp;A · 흔한 실수 해설 &amp; 에라타 현황</h2>
+        <p class="exp-sub">HIT Games / itten 공식 규칙서 v1.0 및 랜드마크 규칙서 v1.0에 명시된 Q&amp;A·예외 규칙 정리 (현재 별도 배포된 공식 에라타/정오표 없음)</p>
+      </div>
+
+      <h2 id="sec-faq" class="section-header amber">9. 공식 규칙서 Q&amp;A &amp; 자주 헷갈리는 판정 (6선)</h2>
+
+      <div class="info-box">
+        <strong>🔎 공식 에라타 및 BGG FAQ 확인 결과:</strong> 한국어판 퍼블리셔(HIT Games), 원제작사(itten), BoardGameGeek(ID: 404513) 기준 별도로 발표된 공식 정오표(에라타)는 확인되지 않았습니다. 아래 6건은 <strong>공식 규칙서 본문에 직접 수록된 Q&amp;A·참고·흔한 실수 예시</strong>를 정리한 내용입니다.
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">Q1</span><span>상대 도로 2개를 동시에 교차했는데, 왜 자동차를 1개만 놓을 수 있는 경우가 생기나요?</span><span class="badge-type bt-slate">규칙서 p.3 참고</span></div>
+        <div class="faq-a">자동차 배치 조건은 상대 도로 1개당 <strong>“처음으로 위/아래를 교차”</strong>할 때만 발동합니다. 만약 내 도로가 상대 도로 (a), (b)를 동시에 가로지르더라도, (a)가 이미 (b) 등 다른 도로와 위/아래로 교차하고 있는 상태라면 (a)는 조건 미충족이 되어 (b)에 대해서만 자동차 1개를 놓게 됩니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">Q2</span><span>임무 규칙 진행 중 한 플레이어가 기둥을 모두 사용한 경우에는 어떻게 하나요?</span><span class="badge-type bt-slate">규칙서 p.5 공식 Q&amp;A</span></div>
+        <div class="faq-a">기본 규칙(다음 라운드까지 벌칙 기둥 미수령 시 패배 탈락)과 달리 <strong>임무 규칙에서는 바로 게임에서 지지 않습니다.</strong> 해당 플레이어의 차례가 되었을 때 <strong>임무판 옆에 있는 도로 막대 1개를 사용</strong>할 수 있습니다(이후 이 도로 막대는 다시 사용할 수 없습니다). 그 다음 차례에 다른 플레이어가 벌칙으로 기둥을 주면 다시 정상적으로 게임에 참여할 수 있습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">Q3</span><span>노란 기둥(도로 분기점)으로 만든 기둥도 “최고 높이” 임무에 포함되나요?</span><span class="badge-type bt-slate">규칙서 p.6 최고 높이</span></div>
+        <div class="faq-a"><strong>아니요, 제외됩니다.</strong> “최고 높이” 임무(2점)는 <strong>회색 기둥만으로</strong> 가장 높이 쌓은 경우에만 인정되며, 노란색 기둥을 사용한 기둥은 계산에서 제외합니다. 회색 기둥 최고 높이가 동점인 플레이어는 모두 2점을 얻습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">Q4</span><span>타워만 에워싸고 건물은 에워싸지 못했을 때도 타워 점수를 받을 수 있나요?</span><span class="badge-type bt-slate">규칙서 p.6 타워</span></div>
+        <div class="faq-a"><strong>아니요.</strong> “타워 에워싸기”는 해당 플레이어의 <strong>건물 점수를 2배</strong>로 만들어 주는 임무이므로, 에워싼 건물이 하나도 없다면(건물 점수 0점 × 2 = 0점) 타워로 점수를 얻을 수 없습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">Q5</span><span>“같은 종류의 자동차 놓기” 임무로 한 차례에 같은 상대에게 기둥 2개를 받을 수 있나요?</span><span class="badge-type bt-slate">규칙서 p.6 노란 임무</span></div>
+        <div class="faq-a"><strong>아니요.</strong> 차례마다 <strong>각 플레이어로부터는 최대 1개의 기둥만</strong> 받을 수 있습니다(동일한 종류의 자동차가 위 또는 아래에 놓인 경우). 또한 상대 플레이어에게 남은 기둥이 하나도 없다면 기둥을 받을 수 없습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">Q6</span><span>아사쿠사 구역 위로 도로가 지나가도 되나요? 요트 항구 인접 개발 구역 점수는 중복되나요?</span><span class="badge-type bt-slate">랜드마크 규칙서 p.2</span></div>
+        <div class="faq-a"><strong>① 아사쿠사:</strong> 바로 위에서 바라보았을 때 <strong>구역 위를 가로지르는 도로를 건설할 수 없으며</strong>, 구역 내 출구 건설도 불가합니다.<br><strong>② 요트 항구:</strong> 인접한 개발 구역에 기둥을 놓고 연결 도로에 자동차를 놓아 요트 항구 2점을 얻더라도, 기본 임무판의 <strong>“개발” 구역 점수(+1점)도 추가로</strong> 얻을 수 있습니다.</div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header" style="margin-top:0;">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="font-size:12.5px; color:#475569;">모임에서 합의한 하우스 룰(예: 집게 사용 규칙, 시간 제한, 랜드마크 조합 등)이나 전략 메모를 브라우저(LocalStorage)에 저장하고 JSON으로 백업/복원할 수 있습니다.</p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 4인 임무+랜드마크 조합)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+
+  </div><!-- /.card -->
+
+  <script>
+    (function() {
+      // 1. 탭 제어 (switchTab)
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'tokyo_highway_rainbow_city_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `tokyo_highway_rainbow_city_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

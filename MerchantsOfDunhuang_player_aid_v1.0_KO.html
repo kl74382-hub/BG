@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>둔황의 상인 (Merchants of Dunhuang) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.3px;
+    line-height: 1.44;
+    color: #1e293b;
+    background-color: #f0f5f4;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(15, 76, 69, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #1e293b;
+    color: #5eead4;
+    border-color: #0f766e;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0f4c45;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #09332e;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #115e59;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #f0fdfa;
+    border-color: #0f766e;
+    color: #0f4c45;
+  }
+  .badge-game {
+    background: #f0fdfa;
+    color: #0f4c45;
+    border: 1px solid #5eead4;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 360px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #0f766e;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #64748b; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #0f4c45; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #f0fdfa; border-color: #0f766e; color: #0f4c45; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #dc2626; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #854d0e;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #0f4c45;
+    color: #ffffff;
+    outline: 2px solid #0f766e;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 15px 19px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(15, 76, 69, 0.06);
+    border: 1px solid #d1e3e0;
+  }
+  .page-divider {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #0f4c45;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 17.5px;
+    font-weight: 900;
+    color: #0f4c45;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.6px; color: #475569; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.8px;
+    color: #0f4c45;
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시적 색상) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #0f4c45 0%, #115e59 58%, #92400e 100%);
+    color: #ffffff;
+    padding: 7px 11px;
+    border-radius: 8px;
+    margin-bottom: 9px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #0f4c45;
+    font-size: 10.2px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.3px; font-weight: 500; color: #f1f5f9; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 12px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 8px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #e6f7f5;
+    border-bottom: 1.5px solid #99f6e4;
+    padding: 4.5px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.amber { background: #fffbeb; border-bottom-color: #fde68a; }
+  .sec-head.ruby  { background: #fef2f2; border-bottom-color: #fecaca; }
+  .sec-head.dark  {
+    background: linear-gradient(135deg, #0f4c45 0%, #115e59 100%);
+    border-bottom-color: #09332e;
+    color: #ffffff;
+  }
+  .sec-head.amber-dark {
+    background: linear-gradient(135deg, #78350f 0%, #b45309 100%);
+    border-bottom-color: #451a03;
+    color: #ffffff;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.8px;
+    font-weight: 800;
+    color: #0f4c45;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-head.amber h2      { color: #92400e; }
+  .sec-head.ruby h2       { color: #991b1b; }
+  .sec-head.dark h2       { color: #ffffff; }
+  .sec-head.amber-dark h2 { color: #ffffff; }
+  .sec-tag {
+    font-size: 9.3px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    white-space: nowrap;
+  }
+  .sec-head.dark .sec-tag,
+  .sec-head.amber-dark .sec-tag {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fef08a;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .sec-body { padding: 6.5px 9px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 15px; }
+  .sec-body li { margin-bottom: 2.5px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 4px 0; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.2px;
+    margin-top: 3px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #d5e2e0;
+    padding: 3px 5.5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table th {
+    background: #e6f7f5;
+    color: #0f4c45;
+    font-weight: 800;
+  }
+  table.mini-table tr:nth-child(even) td { background: #f8fafc; }
+  table.mini-table tr.r-jade td  { background: #f0fdfa; }
+  table.mini-table tr.r-amber td { background: #fffbeb; }
+  table.mini-table tr.r-ruby td  { background: #fef2f2; }
+
+  code {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 3px;
+    padding: 0 3.5px;
+    font-family: inherit;
+    font-size: 9.8px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .c-jade  { color: #0f4c45; font-weight: 800; }
+  .c-amber { color: #92400e; font-weight: 800; }
+  .c-ruby  { color: #b91c1c; font-weight: 800; }
+
+  .alert-strip {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3.5px solid #dc2626;
+    border-radius: 6px;
+    padding: 4.5px 7.5px;
+    font-size: 10px;
+    margin-top: 5px;
+    color: #7f1d1d;
+  }
+  .tip-strip {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #d97706;
+    border-radius: 6px;
+    padding: 4.5px 7.5px;
+    font-size: 10px;
+    margin-top: 5px;
+    color: #78350f;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+    .page-card { padding: 14px; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 9.8px; line-height: 1.34; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .flow-banner, .sec-head, .sec-head.amber, .sec-head.ruby, .sec-head.dark, .sec-head.amber-dark,
+    table.mini-table th, table.mini-table tr.r-jade td, table.mini-table tr.r-amber td, table.mini-table tr.r-ruby td,
+    .alert-strip, .tip-strip, .credits-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="MerchantsOfDunhuang.html" class="btn-web">📖 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">🐪 둔황의 상인 v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 1: 준비 · 차례 진행 · 토큰 쟁탈 · 종료 및 점수 ==================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🐪 둔황의 상인 (Merchants of Dunhuang) – 플레이어 에이드</h1>
+        <span class="aid-subtitle">Page 1/2 · 게임 준비 · 차례 진행 5단계 · 상품 토큰 &amp; 한자(商) 규칙 · 최종 점수 계산</span>
+      </div>
+      <div class="credits-tag">
+        <strong>2~4인 · 30분 · 8세+</strong><br>
+        Gabriele Bubola · Mandoo Games (2020)
+      </div>
+    </div>
+
+    <!-- 차례 흐름 배너 -->
+    <div class="flow-banner">
+      <div class="flow-step"><span class="flow-num">1</span><div>낙타 이동<br><span class="flow-sub">시계 1칸 필수+엽전 추가</span></div></div>
+      <span class="flow-arrow">▶</span>
+      <div class="flow-step"><span class="flow-num">2</span><div>상품 획득<br><span class="flow-sub">가판대(공개) or 창고(손)</span></div></div>
+      <span class="flow-arrow">▶</span>
+      <div class="flow-step"><span class="flow-num">3</span><div>능력 사용<br><span class="flow-sub">타일 능력 or 엽전 3개</span></div></div>
+      <span class="flow-arrow">▶</span>
+      <div class="flow-step"><span class="flow-num">4</span><div>승리 확인<br><span class="flow-sub">토큰 4+(2인 5+) &amp; 4종+</span></div></div>
+      <span class="flow-arrow">▶</span>
+      <div class="flow-step"><span class="flow-num">5</span><div>상품 보충<br><span class="flow-sub">낙타 칸부터 시계방향</span></div></div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>⚙️ 게임 준비 &amp; 인원별 세팅</h2>
+            <span class="sec-tag">6단계 세팅</span>
+          </div>
+          <div class="sec-body">
+            <ol>
+              <li><strong>캐릭터 타일 8개</strong>를 섞어 원형으로 1개씩 배치(양면 자유 선택).</li>
+              <li>인원별 제외 카드·토큰을 상자에 빼고, 남은 카드를 섞어 중앙 더미 구성.</li>
+              <li>더미에서 카드를 뽑아 각 캐릭터 타일 옆에 1장씩 공개(<strong>시장</strong>, 8장).</li>
+              <li>각자 더미에서 <strong>3장</strong> 뽑아 <strong>1장</strong>만 창고(손패)에 들고 <strong>2장은 비공개 제거</strong>.</li>
+              <li>인원별 시작 엽전 수령. 남은 엽전·명성(28)·상품 토큰(10)은 공용 공급처.</li>
+              <li><strong>최근 중고거래자</strong>가 시작 플레이어 마커 수령 → <strong>마지막 차례(시작 오른쪽)</strong>가 낙타를 원하는 캐릭터 타일 위에 배치.</li>
+            </ol>
+            <table class="mini-table">
+              <thead>
+                <tr><th>인원</th><th>제거 상품 (카드+토큰)</th><th>사용 덱</th><th>엽전</th><th>즉시 승리</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-jade"><td><strong>4인</strong></td><td>없음 (1~10 전부)</td><td>55장</td><td><strong>7개</strong></td><td>토큰 <strong>4+</strong> &amp; 4종+</td></tr>
+                <tr class="r-amber"><td><strong>3인</strong></td><td><code>1(금)</code>, <code>10(비단)</code></td><td>44장</td><td><strong>6개</strong></td><td>토큰 <strong>4+</strong> &amp; 4종+</td></tr>
+                <tr class="r-ruby"><td><strong>2인</strong></td><td><code>1(금)</code>, <code>9(양모)</code>, <code>10(비단)</code></td><td>35장</td><td><strong>5개</strong></td><td>토큰 <strong class="c-ruby">5+</strong> &amp; 4종+</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>🃏 상품 카드 55장 (숫자 = 장수 = 카드 점수)</h2>
+            <span class="sec-tag">1~10번</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>금</strong><br>1장</td><td><strong>은</strong><br>2장</td><td><strong>청금석</strong><br>3장</td><td><strong>도자기</strong><br>4장</td><td><strong>유리</strong><br>5장</td>
+                  <td><strong>대나무</strong><br>6장</td><td><strong>차</strong><br>7장</td><td><strong>종이</strong><br>8장</td><td><strong>양모</strong><br>9장</td><td><strong>비단</strong><br>10장</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head amber">
+            <h2>🔄 차례 진행 5단계 요약</h2>
+            <span class="sec-tag">시계방향</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>1. 낙타 이동:</strong> 시계방향 <strong>1칸 필수(무료)</strong> + 엽전 1개당 1칸 추가 이동 가능.</li>
+              <li><strong>2. 상품 획득:</strong> 도착 타일 옆 시장 카드 1장을 <strong>가판대(공개)</strong> 또는 <strong>창고(손패 · 제한 없음)</strong>에 배치.</li>
+              <li><strong>3. 능력 사용:</strong> 도착한 캐릭터 타일 능력 사용 <strong>OR</strong> 능력 대신 <strong>엽전 3개</strong> 획득.</li>
+              <li><strong>4. 승리 확인:</strong> 가판대 상품 토큰 <strong>4개+(2인 5개+)</strong> AND 창고 서로 다른 <strong>4종류+</strong>면 창고 공개 후 <strong>즉시 승리!</strong></li>
+              <li><strong>5. 상품 보충:</strong> 비어 있는 시장 칸에 더미에서 1장씩 보충(2곳+이면 <strong>현재 낙타 칸부터 시계방향</strong> 순서).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head amber-dark">
+            <h2>🏅 상품 토큰 쟁탈 &amp; 한자 商 방어</h2>
+            <span class="sec-tag">핵심 규칙</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>획득 · 동률 탈취:</strong> 가판대에 카드를 놓을 때마다 해당 상품을 <strong>나보다 많이 가진 사람이 없으면(단독 최다 또는 동률!)</strong> 시장 또는 타인에게서 상품 토큰을 가져와 <strong>숫자 면</strong>으로 배치.</li>
+              <li><strong>가판대 카드 제거 시 반환:</strong> <em>하녀 · 종자 · 병사 · 악사</em>로 가판대 카드를 뺀 뒤 나보다 많이 가진 사람이 생기면 해당 상품 토큰을 타인이 아닌 <strong class="c-ruby">시장(공급처)으로</strong> 되돌림!</li>
+              <li><strong>한자 <code>商</code> 면 방어 (사제 ↔ 승려):</strong>
+                <br>• <strong>사제:</strong> 동률 탈취 시 주인이 토큰을 <strong>숫자 면으로 되돌려</strong> 방어 가능.
+                <br>• <strong>승려:</strong> 동률 탈취 시 공격자가 주인에게 <strong>엽전 2개</strong> 지불 필수(미지불 시 포기).</li>
+            </ul>
+            <div class="alert-strip">
+              <strong>🚨 商 면 예외:</strong> 내 가판대에 해당 카드가 다른 그 누구보다 <strong>더 많으면(단독 최다)</strong>, <code>商</code> 면 방어·엽전과 무관하게 <strong>즉시 탈취</strong>하며 항상 <strong>숫자 면</strong>으로 놓습니다!
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head ruby">
+            <h2>🏁 게임 종료 &amp; 최종 점수 계산</h2>
+            <span class="sec-tag">덱 소진 시</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>종료 시점:</strong> 5단계 보충 시 더미가 떨어져 보충할 수 없다면, <strong>마지막 차례(시작 플레이어 오른쪽)</strong>까지 차례를 마친 뒤 종료. <em>(카드 없는 타일 도착 시 2단계 상품 획득만 생략)</em></li>
+              <li><strong>1단계 (가판대 정리):</strong> 가판대 <strong>상품 카드는 모두 버리고</strong> 상품 토큰만 남김.</li>
+              <li><strong>2단계 (창고 최다 비교):</strong> 창고 전체 공개 → 상품 종류별 <strong>최다 보유자(동률 포함)</strong>만 해당 종류 <strong>1장</strong> 남기고, 나머지 카드는 모두 버림.</li>
+              <li><strong>3단계 (카드 점수 선택):</strong> 보유한 <strong>상품 토큰 개수만큼</strong> 남긴 창고 카드를 선택(고숫자 우선). <strong class="c-ruby">상품 토큰 0개면 창고 카드 점수 0점!</strong></li>
+            </ul>
+            <table class="mini-table">
+              <thead>
+                <tr><th>득점 항목</th><th>점수 계산</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-jade"><td><strong>선택한 창고 최다 카드</strong></td><td>각 카드의 <strong>숫자만큼</strong> (최대 보유 상품 토큰 수만큼 선택)</td></tr>
+                <tr class="r-amber"><td><strong>상품 토큰</strong></td><td>개당 <strong>2점</strong> (숫자 면 · <code>商</code> 면 무관)</td></tr>
+                <tr class="r-ruby"><td><strong>명성 토큰</strong></td><td>개당 <strong>1점</strong></td></tr>
+                <tr><td><strong>동점 처리</strong></td><td><strong>남은 엽전</strong> 다수 승리 → 같으면 공동 승리</td></tr>
+              </tbody>
+            </table>
+            <div class="tip-strip">
+              <strong>예시 (p.11):</strong> 토큰 2개 + 창고 최다 <code>5·7·10</code> 보유 시 → 2장만 선택 가능하므로 <code>7+10</code>(17점) + 토큰 <code>4점</code> = 21점 (<code>5번</code> 제외).
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: 양면 캐릭터 타일 8쌍 (16종) 완벽 도감 ==================== -->
+  <div class="page-card page-divider">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🎭 둔황의 상인 – 양면 캐릭터 타일 8쌍 (16종) 요약</h1>
+        <span class="aid-subtitle">Page 2/2 · 모든 캐릭터에서 능력 대신 시장에서 엽전 3개 획득 가능</span>
+      </div>
+      <div class="credits-tag">
+        <strong>양면 타일 8개 (16종)</strong><br>
+        각 쌍 중 1면만 한 게임에 등장
+      </div>
+    </div>
+
+    <div class="sec-box" style="margin-bottom:9px;">
+      <div class="sec-head dark">
+        <h2>📜 8쌍 양면 캐릭터 능력 일람표</h2>
+        <span class="sec-tag">공통 대체: 능력 포기 → 엽전 3개</span>
+      </div>
+      <div class="sec-body" style="padding:5px 7px;">
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th style="width:48px;">타일</th>
+              <th style="width:92px;">앞면 캐릭터</th>
+              <th>앞면 능력</th>
+              <th style="width:92px;">뒷면 캐릭터</th>
+              <th>뒷면 능력</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="r-ruby">
+              <td><strong>타일 1</strong></td>
+              <td><strong>🎨 화가</strong></td>
+              <td>내 <strong>창고</strong>에서 상품 카드 1장 버림 → <strong>명성 토큰 3개</strong> 획득.</td>
+              <td><strong>🪕 악사</strong></td>
+              <td>내 <strong>가판대</strong>에서 상품 카드 1장 버림 → <strong>명성 토큰 3개</strong> 획득.</td>
+            </tr>
+            <tr class="r-ruby">
+              <td><strong>타일 2</strong></td>
+              <td><strong>👑 공주</strong></td>
+              <td>내 가판대의 <strong>상품 토큰 수만큼</strong> 명성 토큰 획득(앞·뒷면 무관).</td>
+              <td><strong>💃 무희</strong></td>
+              <td>조건 없이 <strong>명성 토큰 2개</strong> 획득.</td>
+            </tr>
+            <tr class="r-jade">
+              <td><strong>타일 3</strong></td>
+              <td><strong>🗣️ 통역관</strong></td>
+              <td>이번 차례 <strong>낙타 이동 칸 수만큼</strong> 더미에서 뽑아 <strong>1장 창고</strong> → 나머지 <strong>섞어 더미 맨 밑</strong>.</td>
+              <td><strong>📜 외교관</strong></td>
+              <td>더미에서 <strong>2장</strong> 뽑아 <strong>1장 창고</strong> → 나머지 1장 <strong>더미 맨 밑</strong>.</td>
+            </tr>
+            <tr class="r-amber">
+              <td><strong>타일 4</strong></td>
+              <td><strong>🏮 중국 상인</strong></td>
+              <td>타인 1명 선택 → 상대 창고에서 <strong>무작위 2장</strong> 가져옴 → 내 창고에서 <strong>2장 골라</strong> 줌.</td>
+              <td><strong>🧔 소그드 상인</strong></td>
+              <td>타인 1명 선택 → <strong>상대가 자기 창고 2장 골라</strong> 줌 → 내 창고 <strong>2장 골라</strong> 줌 + <strong>명성 1개</strong>.</td>
+            </tr>
+            <tr class="r-amber">
+              <td><strong>타일 5</strong></td>
+              <td><strong>⚔️ 병사</strong></td>
+              <td>내 <strong>가판대</strong> 카드 1장 ↔ <strong>시장</strong> 카드 1장 교환.</td>
+              <td><strong>🛡️ 장군</strong></td>
+              <td>내 <strong>창고</strong> 카드 1장 ↔ <strong>시장</strong> 카드 1장 교환.</td>
+            </tr>
+            <tr class="r-amber">
+              <td><strong>타일 6</strong></td>
+              <td><strong>🏺 하녀</strong></td>
+              <td>내 <strong>창고</strong> 카드 1장 ↔ 내 <strong>가판대</strong> 카드 1장 교환 (<strong>반드시 서로 다른 상품</strong>).</td>
+              <td><strong>🎩 종자</strong></td>
+              <td>내 <strong>가판대</strong> 1장 → 내 <strong>창고</strong> 이동 <strong>OR</strong> 내 <strong>창고</strong> 1장 → 내 <strong>가판대</strong> 배치.</td>
+            </tr>
+            <tr class="r-jade">
+              <td><strong>타일 7</strong></td>
+              <td><strong>🐑 목부</strong></td>
+              <td>현재 낙타 타일의 <strong>양옆 캐릭터 타일</strong> 시장 카드 중 1장을 내 <strong>창고</strong>로 가져옴.</td>
+              <td><strong>🌾 농부</strong></td>
+              <td>현재 낙타 타일로부터 <strong>앞(시계) X칸까지</strong> 시장 카드 중 1장을 내 <strong>창고</strong>로 가져옴 (<strong>X=이동 거리</strong>).</td>
+            </tr>
+            <tr class="r-jade">
+              <td><strong>타일 8</strong></td>
+              <td><strong>🎋 사제</strong></td>
+              <td>내 상품 토큰 1개 <code>商</code> 면 전환. 동률 탈취 시도 시 <strong>숫자 면으로 되돌려 방어</strong> 가능.</td>
+              <td><strong>🙏 승려</strong></td>
+              <td>내 상품 토큰 1개 <code>商</code> 면 전환. 동률 탈취 시 상대가 주인에게 <strong>엽전 2개 지불</strong> 필수.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2col">
+      <div class="sec-box">
+        <div class="sec-head ruby">
+          <h2>⚠️ 캐릭터 능력 세부 예외 체크</h2>
+          <span class="sec-tag">실수 방지</span>
+        </div>
+        <div class="sec-body">
+          <ul>
+            <li><strong>화가 · 악사 (폐기):</strong> 버린 상품 카드는 더미로 돌아가지 않고 <strong>게임에서 제외(상자 반환)</strong>됩니다.</li>
+            <li><strong>중국 상인 · 소그드 상인:</strong> 상대에게서 <strong>가져온 카드를 그대로 다시 돌려줄 수 있습니다.</strong> 상대 창고에 카드가 1장뿐이어서 1장만 가져왔다면 돌려주는 카드도 <strong>1장</strong>입니다.</li>
+            <li><strong>하녀 제한:</strong> 창고와 가판대에서 교환하는 2장은 <strong>서로 다른 상품</strong>이어야 합니다.</li>
+            <li><strong>가판대 변동 (하녀 · 종자 · 병사 · 악사):</strong>
+              <br>• 가판대에 추가 후 나보다 많이 가진 사람 없음 → 해당 상품 토큰 <strong>획득</strong>.
+              <br>• 가판대에서 제거 후 나보다 많이 가진 사람 생김 → 해당 상품 토큰 <strong>시장 반환</strong>!</li>
+            <li><strong>목부 · 농부 보충:</strong> 시장이 2곳 이상 비면 5단계에서 <strong>낙타 칸부터 시계방향</strong>으로 보충합니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sec-box">
+        <div class="sec-head">
+          <h2>💡 플레이 핵심 전략 팁</h2>
+          <span class="sec-tag">실전 요약</span>
+        </div>
+        <div class="sec-body">
+          <ul>
+            <li><strong>이중 균형:</strong> 가판대 토큰이 많아야 최종 점수에서 창고 카드 점수를 많이 열 수 있고(토큰 수 = 선택 카드 수), 즉시 승리도 노릴 수 있습니다.</li>
+            <li><strong>초반 엽전 관리:</strong> <em>통역관 · 농부</em>가 깔린 판에서는 엽전을 써서 멀리 이동할수록 능력 효율이 급상승합니다.</li>
+            <li><strong>1~3번 저숫자 토큰:</strong> 장수가 적어(1~3장) 가판대 토큰을 적은 카드로 확보하기 쉬워 <strong>즉시 승리</strong> 또는 <strong>고숫자(7~10번) 창고 카드 슬롯 개방</strong>에 매우 유용합니다.</li>
+            <li><strong>동점 보험:</strong> 최종 점수 동점 시 <strong>엽전</strong>이 타이브레이커이므로 막판 과소비에 주의하세요.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!matches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function jump(n) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (n + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const t = (q || '').trim();
+        if (!t) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, t)); });
+        if (matches.length) jump(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); jump(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => jump(idx - 1));
+      nextBtn.addEventListener('click', () => jump(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

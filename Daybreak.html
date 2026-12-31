@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>데이브레이크 (Daybreak) – 통합 웹 매뉴얼 &amp; 공식 FAQ·에라타 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f1f5f9;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #6ee7b7;
+      border-color: #059669;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0c4a3e;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #06332a;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #115e59;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-daybreak {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #0d9488;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.18);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #065f46;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #ecfdf5;
+      border-color: #059669;
+      color: #065f46;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f0fdfa;
+      color: #0c4a3e;
+      border-color: #2dd4bf;
+    }
+    .tab-btn.active {
+      background: #0c4a3e;
+      color: #fef08a;
+      border-color: #0c4a3e;
+      box-shadow: 0 2px 8px rgba(12, 74, 62, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #0d9488;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #0c4a3e;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #0c4a3e;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.teal    { background: #ecfdf5; color: #065f46; border-color: #6ee7b7; }
+    .pill.ocean   { background: #f0f9ff; color: #075985; border-color: #7dd3fc; }
+    .pill.amber   { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .pill.crimson { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #ecfdf5;
+      border-color: #059669;
+      color: #065f46;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0c4a3e;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #0d9488;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.crimson {
+      color: #7f1d1d;
+      border-bottom-color: #b91c1c;
+    }
+    h2.section-header.amber {
+      color: #78350f;
+      border-bottom-color: #d97706;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0c4a3e;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: linear-gradient(135deg, #0c4a3e 0%, #0f5132 45%, #7c2d12 100%);
+      color: #ffffff;
+      padding: 13px 14px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 96px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 12.8px; color: #fef08a; }
+    .flow-node span { font-size: 10.8px; color: #f1f5f9; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 15px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #ecfdf5;
+      color: #064e3b;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-green td { background: #f0fdf4 !important; }
+    .row-amber td { background: #fffbeb !important; }
+    .row-red td   { background: #fef2f2 !important; }
+    .row-blue td  { background: #f0f9ff !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 4px solid #0284c7;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #0c4a6e;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+    .win-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-left: 4px solid #059669;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #064e3b;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-green { color: #065f46; font-weight: 800; }
+    .c-amber { color: #92400e; font-weight: 800; }
+    .c-red   { color: #b91c1c; font-weight: 800; }
+    .c-blue  { color: #0369a1; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-green  { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .bt-amber  { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-red    { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-blue   { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+    .bt-purple { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .bt-slate  { background: #e2e8f0; color: #1e293b; border: 1px solid #94a3b8; }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0c4a3e;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 세계 주요 지역 카드 (어두운 헤더 고대비 명시) */
+    .region-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .region-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .region-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .region-header.usa      { background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%); }
+    .region-header.europe   { background: linear-gradient(135deg, #065f46 0%, #0d9488 100%); }
+    .region-header.china    { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
+    .region-header.majority { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
+    .region-header .region-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .region-header .region-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+    }
+    .region-body {
+      padding: 10px 13px;
+      font-size: 12.6px;
+    }
+
+    /* 탭 상단 배너 (어두운 배경 고대비 명시) */
+    .exp-banner {
+      background: linear-gradient(135deg, #0c4a3e 0%, #115e59 55%, #0369a1 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner.faq-banner {
+      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 55%, #92400e 100%);
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f1f5f9;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #f8fafc;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #0c4a3e;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #0c4a3e;
+      color: #ffffff;
+      outline: 2px solid #0d9488;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #0d9488;
+      box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.16);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #0c4a3e;
+      color: #ffffff;
+      border: 1px solid #06332a;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #115e59; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-secondary:hover { background: #f1f5f9; border-color: #94a3b8; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0c4a3e;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-weight: 800; color: #0c4a3e; font-size: 14px; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+    .btn-delete-note {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .region-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11.5px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .tab-content { display: block !important; }
+      .card { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+      .flow-bar, .region-header, .exp-banner, .rule-table th, .badge-type, .pill,
+      .info-box, .warn-box, .tip-box, .win-box {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Daybreak_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-daybreak">🌍 Daybreak v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·온도계·태그·FAQ 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-variants">
+      <span>🎯 선택 규칙 &amp; 1인 모드</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 에라타 &amp; FAQ</span>
+      <span class="tab-count">12</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">🌍 데이브레이크 (Daybreak)</h1>
+      <p class="game-hero-subtitle">세계 주요 4대 지역을 이끌고 탈탄소 기술과 사회 복원력을 구축해 지구온난화를 저지하고 <strong>드로다운(Drawdown)</strong>을 달성하는 동시 진행 협력 엔진 빌딩 보드게임</p>
+      <div class="meta-pills">
+        <span class="pill teal">👥 1~4인 협력</span>
+        <span class="pill ocean">⏱️ 60~90분 · 최대 6라운드</span>
+        <span class="pill amber">⚙️ 엔진 빌딩 · 태그 콤보 · 동시 진행</span>
+        <span class="pill">✍️ Matt Leacock &amp; Matteo Menapace</span>
+        <span class="pill crimson">📚 CMYK / 코리아보드게임즈 공식 규칙서 v1.0</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-overview" class="chip-link">🏆 승패 조건</a>
+        <a href="#sec-setup" class="chip-link">⚙️ 게임 준비</a>
+        <a href="#sec-round" class="chip-link">🌐 라운드·글로벌 단계</a>
+        <a href="#sec-local" class="chip-link">🃏 지역 단계 (3행동)</a>
+        <a href="#sec-emissions" class="chip-link">🌡️ 배출·온도계·드로다운</a>
+        <a href="#sec-crisis" class="chip-link">⚡ 위기·성장 단계</a>
+        <a href="#sec-icons" class="chip-link">🔖 태그·아이콘·구성물</a>
+        <a href="#sec-challenge" class="chip-link">🎯 도전 카드</a>
+        <a href="#sec-variants" class="chip-link">🎚️ 2~3인 변형 난이도</a>
+        <a href="#sec-solo" class="chip-link">👤 1인 모드</a>
+        <a href="#sec-faq" class="chip-link">❓ 공식 FAQ</a>
+        <a href="#sec-errata" class="chip-link">🛠️ 1쇄 에라타</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content">
+
+      <!-- 1. 게임 개요 & 승패 조건 -->
+      <h2 id="sec-overview" class="section-header">🏆 1. 게임 개요 및 승리 · 패배 조건</h2>
+      <p><strong>데이브레이크</strong>는 차례 구분 없이 모든 플레이어가 <strong>동시에</strong> 행동하며 최대 <strong>6라운드</strong> 동안 미국·중국·유럽·다수세계 4개 주요 지역을 운영하는 협력 게임입니다. 더러운 에너지와 배출 요소를 제거하고, 청정에너지로 에너지 수요를 충족하며, 복원력을 키워 기후 위기로부터 공동체를 지켜야 합니다.</p>
+
+      <div class="win-box">
+        <strong>🎉 승리 조건 — 드로다운(Drawdown) 달성 및 최종 위기 생존:</strong><br>
+        1) <strong>배출 단계</strong>에서 이번 라운드 전체 탄소 배출량보다 지구 흡수량(나무 + 바다 + 직접공기포집 DAC 토큰)이 <strong>더 많아</strong>(최근 배출량 영역 0개 + 미사용 흡수 토큰 1개 이상 남음) 드로다운에 도달하여 라운드 마커를 <code>드로다운</code> 면으로 뒤집습니다.<br>
+        2) 바로 이어지는 <strong>마지막 위기 단계 1번</strong>을 패배 조건에 걸리지 않고 무사히 넘겨 <strong>성장 단계 승리 조건 확인</strong>에 도달하면 전원 승리합니다!
+      </div>
+
+      <div class="warn-box">
+        <strong>💀 즉시 전원 패배 조건 (셋 중 하나라도 해당 시):</strong>
+        <ul style="margin:6px 0 0 0;">
+          <li><strong>온도계 섭씨 2.0°C 도달:</strong> 온도계에 온도 타일이 <strong>8개</strong>째 놓이는 순간 패배.</li>
+          <li><strong>공동체 위기 임계치 초과:</strong> 플레이어 중 <strong>단 1명이라도</strong> 공동체 위기 토큰을 <strong>12개 이상</strong> 보유하는 순간 패배.</li>
+          <li><strong>시간 초과:</strong> <strong>6번째 라운드</strong>가 끝날 때까지 승리 조건을 충족하지 못하면 패배.</li>
+        </ul>
+      </div>
+
+      <!-- 2. 게임 준비 -->
+      <h2 id="sec-setup" class="section-header">⚙️ 2. 게임 준비 &amp; 인원별 · 지역별 세팅</h2>
+
+      <h3>2.1 중앙 게임판 및 카드 준비</h3>
+      <ol>
+        <li><strong>라운드 마커:</strong> <code>시계 면</code>이 보이도록 라운드 트랙의 <code>1</code> 칸에 놓습니다.</li>
+        <li><strong>기후변화 토큰 6개:</strong> 각 트랙의 해당하는 시작 위치에 놓습니다.</li>
+        <li><strong>온도계 구부:</strong> 온도 타일, 기후변화 주사위, 지구공학 주사위를 온도계의 구부 위에 놓습니다.</li>
+        <li><strong>나무 &amp; 바다 토큰:</strong> 아래 인원수 표에 맞춰 게임판 지도의 원하는 곳에 놓습니다. <em>(진행 편의를 위해 가급적 5개짜리 토큰 활용 권장)</em></li>
+        <li><strong>공급처:</strong> 나머지 토큰은 트레이에 담아 게임판 근처에 둡니다.</li>
+        <li><strong>덱 준비:</strong> 글로벌 프로젝트 덱, 위기 덱, 지역 프로젝트 덱을 각각 잘 섞어 뒷면으로 놓습니다. <em>(첫 플레이 시 도전 카드는 미사용 권장)</em></li>
+      </ol>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:72px;">인원수</th>
+            <th style="width:90px;">나무 토큰</th>
+            <th style="width:90px;">바다 토큰</th>
+            <th>표준 세계 주요 지역 구성</th>
+            <th>온도계 1줄 (0.1°C)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td><strong>4인</strong></td>
+            <td><strong>24개</strong></td>
+            <td><strong>16개</strong></td>
+            <td>전부 (다수세계 · 중국 · 유럽 · 미국)</td>
+            <td>큰 네모 4칸 = <strong>탄소 20개</strong></td>
+          </tr>
+          <tr class="row-blue">
+            <td><strong>3인</strong></td>
+            <td><strong>16개</strong></td>
+            <td><strong>12개</strong></td>
+            <td>다수세계 · 유럽 · 미국</td>
+            <td>큰 네모 3칸 = <strong>탄소 15개</strong></td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>2인</strong></td>
+            <td><strong>11개</strong></td>
+            <td><strong>7개</strong></td>
+            <td>중국 · 미국</td>
+            <td>큰 네모 2칸 = <strong>탄소 10개</strong></td>
+          </tr>
+          <tr>
+            <td><strong>1인</strong></td>
+            <td><strong>6개</strong></td>
+            <td><strong>4개</strong></td>
+            <td>아무거나 선택 (1인 전용 참조 카드 확인)</td>
+            <td>큰 네모 1칸 = <strong>탄소 5개</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>2.2 개인판 준비 &amp; 세계 주요 지역 4곳 특성</h3>
+      <ul>
+        <li>각자 선택한 세계 주요 지역의 개인판(2조각 연결)과 참조 카드를 가져옵니다.</li>
+        <li><strong>시작 지역 프로젝트 5장:</strong> 뒷면에 자기 지역 이름이 적힌 5장을 개인판 위에 앞면으로 나란히 놓아 <strong>플레이 영역(5개 더미)</strong>을 만듭니다. 미사용 시작 카드는 상자에 넣습니다.</li>
+        <li><strong>토큰 세팅:</strong> 각자 참조 카드에 명시된 수치대로 ① 에너지 수요 토큰 ② 더러운/청정에너지 및 배출 요소 토큰 ③ 복원력 토큰 ④ 공동체 위기 토큰을 개인판에 배치합니다.</li>
+        <li><strong>연장판:</strong> 에너지 토큰이나 에너지 수요가 <strong>30개를 초과</strong>할 때만 상자에서 꺼내 연결합니다.</li>
+      </ul>
+
+      <div class="region-grid">
+        <div class="region-card">
+          <div class="region-header usa">
+            <h4 class="region-title">🇺🇸 미국 (United States)</h4>
+            <span class="region-badge">수요 증가 +1/R</span>
+          </div>
+          <div class="region-body">
+            매 라운드 성장 단계 에너지 수요 <strong>+1</strong> 증가. 초기 배출량과 에너지 소비가 크지만 안정적인 수요 성장세를 보입니다.
+          </div>
+        </div>
+        <div class="region-card">
+          <div class="region-header europe">
+            <h4 class="region-title">🇪🇺 유럽 (Europe)</h4>
+            <span class="region-badge">수요 증가 +1/R</span>
+          </div>
+          <div class="region-body">
+            매 라운드 성장 단계 에너지 수요 <strong>+1</strong> 증가. 규제 및 청정 전환 기반이 균형 잡힌 지역입니다.
+          </div>
+        </div>
+        <div class="region-card">
+          <div class="region-header china">
+            <h4 class="region-title">🇨🇳 중국 (China)</h4>
+            <span class="region-badge">수요 증가 +2/R</span>
+          </div>
+          <div class="region-body">
+            매 라운드 성장 단계 에너지 수요 <strong>+2</strong> 증가. 대규모 산업/전력 전환과 <em>녹색 기술 수출</em> 등 강력한 생산·지원 엔진을 보유합니다.
+          </div>
+        </div>
+        <div class="region-card">
+          <div class="region-header majority">
+            <h4 class="region-title">🌏 다수세계 (Majority World)</h4>
+            <span class="region-badge">수요 증가 +3/R</span>
+          </div>
+          <div class="region-body">
+            매 라운드 성장 단계 에너지 수요 <strong>+3</strong> 증가. 빠른 경제 성장으로 수요가 급증하므로 타 지역의 지원과 복원력 방어가 핵심입니다.
+          </div>
+        </div>
+      </div>
+      <div class="info-box">
+        <strong>👤 1인 게임 주의:</strong> 혼자 플레이할 때는 모든 덱에서 <code>1인 게임 시 제외</code> 아이콘(사람 금지 표시)이 있는 카드를 제거하고 무시하며, 에너지 수요는 지역에 관계없이 <strong>매 라운드 +2</strong>씩 증가합니다.
+      </div>
+
+      <!-- 3. 라운드 흐름 & 글로벌 단계 -->
+      <h2 id="sec-round" class="section-header">🌐 3. 라운드 흐름 (5단계) 및 1단계: 글로벌 단계</h2>
+
+      <div class="flow-bar">
+        <div class="flow-node">
+          <strong>1. 글로벌 단계</strong>
+          <span>위기 배치 · 글로벌 1장</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>2. 지역 단계</strong>
+          <span>5장 드로우 · 동시 행동</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>3. 배출 단계</strong>
+          <span>수요 · 배출 · 흡수 · 온도</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>4. 위기 단계</strong>
+          <span>기후 주사위 · 위기 적용</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>5. 성장 단계</strong>
+          <span>승리 확인 · 라운드 · 수요+</span>
+        </div>
+      </div>
+
+      <h3>1단계: 글로벌 단계 (국제 회담)</h3>
+      <ol>
+        <li><strong>위기 카드 놓기:</strong> 현재 온도계에 놓인 온도 타일 수(오른쪽 표시)만큼 위기 덱에서 카드를 가져옵니다.
+          <ul>
+            <li><strong>1장</strong>은 <strong>예견된 위기</strong> 영역에 <strong>앞면</strong>으로 놓아 미리 대비합니다.</li>
+            <li><strong>나머지 전부</strong>는 <strong>미지의 위기</strong> 영역에 <strong>뒷면</strong>으로 놓습니다.</li>
+            <li>1라운드(1.2°C, 타일 0개)에는 총 <strong>3장</strong>(예견 1 + 미지 2)을 놓습니다. 놓는 카드 수에는 상한이 없어 4장을 초과하면 위쪽으로 계속 쌓아 올립니다.</li>
+          </ul>
+        </li>
+        <li><strong>글로벌 프로젝트 선택하기:</strong> 글로벌 프로젝트 덱에서 <strong>2장</strong>을 공개하고, 합의하여 <strong>1장</strong>을 선택해 게임판 왼쪽 빈 글로벌 프로젝트 영역의 가장 위쪽에 놓습니다. 선택하지 않은 카드는 버림 더미로 갑니다.
+          <ul>
+            <li><strong>최대 4장 제한:</strong> 이미 4장이 놓여 있는데 새 카드를 추진하려면 기존 1장을 버려야 합니다(뒤에 꽂힌 카드도 함께 버림).</li>
+            <li>원한다면 이번 라운드에 새 글로벌 프로젝트를 <strong>추진하지 않을 수도</strong> 있습니다.</li>
+            <li>글로벌 프로젝트의 조건이 충족되면 <strong>글로벌 프로젝트 토큰을 활성화 면</strong>으로 올려두고, <strong>모든 플레이어</strong>에게 효과가 적용됩니다.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <!-- 4. 지역 단계 -->
+      <h2 id="sec-local" class="section-header">🃏 4. 2단계: 지역 단계 (카드 드로우 &amp; 3가지 행동)</h2>
+
+      <h3>4.1 지역 프로젝트 카드 가져오기</h3>
+      <ul>
+        <li>각자 지역 프로젝트 덱에서 기본 <strong>5장</strong>을 가져와 개인판 아래에 앞면으로 펼쳐 둡니다(완전 공개 정보).</li>
+        <li><strong>손패 상한 없음 &amp; 유지:</strong> 손에 들 수 있는 카드 수 제한이 없으며, 남은 손패는 다음 라운드로 그대로 이어집니다.</li>
+        <li><strong>드로우 증감:</strong> 프로젝트 효과로 늘어날 수 있으며, <strong>공동체 위기 토큰 4~7개 보유 시 -1장, 8~11개 보유 시 -2장</strong> 적게 가져옵니다.</li>
+        <li><strong>덱 소진 시:</strong> 버림 더미를 섞어 새 덱을 만들고 마저 가져옵니다. <em>(단, 뒷면 덱의 내용은 미리 볼 수 없음)</em></li>
+      </ul>
+
+      <h3>4.2 자유 동시 행동 3종 (원하는 순서 · 무제한 반복)</h3>
+      <p>모든 플레이어가 동의할 때까지 아래 3가지 행동을 원하는 순서로 원하는 만큼 수행합니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:140px;">행동 구분</th>
+            <th>수행 방법 및 핵심 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td><strong>① 지역 프로젝트 활성화</strong></td>
+            <td>
+              • 플레이 영역 각 더미의 <strong>맨 앞에 놓인 카드</strong> 효과만 활성화 가능(기본적으로 자기 개인판에만 적용).<br>
+              • 조건 충족 + 비용(주로 <strong>손에 든 카드 버리기</strong>) 지불 시 <strong>제한 문구가 없는 한 몇 번이든 반복 활성화</strong> 가능.<br>
+              • <strong>태그 증폭:</strong> 태그를 참조하는 효과는 해당 카드가 속한 <strong>그 더미 전체의 일치 태그</strong>(자기 태그 포함)를 모두 셉니다!<br>
+              • <strong>횟수 제한 표시:</strong> 라운드당 횟수 제한 카드는 활성화할 때마다 <strong>탄소 큐브</strong>를 올려 횟수를 표시하고, 지역 단계 종료 시 공급처로 되돌립니다.
+            </td>
+          </tr>
+          <tr class="row-blue">
+            <td><strong>② 지역 프로젝트 추진</strong><br><em>(더미 맨 앞에 놓기)</em></td>
+            <td>
+              • 손에 든 카드 1장을 자기 플레이 영역의 <strong>원하는 더미 맨 앞</strong>에 살짝 어긋나게 겹쳐 놓아 뒤 카드들의 태그가 보이게 합니다.<br>
+              • <strong>덮인 기존 카드의 효과는 더 이상 활성화 불가</strong>하지만, 기존 카드의 태그는 새 카드가 그대로 활용합니다.<br>
+              • <strong>콤보 팁:</strong> 기존 카드를 먼저 활성화 → 새 카드로 덮기 → 기존 태그까지 합쳐 새 카드 즉시 활성화 가능!<br>
+              • 플레이 영역 더미는 <strong>최대 5개</strong>, 한 더미의 깊이는 <strong>무제한</strong>. 한 번 놓은 카드는 다른 더미로 이동 불가.
+            </td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>③ 카드 지원</strong><br><em>(다른 카드 뒤에 꽂기)</em></td>
+            <td>
+              • <strong>지역 프로젝트 지원:</strong> 손패 1장을 자기 플레이 영역 더미 <strong>뒤쪽에 꽂아</strong> 해당 더미의 태그 수를 늘립니다.<br>
+              • <strong>글로벌 프로젝트 지원:</strong> 손패 1장을 글로벌 프로젝트 카드 뒤에 꽂아 조건 달성에 기여합니다.<br>
+              • <strong>위기 카드 완화/무효화:</strong> <strong>예견된 위기 카드</strong>(앞면)에 명시된 태그 조건에 맞는 손패를 뒤에 꽂아 효과를 줄이거나 무효화합니다. 이렇게 꽂은 카드는 표적이 되는 <strong>모든 플레이어</strong>에게 완화 효과를 제공합니다.<br>
+              <span class="c-red">※ 뒷면인 '미지의 위기' 카드 뒤에는 카드를 꽂을 수 없습니다.</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 5. 배출 단계 & 온도계 & 드로다운 -->
+      <h2 id="sec-emissions" class="section-header">🌡️ 5. 3단계: 배출 단계 · 드로다운 · 온도계</h2>
+
+      <ol>
+        <li><strong>에너지 수요 확인:</strong> 각자 개인판의 <code>더러운 에너지 + 청정에너지 ≥ 에너지 수요</code>인지 확인합니다.
+          <ul>
+            <li><strong>부족 시:</strong> 부족한 에너지 차이만큼 <strong>공동체 위기 토큰</strong>을 즉시 가져와 개인판에 놓습니다.</li>
+            <li>초과 공급된 청정에너지에 대한 별도 보너스는 없습니다.</li>
+          </ul>
+        </li>
+        <li><strong>탄소 배출:</strong> 각자 개인판의 <code>더러운 에너지 토큰 + 모든 배출 요소 토큰</code>의 총합만큼 공급처에서 탄소 큐브를 가져와 중앙 게임판의 <strong>최근 배출량 영역</strong>에 놓습니다.
+          <br><em>※ 청정에너지가 수요를 넘치게 충족해도 개인판에 남아 있는 모든 더러운 에너지는 반드시 탄소를 배출합니다.</em>
+        </li>
+        <li><strong>탄소 흡수:</strong> 중앙 게임판의 <code>나무 토큰 + 바다 토큰 + 직접공기포집(DAC) 토큰</code> 총합만큼 최근 배출량 영역에서 탄소 큐브를 제거해 공급처로 되돌립니다.</li>
+        <li><strong>드로다운(Drawdown) 확인:</strong>
+          <ul>
+            <li>흡수 후 최근 배출량 영역에 남은 탄소 큐브가 <strong>0개</strong>이고, 아직 사용하지 않은 흡수 토큰(나무·바다·DAC)이 <strong>1개 이상 남아 있다면</strong> <strong>드로다운 도달!</strong></li>
+            <li><strong>역흡수(냉각):</strong> 남은 흡수력만큼 <strong>온도계에 놓인 탄소 큐브를 제거</strong>할 수 있으며, 충분하다면 아래의 <strong>온도 타일을 탄소 큐브로 전환</strong>하여 마저 제거해 이어지는 마지막 위기 단계의 부담을 줄일 수 있습니다.</li>
+            <li>라운드 마커를 <strong>드로다운 면</strong>으로 뒤집습니다.</li>
+          </ul>
+        </li>
+        <li><strong>온도계 조절:</strong> 최근 배출량 영역에 남은 탄소 큐브를 온도계의 <strong>아래→위, 왼쪽→오른쪽</strong> 순서로 채웁니다.
+          <ul>
+            <li>1개짜리 큐브 = 작은 네모 1칸 / 5개짜리 큐브 = 큰 네모 1칸 (5개↔1개 자유 환전).</li>
+            <li>각 가로줄은 <strong>인원수만큼의 큰 네모</strong>(<code>인원수 × 5개</code>)가 가득 차면 큐브를 모두 공급처로 되돌리고 <strong>온도 타일 1개 (+0.1°C)</strong>를 놓습니다.</li>
+            <li><strong>즉시 위기 카드 추가:</strong> 새로 놓은 온도 타일 줄의 위기 카드 수가 이번 라운드 글로벌 단계에 놓았던 수보다 많아지면(예: 1.5°C→1.6°C 시 3장→4장, 1.7°C→1.8°C 시 4장→5장), 늘어난 만큼 <strong>즉시 위기 카드를 추가로 뽑아 뒷면으로</strong> 놓으며 이번 라운드에 바로 적용합니다.</li>
+            <li><strong>온도 타일 8개째 (2.0°C)</strong>가 놓이면 즉시 패배!</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3>📊 온도계(1900년 대비 지구 평균 기온 상승치) 기준표</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th>기온 상승</th>
+            <th>온도 타일</th>
+            <th>기후변화 주사위</th>
+            <th>위기 카드 총 수</th>
+            <th>특이사항</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-green"><td><strong>1.2°C (시작)</strong></td><td>0개</td><td>0회</td><td><strong>3장</strong> (예견 1 + 미지 2)</td><td>1라운드 시작 상태</td></tr>
+          <tr><td><strong>1.3°C</strong></td><td>1개</td><td>1회</td><td>3장</td><td>기후변화 주사위 시작</td></tr>
+          <tr><td><strong>1.4°C</strong></td><td>2개</td><td>2회</td><td>3장</td><td>—</td></tr>
+          <tr><td><strong>1.5°C</strong></td><td>3개</td><td>3회</td><td>3장</td><td>—</td></tr>
+          <tr class="row-amber"><td><strong>1.6°C</strong></td><td>4개</td><td>4회</td><td><strong>4장</strong> (+1장 즉시 추가)</td><td>위기 카드 증가 구간 ①</td></tr>
+          <tr class="row-amber"><td><strong>1.7°C</strong></td><td>5개</td><td>5회</td><td>4장</td><td>—</td></tr>
+          <tr class="row-red"><td><strong>1.8°C</strong></td><td>6개</td><td>6회</td><td><strong>5장</strong> (+1장 즉시 추가)</td><td>위기 카드 증가 구간 ②</td></tr>
+          <tr class="row-red"><td><strong>1.9°C</strong></td><td>7개</td><td>7회</td><td>5장</td><td>최종 경고선</td></tr>
+          <tr class="row-red"><td><strong>2.0°C</strong></td><td><strong>8개</strong></td><td>—</td><td>—</td><td><strong class="c-red">❌ 즉시 전원 패배!</strong></td></tr>
+        </tbody>
+      </table>
+
+      <!-- 6. 위기 단계 & 성장 단계 -->
+      <h2 id="sec-crisis" class="section-header crimson">⚡ 6. 4단계: 위기 단계 및 5단계: 성장 단계</h2>
+
+      <h3>6.1 기후변화 주사위 굴림 &amp; 6대 티핑 포인트</h3>
+      <ul>
+        <li>현재 온도계에 놓인 <strong>온도 타일 수만큼</strong> 기후변화 주사위를 굴립니다.</li>
+        <li>결과값에 해당하는 기후변화 토큰을 트랙에서 <strong>1칸 전진</strong>시키고, <strong>티핑 포인트 아이콘</strong> 칸에 도달하면 즉시 해당 효과를 적용합니다.</li>
+        <li><strong>연쇄 추가 굴림:</strong> 기후변화 효과로 온도 타일이 1개 추가되면 이번 라운드에 기후변화 주사위를 <strong>즉시 1번 더</strong> 굴립니다(위기 카드 임계치를 넘었다면 추가 위기 카드도 즉시 배치).</li>
+        <li><strong>무한대(∞) 끝 칸:</strong> 트랙 마지막 칸에 도달한 뒤 해당 면이 또 나오면 <strong>매번 티핑 포인트 효과가 반복 발동</strong>합니다.</li>
+      </ul>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:170px;">기후변화 효과 (6종)</th>
+            <th>티핑 포인트 도달 시 즉시 효과</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-amber"><td>🌀 <strong>날씨 패턴의 극적인 변화</strong></td><td>위기 카드 <strong>2장</strong>을 미지의 위기 영역에 추가로 놓습니다(이번 라운드 적용).</td></tr>
+          <tr class="row-amber"><td>🏜️ <strong>사막화</strong></td><td>게임판에서 <strong>플레이어 1명당 나무 토큰 1개</strong>씩 제거.</td></tr>
+          <tr class="row-green"><td>🌳 <strong>아마존 삼림 파괴</strong></td><td>최근 배출량 영역에 <strong>플레이어당 탄소 큐브 1개</strong> 추가 + <strong>플레이어당 나무 토큰 1개</strong> 제거.</td></tr>
+          <tr class="row-red"><td>🧊 <strong>북극해 빙하 손실</strong></td><td><strong>온도계에 직접</strong> 플레이어 1명당 탄소 큐브 <strong>2개</strong>씩 놓습니다(즉시 온도 상승 가능!).</td></tr>
+          <tr class="row-blue"><td>❄️ <strong>영구동토층 해빙</strong></td><td>최근 배출량 영역에 플레이어 1명당 탄소 큐브 <strong>2개</strong>씩 놓습니다(다음 배출 단계 누적).</td></tr>
+          <tr class="row-blue"><td>🐟 <strong>해양 산성화</strong></td><td>게임판에서 <strong>플레이어 1명당 바다 토큰 1개</strong>씩 제거.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>6.2 위기 카드 효과 적용 (5단계 순서)</h3>
+      <p>위기 영역에 놓인 <strong>모든</strong> 위기 카드를 <strong>예견된 위기부터 아래 → 위 순서로</strong> 하나씩 해결합니다(온도계 기준보다 많은 카드가 쌓여 있어도 전부 해결).</p>
+      <ol>
+        <li><strong>공개:</strong> 뒷면(미지의 위기)이라면 앞면으로 뒤집습니다.</li>
+        <li><strong>표적 확인:</strong> 전원 적용 또는 특정 조건 플레이어 적용. 조건에 해당하는 플레이어가 여럿이면 해당자 모두가 <strong>지구공학 주사위</strong>를 1번씩 굴려 <strong>가장 낮은 숫자</strong>가 나온 1명만 표적이 됩니다(동률 시 재굴림).</li>
+        <li><strong>완화 계산:</strong>
+          <ul>
+            <li><strong>복원력 토큰 완화:</strong> 표적이 보유한 해당 복원력 토큰 수만큼 <strong>본인 피해만</strong> 감소합니다. <strong>복원력 토큰은 버려지지 않고 유지됩니다!</strong></li>
+            <li><strong>카드 꽂기 완화:</strong> 지역 단계에 예견된 위기 카드 뒤에 꽂힌 카드는 표적이 되는 <strong>모든 플레이어</strong>의 피해를 줄이거나 무효화합니다.</li>
+          </ul>
+        </li>
+        <li><strong>효과 적용:</strong> 표적이 된 각 플레이어에게 최종 효과를 적용합니다.</li>
+        <li><strong>정리:</strong> 위기 카드와 뒤에 꽂혔던 지역 프로젝트 카드를 모두 각 버림 더미로 버립니다.</li>
+      </ol>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🚨 공동체 위기 토큰 &amp; 페널티</h4>
+          <ul>
+            <li>배치 순서: 개인판 <strong>위→가운데→아래</strong>, <strong>왼→오른쪽</strong>.</li>
+            <li><strong>4~7개 보유:</strong> 매 라운드 카드 드로우 <strong>-1장</strong>.</li>
+            <li><strong>8~11개 보유:</strong> 매 라운드 카드 드로우 <strong>-2장</strong>.</li>
+            <li><strong>12개 이상:</strong> <strong>즉시 전원 패배!</strong></li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>⚠️ 토큰 부족 및 위기 카드 버림 규칙</h4>
+          <ul>
+            <li><strong>복원력 토큰 부족 시:</strong> 해당 플레이어가 모자란 수만큼 <strong>공동체 위기 토큰</strong> 획득.</li>
+            <li><strong>나무/바다 토큰 부족 시:</strong> <strong>모든 플레이어</strong>가 각각 모자란 수만큼 <strong>공동체 위기 토큰</strong> 획득!</li>
+            <li><strong>위기로 인한 카드 버림:</strong> 손패 또는 <strong>플레이 영역의 아무 더미 아무 카드</strong>(맨 앞 포함) 버리기 가능. 맨 앞 카드를 버리면 바로 뒤 카드가 활성화 가능 상태가 됩니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>6.3 5단계: 성장 단계</h3>
+      <ol>
+        <li><strong>승리 조건 확인:</strong> 라운드 마커가 <code>드로다운</code> 면으로 놓여 있다면 <strong>즉시 승리!</strong></li>
+        <li><strong>라운드 전진:</strong> 아니라면 라운드 마커를 다음 칸으로 이동합니다. <strong>6라운드가 끝났는데 승리하지 못했다면 전원 패배!</strong> (플레이 영역과 손패 카드는 모두 유지)</li>
+        <li><strong>에너지 수요 증가:</strong> 각자 지역별 수치(미국 +1 / 유럽 +1 / 중국 +2 / 다수세계 +3 / 1인 모드 +2)만큼 에너지 수요 토큰을 오른쪽으로 이동합니다.</li>
+      </ol>
+
+      <!-- 7. 아이콘 · 태그 · 구성물 참조표 -->
+      <h2 id="sec-icons" class="section-header">🔖 7. 태그 분포 · 아이콘 · 전체 구성물 참조표</h2>
+
+      <h3>7.1 지역 프로젝트 12종 태그 &amp; 덱 출현 비율</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th>태그명</th>
+            <th style="width:70px;">덱 비율</th>
+            <th>태그명</th>
+            <th style="width:70px;">덱 비율</th>
+            <th>태그명</th>
+            <th style="width:70px;">덱 비율</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>⚡ <strong>전력</strong> (초록 플러그)</td><td><strong>27%</strong></td>
+            <td>🤝 <strong>사회</strong> (보라 손)</td><td><strong>25%</strong></td>
+            <td>📜 <strong>규정</strong> (분홍 문서)</td><td><strong>23%</strong></td>
+          </tr>
+          <tr>
+            <td>💰 <strong>장려금</strong> (황토 동전)</td><td><strong>20%</strong></td>
+            <td>🌱 <strong>생태계</strong> (연두 새싹)</td><td><strong>18%</strong></td>
+            <td>🌉 <strong>인프라</strong> (갈색 다리)</td><td><strong>17%</strong></td>
+          </tr>
+          <tr>
+            <td>💡 <strong>혁신</strong> (주황 전구)</td><td><strong>11%</strong></td>
+            <td>🗼 <strong>전력망</strong> (파랑 송전탑)</td><td><strong>10%</strong></td>
+            <td>☀️ <strong>태양광</strong> (노랑 패널)</td><td><strong>8%</strong></td>
+          </tr>
+          <tr>
+            <td>🌬️ <strong>풍력</strong> (하늘 터빈)</td><td><strong>8%</strong></td>
+            <td>☁️ <strong>지구공학</strong> (회색 구름)</td><td><strong>7%</strong></td>
+            <td>⚛️ <strong>원자력</strong> (남색 원자)</td><td><strong>5%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🏭 배출 요소 (6종 + 와일드) · 에너지 · 복원력</h4>
+          <ul>
+            <li><strong>배출 요소 6종:</strong> 수송(차), 산업(공장), 농업(소), 건물(빌딩), 연료 추출(시추탑), 폐기물(쓰레기통) + <code>*</code> 아무 종류</li>
+            <li><strong>에너지:</strong> 더러운 에너지(회색 번개), 청정에너지(초록 번개), 에너지 수요(보라 집)</li>
+            <li><strong>복원력 3종:</strong> 사회(보라 주먹 방패), 생태계(연두 잎 방패), 인프라(갈색 도로 방패) + <code>*</code> 아무 종류</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>📦 전체 구성물 목록 (100% 무플라스틱 FSC)</h4>
+          <ul>
+            <li><strong>판:</strong> 게임판 1, 개인판 4(각 2조각), 연장판 2</li>
+            <li><strong>카드:</strong> 지역 프로젝트 133, 시작 지역 프로젝트 25, 위기 48, 글로벌 프로젝트 24, 도전 42, 참조 9</li>
+            <li><strong>종이 토큰:</strong> 더러운/청정에너지(1짜리 60 · 5짜리 14), 복원력(1짜리 48 · 5짜리 12), 배출 요소 69, 공동체 위기 48, 온도 타일 10</li>
+            <li><strong>목재 &amp; 주사위:</strong> 탄소(1짜리 40 · 5짜리 20), 기후변화 6, 라운드 마커 1, 글로벌 토큰 4, 수요 토큰 4, DAC(1×8 · 5×1), 나무(1×8 · 5×5), 바다(1×8 · 5×3), 기후변화 주사위 1, 지구공학 주사위 1, 트레이 4</li>
+          </ul>
+        </div>
+      </div>
+
+    </div><!-- /#tab-manual -->
+
+    <!-- ==================== TAB 2: 선택 규칙 & 1인 모드 ==================== -->
+    <div id="tab-variants" class="tab-content" style="display:none;">
+      <div class="exp-banner">
+        <h2 class="exp-title">🎯 선택 규칙 · 도전 카드 · 변형 난이도 &amp; 1인 모드</h2>
+        <p class="exp-sub">기본 협력 규칙에 익숙해졌다면 도전 카드와 2~3인 지역 조합 변형, 1인 솔로 모드로 리플레이성과 난이도를 정교하게 조절할 수 있습니다.</p>
+      </div>
+
+      <!-- 도전 카드 -->
+      <h2 id="sec-challenge" class="section-header">🃏 1. 도전 카드 (42장) — 난이도 &amp; 변주</h2>
+      <p>게임 준비 시 원하는 방식으로 자유롭게 도전 카드를 추가해 게임을 더 쉽게, 더 어렵게, 또는 색다르게 즐길 수 있습니다.</p>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:165px;">도전 카드 유형</th>
+            <th style="width:105px;">적용 대상</th>
+            <th>기능 및 사용법</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td><span class="badge-type bt-green">초록색 플러스 (+) 그룹</span></td>
+            <td>모든 플레이어</td>
+            <td>게임을 <strong>더 쉽게</strong> 만드는 공용 규칙. 1장을 펼쳐 지시에 따릅니다.</td>
+          </tr>
+          <tr class="row-green">
+            <td><span class="badge-type bt-green">초록색 플러스 (+) 개인</span></td>
+            <td>플레이어 1명</td>
+            <td>게임을 <strong>더 쉽게</strong> 만드는 개인 규칙. 각자 1장씩 가져갑니다.</td>
+          </tr>
+          <tr class="row-red">
+            <td><span class="badge-type bt-red">빨간색 마이너스 (-) 그룹</span></td>
+            <td>모든 플레이어</td>
+            <td>게임을 <strong>더 어렵게</strong> 만드는 공용 규칙. 1장을 펼쳐 지시에 따릅니다.</td>
+          </tr>
+          <tr class="row-red">
+            <td><span class="badge-type bt-red">빨간색 마이너스 (-) 개인</span></td>
+            <td>플레이어 1명</td>
+            <td>게임을 <strong>더 어렵게</strong> 만드는 개인 규칙. 각자 1장씩 가져갑니다.</td>
+          </tr>
+          <tr class="row-blue">
+            <td><span class="badge-type bt-slate">회색 물음표 (?) 그룹</span></td>
+            <td>모든 플레이어</td>
+            <td>난이도 변경보다는 <strong>색다른 규칙 변주</strong>를 모든 플레이어에게 적용합니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 2~3인 변형 게임 준비 -->
+      <h2 id="sec-variants" class="section-header amber">🎚️ 2. 변형 게임 준비 (인원별 · 난이도별 전체 세팅표)</h2>
+      <p>2~3인 게임에서는 선택하는 세계 주요 지역 조합에 따라 초기 탄소 흡수량(나무/바다 토큰)과 난이도가 달라집니다.</p>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:62px;">인원</th>
+            <th style="width:76px;">난이도</th>
+            <th>세계 주요 지역 조합</th>
+            <th style="width:82px;">나무 토큰</th>
+            <th style="width:82px;">바다 토큰</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-green"><td><strong>4인</strong></td><td>표준</td><td>다수세계 · 중국 · 유럽 · 미국</td><td><strong>24</strong></td><td><strong>16</strong></td></tr>
+          <tr class="row-blue"><td><strong>3인</strong></td><td>초급</td><td>중국 · 유럽 · 미국</td><td>15</td><td>10</td></tr>
+          <tr class="row-green"><td><strong>3인</strong></td><td><strong>표준</strong></td><td>다수세계 · 유럽 · 미국</td><td><strong>16</strong></td><td><strong>12</strong></td></tr>
+          <tr class="row-amber"><td><strong>3인</strong></td><td>상급 ①</td><td>다수세계 · 중국 · 미국</td><td>19</td><td>14</td></tr>
+          <tr class="row-amber"><td><strong>3인</strong></td><td>상급 ②</td><td>다수세계 · 중국 · 유럽</td><td>20</td><td>14</td></tr>
+          <tr class="row-blue"><td><strong>2인</strong></td><td>초급</td><td>유럽 · 미국</td><td>8</td><td>5</td></tr>
+          <tr class="row-green"><td><strong>2인</strong></td><td><strong>표준 ①</strong></td><td>중국 · 미국</td><td><strong>11</strong></td><td><strong>7</strong></td></tr>
+          <tr class="row-green"><td><strong>2인</strong></td><td><strong>표준 ②</strong></td><td>중국 · 유럽</td><td><strong>11</strong></td><td><strong>8</strong></td></tr>
+          <tr class="row-amber"><td><strong>2인</strong></td><td>상급 ①</td><td>다수세계 · 미국</td><td>12</td><td>9</td></tr>
+          <tr class="row-amber"><td><strong>2인</strong></td><td>상급 ②</td><td>다수세계 · 유럽</td><td>13</td><td>9</td></tr>
+          <tr class="row-red"><td><strong>2인</strong></td><td><strong>최상급</strong></td><td>다수세계 · 중국</td><td><strong>16</strong></td><td><strong>11</strong></td></tr>
+          <tr><td><strong>1인</strong></td><td>표준</td><td>아무 지역 1곳 (1인 참조 카드 사용)</td><td><strong>6</strong></td><td><strong>4</strong></td></tr>
+        </tbody>
+      </table>
+
+      <!-- 1인 모드 -->
+      <h2 id="sec-solo" class="section-header">👤 3. 1인 모드 (솔로 플레이) 핵심 요약</h2>
+      <ul>
+        <li><strong>지역 선택 &amp; 초기 세팅:</strong> 4개 주요 지역 중 원하는 곳을 고르되, 시작 토큰·수요 배치는 반드시 <strong>1인 전용 참조 카드</strong>를 따릅니다.</li>
+        <li><strong>게임판 세팅:</strong> 나무 토큰 <strong>6개</strong>, 바다 토큰 <strong>4개</strong>로 시작합니다.</li>
+        <li><strong>카드 제외:</strong> 모든 덱(지역 프로젝트·글로벌 프로젝트·위기·도전 카드)에서 <code>1인 게임 시 제외</code> 아이콘이 표시된 카드를 제거하고 무시합니다. <em>(1쇄 에라타 대상 카드 3종은 FAQ/에라타 탭 참조!)</em></li>
+        <li><strong>온도계 규모:</strong> 가로줄마다 큰 네모 <strong>1칸(탄소 큐브 5개)</strong>이 채워지면 즉시 온도 타일 1개(+0.1°C)가 올라갑니다.</li>
+        <li><strong>성장 단계 수요 증가:</strong> 어떤 지역을 선택했든 매 라운드 성장 단계에 에너지 수요가 <strong>+2</strong>씩 증가합니다.</li>
+      </ul>
+    </div><!-- /#tab-variants -->
+
+    <!-- ==================== TAB 3: 공식 에라타 & FAQ ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+      <div class="exp-banner faq-banner">
+        <h2 class="exp-title">⚠️ 데이브레이크 공식 FAQ · 규칙 명확화 &amp; 에라타 (12건)</h2>
+        <p class="exp-sub">공식 웹사이트(daybreakgame.org), BoardGameGeek(#334986) 디자이너 공식 답변, 그리고 한국어판 공식 규칙서 "잊지 마세요" 및 CMYK 1쇄 공식 정오표를 통합 정리했습니다.</p>
+      </div>
+
+      <h2 id="sec-faq" class="section-header">❓ 1. 공식 FAQ &amp; 자주 틀리는 규칙 명확화 (8건)</h2>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-green">FAQ #1</span> 지역 프로젝트 비용으로 '카드 버리기' 시 플레이 영역 카드를 버릴 수 있나요?</div>
+        <div class="faq-a"><strong>불가합니다.</strong> (daybreakgame.org 공식 FAQ) 지역 프로젝트 활성화 비용으로 카드를 버릴 때는 <strong>반드시 손에 든 카드만</strong> 버릴 수 있습니다. 이미 플레이 영역에 놓았거나 뒤에 꽂은 카드는 비용으로 버릴 수 없으며, 오직 <strong>위기 카드 효과로 강제 버림</strong>을 당할 때만 플레이 영역 카드를 버릴 수 있습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-green">FAQ #2</span> 태그 조건·증폭 계산 시 다른 더미의 태그나 카드 자신의 태그도 포함되나요?</div>
+        <div class="faq-a"><strong>같은 더미만 포함 + 자기 태그 포함</strong>입니다. (공식 규칙서 &amp; daybreakgame.org FAQ) 지역 프로젝트 활성화 시 참조하는 태그는 반드시 <strong>그 카드가 놓인 동일한 더미</strong> 안에 있어야 하며 다른 더미의 태그는 쓸 수 없습니다. 단, <strong>카드 자신에 인쇄된 태그</strong>는 자기 조건 충족 및 증폭 계산에 포함됩니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-green">FAQ #3</span> 새 카드를 더미 맨 앞에 놓을 때 태그가 일치해야 하나요? 놓은 뒤 더미를 옮길 수 있나요?</div>
+        <div class="faq-a"><strong>태그 일치 불필요 / 이동 불가</strong>입니다. (daybreakgame.org 공식 FAQ) 손에 든 카드는 기존 더미의 태그와 무관하게 <strong>아무 더미 맨 앞에나</strong> 놓을 수 있습니다. 또한 활성화 조건을 당장 충족하지 못하는 카드라도 추진하거나 지원용으로 사용할 수 있습니다. 단, 한 번 플레이 영역에 놓거나 뒤에 꽂은 카드는 <strong>다른 더미로 옮기거나 재배치할 수 없습니다.</strong></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-green">FAQ #4</span> 플레이 영역의 더미 수와 한 더미에 겹칠 수 있는 카드 수에 제한이 있나요?</div>
+        <div class="faq-a"><strong>더미는 최대 5개, 더미 깊이는 무제한</strong>입니다. (공식 규칙서 p.33 &amp; 공식 FAQ) 플레이 영역에 5개보다 적은 더미를 운용하는 것은 가능하지만 6번째 더미를 새로 만들 수는 없습니다. 한 더미에 몇 장의 카드를 쌓거나 꽂든 제한은 없으며, 손패 상한도 없고 라운드 종료 시 손패는 그대로 유지됩니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-green">FAQ #5</span> 같은 지역 프로젝트를 한 라운드에 여러 번 쓰거나, 쓴 뒤 새 카드로 덮어 또 쓸 수 있나요?</div>
+        <div class="faq-a"><strong>모두 가능합니다!</strong> (공식 규칙서 p.22·33 &amp; 공식 FAQ) <code>라운드당 1번</code>이나 <code>태그당 1번</code> 같은 제한이 없다면 비용만 지불해 <strong>원하는 만큼 반복 활성화</strong>할 수 있습니다. 또한 기존 카드 효과를 활성화한 직후 새 카드로 덮어씌우고, 덮인 기존 카드의 태그까지 합쳐 <strong>새 카드의 효과를 즉시 활성화</strong>하는 콤보 체이닝이 공식 핵심 전략입니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">FAQ #6</span> 위기 카드 피해를 줄일 때 사용한 복원력 토큰은 버려지나요? 남의 피해도 막아주나요?</div>
+        <div class="faq-a"><strong>버려지지 않으며, 본인 피해만 막아줍니다.</strong> (공식 규칙서 p.29 &amp; 공식 FAQ) 복원력 토큰은 소모품이 아니므로 피해 완화에 쓰여도 그대로 개인판에 남아 다음 위기에도 계속 작동합니다(단, 위기 카드가 복원력 토큰 자체를 <em>제거</em>하라고 명시한 경우에만 공급처로 반납). 반면 예견된 위기 뒤에 <strong>카드를 꽂아 완화</strong>한 효과는 표적이 된 <strong>모든 플레이어</strong>에게 적용됩니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">FAQ #7</span> 위기 단계 도중 온도 타일이 추가되면 기후변화 주사위나 위기 카드가 바로 늘어나나요?</div>
+        <div class="faq-a"><strong>예, 즉시 추가 적용됩니다!</strong> (공식 규칙서 p.26·28·33 &amp; 공식 FAQ) 배출 단계나 기후변화 주사위(예: 북극해 빙하 손실)로 온도 타일이 새로 놓여 위기 카드 기준선(1.6°C / 1.8°C)을 넘기면 즉시 미지의 위기 카드를 추가해 이번 라운드에 해결해야 하며, 기후변화 효과로 온도 타일이 1개 추가되면 <strong>이번 라운드에 기후변화 주사위를 1번 더</strong> 굴립니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">FAQ #8</span> 예견된 위기 카드의 지속 효과 시점과 지구공학(임시 냉각) 종료 충격은 어떻게 처리하나요?</div>
+        <div class="faq-a"><strong>예견된 위기 지속 효과는 위기 단계가 되기 전까지 적용되지 않습니다.</strong> (공식 규칙서 p.33) 또한 <em>태양복사관리(SRM)</em> 같은 지구공학 프로젝트로 임시 제거한 온도 타일은 이번 라운드만 기온을 낮춰주며, 라운드 끝(성장 단계 에너지 수요 증가 후)에 다시 온도계로 돌아오는 <strong>종료 충격(Termination Shock)</strong> 위험이 있으므로 카드 문구의 반환 시점을 반드시 지켜야 합니다. (daybreakgame.org 공식 FAQ)</div>
+      </div>
+
+      <h2 id="sec-errata" class="section-header crimson">🛠️ 2. CMYK / BGG 공식 1쇄 에라타 목록 (4건)</h2>
+      <div class="tip-box">
+        <strong>ℹ️ 참고:</strong> 아래 에라타는 2023년 영문 1쇄(First Printing)에서 공식 확인된 항목이며, 후속 쇄 및 한국어판(코리아보드게임즈)에는 상당수 수정 반영되었을 수 있습니다. 보유한 실물 카드의 텍스트/아이콘을 대조해 다를 경우에만 아래 공식 정정 내용을 적용하세요.
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">Errata #1</span> 온도계 2.0°C 패배 표시(X) 및 펄프 트레이 수량</div>
+        <div class="faq-a">• <strong>온도계 패배 시점:</strong> 2.0°C를 초과할 때가 아니라 <strong>2.0°C(온도 타일 8개째)에 도달하는 즉시 패배</strong>합니다(한국어판 규칙서 p.26·27·33에는 정확히 반영됨).<br>• 영문 1쇄 규칙서 구성물 표에 트레이가 6개로 오기되었으나 실제 구성은 <strong>4개</strong>입니다(한국어판 규칙서 p.36에는 4개로 정확히 기재됨).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">Errata #2</span> 도전 카드 #1.512 (We Are More Resilient) 뒷면 기호 오기</div>
+        <div class="faq-a">영문 1쇄에서 이 도전 카드 뒷면에 빨간색 마이너스(<code>-</code>)가 잘못 인쇄되었습니다. 실제로는 게임을 쉽게 만드는 <strong>초록색 플러스(<code>+</code>)</strong> 도전 카드입니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">Errata #3</span> 1인 게임 제외 아이콘 오기 및 대상 명기 누락 카드</div>
+        <div class="faq-a">
+          • <strong>1인 제외 아이콘 누락(1인 모드에서 제외해야 함):</strong> 글로벌 프로젝트 <em>Industrial Emissions Reduction Investments</em>, <em>Global Offshoring</em>.<br>
+          • <strong>1인 제외 아이콘 잘못 인쇄(1인 모드에서도 사용 가능):</strong> 글로벌 프로젝트 <strong>#1.318 아마존 조약 (Treaty of the Amazon)</strong>.<br>
+          • <strong>대상 명기 보완:</strong> 지역 프로젝트 <strong>#1.078 고속 철도 (High Speed Rail)</strong> 및 <strong>#1.107 Scale Up Recovery Support</strong> 효과는 <strong>"아무 플레이어 1명(for any 1 player)"</strong>에게 적용하는 것으로 해석합니다.<br>
+          • <em>Energy Charter Treaty</em> 카드는 번개(청정에너지)가 아니라 플러그(<strong>전력 태그</strong>)를 참조합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">Errata #4</span> 글로벌 프로젝트 #1.309 (조세 피난처 규제) &amp; #1.320 (글로벌 태양복사관리) 문구 정정</div>
+        <div class="faq-a">
+          • <strong>#1.309 조세 피난처 규제 (Tax Haven Regulations):</strong> "글로벌 단계 동안(during the Global stage)"이 아니라 <strong>"지역 단계 시작 시(at the start of the Local stage)"</strong>로 적용합니다.<br>
+          • <strong>#1.320 글로벌 태양복사관리 (Global Solar Radiation Management):</strong> 조건 문구의 <em>TO ACTIVATE</em> 없이 단순 <strong>꽂기(TUCK)</strong> 조건으로 정상 작동합니다.<br>
+          • 영문 1쇄 규칙서 p.29의 <em>세계 금융 위기(#1.443)</em> 카드 이미지는 구버전이며 p.31의 카드가 정식 버전입니다.
+        </div>
+      </div>
+    </div><!-- /#tab-faq -->
+
+    <!-- ==================== TAB 4: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="color:#475569; font-size:12.8px; margin-bottom:14px;">이 브라우저의 로컬 저장소(<code>daybreak_user_notes</code>)에 안전하게 보관됩니다. 도전 카드 조합 기록, 지역별 추천 빌드, 하우스 룰을 자유롭게 메모하고 JSON으로 백업/복원하세요.</p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 4인 추천 도전 카드 조합, 다수세계 초반 공략)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">📤 JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">📥 JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div><!-- /#tab-notes -->
+
+  </div><!-- /.card -->
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'daybreak_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `daybreak_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

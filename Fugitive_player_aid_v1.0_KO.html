@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>도망자 (Fugitive) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.3px;
+    line-height: 1.42;
+    color: #1e293b;
+    background-color: #f1f5f9;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #111827;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #374151;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #1f2937;
+    color: #fef08a;
+    border-color: #d97706;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #7c2d12;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #5c1f0c;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #9a3412;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #fffbeb;
+    border-color: #b45309;
+    color: #78350f;
+  }
+  .badge-game {
+    background: #fffbeb;
+    color: #78350f;
+    border: 1px solid #f59e0b;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 360px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #b45309;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #64748b; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #78350f; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #fffbeb; border-color: #b45309; color: #78350f; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #dc2626; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #78350f;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #111827;
+    color: #fef08a;
+    outline: 2px solid #d97706;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 15px 19px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+  }
+  .page-divider {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #111827;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 17.5px;
+    font-weight: 900;
+    color: #111827;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.6px; color: #475569; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.8px;
+    color: #78350f;
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #111827 0%, #7c2d12 55%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 7px 11px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 6px; font-size: 10.6px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #111827;
+    font-size: 10.2px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.4px; font-weight: 500; color: #f1f5f9; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 12px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 8px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #fffbeb;
+    border-bottom: 1.5px solid #fde68a;
+    padding: 4.5px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.marshal { background: #eff6ff; border-bottom-color: #bfdbfe; }
+  .sec-head.green   { background: #f0fdf4; border-bottom-color: #bbf7d0; }
+  .sec-head.red     { background: #fef2f2; border-bottom-color: #fecaca; }
+  .sec-head.dark {
+    background: linear-gradient(135deg, #111827 0%, #374151 100%);
+    border-bottom-color: #111827;
+    color: #ffffff;
+  }
+  .sec-head.fugitive {
+    background: linear-gradient(135deg, #7c2d12 0%, #b45309 100%);
+    border-bottom-color: #5c1f0c;
+    color: #ffffff;
+  }
+  .sec-head.crimson {
+    background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%);
+    border-bottom-color: #450a0a;
+    color: #ffffff;
+  }
+  .sec-head.blue-dark {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+    border-bottom-color: #172554;
+    color: #ffffff;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.8px;
+    font-weight: 800;
+    color: #78350f;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-head.marshal h2   { color: #1e3a8a; }
+  .sec-head.green h2     { color: #166534; }
+  .sec-head.red h2       { color: #991b1b; }
+  .sec-head.dark h2      { color: #ffffff; }
+  .sec-head.fugitive h2  { color: #ffffff; }
+  .sec-head.crimson h2   { color: #ffffff; }
+  .sec-head.blue-dark h2 { color: #ffffff; }
+  .sec-tag {
+    font-size: 9.3px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    white-space: nowrap;
+  }
+  .sec-head.dark .sec-tag,
+  .sec-head.fugitive .sec-tag,
+  .sec-head.crimson .sec-tag,
+  .sec-head.blue-dark .sec-tag {
+    background: rgba(17, 24, 39, 0.35);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .sec-body { padding: 6px 8.5px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 15px; }
+  .sec-body li { margin-bottom: 2.5px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 4px 0; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.2px;
+    margin-top: 3px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #cbd5e1;
+    padding: 3px 5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table th {
+    background: #1f2937;
+    color: #ffffff;
+    font-weight: 800;
+  }
+  table.mini-table tr:nth-child(even) td { background: #f8fafc; }
+  table.mini-table tr.r-amber td   { background: #fffbeb; }
+  table.mini-table tr.r-blue td    { background: #eff6ff; }
+  table.mini-table tr.r-red td     { background: #fef2f2; }
+  table.mini-table tr.r-green td   { background: #f0fdf4; }
+
+  /* 인쇄용 0~42 수사관 추적표 */
+  .tracker-grid {
+    display: grid;
+    grid-template-columns: repeat(11, 1fr);
+    gap: 3px;
+    margin-top: 4px;
+  }
+  .t-cell {
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    text-align: center;
+    padding: 3px 2px;
+    font-size: 10.2px;
+    font-weight: 800;
+    color: #0f172a;
+    background: #ffffff;
+    line-height: 1.15;
+  }
+  .t-cell small {
+    display: block;
+    font-size: 8px;
+    font-weight: 600;
+    color: #64748b;
+  }
+  .t-cell.fixed { background: #e2e8f0; color: #334155; }
+  .t-cell.d1    { background: #fffbeb; border-color: #f59e0b; }
+  .t-cell.d2    { background: #eff6ff; border-color: #60a5fa; }
+  .t-cell.d3    { background: #fef2f2; border-color: #f87171; }
+  .t-cell.goal  { background: #111827; color: #fef08a; border-color: #111827; }
+  .t-cell.goal small { color: #fde047; }
+
+  code {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 3px;
+    padding: 0 3.5px;
+    font-family: inherit;
+    font-size: 9.8px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .c-amber   { color: #92400e; font-weight: 800; }
+  .c-marshal { color: #1d4ed8; font-weight: 800; }
+  .c-red     { color: #b91c1c; font-weight: 800; }
+  .c-green   { color: #166534; font-weight: 800; }
+
+  .alert-strip {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3.5px solid #dc2626;
+    border-radius: 6px;
+    padding: 4.5px 7px;
+    font-size: 10px;
+    margin-top: 4px;
+    color: #7f1d1d;
+  }
+  .tip-strip {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #d97706;
+    border-radius: 6px;
+    padding: 4.5px 7px;
+    font-size: 10px;
+    margin-top: 4px;
+    color: #78350f;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+    .page-card { padding: 14px; }
+    .tracker-grid { grid-template-columns: repeat(7, 1fr); }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 9.8px; line-height: 1.34; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .flow-banner, .sec-head, .sec-head.marshal, .sec-head.green, .sec-head.red,
+    .sec-head.dark, .sec-head.fugitive, .sec-head.crimson, .sec-head.blue-dark,
+    table.mini-table th, table.mini-table tr.r-amber td, table.mini-table tr.r-blue td,
+    table.mini-table tr.r-red td, table.mini-table tr.r-green td,
+    .alert-strip, .tip-strip, .credits-tag, .t-cell {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Fugitive.html" class="btn-web">📖 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">🕵️ Fugitive v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 1: 세팅 · 차례 흐름 · 도망자 · 수사관 · 마지막 추적 ==================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🕵️ 도망자 (Fugitive) — 플레이어 에이드 (1/2)</h1>
+        <div class="aid-subtitle">2인 전용 (도망자 vs 수사관) · 10~15분 · Tim Fowers / 한국어판 보드엠팩토리 v1.0</div>
+      </div>
+      <div class="credits-tag">
+        <strong>공식 한국어판 규칙서 v1.0</strong><br>
+        기본 규칙 + 도약 공식 + 마지막 추적
+      </div>
+    </div>
+
+    <div class="flow-banner">
+      <div class="flow-step"><span class="flow-num">1</span><div>도망자 첫 차례 <span class="flow-sub">(드로우 없음 · 은신처 1~2장 배치)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">2</span><div>수사관 첫 차례 <span class="flow-sub">(2장 드로우 · 수사 시도)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">3</span><div>일반 차례 교대 <span class="flow-sub">(각 1장 드로우 + 배치/패스 vs 수사)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">4</span><div>결착 <span class="flow-sub">(42 탈출 / 마지막 추적 vs 전원 체포)</span></div></div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <!-- 세팅 & 덱 구성 -->
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>⚙️ 게임 준비 &amp; 3개 덱 구성 (총 43장)</h2>
+            <span class="sec-tag">0~42 각 1장</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>시작 지점:</strong> <code>0</code>번 카드를 중앙열 맨 왼쪽에 <strong>앞면</strong> 배치.</li>
+              <li><strong>도망자 초기 손패 (총 9장):</strong> 고정 <code>1, 2, 3, 42</code> + <strong>1번 덱 3장</strong> + <strong>2번 덱 2장</strong>.</li>
+              <li><strong>수사관 초기 준비:</strong> 초기 카드 <strong>0장</strong>. 수사관 노트 + 마커펜 준비.</li>
+              <li><strong>이벤트 카드:</strong> 17장 + 발동 카드 6장은 <strong>기본 게임 미사용</strong>.</li>
+            </ul>
+            <table class="mini-table">
+              <thead>
+                <tr><th>덱 구분</th><th>숫자 범위</th><th>전체</th><th>도망자 초기</th><th>시작 잔여</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-amber"><td><strong>1번 덱</strong></td><td><code>4 ~ 14</code></td><td>11장</td><td><span class="c-amber">3장</span></td><td>8장</td></tr>
+                <tr class="r-blue"><td><strong>2번 덱</strong></td><td><code>15 ~ 28</code></td><td>14장</td><td><span class="c-marshal">2장</span></td><td>12장</td></tr>
+                <tr class="r-red"><td><strong>3번 덱</strong></td><td><code>29 ~ 41</code></td><td>13장</td><td>0장</td><td>13장</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 도망자 행동 & 도약 공식 -->
+        <div class="sec-box">
+          <div class="sec-head fugitive">
+            <h2>🏃 도망자 행동 (은신처 배치 · 도약 · 패스)</h2>
+            <span class="sec-tag">목표: 42번 탈출</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>첫 차례:</strong> 드로우 없이 은신처 <strong>1장 또는 2장</strong> 배치.</li>
+              <li><strong>일반 차례:</strong> 아무 덱에서 <strong>1장 드로우</strong> → 새 은신처 <strong>1장 배치</strong> 또는 <strong>패스</strong>.</li>
+              <li><strong>기본 배치 규칙:</strong> 직전 은신처 오른쪽에 <strong>뒷면</strong> 배치. 직전 숫자보다 크되 <strong>최대 +3 이내</strong>(<code>+1, +2, +3</code>)만 가능. 작은 숫자는 불가.</li>
+              <li><strong>도약 카드(Sprint):</strong> <code>+3</code> 초과 시 손패의 다른 카드를 은신처 <strong>아래쪽에 뒷면</strong> 배치. 수사관이 <strong>도약 카드 장수</strong>를 알 수 있게 살짝 겹쳐 놓음.</li>
+              <li><strong>도주 아이콘(발자국):</strong> <strong>홀수 = <code>+1</code></strong> (1개) / <strong>짝수 = <code>+2</code></strong> (2개).</li>
+              <li><strong>공식:</strong> <code>최대 배치 숫자 = 직전 은신처 + 3 + (도약 카드 발자국 총합)</code></li>
+              <li><strong>블러핑 &amp; 확인:</strong> 필요 이상(또는 <code>+1~+3</code> 거리에도) 도약 카드 추가 가능! 자신이 놓은 비공개 카드는 언제든 혼자 확인 가능.</li>
+            </ul>
+            <table class="mini-table">
+              <thead>
+                <tr><th>숫자 차이</th><th>필요 발자국</th><th>최소 도약 장수</th><th>최대 거리 (장수 N)</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-green"><td><code>+1 ~ +3</code></td><td>0개</td><td>0장 (기본)</td><td>도약 시 100% 블러핑</td></tr>
+                <tr><td><code>+4 ~ +5</code></td><td>1 ~ 2개</td><td>1장 (<code>+5</code>는 짝수 필수)</td><td>1장 최대 <code>+5</code></td></tr>
+                <tr class="r-amber"><td><code>+6 ~ +7</code></td><td>3 ~ 4개</td><td>2장</td><td>2장 최대 <code>+7</code></td></tr>
+                <tr class="r-amber"><td><code>+8 ~ +9</code></td><td>5 ~ 6개</td><td>3장</td><td>3장 최대 <code>+9</code></td></tr>
+                <tr><td><code>+10 ~ +11</code></td><td>7 ~ 8개</td><td>4장</td><td><code>N</code>장 최대 <code>3 + 2N</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <!-- 수사관 행동 -->
+        <div class="sec-box">
+          <div class="sec-head blue-dark">
+            <h2>🔎 수사관 행동 (단일 수사 · 복수 수사)</h2>
+            <span class="sec-tag">목표: 비공개 전부 체포</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>첫 차례:</strong> 아무 덱에서 <strong>2장 드로우</strong> (같은 덱 2장 가능) → 수사 시도.</li>
+              <li><strong>일반 차례:</strong> 아무 덱에서 <strong>1장 드로우</strong> → 수사 시도.</li>
+              <li><strong>1개 은신처 수사:</strong> <code>1~41</code> 숫자 1개 선언(위치 지목 불필요). 비공개 은신처 중 일치하면 <strong>해당 은신처 + 아래 모든 도약 카드 앞면 공개!</strong></li>
+              <li><strong>복수(2개+) 은신처 수사:</strong> 여러 숫자 동시 선언.
+                <br>• <strong>전부 일치:</strong> 해당 모든 은신처 + 아래 도약 카드 전부 공개!
+                <br>• <strong>1개라도 불일치:</strong> 일부 맞았더라도 <strong>아무것도 공개 안 함!</strong></li>
+              <li><strong>즉시 승리:</strong> 도망자가 탈출하기 전 테이블의 비공개 은신처 카드를 <strong>모두 공개</strong>하면 즉시 체포 및 승리!</li>
+            </ul>
+            <div class="alert-strip">
+              <strong>🚫 도약 카드 면역:</strong> 수사 시도는 <strong>은신처 카드에만</strong> 적용! 선언한 숫자가 은신처 아래 <strong>도약 카드</strong>라면 도망자는 공개하지 않으며 수사 실패로 처리합니다.
+            </div>
+          </div>
+        </div>
+
+        <!-- 마지막 추적 (Manhunt) -->
+        <div class="sec-box">
+          <div class="sec-head crimson">
+            <h2>🚨 마지막 추적 (Manhunt) — 최종 역전전</h2>
+            <span class="sec-tag">조건부 발동</span>
+          </div>
+          <div class="sec-body">
+            <p><strong>발동 조건 (2가지 모두 충족 시):</strong></p>
+            <ol>
+              <li>도망자가 <strong><code>42</code>번 은신처 카드</strong>를 내려놓았을 때</li>
+              <li>공개된 카드 중 <strong><code>29</code>보다 높은 카드(<code>30~41</code>)가 없을 때</strong></li>
+            </ol>
+            <p style="margin-top:4px;"><em>※ <code>30</code> 이상 카드가 1장이라도 이미 공개되어 있으면 마지막 추적 없이 <strong>도망자 즉시 승리!</strong></em></p>
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:76px;">진행</th><th>세부 처리 규칙 (카드 드로우 없음)</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-blue"><td><strong>연속 단일 수사</strong></td><td>수사관은 <strong>1개 은신처</strong> 수사 시도 → 성공 시 해당 은신처(+도약 카드) 공개 후 <strong>계속 추가 1개씩</strong> 수사!</td></tr>
+                <tr class="r-green"><td><strong>수사관 승리</strong></td><td>모든 비공개 은신처 공개 시 역전 승리! <em>(<code>42</code> 아래 도약 카드는 미공개여도 무관)</em></td></tr>
+                <tr class="r-red"><td><strong>도망자 승리</strong></td><td>마지막 추적 중 <strong>단 1회라도 실패</strong>하면 도망자 즉시 탈출 승리!</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 핵심 승리 조건 요약 & 자주 틀리는 포인트 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>⚡ 한눈에 보는 핵심 체크포인트</h2>
+            <span class="sec-tag">오플 방지</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>첫 차례 예외:</strong> 도망자는 드로우 없이 1~2장 배치, 수사관은 2장 드로우!</li>
+              <li><strong>패스(한국어판 1판):</strong> 기본 1장 드로우 후 은신처 미배치 (추가 드로우 없음; 영문 2판만 최저 번호 잔여 덱 1장 추가).</li>
+              <li><strong>덱 소진:</strong> 빈 덱 제외 남은 덱에서 드로우. 3개 다 비면 손패로 계속 진행.</li>
+              <li><strong>모바일 노트 앱:</strong> 구글플레이 / 앱스토어 <code>Fugitive Notepad</code> 지원.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: 변형 규칙 4종 · 필승 팁 · 인쇄용 수사관 추적표 ==================== -->
+  <div class="page-card page-divider">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🎲 도망자 (Fugitive) — 변형 규칙 · 전략 팁 · 추적표 (2/2)</h1>
+        <div class="aid-subtitle">이벤트 카드(17장) · 발동 카드(6장) 4종 변형 + 공식 전략 팁 + BGG FAQ + 인쇄용 0~42 추적표</div>
+      </div>
+      <div class="credits-tag">
+        <strong>변형 규칙 &amp; 테이블 유틸리티</strong><br>
+        규칙서 p.8~11 + BGG 공식 FAQ
+      </div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <!-- 변형 규칙 4종 -->
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>🎲 이벤트 변형 규칙 4종 (규칙서 p.10~11)</h2>
+            <span class="sec-tag">기본 세팅 후 적용</span>
+          </div>
+          <div class="sec-body">
+            <p style="font-size:9.8px; color:#475569;">아이콘 구분: <code>발자국</code>=도망자 유리 / <code>확대경</code>=수사관 유리 / <code>없음</code>=중립. 덱에 섞는 규칙(1·3·4)은 반드시 <strong>도망자 초기 9장 배분 후</strong> 섞습니다.</p>
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:74px;">변형 모드</th><th>세팅 및 진행 방법</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. 무작위 이벤트</strong><br>(예측 불허)</td>
+                  <td>이벤트 17장 셔플(발동 미사용) → 비공개로 <strong>각 덱에 2장씩</strong>(총 6장) 섞음. 뽑으면 <strong>즉시 처리 + 1장 추가 드로우</strong>.</td>
+                </tr>
+                <tr class="r-blue">
+                  <td><strong>2. 수사 이벤트</strong><br>(수사 변수)</td>
+                  <td>이벤트 17장 셔플해 별도 뒷면 덱(발동 미사용). 수사관이 <strong>은신처 1장+ 수사 성공</strong> 시 <strong>도망자가 즉시</strong> 1장 뽑아 공개·처리.</td>
+                </tr>
+                <tr class="r-amber">
+                  <td><strong>3. 지원 규칙</strong><br>(초보자 배려)</td>
+                  <td>아이콘 있는 카드만 역할별 분류 → 유리하게 해줄 한쪽 덱만 골라 <strong>3등분</strong>해 각 은신처 덱에 섞음. 뽑으면 <strong>즉시 처리 + 1장 추가 드로우</strong>.</td>
+                </tr>
+                <tr class="r-red">
+                  <td><strong>4. 따라잡기</strong><br>(역전 보정)</td>
+                  <td>이벤트를 <strong>도망자/수사관/중립 3더미</strong>로 분류해 뒷면 배치. <strong>발동 카드 6장</strong>을 각 은신처 덱에 <strong>2장씩</strong> 섞음. 발동 카드 드로우 시 비공개 은신처 수에 따라 선택 처리 + <strong>1장 추가 드로우</strong>:<br>
+                  • 비공개 <strong>1장</strong> → 도망자 더미 / <strong>2장</strong> → 중립 더미 / <strong>3장+</strong> → 수사관 더미</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 공식 FAQ 요약 -->
+        <div class="sec-box">
+          <div class="sec-head marshal">
+            <h2>⚠️ 공식 FAQ &amp; BGG Q&amp;A 핵심 판정</h2>
+            <span class="sec-tag">BGG ID 197443</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>도약 카드 수사 불가:</strong> 말한 숫자가 도약 카드여도 도망자는 침묵(실패 처리).</li>
+              <li><strong>복수 수사 All or Nothing:</strong> 3개 말해 2개 맞아도 1개 틀리면 0장 공개!</li>
+              <li><strong>위치 지목 불필요:</strong> 숫자만 선언하면 어느 위치든 일치 시 공개.</li>
+              <li><strong>마지막 추적 경계값:</strong> <code>30</code> 이상 공개 0장(= 최고 공개 <code>29</code> 이하)일 때 발동.</li>
+              <li><strong>42 아래 도약 카드:</strong> 마지막 추적 시 공개 대상 아님.</li>
+              <li><strong>1판 vs 2판 패스:</strong> 1판(한국어판)은 패스 시 추가 드로우 없음 / 영문 2판은 패스 시 최저 번호 잔여 덱 1장 추가 드로우(하우스 룰 적용 가능).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <!-- 전략 팁 -->
+        <div class="sec-box">
+          <div class="sec-head fugitive">
+            <h2>🏃 도망자 필승 전략 팁 (규칙서 p.8)</h2>
+            <span class="sec-tag">Fugitive</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li>매 차례 놓지 말고 필요 시 <strong>패스</strong>로 핵심 카드를 모으세요.</li>
+              <li><strong>첫 번째 은신처부터 도약 카드</strong>를 써서 초반 계산을 흔들 수 있습니다.</li>
+              <li>도약을 남발하면 손패가 고갈되어 후반 탈출이 막힙니다.</li>
+              <li>불필요한 도약 카드로 블러핑 가능하나 카드 소모량을 항상 계산하세요.</li>
+              <li><strong>높은 숫자 덱(2·3번)</strong>을 미리 뽑아 탈출로 확보 + 수사관 단서를 차단하세요.</li>
+              <li>수사관이 방금 빗나간 숫자를 새 은신처로 놓는 역심리도 유효합니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head blue-dark">
+            <h2>🔎 수사관 필승 전략 팁 (규칙서 p.9)</h2>
+            <span class="sec-tag">Marshal</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li>추적 노트에 보유 카드·공개 카드·후보를 간결하게 표시하세요.</li>
+              <li>같은 숫자 반복 수사는 손해! 확신 카드가 있으면 <strong>복수 수사</strong>로 묶어 한 번에 터뜨리세요.</li>
+              <li><strong>높은 숫자 덱</strong>을 선점해 도망자의 선택지와 도약 경로를 봉쇄하세요.</li>
+              <li><strong>도약 카드가 많이 깔린 높은 은신처</strong>를 먼저 맞히면 아래 카드가 대량 공개되어 범위가 급격히 좁혀집니다.</li>
+              <li>도망자가 들춰보는 카드 위치와 드로우하는 덱 번호를 유심히 관찰하세요.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 하단 풀폭: 인쇄용 0~42 수사관 추적표 -->
+    <div class="sec-box" style="margin-top:9px;">
+      <div class="sec-head green">
+        <h2>📝 인쇄용 수사관 0~42 추적표 (숫자 소거 &amp; 발자국 참조)</h2>
+        <span class="sec-tag">홀수=+1👣 / 짝수=+2👣 · 30+ 공개 시 마지막 추적 없음</span>
+      </div>
+      <div class="sec-body">
+        <div class="tracker-grid">
+          <div class="t-cell fixed">0<small>시작</small></div>
+          <div class="t-cell fixed">1<small>초기·+1</small></div>
+          <div class="t-cell fixed">2<small>초기·+2</small></div>
+          <div class="t-cell fixed">3<small>초기·+1</small></div>
+          <div class="t-cell d1">4<small>D1·+2</small></div>
+          <div class="t-cell d1">5<small>D1·+1</small></div>
+          <div class="t-cell d1">6<small>D1·+2</small></div>
+          <div class="t-cell d1">7<small>D1·+1</small></div>
+          <div class="t-cell d1">8<small>D1·+2</small></div>
+          <div class="t-cell d1">9<small>D1·+1</small></div>
+          <div class="t-cell d1">10<small>D1·+2</small></div>
+
+          <div class="t-cell d1">11<small>D1·+1</small></div>
+          <div class="t-cell d1">12<small>D1·+2</small></div>
+          <div class="t-cell d1">13<small>D1·+1</small></div>
+          <div class="t-cell d1">14<small>D1·+2</small></div>
+          <div class="t-cell d2">15<small>D2·+1</small></div>
+          <div class="t-cell d2">16<small>D2·+2</small></div>
+          <div class="t-cell d2">17<small>D2·+1</small></div>
+          <div class="t-cell d2">18<small>D2·+2</small></div>
+          <div class="t-cell d2">19<small>D2·+1</small></div>
+          <div class="t-cell d2">20<small>D2·+2</small></div>
+          <div class="t-cell d2">21<small>D2·+1</small></div>
+
+          <div class="t-cell d2">22<small>D2·+2</small></div>
+          <div class="t-cell d2">23<small>D2·+1</small></div>
+          <div class="t-cell d2">24<small>D2·+2</small></div>
+          <div class="t-cell d2">25<small>D2·+1</small></div>
+          <div class="t-cell d2">26<small>D2·+2</small></div>
+          <div class="t-cell d2">27<small>D2·+1</small></div>
+          <div class="t-cell d2">28<small>D2·+2</small></div>
+          <div class="t-cell d3">29<small>D3·+1</small></div>
+          <div class="t-cell d3">30<small>D3·+2★</small></div>
+          <div class="t-cell d3">31<small>D3·+1★</small></div>
+          <div class="t-cell d3">32<small>D3·+2★</small></div>
+
+          <div class="t-cell d3">33<small>D3·+1★</small></div>
+          <div class="t-cell d3">34<small>D3·+2★</small></div>
+          <div class="t-cell d3">35<small>D3·+1★</small></div>
+          <div class="t-cell d3">36<small>D3·+2★</small></div>
+          <div class="t-cell d3">37<small>D3·+1★</small></div>
+          <div class="t-cell d3">38<small>D3·+2★</small></div>
+          <div class="t-cell d3">39<small>D3·+1★</small></div>
+          <div class="t-cell d3">40<small>D3·+2★</small></div>
+          <div class="t-cell d3">41<small>D3·+1★</small></div>
+          <div class="t-cell goal">42<small>탈출</small></div>
+          <div class="t-cell fixed" style="font-size:8.5px; font-weight:700;">★=30+<small>추적면제</small></div>
+        </div>
+        <div class="tip-strip">
+          <strong>표기 범례:</strong> <code>초기</code>=도망자 시작 보유(1,2,3,42) · <code>D1</code>=1번 덱(4~14, 시작 시 도망자 3장 보유) · <code>D2</code>=2번 덱(15~28, 시작 시 도망자 2장 보유) · <code>D3</code>=3번 덱(29~41) · <strong>★(30~41):</strong> 이 중 1장이라도 공개되면 42 배치 시 마지막 추적 미발동!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!matches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function jump(n) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (n + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const t = (q || '').trim();
+        if (!t) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, t)); });
+        if (matches.length) jump(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); jump(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => jump(idx - 1));
+      nextBtn.addEventListener('click', () => jump(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

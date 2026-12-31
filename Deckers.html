@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>덱커스 (Deckers) – 통합 웹 매뉴얼 &amp; SMC·덱커·목표 FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #eef2f6;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(12, 31, 51, 0.1);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0c1f33;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #1e3a5f;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #16324f;
+      color: #fde047;
+      border-color: #0e7490;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #155e75;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #0e4a5c;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #0e7490;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-deckers {
+      background: #ecfeff;
+      color: #155e75;
+      border: 1px solid #67e8f9;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #0e7490;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(14, 116, 144, 0.18);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #155e75;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #ecfeff;
+      border-color: #0e7490;
+      color: #155e75;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f8fafc;
+      color: #0c1f33;
+      border-color: #0e7490;
+    }
+    .tab-btn.active {
+      background: #0c1f33;
+      color: #fde047;
+      border-color: #0c1f33;
+      box-shadow: 0 2px 8px rgba(12, 31, 51, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #0e7490;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(12, 31, 51, 0.07);
+      border: 1px solid #e2e8f0;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #0c1f33;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #0c1f33;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.cyan    { background: #ecfeff; color: #155e75; border-color: #67e8f9; }
+    .pill.amber   { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .pill.crimson { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+    .pill.green   { background: #f0fdf4; color: #166534; border-color: #86efac; }
+    .pill.purple  { background: #faf5ff; color: #6b21a8; border-color: #d8b4fe; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #ecfeff;
+      border-color: #0e7490;
+      color: #0c1f33;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0c1f33;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #0e7490;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.amber {
+      color: #78350f;
+      border-bottom-color: #d97706;
+    }
+    h2.section-header.crimson {
+      color: #7f1d1d;
+      border-bottom-color: #b91c1c;
+    }
+    h2.section-header.purple {
+      color: #581c87;
+      border-bottom-color: #7e22ce;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0c1f33;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #0c1f33 0%, #155e75 62%, #78350f 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 110px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fde047; }
+    .flow-node span { font-size: 11.2px; color: #f1f5f9; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #0c1f33;
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-blue td   { background: #f0f9ff !important; }
+    .row-green td  { background: #f0fdf4 !important; }
+    .row-yellow td { background: #fefce8 !important; }
+    .row-red td    { background: #fef2f2 !important; }
+    .row-purple td { background: #faf5ff !important; }
+    .row-dark td   { background: #f1f5f9 !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #ecfeff;
+      border: 1px solid #a5f3fc;
+      border-left: 4px solid #0e7490;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #0c1f33;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+    .win-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid #15803d;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #14532d;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-blue   { color: #075985; font-weight: 800; }
+    .c-green  { color: #166534; font-weight: 800; }
+    .c-yellow { color: #854d0e; font-weight: 800; }
+    .c-red    { color: #991b1b; font-weight: 800; }
+    .c-purple { color: #6b21a8; font-weight: 800; }
+    .c-dark   { color: #0f172a; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-blue   { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+    .bt-green  { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .bt-yellow { background: #fef3c7; color: #854d0e; border: 1px solid #fcd34d; }
+    .bt-red    { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-purple { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .bt-dark   { background: #1e293b; color: #ffffff; border: 1px solid #0f172a; }
+    .bt-gray   { background: #e2e8f0; color: #1e293b; border: 1px solid #94a3b8; }
+    .bt-bronze { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+    .bt-silver { background: #f1f5f9; color: #334155; border: 1px solid #94a3b8; }
+    .bt-gold   { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0c1f33;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 5px;
+    }
+
+    /* 덱커/SMC 카드 (어두운 헤더 고대비 명시적 색상) */
+    .faction-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .faction-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faction-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      color: #ffffff;
+    }
+    .faction-header.blue   { background: linear-gradient(135deg, #075985 0%, #0369a1 100%); }
+    .faction-header.green  { background: linear-gradient(135deg, #166534 0%, #15803d 100%); }
+    .faction-header.yellow { background: linear-gradient(135deg, #854d0e 0%, #a16207 100%); }
+    .faction-header.red    { background: linear-gradient(135deg, #991b1b 0%, #b91c1c 100%); }
+    .faction-header.purple { background: linear-gradient(135deg, #581c87 0%, #7e22ce 100%); }
+    .faction-header.smc    { background: linear-gradient(135deg, #0f172a 0%, #334155 100%); }
+    .faction-header .faction-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .faction-header .faction-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .faction-body {
+      padding: 10px 13px;
+      font-size: 12.6px;
+    }
+
+    /* 탭 상단 배너 (어두운 배경 고대비 명시적 색상) */
+    .exp-banner {
+      background: linear-gradient(135deg, #0c1f33 0%, #155e75 60%, #78350f 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner.faq {
+      background: linear-gradient(135deg, #0c1f33 0%, #7f1d1d 60%, #92400e 100%);
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f1f5f9;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #f8fafc;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #0c1f33;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #0c1f33;
+      color: #ffffff;
+      outline: 2px solid #0e7490;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #0e7490;
+      box-shadow: 0 0 0 2px rgba(14, 116, 144, 0.16);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #0c1f33;
+      color: #ffffff;
+      border: 1px solid #091624;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #155e75; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #ecfeff; border-color: #0e7490; color: #0c1f33; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0e7490;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #0c1f33; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #991b1b;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .faction-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .exp-banner, .faction-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .win-box, .badge-type, .pill,
+      .row-blue td, .row-green td, .row-yellow td, .row-red td, .row-purple td, .row-dark td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Deckers_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-deckers">💻 Deckers</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·SMC·덱커·목표 FAQ 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-roster">
+      <span>🤖 SMC · 덱커 도감</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 에라타 &amp; FAQ</span>
+      <span class="tab-count">12</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">💻 덱커스 <span style="font-weight:500; font-size:19px; color:#475569;">(Deckers)</span></h1>
+      <p class="game-hero-subtitle">초거대 연산장치(SMC) '마더'와 산하 AI들이 장악한 5개 서버 네트워크에 침투해, 15장 덱빌딩과 5색 프로그램·시스템 조합으로 스파크·가디언을 제어하고 최종 골드 목표를 달성하는 협력 사이버펑크 전략 게임</p>
+      <div class="meta-pills">
+        <span class="pill cyan">👥 1~4인 협력 (1~2인 입문 권장)</span>
+        <span class="pill">⏱ 60~90분</span>
+        <span class="pill amber">🎯 14세 이상 · 덱빌딩/네트워크 제어</span>
+        <span class="pill green">✍️ Richard Wilkins</span>
+        <span class="pill purple">📘 한국어 공식 규칙서 v1.0 (DiceTree / Deep Print)</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (클릭 시 해당 탭 자동 이동)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-setup" class="chip-link">1. 구성·개념·세팅</a>
+        <a href="#sec-cycle" class="chip-link">2. 사이클 4페이즈</a>
+        <a href="#sec-smc-data" class="chip-link">3. 스파크·가디언</a>
+        <a href="#sec-actions" class="chip-link">4. 표준 &amp; 5색 행동</a>
+        <a href="#sec-combat" class="chip-link">5. 감염 전투·SMC 공격</a>
+        <a href="#sec-variants" class="chip-link">6. 변형 규칙 3종</a>
+        <a href="#sec-smc-list" class="chip-link">7. SMC 7종 도감</a>
+        <a href="#sec-deckers" class="chip-link">8. 덱커 10종 능력</a>
+        <a href="#sec-faq" class="chip-link">9. 공식 FAQ·주의점</a>
+        <a href="#sec-objectives" class="chip-link">10. 목표 카드별 해설</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+
+      <div class="flow-bar">
+        <div class="flow-node"><strong>1. 첩보 페이즈</strong><span>SMC·목표 확인<br>준비 지시 · 선 덱커 결정</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>2. 커맨드 페이즈</strong><span>덱커당 3차례 (순서 자유)<br>시작→출현→행동→마무리→뽑기→보충</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>3. SMC 페이즈</strong><span>SMC 공격(자동전투→삭제)<br>→ 목표 확인 → 스파크 이동</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>4. 정리 페이즈</strong><span>새 목표 공개 · 구역 갱신(선택)<br>덱 셔플 · 5장 드로우</span></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="win-box" style="margin:0;">
+          <strong>🏆 승리 조건:</strong> <strong>최종 골드 사이클의 목표를 달성</strong>하면 즉시 승리합니다.<br>
+          <span style="font-size:12px;">※ SMC 특수 규칙에 별도 명시(예: 센티넬)가 없는 한 브론즈·실버 목표 달성은 필수가 아니며, 성공 시 유리한 보상을 얻습니다.</span>
+        </div>
+        <div class="warn-box" style="margin:0;">
+          <strong>💀 즉시 패배 조건:</strong> 게임 중 어느 때라도 공급처에 <strong>스파크</strong>나 <strong>가디언</strong>이 부족해 생성할 수 없다면 <strong>즉시 패배</strong>합니다!<br>
+          <span style="font-size:12px;">※ 최종 골드 목표 실패 시에도 패배. (유일 예외: 패킷 변형 초기 세팅 시 부족한 스파크는 패킷 없는 노드에서 이동)</span>
+        </div>
+      </div>
+
+      <!-- 1. 구성물 · 핵심 개념 · 게임 준비 -->
+      <h2 id="sec-setup" class="section-header">1. 구성물 · 핵심 개념 · 초기 세팅</h2>
+
+      <h3>📦 핵심 용어 · 데이터 수량 제한 · 노드 수용 한도</h3>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🗺️ 네트워크 &amp; 무작위 결정</h4>
+          <ul>
+            <li><strong>서버 &amp; 노드:</strong> 6칸(1~6번 노드) 타일 = 1 <strong>서버</strong>, 5개 서버 연결 = <strong>네트워크</strong>.</li>
+            <li><strong>홈 서버 &amp; 시작 노드:</strong> 이번 게임에 <strong>참여 중인</strong> 각 덱커 색상과 일치하는 서버가 <strong>홈 서버</strong>이며, 홈 서버의 <strong>6번 노드</strong>가 <strong>시작 노드</strong>입니다. (미참여 색 서버는 홈 서버 아님)</li>
+            <li><strong>폐쇄 / 개방 노드:</strong> 6면 모두 인접 노드로 둘러싸인 칸 = <strong>폐쇄 노드</strong>, 인접 노드 없는 면이 하나라도 있으면 = <strong>개방 노드</strong>.</li>
+            <li><strong>무작위 결정:</strong> <strong>무작위 서버</strong> = 서버 주사위(덱커 아이콘 나오면 <strong>활성 덱커 현재 서버</strong>) / <strong>무작위 노드</strong> = 검은색 숫자 주사위. 함께 굴려 무작위 서버&amp;노드 결정.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>💾 데이터 규칙 &amp; 노드 수용 한도</h4>
+          <ul>
+            <li><strong>덱커 측 데이터:</strong> 원형 <strong>프로그램</strong>(파랑/초록 양면 15, 노랑/빨강 양면 15, 보라 단면 7) / 사각형 <strong>시스템</strong>(파·초·노·빨 각 5, 배치 후 일반 이동 불가).</li>
+            <li><strong>SMC 측 데이터:</strong> 원형 <strong>스파크</strong>(검정/회색 양면 25) / 사각형 <strong>가디언</strong>(검정/회색 양면 5).</li>
+            <li><strong>진입 &amp; 삭제:</strong> 생성과 재배치 모두 해당 노드 <strong>진입</strong>으로 간주. 삭제된 토큰은 공급처로 반환.</li>
+            <li><strong>수량 제한:</strong> 양면 토큰은 한 색 생성 시 반대 색 공급량도 함께 감소! 프로그램/시스템 공급처 부족 시 생성 생략(해당 색 생성 행동 불가). <strong>스파크/가디언 부족 시 즉시 패배!</strong></li>
+            <li><strong>노드 수용 한도 (항상 적용):</strong>
+              <br>• 기본 색 프로그램(파·초·노·빨): <strong>색상당 최대 3개씩</strong>
+              <br>• 보라 프로그램: <strong>최대 1개</strong>
+              <br>• 시스템: 색상 무관 <strong>총 최대 1개</strong>
+              <br>※ 진입으로 한도 초과 시 <strong>진입한 데이터 즉시 삭제</strong>!</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>⚙️ 초기 세팅 5단계 (초플 권장 세팅 포함)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:130px;">세팅 단계</th><th>절차 및 주의사항</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 기본 세팅</strong></td>
+            <td>토큰 보관함 2개(공급처)와 주사위 3개 배치 → 무작위 1명에게 <strong>활성 덱커 토큰</strong> 지급 → <strong>SMC 카드 1장</strong> 선택(초플 추천: <code>알파-모비</code> ★☆☆☆) → '사이클 진행 순서' 참조 카드 옆에 배치.</td>
+          </tr>
+          <tr>
+            <td><strong>2. 목표 카드 더미</strong></td>
+            <td>마더 고스트 목표 4장은 상자 반환('SMC 업그레이드' 전용). 나머지를 <strong>브론즈 / 실버 / 골드</strong>로 분류 후 앞면('목표' 면) 위로 셔플(뒷면 성공/실패 확인 금지). SMC 준비에 표시된 장수만큼 뽑아 <strong>맨 밑 골드 → 실버 → 맨 위 브론즈</strong> 순으로 쌓아 SMC 옆에 배치. <strong>아직 '준비' 지시는 따르지 마세요!</strong> <em>(초플 추천 3장: 404 Not Found / 신경망 매트릭스 / 핵맨)</em></td>
+          </tr>
+          <tr>
+            <td><strong>3. 네트워크 준비</strong></td>
+            <td>서버 세팅 카드 5장 셔플 → 활성 덱커부터 시계방향으로 1장씩 뽑아 일치하는 색 서버 타일을 <strong>단일 색상 면</strong>으로 배치(혼합 면은 '서버 파편화' 전용). 2번째 타일부터 기존 타일과 <strong>최소 2개 이상 노드가 맞닿게</strong> 배치(중간 빈 공간 허용), <strong>모든 타일의 숫자 방향이 일치</strong>해야 함. 완료 후 세팅 카드 반환.</td>
+          </tr>
+          <tr>
+            <td><strong>4. 개인 준비</strong></td>
+            <td>각자 덱커 카드 1장 선택(앞면 기본 / 뒷면 대체; <em>초플 추천: 보라 제외 기본 덱커 4인</em>). 덱커 말·고스트 토큰·해당 색 <strong>기본 커맨드 덱 15장</strong> 수령 후 셔플해 왼쪽 배치. 덱커 말을 <strong>시작 노드(홈 서버 #6)</strong>에 배치하고, 덱커 카드 우측 상단 <strong>주요 색상 프로그램 1개</strong>를 시작 노드에 생성. 행동 요약 카드 1장 수령.</td>
+          </tr>
+          <tr class="row-blue">
+            <td><strong>5. 최종 준비</strong><br><span class="badge-type bt-blue">누락 주의!</span></td>
+            <td>
+              • <strong>5a. SMC 준비 수행:</strong> SMC 카드 좌측 하단 준비 지시 실행(예: 알파-모비 = 보라 서버 모든 노드에 검정 스파크 1개 + 각 덱커 시작 노드마다 검정 스파크 1개 추가).<br>
+              • <strong>5b. 초기 파랑 프로그램 배치:</strong> <strong>덱커 말이 놓이지 않은 서버 타일 개수</strong>만큼 <strong>파랑 프로그램</strong>을 네트워크 어디든 자유 생성! (<code>1인=4개 · 2인=3개 · 3인=2개 · 4인=1개</code>)<br>
+              • <strong>5c. 업그레이드 구역:</strong> 상급 커맨드 카드 54장 셔플 → <strong>4장 공개</strong>.<br>
+              • <strong>5d. 시작 손패:</strong> 각 덱커 커맨드 덱에서 <strong>카드 5장</strong> 드로우.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 2. 사이클 진행 순서 -->
+      <h2 id="sec-cycle" class="section-header">2. 사이클 진행 순서 (4페이즈 · 6단계)</h2>
+      <p>게임은 SMC에 따라 보통 <strong>3~5 사이클</strong> 동안 진행되며, 각 사이클은 <strong>첩보 → 커맨드 → SMC → 정리</strong> 4개 페이즈로 구성됩니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:145px;">페이즈 / 단계</th><th>상세 절차 및 필수 규칙</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-dark">
+            <td><strong>1. 첩보 페이즈</strong></td>
+            <td>
+              ① <strong>SMC 특수 규칙</strong> 확인(항상 적용, 굵은 글씨 적용 시점 확인).<br>
+              ② 맨 위 <strong>목표 카드</strong> 확인: 보안 등급(브론즈/실버/골드), 목표(<code>X</code> = 덱커 수), <strong>준비</strong> 지시 즉시 실행, <strong>규칙</strong> 확인(이번 사이클 추가 적용).<br>
+              ※ 목표 카드 <strong>뒷면(성공/실패)</strong>은 SMC 페이즈 전까지 볼 수 없으나, <strong>더미 속 모든 카드의 앞면은 언제든 확인 가능</strong>!<br>
+              ③ <strong>활성 덱커 결정:</strong> 활성 덱커 토큰 보유자가 첫 차례를 직접 진행할지, 다른 덱커에게 넘길지 선택.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>2. 커맨드 페이즈</strong><br><span class="badge-type bt-blue">덱커당 3차례</span></td>
+            <td>
+              모든 덱커가 각자 <strong>3번의 차례</strong>를 수행합니다. 차례 순서는 자유이며 <strong>한 덱커가 연속 차례 진행도 가능</strong>합니다. 각 차례는 반드시 아래 <strong>a→f 6단계</strong> 순서대로 진행합니다.
+              <ol style="margin:6px 0 0 0; padding-left:18px;">
+                <li><strong>2a. 차례 시작 단계:</strong> SMC·목표·덱커 카드의 <strong>'차례 시작 시'</strong> 효과 모두 처리(복수 시 활성 덱커가 순서 결정).</li>
+                <li><strong>2b. 출현 단계:</strong> <span class="c-red">★ 게임 시작 후 가장 먼저 차례를 진행하는 덱커의 첫 번째 차례에만 건너뜀!</span> SMC 우측 상단 현재 보안 등급 육각형에 표시된 스파크를 <strong>한 번에 하나씩</strong> 생성: ① 서버 주사위(덱커 아이콘=활성 덱커 현재 서버) + 검은 숫자 주사위 굴림 → ② 스파크 생성 → ③ <strong>융합/폭발</strong> 즉시 확인 → ④ 반복.</li>
+                <li><strong>2c. 행동 단계:</strong> 손의 커맨드 카드로 원하는 만큼·원하는 순서로 커맨드 행동 또는 키워드 능력 수행.</li>
+                <li><strong>2d. 마무리 단계:</strong> 손에 카드 <strong>최대 1장</strong> 유지 가능(나머지 버림). <span class="c-red">단, 사이클의 3번째(마지막) 차례에는 남길 수 없음!</span> 그 후 <strong>'마무리 단계'</strong> 효과 모두 처리(복수 시 활성 덱커 순서 결정).</li>
+                <li><strong>2e. 카드 뽑기 단계:</strong> 커맨드 덱에서 <strong>5장</strong> 드로우(1장 남겼으면 6장). 덱이 비어 뽑을 수 없으면 3차례 완료이므로 손에 남은 카드 모두 버림.</li>
+                <li><strong>2f. 보충 단계:</strong> 업그레이드 구역이 4장이 될 때까지 보충(덱 소진 시 불가). 카드가 남은 덱커 중 1명에게 활성 덱커 토큰 전달(본인 연속 가능). 카드 남은 덱커가 없으면 커맨드 페이즈 종료(마지막 차례 덱커가 다음 사이클 시작까지 활성 덱커 유지).</li>
+              </ol>
+            </td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>3. SMC 페이즈</strong></td>
+            <td>
+              <ol style="margin:0; padding-left:18px;">
+                <li><strong>3a. SMC 공격 단계:</strong> ① <strong>자동 전투</strong>(빨강 프로그램과 스파크/가디언이 함께 있는 모든 노드에서 원하는 순으로, 커맨드 카드 없이 한쪽 전멸까지 반복; <strong>빨강 시스템만 있고 빨강 프로그램 없으면 미발생</strong>) → ② <strong>데이터 삭제</strong>(가디언은 같은 노드 <strong>모든 프로그램+시스템</strong> 삭제, 스파크는 같은 노드 <strong>모든 프로그램</strong> 삭제; 포식된 프로그램·덱커 말 제외).</li>
+                <li><strong>3b. 목표 확인 단계:</strong> 목표 달성 여부 확인 후 카드를 뒤집어 성공/실패 면이 위로 오게 놓고 지시 처리(복수 생성 시 순서 자유; 처리 후 카드 위 남은 데이터는 공급처 반환). 마지막 목표면 결과에 따라 <strong>게임 종료</strong>.</li>
+                <li><strong>3c. 스파크 이동 단계:</strong> 목표 카드 중앙 화살표를 <strong>왼쪽부터 하나씩</strong> 처리. 해당 색 서버에서 <strong>단 1개 노드</strong>의 모든 스파크만 이동!<br>
+                  • <strong>위 화살표(↑):</strong> 스파크 있는 노드 중 <strong>가장 낮은 번호 노드</strong> → 번호 <code>+1</code> 노드로 이동(<code>#6 → #1</code>).<br>
+                  • <strong>아래 화살표(↓):</strong> 스파크 있는 노드 중 <strong>가장 높은 번호 노드</strong> → 번호 <code>-1</code> 노드로 이동(<code>#1 → #6</code>).<br>
+                  • 반드시 <strong>한 번에 하나씩</strong> 재배치(2개 있는 노드 진입 시 즉시 융합). 진입 노드에 <strong>가디언이 있으면 건너뛰고 다음 노드로 이동(폭발 미발생!)</strong>.</li>
+              </ol>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>4. 정리 페이즈</strong></td>
+            <td>
+              ① 기존 목표 카드 버리고 새 목표 카드 공개(<strong>준비 항목은 아직 처리 금지!</strong>).<br>
+              ② <strong>업그레이드 구역 갱신 (선택):</strong> 원하면 4장 전부를 섞어 업그레이드 덱 맨 아래에 넣고 4장 새로 보충(일부만 교체 불가).<br>
+              ③ 각 덱커 버린 카드 더미를 뒷면으로 셔플해 커맨드 덱 준비 → ④ 각 덱커 <strong>5장</strong> 드로우 → 다음 사이클 첩보 페이즈 시작.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>🔑 커맨드 카드 사용법 &amp; 키워드 능력 3종 (행동 단계):</strong>
+        카드는 <strong>커맨드 활성화</strong> 또는 <strong>키워드 능력</strong> 중 하나로 사용합니다. 커맨드 행동은 최소 1장 이상 사용하며 여러 장 합산이 가능하지만, <strong>카드 1장의 커맨드를 여러 행동에 나누어 쓸 수 없고 남는 커맨드는 소멸</strong>합니다.
+        <ul style="margin:6px 0 0 0;">
+          <li><strong>실행 (행동 O):</strong> 하나의 행동으로 카드를 사용해 즉시 효과를 적용하고 버림 더미에 놓습니다.</li>
+          <li><strong>공개 (행동 X):</strong> 손에서 카드를 공개해 효과를 적용한 뒤 <strong>다시 손으로 가져옵니다</strong>. 가져온 카드는 커맨드 활성화에 재사용할 수 있으며, <strong>각 카드는 차례당 1회만 공개</strong> 가능합니다.</li>
+          <li><strong>개입 (행동 X):</strong> 카드에 명시된 특정 시점에 발동합니다. 다른 덱커의 차례 중에도 발동할 수 있는 카드가 있습니다.</li>
+        </ul>
+      </div>
+
+      <!-- 3. 스파크 & 가디언 -->
+      <h2 id="sec-smc-data" class="section-header crimson">3. 스파크 &amp; 가디언 (융합 · 폭발 · 포식 · 진입 차단)</h2>
+      <p>스파크(원형)와 가디언(사각형)은 모두 <strong>생성 억제</strong>(일반 업로드·설치 차단), <strong>저항 증가</strong>, <strong>SMC 공격</strong> 공통 능력을 가집니다. 스파크 생성·이동은 반드시 <strong>한 번에 하나씩</strong> 처리하며(복수 시 원하는 순서), 아래 특수 효과는 페이즈·단계와 무관하게 <strong>조건 충족 즉시 발동</strong>합니다.</p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>💥 융합 (스파크 3개 → 가디언 1개)</h4>
+          <p>한 노드에 <strong>3번째 스파크가 진입하는 즉시</strong> 발동:</p>
+          <ol style="margin:0; padding-left:18px;">
+            <li>해당 노드에 <strong>검정 가디언 1개</strong> 생성. 단, 3개 중 <strong>회색 스파크가 1개라도 있었다면 회색 가디언</strong> 생성!</li>
+            <li>새 가디언을 제외한 해당 노드의 <strong>모든 데이터(덱커+SMC 양쪽)</strong>를 삭제합니다.</li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>💣 폭발 (스파크 + 가디언 → 전 인접 노드 확산)</h4>
+          <p><strong>가디언이 있는 노드에 스파크가 진입하는 즉시</strong> 발동:</p>
+          <ol style="margin:0; padding-left:18px;">
+            <li>진입한 스파크 1개를 삭제합니다.</li>
+            <li>삭제된 스파크와 <strong>동일한 색상</strong>의 스파크를 <strong>모든 인접 노드</strong>에 원하는 순서대로 1개씩 생성합니다(가디언 색상 무관!).</li>
+          </ol>
+          <p style="margin:6px 0 0 0; font-size:12px;" class="c-red">※ 인접 노드에 또 가디언이 있으면 연쇄 폭발이 무한 반복되어 패배(엔젤 등으로 차단 불가 시)!</p>
+        </div>
+        <div class="mini-card">
+          <h4>👁️ 프로그램 포식 (회색 스파크 전용)</h4>
+          <ul>
+            <li>언제든 <strong>회색 스파크</strong>가 프로그램과 같은 노드에 있으면 즉시 <strong>프로그램 1개를 덮어 포식</strong>(복수 시 활성 덱커 선택).</li>
+            <li>포식된 프로그램은 <strong>게임에 존재하지 않는 것</strong>으로 간주(모든 효과 제외).</li>
+            <li>이미 포식한 회색 스파크는 추가 포식 불가, 삭제 시 포식된 프로그램도 동반 삭제.</li>
+            <li><strong>타이밍:</strong> 포식은 <strong>융합·폭발 처리가 완전히 끝난 뒤</strong>에 발생합니다!</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🚫 가디언 진입 &amp; 진입 차단 (회색 가디언 전용)</h4>
+          <ul>
+            <li><strong>가디언 진입 시:</strong> 가디언이 노드에 진입할 때마다 자신 제외 해당 노드의 <strong>모든 데이터 삭제</strong>(따라서 가디언 진입으로는 폭발 미발생).</li>
+            <li>별도 명시 없는 한 가디언은 <strong>재배치·밀기 불가</strong>(감염 행동이나 특수 효과로만 삭제).</li>
+            <li><strong>회색 가디언 진입 차단:</strong> 덱커 말은 자발적 이동·체류 불가(<strong>고스트 토큰만 진입 가능!</strong>). 어떤 이유로든 덱커 말이 회색 가디언과 같은 노드에 놓이면 즉시 주사위를 굴려 <strong>무작위 서버&amp;노드로 재배치</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4. 덱커 행동 -->
+      <h2 id="sec-actions" class="section-header">4. 덱커 행동 (표준 행동 &amp; 5색상별 능력)</h2>
+      <p>행동 단계에서 커맨드 카드를 사용해 수행하는 모든 표준·색상별 행동과 시스템 고유 능력입니다. 한 차례에 같은 행동을 여러 번 수행할 수 있습니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:118px;">색상 / 행동</th><th style="width:118px;">필요 비용</th><th>상세 절차 · 조건 · 시스템 강화 능력</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-dark">
+            <td><span class="badge-type bt-dark">표준</span><br><strong>업그레이드</strong></td>
+            <td>카드 우측 상단<br><strong>업그레이드 비용</strong></td>
+            <td>
+              ① 업그레이드 구역 카드 1장 지정 → ② 비용 지불 → ③ <strong>비용 지불에 사용한 카드 중 1장 희생</strong>(기본 카드=상자 반환, 상급 카드=업그레이드 구역으로 반환해 재구매 가능; 나머지 사용 카드는 버림 더미) → ④ 지정 카드를 <strong>즉시 손으로 가져옴</strong>(이번 차례 바로 사용 가능!).<br>
+              ※ 구역은 보충 단계까지 채우지 않음. 덱 총 매수는 언제나 <strong>15장</strong> 유지.
+            </td>
+          </tr>
+          <tr class="row-dark">
+            <td><span class="badge-type bt-dark">표준</span><br><strong>업로드</strong></td>
+            <td>동일 색 커맨드 <strong>3개</strong><br><em>(강화 시 1개)</em></td>
+            <td>
+              현재 노드에 해당 색 <strong>프로그램 1개 생성</strong>. (조건: 현재 노드에 SMC 데이터 없음 + 공급처 보유; 보라는 루퍼트만 가능).<br>
+              • <strong>강화된 업로드 (빨강/노랑 시스템 보유 노드):</strong> 시스템과 <strong>같은 색</strong> 프로그램 업로드 비용 <strong>3 → 1 커맨드</strong>, 한 번의 행동으로 <strong>복수 업로드</strong> 가능, <strong>SMC 데이터 생성 억제 무시</strong>!
+            </td>
+          </tr>
+          <tr class="row-dark">
+            <td><span class="badge-type bt-dark">표준</span><br><strong>설치</strong></td>
+            <td>동일 색 커맨드 <strong>1개</strong><br>+ 동색 프로그램 <strong>3개 삭제</strong></td>
+            <td>
+              현재 노드의 동일 색 프로그램 3개를 삭제하고 해당 색 <strong>시스템 1개 생성</strong>. (조건: 현재 노드에 SMC 데이터 없음 + 공급처 보유). 설치된 시스템은 일반 이동 불가.
+            </td>
+          </tr>
+          <tr class="row-blue">
+            <td><span class="badge-type bt-blue">파랑</span><br><strong>이동 &amp; 텔레포트</strong></td>
+            <td>파랑 커맨드 <strong>1개 이상</strong><br>(1개 = 1 이동력)</td>
+            <td>
+              • <strong>이동:</strong> 지불한 수만큼 이동력 획득(1이동력 = 인접 1칸). 이동 도중 타 행동 불가, 잔여 이동력 소멸.<br>
+              • <strong>프로그램 운반:</strong> 이동마다 한 가지 기본 색 프로그램 <strong>최대 3개</strong> 또는 보라 <strong>1개</strong> 운반(중간 픽업/드롭 자유; 다색 동시·스파크 운반 불가; <strong>운반 중에도 노드 수용 한도 적용→초과분 즉시 삭제</strong>!).<br>
+              • <strong>통로:</strong> 파랑 데이터(프로그램/시스템)가 연결된 노드 간 이동은 <strong>이동력 0</strong>(단, 이동 행동 시작을 위한 파랑 1커맨드 지불 필수; <strong>운반 중인 파랑 프로그램은 통로 미형성</strong>!).<br>
+              • <strong>파랑 시스템 능력 (텔레포트):</strong> 이동 행동 중 파랑 시스템 노드에서 <strong>이동력 1</strong>로 네트워크 어느 노드로든 즉시 이동(도착 노드에 파랑 데이터 있으면 <strong>이동력 0</strong>, 프로그램 운반 가능).
+            </td>
+          </tr>
+          <tr class="row-green">
+            <td><span class="badge-type bt-green">초록</span><br><strong>밀기 &amp; 고스트</strong></td>
+            <td>초록 커맨드 <strong>1개 이상</strong><br>(1개 = 1개 밀기)</td>
+            <td>
+              • <strong>밀기:</strong> 지불한 수만큼 현재 노드의 프로그램/스파크를 인접 노드로 밀기(매번 수용 한도·융합/폭발 확인).<br>
+              • <strong>원격 밀기:</strong> 초록 프로그램/시스템이 있는 <strong>어느 노드든</strong> 선택해 밀기 가능(현재 노드에 초록 없어도 됨, <strong>초록 프로그램 자체도 밀기 가능</strong>! 기본/원격 자유 조합).<br>
+              • <strong>초록 시스템 능력 (고스트 접속):</strong> 덱커 말이 초록 시스템 노드에 있으면 추가 비용·행동 없이 <strong>현재 서버의 다른 노드</strong>에 고스트를 배치해 모든 행동(업그레이드·실행 포함) 수행 후 삭제. 고스트 이동 시 고스트가 이동, 고스트 밀기 시 <strong>각 데이터 밀 때마다 고스트 재배치 가능</strong>!<br>
+              ※ 고스트 접속 중 '현재 노드/서버'=고스트 위치, 단 <strong>'덱커 말'</strong> 명시 효과는 실제 말에만 적용 → <strong>회색 가디언 노드 진입·감염 가능!</strong>
+            </td>
+          </tr>
+          <tr class="row-yellow">
+            <td><span class="badge-type bt-yellow">노랑</span><br><strong>개조 &amp; 증식</strong></td>
+            <td>노랑 커맨드 <strong>1개</strong><br>+ 원하는 색 커맨드 <strong>1개</strong></td>
+            <td>
+              • <strong>개조 조건:</strong> 현재 노드에 노랑 프로그램 &amp; 스파크 각 1개+, <strong>노랑 프로그램 &gt; 스파크</strong>(단, 현재 서버에 <strong>노랑 시스템</strong> 있으면 <strong>노랑 = 스파크</strong> 허용!), 생성할 프로그램 공급처 보유.<br>
+              • <strong>개조 절차:</strong> 현재 노드 노랑 프로그램 1 + 스파크 1 삭제 → 추가 지불한 커맨드 색 프로그램 1개 생성(수용 한도 확인!).<br>
+              • <strong>노랑 시스템 능력:</strong> ① 해당 서버 개조 조건 완화(<code>노랑 = 스파크</code>), ② 해당 노드 노랑 <strong>강화된 업로드</strong>.
+            </td>
+          </tr>
+          <tr class="row-red">
+            <td><span class="badge-type bt-red">빨강</span><br><strong>감염 (전투)</strong></td>
+            <td>빨강 커맨드 <strong>1개 이상</strong><br>(현재 노드 빨강 프로그램 필수)</td>
+            <td>
+              • 현재 노드에 <strong>빨강 프로그램</strong>이 있을 때 스파크·가디언 공격! 빨강/검정 주사위 굴림 + 아래 보정표 계산.<br>
+              • <strong>감염 &gt; 저항:</strong> 현재 노드의 <strong>모든 SMC 데이터(스파크+가디언)</strong> 삭제!<br>
+              • <strong>감염 ≤ 저항 (동점 패배):</strong> 현재 노드 <strong>빨강 프로그램 1개</strong> 삭제!<br>
+              • <strong>빨강 시스템 능력:</strong> ① 감염 보너스(현재 <code>+4</code>, 인접 <code>+1</code>), ② 해당 노드 빨강 <strong>강화된 업로드</strong>.
+            </td>
+          </tr>
+          <tr class="row-purple">
+            <td><span class="badge-type bt-purple">보라</span><br><strong>와일드 &amp; 보라 프로그램</strong></td>
+            <td>아무 커맨드 <strong>3개</strong><br>= 보라 커맨드 <strong>1개</strong></td>
+            <td>
+              • <strong>보라 커맨드:</strong> 원하는 어떤 색상 커맨드로도 사용 가능. 행동마다 아무 커맨드 3개→보라 1개 교환을 여러 번 가능.<br>
+              • <strong>보라 프로그램:</strong> 오직 <strong>루퍼트 스탄츠</strong>만 생성 가능(보라×3 업로드 / 노랑+보라 개조 / 무지개 프로그램 생성 효과). 타 덱커는 생성 불가하나 이미 배치된 보라 프로그램 활용 가능. <strong>노드 수용 한도 최대 1개</strong>. 보라 프로그램 노드에서 행동 시 해당 행동 동안 <strong>원하는 색상 프로그램</strong>으로 간주(수용 한도는 여전히 보라로 계산).
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 5. 감염 전투 보정표 & SMC 공격 -->
+      <h2 id="sec-combat" class="section-header crimson">5. 감염 전투 보정표 &amp; SMC 공격 단계 비교</h2>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:50%;">🎲 빨간색 주사위: 감염 수치 보정 (덱커)</th><th style="width:50%;">🎲 검은색 주사위: 저항 수치 보정 (SMC)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>지불한 <strong>빨강 커맨드</strong>마다 <strong><code>+1</code></strong> <em>(SMC 공격 자동 전투 시 사용 불가)</em></td><td>—</td></tr>
+          <tr><td>현재 노드의 <strong>빨강 프로그램</strong>마다 <strong><code>+1</code></strong></td><td>현재 노드의 <strong>스파크</strong>마다 <strong><code>+1</code></strong></td></tr>
+          <tr><td>현재 노드에 <strong>빨강 시스템</strong>이 있으면 <strong><code>+4</code></strong></td><td>현재 노드에 <strong>가디언</strong>이 있으면 <strong><code>+4</code></strong></td></tr>
+          <tr><td>인접한 노드의 <strong>빨강 시스템</strong>마다 <strong><code>+1</code></strong></td><td>인접한 노드의 <strong>가디언</strong>마다 <strong><code>+1</code></strong></td></tr>
+          <tr class="row-red">
+            <td><strong>승리 (감염 &gt; 저항):</strong> 현재 노드의 <strong>모든 스파크·가디언 삭제</strong></td>
+            <td><strong>패배·동점 (감염 ≤ 저항):</strong> 현재 노드 <strong>빨강 프로그램 1개 삭제</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="warn-box">
+        <strong>⚔️ SMC 공격 단계 자동 전투 주의:</strong> 빨강 프로그램과 스파크/가디언이 함께 있는 모든 노드에서 <strong>커맨드 카드 없이</strong> 한쪽이 완전히 사라질 때까지 위 전투를 반복합니다. <strong>빨강 프로그램 없이 빨강 시스템만 있는 노드에서는 전투가 일어나지 않으며</strong>, 전투가 끝난 뒤 가디언이 그 빨강 시스템을 그대로 삭제합니다!
+      </div>
+
+      <!-- 6. 변형 규칙 3종 -->
+      <h2 id="sec-variants" class="section-header amber">6. 변형 규칙 3종 (동시 적용 가능)</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🧩 1) 서버 파편화 (혼합 색상 면)</h4>
+          <ul>
+            <li>네트워크 준비 시 서버 타일을 <strong>뒷면(혼합 색상)</strong>으로 배치(세팅 카드 색은 타일 <strong>6번 노드 색</strong> 기준).</li>
+            <li><strong>핵심 구분:</strong> <strong>'서버 타일'</strong> = 물리적 타일 / <strong>'서버'</strong> = 네트워크 전체에 퍼진 해당 색 노드 6개!</li>
+            <li><strong>고스트 접속 변화:</strong> 물리적 타일이 아닌 <strong>현재 노드와 같은 색의 아무 노드</strong>에 고스트 생성 가능(예: 도쿄 블랙은 초록 시스템 위에서 어느 서버 타일이든 재배치 가능).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>⬆️ 2) SMC 업그레이드 (2.0 / 2.1 &amp; 마더 고스트)</h4>
+          <ul>
+            <li>SMC 카드 옆에 <strong>2.0 또는 2.1 업그레이드 카드</strong>를 나란히 두고 두 카드 규칙 + 추가 출현 규칙 동시 적용.</li>
+            <li><strong>마더 고스트 목표 카드 4장 중 1장</strong>을 무작위로 뽑아 목표 더미 <strong>가장 밑</strong>에 추가(추가 골드 사이클).</li>
+            <li>마더 고스트 목표에는 <strong>즉시 승리 조건</strong>이 있어, 충족 즉시 카드를 뒤집고 승리(남은 페이즈 미진행).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>📦 3) 패킷 변형 규칙 (패킷 토큰 10개 · 규칙 카드 7장):</strong>
+        <ul style="margin:6px 0 0 0;">
+          <li><strong>준비:</strong> 일반 준비 후 패킷 토큰 10장 뒷면 셔플 → 각 서버 <strong>2번·5번 노드</strong>에 1개씩 앞면 배치 → 패킷 놓인 노드 중 스파크/가디언 없는 노드마다 검정 스파크 1개 생성(<strong>공급처 부족 시 패킷 없는 노드에서 가져와 배치 — 패배 조건의 유일한 예외!</strong>) → 패킷 규칙 카드 7장 공개.</li>
+          <li><strong>획득 &amp; 처리:</strong> 덱커 말/고스트가 패킷 노드에서 <strong>행동을 마치면 반드시 획득</strong>해 현재 보안 등급 효과 적용. <strong>즉시</strong>(처리 후 버림; '경보'·'선수 교체'는 버리는 대신 재배치) / <strong>소비</strong>(덱커 카드 위 보관, 본인만 사용, 복수 보유 가능). 복수 패킷 노드면 모두 획득 후 즉시 효과 원하는 순서로 처리.</li>
+          <li><strong>재배치 &amp; 주의:</strong> 다음 사이클 <strong>첩보 페이즈 시작 시</strong> 버려진 패킷마다 주사위를 굴려 무작위 서버&amp;노드에 앞면 배치. <strong>패킷 토큰은 데이터가 아니므로 가디언 생성 시 삭제되지 않습니다!</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: SMC · 덱커 도감 ==================== -->
+    <div id="tab-roster" class="tab-content" style="display:none;">
+      <div class="exp-banner">
+        <h2 class="exp-title">🤖 SMC 7종 &amp; 덱커 10종 공식 도감</h2>
+        <p class="exp-sub">규칙서 부록(24~25쪽) 기반 7개 초거대 연산장치(SMC) 추가 설명 및 5색상 기본·대체 덱커 10인의 핵심 능력 해설</p>
+      </div>
+
+      <h2 id="sec-smc-list" class="section-header">7. SMC 7종 추가 설명 &amp; 운영 주의점</h2>
+      <div class="faction-grid">
+        <div class="faction-card">
+          <div class="faction-header smc">
+            <h4 class="faction-title">① 알파-모비 (Alpha-Mobi)</h4>
+            <span class="faction-badge">★☆☆☆ 입문용</span>
+          </div>
+          <div class="faction-body">
+            직관적인 첫 게임용 SMC. 첫 사이클 출현 단계 스파크가 없어 여유가 있지만, 특수 규칙으로 <strong>매 덱커 차례 시작 시 활성 덱커가 위치한 노드에 검정 스파크 1개</strong>가 생성되는 것을 절대 잊지 마세요!
+          </div>
+        </div>
+        <div class="faction-card">
+          <div class="faction-header smc">
+            <h4 class="faction-title">② 스파이더 (Spider)</h4>
+            <span class="faction-badge">광역 포위형</span>
+          </div>
+          <div class="faction-body">
+            출현 특수 규칙으로 스파크가 넓게 퍼집니다. 네트워크 외곽의 <strong>개방 노드</strong>는 인접 노드 수가 적어 스파이더 데이터에 포위당하기 쉽습니다. 덱커 측 데이터가 포위당하면 특수 규칙에 따라 <strong>마무리 단계</strong>에 삭제됩니다.
+          </div>
+        </div>
+        <div class="faction-card">
+          <div class="faction-header smc">
+            <h4 class="faction-title">③ 응집체 (Aggregate)</h4>
+            <span class="faction-badge">초록 특화 · 이동형</span>
+          </div>
+          <div class="faction-body">
+            <strong>게임 준비 중 생성하는 모든 프로그램</strong>(각 덱커 시작 노드 + 자유 배치 파랑)을 <strong>초록 프로그램</strong>으로 대체합니다! 출현 시 무작위 서버에서 초록 프로그램이 가장 적은 노드에 출현하므로 위치 제어 가능. 마무리 단계 이동 스파크 뭉침 주의. <strong>초록 프로그램은 SMC 공격 단계에 삭제되지 않습니다!</strong>
+          </div>
+        </div>
+        <div class="faction-card">
+          <div class="faction-header smc">
+            <h4 class="faction-title">④ 로직스 (Logix)</h4>
+            <span class="faction-badge">무주사위 · 회색 특화</span>
+          </div>
+          <div class="faction-body">
+            출현 단계에 <strong>주사위를 굴리지 않는</strong> 특수 규칙을 전략적으로 예측·활용하세요. 단, 로직스의 출현 단계에는 <strong>처음부터 회색 스파크만</strong> 출현하므로 포식 관리가 핵심입니다.
+          </div>
+        </div>
+        <div class="faction-card">
+          <div class="faction-header smc">
+            <h4 class="faction-title">⑤ 바이킹 (Viking)</h4>
+            <span class="faction-badge">홀수 노드 폭발형</span>
+          </div>
+          <div class="faction-body">
+            출현 단계에 엔젤 능력을 사용하면 재배치된 스파크에도 특수 규칙이 적용됩니다. 스파크가 뭉쳐 가디언 융합이 쉽지만, <strong>출현 단계 도중 발생하는 폭발은 홀수 번호 노드에만</strong> 스파크를 생성합니다(인접 홀수 노드가 적은 곳이 안전). <strong>출현 단계 외에는 일반 폭발 규칙</strong> 적용!
+          </div>
+        </div>
+        <div class="faction-card">
+          <div class="faction-header smc">
+            <h4 class="faction-title">⑥ 센티넬 (Sentinel)</h4>
+            <span class="faction-badge">전 목표 필수 · 최상급</span>
+          </div>
+          <div class="faction-body">
+            골드뿐 아니라 <strong>모든 목표를 반드시 성공</strong>해야 합니다(예외: 실버 '고침, 새로 고침'은 실패해도 패배 안 함). SMC 공격 단계는 자동 전투 대신 특수 규칙 처리(빨강 프로그램과 스파크 1:1 삭제 시 검정/회색 선택 가능 → 이후 가디언은 프로그램+시스템, 스파크는 프로그램 삭제). 테크노 트윈스가 활성 덱커면 처음 숫자 주사위 후 쌍둥이 1명을 골라 그 서버에 모든 스파크 생성.
+          </div>
+        </div>
+        <div class="faction-card" style="grid-column: 1 / -1;">
+          <div class="faction-header smc">
+            <h4 class="faction-title">⑦ 마더 (Mother)</h4>
+            <span class="faction-badge">★★★★ 궁극 난이도</span>
+          </div>
+          <div class="faction-body">
+            센티넬과 함께 궁극의 난이도를 자랑하는 최종 AI. 이미 수많은 스파크가 생성된 상태로 시작하며, <strong>매 차례마다 시작 노드에 검정 스파크가 1개씩 생성</strong>되기 때문에 시작 노드에서 멀리 떨어지기 어렵습니다.
+          </div>
+        </div>
+      </div>
+
+      <h2 id="sec-deckers" class="section-header purple">8. 덱커 10종 능력 총정리 (앞면 기본 5 · 뒷면 대체 5)</h2>
+      <p>각 색상의 기본 덱커와 대체 덱커는 동일한 15장 기본 커맨드 덱을 사용합니다. 대체 덱커는 기본 덱커보다 능력이 조금 더 복잡합니다.</p>
+
+      <div class="faction-grid">
+        <div class="faction-card">
+          <div class="faction-header blue">
+            <h4 class="faction-title">🔵 헤티 마그네틱</h4>
+            <span class="faction-badge">파랑 · 기본</span>
+          </div>
+          <div class="faction-body">
+            이동할 때 원래 운반 가능한 동일 색 프로그램 3개에 더해, <strong>추가로 원하는 색상의 프로그램이나 스파크 1개</strong>를 운반할 수 있습니다(예: 노랑 3 + 빨강 1 / 파랑 2 + 검정 스파크 1). 노드 수용 한도는 기존과 동일 적용.
+          </div>
+        </div>
+        <div class="faction-card">
+          <div class="faction-header blue">
+            <h4 class="faction-title">🔵 도쿄 블랙</h4>
+            <span class="faction-badge">파랑 · 대체</span>
+          </div>
+          <div class="faction-body">
+            능력은 <strong>별개의 행동</strong>이므로 이동 행동 중에 사용할 수 없습니다. 덱커 말이나 고스트가 위치한 <strong>서버 타일만 재배치</strong> 가능하며, 준비 시 규칙과 동일 적용: ① 최소 2개 이상 노드가 기존 타일과 맞닿음, ② 다른 서버와 숫자 방향 일치.
+          </div>
+        </div>
+
+        <div class="faction-card">
+          <div class="faction-header green">
+            <h4 class="faction-title">🟢 몬티 퀀텀</h4>
+            <span class="faction-badge">초록 · 기본</span>
+          </div>
+          <div class="faction-body">
+            고스트 활용에 특화되어 있으며, 초록 시스템뿐 아니라 <strong>초록 프로그램이 놓인 노드에서도 고스트 접속</strong>이 가능합니다! 다른 덱커들과 동일한 방식의 일반 고스트 접속도 가능합니다.
+          </div>
+        </div>
+        <div class="faction-card">
+          <div class="faction-header green">
+            <h4 class="faction-title">🟢 켈리 넥서스</h4>
+            <span class="faction-badge">초록 · 대체</span>
+          </div>
+          <div class="faction-body">
+            마무리 단계에 손에 카드를 1장이 아니라 <strong>최대 3장까지 남겨둘 수</strong> 있습니다(다음 차례 최대 8장 진행 가능). 단, 일반 규칙과 동일하게 <strong>각 사이클의 3번째(마지막) 차례에는 카드를 남길 수 없습니다</strong>.
+          </div>
+        </div>
+
+        <div class="faction-card">
+          <div class="faction-header yellow">
+            <h4 class="faction-title">🟡 틸다 스위트</h4>
+            <span class="faction-badge">노랑 · 기본</span>
+          </div>
+          <div class="faction-body">
+            <strong>노랑 프로그램 업로드에 커맨드가 덜 필요</strong>하므로 개조 행동과 노랑 시스템 설치가 훨씬 수월합니다. 단, 노랑 시스템이 있는 노드에서의 <strong>강화된 업로드</strong>는 일반 규칙이 그대로 적용됩니다.
+          </div>
+        </div>
+        <div class="faction-card">
+          <div class="faction-header yellow">
+            <h4 class="faction-title">🟡 테크노 트윈스</h4>
+            <span class="faction-badge">노랑 · 대체</span>
+          </div>
+          <div class="faction-body">
+            두 쌍둥이의 시작 노드는 같지만 <strong>별개의 덱커 말 2개</strong>로 취급합니다. 행동을 선언할 때마다 둘 중 한 명을 선택해 그 덱커 말을 기준으로 수행합니다.
+          </div>
+        </div>
+
+        <div class="faction-card">
+          <div class="faction-header red">
+            <h4 class="faction-title">🔴 오신 노로</h4>
+            <span class="faction-badge">빨강 · 기본</span>
+          </div>
+          <div class="faction-body">
+            오신의 <strong>감염 수치 보너스</strong>는 본인 노드의 <strong>모든 전투 절차</strong>에 적용됩니다. 자신의 차례뿐 아니라 <strong>다른 덱커의 차례</strong> 및 <strong>SMC 공격 단계의 자동 전투</strong>에도 적용됩니다!
+          </div>
+        </div>
+        <div class="faction-card">
+          <div class="faction-header red">
+            <h4 class="faction-title">🔴 엔젤 나이트레이트</h4>
+            <span class="faction-badge">빨강 · 대체</span>
+          </div>
+          <div class="faction-body">
+            본인의 덱커 말이 위치한 노드로 진입하는 스파크를 원하는 인접 노드로 <strong>'튕겨낼'</strong> 수 있습니다. 해당 스파크는 <strong>원래 노드에 아예 진입하지 않은 것으로 간주</strong>하므로 융합이나 폭발을 사전에 방지할 수 있습니다!
+          </div>
+        </div>
+
+        <div class="faction-card">
+          <div class="faction-header purple">
+            <h4 class="faction-title">🟣 레이코 모리</h4>
+            <span class="faction-badge">보라 · 기본</span>
+          </div>
+          <div class="faction-body">
+            게임 준비 4e 단계에서 프로그램을 생성할 때 <strong>주요 색상을 결정</strong>합니다(시작 노드에 생성, 이후 모든 '주요 색상' 효과 해당 색 처리; 원하면 해당 색 토큰으로 표시하되 여전히 공급처에 있는 것으로 간주). 레이코는 보라 덱커이지만 <strong>보라 프로그램은 생성할 수 없습니다!</strong>
+          </div>
+        </div>
+        <div class="faction-card">
+          <div class="faction-header purple">
+            <h4 class="faction-title">🟣 루퍼트 스탄츠</h4>
+            <span class="faction-badge">보라 · 대체</span>
+          </div>
+          <div class="faction-body">
+            <strong>유일하게 보라 프로그램을 생성할 수 있는 덱커</strong>입니다(보라×3 업로드 / 노랑+보라 개조 / 무지개 프로그램 생성 효과). 보라 덱커 선택 시 초반 스파크 생성 위치 때문에 난이도가 올라가지만 강력한 범용성을 제공합니다.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: 공식 에라타 & FAQ ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+      <div class="exp-banner faq">
+        <h2 class="exp-title">⚠️ 공식 규칙 FAQ &amp; 목표 카드별 공식 해설</h2>
+        <p class="exp-sub">Deep Print Games / DiceTree Games 한국어판 공식 규칙서(22, 26~27쪽) 공식 재정 및 BGG(ID: 443306) 확인 결과 반영 — 현재 v1.0 기준 치명적 공식 정오표(Errata)는 보고되지 않았습니다.</p>
+      </div>
+
+      <h2 id="sec-faq" class="section-header crimson">9. 공식 규칙 FAQ &amp; 가장 자주 실수하는 핵심 포인트 (12선)</h2>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">FAQ 1</span> 첫 게임·초반 세팅에서 파랑 프로그램 배치(5b)를 자주 누락합니다. 정확히 몇 개 배치하나요?</div>
+        <div class="faq-a"><strong>덱커 말이 놓이지 않은 서버 타일 개수</strong>만큼 파랑 프로그램을 네트워크 어디든 원하는 대로 생성합니다. 즉 <strong>1인=4개, 2인=3개, 3인=2개, 4인=1개</strong>입니다. (단, SMC가 <strong>응집체</strong>라면 모두 초록 프로그램으로 대체합니다.)</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">FAQ 2</span> 게임 시작 시 첫 번째 출현 단계는 언제 건너뛰나요?</div>
+        <div class="faq-a"><strong>게임을 시작하고 가장 먼저 차례를 진행하는 덱커의 첫 번째 차례에만</strong> 출현 단계(2b)를 건너뜁니다. 다른 덱커의 첫 차례나 2사이클 이후의 첫 차례에는 정상적으로 출현 단계를 진행합니다. (또한 '차례 시작 단계(2a)'는 첫 차례에도 건너뛰지 않으므로 알파-모비의 차례 시작 스파크는 생성됩니다!)</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">FAQ 3</span> 통로(파랑 데이터 연결)를 이동할 때 파랑 커맨드를 0개 지불해도 이동할 수 있나요?</div>
+        <div class="faq-a"><strong>불가능합니다.</strong> 통로 내 이동은 이동력을 0 소모하지만, <strong>이동 행동을 시작하기 위해 반드시 파랑 커맨드를 최소 1개 지불</strong>해야 합니다(규칙서 17~18쪽). 또한 <strong>운반 중인 파랑 프로그램은 통로를 형성하지 않습니다</strong>.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">FAQ 4</span> 한 장의 카드에서 활성화한 커맨드 중 남은 것을 다음 행동에 이어서 쓸 수 있나요?</div>
+        <div class="faq-a"><strong>불가능합니다.</strong> 여러 장의 카드로 하나의 행동을 수행할 수는 있지만, <strong>카드 한 장에서 활성화한 커맨드를 여러 행동에 나누어 사용할 수 없으며</strong> 행동 종료 후 남는 커맨드는 모두 소멸합니다(규칙서 12쪽).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-green">FAQ 5</span> 고스트로 회색 가디언이 있는 노드에 들어가 감염 행동 등을 할 수 있나요?</div>
+        <div class="faq-a"><strong>가능합니다!</strong> 회색 가디언의 진입 차단은 <strong>덱커 말</strong>에만 적용되며 고스트 토큰은 진입할 수 있습니다. 고스트 접속 중 '현재 노드/서버'는 고스트 위치를 뜻하지만, 명시적으로 '덱커 말'이라 적힌 효과는 실제 덱커 말에만 적용됩니다(규칙서 11, 19쪽).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-yellow">FAQ 6</span> SMC 데이터가 있는 노드에서도 업로드나 설치를 할 수 있는 예외가 있나요?</div>
+        <div class="faq-a">일반 업로드·설치는 SMC 데이터(스파크/가디언)가 있으면 불가합니다. 유일한 일반 예외는 <strong>빨강/노랑 시스템이 있는 노드에서의 '강화된 업로드'</strong>로, <strong>시스템과 동일한 색상의 프로그램</strong>에 한해 생성 억제를 무시하고 커맨드 1개당 1개씩(복수 가능) 업로드할 수 있습니다(규칙서 16쪽).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">FAQ 7</span> 보라 프로그램은 아무 덱커나 보라 커맨드 3개로 업로드할 수 있나요?</div>
+        <div class="faq-a"><strong>불가능합니다.</strong> 보라 프로그램은 오직 <strong>루퍼트 스탄츠</strong>만(업로드·개조·무지개 생성 효과로) 생성할 수 있습니다. 같은 보라 덱커인 레이코 모리도 생성할 수 없으며, 루퍼트가 없는 게임에서는 보라 프로그램을 아예 사용하지 않습니다(규칙서 22, 25쪽).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-dark">FAQ 8</span> 융합·폭발과 회색 스파크의 포식이 동시에 조건을 만족하면 어떤 순서로 처리하나요?</div>
+        <div class="faq-a"><strong>포식은 반드시 융합이나 폭발 처리가 완전히 끝난 뒤에 발생합니다</strong>(규칙서 10쪽). 또한 포식된 프로그램은 게임에 존재하지 않는 것으로 간주하므로 SMC 공격 단계에 삭제되지 않으며, 포식한 회색 스파크가 삭제될 때 함께 삭제됩니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-dark">FAQ 9</span> 스파크 이동 단계(3c)에 가디언이 있는 노드로 스파크가 이동하면 폭발하나요?</div>
+        <div class="faq-a"><strong>폭발하지 않습니다!</strong> 스파크 이동 단계에서는 진입할 노드에 가디언이 있으면 <strong>그 노드를 건너뛰고 다음 노드로 이동</strong>합니다(다음 노드도 가디언이면 계속 건너뜀). 단, 이미 스파크 2개가 있는 노드에 진입하면 즉시 가디언으로 융합합니다. 또한 서버의 모든 스파크가 아니라 <strong>가장 번호가 낮거나(↑) 높은(↓) 노드 단 1곳의 스파크만</strong> 이동합니다(규칙서 14~15쪽).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">FAQ 10</span> SMC 공격 단계에서 빨강 시스템만 있고 빨강 프로그램이 없으면 전투가 일어나나요?</div>
+        <div class="faq-a"><strong>전투가 일어나지 않습니다!</strong> 자동 전투는 <strong>빨강 프로그램</strong>과 스파크/가디언이 함께 있는 노드에서만 발생합니다. 따라서 빨강 프로그램 없이 빨강 시스템만 있는 노드에 가디언이 있다면 전투 없이 삭제 단계에서 빨강 시스템이 삭제됩니다(규칙서 14~15쪽).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-silver">FAQ 11</span> 목표 카드가 특정 노드에 "정확히 스파크 2개"를 요구할 때, 다른 데이터가 같이 있어도 되나요?</div>
+        <div class="faq-a"><strong>가능합니다!</strong> 목표 카드가 한 노드에 특정 데이터의 정확한 수량을 요구할 때는 <strong>명시된 데이터만 고려</strong>합니다. 예를 들어 빨강#1에 정확히 스파크 2개를 요구하면 검정/회색 조합 무관 스파크 2개만 맞으면 성공이며, 프로그램·시스템·가디언이 함께 있어도 무관합니다(규칙서 26쪽).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-gold">FAQ 12</span> 업그레이드 구역은 언제 보충하고, 언제 갱신할 수 있나요?</div>
+        <div class="faq-a">행동 단계에서 업그레이드 직후에는 즉시 채우지 않으며, <strong>차례 끝의 보충 단계(2f)</strong>에 4장이 되도록 채웁니다. 사이클이 끝나는 <strong>정리 페이즈</strong>에는 원한다면 4장 <strong>전부</strong>를 섞어 덱 맨 아래에 넣고 새로 4장을 뽑아 갱신할 수 있습니다(일부만 교체 불가). 덱커의 총 카드 수는 언제나 <strong>15장</strong>입니다(규칙서 13, 15, 16, 22쪽).</div>
+      </div>
+
+      <!-- 10. 목표 카드별 공식 추가 설명 -->
+      <h2 id="sec-objectives" class="section-header amber">10. 목표 카드별 공식 추가 설명 (규칙서 부록 26~27쪽)</h2>
+      <div class="info-box">
+        <strong>📌 목표 카드 공통 일반 규칙:</strong>
+        <strong>홈 서버</strong>는 이번 게임에 참여 중인 각 덱커의 색상 서버만 지칭합니다(미참여 덱커 서버 제외). 목표 카드의 <strong>앞면은 더미 속 카드라도 언제든 확인</strong>해 미래 사이클을 대비할 수 있으나, <strong>뒷면(성공/실패)</strong>은 SMC 페이즈 전까지 볼 수 없습니다.
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:95px;">등급</th><th style="width:140px;">목표 카드명</th><th>공식 규칙 추가 설명 및 판정 기준</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-dark"><td><span class="badge-type bt-bronze">브론즈</span></td><td><strong>404 NOT FOUND</strong></td><td>해당 규칙은 커맨드 페이즈 도중 6번 노드에 진입하는 <strong>모든 스파크</strong>에 적용(SMC 효과 생성 및 폭발 생성 스파크 포함). 예: 알파-모비 상대 시 6번 노드에서 차례 시작하면 4번 노드에 검정 스파크 생성.</td></tr>
+          <tr><td><span class="badge-type bt-bronze">브론즈</span></td><td><strong>깨진 유리창</strong></td><td>카드에 올릴 노랑 프로그램은 공급처에서 가져옴. 공급처에 없으면 네트워크 원하는 곳에서 가져옴.</td></tr>
+          <tr><td><span class="badge-type bt-bronze">브론즈</span></td><td><strong>메모리 정리</strong></td><td>목표를 쉽게 달성하기 위해 한 노드에 여러 덱커가 모여 있어도 됩니다.</td></tr>
+          <tr><td><span class="badge-type bt-bronze">브론즈</span></td><td><strong>시계 장치 역병</strong></td><td><em>(실패 시)</em> 조건에 해당하는 <strong>홈 서버</strong>에만 효과를 적용하세요.</td></tr>
+          <tr><td><span class="badge-type bt-bronze">브론즈</span></td><td><strong>이중 스위치</strong></td><td>정확히 2개의 스파크가 있어야 함(검정·회색 색상 조합 무관).</td></tr>
+          <tr><td><span class="badge-type bt-bronze">브론즈</span></td><td><strong>자유의 조건, 지식</strong></td><td>참여 덱커 색상별 요구량 충족 필요(예: 오신+몬티=카드 위 빨강 3 + 초록 3). 다 채우지 못해도 일부라도 올려두면 부정적 결과 완화.</td></tr>
+          <tr><td><span class="badge-type bt-bronze">브론즈</span></td><td><strong>접근 거부</strong></td><td>예: 3인 게임이면 보라 서버 1~3번 노드에 최소 파랑 프로그램 2개 또는 파랑 시스템 1개, 4번 노드에 최소 파랑 프로그램 1개 또는 파랑 시스템 1개 필요.</td></tr>
+          <tr><td><span class="badge-type bt-bronze">브론즈</span></td><td><strong>인증 코드</strong></td><td>루퍼트가 없다면 정확히 파랑·초록·노랑·빨강 프로그램이 1개씩 있어야 합니다.</td></tr>
+
+          <tr class="row-blue"><td><span class="badge-type bt-silver">실버</span></td><td><strong>값이 존재하지 않습니다.</strong></td><td>추가 규칙은 커맨드 페이즈 전체가 아닌 <strong>행동 단계에만</strong> 적용! 행동 단계 중 융합/폭발로 삭제되는 스파크도 카드 위에 올림. SMC 공격 단계에서 프로그램을 포식한 회색 스파크가 삭제되면 <strong>프로그램만 카드 위에</strong> 놓고 회색 스파크는 공급처 반환.</td></tr>
+          <tr><td><span class="badge-type bt-silver">실버</span></td><td><strong>고침, 새로 고침</strong></td><td>일치하는 색 프로그램이 놓인 노드 번호를 더해 <strong>정확히 목표 수치</strong> 달성(예: 빨강 #3, #5에 각 1개 + 노랑 #2에 2개 = 3+5+2=10). <strong>센티넬 상대 시에도 이 목표는 실패해도 게임 패배 안 함!</strong></td></tr>
+          <tr><td><span class="badge-type bt-silver">실버</span></td><td><strong>군집</strong></td><td>출현 단계 중 '현재 서버'나 '무작위 서버'는 모두 <strong>군집 서버</strong>로 대신합니다.</td></tr>
+          <tr><td><span class="badge-type bt-silver">실버</span></td><td><strong>데이터 과부하</strong></td><td>예: 2인 게임이면 두 서버의 1~3번 노드 통로를 형성하고, 그 통로끼리 다른 서버를 통해 연결해야 함.</td></tr>
+          <tr><td><span class="badge-type bt-silver">실버</span></td><td><strong>신경망 매트릭스</strong></td><td>초록 데이터의 종류(프로그램/시스템)가 모두 동일할 필요는 없습니다.</td></tr>
+          <tr><td><span class="badge-type bt-silver">실버</span></td><td><strong>신호 교란기</strong></td><td>예: 1인 게임에서 파랑#5에 파랑 2+, 초록#5에 초록 2+이면 성공. 파랑·초록이 아닌 아무 색 두 서버도 가능.</td></tr>
+          <tr><td><span class="badge-type bt-silver">실버</span></td><td><strong>야곱의 사다리</strong></td><td>각 홈 서버 2·3번 노드에 스파크 정확히 1개씩(색 무관) <strong>또는</strong> 가디언 1개씩(색 무관). 홈 서버끼리는 데이터 종류가 달라도 되지만, <strong>한 홈 서버 내 2·3번 노드는 동일 종류</strong>(스파크+스파크 또는 가디언+가디언)여야 함! 마무리 단계 특수 규칙은 <strong>#2→#1, #3→#2 ... #6→#5 순</strong>으로 한 노드씩 처리(노드 내 색 순서 자유).</td></tr>
+          <tr><td><span class="badge-type bt-silver">실버</span></td><td><strong>접근 차단</strong></td><td>스파크는 언제나 한 번에 하나씩 생성하며 처리합니다.</td></tr>
+          <tr><td><span class="badge-type bt-silver">실버</span></td><td><strong>주홍빛 꿈</strong></td><td>출현 단계 중 '현재 서버'나 '무작위 서버'는 모두 <strong>빨강 서버</strong>로 대신합니다.</td></tr>
+          <tr><td><span class="badge-type bt-silver">실버</span></td><td><strong>해커의 궁전</strong></td><td><em>(성공 시)</em> 궁전을 구성하는 '시스템 토큰'은 어떤 경우에도 시스템으로 간주하지 않음. 이미 스파크가 놓인 노드에 지었다면 궁전 능력 즉시 발동. 궁전 능력으로 스파크 삭제할 때마다 궁전에 빨강 시스템 토큰 추가.</td></tr>
+
+          <tr class="row-yellow"><td><span class="badge-type bt-gold">골드</span></td><td><strong>DNI 웹</strong></td><td>이동 행동이 아닌 효과로는 현재 서버를 떠날 수 있습니다.</td></tr>
+          <tr><td><span class="badge-type bt-gold">골드</span></td><td><strong>거울 세계</strong></td><td><strong>'모든 홈 서버 + 추가 1개 서버'</strong>의 프로그램·스파크 배치가 동일해야 함(같은 번호 노드끼리 정확히 같은 구성; 시스템·가디언 구성은 달라도 됨). 추가로 각 서버가 파·초·노·빨 프로그램을 각각 최소 1개씩 포함해야 함.</td></tr>
+          <tr><td><span class="badge-type bt-gold">골드</span></td><td><strong>데이터 범람</strong></td><td>이동 행동을 고스트로 수행해도 카드에 파랑 프로그램을 놓을 수 있습니다.</td></tr>
+          <tr><td><span class="badge-type bt-gold">골드</span></td><td><strong>메시지 대기열</strong></td><td>밀기 행동으로 대기열에 추가 시 인접 노드로 밀리기 전에 삭제됨(해당 노드 미진입 간주). 첫 스파크는 원하는 색, 이후에는 <strong>동일 색상 스파크</strong> 추가.</td></tr>
+          <tr><td><span class="badge-type bt-gold">골드</span></td><td><strong>모든 길은 로마로</strong></td><td>한 통로를 여러 덱커가 달성 조건에 공동 활용 가능(예: 빨강#6↔파랑#6 통로를 오신·헤티 모두 활용).</td></tr>
+          <tr><td><span class="badge-type bt-gold">골드</span></td><td><strong>분산 방어</strong></td><td>목표를 쉽게 달성하기 위해 여러 덱커가 모여 있어도 됩니다.</td></tr>
+          <tr><td><span class="badge-type bt-gold">골드</span></td><td><strong>블랙아웃</strong></td><td>이동 행동이 아닌 효과로는 덱커 말이 1, 3, 5번 노드에 진입할 수 있습니다.</td></tr>
+          <tr><td><span class="badge-type bt-gold">골드</span></td><td><strong>시뮬레이션 잔상</strong></td><td><strong>마무리 단계마다</strong> SMC 공격 단계 절차를 모두 수행하며, SMC 페이즈에도 원래대로 SMC 공격 단계를 진행합니다.</td></tr>
+          <tr><td><span class="badge-type bt-gold">골드</span></td><td><strong>입자 스캐너</strong></td><td>활성 덱커 홈 서버 1~3번 노드 중 스파크 있는 노드마다 스파크를 <strong>각 1개씩</strong> 시작 노드로 재배치(세 노드 전부 있으면 3개 재배치).</td></tr>
+          <tr><td><span class="badge-type bt-gold">골드</span></td><td><strong>폭포</strong></td><td>현재 서버에서 가디언 없는 가장 낮은 번호 노드를 찾고 그보다 높은 노드들에서 스파크가 한 칸씩 내려감. 반드시 <strong>#2→#1, #3→#2 ... #6→#5 순</strong> 처리, 가디언 노드는 건너뛰며 노드 내 색 순서 자유.</td></tr>
+          <tr><td><span class="badge-type bt-gold">골드</span></td><td><strong>핵맨</strong></td><td>핵맨은 <strong>회색 가디언</strong>으로 간주 → 차례 시작마다 활성 덱커 노드로 '진입'해 모든 데이터 삭제 + 활성 덱커를 무작위 서버&amp;노드로 재배치! 핵맨 삭제 뒤에도 <strong>검정 가디언은 계속 회색 가디언으로 간주</strong>.</td></tr>
+          <tr><td><span class="badge-type bt-gold">골드</span></td><td><strong>허위 정보 삽입</strong></td><td>활성 덱커 노드에서 가장 먼 1번 노드가 여러 개면 원하는 노드 선택. 트로이 목마를 구성하는 데이터 토큰은 어떤 경우에도 데이터로 간주하지 않음(가디언 진입 시에도 미삭제).</td></tr>
+
+          <tr class="row-purple"><td><span class="badge-type bt-purple">골드 2.X</span></td><td><strong>마더 고스트 공통</strong></td><td>마더 고스트는 <strong>회색 가디언</strong> 능력을 가짐: ① 진입한 노드의 모든 데이터 삭제 + 덱커 말 무작위 서버&amp;노드 재배치, ② 모든 전투에서 해당 노드 <code>+4</code>, 인접 노드 <code>+1</code> 저항 보너스 제공.</td></tr>
+          <tr><td><span class="badge-type bt-purple">골드 2.X</span></td><td><strong>셸쇼크</strong></td><td>셸쇼크 행동을 하려면 <strong>한 가지 색상의 프로그램</strong>(파·초·노·빨·보라 중 택1)으로 마더 고스트를 둘러싸야 합니다.</td></tr>
+          <tr><td><span class="badge-type bt-purple">골드 2.X</span></td><td><strong>쓰나미</strong></td><td>마더 고스트 위치 노드 + 인접 노드 모든 데이터 삭제 효과는 <strong>처음 목표 준비 시에만</strong> 적용. 이후 재배치 시에는 일반 회색 가디언 능력대로 처리.</td></tr>
+          <tr><td><span class="badge-type bt-purple">골드 2.X</span></td><td><strong>템페스트</strong></td><td>감염 행동 실패로 인해 마더 고스트 체력이 초기 수치를 초과할 수도 있습니다.</td></tr>
+          <tr><td><span class="badge-type bt-purple">골드 2.X</span></td><td><strong>티타늄</strong></td><td>마더 고스트와 같은 서버의 시스템이 제공하는 <code>+4</code> 보너스 감염 수치는 <strong>기본 보너스에 더해 추가</strong> 적용(예: 인접 빨강 시스템 = 기본 <code>+1</code> + 추가 <code>+4</code> = <code>+5</code>).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== TAB 4: 하우스 룰 & 메모 ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header" style="margin-top:0;">📝 나만의 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="font-size:12.5px; color:#475569; margin-bottom:14px;">
+        이 브라우저의 로컬 저장소(<code>deckers_user_notes</code>)에 안전하게 저장됩니다. SMC별 공략 조합, 덱커 시너지 메모, 하우스 룰 등을 기록하고 JSON으로 백업/복원하세요.
+      </p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 알파-모비 2인 추천 덱커 조합)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'deckers_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `deckers_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

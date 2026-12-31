@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>던저니어 (Dungeoneer) – 통합 웹 매뉴얼 &amp; 세트 결합·상급 옵션·FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f1f5f9;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #fde68a;
+      border-color: #b45309;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #2e1065;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #1e0a45;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #4c1d95;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-dungeoneer {
+      background: #f5f3ff;
+      color: #2e1065;
+      border: 1px solid #c4b5fd;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #6d28d9;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(109, 40, 217, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #4c1d95;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #f5f3ff;
+      border-color: #6d28d9;
+      color: #4c1d95;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f8fafc;
+      color: #2e1065;
+      border-color: #a78bfa;
+    }
+    .tab-btn.active {
+      background: #2e1065;
+      color: #fef08a;
+      border-color: #2e1065;
+      box-shadow: 0 2px 8px rgba(46, 16, 101, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #6d28d9;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #2e1065;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #2e1065;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.purple  { background: #f5f3ff; color: #3b0764; border-color: #c4b5fd; }
+    .pill.crimson { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+    .pill.gold    { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .pill.green   { background: #f0fdf4; color: #166534; border-color: #86efac; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #f5f3ff;
+      border-color: #6d28d9;
+      color: #2e1065;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #2e1065;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #6d28d9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.crimson {
+      color: #7f1d1d;
+      border-bottom-color: #b91c1c;
+    }
+    h2.section-header.gold {
+      color: #78350f;
+      border-bottom-color: #d97706;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #2e1065;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시적 색상) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: linear-gradient(135deg, #1e1b4b 0%, #3b0764 55%, #7f1d1d 100%);
+      color: #ffffff;
+      padding: 13px 14px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 96px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 12.8px; color: #fef08a; }
+    .flow-node span { font-size: 11px; color: #f1f5f9; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 15px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #f5f3ff;
+      color: #2e1065;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-green td  { background: #f0fdf4 !important; }
+    .row-amber td  { background: #fffbeb !important; }
+    .row-red td    { background: #fef2f2 !important; }
+    .row-purple td { background: #f5f3ff !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-left: 4px solid #6d28d9;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #2e1065;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-green  { color: #166534; font-weight: 800; }
+    .c-amber  { color: #92400e; font-weight: 800; }
+    .c-red    { color: #b91c1c; font-weight: 800; }
+    .c-purple { color: #5b21b6; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-green  { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .bt-amber  { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-red    { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-purple { background: #ede9fe; color: #4c1d95; border: 1px solid #c4b5fd; }
+    .bt-slate  { background: #e2e8f0; color: #0f172a; border: 1px solid #94a3b8; }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #2e1065;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 역할 카드 (어두운 헤더 고대비 명시) */
+    .role-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .role-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .role-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .role-header.glory { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
+    .role-header.peril { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
+    .role-header.dungeon { background: linear-gradient(135deg, #1e1b4b 0%, #3b0764 100%); }
+    .role-header.wilderness { background: linear-gradient(135deg, #14532d 0%, #15803d 100%); }
+    .role-header .role-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .role-header .role-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+    }
+    .role-body {
+      padding: 10px 13px;
+      font-size: 12.6px;
+    }
+
+    /* 탭 상단 배너 (어두운 배경 고대비 명시) */
+    .exp-banner {
+      background: linear-gradient(135deg, #1e1b4b 0%, #3b0764 55%, #7f1d1d 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner.faq-theme {
+      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 55%, #78350f 100%);
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f1f5f9;
+    }
+
+    /* 우선순위 체인 */
+    .priority-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+      margin: 10px 0 14px 0;
+      font-size: 12px;
+    }
+    .priority-step {
+      background: #ffffff;
+      border: 1px solid #c4b5fd;
+      color: #2e1065;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .priority-arrow {
+      color: #6d28d9;
+      font-weight: 900;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #f8fafc;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #2e1065;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #2e1065;
+      color: #ffffff;
+      outline: 2px solid #6d28d9;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #6d28d9;
+      box-shadow: 0 0 0 2px rgba(109, 40, 217, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #2e1065;
+      color: #ffffff;
+      border: 1px solid #1e0a45;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #4c1d95; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #f5f3ff; border-color: #6d28d9; color: #2e1065; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #2e1065;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #2e1065; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .role-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .exp-banner, .role-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .badge-type, .pill,
+      .row-green td, .row-amber td, .row-red td, .row-purple td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Dungeoneer_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-dungeoneer">⚔️ Dungeoneer</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·전투·퀘스트·옵션·FAQ 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-variants">
+      <span>🗺️ 세트 결합 &amp; 상급 옵션</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 에라타 &amp; FAQ</span>
+      <span class="tab-count">9</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">
+        <span>⚔️ 던저니어 (Dungeoneer)</span>
+      </h1>
+      <p class="game-hero-subtitle">
+        그림 판타지(Grim Fantasy) 던전과 야생을 직접 만들어 탐험하며 퀘스트를 완수하고, 동시에 던전로드가 되어 상대를 방해하는 카드 기반 던전 크롤 — 공식 규칙서 v2.2 &amp; Atlas Games 공식 FAQ·에라타 통합 참조표
+      </p>
+      <div class="meta-pills">
+        <span class="pill purple">👥 2~4인 (세트 결합 확장 가능)</span>
+        <span class="pill crimson">⏱️ 약 60분</span>
+        <span class="pill gold">🏆 승리: 3퀘스트 완수 또는 타 히어로 전원 격파</span>
+        <span class="pill green">🗺️ 던전 크롤 · 모듈러 맵 · 핸드 관리</span>
+        <span class="pill">✍️ Thomas Denmark (Atlas Games) · 규칙서 v2.2</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">빠른 목차 바로가기 (클릭 시 해당 탭 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a class="chip-link" href="#sec-overview">🎯 개요 &amp; 승리 조건</a>
+        <a class="chip-link" href="#sec-components">🃏 구성물 &amp; 카드 지속시간</a>
+        <a class="chip-link" href="#sec-setup">⚙️ 초기 세팅</a>
+        <a class="chip-link" href="#sec-turn">🔄 차례 5단계 흐름</a>
+        <a class="chip-link" href="#sec-combat">⚔️ 위협 &amp; 전투 8단계</a>
+        <a class="chip-link" href="#sec-map">🗺️ 지도 배치 · 출구 · 공간</a>
+        <a class="chip-link" href="#sec-quests">📜 퀘스트 8종 &amp; 특수 행동</a>
+        <a class="chip-link" href="#sec-glossary">📖 카드 효과 · 용어 · 우선순위</a>
+        <a class="chip-link" href="#sec-mixing">🧩 여러 세트 결합</a>
+        <a class="chip-link" href="#sec-options">🎲 상급 옵션 규칙 (8종)</a>
+        <a class="chip-link" href="#sec-faq">⚠️ 공식 에라타 &amp; FAQ (9)</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content" style="display: block;">
+
+      <!-- 섹션 1: 개요 & 승리 조건 -->
+      <h2 id="sec-overview" class="section-header">🎯 1. 게임 개요 및 승리 조건</h2>
+      <p>
+        <strong>던저니어(Dungeoneer)</strong>에서 각 플레이어는 자신의 차례에 <strong>던전로드</strong>가 되어 상대 히어로의 앞길을 막고, 동시에 <strong>히어로</strong>가 되어 왕국 곳곳을 누비며 퀘스트를 완수합니다. 수집용 카드 게임(CCG)이 아니며, 모든 세트는 단독 플레이는 물론 다른 세트와 자유롭게 섞어 확장할 수 있습니다.
+      </p>
+
+      <div class="role-grid">
+        <div class="role-card">
+          <div class="role-header glory">
+            <h3 class="role-title">🛡️ 히어로 &amp; 영광 (Glory)</h3>
+            <span class="role-badge">승리 조건 ①</span>
+          </div>
+          <div class="role-body">
+            <ul>
+              <li>새로운 공간 탐험·몬스터 피해 등으로 <strong>영광(Glory)</strong> 점수 획득.</li>
+              <li>자신의 영광 점수를 소모해 <strong>혜택(Boons)·보물(Treasures)</strong> 카드 플레이.</li>
+              <li>퀘스트를 완수할 때마다 <strong>1레벨 상승</strong>하며, <strong>가장 먼저 3개의 퀘스트를 완수</strong>하면 승리!</li>
+            </ul>
+          </div>
+        </div>
+        <div class="role-card">
+          <div class="role-header peril">
+            <h3 class="role-title">💀 던전로드 &amp; 위험도 (Peril)</h3>
+            <span class="role-badge">승리 조건 ②</span>
+          </div>
+          <div class="role-body">
+            <ul>
+              <li>상대 히어로가 공간을 탐험하거나 몬스터에게 피해를 입으면 <strong>위험도(Peril)</strong> 누적.</li>
+              <li><strong>상대의 위험도 점수</strong>를 소모해 <strong>재난(Banes)·조우(Encounters)</strong>로 상대 방해.</li>
+              <li>던전로드로서 <strong>다른 모든 히어로를 물리치면(생명점 0)</strong> 즉시 승리!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <strong>황금 규칙 (카드 우선 원칙):</strong> 카드에 쓰인 규칙은 이 규칙서의 기본 규칙보다 항상 우선합니다. 모든 규칙은 <em>“특별히 카드에 명시되지 않은 경우에만 해당된다”</em>고 해석합니다.
+      </div>
+
+      <!-- 섹션 2: 구성물 및 카드 지속 시간 -->
+      <h2 id="sec-components" class="section-header">🃏 2. 구성물 및 모험 카드 지속 시간</h2>
+      <p>
+        단일 덱 세트는 총 <strong>55장의 카드</strong>로 구성됩니다 *(더블 덱 세트는 각 카드 유형별 2배)*. 추가로 <strong>6면체 주사위(d6) 2개</strong>와 플레이어당 영광·위험도 표시용 <strong>토큰 각 4개</strong>(동전, 빨간·녹색 유리 보석, 또는 연필·종이)가 필요합니다.
+      </p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:155px;">카드 종류 (1덱 수량)</th>
+            <th>역할 및 표기 정보</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>잘라내기 카드</strong><br><span class="badge-type bt-slate">1장</span></td>
+            <td>점선대로 잘라 직선대로 접어 지도 위 <strong>히어로 위치 토큰</strong>으로 사용. 알파벳 철자 토큰(<code>A:A</code>, <code>B:B</code> 등)은 아이템이나 연결된 위치(하수구·포탈 등) 표시에 사용(지도에 1개, 관련 카드/연결 지점에 나머지 1개).</td>
+          </tr>
+          <tr>
+            <td><strong>점수표시 카드</strong><br><span class="badge-type bt-slate">3장</span></td>
+            <td>히어로의 <strong>영광(Glory)</strong>과 <strong>위험도(Peril)</strong> 점수 기록. 점수 상한 없음(여러 토큰으로 높은 점수 합산 표시, 예: 10+2=12). 양면 동일 인쇄.</td>
+          </tr>
+          <tr>
+            <td><strong>히어로 카드</strong><br><span class="badge-type bt-purple">3장</span></td>
+            <td>이름, 종족, 직업, <strong>최대 생명점</strong>, 영구 혜택·보물 <strong>소지품 제한</strong>, 특수 능력, 그리고 <strong>1~4레벨별 근접공격력·마법공격력·이동력</strong> 표시(높을수록 유리). 치유 효과는 카드에 표시된 최대 생명점까지 회복.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>퀘스트 카드</strong><br><span class="badge-type bt-amber">7장</span></td>
+            <td>명칭, 유형, 등급, 완수 위치, 완수 조건, 우측 하단 보상. 완수 시 <strong>1레벨 상승</strong>, 3개 선완수 시 승리.</td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>지도 카드</strong><br><span class="badge-type bt-green">11장</span></td>
+            <td><strong>검은 테두리 던전(통로와 방)</strong> 또는 <strong>흰 테두리 야생(길과 지역 — 사막·숲·산·평야·늪·마을[건물·도시]·물)</strong>. 명칭, 유형, 영광·위험도 점수, 입장 시 발동 효과 표기.</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>모험 카드</strong><br><span class="badge-type bt-red">30장</span></td>
+            <td><strong>영광 카드</strong>(혜택·보물)와 <strong>위험도 카드</strong>(재난·조우)로 구분. 비용(Value), 플레이 시점(Playtime), 지속 시간(Duration), 유형(Type), 분류(Kind), 능력치 배너, 명중 효과, 텍스트 표기.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>모험 카드 지속 시간 4유형</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:125px;">지속 시간</th>
+            <th>플레이 유지 및 폐기 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="c-purple">장착 (Attachment)</span></td>
+            <td>다른 유형의 카드에 장착하여 플레이. 장착 대상 없이 단독 플레이 불가. 장착된 대상 카드가 버려지거나 손으로 돌아오면 함께 버려짐. <strong>몬스터의 공격 비용에는 영향을 미치지 않음.</strong></td>
+          </tr>
+          <tr>
+            <td><span class="c-amber">즉석 (Instant)</span></td>
+            <td>플레이되면 <strong>즉시 버려지며</strong>, 그 효과는 플레이된 <strong>해당 턴 동안에만</strong> 일시적으로 적용.</td>
+          </tr>
+          <tr>
+            <td><span class="c-green">영구적 (Permanent)</span></td>
+            <td>강제로 버려지기 전까지 계속 플레이에 유지. 각 히어로 카드에 표시된 <strong>영구적 혜택 카드</strong> 및 <strong>영구적 보물 카드</strong> 소지 제한 적용 *(다른 종류의 카드에는 미적용)*.</td>
+          </tr>
+          <tr>
+            <td><span class="c-red">몬스터 (Monster)</span></td>
+            <td>특수 지속 시간. 공격 시 플레이어의 <strong>손</strong> 또는 <strong>부대(Pack)</strong>에 위치. 생명점이 <code>0</code>이 되어 물리쳐졌을 때 버림.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 섹션 3: 초기 세팅 -->
+      <h2 id="sec-setup" class="section-header">⚙️ 3. 초기 배치 (Setup)</h2>
+      <ol>
+        <li><strong>입구 및 초기 지도 4장 배치:</strong> 지도 카드에서 <strong>입구(Entrance)</strong> 상징 카드를 찾아 테이블 중앙에 앞면 배치합니다. 무작위로 <code>"grim"</code> 통로/도로(Passage/Road) 지도 카드 <strong>4장</strong>을 뽑아 입구의 네 면과 모두 연결되도록 놓습니다. 이후 남은 각 카드 덱을 잘 섞습니다.</li>
+        <li><strong>히어로 &amp; 인벤토리:</strong> 각 플레이어는 히어로 카드 <strong>1장</strong>을 받아 자기 앞에 앞면 배치합니다(이 구역을 <strong>인벤토리</strong>라 부름). 남은 히어로 카드는 치워두고 사용하지 않습니다.</li>
+        <li><strong>점수표시 카드 &amp; 시작 점수:</strong> 히어로 카드 옆에 점수표시 카드를 <strong>영광(Glory) 표시가 아래쪽</strong>에 오도록 놓습니다. 히어로 토큰을 입구 카드에 올려두고 <strong>영광 1점 + 위험도 1점</strong>을 받아 토큰으로 표시합니다.</li>
+        <li><strong>퀘스트 카드 배분:</strong>
+          <ul>
+            <li>각자 <strong>개인 퀘스트 2장</strong>을 받아 앞에 앞면 배치합니다(자기 차례에 본인만 수행 가능).</li>
+            <li>남은 퀘스트 덱에서 <strong>공동(전체) 퀘스트 1장</strong>을 테이블 중앙에 앞면 공개합니다.</li>
+          </ul>
+        </li>
+        <li><strong>시작 손패:</strong> 각자 모험 카드 <strong>5장</strong>을 비공개 손패로 받습니다. 남은 모험 덱과 버린 더미, 퀘스트 덱을 손 닿는 곳에 두고 선플레이어부터 시작합니다.</li>
+      </ol>
+
+      <div class="info-box">
+        <strong>플레이어 인벤토리 배치 표준 (좌 → 우):</strong> <code>[던전로드 구역: 재난(Banes) / 부대(Pack, 최대 3장)]</code> — <code>[중앙: 히어로 / 점수표시(위 Peril · 아래 Glory) / 개인 퀘스트 2장]</code> — <code>[히어로 구역: 보물(Treasures) / 혜택(Boons)]</code>
+      </div>
+
+      <!-- 섹션 4: 차례 5단계 흐름 -->
+      <h2 id="sec-turn" class="section-header">🔄 4. 자신의 차례 5단계 진행 순서</h2>
+      <p>차례가 끝나면 <strong>왼쪽 플레이어</strong>에게 차례가 넘어갑니다. 모든 플레이어가 한 차례씩 마치면 1라운드가 끝납니다.</p>
+
+      <div class="flow-bar">
+        <div class="flow-node"><strong>1. 초기화</strong><span>출구·함정·이동점 리셋</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>2. 던전로드</strong><span>상대 Peril로 재난·조우</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>3. 지도 만들기</strong><span>지도 1장 뽑아 배치</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>4. 히어로</strong><span>이동·탐험·카드·퀘스트</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>5. 버리기/받기</strong><span>1장 버림·5장 보충</span></div>
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:135px;">단계</th>
+            <th>세부 처리 사항</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 초기화 단계</strong></td>
+            <td>
+              • 출구와 함정이 초기화되고, 이전 차례의 일시적 카드 효과가 모두 소멸.<br>
+              • 유지비가 필요한 카드는 유지비를 지불하거나 손으로 다시 가져옴.<br>
+              • 이전 차례에 남아있던 이동 점수는 사라지고, 현재 <strong>히어로 이동력(Speed)과 같은 수치</strong>로 이동 점수 초기화.<br>
+              • 현재 위치한 공간을 제외한 모든 장소가 이번 턴에 <strong>“새로운” 공간</strong>으로 간주됨.
+            </td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>2. 던전로드 단계</strong></td>
+            <td>
+              • 플레이 시점이 <strong>던전로드</strong>인 위험도(Peril) 카드(재난·조우)를 플레이.<br>
+              • <strong>자신을 제외</strong>하고 충분한 위험도 점수가 있는 상대를 골라 <strong>그 상대의 위험도 점수</strong>를 소모.<br>
+              • 한 카드를 내기 위해 <strong>여러 상대의 위험도 합산 불가</strong>, <strong>자기 위험도 소모 절대 불가</strong>.<br>
+              • 상대에게 조우 카드를 낼 때는 상대가 대응 전략을 세울 수 있도록 <strong>한 번에(동시에)</strong> 선언해 플레이.<br>
+              • 몬스터는 <strong>한 턴에 1회만 공격</strong> 가능하며, 공격할 때마다 위험도 점수를 소모.
+            </td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>3. 지도 만들기 단계</strong></td>
+            <td>
+              • 지도 카드 <strong>1장</strong>을 뽑아 적법한 위치에 배치 *(배치 4원칙은 섹션 6 참조)*.<br>
+              • <em>밸런스 옵션:</em> 뽑은 지도가 자기 개인 퀘스트 위치면 왼쪽 플레이어가 대신 배치(전원 해당 시 본인 배치; 공동 퀘스트 제외, 호위는 시작 지점만 적용).
+            </td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>4. 히어로 단계</strong></td>
+            <td>
+              보유한 이동 점수와 영광 점수 내에서 다음 4가지 행동을 <strong>원하는 순서로 여러 번</strong> 수행:<br>
+              • <strong>이동:</strong> 이동 점수 1점 → 인접 연결 공간 이동(출구 위협·공간 효과·영광/위험도 획득).<br>
+              • <strong>탐험:</strong> 이동 점수 1점 → 지도 카드 1장을 뽑아 적법하게 배치.<br>
+              • <strong>영광 카드 플레이:</strong> 히어로 단계 시점의 혜택·보물 카드를 영광 점수 소모해 준비(Readied).<br>
+              • <strong>퀘스트 시도:</strong> 지정 위치에서 선언. <strong>턴 첫 시도 무료(0점)</strong>, 추가 시도마다 <strong>이동 1점</strong>. <strong>완수 시 즉시 히어로 단계 종료</strong> → 5단계로 이동!
+            </td>
+          </tr>
+          <tr class="row-purple">
+            <td><strong>5. 카드 버리기/받기 단계</strong></td>
+            <td>
+              • 손패 1장, 인벤토리의 장착된 <strong>보물 카드</strong> 1장, 또는 <strong>부대(Pack)</strong>의 조우 카드 1장 중 <strong>1장을 반드시 버림</strong> *(혜택 카드는 버릴 수 없음 / 손에 카드가 0장이면 버리지 않아도 됨)*.<br>
+              • <strong>무이동 정산:</strong> 이번 턴에 <strong>전혀 움직이지 않았다면</strong> 현재 머문 공간의 영광·위험도 점수를 지금 받음.<br>
+              • <strong>이동 점수 1점 보관:</strong> 이번 턴에 <strong>이동 점수를 하나도 쓰지 않았다면</strong> 1점을 보관 가능 → 히어로 카드 위에 영광 토큰 1개를 올려 표시(도전 등에 사용 후 토큰 제거).<br>
+              • 모험 카드 덱에서 <strong>손에 5장이 되도록</strong> 카드를 보충하고 턴 종료.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 섹션 5: 위협 & 전투 8단계 -->
+      <h2 id="sec-combat" class="section-header crimson">⚔️ 5. 위협(Threat) 및 전투 8단계 (A~H)</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>⚠️ 위협 (Threat) 판정 공식</h4>
+          <p>전투는 아니지만 전투와 동일한 방식으로 위기를 극복합니다.</p>
+          <p><code>1d6 + 해당 능력치(근접 / 마법 / 이동력) ≥ 위협 수치</code></p>
+          <ul>
+            <li><strong>성공 (이상):</strong> 위협 극복(피해 없음).</li>
+            <li><strong>실패 (미만):</strong> 카드에 적힌 실패 지시 이행.</li>
+            <li><em>예:</em> 이동력 위협 <code>5+</code>(실패 시 피해 1) → 주사위 <code>3</code> + 이동력 <code>2</code> = <code>5</code>(성공) / <code>4</code> 이하 실패.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🎯 전투 공격 기호 3종</h4>
+          <ul>
+            <li><strong><code>●</code> 표준 공격 표시:</strong> <strong>공격과 반격</strong> 모두 가능. 몬스터나 히어로는 반드시 <code>●</code> 표시된 형식으로만 공격을 시도할 수 있음.</li>
+            <li><strong><code>◆</code> 반격 표시:</strong> <strong>반격만 가능</strong>(먼저 공격 불가).</li>
+            <li><strong><code>✹</code> 명중 표시 (Starburst):</strong> 공격이 성공(명중)했을 때 발동하는 특수 효과 표시.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>전투 진행 순서 (A ~ H)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:110px;">단계</th>
+            <th>전투 처리 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>A. 공격</strong></td>
+            <td>공격자가 공격할 카드의 <code>●</code> 표준 공격 표시가 있는 전투 형식(<strong>근접·마법·이동력</strong>)을 선택. 공격자 효과(명중 효과 제외)가 즉시 활성화됨.</td>
+          </tr>
+          <tr>
+            <td><strong>B. 대응</strong></td>
+            <td>방어자가 <strong>대응(Response)</strong> 시점의 카드나 능력을 플레이. *(주사위 굴림 수정 카드는 반드시 주사위를 굴리기 전에 플레이)*</td>
+          </tr>
+          <tr>
+            <td><strong>C. 공격 굴림</strong></td>
+            <td>공격자가 <code>1d6 + 선택한 능력치 (+ 수정치)</code> 합산. *(여러 몬스터 동시 공격 시 각 몬스터마다 별도 굴림)*</td>
+          </tr>
+          <tr>
+            <td><strong>D. 반격 굴림</strong></td>
+            <td>방어자가 <code>1d6 + 공격자가 선택한 동일 능력치 (+ 수정치)</code> 합산. <strong>방어자는 공격 형식을 선택할 수 없음.</strong></td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>E. 결과 비교</strong></td>
+            <td>총점이 더 적은 쪽이 <strong>피해 1점</strong> 또는 카드 명중 효과를 받음. <strong>동점이면 아무 일도 발생하지 않음.</strong> 피해만큼 생명점 차감 → 생명점이 <code>0</code>이 되면 물리쳐져 버려짐.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>F. 도전</strong></td>
+            <td>공격받은 히어로는 이전 턴에 보관해 둔 <strong>이동 점수 1점</strong>을 소모해 공격자를 다시 공격 가능(A~E를 1회 진행 — <strong>이때는 히어로가 공격 형식 선택</strong>). 반복 도전 불가.</td>
+          </tr>
+          <tr>
+            <td><strong>G. 부대 (Pack)</strong></td>
+            <td>• <strong>무피해 몬스터:</strong> 손으로 되가져오거나 <strong>부대</strong>에 배치.<br>• <strong>피해 입은 몬스터:</strong> <strong>부대</strong>에 배치하거나 버림.<br>• 부대 상한은 <strong>최대 3마리</strong>(초과 시 버림).</td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>H. 보상</strong></td>
+            <td>• 몬스터가 히어로에게 피해를 입힐 때마다 → 공격한 플레이어가 <strong>아무 플레이어나 선택해 위험도(Peril) +1점</strong> 추가.<br>• 히어로가 몬스터에게 피해를 입힐 때마다 → 히어로가 <strong>자신의 영광(Glory) +1점</strong> 추가 *(몬스터의 남은 생명점을 초과하는 피해는 영광 미지급 — 예: 생명점 1 언데드에 2피해 → 영광 1점만 획득)*.<br>• <strong>퀘스트 카드 몬스터</strong>에는 일반 보상 단계 미적용(퀘스트 카드 고유 보상 적용).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 섹션 6: 지도 배치, 출구, 공간 효과 -->
+      <h2 id="sec-map" class="section-header">🗺️ 6. 지도 배치 · 출구 · 공간 효과 &amp; 장비 규칙</h2>
+
+      <h3>지도 카드 배치 4원칙</h3>
+      <ul>
+        <li><strong>길 연결 필수:</strong> 새로 놓는 지도 카드는 반드시 기존 지도 카드와 <strong>길이 연결</strong>되도록 놓아야 하며, 길이 끊어지거나 연결되지 않게 놓을 수 없습니다.</li>
+        <li><strong>평행 방향 고정:</strong> 모든 지도 카드는 <strong>입구(Entrance) 카드와 평행한 방향</strong>으로 놓아야 하며, <strong>직각(90도 회전) 배치는 금지</strong>됩니다.</li>
+        <li><strong>막힌 벽 금지:</strong> 길이 막힌 곳(벽)에는 지도 카드를 더 이상 연결할 수 없습니다.</li>
+        <li><strong>탐험 액션:</strong> 히어로 단계에서 이동 점수 1점을 소모할 때마다 지도 카드를 1장씩 펼쳐 놓을 수 있습니다.</li>
+      </ul>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🚪 출구 유형 (나가는 카드 기준!)</h4>
+          <p style="font-size:12px; color:#475569;"><strong>핵심:</strong> 히어로가 <strong>나가는 지도 카드의 출구 위협만 극복</strong>하고, 들어가는 지도 카드의 출구 위협은 무시합니다.</p>
+          <ul>
+            <li><strong>열린 출구:</strong> 위협 없이 통과.</li>
+            <li><strong>잠긴 출구 (L):</strong> 위협 극복 또는 <strong>추가 이동 점수 1점</strong> 지불해 통과. 실패했고 이동 점수가 없다면 출구는 열리지만 통과 불가(히어로 토큰을 입구에 걸쳐 표시, 아직 이전 공간 위치).</li>
+            <li><strong>함정 출구 (T):</strong> 위협 극복 또는 <strong>피해 1점</strong>을 입고 통과.</li>
+            <li><strong>벽:</strong> 통과 불가.</li>
+            <li><strong>하수구 (Sewer):</strong> 자기 턴 이동 1점으로 연결된 다른 하수구(<code>A:A</code>, <code>B:B</code>) 이동.</li>
+            <li><strong>포탈 (Portal):</strong> 자기 턴 이동 1점으로 연결된 다른 던전 입구(<code>A:A</code>, <code>B:B</code>)로 이동하거나 포탈 공간으로 복귀(도착 히어로가 출구 입구 선택해 토큰 표시).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>⚠️ 공간 입장 점수 &amp; 공간 효과</h4>
+          <ul>
+            <li><strong>첫 입장 점수:</strong> 이번 턴에 <strong>처음 들어온 공간</strong>에서는 표시된 <strong>영광(Glory) + 위험도(Peril)</strong>를 모두 받음. 자기 턴이 아닐 때 들어오면 미수령.</li>
+            <li><strong>턴 지속:</strong> 공간 효과가 발동해도 일반적으로 턴이 즉시 끝나지 않음.</li>
+            <li><strong>위험 (Hazard):</strong> 이 공간에서 플레이되는 조우 카드 중 모든 <strong>함정 카드</strong>가 보너스 획득.</li>
+            <li><strong>구덩이 (Pit):</strong> 입장 시 위협 실패하면 추락 → 히어로 토큰을 <strong>쓰러뜨림(Tipping)</strong>. 빠져나오려면 <strong>이동 점수 1점</strong> 지불(쓰러짐 벌칙).</li>
+            <li><strong>가시 함정 (Spike):</strong> 입장 시 위협 실패하면 <strong>피해 1점</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>영광 카드(혜택·보물) 장착 &amp; 준비(Readied) 규칙:</strong><br>
+        • 영구적 혜택·보물 카드는 히어로 카드에 적힌 소지 개수 제한을 따릅니다.<br>
+        • <strong>같은 유형의 보물 카드는 2개 이상 동시 장착 불가</strong> (예: 헬멧 2개 불가). 반면 <strong>혜택 카드</strong>에는 동일 유형 중복 제한이 없습니다.<br>
+        • 영광·위험도 점수를 지불해 플레이한 카드가 <strong>준비된(Readied)</strong> 상태이며, 손에 든 미준비 카드는 효과를 발휘하지 못합니다.
+      </div>
+
+      <!-- 섹션 7: 퀘스트 8종 & 특수 행동 -->
+      <h2 id="sec-quests" class="section-header gold">📜 7. 퀘스트 8유형 및 특수 행동</h2>
+      <ul>
+        <li><strong>퀘스트 선언 &amp; 비용:</strong> 지정 위치에 도착해도 자동 시작되지 않으며 직접 수행을 선언합니다. <strong>턴 첫 시도는 이동 점수 0점(무료)</strong>, 같은 턴 추가 시도마다 <strong>이동 점수 1점</strong> 소모.</li>
+        <li><strong>개인 vs 공동 퀘스트:</strong> 개인 퀘스트는 본인만 수행 가능. 공동 퀘스트는 누구나 시도 가능하나 <strong>제일 먼저 성공한 히어로만 보상 획득</strong> *(개인 퀘스트를 모두 마쳐 공동 퀘스트만 남아도 새 개인 퀘스트는 받지 않음)*.</li>
+        <li><strong>완수 처리:</strong> 우측 하단 보상 획득 + <strong>1레벨 상승</strong> + 퀘스트 카드 뒤집기 *(아티팩트는 180도 회전)* + <strong>즉시 히어로 단계 종료</strong> → 카드 버리기/받기 단계로 이동! 완료된 퀘스트는 게임에서 재사용되지 않으며, <strong>3개 완수 시 즉시 승리</strong>합니다.</li>
+      </ul>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:140px;">퀘스트 유형</th>
+            <th>완수 조건 및 특수 처리</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-amber">
+            <td><strong>아티팩트 (Artifact)</strong></td>
+            <td>완수 시 뒤집지 않고 <strong>180도 회전</strong>해 오른쪽 아래 보상을 영구 장착. 보물 카드가 아니므로 <strong>보물 소지 제한 및 중복 제한 미적용</strong>(아티팩트 헬멧 + 보물 헬멧 동시 착용 가능!).</td>
+          </tr>
+          <tr>
+            <td><strong>기회 (Chance)</strong></td>
+            <td>퀘스트 카드에 설명된 주사위를 굴려 연속된 수치(지정 조건)가 나오면 완료.</td>
+          </tr>
+          <tr>
+            <td><strong>효과 (Effect)</strong></td>
+            <td>플레이 중 히어로에게 지속 효과 부여. <strong>공동 퀘스트</strong>라면 모든 플레이어에게 영향.</td>
+          </tr>
+          <tr class="row-purple">
+            <td><strong>호위 (Escort)</strong></td>
+            <td>지정 지역 도착 시 퀘스트 카드에 토큰 배치 → 목표 지역 도착 시 토큰 제거로 완수 *(토큰 배치/제거는 이동 점수 0점)*. 호위 중 다른 히어로의 공격에 맞으면 <strong>토큰을 빼앗겨 상대의 개인 퀘스트가 됨</strong> *(빼앗긴 히어로는 재공격으로 탈환하거나 새 개인 퀘스트 드로우)*. 공동 호위 퀘스트 시작 시 개인 퀘스트화되고, 턴 종료 시 새 공동 퀘스트 1장 공개.</td>
+          </tr>
+          <tr>
+            <td><strong>희생 (Sacrifice)</strong></td>
+            <td>퀘스트 카드에 명시된 값/비용을 지불해 완수.</td>
+          </tr>
+          <tr>
+            <td><strong>탐색 (Search)</strong></td>
+            <td>특정 지점에서 바로 퀘스트를 수행하는 대신 <strong>탐색 판정</strong> 먼저 실행(보통 입구에서 떨어진 지도 칸 수마다 주사위 <code>+1</code>). 목표치 이상이면 발견 후 퀘스트 조건 수행. <strong>턴마다 새로 탐색해야 함.</strong></td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>제거 (Slay)</strong></td>
+            <td>퀘스트 카드의 몬스터를 무찌름. <strong>몬스터가 먼저 공격</strong>하며, 플레이어의 <strong>왼쪽 사람</strong>이 임시 던전로드 대행. 몬스터 공격 후 히어로가 공격(도전 참조).</td>
+          </tr>
+          <tr>
+            <td><strong>위협 (Threat)</strong></td>
+            <td>퀘스트 카드에 명시된 위협을 극복.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>특수 행동 (자기 턴 · 상대 턴 모두 가능)</h3>
+      <ul>
+        <li><strong>아무 때나(Anytime) 카드:</strong> 비용만 지불하면 언제든지 플레이 가능.</li>
+        <li><strong>준비된(Readied) 카드 활성화:</strong> 인벤토리에 놓인 카드 효과나 히어로 특수 능력 발동.</li>
+        <li><strong>도전 (Challenge):</strong> 이동 점수 <strong>1점</strong>을 지불해 <strong>한 턴에 1회</strong> 공격 시도(전투 A~H 절차 준용). 퀘스트 몬스터를 포함해 몬스터가 히어로를 공격한 직후 반격하거나, <strong>다른 히어로를 직접 공격</strong>할 때 사용. 다른 히어로 공격 성공 시 <strong>피해 1점</strong>을 주거나 <strong>호위(Escort) 퀘스트 토큰 탈취</strong> 중 선택 가능!</li>
+      </ul>
+
+      <!-- 섹션 8: 일반 카드 효과, 용어, 충돌 우선순위 -->
+      <h2 id="sec-glossary" class="section-header">📖 8. 일반 카드 효과 · 용어 정의 · 충돌 우선순위</h2>
+
+      <h3>자주 등장하는 카드 효과 8종</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:155px;">효과 키워드</th>
+            <th>정확한 규칙 처리</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>재난 (Banes)</strong></td><td>재난 효과를 자기 히어로에게 적용할 수는 있으나 <strong>자신의 위험도는 소모 불가</strong> *(상대의 위험도를 소모해 자기 히어로에게 사용하는 것은 가능)*.</td></tr>
+          <tr><td><strong>레벨 드레인 (Level Drain)</strong></td><td>1레벨 히어로에게는 효과 없음(히어로는 최소 1레벨 유지).</td></tr>
+          <tr><td><strong>몬스터 특수 효과</strong></td><td>변신 등 공격 단계에서 <strong>추가 위험도(Peril)</strong>를 소모해 발동하는 능력. 몬스터가 공격하는 시점마다 1회만 사용 가능.</td></tr>
+          <tr><td><strong>지도·퀘스트 몬스터</strong></td><td>지도나 퀘스트 카드에서 몬스터가 등장하면 <strong>왼쪽에 앉은 플레이어</strong>가 임시 던전로드 역할 대행.</td></tr>
+          <tr><td><strong>이동 (Shift)</strong></td><td>지도 카드를 옮기는 효과. 기본 지도 배치 규칙 준수(고립·꼬인 공간 불가, 야생은 야생과 / 던전은 던전과 연결 유지).</td></tr>
+          <tr><td><strong>이동력 (Speed) 증가</strong></td><td>카드 효과로 이동력이 증가해도 <strong>즉시 이동 점수를 얻지 않음</strong>(특별 명시 제외). 다음 <strong>초기화 단계</strong>에 증가된 이동력만큼 이동 점수 수령.</td></tr>
+          <tr class="row-green"><td><strong>저장 아이템 (Storage Item)</strong></td><td>플레이되는 순간부터 즉시 소지 제한 증가 → <strong>히어로 슬롯이 꽉 찬 상태에서도 장착 가능!</strong></td></tr>
+          <tr class="row-purple"><td><strong>워프 (Warp)</strong></td><td>히어로 토큰 순간이동. 자기 턴에 워프하면 새 공간의 영광·위험도 수령. <strong>히어로 상태 유지</strong>(쓰러진 상태 그대로 워프). 특별 명시 없으면 던전↔야생 간 이동 불가.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>핵심 용어 요약</h3>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📍 위치 · 카드 상태 용어</h4>
+          <ul>
+            <li><strong>인접한 공간 (Adjacent Space):</strong> 대각선 제외, 출구뿐 아니라 벽이라도 변이 맞닿은 공간.</li>
+            <li><strong>공간 (Space):</strong> 각 지도 카드 자체. 카드들 사이의 빈 틈은 공간이 아님.</li>
+            <li><strong>지나갈 수 있는 출구 (Exit):</strong> 벽이나 통과 불가 지형으로 막히지 않고 인접 연결된 지도 카드 출구.</li>
+            <li><strong>표시 토큰:</strong> 잘라내기 카드의 알파벳 토큰(<code>A:A</code>, <code>B:B</code>)으로 포탈·하수구·아이템 연결 표시.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>⚙️ 플레이 · 상태 용어</h4>
+          <ul>
+            <li><strong>인벤토리 / 준비된(Readied):</strong> 비용을 지불해 자기 앞에 플레이한 카드 구역. 손패는 미준비(효과 없음).</li>
+            <li><strong><code>#</code> 기호:</strong> 효과 발동을 위해 추가로 소모해야 하는 영광·위험도 등 가변 수치.</li>
+            <li><strong>쓰러짐 (Tipping):</strong> 히어로 토큰이 넘어진 행동 불가 상태. <strong>이동 점수 1점</strong>으로 일어나야 하며, <strong>일어나기 외에는 이동 점수 사용 불가</strong>(카드에 따라 일어날 때 위협 극복 필요).</li>
+            <li><strong>여러분 (You):</strong> 현재 카드를 플레이하는 플레이어.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>범용 규칙 &amp; 효과 충돌 우선순위</h3>
+      <ul>
+        <li><strong>규칙의 우선순위:</strong> 카드 문구 &gt; 규칙서.</li>
+        <li><strong>주사위 수정치 타이밍:</strong> 주사위 수정치 카드는 반드시 <strong>주사위를 굴리기 전에</strong> 플레이해야 효과 적용.</li>
+      </ul>
+      <div class="priority-chain">
+        <span class="priority-step">1. 혜택 (히어로 특수능력)</span><span class="priority-arrow">→</span>
+        <span class="priority-step">2. 보물</span><span class="priority-arrow">→</span>
+        <span class="priority-step">3. 재난</span><span class="priority-arrow">→</span>
+        <span class="priority-step">4. 출구</span><span class="priority-arrow">→</span>
+        <span class="priority-step">5. 이동 점수</span><span class="priority-arrow">→</span>
+        <span class="priority-step">6. 지도 입장</span><span class="priority-arrow">→</span>
+        <span class="priority-step">7. 지도 효과</span><span class="priority-arrow">→</span>
+        <span class="priority-step">8. 영광·위험도 수령</span><span class="priority-arrow">→</span>
+        <span class="priority-step">9. 조우</span><span class="priority-arrow">→</span>
+        <span class="priority-step">10. 공격 굴림</span><span class="priority-arrow">→</span>
+        <span class="priority-step">11. 방어 굴림</span><span class="priority-arrow">→</span>
+        <span class="priority-step">12. 퀘스트</span><span class="priority-arrow">→</span>
+        <span class="priority-step">13. 턴 종료·다음 턴</span>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: 세트 결합 & 상급 옵션 규칙 ==================== -->
+    <div id="tab-variants" class="tab-content" style="display: none;">
+      <div class="exp-banner">
+        <h2 class="exp-title">🗺️ 여러 세트 결합 &amp; 상급 옵션 규칙</h2>
+        <p class="exp-sub">던전(검은 테두리)과 야생(흰 테두리) 세트를 결합해 거대한 왕국을 구성하고, 전략성을 높이는 공식 상급 옵션 규칙 8종을 적용해 보세요.</p>
+      </div>
+
+      <h2 id="sec-mixing" class="section-header">🧩 1. 여러 세트 섞어서 플레이하기 (Mixing Sets)</h2>
+      <p>
+        <em>Tomb of the Lich Lord, Vault of the Fiends, Haunted Woods of Malthorin, Den of the Wererats, Dragons of the Forsaken Desert, Realm of the Ice Witch</em> 등 모든 던저니어 세트는 상호 결합이 가능합니다.
+      </p>
+
+      <div class="role-grid">
+        <div class="role-card">
+          <div class="role-header dungeon">
+            <h3 class="role-title">🃏 모험 카드 2덱 분리</h3>
+            <span class="role-badge">영광 덱 / 위험도 덱</span>
+          </div>
+          <div class="role-body">
+            <ul>
+              <li>다수의 세트를 섞어 모험 카드가 많아지면 <strong>영광 덱(혜택·보물)</strong>과 <strong>위험도 덱(재난·조우)</strong> 2개로 분리합니다.</li>
+              <li>카드를 뽑을 때마다 플레이어가 <strong>원하는 덱을 자유롭게 선택</strong>해 드로우합니다.</li>
+              <li>버릴 때도 영광 버림 더미와 위험도 버림 더미로 분리해 버립니다.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="role-card">
+          <div class="role-header wilderness">
+            <h3 class="role-title">🌲 야생 + 🏰 던전 지도 결합</h3>
+            <span class="role-badge">포탈(Portal) 연결</span>
+          </div>
+          <div class="role-body">
+            <ul>
+              <li><strong>지도 덱 2개 분리:</strong> 야생 공간에 있는 히어로는 <strong>야생 덱(흰 테두리)</strong>에서, 던전 공간에 있는 히어로는 <strong>던전 덱(검은 테두리)</strong>에서 지도 카드를 뽑습니다.</li>
+              <li><strong>영역 분리 구축:</strong> 야생은 야생끼리, 던전은 던전끼리 연결해 서로 떨어진 별도 지도로 건설합니다.</li>
+              <li><strong>포탈 연결:</strong> 야생과 던전은 오직 <strong>포탈(Portal) 지도 카드</strong>와 표시 토큰(<code>A:A</code>, <code>B:B</code>, <code>C:C</code>)을 통해서만 오갈 수 있습니다.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h2 id="sec-options" class="section-header gold">🎲 2. 공식 상급 옵션 규칙 (8종)</h2>
+      <p>던저니어의 어드벤처 감각을 유지하면서도 운 요소를 줄이고 전략적 경쟁을 강화하는 공식 선택 규칙들입니다. 원하는 규칙만 골라 조합할 수 있습니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:170px;">옵션 규칙명</th>
+            <th>적용 방법 및 효과</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-purple">
+            <td><strong>1. 개인 퀘스트 지도 위임 배치</strong></td>
+            <td>지도 만들기 단계에서 뽑은 지도가 <strong>자신의 개인 퀘스트 위치</strong>라면, 본인이 놓지 않고 <strong>왼쪽 플레이어</strong>가 대신 배치(왼쪽의 개인 퀘스트면 그 왼쪽으로 넘김; 전원 해당 시 본인 배치). 공동 퀘스트 미적용, 호위는 시작 위치만 적용.</td>
+          </tr>
+          <tr>
+            <td><strong>2. 히어로 직접 선택하기</strong></td>
+            <td>무작위 배분 대신 첫 번째 플레이어부터 시계 방향으로 원하는 히어로를 직접 선택.</td>
+          </tr>
+          <tr>
+            <td><strong>3. 개인 퀘스트 없애기</strong></td>
+            <td>모든 퀘스트를 <strong>공동 퀘스트</strong>로 전환하고 항상 <strong>2장</strong>을 동시에 공개. 호위(Escort) 퀘스트는 시작 시 개인 퀘스트로 간주해 토큰 배치.</td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>4. 지도 미리 만들기</strong></td>
+            <td>게임 시작 전 입구 카드만 둔 상태에서 지도 덱을 섞어 전원 시계 방향으로 1장씩 뽑아 <strong>지도 전체를 사전 완성</strong>. 도중 공동 퀘스트 해당 지도가 나오면 <strong>가장 마지막</strong>에 배치.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>5. 고정 이동 점수 (3+1점)</strong></td>
+            <td>초기화 단계에서 이동력 대신 <strong>고정 3 이동점 + 전용 4번째 이동점 1점</strong> 수령. 4번째 이동점은 <strong>쓰러진 히어로 일으키기 · 도전 · 카드 효과 활성화</strong>에만 사용 가능(일반 이동 불가). 턴 종료 시 이동 점수 보관 불가, 이동력 증가로 이동 점수 미증가.</td>
+          </tr>
+          <tr>
+            <td><strong>6. 가시 함정(Spikes) 회피</strong></td>
+            <td>가시 함정 공간 입장 시 주사위를 굴리기 전에 <strong>이동 점수 1점을 추가 지불</strong>하면 판정 없이 안전하게 회피 가능.</td>
+          </tr>
+          <tr>
+            <td><strong>7. 선택적 버리기 &amp; 2장 드로우</strong></td>
+            <td>버리기/받기 단계에서 카드를 버리지 않아도 됨(버릴 경우 최대 1장). 손패가 5장 미만이면 <strong>최대 2장만 드로우</strong>하되 손패 상한 5장은 초과 불가(4장 보유 시 1장만 드로우).</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>8. 히어로 환생</strong></td>
+            <td>죽은 히어로는 제외하고 새 히어로를 골라 <strong>1레벨</strong>로 시작하며, <strong>왼쪽 플레이어가 선택한 포탈(입구) 카드</strong>에서 부활. 기존 카드를 모두 버리고 모험 카드 5장을 새로 받되, <strong>기존 퀘스트 카드는 모두 보존</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== TAB 3: 공식 에라타 & FAQ ==================== -->
+    <div id="tab-faq" class="tab-content" style="display: none;">
+      <div class="exp-banner faq-theme">
+        <h2 class="exp-title">⚠️ 공식 에라타 &amp; FAQ (Atlas Games / BGG 검증)</h2>
+        <p class="exp-sub">출판사 Atlas Games 공식 Dungeoneer FAQ · Errata 및 규칙서 v2.2 / v2.3 공식 해석에서 검증된 9건의 핵심 재정입니다.</p>
+      </div>
+
+      <h2 id="sec-faq" class="section-header crimson">📋 공식 에라타 (2건) &amp; 공식 FAQ (7건)</h2>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-red">공식 에라타 #1</span>
+          <span>[Tomb of the Lich Lord] 그로그나르(Grognar the Bold) 히어로 카드 능력치·레벨 오표기</span>
+        </div>
+        <div class="faq-a">
+          <strong>정정 내용:</strong> 기본 능력치가 전설 레벨 기준으로 잘못 인쇄되었으나 성장폭은 정상입니다. 정확한 기본 능력치는 <strong>근접(Melee) 6, 마법(Magic) 2, 이동(Speed) 5</strong>이며, 카드에 인쇄된 레벨 구간도 <code>4–7</code>이 아니라 <strong><code>7–10</code>레벨</strong>이 맞습니다. <em>(출처: Atlas Games 공식 Dungeoneer Errata)</em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-red">공식 에라타 #2</span>
+          <span>[Tomb of the Lich Lord] 타닌 셰이드풋(Tanin Shadefoot) 히어로 카드 레벨 오표기</span>
+        </div>
+        <div class="faq-a">
+          <strong>정정 내용:</strong> 타닌의 능력치는 정확하게 인쇄되어 있으나, 레벨 구간 표기가 <code>4–7</code>로 오기되어 있습니다. 올바른 표기는 <strong><code>7–10</code>레벨</strong>입니다. <em>(출처: Atlas Games 공식 Dungeoneer Errata)</em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-purple">공식 FAQ #3</span>
+          <span>워프(Warp)나 순간이동으로 방에 들어가면 잠긴 출구(L)·함정 출구(T)를 겪어야 하나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>아니오.</strong> 출구를 통과해 이동한 것이 아니라 공간으로 직접 이동(워프·텔레포트)한 것이므로, <strong>잠긴 출구(L)나 함정 출구(T)의 위협을 처리하지 않습니다.</strong> <em>(출처: Atlas Games 공식 FAQ)</em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-purple">공식 FAQ #4</span>
+          <span>워프로 구덩이(Pit)나 가시 함정(Spike)이 있는 공간으로 이동되면 함정이 발동하나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>자기 턴이면 발동, 상대 턴이면 미발동합니다.</strong> 출구와 달리 구덩이와 가시 함정은 “자기 턴에 해당 공간에 입장할 때” 발동하는 공간 효과이므로, 자기 턴에 워프되어 들어갔다면 위협을 처리해야 합니다. 자기 턴이 아닐 때 워프된 경우에는 발동하지 않습니다. <em>(출처: Atlas Games 공식 FAQ)</em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-purple">공식 FAQ #5</span>
+          <span>부대(Pack)에 놓인 몬스터는 지도 위의 특정 공간을 점유하고 있는 건가요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>아니오.</strong> 기본 규칙에서 부대(Pack)는 지도 위 공간을 차지하지 않으며 몬스터가 보드에 머무르지 않습니다. 부대가 실제 지도 공간을 점유하는 것은 <strong>방랑 부대(Wandering Pack) 옵션 규칙</strong>(보드 위 전용 토큰 배치)을 적용할 때뿐입니다. <em>(출처: Atlas Games 공식 FAQ)</em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-purple">공식 FAQ #6</span>
+          <span>보물 슬롯이 가득 찼을 때 저장 아이템(Storage Item)을 장착할 수 있나요? 나중에 버려지면 어떻게 되나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>장착 가능합니다.</strong> 저장 아이템은 플레이되는 즉시 소지 제한을 늘려주므로 슬롯이 꽉 찬 상태에서도 장착할 수 있습니다. 반대로 나중에 저장 아이템이 버려져 슬롯 한도가 줄어들면, <strong>남은 기본 슬롯 수까지만 준비된 보물을 유지하고 초과분은 즉시 버려야 합니다.</strong> <em>(출처: Atlas Games 공식 FAQ)</em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-purple">공식 FAQ #7</span>
+          <span>회피(Dodge) 카드는 주사위를 굴리기 전에 미리 플레이해야 하나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>아니오, 공격 명중 여부를 확인한 뒤 플레이할 수 있습니다.</strong> 회피는 “아무 때나(Anytime)” 카드로 주사위 굴림 수치를 바꾸는 수정치 카드가 아니므로, 공격이 실제로 명중했는지 본 뒤에 사용해도 됩니다(주사위 수정치 사전 플레이 규칙과 충돌하지 않음). <em>(출처: Atlas Games 공식 FAQ)</em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-purple">공식 FAQ #8</span>
+          <span>방어자가 카드로 피해를 무효화하면 공격자의 명중(✹ Starburst) 특수 효과도 취소되나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>예, 발동하지 않습니다.</strong> 명중 기호(<code>✹</code>)는 공격이 성공적으로 명중했을 때 발동하며, 상대가 카드 효과로 피해(Wound)를 완전히 무시·무효화하면 공격이 성공하지 않은 것으로 간주되어 명중 특수 효과 역시 취소됩니다. <em>(출처: Atlas Games 공식 FAQ)</em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-amber">공식 FAQ #9</span>
+          <span>한 턴에 2개 이상의 퀘스트를 완수할 수 있나요? 그리고 규칙서 v2.2와 v2.3의 차이는 무엇인가요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>한 턴에 최대 1개의 퀘스트만 완수할 수 있습니다.</strong> 퀘스트를 완수하면 즉시 히어로 단계가 종료되고 카드 버리기/받기 단계로 넘어가기 때문입니다. 또한 Atlas Games의 <strong>규칙서 v2.3</strong>은 <strong>v2.2와 기본 규칙 변경 사항이 전혀 없으며</strong>, 영웅(1~3레벨)·에픽(4~6레벨)·레전더리(7~9레벨) 확장 세트 결합 안내만 보강된 버전입니다. <em>(출처: Atlas Games 공식 규칙서 v2.2 / v2.3)</em>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display: none;">
+      <h2 class="section-header">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="font-size:12.8px; color:#475569;">
+        조합한 던저니어 세트 구성, 선택한 상급 옵션 규칙, 자주 헷갈리는 카드 문구 등을 자유롭게 기록하세요. 브라우저 로컬 저장소(<code>dungeoneer_user_notes</code>)에 자동 저장되며 JSON으로 백업·복원할 수 있습니다.
+      </p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 야생+던전 혼합 세팅, 고정 이동점 적용)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">📤 JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">📥 JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'dungeoneer_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `dungeoneer_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

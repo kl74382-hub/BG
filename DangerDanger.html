@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>데인저 데인저 (Danger Danger) – 통합 웹 매뉴얼 &amp; 60초 숨김 타이머 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #18181b;
+      background-color: #f4f4f5;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #d4d4d8;
+      box-shadow: 0 4px 16px rgba(24, 24, 27, 0.08);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #18181b;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #3f3f46;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #27272a;
+      color: #fef08a;
+      border-color: #be185d;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #9d174d;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #831843;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #be185d;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-danger {
+      background: #fef08a;
+      color: #18181b;
+      border: 1px solid #ca8a04;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fafafa;
+      border: 1px solid #d4d4d8;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 360px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #be185d;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(190, 24, 93, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #52525b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #18181b;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #9d174d;
+      font-weight: 800;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #d4d4d8;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #27272a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #fdf2f8;
+      border-color: #be185d;
+      color: #9d174d;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #71717a;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border: 1px solid #d4d4d8;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #27272a;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #fdf2f8;
+      color: #9d174d;
+      border-color: #f472b6;
+    }
+    .tab-btn.active {
+      background: #18181b;
+      color: #fef08a;
+      border-color: #18181b;
+      box-shadow: 0 2px 8px rgba(24, 24, 27, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e4e4e7;
+      color: #27272a;
+    }
+    .tab-btn.active .tab-count {
+      background: #be185d;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e4e4e7;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 3px solid #18181b;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      position: relative;
+    }
+    .hazard-stripe {
+      height: 8px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #18181b,
+        #18181b 12px,
+        #facc15 12px,
+        #facc15 24px
+      );
+    }
+    .game-hero-title {
+      font-size: 26px;
+      font-weight: 900;
+      color: #18181b;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-en {
+      font-size: 17px;
+      font-weight: 800;
+      color: #9d174d;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #3f3f46;
+      margin: 0 0 12px 0;
+      line-height: 1.55;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #f4f4f5;
+      color: #27272a;
+      border: 1px solid #d4d4d8;
+    }
+    .pill.pink   { background: #fdf2f8; color: #831843; border-color: #f9a8d4; }
+    .pill.yellow { background: #fef9c3; color: #713f12; border-color: #eab308; }
+    .pill.dark   { background: #18181b; color: #fef08a; border-color: #18181b; }
+    .pill.green  { background: #f0fdf4; color: #166534; border-color: #86efac; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #fafafa;
+      border: 1px solid #e4e4e7;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #52525b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #d4d4d8;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #27272a;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #fdf2f8;
+      border-color: #be185d;
+      color: #9d174d;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 900;
+      color: #18181b;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2.5px solid #be185d;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.amber {
+      color: #713f12;
+      border-bottom-color: #ca8a04;
+    }
+    h2.section-header.danger {
+      color: #991b1b;
+      border-bottom-color: #dc2626;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #831843;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f4f4f5;
+      border: 1px solid #d4d4d8;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      color: #18181b;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #18181b 0%, #3f1d2e 55%, #9d174d 100%);
+      color: #ffffff;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 110px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #f4f4f5; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 강조 다크 배너 */
+    .danger-banner {
+      background: linear-gradient(135deg, #18181b 0%, #831843 60%, #9d174d 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 14px 0 18px 0;
+      border: 1px solid #18181b;
+    }
+    .danger-banner h3.banner-title {
+      margin: 0 0 6px 0;
+      font-size: 16.5px;
+      font-weight: 900;
+      color: #fef08a;
+    }
+    .danger-banner p.banner-desc {
+      margin: 0;
+      font-size: 13px;
+      color: #ffffff;
+      line-height: 1.55;
+    }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e4e4e7;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #18181b;
+      color: #fef08a;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #fafafa;
+    }
+    .row-pink td   { background: #fdf2f8 !important; }
+    .row-yellow td { background: #fefce8 !important; }
+    .row-red td    { background: #fef2f2 !important; }
+    .row-green td  { background: #f0fdf4 !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #fdf2f8;
+      border: 1px solid #fbcfe8;
+      border-left: 4px solid #be185d;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #831843;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fefce8;
+      border: 1px solid #fde047;
+      border-left: 4px solid #ca8a04;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #713f12;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-pink  { color: #9d174d; font-weight: 800; }
+    .c-amber { color: #854d0e; font-weight: 800; }
+    .c-red   { color: #b91c1c; font-weight: 800; }
+    .c-green { color: #166534; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-pink   { background: #fce7f3; color: #831843; border: 1px solid #f472b6; }
+    .bt-yellow { background: #fef08a; color: #18181b; border: 1px solid #ca8a04; }
+    .bt-red    { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-green  { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .bt-dark   { background: #18181b; color: #fef08a; border: 1px solid #18181b; }
+
+    /* 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .choice-card {
+      border: 1px solid #d4d4d8;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .choice-head {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .choice-head.wait    { background: linear-gradient(135deg, #27272a 0%, #52525b 100%); }
+    .choice-head.swap    { background: linear-gradient(135deg, #854d0e 0%, #a16207 100%); }
+    .choice-head.discard { background: linear-gradient(135deg, #991b1b 0%, #be123c 100%); }
+    .choice-head.pink    { background: linear-gradient(135deg, #831843 0%, #be185d 100%); }
+    .choice-head.dark    { background: linear-gradient(135deg, #18181b 0%, #3f3f46 100%); }
+    .choice-head h4.choice-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .choice-head .choice-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #fef08a;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .choice-body {
+      padding: 11px 13px;
+      font-size: 12.6px;
+      color: #27272a;
+    }
+
+    /* 숫자 순환 다이어그램 */
+    .cycle-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: #fafafa;
+      border: 1px solid #e4e4e7;
+      border-radius: 10px;
+      padding: 12px;
+      margin: 10px 0 14px 0;
+    }
+    .num-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 900;
+      background: #18181b;
+      color: #fef08a;
+      border: 2px solid #ca8a04;
+    }
+    .num-chip.loop {
+      background: #9d174d;
+      color: #ffffff;
+      border-color: #831843;
+    }
+    .cycle-arrow {
+      font-size: 13px;
+      font-weight: 900;
+      color: #71717a;
+    }
+
+    /* 체크리스트 항목 */
+    .check-item {
+      border: 1px solid #d4d4d8;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .check-q {
+      background: #fafafa;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #18181b;
+      border-bottom: 1px solid #e4e4e7;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .check-a {
+      padding: 10px 14px;
+      color: #27272a;
+      font-size: 13px;
+    }
+
+    /* 60초 숨김 타이머 & 점수판 탭 */
+    .timer-shell {
+      background: #18181b;
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+      border: 2px solid #3f3f46;
+    }
+    .timer-shell.alarm-active {
+      background: linear-gradient(135deg, #991b1b 0%, #be185d 100%);
+      border-color: #fef08a;
+      animation: pulseAlarm 0.55s infinite alternate;
+    }
+    @keyframes pulseAlarm {
+      from { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.5); }
+      to   { box-shadow: 0 0 28px 6px rgba(250, 204, 21, 0.85); }
+    }
+    .timer-shell h3.timer-heading {
+      margin: 0 0 6px 0;
+      font-size: 17px;
+      font-weight: 900;
+      color: #fef08a;
+    }
+    .timer-status-text {
+      font-size: 12.5px;
+      color: #e4e4e7;
+      margin-bottom: 14px;
+    }
+    .timer-display {
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #ffffff;
+      margin: 8px 0 14px 0;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .timer-controls {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .btn-timer-start {
+      background: #facc15;
+      color: #18181b;
+      border: 2px solid #eab308;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-timer-start:hover { background: #fde047; }
+    .btn-timer-stop {
+      background: #be185d;
+      color: #ffffff;
+      border: 2px solid #f472b6;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-timer-stop:hover { background: #9d174d; }
+    .btn-timer-reset {
+      background: #27272a;
+      color: #f4f4f5;
+      border: 1px solid #52525b;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-timer-reset:hover { background: #3f3f46; }
+    .timer-options {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: #e4e4e7;
+    }
+    .timer-options label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .scoreboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .team-score-card {
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      border: 2px solid #d4d4d8;
+    }
+    .team-score-card.yellow {
+      background: #fefce8;
+      border-color: #ca8a04;
+    }
+    .team-score-card.pink {
+      background: #fdf2f8;
+      border-color: #be185d;
+    }
+    .team-score-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 15px;
+      font-weight: 900;
+      color: #18181b;
+    }
+    .token-slots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 10px 0 12px 0;
+    }
+    .token-slot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px dashed #a1a1aa;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      background: #ffffff;
+      color: #a1a1aa;
+    }
+    .team-score-card.yellow .token-slot.filled {
+      background: #facc15;
+      border: 2px solid #854d0e;
+      color: #18181b;
+    }
+    .team-score-card.pink .token-slot.filled {
+      background: #be185d;
+      border: 2px solid #831843;
+      color: #ffffff;
+    }
+    .score-btn-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-score {
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid #d4d4d8;
+      background: #ffffff;
+      color: #18181b;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-score:hover { background: #18181b; color: #fef08a; }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #713f12;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #9d174d;
+      color: #ffffff;
+      outline: 2px solid #18181b;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #fafafa;
+      border: 1px solid #e4e4e7;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #18181b;
+      background: #ffffff;
+      border: 1px solid #d4d4d8;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #be185d;
+      box-shadow: 0 0 0 2px rgba(190, 24, 93, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #9d174d;
+      color: #ffffff;
+      border: 1px solid #831843;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #be185d; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #27272a;
+      border: 1px solid #d4d4d8;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #fdf2f8; border-color: #be185d; color: #9d174d; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #d4d4d8;
+      border-left: 4px solid #9d174d;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #18181b; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #52525b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #18181b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .grid-3, .scoreboard-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-timer, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      #tab-manual { display: block !important; }
+      .hazard-stripe, .flow-bar, .danger-banner, .choice-head, .rule-table th,
+      .info-box, .warn-box, .tip-box, .badge-type, .pill, .num-chip,
+      .row-pink td, .row-yellow td, .row-red td, .row-green td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="DangerDanger_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-danger">⚡ Danger Danger</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-timer">
+      <span>⏱️ 60초 숨김 타이머 &amp; 점수판</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+    <div class="game-hero">
+      <div class="hazard-stripe"></div>
+      <h1 class="game-hero-title">
+        <span>⚡ 데인저 데인저</span>
+        <span class="hero-en">Danger Danger</span>
+      </h1>
+      <p class="game-hero-subtitle">
+        숨겨진 60초 타이머가 울리기 전에 더 많은 가방을 덮어라! 타이머가 멈추는 순간까지 플레이하고 있으면 즉시 패배하는 실시간 팀전 스피드 카드 게임.
+      </p>
+      <div class="meta-pills">
+        <span class="pill dark">👥 2~8인 (2팀 대결)</span>
+        <span class="pill pink">⏱️ 약 10분 (라운드당 60초)</span>
+        <span class="pill yellow">🎂 7세 이상</span>
+        <span class="pill">⚡ 실시간 · 스피드 · 치킨게임</span>
+        <span class="pill">✍️ Ian Clayman</span>
+        <span class="pill green">📘 한국어 공식 규칙서 v1.0 (MTS Games)</span>
+      </div>
+    </div>
+
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">빠른 목차 바로가기</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-overview" class="chip-link">1. 개요 &amp; 구성품</a>
+        <a href="#sec-setup" class="chip-link">2. 게임 준비</a>
+        <a href="#sec-play" class="chip-link">3. 카드 플레이 &amp; 팀 릴레이</a>
+        <a href="#sec-stuck" class="chip-link">4. 막혔을 때 3선택</a>
+        <a href="#sec-special" class="chip-link">5. 특별 카드</a>
+        <a href="#sec-endround" class="chip-link">6. 라운드 종료 ("끝!")</a>
+        <a href="#sec-scoring" class="chip-link">7. 득점 &amp; 승리</a>
+        <a href="#sec-rules-check" class="chip-link">8. 실수 방지 체크</a>
+        <a href="#sec-timer" class="chip-link">⏱️ 60초 숨김 타이머</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+
+      <!-- 라운드 전체 흐름 요약 -->
+      <div class="flow-bar">
+        <div class="flow-node">
+          <strong>1. 타이머 숨기기</strong>
+          <span>60초 최대 음량 → 뒤집기</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>2. 동시 플레이</strong>
+          <span>±1 순환 · 2인+ 릴레이</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>3. 전원 "끝!" 선언</strong>
+          <span>손패 0장 · 양손 테이블</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>4. 가방 합산</strong>
+          <span>최상단 + 상대 폐기 카드</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>5. 토큰 3개 선취</strong>
+          <span>승리 팀 +1 토큰</span>
+        </div>
+      </div>
+
+      <!-- 1. 개요 및 구성품 -->
+      <h2 id="sec-overview" class="section-header">1. 게임 개요 &amp; 구성품</h2>
+      <p>
+        <strong>&lt;데인저 데인저&gt;</strong>는 <strong>2개 팀(노란색 팀 vs 분홍색 팀)</strong>이 차례 없이 동시에 카드를 내려놓는 실시간 카드 게임입니다. 매 라운드는 <strong>딱 60초</strong> 동안 진행되며, 라운드가 끝났을 때 상대 팀보다 <strong>더 많은 가방</strong>이 보이게 만드는 팀이 <strong>점수 토큰 1개</strong>를 획득합니다. <strong>점수 토큰 3개</strong>를 먼저 모은 팀이 게임에서 승리합니다!
+      </p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:26%;">구성품 / 준비물</th>
+            <th style="width:18%;">수량</th>
+            <th>세부 설명</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-pink">
+            <td><strong>분홍색 팀 카드 덱</strong></td>
+            <td>32장</td>
+            <td>모서리 숫자 <code>1~8</code>, 가방 1개(일반) / 5개 / 10개 카드 및 <code>새로운 스택</code> 카드 포함</td>
+          </tr>
+          <tr class="row-yellow">
+            <td><strong>노란색 팀 카드 덱</strong></td>
+            <td>32장</td>
+            <td>분홍색 덱과 동일 구성 (총 64장)</td>
+          </tr>
+          <tr>
+            <td><strong>점수 토큰</strong></td>
+            <td>5개</td>
+            <td>라운드 승리 시 1개 획득 (먼저 <strong>3개</strong>를 모으면 최종 승리)</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>스마트폰 / 60초 타이머</strong><br><span class="badge-type bt-red">별도 필수</span></td>
+            <td>1개</td>
+            <td>60초 후 시끄러운 소리(또는 진동)를 내며, 화면·눈금을 가릴 수 있는 도구 (불필요한 플라스틱 감축을 위해 상자 미포함 · 상단 <code>⏱️ 60초 숨김 타이머</code> 탭 바로 사용 가능)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tip-box">
+        <strong>🎬 공식 규칙 설명 영상:</strong> 한국어 규칙서 표지에 안내된 공식 영상 주소는 <code>dangerdangergame.com/how</code>입니다. 원작사 Exploding Kittens(© 2024) · 한국어판 총괄 엠티에스 게임즈(번역 박종환 / 편집 옐로우 스타, 코드 <code>LONS-202406-24</code>).
+      </div>
+
+      <!-- 2. 게임 준비 -->
+      <h2 id="sec-setup" class="section-header">2. 게임 준비 (6단계)</h2>
+      <ol>
+        <li><strong>2개 팀 나누기:</strong> 플레이어들을 2개 팀으로 나누어 상대 팀과 마주보고 테이블에 앉습니다. 각 팀의 인원수는 상관없으며, <strong>양 팀의 팀원 수가 똑같지 않아도 됩니다</strong> (2~8인 자유 구성).</li>
+        <li><strong>팀 덱 배분 (뽑는 더미):</strong> 노란색 덱(32장)과 분홍색 덱(32장)을 각각 잘 섞어 각 팀에게 1덱씩 나눠줍니다. 덱을 <strong>뒷면이 보이게</strong> 놓아 각 팀의 <strong>뽑는 더미</strong>로 만듭니다.</li>
+        <li><strong>중앙 스택 6개 생성:</strong> 각 팀은 뽑는 더미 맨 위에서 <strong>카드 3장</strong>을 뽑아 테이블 중앙에 나란히 <strong>앞면이 보이게</strong> 놓습니다. 이 카드 더미들을 <strong>스택(Stack)</strong>이라고 합니다 (초기 총 6개 스택: 노란색 3개 + 분홍색 3개).</li>
+        <li><strong>교체 카드 1장 준비:</strong> 각 팀은 뽑는 더미에서 <strong>카드 1장</strong>을 더 뽑아 자기 팀 뽑는 더미 <strong>뒤쪽</strong>에 <strong>앞면이 보이게</strong> 놓습니다. 이 카드가 각 팀의 <strong>교체 카드</strong>입니다.</li>
+        <li><strong>점수 토큰 배치:</strong> 테이블 옆에 점수 토큰 5개를 놓습니다.</li>
+        <li><strong>타이머 배치:</strong> 스마트폰(또는 냅킨으로 가릴 수 있는 달걀 타이머·알람 시계 등 60초 타이머)을 테이블 위에 놓습니다.</li>
+      </ol>
+
+      <div class="info-box">
+        <strong>📌 준비 단계 특별 예외:</strong> 게임 준비 중에(초기 스택 3장 또는 교체 카드 1장으로) <code>새로운 스택</code> 카드를 뽑았다면, 특수 효과를 발동하지 않고 <strong>일반 카드로 취급</strong>합니다.
+      </div>
+
+      <!-- 3. 라운드 시작, 카드 플레이, 팀 릴레이 -->
+      <h2 id="sec-play" class="section-header">3. 라운드 시작 · 카드 플레이 · 팀 릴레이</h2>
+
+      <h3>⏱️ 라운드 시작 (숨겨진 60초 타이머)</h3>
+      <ul>
+        <li>스마트폰(또는 타이머)을 <strong>60초</strong>로 맞추고 <strong>음량을 최대한</strong>으로 올립니다. <em>(더 재미있게 하려면 가장 시끄럽고 짜증 나는 알람 소리를 고르세요!)</em></li>
+        <li><strong>시작</strong>을 누르자마자 즉시 <strong>뒤집어 놓거나 가려서</strong> 아무도 남은 시간을 볼 수 없게 합니다.</li>
+        <li>타이머를 시작하고 뒤집는 것과 동시에, <strong>양 팀은 차례 없이 실시간으로</strong> 카드 플레이를 시작합니다.</li>
+      </ul>
+
+      <h3>🃏 카드 놓기 규칙 (±1 순환)</h3>
+      <ul>
+        <li>자기 팀 뽑는 더미 맨 위에서 <strong>카드 1장</strong>을 뽑아 원하는 중앙 스택 위에 올려놓습니다.</li>
+        <li><strong>숫자 조건:</strong> 모든 카드 모서리에는 <code>1~8</code> 숫자가 있습니다. 스택 맨 위 카드의 숫자보다 <strong>1 높거나 1 낮은 숫자</strong> 위에만 카드를 플레이할 수 있습니다. (예: <code>4</code> 카드는 <code>3</code> 또는 <code>5</code> 위에만 플레이 가능)</li>
+        <li><strong>순환 연결:</strong> 숫자는 <code>1</code>부터 <code>8</code>까지 순환됩니다. 즉, <strong><code>8</code> 위에 <code>1</code></strong>을 놓을 수 있고, <strong><code>1</code> 위에 <code>8</code></strong>을 놓을 수 있습니다.</li>
+        <li><strong>색깔 무관 &amp; 전략:</strong> 자기 팀 색깔이든 상대 팀 색깔이든 <strong>아무 색깔 스택 위에나</strong> 놓을 수 있습니다. 다만 최선의 전략은 <strong>상대 팀 카드 위에 내 카드를 덮어 상대 팀의 가방을 가리는 것</strong>입니다!</li>
+        <li><strong>이동 금지:</strong> 한 번 스택에 플레이한 카드는 다시 이동시킬 수 없습니다.</li>
+      </ul>
+
+      <div class="cycle-box" aria-label="1부터 8까지 숫자 순환 규칙">
+        <span class="num-chip loop">8</span>
+        <span class="cycle-arrow">↔</span>
+        <span class="num-chip loop">1</span>
+        <span class="cycle-arrow">↔</span>
+        <span class="num-chip">2</span>
+        <span class="cycle-arrow">↔</span>
+        <span class="num-chip">3</span>
+        <span class="cycle-arrow">↔</span>
+        <span class="num-chip">4</span>
+        <span class="cycle-arrow">↔</span>
+        <span class="num-chip">5</span>
+        <span class="cycle-arrow">↔</span>
+        <span class="num-chip">6</span>
+        <span class="cycle-arrow">↔</span>
+        <span class="num-chip">7</span>
+        <span class="cycle-arrow">↔</span>
+        <span class="num-chip loop">8</span>
+        <span class="cycle-arrow">↔</span>
+        <span class="num-chip loop">1</span>
+      </div>
+
+      <div class="warn-box">
+        <strong>⚠️ 스택 흐트러짐 주의!</strong><br>
+        스택이 흐트러지지 않게 깔끔히 쌓아야 합니다. 스택이 흩어지면, <strong>상대 팀이 플레이를 계속하는 동안 여러분의 팀은 플레이를 멈추고 스택을 정리해야 합니다.</strong>
+      </div>
+
+      <h3>🏃 팀 플레이 규칙 (팀원 2명 이상 — 릴레이 방식)</h3>
+      <div class="grid-2">
+        <div class="choice-card">
+          <div class="choice-head dark">
+            <h4 class="choice-title">🔁 한 번에 1장씩 릴레이</h4>
+            <span class="choice-tag">순서 엄수</span>
+          </div>
+          <div class="choice-body">
+            팀원이 2명 이상이라면 <strong>릴레이 경주</strong>처럼 진행합니다. 팀원 1명이 카드를 플레이하는 데 성공한 뒤 다음 팀원이 카드를 뽑아 플레이합니다. (상대 팀을 기다릴 필요는 없지만, 자기 팀원이 완료하기를 기다려야 합니다.)
+          </div>
+        </div>
+        <div class="choice-card">
+          <div class="choice-head pink">
+            <h4 class="choice-title">🗣️ 적극 소통 &amp; 선확인 금지</h4>
+            <span class="choice-tag">핵심 수칙</span>
+          </div>
+          <div class="choice-body">
+            <strong>대화를 많이 하세요!</strong> 팀원들은 현재 플레이어가 카드를 놓을 최적의 스택을 함께 찾아 외쳐줄 수 있습니다. 단, 현재 손에 든 카드를 플레이하기 전에는 <strong>누구도 다음 카드를 미리 뽑거나 확인할 수 없습니다.</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 카드를 플레이할 수 없을 때 -->
+      <h2 id="sec-stuck" class="section-header amber">4. 카드를 플레이할 수 없을 때 (3가지 선택지)</h2>
+      <p>
+        뽑은 카드를 놓을 수 있는 스택이 없거나 당장 놓고 싶지 않을 때는 아래 <strong>3가지 선택지</strong> 중 하나를 선택할 수 있습니다.
+      </p>
+
+      <div class="grid-3">
+        <div class="choice-card">
+          <div class="choice-head wait">
+            <h4 class="choice-title">⏳ 1. 기다리기</h4>
+            <span class="choice-tag">무비용</span>
+          </div>
+          <div class="choice-body">
+            아무것도 하지 않고 기다립니다. 상대 팀이 카드를 플레이해서 내가 가진 카드를 놓을 수 있는 숫자 스택이 생기기를 노립니다.
+          </div>
+        </div>
+        <div class="choice-card">
+          <div class="choice-head swap">
+            <h4 class="choice-title">🔄 2. 교체하기</h4>
+            <span class="choice-tag">횟수 무제한</span>
+          </div>
+          <div class="choice-body">
+            손에 든 카드와 자기 팀의 <strong>교체 카드</strong>를 맞바꿉니다. 바꾼 새 카드를 바로 플레이할 수 있으며, 원래 들고 있던 카드는 새로운 교체 카드가 됩니다. <strong>원한다면 몇 번이든 교체 가능!</strong>
+          </div>
+        </div>
+        <div class="choice-card">
+          <div class="choice-head discard">
+            <h4 class="choice-title">🗑️ 3. 폐기하기</h4>
+            <span class="choice-tag">최후의 수단</span>
+          </div>
+          <div class="choice-body">
+            스택 대신 <strong>상대 팀 뽑는 더미 옆에 앞면으로</strong> 놓아 폐기합니다. <strong>플레이한 것으로 간주</strong>되어 다음 차례로 넘어가지만, 라운드 종료 시 <strong>상대 팀이 폐기된 카드의 가방 수를 자기 점수에 더합니다!</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. 특별 카드 -->
+      <h2 id="sec-special" class="section-header">5. 특별 카드</h2>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:28%;">특별 카드 종류</th>
+            <th>효과 및 운용 포인트</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-yellow">
+            <td><strong>💼 고득점 가방 카드</strong><br><span class="badge-type bt-yellow">가방 5개</span> <span class="badge-type bt-pink">가방 10개</span></td>
+            <td>
+              대부분의 카드에는 <strong>가방 1개</strong>가 그려져 있지만, <strong>가방 5개</strong> 카드와 심지어 <strong>가방 10개</strong> 카드도 있습니다!<br>
+              상대 팀이 이런 고득점 카드를 스택 맨 위에 올려놓았다면, 라운드가 끝나기 전에 반드시 여러분 팀의 카드로 덮어 가려야 합니다!
+            </td>
+          </tr>
+          <tr class="row-pink">
+            <td><strong>➕ 새로운 스택 카드</strong><br><span class="badge-type bt-dark">새로운 스택</span></td>
+            <td>
+              이 카드를 뽑으면 다음 <strong>2가지 중 선택</strong>하여 사용할 수 있습니다:<br>
+              1) 일반 규칙(±1 순환)에 따라 <strong>기존 스택 위에</strong> 플레이하기.<br>
+              2) <strong>기존 스택 옆에 앞면으로 놓아 완전히 새로운 스택 만들기</strong> (스택 개수 증가).<br>
+              <span class="c-red">※ 예외: 게임 준비 중에 뽑혔을 때는 일반 카드로 취급합니다.</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 6. 라운드 종료 -->
+      <h2 id="sec-endround" class="section-header danger">6. 라운드 종료 — 게임에서 가장 중요한 부분!</h2>
+
+      <div class="danger-banner">
+        <h3 class="banner-title">🚨 절대 규칙: 시간 초과 시 즉시 라운드 패배!</h3>
+        <p class="banner-desc">
+          아무도 남은 시간을 확인할 수 없으며, <strong>60초 타이머가 울렸을 때 아직도 카드를 플레이하고 있는 팀은 즉시 이번 라운드에서 패배합니다!</strong>
+        </p>
+      </div>
+
+      <h3>✋ 패배를 피하는 유일한 방법: 팀 전원 "끝!" 선언</h3>
+      <ol>
+        <li><strong>손패 먼저 비우기:</strong> 팀원 중 <strong>누구든 카드를 손에 잡고 있다면</strong>, "끝!"을 선언하기 전에 반드시 그 카드를 <strong>플레이(스택에 놓기 또는 폐기하기)하는 데 성공</strong>해야 합니다.</li>
+        <li><strong>전원 양손 테이블 터치:</strong> 팀에 속한 <strong>모든 플레이어가 동시에 양손을 테이블에 붙이며 "끝!"</strong>이라고 외칩니다.</li>
+        <li><strong>최종 결정 확정:</strong> 팀 전체가 "끝!"을 선언한 순간(그리고 그랬을 때만) 그 결정은 <strong>최종 결정</strong>이 됩니다. 이제 시간 초과 패배 걱정은 없지만, <strong>더 이상 카드를 뽑거나 플레이할 수 없습니다.</strong></li>
+        <li><strong>남은 상대 팀의 치킨게임:</strong> 먼저 "끝!"을 선언하지 않은 상대 팀은 원하는 만큼 플레이를 계속할 수 있습니다. 하지만 상대 팀이 "끝!"을 선언하기 전에 타이머가 울리면 <strong>상대 팀이 즉시 패배</strong>합니다!</li>
+      </ol>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:34%;">라운드 종료 상황</th>
+            <th>결과 처리</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td><strong>양 팀 모두</strong> 타이머 전에 "끝!" 선언</td>
+            <td>정상 <strong>득점 계산</strong> 진행 (가방 총합이 많은 팀이 점수 토큰 1개 획득)</td>
+          </tr>
+          <tr class="row-yellow">
+            <td><strong>한 팀만</strong> 타이머 전에 "끝!" 선언<br>(상대 팀은 플레이 중 알람 울림)</td>
+            <td>플레이 중이던 팀 <strong>즉시 패배</strong> → 제때 "끝!"을 선언한 팀이 라운드 승리 (<strong>점수 토큰 1개</strong> 획득)</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>양 팀 모두</strong> 플레이 중 알람 울림</td>
+            <td><strong>양 팀 모두 패배!</strong> 점수 토큰 없이 <strong>그 라운드를 반드시 다시 플레이</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 7. 득점, 다음 라운드, 최종 승리 -->
+      <h2 id="sec-scoring" class="section-header">7. 득점 계산 · 다음 라운드 · 최종 승리</h2>
+
+      <h3>🧮 가방 총합 계산 공식</h3>
+      <div class="info-box">
+        <strong>팀 최종 가방 수</strong> = <code>중앙 모든 스택의 맨 위 카드 중 자기 팀 카드의 가방 합</code> <strong>+</strong> <code>상대 팀이 폐기한 모든 카드의 가방 합</code>
+      </div>
+      <ul>
+        <li><strong>각 스택의 맨 위 카드만</strong> 셉니다. 아래에 가려진 카드는 세지 않습니다.</li>
+        <li>자기 팀의 <strong>교체 카드에 있는 가방 수는 세지 않습니다.</strong></li>
+        <li><strong>상대 팀이 폐기한 카드</strong>(우리 팀 뽑는 더미 옆에 놓인 상대 팀 카드들)를 가져와 그 카드들에 있는 가방 수를 <strong>우리 팀 총합에 더합니다.</strong></li>
+      </ul>
+
+      <div class="tip-box">
+        <strong>📊 공식 규칙서 득점 예시 (p.2):</strong><br>
+        • <strong>노란색 팀:</strong> 스택 맨 위 가방 <code>5 + 1 + 1 + 1 = 가방 8개</code><br>
+        • <strong>분홍색 팀:</strong> 스택 맨 위 가방 <code>1 + 1 + 1 + 1 + 1 = 가방 5개</code><br>
+        → <strong>노란색 팀이 가방 8개 vs 5개로 이번 라운드 승리</strong> (점수 토큰 1개 획득)!
+      </div>
+
+      <h3>🔁 동률 · 다음 라운드 · 최종 승리</h3>
+      <ul>
+        <li><strong>라운드 승리:</strong> 가방이 가장 많은 팀이 <strong>점수 토큰 1개</strong>를 획득합니다.</li>
+        <li><strong>동률 재경기:</strong> 양 팀의 가방 총합이 동률이라면 점수 토큰을 지급하지 않고 <strong>반드시 그 라운드를 다시 플레이</strong>합니다.</li>
+        <li><strong>다음 라운드 시작:</strong> 테이블에 있는 모든 카드를 모아 노란색 덱과 분홍색 덱을 각각 따로 섞은 뒤, 처음과 동일하게 게임 준비를 하여 다음 라운드를 시작합니다.</li>
+        <li><strong>🏆 최종 승리:</strong> <strong>점수 토큰 3개</strong>를 먼저 모은 팀이 최종 승리합니다!</li>
+      </ul>
+
+      <!-- 8. 실수하기 쉬운 규칙 & 공식 체크포인트 -->
+      <h2 id="sec-rules-check" class="section-header amber">8. 실수하기 쉬운 규칙 &amp; 공식 체크포인트</h2>
+      <p style="color:#52525b; font-size:12.5px;">
+        ※ BoardGameGeek(BGG #411403) 기준 별도 공식 에라타·FAQ 문서는 등록되어 있지 않습니다. 아래 8개 항목은 모두 한국어 공식 규칙서(<code>LONS-202406-24</code>) 본문에 명시된 핵심 주의사항을 정리한 체크리스트입니다.
+      </p>
+
+      <div class="check-item">
+        <div class="check-q"><span class="badge-type bt-red">주의 1</span> 손에 카드를 든 채로 "끝!"을 외칠 수 있나요?</div>
+        <div class="check-a"><strong>불가능합니다.</strong> 누구든 카드를 잡고 있다면, 반드시 그 카드를 스택에 플레이하거나(불가능하면 교체 후 플레이 또는 폐기하기) 처리한 뒤, 팀원 전원이 양손을 테이블에 동시에 붙여야 "끝!"을 선언할 수 있습니다.</div>
+      </div>
+      <div class="check-item">
+        <div class="check-q"><span class="badge-type bt-yellow">주의 2</span> 우리 팀 교체 카드에 그려진 가방도 점수에 들어가나요?</div>
+        <div class="check-a"><strong>세지 않습니다.</strong> 오직 중앙 <strong>각 스택의 맨 위 카드</strong>에 있는 가방 수와 <strong>상대 팀이 폐기한 카드</strong>의 가방 수만 합산합니다.</div>
+      </div>
+      <div class="check-item">
+        <div class="check-q"><span class="badge-type bt-pink">주의 3</span> 카드를 폐기하면 어느 팀 점수가 되나요?</div>
+        <div class="check-a"><strong>상대 팀 점수</strong>가 됩니다! 폐기한 카드는 상대 팀 뽑는 더미 옆에 앞면으로 놓이며, 라운드 종료 시 <strong>상대 팀이 그 카드의 가방 수를 자기 팀 총합에 더합니다.</strong> (예: 가방 5개 카드를 폐기하면 상대에게 +5를 주는 셈!)</div>
+      </div>
+      <div class="check-item">
+        <div class="check-q"><span class="badge-type bt-dark">주의 4</span> 1과 8은 서로 연결되나요?</div>
+        <div class="check-a"><strong>네, 순환됩니다!</strong> <code>8</code> 위에 <code>1</code>을 플레이할 수 있고, <code>1</code> 위에 <code>8</code>을 플레이할 수 있습니다.</div>
+      </div>
+      <div class="check-item">
+        <div class="check-q"><span class="badge-type bt-yellow">주의 5</span> 교체하기는 한 라운드에 몇 번까지 쓸 수 있나요?</div>
+        <div class="check-a"><strong>횟수 제한이 없습니다.</strong> 원한다면 몇 번이든 손에 든 카드와 교체 카드를 맞바꿀 수 있습니다.</div>
+      </div>
+      <div class="check-item">
+        <div class="check-q"><span class="badge-type bt-pink">주의 6</span> 팀전에서 다음 차례 팀원이 미리 카드를 뽑아 보아도 되나요?</div>
+        <div class="check-a"><strong>안 됩니다.</strong> 현재 플레이어가 손에 든 카드를 플레이하는 데 성공하기 전에는 누구도 다음 카드를 뽑거나 확인할 수 없습니다.</div>
+      </div>
+      <div class="check-item">
+        <div class="check-q"><span class="badge-type bt-red">주의 7</span> 게임 도중 스택이 무너지거나 흩어지면 어떻게 하나요?</div>
+        <div class="check-a">스택이 흩어지면 <strong>상대 팀이 플레이를 계속하는 동안</strong> 해당 팀은 즉시 멈추고 스택을 정리해야 합니다.</div>
+      </div>
+      <div class="check-item">
+        <div class="check-q"><span class="badge-type bt-dark">주의 8</span> 게임 준비 중 '새로운 스택' 카드가 나오면 스택을 더 만드나요?</div>
+        <div class="check-a"><strong>아니요.</strong> 게임 준비 중에 뽑은 <code>새로운 스택</code> 카드는 <strong>일반 카드로 취급</strong>합니다.</div>
+      </div>
+
+    </div>
+
+    <!-- ==================== TAB 2: 60초 숨김 타이머 & 점수판 ==================== -->
+    <div id="tab-timer" class="tab-content" style="display:none;">
+      <h2 id="sec-timer" class="section-header">⏱️ 60초 숨김 타이머 &amp; 점수 토큰 트래커</h2>
+      <p style="color:#3f3f46; margin-bottom:14px;">
+        규칙서 공식 규칙(<strong>60초 · 남은 시간 비공개 · 종료 시 큰 알람</strong>)에 맞춘 테이블용 보조 도구입니다. 시작을 누르면 남은 시간이 화면에서 즉시 숨겨집니다!
+      </p>
+
+      <div id="timerShell" class="timer-shell">
+        <h3 class="timer-heading">⚡ DANGER DANGER — 60초 비밀 타이머</h3>
+        <div id="timerStatus" class="timer-status-text">준비 완료! 시작을 누르면 60초 카운트다운이 시작되며 남은 시간이 가려집니다.</div>
+        <div id="timerDisplay" class="timer-display">60.0초</div>
+        <div class="timer-controls">
+          <button type="button" id="btnTimerStart" class="btn-timer-start">▶ 라운드 시작 (60초)</button>
+          <button type="button" id="btnTimerStop" class="btn-timer-stop">✋ 양 팀 모두 "끝!" (정지)</button>
+          <button type="button" id="btnTimerReset" class="btn-timer-reset">↺ 초기화</button>
+        </div>
+        <div class="timer-options">
+          <label><input type="checkbox" id="chkHideTime" checked> 시작 시 남은 시간 숨기기 (공식 규칙)</label>
+          <label><input type="checkbox" id="chkLoudAlarm" checked> 시끄러운 사이렌 알람 켜기</label>
+        </div>
+      </div>
+
+      <h3>🏆 점수 토큰 트래커 (3개 먼저 모으는 팀 승리!)</h3>
+      <div class="scoreboard-grid">
+        <div class="team-score-card yellow">
+          <h4>💛 노란색 팀 (<span id="yellowCount">0</span> / 3)</h4>
+          <div class="token-slots" id="yellowSlots">
+            <span class="token-slot">1</span>
+            <span class="token-slot">2</span>
+            <span class="token-slot">3</span>
+          </div>
+          <div class="score-btn-row">
+            <button type="button" class="btn-score" id="btnYellowMinus">-1</button>
+            <button type="button" class="btn-score" id="btnYellowPlus">+1 토큰 획득</button>
+          </div>
+        </div>
+        <div class="team-score-card pink">
+          <h4>💗 분홍색 팀 (<span id="pinkCount">0</span> / 3)</h4>
+          <div class="token-slots" id="pinkSlots">
+            <span class="token-slot">1</span>
+            <span class="token-slot">2</span>
+            <span class="token-slot">3</span>
+          </div>
+          <div class="score-btn-row">
+            <button type="button" class="btn-score" id="btnPinkMinus">-1</button>
+            <button type="button" class="btn-score" id="btnPinkPlus">+1 토큰 획득</button>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:right; margin-top:10px;">
+        <button type="button" class="btn-secondary" id="btnResetScore">🔄 점수판 초기화</button>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="color:#52525b; margin-bottom:14px;">
+        브라우저 로컬 스토리지(<code>danger_danger_user_notes</code>)에 자동 저장됩니다. 모임별 하우스 룰, 추천 알람 소리, 팀 밸런스 메모를 기록하고 JSON으로 백업/복원하세요.
+      </p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목을 입력하세요 (예: 홀수 인원 팀 배분 팁)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 자세히 적어두세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">📤 JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">📥 JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. 60초 숨김 타이머 & 점수판
+      const timerShell = document.getElementById('timerShell');
+      const timerStatus = document.getElementById('timerStatus');
+      const timerDisplay = document.getElementById('timerDisplay');
+      const btnTimerStart = document.getElementById('btnTimerStart');
+      const btnTimerStop = document.getElementById('btnTimerStop');
+      const btnTimerReset = document.getElementById('btnTimerReset');
+      const chkHideTime = document.getElementById('chkHideTime');
+      const chkLoudAlarm = document.getElementById('chkLoudAlarm');
+
+      let timerInterval = null;
+      let alarmInterval = null;
+      let endTime = 0;
+      let audioCtx = null;
+
+      function playAlarmBeep() {
+        if (!chkLoudAlarm.checked) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+          osc.frequency.setValueAtTime(620, audioCtx.currentTime + 0.14);
+          gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.32);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.33);
+        } catch (err) {}
+      }
+
+      function stopAllTimer() {
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        if (alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; }
+        timerShell.classList.remove('alarm-active');
+      }
+
+      btnTimerStart.addEventListener('click', () => {
+        stopAllTimer();
+        endTime = Date.now() + 60000;
+        timerStatus.textContent = chkHideTime.checked
+          ? '🔥 진행 중! 남은 시간은 숨겨져 있습니다. 알람이 울리기 전에 전원 양손을 붙이고 "끝!"을 외치세요!'
+          : '🔥 진행 중! (연습 모드: 남은 시간 표시 중)';
+        timerDisplay.textContent = chkHideTime.checked ? '🙈 시간 비공개' : '60.0초';
+
+        timerInterval = setInterval(() => {
+          const leftMs = endTime - Date.now();
+          if (leftMs <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            timerShell.classList.add('alarm-active');
+            timerDisplay.textContent = '🚨 시간 초과!';
+            timerStatus.textContent = '아직 플레이 중인 팀은 즉시 패배! (양 팀 모두 플레이 중이었다면 재경기)';
+            playAlarmBeep();
+            alarmInterval = setInterval(playAlarmBeep, 420);
+            setTimeout(() => {
+              if (alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; }
+            }, 4200);
+            return;
+          }
+          if (!chkHideTime.checked) {
+            timerDisplay.textContent = (leftMs / 1000).toFixed(1) + '초';
+          }
+        }, 100);
+      });
+
+      btnTimerStop.addEventListener('click', () => {
+        const wasRunning = Boolean(timerInterval);
+        const leftMs = Math.max(0, endTime - Date.now());
+        stopAllTimer();
+        if (wasRunning) {
+          timerDisplay.textContent = '✋ 정지 (' + (leftMs / 1000).toFixed(1) + '초 남음)';
+          timerStatus.textContent = '양 팀 모두 제때 "끝!"을 선언했습니다. 스택 맨 위 가방 + 상대 폐기 카드를 합산하세요!';
+        } else {
+          timerStatus.textContent = '알람 및 타이머가 정지되었습니다.';
+        }
+      });
+
+      btnTimerReset.addEventListener('click', () => {
+        stopAllTimer();
+        timerDisplay.textContent = '60.0초';
+        timerStatus.textContent = '준비 완료! 시작을 누르면 60초 카운트다운이 시작되며 남은 시간이 가려집니다.';
+      });
+
+      // 점수 토큰 트래커
+      let scores = { yellow: 0, pink: 0 };
+      function renderScores() {
+        document.getElementById('yellowCount').textContent = scores.yellow;
+        document.getElementById('pinkCount').textContent = scores.pink;
+        document.querySelectorAll('#yellowSlots .token-slot').forEach((el, i) => {
+          el.classList.toggle('filled', i < scores.yellow);
+          el.textContent = i < scores.yellow ? '⚡' : String(i + 1);
+        });
+        document.querySelectorAll('#pinkSlots .token-slot').forEach((el, i) => {
+          el.classList.toggle('filled', i < scores.pink);
+          el.textContent = i < scores.pink ? '⚡' : String(i + 1);
+        });
+      }
+      document.getElementById('btnYellowPlus').addEventListener('click', () => { scores.yellow = Math.min(3, scores.yellow + 1); renderScores(); });
+      document.getElementById('btnYellowMinus').addEventListener('click', () => { scores.yellow = Math.max(0, scores.yellow - 1); renderScores(); });
+      document.getElementById('btnPinkPlus').addEventListener('click', () => { scores.pink = Math.min(3, scores.pink + 1); renderScores(); });
+      document.getElementById('btnPinkMinus').addEventListener('click', () => { scores.pink = Math.max(0, scores.pink - 1); renderScores(); });
+      document.getElementById('btnResetScore').addEventListener('click', () => { scores = { yellow: 0, pink: 0 }; renderScores(); });
+      renderScores();
+
+      // 4. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'danger_danger_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#fafafa; border:1px dashed #d4d4d8; border-radius:8px; color:#52525b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `danger_danger_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 5. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

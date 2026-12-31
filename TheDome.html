@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>돔 (The Dome) – 통합 웹 매뉴얼 &amp; 마스터마인드·덱 구성 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #eef6f7;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(8, 51, 68, 0.1);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #67e8f9;
+      border-color: #0e7490;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #083344;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #042f2e;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #0e7490;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-dome {
+      background: #ecfeff;
+      color: #083344;
+      border: 1px solid #67e8f9;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #0e7490;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(14, 116, 144, 0.18);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #0e7490;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #ecfeff;
+      border-color: #0e7490;
+      color: #083344;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f0fdfa;
+      color: #083344;
+      border-color: #22d3ee;
+    }
+    .tab-btn.active {
+      background: #083344;
+      color: #fef08a;
+      border-color: #083344;
+      box-shadow: 0 2px 8px rgba(8, 51, 68, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #0e7490;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(8, 51, 68, 0.08);
+      border: 1px solid #dbe7ea;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #083344;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #083344;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.55;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.teal   { background: #ecfeff; color: #083344; border-color: #67e8f9; }
+    .pill.red    { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+    .pill.blue   { background: #eff6ff; color: #1e40af; border-color: #93c5fd; }
+    .pill.amber  { background: #fffbeb; color: #92400e; border-color: #fcd34d; }
+    .pill.indigo { background: #eef2ff; color: #3730a3; border-color: #a5b4fc; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f0f9fa;
+      border: 1px solid #bae6fd;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #0e7490;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1e293b;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #ecfeff;
+      border-color: #0e7490;
+      color: #083344;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #083344;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #0e7490;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.indigo {
+      color: #312e81;
+      border-bottom-color: #4f46e5;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #083344;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #083344 0%, #0e4f5c 55%, #164e63 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-bar.mastermind {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #4c1d95 100%);
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 110px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #f1f5f9; }
+    .flow-sep { color: #67e8f9; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #ecfeff;
+      color: #083344;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-red td    { background: #fef2f2 !important; }
+    .row-blue td   { background: #eff6ff !important; }
+    .row-amber td  { background: #fffbeb !important; }
+    .row-teal td   { background: #f0fdfa !important; }
+    .row-indigo td { background: #eef2ff !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #ecfeff;
+      border: 1px solid #a5f3fc;
+      border-left: 4px solid #0e7490;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #083344;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 (3대 속성 + 유형) */
+    .c-red    { color: #b91c1c; font-weight: 800; }
+    .c-blue   { color: #1d4ed8; font-weight: 800; }
+    .c-amber  { color: #92400e; font-weight: 800; }
+    .c-teal   { color: #0e7490; font-weight: 800; }
+    .c-indigo { color: #3730a3; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-red    { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-blue   { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .bt-amber  { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-teal   { background: #cffafe; color: #083344; border: 1px solid #67e8f9; }
+    .bt-indigo { background: #e0e7ff; color: #312e81; border: 1px solid #a5b4fc; }
+    .bt-gray   { background: #e2e8f0; color: #1e293b; border: 1px solid #94a3b8; }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #083344;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 액션/모드 카드 (어두운 헤더 고대비 명시) */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .action-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .action-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .action-header.download { background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%); }
+    .action-header.resource { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
+    .action-header.install  { background: linear-gradient(135deg, #083344 0%, #0e7490 100%); }
+    .action-header.crack    { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
+    .action-header .action-title {
+      margin: 0;
+      font-size: 14.2px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .action-header .action-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .action-body {
+      padding: 10px 13px;
+      font-size: 12.6px;
+    }
+
+    /* 배너 (어두운 배경 고대비 명시) */
+    .mode-banner {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #0e4f5c 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .mode-banner .mode-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .mode-banner .mode-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #e0e7ff;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #083344;
+      color: #ffffff;
+      outline: 2px solid #0e7490;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #0e7490;
+      box-shadow: 0 0 0 2px rgba(14, 116, 144, 0.16);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #083344;
+      color: #ffffff;
+      border: 1px solid #042f2e;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #0e7490; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #ecfeff; border-color: #0e7490; color: #083344; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #083344;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #083344; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .action-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .mode-banner, .action-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .badge-type, .pill,
+      .row-red td, .row-blue td, .row-amber td, .row-teal td, .row-indigo td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="TheDome_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-dome">💠 The Dome</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="크래킹·재머·데이터유출·마스터마인드 검색 (/)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 기본 규칙 &amp; 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-mastermind">
+      <span>🧠 마스터마인드 (3~4인) &amp; 덱 구성</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">
+        <span>💠 돔 (The Dome)</span>
+      </h1>
+      <p class="game-hero-subtitle">
+        <em>돔 – 듀얼 오브 뉴로스내처스 (the DOME: Duel of Neurosnatchers)</em> — 핵폭발 이후 방사능 오염을 피해 지어진 거대한 돔 내부에서 만능입자 C-입자를 다루는 크래커 '뉴로스내처'들이 펼치는 사이버펑크 해킹·자원 대결 카드게임
+      </p>
+      <div class="meta-pills">
+        <span class="pill teal">👥 2인 대결 · 3~4인 마스터마인드(1 vs 다수)</span>
+        <span class="pill red">⚔️ 액션포인트(3AP) · 핸드·리소스 관리</span>
+        <span class="pill blue">💻 중앙서버 크래킹 · 프로그램/재머 설치</span>
+        <span class="pill amber">✍️ 개발 황소망 (Hope S. Hwang) · 기획 김건희 (Gary Kim)</span>
+        <span class="pill">📘 한국어 공식 규칙서 v1.0 (보드엠팩토리)</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (클릭 시 해당 탭 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-components" class="chip-link">1. 구성물 &amp; 카드 읽는 법</a>
+        <a href="#sec-terms" class="chip-link">2. 골든룰 &amp; 핵심 용어 7선</a>
+        <a href="#sec-setup" class="chip-link">3. 세팅 &amp; 턴 진행</a>
+        <a href="#sec-actions" class="chip-link">4. 4대 행동 · 재머 · 크래킹</a>
+        <a href="#sec-damage" class="chip-link">5. 피해 · 데이터유출 · 잔룰 · 종료</a>
+        <a href="#sec-mastermind" class="chip-link">🧠 6. 마스터마인드 (3~4인)</a>
+        <a href="#sec-deckbuilding" class="chip-link">🃏 7. 커스텀 덱 구성 &amp; 핵심 체크</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 기본 규칙 & 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+
+      <!-- 1. 게임 구성물 & 카드 읽는 법 -->
+      <h2 id="sec-components" class="section-header">1. 게임 구성물 · 개인보드 · 카드 읽는 법</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📦 게임 구성물 목록</h4>
+          <ul>
+            <li><strong>개인보드:</strong> 4장</li>
+            <li><strong>구축덱 4종 (각 31장 = 캐릭터 1 + 덱 30):</strong>
+              <ul>
+                <li>리아 백트랙 구축덱 (31장) — <em>첫 게임 추천</em></li>
+                <li>제리 넷버스 구축덱 (31장) — <em>첫 게임 추천</em></li>
+                <li>옐로우 드래곤 구축덱 (31장)</li>
+                <li>오딕 수 구축덱 (31장)</li>
+              </ul>
+            </li>
+            <li><strong>시스템 덱:</strong> 카드 20장 (중앙서버용)</li>
+            <li><strong>마스터마인드 덱:</strong> 카드 8장 (3~4인 전용)</li>
+            <li><strong>캐릭터 마커:</strong> 16개 (캐릭터당 동일 문양 4개)</li>
+            <li><strong>에너지 토큰:</strong> 8개 (마스터마인드 전용)</li>
+          </ul>
+        </div>
+
+        <div class="mini-card">
+          <h4>🖥️ 개인보드 4개 영역 &amp; 마커 4개 역할</h4>
+          <ul>
+            <li><strong>① 방화벽:</strong> 플레이어의 남은 내구도 표시. 총 <strong>3층</strong> 구조.</li>
+            <li><strong>② 캐릭터 영역:</strong> 자신의 캐릭터 카드를 앞면으로 배치.</li>
+            <li><strong>③ 액션 트래커:</strong> 남은 액션포인트(<code>3 · 2 · 1 · 0</code>) 표시. 매 턴 기본 <strong>3 AP</strong>.</li>
+            <li><strong>④ 리소스풀:</strong> <span class="c-red">적색</span> · <span class="c-blue">청색</span> · <span class="c-amber">황색</span> 3속성 자원 보관.</li>
+          </ul>
+          <p style="margin-top:8px; margin-bottom:0;"><strong>🎯 캐릭터 마커 4개 배분:</strong></p>
+          <ul style="margin-bottom:0;">
+            <li><strong>내구도 마커 (1개):</strong> 방화벽 위 배치 (피해 추적)</li>
+            <li><strong>액션 마커 (1개):</strong> 액션 트래커 위 배치 (남은 AP 표시)</li>
+            <li><strong>크래킹 마커 (2개):</strong> 캐릭터 카드 위 배치 → <strong>1개 앞면(주 크래킹 마커/컬러마커)</strong> + <strong>1개 뒷면(보조 크래킹 마커)</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>카드 4종 구성 요소 해부</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:125px;">카드 종류</th>
+            <th>핵심 표기 항목 및 읽는 법</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-teal">
+            <td><strong>캐릭터 카드</strong><br><span class="badge-type bt-teal">Character</span></td>
+            <td>
+              ① <strong>캐릭터 마크</strong>(고유 마크·중립 마크 카드만 사용 가능) · ② <strong>이름</strong> · ③ <strong>초기핸드</strong>(게임 시작 시 드로우 장수) · ④ <strong>효과창</strong> · ⑤ <strong>카드번호</strong> · ⑥ <strong>리소스풀 제한</strong>(적/청/황 각 풀 최대 보유 한계) · ⑦ <strong>초기 리소스</strong>(시작 시 미리 할당할 색깔별 장수, 괄호 숫자) · ⑧ <strong>덱구성 제한</strong>(덱 제작 시 속성별 기준 장수) · ⑨ <strong>데이터유출 표시</strong>(방화벽 1층·2층 돌파 시 발동하는 <code>X/Y</code> 효과).
+            </td>
+          </tr>
+          <tr>
+            <td><strong>일반 카드</strong><br><span class="badge-type bt-blue">액션·프로그램·재머</span></td>
+            <td>
+              ① <strong>카드 비용 <code>[X/Y]</code></strong>: 앞 숫자 <code>X</code>=<strong>소비비용</strong>(제거 장수), 뒤 숫자 <code>Y</code>=<strong>조건비용</strong>(최소 보유 장수) · ② <strong>카드 속성</strong>(<span class="c-red">적색</span>/<span class="c-blue">청색</span>/<span class="c-amber">황색</span>) · ③ <strong>카드 종류</strong>(액션 / 프로그램 / 재머) · ④ <strong>카드 등급</strong>(고유·중립 구분 + 테두리 색: <strong>골드</strong>/<strong>그린</strong>/<strong>그레이</strong>) · ⑤ 이름 · ⑥ 효과창 · ⑦ 카드번호.
+            </td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>시스템 카드</strong><br><span class="badge-type bt-amber">중앙서버</span></td>
+            <td>
+              ① 이름 · ② <strong>획득 후 카드 종류</strong>(<strong>액션</strong> 또는 <strong>프로그램</strong> 2종) · ③ 효과창 · ④ 카드번호 · ⑤ <strong>보안도</strong>(보안트랙 총 칸 수) · ⑥ <strong>보안트랙</strong>(<strong>왼쪽 → 오른쪽</strong>으로 진행하며 각 칸은 적/청/황색 장애물로 구성).
+            </td>
+          </tr>
+          <tr class="row-indigo">
+            <td><strong>마스터마인드 카드</strong><br><span class="badge-type bt-indigo">3~4인 전용</span></td>
+            <td>
+              ① <strong>중앙 숫자</strong>(강한 효과 사용 시 소비할 에너지토큰 수) · ② <strong>위쪽 일반 효과창</strong>(토큰 미소비 시 기본 효과) · ③ <strong>아래쪽 강한 효과창</strong>(에너지토큰 지불 시 대체 발동 효과).
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 2. 골든룰 & 핵심 용어 7선 -->
+      <h2 id="sec-terms" class="section-header">2. 골든룰 &amp; 핵심 용어 7선</h2>
+
+      <div class="warn-box">
+        <strong>⚖️ 골든룰 (Golden Rule):</strong> 이 게임은 기본적으로 규칙서대로 진행하지만, <strong>카드 효과가 게임 규칙과 충돌하는 경우 게임 규칙 대신 카드 효과를 올바른 것으로 보고 우선 적용</strong>합니다.
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:130px;">핵심 용어</th>
+            <th>정확한 규칙 정의 및 주의사항</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 덱 (Deck)</strong></td>
+            <td>각자 <strong>30장</strong>으로 구성된 뒤집힌 카드더미. 내용물과 순서는 <strong>누구도 확인 불가</strong>. 단, <strong>남은 장수</strong>는 누구나 확인 가능(확인 시 순서 변경 절대 금지).</td>
+          </tr>
+          <tr>
+            <td><strong>2. 드로우 (Draw)</strong></td>
+            <td>덱 맨 위에서 카드를 뽑아 손패에 넣음. <strong class="c-red">드로우할 때 덱에 남은 카드 수가 드로우해야 할 수보다 부족하면 즉시 패배!</strong></td>
+          </tr>
+          <tr>
+            <td><strong>3. 리소스 (Resource)</strong></td>
+            <td>카드 비용 지불·크래킹에 쓰이는 자원(<span class="c-red">적색</span>·<span class="c-blue">청색</span>·<span class="c-amber">황색</span>). 개인보드 각 리소스풀 밑에 카드를 <strong>뒷면으로</strong> 두어 개수 표시. <strong>개수는 누구나 확인 가능</strong>하나, <strong>앞면은 할당한 본인만 확인 가능</strong>(상대 확인 불가).</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>4. 리소스할당</strong></td>
+            <td>카드를 리소스풀 밑에 내려놓아 자원을 확보하는 행위. 앞면이던 카드도 할당 즉시 <strong>뒷면으로 뒤집음</strong>. <strong>나중에 놓이는 리소스는 기존 리소스를 약 2/3 가리도록 겹쳐 놓아</strong> 선후 순서를 구분해야 하며, <strong>할당된 순서는 절대 변경 불가</strong>(비용 지불 시 위에서부터 제거!).</td>
+          </tr>
+          <tr>
+            <td><strong>5. 개인영역</strong></td>
+            <td>자신이 설치한 프로그램·재머 등이 놓이는 공간. 자신의 카드를 상대 개인영역에 설치 불가. 프로그램·재머 선택 효과는 기본적으로 자신 또는 상대 개인영역에 설치된 카드를 지정.</td>
+          </tr>
+          <tr>
+            <td><strong>6. 보이드 (Void)</strong></td>
+            <td>덱 옆에 두는 버린 카드 더미. 제거·버려진 카드는 주인의 보이드에 <strong>전부 앞면으로</strong> 쌓음(나중 카드가 위로). <strong>2장 이상 동시 배치 시 카드 주인이 순서 결정</strong>. 누구나 언제든 확인 가능(순서 변경 금지).</td>
+          </tr>
+          <tr class="row-teal">
+            <td><strong>7. 소모상태</strong></td>
+            <td>프로그램은 기본 <strong>세로</strong> 배치. 기동효과 사용 또는 효과 대상이 되면 <strong>시계방향 90도 회전(소모상태)</strong>. 해제(정리단계)될 때까지 기동효과 사용 및 추가 소모 불가.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 3. 게임 준비 & 턴 진행 흐름 -->
+      <h2 id="sec-setup" class="section-header">3. 게임 준비 (2인 기본) &amp; 턴 진행 흐름</h2>
+
+      <div class="info-box">
+        <strong>🔰 첫 게임 추천 매치업:</strong> 미리 구성된 구축덱 중 <strong>리아 백트랙 구축덱</strong>과 <strong>제리 넷버스 구축덱</strong>으로 대결하는 것을 권장합니다. (3~4인 게임은 상단 <strong>마스터마인드 탭</strong> 참조)
+      </div>
+
+      <ol>
+        <li><strong>개인보드 배치:</strong> 각 플레이어는 개인보드를 자기 앞에 놓습니다.</li>
+        <li><strong>중앙서버 구성:</strong> 시스템 덱(20장)을 섞어 양손이 닿는 곳에 두고, <strong>카드 4장을 앞면 공개</strong>해 옆에 늘어놓습니다(이 공간이 <strong>중앙서버</strong>).</li>
+        <li><strong>캐릭터 &amp; 덱 배치:</strong> 캐릭터카드를 개인보드 캐릭터 영역에 앞면으로 놓고, 자신의 덱(30장)을 섞어 개인보드 오른편에 둡니다.</li>
+        <li><strong>캐릭터 마커 4개 배치:</strong>
+          <ul>
+            <li><strong>내구도 마커 (1개):</strong> 방화벽 <strong>가장 좌측 상단 칸</strong> 위</li>
+            <li><strong>액션 마커 (1개):</strong> 액션 트래커 <strong>3번 칸</strong> 위</li>
+            <li><strong>크래킹 마커 (2개):</strong> 자신의 <strong>캐릭터 카드 위</strong> — 1개는 앞면(<strong>주 크래킹 마커/컬러마커</strong>), 1개는 뒤집어서 뒷면(<strong>보조 크래킹 마커</strong>)으로 배치</li>
+          </ul>
+        </li>
+        <li><strong>초기핸드 &amp; 초기 리소스:</strong> 캐릭터 카드의 <strong>초기핸드</strong> 수만큼 카드를 드로우한 뒤, <strong>그중에서 카드를 골라</strong> 캐릭터 카드에 표시된 색깔별 <strong>초기 리소스</strong>에 맞게 리소스풀에 뒷면으로 할당합니다.</li>
+        <li><strong>선·후공 결정 및 밸런스 보정:</strong> 무작위(가위바위보/동전던지기)로 선을 정합니다.
+          <ul>
+            <li><strong>선공:</strong> 액션 마커를 <strong>2번 칸</strong>으로 이동 → <strong>첫 턴에 한해 2 AP만 사용!</strong></li>
+            <li><strong>후공:</strong> 덱에서 <strong>카드 1장 추가 드로우</strong>.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3>턴 진행 구조 (선공부터 교대 진행)</h3>
+      <div class="flow-bar">
+        <div class="flow-node">
+          <strong>① 턴의 시작</strong>
+          <span>시작 트리거 효과 처리<br>(양쪽 보유 시 턴 주인부터 교대)</span>
+        </div>
+        <span class="flow-sep">➜</span>
+        <div class="flow-node">
+          <strong>② 행동단계</strong>
+          <span>AP 소비 4대 행동 + 자유행동<br>(종료 시 액션 마커 3번 복귀)</span>
+        </div>
+        <span class="flow-sep">➜</span>
+        <div class="flow-node">
+          <strong>③ 정리단계</strong>
+          <span>소모상태 카드 전부 동시 해제<br>(세로로 복귀)</span>
+        </div>
+        <span class="flow-sep">➜</span>
+        <div class="flow-node">
+          <strong>④ 턴의 종료</strong>
+          <span>종료 시점 효과 전부 처리<br>후 상대에게 턴 이양</span>
+        </div>
+      </div>
+
+      <ul>
+        <li><strong>① 턴의 시작:</strong> 턴 시작 시 발동 효과가 2개 이상이면 원하는 순서로 1개씩 처리. <strong>양 플레이어 모두 턴 시작 효과가 있으면 턴 진행 플레이어부터 번갈아가며</strong> 1개씩 처리합니다.</li>
+        <li><strong>② 행동단계:</strong> 남은 AP를 소비해 4대 행동을 실행하며, <strong>같은 행동을 AP가 허용하는 한 여러 번 반복</strong>할 수 있습니다. AP가 들지 않는 <strong>자유행동</strong>도 수시로 가능합니다. 행동을 모두 마치거나 종료 선언 시 <strong>액션 마커를 3번 칸으로 되돌려</strong> 다음 턴을 위한 3 AP를 준비합니다.</li>
+        <li><strong>③ 정리단계:</strong> 자신의 소모상태 카드를 <strong>전부 동시에</strong> 세로로 세워 해제합니다.</li>
+        <li><strong>④ 턴의 종료:</strong> 턴 종료 시 처리할 효과를 모두 적용하고 턴을 마칩니다.</li>
+      </ul>
+
+      <!-- 4. 행동단계 4대 행동 & 자유행동 -->
+      <h2 id="sec-actions" class="section-header">4. 행동단계 4대 행동 (각 1 AP) &amp; 자유행동</h2>
+      <p>AP를 1 소비할 때마다 액션 마커를 1칸 내립니다. 아래 4가지 기본 행동(각 1 AP)과 AP를 소비하지 않는 자유행동을 조합해 전략을 펼칩니다.</p>
+
+      <div class="action-grid">
+        <div class="action-card">
+          <div class="action-header download">
+            <h4 class="action-title">1. 다운로드 행동</h4>
+            <span class="action-badge">1 AP · 최대 2장</span>
+          </div>
+          <div class="action-body">
+            <ul>
+              <li>덱에서 카드를 <strong>2장까지</strong> 드로우합니다.</li>
+              <li><strong>1장씩 순차 진행:</strong> 먼저 1장을 드로우해 무슨 카드인지 확인한 뒤, 원한다면 1장을 더 드로우할 수 있습니다 (덱 고갈 위험이나 손패 상황에 따라 1장만 뽑고 멈추기 가능).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <div class="action-header resource">
+            <h4 class="action-title">2. 리소스할당 행동</h4>
+            <span class="action-badge">1 AP · 최대 2장</span>
+          </div>
+          <div class="action-body">
+            <ul>
+              <li>손패에서 <strong>2장까지</strong> 골라 리소스풀에 <strong>뒷면</strong>으로 할당합니다 (1장만 할당도 가능).</li>
+              <li>한 색 풀에 2장 모두 놓거나, 두 색 풀에 1장씩 나누어 놓을 수 있습니다.</li>
+              <li>캐릭터의 <strong>리소스풀 제한 초과 불가</strong>. 한 풀에 2장 놓을 때 순서는 본인이 결정하며, 상대는 앞면을 볼 수 없습니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <div class="action-header install">
+            <h4 class="action-title">3. 설치 행동</h4>
+            <span class="action-badge">1 AP · 1장 설치</span>
+          </div>
+          <div class="action-body">
+            <ul>
+              <li>손의 카드(프로그램·액션·재머) 1장을 개인영역에 내려놓습니다.</li>
+              <li><strong>프로그램/액션:</strong> 공개 → 상대 재머 타이밍 → 비용 <code>[X/Y]</code> 지불(위에서부터 X장 제거) → 효력 적용.</li>
+              <li><strong>재머:</strong> <strong>비용 지불 없이 뒷면으로</strong> 개인영역에 배치만 하면 설치 완료! (실제 발동 시 비용 지불, AP 미소비).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <div class="action-header crack">
+            <h4 class="action-title">4. 크래킹 행동</h4>
+            <span class="action-badge">1 AP · 서버 침투</span>
+          </div>
+          <div class="action-body">
+            <ul>
+              <li>중앙서버 시스템카드의 보안트랙을 크래킹마커로 침투합니다.</li>
+              <li>선언한 색의 <strong>보유 리소스 개수만큼 크래킹포인트 생산</strong>(<strong>리소스 미소비!</strong>).</li>
+              <li>보안트랙 가장 오른쪽 칸 도착 시 <strong>즉시 크래킹 완료</strong> → 비용 패스 설치 &amp; 중앙서버 4장 보충!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3>설치 행동 세부 절차 — 프로그램 · 액션 · 재머 비교</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:110px;">카드 종류</th>
+            <th>설치 및 발동 단계별 처리</th>
+            <th style="width:190px;">적용 후 카드 처리</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-teal">
+            <td><strong>프로그램</strong><br><span class="badge-type bt-teal">Program</span></td>
+            <td>
+              ① 손에서 공개해 개인영역 배치 → ② 상대가 '설치 시 공개 재머' 발동 가능 → ③ 무효화되지 않았다면 카드 속성 리소스풀에서 <code>[X/Y]</code> 지불 (<strong>Y개 이상 보유 확인 후 위에서부터 X장 제거</strong>). 리소스 부족 시 설치 실패 &amp; 카드 제거.
+            </td>
+            <td>개인영역에 <strong>영구 배치</strong> (세로). 기동효과·자동효과 사용 가능.</td>
+          </tr>
+          <tr class="row-blue">
+            <td><strong>액션</strong><br><span class="badge-type bt-blue">Action</span></td>
+            <td>
+              프로그램과 동일한 ①~③ 단계를 거쳐 비용 지불 성공 후 효과창의 효과를 즉시 적용.
+            </td>
+            <td>적용이 무사히 끝나면 <strong>동일 속성의 리소스풀에 뒷면으로 할당!</strong> (단, 제한이 이미 가득 찼다면 할당 불가 → 보이드로 제거)</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>재머</strong><br><span class="badge-type bt-amber">Jammer</span></td>
+            <td>
+              <strong>[설치 시 (1 AP)]</strong> 비용 지불 없이 개인영역에 <strong>뒷면</strong> 배치.<br>
+              <strong>[발동 시 (0 AP)]</strong> ① 조건 충족 시 공개(미충족 재머는 제거) → ② 비용 <code>[X/Y]</code> 지불 → ③ 효과 적용.
+            </td>
+            <td>효과 적용 종료 후 <strong>액션처럼 동일 속성 리소스풀에 뒷면으로 할당!</strong> (제한 초과 시 보이드로 제거)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>크래킹 행동 4단계 &amp; 크래킹 완료 정밀 절차</h3>
+      <ol>
+        <li><strong>① 크래킹 선언:</strong> 크래킹 행동을 선언하며 <span class="c-red">적색</span>·<span class="c-blue">청색</span>·<span class="c-amber">황색</span> 중 <strong>어느 1가지 색</strong>으로 침투할지 함께 선언합니다.</li>
+        <li><strong>② 크래킹마커 회수 (선택):</strong> 원한다면 시스템카드 위에 놓여있던 자신의 크래킹마커를 캐릭터카드 위로 되돌릴 수 있습니다. <em>(강제가 아니며 가능하면 회수하지 않는 편이 유리합니다.)</em></li>
+        <li><strong>③ 크래킹포인트 생산:</strong> 선언한 색 리소스풀의 <strong>보유 리소스 개수만큼</strong> 해당 색 크래킹포인트를 생산합니다. <strong>이때 리소스는 소비되지 않습니다!</strong> (예: 적색 리소스 3장 → 적색 크래킹포인트 3 생산)</li>
+        <li><strong>④ 크래킹마커 이동:</strong>
+          <ul>
+            <li>자신의 크래킹마커 바로 <strong>다음 칸(오른쪽 칸)</strong> 색이 현재 크래킹포인트 색과 일치하면 <strong>포인트 1 소비하여 1칸 이동</strong>합니다 (포인트가 0이 되면 종료, 남는 포인트는 버려짐).</li>
+            <li><strong>분배 이동 가능:</strong> 포인트 3이 있다면 마커 1개를 3칸, 또는 2개를 2칸·1칸씩 나누어 이동할 수 있습니다.</li>
+            <li><strong>진입 규칙:</strong> 캐릭터 카드는 언제나 모든 시스템카드 보안트랙의 <strong>가장 왼쪽 첫 번째 칸과 연결</strong>된 것으로 취급합니다.</li>
+            <li><strong class="c-red">주 마커(컬러마커) 진입 차단:</strong> <strong>이미 주 크래킹마커(앞면/컬러마커)가 올라가 있는 시스템카드에는 새로운 크래킹마커가 외부에서 진입할 수 없습니다!</strong> (자신·상대 불문 주 마커로 시스템 선점 및 방어 가능)</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="tip-box">
+        <strong>⚡ 크래킹 완료 (즉시 처리!):</strong> 크래킹마커가 보안트랙 <strong>가장 오른쪽 칸</strong>에 도착하면 크래킹 행동 종료를 기다리지 않고 <strong>도중에 즉시</strong> 발생합니다.
+        <ul style="margin-top:6px; margin-bottom:0;">
+          <li>완료한 마커 주인이 즉시 그 시스템카드를 개인영역으로 가져와 <strong>비용 지불 없이 설치</strong>합니다.</li>
+          <li>그 카드 위에 있던 <strong>모든 크래킹마커(상대 마커 포함)</strong>는 각 주인의 캐릭터카드로 돌아갑니다.</li>
+          <li><strong>시스템 프로그램:</strong> 개인영역에 영구 잔류 / <strong>시스템 액션:</strong> 효과 적용 후 <strong>제거되어 시스템 보이드</strong>에 쌓음 (일반 액션과 달리 리소스풀에 할당하지 않음!).</li>
+          <li>즉시 시스템 덱 맨 위 카드를 공개해 <strong>중앙서버가 다시 4장</strong>이 되도록 보충합니다.</li>
+        </ul>
+      </div>
+
+      <h3>5. 자유행동 (0 AP)</h3>
+      <ul>
+        <li><strong>프로그램 기동효과 사용:</strong> 개인영역의 미소모 프로그램을 시계방향 90도 돌려 소모상태로 만들고 기동효과 실행 (비용 표기 <code>기동[*/*]</code>이 있으면 해당 속성 리소스 지불).</li>
+        <li><strong>재머 공개(발동):</strong> 설치 시 이미 AP를 소비했으므로, 조건이 맞을 때 공개하여 발동할 때는 AP를 소비하지 않습니다.</li>
+      </ul>
+
+      <!-- 5. 피해 · 방화벽 · 데이터유출 · 기타 세부 규칙 -->
+      <h2 id="sec-damage" class="section-header">5. 피해 · 데이터유출 · 기타 규칙 &amp; 게임 종료</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>💥 피해의 2가지 종류</h4>
+          <ul>
+            <li><strong>1. 덱 피해:</strong> 피해 수치만큼 상대(또는 대상) <strong>덱 맨 위에서 1장씩 제거하여 보이드</strong>로 보냅니다. (예: 덱 피해 2 → 덱 위 2장 보이드)</li>
+            <li><strong>2. 플레이어 피해:</strong> 개인보드 방화벽의 <strong>내구도 마커를 피해 수만큼 오른쪽으로 이동</strong>합니다.
+              <ul>
+                <li><strong>층 돌파 시 초과 피해 소멸:</strong> 마커가 해당 층 마지막 칸을 지나 오른쪽으로 넘어가면 <strong>바로 아랫줄 가장 왼쪽 칸</strong>에 놓고 <strong>남은 피해 이동을 즉시 멈춥니다!</strong></li>
+                <li><strong class="c-red">회복 제한:</strong> <strong>일단 아랫줄로 내려간 내구도 마커는 카드 효과로 '회복'하더라도 절대 윗줄로 다시 올라가지 않습니다!</strong></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mini-card">
+          <h4>📡 데이터유출 (층 돌파 보너스/효과)</h4>
+          <ul>
+            <li>내구도 마커가 방화벽 오른쪽을 넘어 <strong>아랫줄로 내려갈 때 즉시 발생</strong>합니다.</li>
+            <li><strong>1차 데이터유출 (1층→2층):</strong> 캐릭터 카드 <strong>위쪽</strong> 데이터유출 값 적용.</li>
+            <li><strong>2차 데이터유출 (2층→3층):</strong> 캐릭터 카드 <strong>아래쪽</strong> 데이터유출 값 적용.</li>
+            <li><strong>표기 <code>X/Y</code> 해석:</strong> 덱에서 <strong>Y장을 드로우</strong>하고, <strong>그 드로우한 카드 중 X장만 남기고 나머지(Y−X장)를 버립니다(보이드)</strong>.<br><em>예) <code>2/4</code> → 4장 드로우 후 그중 2장 선택해 손패에 남기고 2장 버림.</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>기타 세부 규칙 일람</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:155px;">규칙 항목</th>
+            <th>세부 처리 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>중앙서버 유지</strong></td>
+            <td>중앙서버에는 항상 시스템카드 <strong>4장</strong> 유지. 크래킹 완료로 획득 시 즉시 시스템 덱 맨 위 공개. 시스템 덱이 부족하면 <strong>시스템 보이드</strong>를 섞어 새 시스템 덱을 만듦.</td>
+          </tr>
+          <tr>
+            <td><strong>비용 표시 <code>[*/*]</code></strong></td>
+            <td>효과창 내 <code>[*/*]을 지불하라</code> 또는 <code>기동[*/*]</code>으로 표기. <code>[1/2]</code> = 조건비용 2, 소비비용 1. 지불 시 <strong>그 효과가 적힌 카드의 속성과 동일한 색 리소스</strong>로 지불.</td>
+          </tr>
+          <tr>
+            <td><strong>비용 할인/증가 <code>[±*/±*]</code></strong></td>
+            <td>예) <code>[-1/-2]</code> 적용 시 다음 설치 카드의 <strong>소비비용 1 할인, 조건비용 2 할인</strong>. <code>+</code> 부호는 반대로 비용 증가.</td>
+          </tr>
+          <tr>
+            <td><strong>기동효과 사용</strong></td>
+            <td>프로그램을 소모상태(90도 회전)로 하여 사용. 정리단계에 소모가 해제되므로 기본적으로 한 턴에 1회 사용.</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>프로그램 중복설치 불가</strong></td>
+            <td><strong>'애드온'</strong> 키워드가 없는 한, <strong>같은 이름의 프로그램을 한 개인영역에 2장 이상 설치 불가</strong>. 어떤 효과로 같은 프로그램을 2장 이상 조종하게 되면 <strong>그중 1장을 골라 제거</strong>해야 함(제거된 카드는 <strong>소유자의 보이드</strong>로 이동).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="warn-box">
+        <strong>🏁 게임의 종료 &amp; 승리 조건 (2인 기본):</strong><br>
+        어느 플레이어의 <strong>① 내구도가 0</strong>이 되거나(방화벽 마지막 3층의 가장 오른쪽 칸을 넘어감), <strong>② 드로우 시 덱이 부족</strong>해지면 게임이 즉시 종료되며, <strong>종료 조건을 만족시킨 플레이어의 상대 플레이어가 승리</strong>합니다!
+      </div>
+
+    </div><!-- /#tab-manual -->
+
+    <!-- ==================== TAB 2: 마스터마인드 & 덱 구성 ==================== -->
+    <div id="tab-mastermind" class="tab-content" style="display:none;">
+
+      <div class="mode-banner">
+        <h2 class="mode-title">🧠 마스터마인드 규칙 (3~4인) &amp; 커스텀 덱 구성</h2>
+        <p class="mode-sub">폭주한 단 한 명의 크래커 '마스터마인드'에 맞서 2~3명의 뉴로스내처가 협력하는 1 vs 다수 대전 모드와, 숙련자를 위한 30장 커스텀 덱빌딩 규격</p>
+      </div>
+
+      <!-- 6. 마스터마인드 규칙 -->
+      <h2 id="sec-mastermind" class="section-header indigo">6. 마스터마인드 규칙 (3인 · 4인 전용)</h2>
+      <p>플레이어 <strong>1명이 마스터마인드</strong>가 되어 나머지 플레이어들(3인: 1 vs 2 / 4인: 1 vs 3)과 대결합니다. 가능하면 <strong>게임에 가장 익숙한 플레이어</strong>가 마스터마인드를 맡는 것을 권장합니다.</p>
+
+      <h3>① 게임 준비 (2인전과의 차이점 포함)</h3>
+      <ol>
+        <li>각 플레이어는 개인보드, 덱, 캐릭터 마커 4개를 준비하고, 중앙에 시스템 덱과 중앙서버(4장)를 준비합니다.</li>
+        <li><strong>마스터마인드 결정:</strong> 자원, 지명 또는 무작위로 1명을 정합니다.</li>
+        <li><strong>마스터마인드 덱 준비 (8장):</strong> 우선 <strong>이벤트 카드</strong>를 덱 옆에 뒤집어 두고, 그 위에 나머지 마스터마인드 카드를 섞어 뒤집은 상태로 올립니다 → 이를 <strong>마스터마인드 덱</strong>이라 부르며 덱 옆 적당한 곳에 놓습니다.</li>
+        <li>각 플레이어는 캐릭터 카드의 초기핸드만큼 카드를 뽑고 초기 리소스만큼 할당합니다.</li>
+        <li><strong>액션 마커 초기 위치:</strong> <strong>모든 플레이어가 액션 마커를 3번 칸</strong>에 놓습니다. (2인전의 선공 2 AP / 후공 +1드로우 보정 없음!)</li>
+      </ol>
+
+      <h3>② 마스터마인드 턴 흐름 &amp; 전용 단계</h3>
+      <div class="flow-bar mastermind">
+        <div class="flow-node">
+          <strong>① 턴의 시작</strong>
+          <span>시작 효과 처리</span>
+        </div>
+        <span class="flow-sep">➜</span>
+        <div class="flow-node">
+          <strong>★ 마스터마인드 단계</strong>
+          <span>MM 카드 1장 드로우<br>+ 에너지토큰(3인:1 / 4인:2)</span>
+        </div>
+        <span class="flow-sep">➜</span>
+        <div class="flow-node">
+          <strong>③ 행동단계</strong>
+          <span>기본 행동 + MM 카드<br>(AP 미소비 무제한 사용)</span>
+        </div>
+        <span class="flow-sep">➜</span>
+        <div class="flow-node">
+          <strong>④ 정리단계</strong>
+          <span>소모 해제 + MM 카드<br><strong>최대 3장</strong> 남기고 버림</span>
+        </div>
+        <span class="flow-sep">➜</span>
+        <div class="flow-node">
+          <strong>⑤ 턴의 종료</strong>
+          <span>종료 효과 처리 후<br>시계방향 진행</span>
+        </div>
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:155px;">마스터마인드 전용 규칙</th>
+            <th>세부 내용</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-indigo">
+            <td><strong>진행 순서</strong></td>
+            <td><strong>마스터마인드부터 시계방향</strong>으로 진행. 일반 플레이어 턴은 기본 4단계와 동일하며, 마스터마인드만 턴의 시작과 행동단계 사이에 <strong>마스터마인드 단계</strong>가 추가됨.</td>
+          </tr>
+          <tr>
+            <td><strong>마스터마인드 단계 &amp; 에너지 토큰</strong></td>
+            <td>
+              ① 마스터마인드 덱에서 <strong>마스터마인드 카드 1장 드로우</strong>.<br>
+              ② 인원수에 따라 <strong>에너지토큰 획득</strong>: <strong>3인 게임 = 1개</strong>, <strong>4인 게임 = 2개</strong>.<br>
+              ③ 토큰은 캐릭터 카드 위에 배치하며, <strong>최대 8개</strong>까지만 소유 가능(초과 획득 불가).
+            </td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>마스터마인드 카드 사용 &amp; 강한 효과</strong></td>
+            <td>
+              • 자신의 행동단계에 <strong>액션포인트 소비 없이 원하는 만큼</strong> 사용 가능.<br>
+              • 기본 사용 시 <strong>위쪽 일반(약한) 효과</strong> 적용. 카드 <strong>중앙 숫자만큼 에너지토큰을 버리면 아래쪽 강한 효과</strong>를 대신 사용!<br>
+              • 사용한 카드는 <strong>마스터마인드 보이드</strong>에 앞면으로 쌓음(누구나 확인 가능, 순서 변경 금지).<br>
+              • <strong>정리단계 손패 제한:</strong> 마스터마인드 카드를 <strong>4장 이상</strong> 들고 있으면 <strong>3장만 남기고 버려야 함</strong>.
+            </td>
+          </tr>
+          <tr class="row-teal">
+            <td><strong>데이터유출 흡수</strong></td>
+            <td>다른 플레이어에게서 <strong>데이터유출이 발생할 때마다</strong> 마스터마인드는 <strong>에너지토큰 1개 획득</strong> (최대 8개 한도).</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>일반 플레이어 '무력화'</strong></td>
+            <td>
+              마스터마인드가 아닌 플레이어가 패배 조건(내구도 0 또는 덱 고갈)을 충족시키면 즉시 탈락/종료되지 않고 <strong>무력화</strong>됩니다!<br>
+              ① <strong>손패 + 덱 + 보이드를 모두 잘 섞은 뒤</strong> 덱에서 <strong>카드 2장 드로우</strong>.<br>
+              ② 이후 그 플레이어는 자신의 차례에 <strong>액션포인트를 1개만</strong> 사용할 수 있습니다.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>승리 &amp; 종료 조건</strong></td>
+            <td>
+              • <strong>일반 플레이어 팀 승리:</strong> 마스터마인드 자신이 패배 조건(내구도 0 또는 덱 고갈) 충족.<br>
+              • <strong>마스터마인드 승리:</strong> 다른 <strong>모든 플레이어가 무력화</strong>되었을 때.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 7. 커스텀 덱 구성 규칙 -->
+      <h2 id="sec-deckbuilding" class="section-header">7. 커스텀 덱 구성 규칙 &amp; 실전 잔룰 체크리스트</h2>
+
+      <p>기본 구축덱 4종에 익숙해지면 카드를 자유롭게 섞어 자신만의 덱을 제작할 수 있습니다. 다음 <strong>6가지 규격</strong>을 반드시 준수해야 합니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:165px;">덱 구성 항목</th>
+            <th>공식 규격 및 예시</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 덱 총 매수</strong></td>
+            <td>덱은 반드시 정확히 <strong>30장</strong>으로 구성.</td>
+          </tr>
+          <tr>
+            <td><strong>2. 캐릭터 카드</strong></td>
+            <td>덱(30장)과 별개로 <strong>캐릭터카드 1장</strong> 준비 (총 31장).</td>
+          </tr>
+          <tr>
+            <td><strong>3. 마크 제한</strong></td>
+            <td><strong>해당 캐릭터카드의 고유 마크</strong>와 <strong>중립 마크</strong> 카드만 투입 가능 (타 캐릭터 고유 마크 카드 금지).</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>4. 등급별 투입 한도</strong></td>
+            <td>
+              • <span class="badge-type bt-amber">골드 (노랑 테두리)</span> 최대 <strong>1장</strong><br>
+              • <span class="badge-type bt-teal">그린 (녹색 테두리)</span> 최대 <strong>2장</strong><br>
+              • <span class="badge-type bt-gray">그레이 (회색 테두리)</span> 최대 <strong>3장</strong>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>5. 일러스트 무관</strong></td>
+            <td>카드 일러스트와 캐릭터 일러스트가 동일할 필요는 없음 (마크만 일치하면 투입 가능).</td>
+          </tr>
+          <tr class="row-blue">
+            <td><strong>6. 속성별 장수 허용 오차 (±1)</strong></td>
+            <td>
+              캐릭터카드에 표기된 <strong>덱구성 제한보다 속성별로 1장 많거나 1장 적게만</strong> 구성 가능 (총합은 항상 30장).<br>
+              <em>예) 덱구성 제한이 <code>10 / 10 / 10</code>이라면 → <code>11 / 9 / 10</code>, <code>10 / 10 / 10</code>, <code>9 / 10 / 11</code> 가능. (<code>12 / 9 / 9</code> 불가)</em>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>📌 실전에서 가장 자주 헷갈리는 핵심 잔룰 6선</h3>
+      <div class="info-box">
+        <ul style="margin-bottom:0;">
+          <li><strong>비용 <code>[X/Y]</code> 혼동 주의:</strong> 앞 숫자 <code>X</code>가 버리는 수(소비), 뒤 숫자 <code>Y</code>가 최소 필요 수(조건)입니다. 항상 리소스풀 <strong>위에서부터</strong> 제거합니다!</li>
+          <li><strong>액션·재머 vs 시스템 액션의 귀결 차이:</strong> 일반 <strong>액션·재머</strong>는 효과 종료 후 <strong>동일 속성 리소스풀에 뒷면 할당</strong>(제한 초과 시 보이드)되지만, 중앙서버에서 크래킹한 <strong>시스템 액션</strong>은 효과 적용 후 <strong>시스템 보이드로 제거</strong>됩니다.</li>
+          <li><strong>크래킹은 리소스 미소비 + 즉시 완료:</strong> 크래킹포인트 생산 시 리소스는 버리지 않으며, 보안트랙 맨 오른쪽 칸 도착 시 <strong>행동 도중 즉시</strong> 설치 및 마커 전원 귀환이 일어납니다.</li>
+          <li><strong>주 크래킹마커(컬러)의 방어 역할:</strong> 이미 주 크래킹마커가 올라가 있는 시스템카드에는 외부에서 새로운 크래킹마커가 진입할 수 없습니다.</li>
+          <li><strong>방화벽 층 돌파 = 오버킬 차단 + 영구 하락:</strong> 층 마지막 칸을 넘어 다음 층 왼쪽 칸으로 가면 남은 피해는 모두 무시되지만, 한 번 내려간 층은 회복해도 윗층으로 복귀할 수 없습니다.</li>
+          <li><strong>덱 고갈 패배 시점:</strong> 덱이 0장이 된 순간 바로 지는 것이 아니라, <strong>드로우해야 할 때 남은 카드가 부족하면</strong> 패배합니다!</li>
+        </ul>
+      </div>
+
+    </div><!-- /#tab-mastermind -->
+
+    <!-- ==================== TAB 3: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header">📝 나만의 하우스 룰 &amp; 메모 관리</h2>
+      <p style="color:#475569; margin-bottom:14px;">
+        자주 사용하는 커스텀 덱 레시피, 캐릭터별 상성 메모, 모임 하우스 룰을 브라우저(LocalStorage)에 안전하게 저장하고 JSON 파일로 백업·복원할 수 있습니다.
+      </p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 제리 넷버스 커스텀 덱 / 3인 마스터마인드 팁)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div><!-- /#tab-notes -->
+
+  </div><!-- /.card -->
+
+  <script>
+    (function() {
+      // 1. 탭 전환 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'the_dome_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `the_dome_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

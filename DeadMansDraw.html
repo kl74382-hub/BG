@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>데드 맨스 드로우 (Dead Man's Draw) – 통합 웹 매뉴얼 &amp; 특수 카드·인어 규칙·FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f0f5f7;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(12, 45, 62, 0.10);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #fef08a;
+      border-color: #0e7490;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0c2d3e;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #081e29;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #154c66;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-dmd {
+      background: #ecfeff;
+      color: #0c2d3e;
+      border: 1px solid #67e8f9;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #0e7490;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(14, 116, 144, 0.18);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #0c2d3e;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #ecfeff;
+      border-color: #0e7490;
+      color: #0c2d3e;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #64748b;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #b91c1c;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f0fdfa;
+      color: #0c2d3e;
+      border-color: #0e7490;
+    }
+    .tab-btn.active {
+      background: #0c2d3e;
+      color: #fef08a;
+      border-color: #0c2d3e;
+      box-shadow: 0 2px 8px rgba(12, 45, 62, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .tab-btn.active .tab-count {
+      background: #0e7490;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(12, 45, 62, 0.07);
+      border: 1px solid #dbe5ea;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #0c2d3e;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #0c2d3e;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+    }
+    .pill.teal    { background: #ecfeff; color: #0c2d3e; border-color: #67e8f9; }
+    .pill.crimson { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+    .pill.gold    { background: #fef3c7; color: #78350f; border-color: #fcd34d; }
+    .pill.green   { background: #ecfdf5; color: #065f46; border-color: #6ee7b7; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #dbe5ea;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1e293b;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #ecfeff;
+      border-color: #0e7490;
+      color: #0c2d3e;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0c2d3e;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #0e7490;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.crimson {
+      color: #7f1d1d;
+      border-bottom-color: #b91c1c;
+    }
+    h2.section-header.gold {
+      color: #78350f;
+      border-bottom-color: #d97706;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0c2d3e;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #0c2d3e 0%, #155e75 58%, #7f1d1d 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 110px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #f8fafc; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #0c2d3e;
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-safe td   { background: #ecfdf5 !important; }
+    .row-amber td  { background: #fffbeb !important; }
+    .row-danger td { background: #fef2f2 !important; }
+    .row-teal td   { background: #ecfeff !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #ecfeff;
+      border: 1px solid #a5f3fc;
+      border-left: 4px solid #0e7490;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #0c2d3e;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #b91c1c;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-green   { color: #065f46; font-weight: 800; }
+    .c-amber   { color: #92400e; font-weight: 800; }
+    .c-red     { color: #b91c1c; font-weight: 800; }
+    .c-teal    { color: #0e7490; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-green   { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+    .bt-amber   { background: #fef3c7; color: #78350f; border: 1px solid #fcd34d; }
+    .bt-red     { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-teal    { background: #cffafe; color: #155e75; border: 1px solid #67e8f9; }
+    .bt-dark    { background: #0c2d3e; color: #ffffff; border: 1px solid #081e29; }
+    .bt-purple  { background: #f3e8ff; color: #581c87; border: 1px solid #d8b4fe; }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0c2d3e;
+      border-bottom: 1px solid #dbe5ea;
+      padding-bottom: 5px;
+    }
+
+    /* 전리품 & 특수 카드 헤더 (어두운 배경 고대비 명시) */
+    .suit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .suit-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .suit-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .suit-header.teal    { background: linear-gradient(135deg, #0c2d3e 0%, #0e7490 100%); }
+    .suit-header.crimson { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
+    .suit-header.gold    { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
+    .suit-header.emerald { background: linear-gradient(135deg, #064e3b 0%, #047857 100%); }
+    .suit-header.slate   { background: linear-gradient(135deg, #1e293b 0%, #475569 100%); }
+    .suit-header h3,
+    .suit-header h4,
+    .suit-header .suit-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .suit-header .suit-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fef08a;
+      background: rgba(15, 23, 42, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .suit-body {
+      padding: 10px 13px;
+      font-size: 12.6px;
+      color: #1e293b;
+    }
+
+    /* 탭 상단 배너 (어두운 배경 고대비 명시) */
+    .exp-banner {
+      background: linear-gradient(135deg, #0c2d3e 0%, #155e75 55%, #78350f 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner.mermaid {
+      background: linear-gradient(135deg, #0c2d3e 0%, #0e7490 55%, #065f46 100%);
+    }
+    .exp-banner.faq {
+      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 55%, #0c2d3e 100%);
+    }
+    .exp-banner h2,
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f1f5f9;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #f8fafc;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #0c2d3e;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #78350f;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #0c2d3e;
+      color: #ffffff;
+      outline: 2px solid #0e7490;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #dbe5ea;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #0e7490;
+      box-shadow: 0 0 0 2px rgba(14, 116, 144, 0.16);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #0c2d3e;
+      color: #ffffff;
+      border: 1px solid #081e29;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #155e75; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #ecfeff; border-color: #0e7490; color: #0c2d3e; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0c2d3e;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #0c2d3e; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .suit-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .exp-banner, .suit-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .badge-type, .pill,
+      .row-safe td, .row-amber td, .row-danger td, .row-teal td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="DeadMansDraw_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-dmd">🏴‍☠️ Dead Man's Draw</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="전리품·특수 카드·인어 규칙·FAQ 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-traits">
+      <span>🏴‍☠️ 특수 카드 18종</span>
+      <span class="tab-count">18</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-variants">
+      <span>🧜 인어 · 변형 · 파티</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 에라타 &amp; FAQ</span>
+      <span class="tab-count">10</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">
+        <span>🏴‍☠️ 데드 맨스 드로우 (Dead Man's Draw)</span>
+      </h1>
+      <p class="game-hero-subtitle">
+        10종 해적 전리품을 한 장씩 뽑아 기능을 연쇄 발동하고 '꽝!'이 터지기 전에 수집하는 푸시 유어 럭 카드 게임 — 기본 규칙 + 특수 카드 18종 + 인어/변형/파티 규칙 + 공식 에라타·FAQ 통합 참조표
+      </p>
+      <div class="meta-pills">
+        <span class="pill teal">👥 2~4인 (2세트 파티 5~8인)</span>
+        <span class="pill gold">⏱️ 10~15분</span>
+        <span class="pill crimson">🃏 푸시 유어 럭 · 셋 컬렉션 · 핸드 연쇄</span>
+        <span class="pill green">✍️ Derek Paxton · Leo Li · Chris Bray</span>
+        <span class="pill">📘 한국어판 v1.0 (보드엠 팩토리 / Mayday Games)</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (클릭 시 해당 탭 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-setup" class="chip-link">1. 구성 &amp; 세팅</a>
+        <a href="#sec-turn" class="chip-link">2. 진행 · 꽝! · 수집 · 승리</a>
+        <a href="#sec-loot" class="chip-link">3. 전리품 10종 기능</a>
+        <a href="#sec-timing" class="chip-link">4. 타이밍 &amp; 연쇄 핵심</a>
+        <a href="#sec-traits" class="chip-link">🏴‍☠️ 특수 카드 18종 도감</a>
+        <a href="#sec-mermaid" class="chip-link">🧜 인어 규칙</a>
+        <a href="#sec-variants" class="chip-link">🎲 변형 &amp; 5~8인 파티</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 에라타 &amp; FAQ 10선</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 (기본 게임) ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+
+      <div class="flow-bar">
+        <div class="flow-node"><strong>1. 카드 뽑기</strong><span>뽑는 더미에서 1장 공개<br>플레이 공간에 일렬 배치</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>2. 중복 판정</strong><span>같은 종류 나오면 즉시 <strong>꽝!</strong><br>(기능 미발동 · 닻 예외)</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>3. 기능 강제 발동</strong><span>닻·열쇠·상자 외 모든 카드<br>플레이 공간 배치 즉시 사용</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>4. 계속 도전 / 수집</strong><span>계속 뽑기 또는 수집 선택<br>(열쇠+상자 보너스 정산)</span></div>
+      </div>
+
+      <!-- 1. 게임 구성 및 초기 세팅 -->
+      <h2 id="sec-setup" class="section-header">1. 게임 구성품 및 초기 세팅</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📦 구성품 목록</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>전리품 카드 60장:</strong> 10종류 × 각 6장.
+              <br>• 일반 9종류: <code>2~7점</code>
+              <br>• <strong>인어:</strong> <code>4~9점</code> <em>(기본 게임은 이 60장만 사용)</em>
+            </li>
+            <li><strong>특수 카드 18장:</strong> 고유 지속 능력 카드 <em>(이 중 <code>사이렌</code>은 인어 규칙 전용)</em>.</li>
+            <li><strong>추가 인어 카드 2장:</strong> 귀퉁이 마크가 있는 <code>2점·3점</code> 인어 <em>(인어 규칙 전용)</em>.</li>
+            <li><strong>변형 규칙 카드 6장:</strong> 게임 조건을 바꾸는 무작위 변형 카드.</li>
+            <li><strong>참조 카드 8장:</strong> 게임 요약 카드 4장 + 전리품 기능 참조 카드 4장.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>⚙️ 기본 게임 세팅 (3단계)</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>버리는 카드 더미 (10장):</strong> 60장 중 <strong>종류별 최저 점수 1장씩</strong>(일반 9종 <code>2점</code> + 인어 <code>4점</code>)을 빼내어 테이블 중앙 한쪽에 <strong>앞면</strong>이 보이게 모음.</li>
+            <li><strong>뽑는 카드 더미 (50장):</strong> 남은 50장을 잘 섞어 뒷면으로 중앙 옆에 배치.</li>
+            <li><strong>플레이 공간 &amp; 저장고:</strong> 두 더미 사이에 카드 <strong>10장</strong>이 일렬로 놓일 플레이 공간 확보. 각 플레이어 앞을 <strong>저장고</strong>(최대 10개 종류 그룹)로 사용.</li>
+            <li><strong>선 정하기:</strong> 무작위로 선 결정(게임 요약 카드 뒷면 활용 가능). 필요 시 요약·참조 카드 배포.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>📌 기본 게임 제외 구성품:</strong> 기본 게임에서는 <strong>특수 카드(18장)</strong>, <strong>추가 인어 카드(2장)</strong>, <strong>변형 규칙 카드(6장)</strong>를 사용하지 않습니다. 익숙해지면 특수 카드나 인어 규칙·변형 카드를 자유롭게 조합해 플레이하세요.
+      </div>
+
+      <!-- 2. 게임 진행 · 꽝! · 수집 · 승리 -->
+      <h2 id="sec-turn" class="section-header">2. 게임 진행 · 꽝!(Bust) · 수집 &amp; 게임 종료</h2>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:130px;">진행 단계</th><th>세부 규칙 및 예외</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-teal">
+            <td><strong>① 카드 뽑기 &amp;<br>기능 강제 발동</strong></td>
+            <td>
+              • 뽑는 카드 더미에서 1장을 뽑아 <strong>플레이 공간</strong>에 기존 카드 옆으로 <strong>순서대로 줄을 이루게</strong> 놓습니다.<br>
+              • <strong>중요한 규칙 (강제 발동):</strong> 플레이 공간에 카드가 놓이면 그 카드가 어디서 왔든(뽑는 더미, 버리는 더미, 저장고) <strong>반드시 해당 카드의 기능을 사용</strong>해야 합니다.<br>
+              • <strong>타이밍 예외 3종:</strong> <code>닻</code> · <code>열쇠</code> · <code>상자</code>는 놓을 때가 아니라 <strong>차례 종료(수집/꽝!) 시</strong> 발동합니다.
+            </td>
+          </tr>
+          <tr class="row-danger">
+            <td><strong>② 꽝! (Bust)</strong></td>
+            <td>
+              • 새로 뽑은(또는 갈고리·검·지도 등으로 놓으려는) 카드가 <strong>이미 플레이 공간에 있는 카드와 같은 종류</strong>라면 즉시 <strong>'꽝!'</strong>이 터집니다.<br>
+              • <strong>발동 시점:</strong> '꽝!'은 터뜨린 카드가 플레이 공간에 <strong>놓이기 전에</strong> 발동하므로, <strong>'꽝!'을 일으킨 카드의 기능은 발동되지 않습니다.</strong><br>
+              • <strong>처리:</strong> 플레이 공간의 모든 카드(이번에 뽑은 카드 포함)를 <strong>버리는 카드 더미</strong>로 보내고 카드를 얻지 못한 채 차례 즉시 종료. <em>(단, 플레이 공간에 <code>닻</code>이 있으면 닻 이전 카드 보호 예외 적용!)</em>
+            </td>
+          </tr>
+          <tr class="row-safe">
+            <td><strong>③ 수집 (Bank)</strong></td>
+            <td>
+              • 새 카드를 뽑는 대신 <strong>'수집'</strong>을 선택하면 플레이 공간의 모든 카드를 자신의 <strong>저장고</strong>로 가져오며 차례를 마칩니다.<br>
+              • <strong>열쇠+상자 보너스:</strong> 수집 시 플레이 공간에 열쇠와 상자가 모두 있다면, 버리는 카드 더미를 섞은 뒤 <strong>이번에 수집한 장수만큼</strong> 추가로 뽑아 저장고로 가져옵니다.<br>
+              • <strong>저장고 정리 규칙:</strong> 종류별로 구분해 <strong>내림차순(가장 높은 숫자가 맨 위)</strong>으로 약간씩 겹쳐 <strong>모든 카드의 숫자가 보이도록 항상 공개</strong>해야 합니다.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>④ 차례 넘기기</strong></td>
+            <td>'꽝!'이 터지거나 '수집'을 마치면 차례 종료 → <strong>왼쪽 플레이어</strong>로 차례 진행.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>⑤ 게임 종료 &amp;<br>승리 / 동점</strong></td>
+            <td>
+              • <strong>종료 조건:</strong> 누군가 뽑는 더미의 <strong>마지막 카드</strong>를 뽑은 뒤 <strong>그 플레이어의 차례가 끝나면</strong> 게임 종료. <em>(누구든 도중에 뽑는 더미 남은 장수를 확인 가능)</em><br>
+              • <strong>점수 계산:</strong> 각자 저장고에서 <strong>종류별로 가장 높은 숫자 1장만</strong> 점수 합산. <em>(예: 인어 4·6·7 보유 → 인어 점수 <code>7점</code>)</em><br>
+              • <strong>동점 처리:</strong> 저장고에 있는 <strong>모든 카드의 총 장수</strong>가 더 많은 플레이어 승리 → 장수까지 같으면 <strong>공동 승리</strong>.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 3. 전리품 카드 10종 기능 -->
+      <h2 id="sec-loot" class="section-header">3. 전리품 카드 10종 기능 &amp; 타이밍 총정리</h2>
+      <p>모든 전리품은 기본 게임 기준 <code>2~7점</code>(인어만 <code>4~9점</code>)으로 구성됩니다. <span class="badge-type bt-red">즉시 강제</span> 카드는 플레이 공간에 놓이자마자 반드시 해결해야 합니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:105px;">전리품 (영문)</th>
+            <th style="width:65px;">점수</th>
+            <th style="width:88px;">발동 시점</th>
+            <th>기능 및 핵심 예외 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-safe">
+            <td><strong>⚓ 닻</strong><br><small>Anchor</small></td>
+            <td><code>2~7</code></td>
+            <td><span class="badge-type bt-green">꽝! 시 발동</span></td>
+            <td>
+              • '꽝!'이 터져도 <strong>이 카드 바로 전까지 놓인 카드들</strong>은 수집할 수 있습니다.<br>
+              • <strong>주의:</strong> 닻 카드 자체와 닻 이후에 놓인 카드(및 '꽝!' 유발 카드)는 버려집니다.<br>
+              • <em>예: [인어 → 대포 → 닻 → 인어(꽝!)] ⇒ 인어·대포 수집 / 닻·두 번째 인어 버림.</em>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>🪝 갈고리</strong><br><small>Hook</small></td>
+            <td><code>2~7</code></td>
+            <td><span class="badge-type bt-red">즉시 강제</span></td>
+            <td>
+              • <strong>자신의 저장고</strong>에서 한 종류 그룹의 <strong>맨 위 카드 1장</strong>을 플레이 공간 다음 자리에 놓고 기능을 사용합니다.<br>
+              • <strong>강제 주의:</strong> 놓을 수 있는 카드가 '꽝!'을 터뜨릴 수밖에 없어도 <strong>반드시 실행</strong>해야 하며, '꽝!' 시 저장고에서 꺼낸 카드도 함께 잃습니다.<br>
+              • 저장고에 카드가 한 장도 없다면 무시합니다.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>💣 대포</strong><br><small>Cannon</small></td>
+            <td><code>2~7</code></td>
+            <td><span class="badge-type bt-red">즉시 강제</span></td>
+            <td>
+              • <strong>상대방 저장고</strong>의 카드 중 한 종류 그룹의 <strong>맨 위 카드 1장</strong>을 버리는 카드 더미에 버립니다.<br>
+              • 어느 상대방에게도 버릴 수 있는 카드가 없다면 무시합니다.
+            </td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>🗝️ 열쇠 &amp;<br>🧰 상자</strong><br><small>Key &amp; Chest</small></td>
+            <td>각 <code>2~7</code></td>
+            <td><span class="badge-type bt-amber">수집 시 발동</span></td>
+            <td>
+              • 수집할 때 플레이 공간에 <strong>열쇠와 상자가 모두</strong> 있다면, 버리는 카드 더미를 섞은 뒤 <strong>이번에 수집하는 총 장수만큼</strong> 카드를 뽑아 저장고로 가져옵니다.<br>
+              • 버리는 카드 더미에 카드가 부족하면 남은 카드를 <strong>모두</strong> 가져옵니다.<br>
+              • <em>예: 열쇠·상자 포함 5장 수집 → 버리는 더미 섞어 5장 추가 획득!</em>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>🗺️ 지도</strong><br><small>Map</small></td>
+            <td><code>2~7</code></td>
+            <td><span class="badge-type bt-red">즉시 강제</span></td>
+            <td>
+              • 버리는 카드 더미를 섞은 뒤 <strong>3장을 공개</strong>하고, 그중 <strong>1장을 선택</strong>해 플레이 공간 다음 자리에 놓고 기능을 사용합니다.<br>
+              • 이 기능으로 '꽝!'이 터질 수 있습니다. 버리는 더미에 3장 이하만 있다면 가능한 만큼 공개합니다. <em>(선택하지 않은 카드는 버리는 더미로 복귀)</em>
+            </td>
+          </tr>
+          <tr class="row-teal">
+            <td><strong>🔮 예언구</strong><br><small>Oracle</small></td>
+            <td><code>2~7</code></td>
+            <td><span class="badge-type bt-teal">즉시 발동</span></td>
+            <td>
+              • 뽑는 카드 더미 맨 위의 <strong>다음 카드 1장을 공개</strong>합니다.<br>
+              • 공개된 카드를 이어서 뽑거나, 뽑지 않고 즉시 <strong>수집</strong>을 선택해 차례를 마칠 수 있습니다.<br>
+              • 수집을 선택하면 공개했던 카드는 다시 뽑는 더미 맨 위에 <strong>뒷면</strong>으로 돌려놓습니다.<br>
+              • 예언구가 뽑는 더미의 마지막 카드라면 기능을 무시합니다.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>⚔️ 검</strong><br><small>Sword</small></td>
+            <td><code>2~7</code></td>
+            <td><span class="badge-type bt-red">즉시 강제</span></td>
+            <td>
+              • <strong>상대방 저장고</strong>에서 한 종류 그룹의 <strong>맨 위 카드 1장</strong>을 플레이 공간 다음 자리에 놓고 기능을 사용합니다.<br>
+              • <strong>선택 제한:</strong> 반드시 <strong>자신의 저장고에 없는 종류</strong>만 선택 가능합니다.<br>
+              • <strong>강제 주의:</strong> 놓을 수 있는 카드가 '꽝!'을 터뜨릴 수밖에 없어도 반드시 실행해야 합니다.<br>
+              • <em>예: 내 저장고에 닻·갈고리·대포가 있으면 상대의 닻·갈고리·대포는 선택 불가.</em>
+            </td>
+          </tr>
+          <tr class="row-danger">
+            <td><strong>🐙 크라켄</strong><br><small>Kraken</small></td>
+            <td><code>2~7</code></td>
+            <td><span class="badge-type bt-red">즉시 강제</span></td>
+            <td>
+              • 크라켄이 놓이면 반드시 <strong>추가로 2장의 카드</strong>를 강제로 더 뽑아 사용해야 합니다.<br>
+              • <strong>연쇄 충족 규칙:</strong> 크라켄 다음 카드가 <code>갈고리</code>·<code>검</code>·<code>지도</code>여서 그 기능으로 카드 1장이 더 플레이 공간에 놓이면 강제 조건(총 2장 추가 배치)이 <strong>완료</strong>됩니다. 즉, <strong>어떤 방식으로든 크라켄 이후 플레이 공간에 2장이 더 놓이면</strong> 조건이 끝납니다.
+            </td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>🧜 인어</strong><br><small>Mermaid</small></td>
+            <td><strong><code>4~9</code></strong></td>
+            <td><span class="badge-type bt-dark">기능 없음</span></td>
+            <td>
+              • 기본 게임에서는 특별한 기능이 없지만 점수가 다른 전리품(2~7점)보다 높은 <strong>4~9점</strong>입니다.<br>
+              • <em>※ '인어 규칙' 적용 시 2~7점으로 교체되며 플레이 공간 카드 재발동 기능이 부여됩니다(인어 탭 참조).</em>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 4. 핵심 규칙 심화 -->
+      <h2 id="sec-timing" class="section-header">4. 플레이 시 실수하기 쉬운 핵심 규칙 4가지</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🔗 연쇄 배치 순서의 중요성</h4>
+          <p style="margin:0;">플레이 공간의 카드는 반드시 <strong>놓인 순서대로 가로 일렬</strong>로 둡니다. <strong>닻</strong>의 보호 범위("닻 바로 전까지")와 <strong>크라켄</strong>의 강제 2장 카운트, 그리고 <strong>인어 규칙</strong>에서 카드를 인어 다음 자리로 옮길 때 순서가 승패를 가릅니다.</p>
+        </div>
+        <div class="mini-card">
+          <h4>⚠️ 자폭 강제 (갈고리 · 검 · 지도)</h4>
+          <p style="margin:0;">보드게임 공식 규칙은 <strong>갈고리·검·지도</strong>의 기능을 <strong>선택이 아닌 의무</strong>로 규정합니다. 선택 가능한 카드가 모두 플레이 공간과 겹쳐 '꽝!'이 확정되더라도 반드시 내려놓고 '꽝!'을 맞아야 합니다. <em>(디지털 앱 버전과의 대표적 차이!)</em></p>
+        </div>
+        <div class="mini-card">
+          <h4>🐙 크라켄 강제 2장 + 예언구</h4>
+          <p style="margin:0;">크라켄으로 강제 2장을 채우는 도중 첫 번째로 <strong>예언구</strong>를 뽑으면 다음 카드를 미리 볼 수는 있지만, 크라켄의 2장 강제 조건이 아직 남았으므로 <strong>수집을 선택해 멈출 수 없습니다.</strong> (단, 2번째 카드가 예언구라면 강제 조건 완료 후이므로 수집 가능!)</p>
+        </div>
+        <div class="mini-card">
+          <h4>📊 저장고 내림차순 공개 원칙</h4>
+          <p style="margin:0;">저장고의 모든 종류 그룹은 항상 <strong>가장 높은 숫자가 맨 위</strong>로 가도록 정렬하고, 아래 카드의 숫자까지 모두 보이게 살짝 겹쳐둡니다. 대포·검·갈고리는 항상 <strong>맨 위(최고 점수) 카드</strong>를 대상으로 합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: 특수 카드 18종 도감 ==================== -->
+    <div id="tab-traits" class="tab-content" style="display:none;">
+      <div class="exp-banner">
+        <h2 class="exp-title">🏴‍☠️ 특수 카드 18종 완전 도감 (Trait Cards)</h2>
+        <p class="exp-sub">각 플레이어에게 고유한 해적 패시브 능력을 부여하는 18종의 특수 카드 — 기본 17종 + 인어 규칙 전용 '사이렌' 1종</p>
+      </div>
+
+      <h2 id="sec-traits" class="section-header">특수 카드 준비 및 사용 원칙</h2>
+      <div class="info-box">
+        <strong>⚙️ 준비 및 강제 규칙 (규칙서 p.10):</strong>
+        <ul style="margin:6px 0 0 0;">
+          <li>게임 준비 전, 각 플레이어에게 무작위로 <strong>특수 카드 2장</strong>을 나눠줍니다. 각자 <strong>1장을 선택</strong>해 자기 앞에 공개하고 나머지 1장은 버립니다.</li>
+          <li><strong>강제 적용:</strong> 게임 중 조건이 충족되어 가능하다면 자신의 특수 능력은 <strong>반드시 사용</strong>해야 합니다.</li>
+          <li><strong>사이렌 주의:</strong> <code>사이렌</code> 특수 카드는 <strong>'인어 규칙'으로 플레이할 때만</strong> 특수 카드 더미에 포함합니다.</li>
+        </ul>
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:125px;">특수 카드명</th>
+            <th style="width:88px;">연관 전리품</th>
+            <th style="width:76px;">적용 대상</th>
+            <th>특수 능력 상세 및 예외 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-amber">
+            <td><strong>황금 비늘</strong></td>
+            <td><span class="badge-type bt-amber">🧜 인어</span></td>
+            <td>자신</td>
+            <td>게임 종료 시 <strong>인어 점수 계산에 <code>+5점</code></strong>이 추가됩니다.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>카사노바</strong></td>
+            <td><span class="badge-type bt-amber">🧜 인어</span></td>
+            <td>자신</td>
+            <td>
+              • 당신이 인어를 뽑으면 <strong>그 즉시 당신의 저장고로</strong> 가져옵니다.<br>
+              • <strong>크라켄 주의:</strong> 크라켄을 뽑은 뒤 나온 인어는 플레이 공간에 놓이지 않고 즉시 저장고로 가므로 <strong>크라켄 강제 2장 조건을 만족시킬 수 없습니다.</strong><br>
+              • <em>※ 인어 규칙 시 효과 변경:</em> 인어가 아니라 <strong>인어로 선택한 카드</strong>를(기능 미사용) 저장고로 가져옵니다.
+            </td>
+          </tr>
+          <tr class="row-teal">
+            <td><strong>사이렌</strong><br><small>(인어 규칙 전용)</small></td>
+            <td><span class="badge-type bt-teal">🧜 인어</span></td>
+            <td>상대 견제</td>
+            <td>
+              • <strong>인어 규칙에서만 사용!</strong> 상대가 인어 기능을 사용할 때, 상대가 인어로 선택한 카드를 즉시 <strong>자신의 저장고</strong>로 가져옵니다(가져오는 카드의 기능은 사용하지 않음).<br>
+              • <em>예: 상대가 인어로 검을 선택 → 검은 즉시 사이렌 보유자의 저장고로 이동, 검 기능도 미발동.</em>
+            </td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>강탈</strong></td>
+            <td><span class="badge-type bt-amber">🗝️ 열쇠/상자</span></td>
+            <td>상대 공격</td>
+            <td>
+              • 열쇠+상자로 받는 추가 보너스를 버리는 더미 대신 <strong>상대 플레이어 1명의 저장고</strong>에서 가져옵니다.<br>
+              • 여러 플레이어에게 나눠서 가져올 수 없으며, 선택한 상대의 카드가 부족하면 <strong>가능한 만큼만</strong> 가져옵니다. <em>(모자란 장수를 버리는 더미에서 보충하지 않음!)</em>
+            </td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>보물 사냥꾼</strong></td>
+            <td><span class="badge-type bt-amber">🗝️ 열쇠/상자</span></td>
+            <td>자신</td>
+            <td>열쇠+상자 조합으로 받는 보너스 카드 장수가 <strong>2배</strong>가 됩니다. <em>(예: 5장 수집 시 10장 보너스)</em></td>
+          </tr>
+          <tr>
+            <td><strong>항해사</strong></td>
+            <td><span class="badge-type bt-teal">🗺️ 지도</span></td>
+            <td>자신</td>
+            <td>지도를 사용할 때 3장만 공개하는 대신, <strong>버리는 카드 더미의 모든 카드</strong>를 보고 그중 1장을 선택합니다.</td>
+          </tr>
+          <tr class="row-danger">
+            <td><strong>일등 포수</strong></td>
+            <td><span class="badge-type bt-red">💣 대포</span></td>
+            <td>상대 공격</td>
+            <td>대포로 공격하는 상대 저장고에서 맨 위 1장이 아니라 <strong>한 종류 그룹 전부</strong>를 버리는 카드 더미로 버립니다.</td>
+          </tr>
+          <tr class="row-danger">
+            <td><strong>약탈자</strong></td>
+            <td><span class="badge-type bt-red">💣 대포</span></td>
+            <td>상대 공격</td>
+            <td>대포로 파괴한 카드를 버리는 카드 더미에 버리지 않고 <strong>자신의 저장고</strong>로 가져옵니다.</td>
+          </tr>
+          <tr class="row-danger">
+            <td><strong>오발탄</strong></td>
+            <td><span class="badge-type bt-red">💣 대포</span></td>
+            <td>상대 견제</td>
+            <td>대포를 뽑은 <strong>상대</strong>는 대포 기능을 사용하지 못합니다. 대신 그 상대는 <strong>자신의 저장고에 있는 카드 중 가장 높은 숫자 카드 1장</strong>을 버려야 합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>영험한 시선</strong></td>
+            <td><span class="badge-type bt-teal">🔮 예언구</span></td>
+            <td>자신</td>
+            <td>예언구로 카드를 공개할 때 1장이 아닌 <strong>3장까지 공개</strong>합니다. 보고 난 뒤 <strong>카드 순서를 바꿔서는 안 됩니다.</strong></td>
+          </tr>
+          <tr>
+            <td><strong>검술가</strong></td>
+            <td><span class="badge-type bt-purple">⚔️ 검</span></td>
+            <td>자신</td>
+            <td>검으로 상대의 카드를 가져올 때 제한 없이 <strong>아무 종류나</strong>(자신의 저장고에 이미 있는 종류라도) 가져와서 사용할 수 있습니다.</td>
+          </tr>
+          <tr>
+            <td><strong>회피</strong></td>
+            <td><span class="badge-type bt-purple">⚔️ 검</span></td>
+            <td>상대 견제</td>
+            <td>상대가 검을 사용할 때 반드시 <strong>크라켄</strong>을 선택해야 합니다(검 사용자에게 이미 크라켄이 있어도 강제). 검의 대상이 될 상대 중 누구에게도 크라켄이 없다면 검의 기능은 발동되지 않고 버려집니다.</td>
+          </tr>
+          <tr class="row-safe">
+            <td><strong>구두쇠</strong></td>
+            <td><span class="badge-type bt-green">🪝 갈고리</span></td>
+            <td>자신 보호</td>
+            <td>
+              • <strong>갈고리</strong>와 <strong>갈고리로 가져온 카드</strong>는 '꽝!'이 터져도 버리지 않고 저장고로 가져옵니다.<br>
+              • <em>예: [대포 → 갈고리 → (갈고리로 가져온) 인어 → 대포(꽝!)] ⇒ 갈고리·인어 저장, 대포 2장만 버림.</em>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>선장의 갈고리</strong></td>
+            <td><span class="badge-type bt-green">🪝 갈고리</span></td>
+            <td>자신</td>
+            <td>갈고리 기능을 <strong>2번 연속</strong> 사용합니다. <em>(강제 발동이므로 저장고에 카드가 2장 이상이면 2번 모두 실행)</em></td>
+          </tr>
+          <tr class="row-safe">
+            <td><strong>안전한 항구</strong></td>
+            <td><span class="badge-type bt-green">⚓ 닻</span></td>
+            <td>자신 보호</td>
+            <td>
+              • '꽝!'이 터졌을 때, <strong>닻과 그 이후에 나온 카드 2장까지</strong> 보호됩니다.<br>
+              • <strong>주의:</strong> 닻 바로 다음 혹은 그 다음 다음 카드로 '꽝!'이 터졌다면, <strong>'꽝!'을 일으킨 카드 자체는 보호받지 못합니다</strong>(플레이 공간에 들어가지 못하기 때문).
+            </td>
+          </tr>
+          <tr class="row-safe">
+            <td><strong>괴물 잡이 어부</strong></td>
+            <td><span class="badge-type bt-dark">🐙 크라켄</span></td>
+            <td>자신 보호</td>
+            <td>당신이 뽑은 크라켄은 <strong>즉시 저장고로</strong> 갑니다. 아울러 추가 카드 2장을 강제로 뽑아야 하는 크라켄 기능도 발동되지 않습니다.</td>
+          </tr>
+          <tr class="row-danger">
+            <td><strong>괴물 조련사</strong></td>
+            <td><span class="badge-type bt-dark">🐙 크라켄</span></td>
+            <td>상대 견제</td>
+            <td>당신을 제외한 <strong>모든 상대방</strong>은 크라켄을 뽑았을 때 2장이 아닌 <strong>4장</strong>을 더 뽑아야 합니다.</td>
+          </tr>
+          <tr class="row-danger">
+            <td><strong>데비 존스의<br>수호자</strong></td>
+            <td><span class="badge-type bt-red">💀 꽝!(공용)</span></td>
+            <td>상대 견제</td>
+            <td>
+              • 상대방이 '꽝!'을 터뜨렸을 때, 그 카드들을 모두 버리는 더미 대신 <strong>당신의 저장고</strong>로 가져옵니다.<br>
+              • <strong>3~4인 규칙:</strong> 게임 시작 시 <strong>상대 1명을 선택</strong>하고, 그 상대에게만 이 효과를 적용합니다.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== TAB 3: 인어 · 변형 · 파티 모드 ==================== -->
+    <div id="tab-variants" class="tab-content" style="display:none;">
+      <div class="exp-banner mermaid">
+        <h2 class="exp-title">🧜 인어 규칙 · 변형 규칙 카드 · 5~8인 파티 모드</h2>
+        <p class="exp-sub">기본 게임에 능동적인 콤보와 새로운 승리 조건, 대규모 인원 확장을 더하는 공식 모듈 모음 (규칙서 p.13~15)</p>
+      </div>
+
+      <!-- 1. 인어 규칙 -->
+      <h2 id="sec-mermaid" class="section-header">1. 인어 규칙 (Mermaid Variant)</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>⚙️ 준비 단계 변경점</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li>전리품 인어 카드 중 <strong><code>8점·9점</code>을 제외</strong>합니다.</li>
+            <li>대신 귀퉁이 마크가 표시된 <strong>추가 인어 카드 <code>2점·3점</code></strong>을 넣습니다(이제 인어도 <code>2~7점</code>).</li>
+            <li>버리는 카드 더미는 인어 포함 <strong>전 종류 <code>2점</code> 카드 10장</strong>으로 구성합니다.</li>
+            <li>특수 카드를 함께 사용한다면 <strong><code>사이렌</code> 특수 카드</strong>를 포함할 수 있습니다.</li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>🧜 인어 신규 기능 (재발동 &amp; 위치 이동)</h4>
+          <p><strong>효과:</strong> 이미 플레이 공간에 놓인 카드 <strong>1장을 인어 카드 다음 자리로 옮겨 놓으면서 그 기능을 다시 사용</strong>합니다.</p>
+          <p style="margin:0;"><em>예시:</em> 플레이 공간에 <code>[닻 → 대포]</code>가 있을 때 인어를 뽑으면 <code>[닻 → 대포 → 인어]</code>가 됩니다.
+          <br>• <strong>대포 선택 시:</strong> 대포를 인어 다음 자리로 옮겨 <code>[닻 → 인어 → 대포]</code>로 만들고 대포 기능 재발동!
+          <br>• <strong>닻 선택 시:</strong> 닻을 인어 다음 자리로 옮겨 <code>[대포 → 인어 → 닻]</code>이 되므로, <strong>대포와 인어 모두</strong> 꽝!으로부터 보호!</p>
+        </div>
+      </div>
+
+      <h3>인어 규칙 적용 시 변경되는 특수 카드 &amp; 상호작용</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:130px;">카드명</th><th>인어 규칙에서의 변경된 처리</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-teal">
+            <td><strong>사이렌 (신규 투입)</strong></td>
+            <td>상대가 인어 기능을 사용할 때, 상대가 인어로 선택한 카드를 즉시 <strong>사이렌 보유자의 저장고</strong>로 가져옵니다. 가져온 카드의 기능은 발동되지 않습니다.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>카사노바 (변경)</strong></td>
+            <td>인어 카드를 저장고로 가져오는 대신, <strong>인어로 선택한 카드</strong>를 저장고로 가져옵니다. 이때 선택한 카드의 기능은 사용하지 않습니다.</td>
+          </tr>
+          <tr class="row-safe">
+            <td><strong>닻 (보호 유지 예외)</strong></td>
+            <td><code>사이렌</code>이나 <code>카사노바</code>의 효과로 플레이 공간의 <strong>닻</strong>이 저장고로 빠져나가더라도, 그 닻으로 <strong>이미 보호받던 이전 카드들은 계속 보호</strong>됩니다. 보호 대상 카드들을 살짝 돌려놓아 표시합니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 2. 변형 규칙 카드 & 파티게임 모드 -->
+      <h2 id="sec-variants" class="section-header gold">2. 변형 규칙 카드 (6종) &amp; 파티게임 모드 (5~8인)</h2>
+
+      <div class="suit-grid">
+        <div class="suit-card">
+          <div class="suit-header gold">
+            <h3 class="suit-title">🎲 변형 규칙 카드 (6장)</h3>
+            <span class="suit-badge">매 판 1장 무작위</span>
+          </div>
+          <div class="suit-body">
+            <p style="margin-bottom:6px;">제품에 포함된 <strong>6종의 변형 규칙 카드</strong> 중 게임마다 <strong>1장씩 무작위로 선택</strong>해 카드에 적힌 특수 게임 조건으로 플레이합니다.</p>
+            <p style="margin:0;">기본 게임, 특수 카드, 인어 규칙과 자유롭게 조합해 리플레이성을 크게 높일 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="suit-card">
+          <div class="suit-header teal">
+            <h3 class="suit-title">🎉 파티게임 모드 (5~8인)</h3>
+            <span class="suit-badge">게임 2세트 합본</span>
+          </div>
+          <div class="suit-body">
+            <ul style="margin:0; padding-left:18px;">
+              <li>데드 맨스 드로우 <strong>2개 세트</strong>를 합쳐 최대 <strong>8명</strong>까지 플레이 가능!</li>
+              <li><strong>버리는 카드 더미:</strong> <code>20장</code> (각 종류 최저점 2장씩)</li>
+              <li><strong>뽑는 카드 더미:</strong> <code>100장</code></li>
+              <li><strong>특수 카드:</strong> 두 세트를 모두 섞어 2장씩 나눠준 뒤 1장 선택 — <strong>두 명이 같은 특수 카드를 보유할 수 있습니다.</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>💻 디지털 버전(Steam · iOS · Android)과의 규칙 차이 (규칙서 p.15):</strong>
+        데드 맨스 드로우는 Stardock Entertainment의 디지털 게임을 Mayday Games가 보드게임으로 이식한 작품입니다. 디지털 버전에서는 <code>갈고리</code>·<code>검</code>·<code>지도</code>의 기능을 강제로 쓰지 않아도 되지만, <strong>보드게임 정식 규칙에서는 모든 기능이 강제 발동</strong>입니다.
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: 공식 에라타 & FAQ ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+      <div class="exp-banner faq">
+        <h2 class="exp-title">⚠️ 공식 에라타 &amp; 자주 묻는 규칙 FAQ (10선)</h2>
+        <p class="exp-sub">보드엠 팩토리 한글판 규칙서(v1.0) · Mayday Games 공식 정정(Errata) · BoardGameGeek(ID: 151460) 검증 규칙 명확화</p>
+      </div>
+
+      <h2 id="sec-faq" class="section-header crimson">공식 에라타 &amp; 규칙 Q&amp;A</h2>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">공식 에라타</span> Q1. 영문 구판 전리품 기능 참조 카드 인쇄 오류</div>
+        <div class="faq-a">
+          <strong>[Mayday Games 공식 에라타]</strong> 2022년 이전 초기 영문판 인쇄분에서 양면 전리품 기능 참조 카드 4장의 앞뒷면이 동일하게 인쇄되어 일부 전리품 기능이 누락된 오류가 있었습니다. Mayday Games는 공식 정정 PDF를 배포했으며, 2022년 이후 인쇄본 및 보드엠 팩토리 한글판에서는 정상 수정되어 있습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-teal">강제 발동</span> Q2. 갈고리·검·지도를 쓰면 무조건 '꽝!'이 터지는데, 안 쓸 수 없나요?</div>
+        <div class="faq-a">
+          <strong>아니요, 반드시 사용해야 합니다.</strong> 보드게임 정식 규칙(p.5, p.7, p.9, p.15)에 따라 플레이 공간에 놓인 카드의 기능은 '꽝!'이 확정되더라도 무조건 발동합니다. 갈고리로 꺼낸 카드가 '꽝!'을 터뜨리면 저장고에서 꺼낸 그 카드도 함께 버려집니다. 단, 저장고에 카드가 0장(갈고리)이거나, 상대 저장고에 내 저장고에 없는 종류가 아예 없는 경우(검)처럼 <strong>선택 가능한 합법 대상 자체가 없을 때만</strong> 무시합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">꽝! 타이밍</span> Q3. '꽝!'을 일으킨 카드의 기능(예: 대포·크라켄 등)도 발동되나요?</div>
+        <div class="faq-a">
+          <strong>발동되지 않습니다.</strong> '꽝!'은 중복 카드가 플레이 공간에 <strong>놓이기 전에</strong> 먼저 처리되므로, '꽝!'을 유발한 카드는 기능을 발동하지 못하고 플레이 공간의 다른 카드들과 함께 즉시 버리는 카드 더미로 갑니다. (규칙서 p.5)
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-green">닻 + 열쇠/상자</span> Q4. [열쇠 → 닻 → 상자 → 꽝!]처럼 닻 이후에 '꽝!'이 터지면 열쇠+상자 보너스를 받나요?</div>
+        <div class="faq-a">
+          <strong>받지 못합니다.</strong> 닻은 '닻 바로 전까지' 놓인 카드(열쇠)만 보호하며, 닻 자체와 닻 이후 카드(상자)는 버려집니다. 열쇠와 상자 보너스는 <strong>수집되는 카드들에 열쇠와 상자가 모두 포함</strong>되어 있을 때만 발동하므로, 둘 중 하나라도 닻 이후에 놓여 버려지면 보너스가 발동하지 않습니다. <em>(반면 <code>[열쇠 → 상자 → 닻 → ... → 꽝!]</code>처럼 둘 다 닻 앞에 있었다면 둘 다 보호되어 수집됩니다.)</em> (규칙서 p.7~8, BGG 공식)
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-green">안전한 항구</span> Q5. 특수 카드 '안전한 항구'가 있을 때 닻 바로 다음 카드로 '꽝!'이 터지면 그 카드도 보호되나요?</div>
+        <div class="faq-a">
+          <strong>보호되지 않습니다.</strong> <code>안전한 항구</code>는 닻 자체와 그 이후 플레이 공간에 정상 배치된 카드 2장까지를 보호합니다. '꽝!'을 일으킨 카드 자체는 플레이 공간에 들어가지 못하므로 보호 대상이 아니며 버려집니다. (규칙서 p.12)
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-dark">크라켄 연쇄</span> Q6. 크라켄 다음 카드가 갈고리·검·지도이거나, '카사노바'로 인어를 뽑았을 때 강제 2장 계산은?</div>
+        <div class="faq-a">
+          • <strong>갈고리·검·지도:</strong> 크라켄 다음 뽑은 갈고리/검/지도(1장째)의 기능으로 플레이 공간에 카드 1장이 더 놓이면(2장째) 크라켄의 강제 2장 조건이 <strong>즉시 완료</strong>됩니다. (규칙서 p.9)<br>
+          • <strong>카사노바 + 인어:</strong> <code>카사노바</code> 보유 시 뽑은 인어는 플레이 공간에 놓이지 않고 즉시 저장고로 직행하므로, 크라켄 강제 2장 카운트에 <strong>포함되지 않습니다</strong>(계속 뽑아야 함). (규칙서 p.10)
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-teal">예언구</span> Q7. 예언구로 다음 카드를 보고 '수집'을 선택하면 그 카드는 어디로 가나요? 마지막 카드라면?</div>
+        <div class="faq-a">
+          수집을 선택하면 예언구로 공개했던 카드는 버리지 않고 <strong>다시 뽑는 카드 더미 맨 위에 뒷면으로</strong> 되돌려 놓습니다(다음 플레이어가 뽑게 됨). 만약 예언구 자체가 뽑는 더미의 마지막 카드였다면 공개할 카드가 없으므로 기능을 무시합니다. (규칙서 p.8, BGG 공식)
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">강탈</span> Q8. '강탈'로 상대 저장고에서 열쇠+상자 보너스를 가져올 때 상대 카드가 부족하면 어떻게 하나요?</div>
+        <div class="faq-a">
+          강탈은 반드시 <strong>상대 1명</strong>만 지정해야 하며 여러 명에게 나눠서 가져올 수 없습니다. 선택한 상대의 저장고 카드가 보너스 장수보다 적다면 <strong>가능한 만큼만</strong> 가져오고, 모자란 장수를 버리는 카드 더미에서 보충하지 않습니다. (규칙서 p.10)
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">데비 존스의 수호자</span> Q9. '데비 존스의 수호자'는 2인 전용인가요, 3~4인에서도 쓸 수 있나요?</div>
+        <div class="faq-a">
+          일부 초기 영문판에서는 2인 전용으로 표기되었으나, 보드엠 팩토리 한글판(개정판) 규칙서 p.13에서는 <strong>3~4인 플레이 시 게임 시작 때 상대 1명을 지정</strong>하여 그 상대가 '꽝!'을 터뜨릴 때만 해당 카드들을 자신의 저장고로 가져오는 규칙을 공식 제공합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-teal">인어 규칙</span> Q10. 인어 규칙에서 '사이렌'이나 '카사노바'로 플레이 공간의 닻을 빼앗으면 닻 보호가 사라지나요?</div>
+        <div class="faq-a">
+          <strong>사라지지 않습니다.</strong> 닻이 사이렌이나 카사노바의 능력으로 저장고로 이동하더라도, <strong>그 닻이 원래 보호하고 있던 이전 카드들은 계속 보호</strong>됩니다. 잊지 않도록 보호받는 카드들을 살짝 돌려 표시해 둡니다. (규칙서 p.14)
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 5: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 id="sec-notes" class="section-header">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p>우리 모임만의 하우스 룰(예: 디지털판처럼 갈고리·검 선택 발동 적용 여부, 선호 변형 카드 조합 등)이나 플레이 기록을 브라우저에 저장하고 JSON으로 백업·복원할 수 있습니다.</p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 초보자 1판은 특수 카드 제외 추천)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="상세 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+
+  </div>
+
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(targetId) {
+        tabContents.forEach(tc => {
+          tc.style.display = (tc.id === targetId) ? 'block' : 'none';
+        });
+        tabButtons.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === targetId);
+        });
+      }
+
+      tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 링크 클릭 시 자동 탭 전환 + 스크롤
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', e => {
+          const href = link.getAttribute('href');
+          if (!href || !href.startsWith('#')) return;
+          const targetEl = document.getElementById(href.substring(1));
+          if (!targetEl) return;
+          e.preventDefault();
+          const parentTab = targetEl.closest('.tab-content');
+          if (parentTab) switchTab(parentTab.id);
+          history.replaceState(null, '', href);
+          setTimeout(() => {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 50);
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 키보드 단축키
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'dead_mans_draw_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `dead_mans_draw_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>
