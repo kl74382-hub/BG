@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>노팅엄의 지방관 / 노팅엄의 보안관 (Sheriff of Nottingham) – 통합 웹 매뉴얼 &amp; 확장·FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f4f1ea;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #fef08a;
+      border-color: #15803d;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #14532d;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #052e16;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #166534;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-sheriff {
+      background: #fef2f2;
+      color: #7f1d1d;
+      border: 1px solid #fca5a5;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #15803d;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #14532d;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #f0fdf4;
+      border-color: #15803d;
+      color: #14532d;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f0fdf4;
+      color: #14532d;
+      border-color: #16a34a;
+    }
+    .tab-btn.active {
+      background: #14532d;
+      color: #fef08a;
+      border-color: #052e16;
+      box-shadow: 0 2px 8px rgba(20, 83, 45, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .tab-btn.active .tab-count {
+      background: #991b1b;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #14532d;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: #14532d;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+    }
+    .pill.forest  { background: #f0fdf4; color: #14532d; border-color: #86efac; }
+    .pill.crimson { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+    .pill.gold    { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .pill.purple  { background: #faf5ff; color: #6b21a8; border-color: #d8b4fe; }
+    .pill.blue    { background: #eff6ff; color: #1e40af; border-color: #93c5fd; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1e293b;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #f0fdf4;
+      border-color: #15803d;
+      color: #14532d;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #14532d;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #15803d;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.crimson {
+      color: #7f1d1d;
+      border-bottom-color: #b91c1c;
+    }
+    h2.section-header.purple {
+      color: #581c87;
+      border-bottom-color: #7e22ce;
+    }
+    h2.section-header.amber {
+      color: #78350f;
+      border-bottom-color: #d97706;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #14532d;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: linear-gradient(135deg, #14532d 0%, #166534 52%, #7f1d1d 100%);
+      color: #ffffff;
+      padding: 13px 15px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 100px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 12.8px; color: #fef08a; }
+    .flow-node span { font-size: 11px; color: #f8fafc; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 15px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #14532d;
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .rule-table.crimson-th th {
+      background: #7f1d1d;
+      color: #ffffff;
+    }
+    .rule-table.purple-th th {
+      background: #581c87;
+      color: #ffffff;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-legal td  { background: #f0f9ff !important; }
+    .row-contra td { background: #fef2f2 !important; }
+    .row-royal td  { background: #faf5ff !important; }
+    .row-green td  { background: #f0fdf4 !important; }
+    .row-amber td  { background: #fffbeb !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 4px solid #0369a1;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #0c4a6e;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+    .green-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid #15803d;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #14532d;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-green  { color: #166534; font-weight: 800; }
+    .c-amber  { color: #92400e; font-weight: 800; }
+    .c-red    { color: #b91c1c; font-weight: 800; }
+    .c-blue   { color: #0369a1; font-weight: 800; }
+    .c-purple { color: #6b21a8; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-legal  { background: #e0f2fe; color: #0c4a6e; border: 1px solid #7dd3fc; }
+    .bt-contra { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-royal  { background: #f3e8ff; color: #581c87; border: 1px solid #d8b4fe; }
+    .bt-green  { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .bt-amber  { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-dark   { background: #1e293b; color: #ffffff; border: 1px solid #0f172a; }
+
+    /* 2단 / 3단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #14532d;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 5px;
+    }
+
+    /* 모듈 카드 (어두운 헤더 고대비 명시) */
+    .module-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .module-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .module-header.forest  { background: linear-gradient(135deg, #14532d 0%, #166534 100%); }
+    .module-header.crimson { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
+    .module-header.purple  { background: linear-gradient(135deg, #581c87 0%, #7e22ce 100%); }
+    .module-header.slate   { background: linear-gradient(135deg, #0f172a 0%, #334155 100%); }
+    .module-header .module-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .module-header .module-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fef08a;
+      background: rgba(15, 23, 42, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .module-body {
+      padding: 11px 13px;
+      font-size: 12.8px;
+    }
+
+    /* 확장 배너 (어두운 배경 고대비 명시) */
+    .exp-banner {
+      background: linear-gradient(135deg, #14532d 0%, #1e293b 52%, #7f1d1d 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner.purple {
+      background: linear-gradient(135deg, #581c87 0%, #3b0764 55%, #7f1d1d 100%);
+    }
+    .exp-banner.crimson {
+      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 55%, #1e293b 100%);
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f8fafc;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #f8fafc;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #14532d;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #14532d;
+      color: #ffffff;
+      outline: 2px solid #16a34a;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #15803d;
+      box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #14532d;
+      color: #ffffff;
+      border: 1px solid #052e16;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #166534; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #f0fdf4; border-color: #15803d; color: #14532d; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #14532d;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #14532d; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #991b1b;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .exp-banner, .module-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .green-box, .badge-type, .pill,
+      .row-legal td, .row-contra td, .row-royal td, .row-green td, .row-amber td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="SheriffOfNottingham_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-sheriff">💰 Sheriff of Nottingham 2E</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·뇌물·밀수품·6인·암시장·FAQ 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-expansions">
+      <span>👑 추가 규칙 &amp; 확장 (6인·암시장)</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 FAQ &amp; 에라타</span>
+      <span class="tab-count">10</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">
+        <span>💰 노팅엄의 지방관 · 노팅엄의 보안관 (Sheriff of Nottingham: 2nd Edition)</span>
+      </h1>
+      <p class="game-hero-subtitle">
+        허세와 뇌물, 밀수가 난무하는 뜨거운 한 판! — CMON 2판 공식 한글판(보드엠 팩토리) 기준 기본 규칙 + 왕실 진상품 + 6인 부관 + 암시장 확장 + 공식 BGG FAQ 통합 참조표
+      </p>
+      <div class="meta-pills">
+        <span class="pill forest">👥 3~6인 (6인 부관 규칙 포함)</span>
+        <span class="pill crimson">🎭 블러핑 · 협상 · 뇌물 · 세트 수집</span>
+        <span class="pill gold">⏱️ 약 60분</span>
+        <span class="pill purple">✍️ Sergio Halaban &amp; André Zatz</span>
+        <span class="pill blue">📘 2판 한글판 v1.0 (CMON / 보드엠)</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (클릭 시 해당 탭 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-setup" class="chip-link">1. 구성물 &amp; 세팅</a>
+        <a href="#sec-phases" class="chip-link">2. 라운드 5단계</a>
+        <a href="#sec-inspection" class="chip-link">3. 검문 · 뇌물 · 파산 · 에티켓</a>
+        <a href="#sec-scoring" class="chip-link">4. 점수 계산 &amp; 왕·여왕</a>
+        <a href="#sec-cards" class="chip-link">5. 상품 카드 구성표</a>
+        <a href="#sec-royal" class="chip-link">👑 왕실 진상품 &amp; 변형 3종</a>
+        <a href="#sec-6p" class="chip-link">🛡️ 6인 게임 (부관 2명)</a>
+        <a href="#sec-blackmarket" class="chip-link">🏴 암시장 확장</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 FAQ &amp; 에라타 10선</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 (기본 게임) ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+
+      <div class="flow-bar">
+        <div class="flow-node"><strong>1. 거래</strong><span>최대 5장 앞면 버리고<br>덱에서 6장 보충</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>2. 주머니 채우기</strong><span>동시에 1~5장 투입<br>단추 닫기(변경 불가)</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>3. 신고</strong><span>수량 정직 · 일반 1종만<br>지방관에게 제출</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>4. 검문</strong><span>협상·뇌물·통과/조사<br>벌금 정산 · 암시장 교환</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>5. 라운드 종료</strong><span>종료 체크 · 말 왼쪽 전달<br>상인들 손패 6장 보충</span></div>
+      </div>
+
+      <!-- 1. 게임 구성물 및 초기 세팅 -->
+      <h2 id="sec-setup" class="section-header">1. 게임 구성물 &amp; 초기 세팅 (인원별 카드 제거 · 라운드 수)</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📦 게임 구성물 (2판 확장 통합)</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>가판대 6장</strong> &amp; <strong>상품 주머니 6개</strong> (6색)</li>
+            <li><strong>지방관 말 1개</strong>, <strong>부관 말 2개</strong> (6인용)</li>
+            <li><strong>상품 카드 204장</strong>: 일반 상품 144장(파랑 테두리) + 밀수품 60장(빨강 테두리)</li>
+            <li><strong>왕실 진상품 카드 12장</strong> (보라 테두리, 추가 규칙용)</li>
+            <li><strong>금화 토큰 133개</strong>: <code>1원×55</code>, <code>5원×48</code>, <code>20원×18</code>, <code>50원×12</code></li>
+            <li><strong>노획물 타일 1개</strong> &amp; <strong>부관 카드 6장</strong> (6인용)</li>
+            <li><strong>암시장 카드 6장</strong> (암시장 추가 규칙용)</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>⚙️ 기본 게임 준비 (3~5인)</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li>각자 <strong>가판대 1장</strong>과 같은 색 <strong>상품 주머니 1개</strong>를 앞에 배치.</li>
+            <li><strong>은행장</strong> 선정 → 전원에게 <strong>금화 50원</strong>씩 분배, 나머지는 <strong>은행</strong>에 보관(개인 금화와 섞이지 않도록 주의).</li>
+            <li>기본 게임은 <strong>왕실 진상품 12장을 제외</strong>하고 진행(익숙해진 뒤 추가 권장).</li>
+            <li><strong>3인 게임</strong>이라면 <code>4+</code> 표시 카드를 모두 제거(아래 표 참조).</li>
+            <li>상품 카드를 섞어 각자 <strong>6장</strong>씩 배분, 나머지는 뒷면 <strong>카드 더미</strong> 배치.</li>
+            <li><strong>현재 지갑에 돈이 가장 많은 사람</strong>이 첫 번째 지방관이 되어 <strong>지방관 말</strong>을 가져감.</li>
+          </ol>
+        </div>
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:90px;">플레이 인원</th>
+            <th style="width:165px;">게임 종료 조건 (총 라운드)</th>
+            <th>세팅 시 카드 제거 (<code>4+</code> 표시 카드) 및 특수 준비</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-amber">
+            <td><strong>3인</strong></td>
+            <td>각자 지방관 <strong>3회</strong><br>(총 <strong>9라운드</strong>)</td>
+            <td>
+              <strong>기본 제거 (48장):</strong> 빵 36장(전량), 후추 4장, 벌꿀 술 5장, 비단 3장 → 상자로 제거.<br>
+              <strong>왕실 진상품 추가 시 (6장 추가 제거):</strong> 황금 사과 1, 블루치즈 1, 호밀빵 2, 통호밀 흑빵 1, 왕실 수탉 1.
+            </td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>4인</strong></td>
+            <td>각자 지방관 <strong>2회</strong><br>(총 <strong>8라운드</strong>)</td>
+            <td>상품 카드 204장 전체 사용 (왕실 진상품 적용 시 12장 전체 추가).</td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>5인</strong></td>
+            <td>각자 지방관 <strong>2회</strong><br>(총 <strong>10라운드</strong>)</td>
+            <td>상품 카드 204장 전체 사용 (왕실 진상품 적용 시 12장 전체 추가).</td>
+          </tr>
+          <tr class="row-legal">
+            <td><strong>6인</strong></td>
+            <td>부관 카드 더미 <strong>3회</strong> 소진<br>(총 <strong>9라운드</strong>, 각 부관 3회)</td>
+            <td>지방관 말 제거 → <strong>부관 말 2개</strong> + <strong>부관 카드 6장 더미</strong> + <strong>노획물 타일</strong> 사용 (<a href="#sec-6p">6인 규칙 참조</a>).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 2. 라운드 5단계 진행 -->
+      <h2 id="sec-phases" class="section-header">2. 라운드 5단계 진행 (거래 · 주머니 · 신고 · 종료)</h2>
+
+      <div class="grid-2">
+        <div class="module-card">
+          <div class="module-header forest">
+            <h4 class="module-title">1단계: 거래 (Market)</h4>
+            <span class="module-badge">상인만 시계방향</span>
+          </div>
+          <div class="module-body">
+            <ul style="margin:0; padding-left:18px;">
+              <li>지방관이 상인 중 <strong>선 플레이어</strong>를 지정합니다.</li>
+              <li>선부터 시계방향으로 각 상인은 손에서 필요 없는 카드를 <strong>최대 5장까지 앞면</strong>으로 내고, 손패가 다시 <strong>6장</strong>이 될 때까지 <strong>카드 더미(뒷면 덱)</strong>에서 보충합니다.</li>
+              <li>모든 상인의 차례가 끝나면 지방관은 상인들이 낸 카드를 한데 모아 카드 더미 옆에 <strong>앞면으로 쌓아 버린 카드 더미</strong>를 만듭니다.</li>
+              <li><span class="c-red">주의:</span> <strong>지방관은 거래 단계에 손패를 교체할 수 없습니다.</strong> 대신 상인들이 무엇을 버리는지 관찰해 힌트를 얻습니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="module-card">
+          <div class="module-header forest">
+            <h4 class="module-title">2단계: 상품 주머니 채우기</h4>
+            <span class="module-badge">전원 동시 진행</span>
+          </div>
+          <div class="module-body">
+            <ul style="margin:0; padding-left:18px;">
+              <li>모든 상인은 동시에 손에서 시장에 가져갈 카드를 골라 자기 <strong>상품 주머니</strong>에 넣습니다.</li>
+              <li>투입 매수: <strong>최소 1장 ~ 최대 5장</strong> (0장 불가).</li>
+              <li>지방관이나 다른 상인에게 카드 내용이 들키지 않게 주의하세요.</li>
+              <li>다 넣으면 <strong>단추를 닫고</strong> 자기 앞에 내려놓습니다.</li>
+              <li><span class="c-red">단추를 한 번 닫으면 상품을 변경할 수 없습니다!</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="module-card">
+          <div class="module-header crimson">
+            <h4 class="module-title">3단계: 신고 (Declaration)</h4>
+            <span class="module-badge">지방관 왼쪽부터 시계방향</span>
+          </div>
+          <div class="module-body">
+            <ul style="margin:0; padding-left:18px;">
+              <li>지방관 왼쪽 상인부터 시계방향으로 지방관의 눈을 보며 상품을 신고하고 주머니를 제출합니다.</li>
+              <li><strong>절대 규칙 ① 수량 정직:</strong> 주머니에 넣은 <strong>총 카드 수</strong>는 반드시 정확히 말해야 합니다.</li>
+              <li><strong>절대 규칙 ② 일반 상품 1종류만:</strong> 사과·치즈·빵·닭 중 <strong>정확히 한 종류</strong>만 골라 신고합니다(3인 게임에서 빵 제거 상태라면 빵 제외).</li>
+              <li>실제로 그 상품이 들어있는지는 상관없으며, <strong>밀수품 신고</strong>나 <strong>2종류 이상 혼합 신고</strong>는 금지됩니다.</li>
+              <li><span class="c-red">주의:</span> 이 단계에서는 주머니를 열지 않습니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="module-card">
+          <div class="module-header slate">
+            <h4 class="module-title">5단계: 라운드 종료</h4>
+            <span class="module-badge">검문 완료 후</span>
+          </div>
+          <div class="module-body">
+            <ul style="margin:0; padding-left:18px;">
+              <li><strong>종료 조건 확인:</strong> 3인(각 3회) / 4~5인(각 2회) 모두 지방관을 맡았다면 <strong>게임 즉시 종료</strong> → 점수 계산.</li>
+              <li>종료가 아니라면 지방관 말을 <strong>왼쪽 플레이어</strong>에게 전달(다음 라운드 지방관).</li>
+              <li><strong>손패 보충:</strong> 이번 라운드 지방관을 제외한 모든 상인은 카드 더미에서 카드를 뽑아 <strong>손패를 6장</strong>으로 채웁니다.</li>
+              <li><strong>덱 소진 시:</strong> 카드 더미가 다 떨어지면 버린 카드 더미를 섞어 새 카드 더미를 만듭니다.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 검문 · 협상 · 뇌물 · 파산 & 도둑들의 에티켓 -->
+      <h2 id="sec-inspection" class="section-header crimson">3. 4단계 검문 · 뇌물 협상 · 파산 &amp; 도둑들의 에티켓</h2>
+
+      <p>지방관은 원하는 만큼의 주머니를(<strong>0개~전부</strong>) 원하는 순서대로 <strong>한 번에 하나씩</strong> 조사하거나 돌려줄 수 있습니다. 지방관이 주머니를 열거나 돌려주기 전까지 아무도 주머니에 손을 대서는 안 되며, <strong>열거나 돌려주는 순간 그 주머니에 대한 협상은 즉시 종료(번복 불가)</strong>됩니다.</p>
+
+      <div class="grid-2">
+        <div class="green-box" style="margin:0;">
+          <strong>✅ 제시 가능한 뇌물 목록</strong>
+          <ul style="margin:6px 0 0 0; padding-left:18px;">
+            <li><strong>보유 중인 금화</strong></li>
+            <li><strong>가판대에 놓인 일반 상품</strong></li>
+            <li><strong>가판대에 놓인 밀수품</strong></li>
+            <li><strong>상품 주머니에 넣은 상품</strong></li>
+            <li><strong>나중에 도와주겠다는 약속</strong> (단, 다음 라운드엔 강제력 없음)</li>
+            <li><em>타인의 주머니를 조사해달라는 조건부 뇌물</em>도 가능</li>
+          </ul>
+          <p style="margin:6px 0 0 0; font-size:12px;">※ 지방관이 뇌물로 받은 상품 카드는 출처와 무관하게 <strong>지방관의 가판대</strong>에 배치합니다.</p>
+        </div>
+
+        <div class="warn-box" style="margin:0;">
+          <strong>⛔ 뇌물 금지 사항 &amp; 확정 규칙</strong>
+          <ul style="margin:6px 0 0 0; padding-left:18px;">
+            <li><strong>손에 든 상품 카드</strong>는 뇌물로 제시할 수 없습니다.</li>
+            <li><strong>현재 가진 금화보다 더 많은 금화</strong>(외상)는 제시할 수 없습니다.</li>
+            <li>지방관이 뇌물을 받기로 합의하고 주머니를 돌려주면, 상인은 합의한 뇌물을 <strong>반드시 건네야</strong> 하며, 지방관은 주머니를 <strong>열어볼 수 없습니다</strong>.</li>
+            <li>협상 최종 결정권은 지방관에게 있으며, 모든 상인이 동시에 자유롭게 협상/경쟁할 수 있습니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🔍 검문 결과 3가지 처리 표</h3>
+      <table class="rule-table crimson-th">
+        <thead>
+          <tr>
+            <th style="width:155px;">검문 결과</th>
+            <th>상품 카드 처리</th>
+            <th style="width:210px;">벌금 정산</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td><strong>① 검문 통과</strong><br>(조사하지 않고 반환)</td>
+            <td>
+              • <strong>일반 상품:</strong> 자기 가판대에 <strong>앞면</strong> 배치 (종류·수량 상시 공개).<br>
+              • <strong>밀수품 / 왕실 진상품:</strong> <strong>몇 장을 들여왔는지만 공개</strong>하고 가판대 위쪽에 <strong>뒷면</strong>으로 쌓아둠 (종류 비공개).
+            </td>
+            <td>벌금 없음<br>(합의된 뇌물만 지불)</td>
+          </tr>
+          <tr class="row-legal">
+            <td><strong>② 주머니 조사 →<br><span class="c-blue">정직한 신고</span></strong></td>
+            <td>주머니 속 일반 상품 카드를 모두 자기 가판대에 <strong>앞면</strong> 배치.</td>
+            <td><strong>지방관 → 상인</strong><br>주머니에서 나온 모든 일반 상품의 <strong>벌금 합계</strong> 지불<br>(예: 닭 4장 → <code>2×4 = 8원</code>)</td>
+          </tr>
+          <tr class="row-contra">
+            <td><strong>③ 주머니 조사 →<br><span class="c-red">거짓 신고 적발</span></strong></td>
+            <td>
+              • <strong>신고한 종류와 일치하는 일반 상품:</strong> 상인이 돌려받아 가판대에 <strong>앞면</strong> 배치.<br>
+              • <strong>신고하지 않은 모든 상품</strong>(다른 일반 상품 + 밀수품 + 왕실 진상품): <strong>전량 압류</strong> → 지방관이 버린 카드 더미에 폐기.
+            </td>
+            <td><strong>상인 → 지방관</strong><br><strong>압류된 상품들</strong>에 적힌 <strong>벌금 합계</strong> 지불<br>(예: 치즈 1+벌꿀 술 2 압류 → <code>2+4+4 = 10원</code>)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="tip-box" style="margin:0;">
+          <strong>💸 가진 돈이 떨어졌다면 (파산 · 대물변제)</strong>
+          <ol style="margin:6px 0 0 0; padding-left:18px;">
+            <li>벌금 지불 시 금화가 부족하면 먼저 가진 금화를 모두 지불합니다.</li>
+            <li>부족분은 <strong>가판대의 일반 상품 카드</strong>로 대신 지불합니다 (가치 합이 남은 벌금 <strong>이상</strong>이 되도록 구성, <strong>거스름돈 없음</strong>).</li>
+            <li>일반 상품으로도 부족하면 <strong>가판대의 밀수품</strong>으로 부족분을 채웁니다.</li>
+            <li>건네받은 상품 카드는 상대방의 <strong>가판대</strong>에 배치됩니다.</li>
+            <li>금화·일반 상품·밀수품을 <strong>모두 건네고도 남은 벌금은 면제</strong>됩니다.</li>
+          </ol>
+        </div>
+
+        <div class="info-box" style="margin:0;">
+          <strong>🤝 도둑들의 에티켓 (약속의 구속력 &amp; 예외)</strong>
+          <ul style="margin:6px 0 0 0; padding-left:18px;">
+            <li><strong>합의 성립:</strong> 한쪽이 조건을 제시하고 상대가 동의하면 성립. 애매할 땐 <strong>"OK"</strong>라고 외쳐 확정합니다. 이번 라운드 합의는 반드시 이행해야 합니다.</li>
+            <li><strong>예외 ① 미래 약속:</strong> <em>"다음에 도와주겠다 / 다음 라운드에 안 열어보겠다"</em>는 약속은 <strong>이번 라운드가 끝나는 순간 효력이 소멸</strong>됩니다 (다음 라운드 배신 허용!).</li>
+            <li><strong>예외 ② 주머니 속 없는 상품 뇌물:</strong> 주머니 안의 상품을 주겠다고 거짓말해 통과했으나, <strong>가판대와 주머니 양쪽 어디에도 그 상품이 없다면</strong> 지불 의무가 사라집니다. 단, 두 곳의 카드를 지방관에게 공개해 <strong>없음을 증명</strong>해야 합니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4. 게임 종료 & 점수 계산 -->
+      <h2 id="sec-scoring" class="section-header amber">4. 게임 종료 · 최종 점수 계산 · 왕과 여왕 · 동점 처리</h2>
+
+      <p>마지막 라운드가 끝나면 <strong>손에 든 카드는 모두 버립니다(0점)</strong>. 그 뒤 가판대 위에 뒤집어 둔 밀수품(및 왕실 진상품·암시장 카드)을 모두 공개하고 아래 항목을 합산합니다.</p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🧮 총점 계산 공식</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>가판대 일반 상품 카드 가치 합</strong></li>
+            <li><strong>가판대 밀수품 (+ 왕실 진상품 + 암시장 카드) 가치 합</strong></li>
+            <li><strong>보유 금화</strong> (1원 = 1점)</li>
+            <li><strong>일반 상품 4종별 왕과 여왕 추가 점수</strong></li>
+          </ul>
+          <p style="margin:8px 0 0 0; font-size:12px; color:#475569;">💡 <strong>계산 팁(규칙서 p.12):</strong> 은행의 남은 금화를 꺼내 상품 가치와 왕/여왕 보너스만큼 가져온 뒤, 마지막에 금화 총액을 세면 빠릅니다.</p>
+        </div>
+
+        <div class="mini-card">
+          <h4>🏆 최종 동점 처리 (타이브레이커)</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li>가판대에 배치한 <strong>일반 상품 카드 수</strong>가 더 많은 플레이어 승리</li>
+            <li>여전히 동점이면 가판대의 <strong>밀수품 카드 수</strong>가 더 많은 플레이어 승리</li>
+            <li>그래도 동점이면 <strong>공동 승리</strong></li>
+          </ol>
+          <p style="margin:8px 0 0 0; font-size:12px; color:#475569;">📋 <strong>공식 점수 시트 기록 순서:</strong> 사과 → 빵 → 치즈 → 닭 → 밀수품 합계 → 4종 왕/여왕 보너스 → 보유 금화 → 총점</p>
+        </div>
+      </div>
+
+      <h3>👑 왕과 여왕 추가 점수표 (일반 상품 종류별 최다/차순위)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th>일반 상품 종류</th>
+            <th>카드당 기본 가치</th>
+            <th>👑 왕 추가 점수 (1위)</th>
+            <th>👸 여왕 추가 점수 (2위)</th>
+            <th>동점 시 계산 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-legal">
+            <td><strong>🍎 사과</strong></td>
+            <td>2원</td>
+            <td><span class="c-amber">+20점</span></td>
+            <td><span class="c-blue">+10점</span></td>
+            <td rowspan="4" style="background:#fffbeb !important; vertical-align:middle;">
+              <strong>• 1등 동점:</strong> <code>(왕 + 여왕) ÷ 동점자 수</code> (나머지 버림), <strong>여왕 점수 지급 없음</strong>.<br>
+              <em>예) 사과 1위 2명 → (20+10)÷2 = 각 15점</em><br><br>
+              <strong>• 2등 동점:</strong> <code>여왕 ÷ 동점자 수</code> (나머지 버림).<br>
+              <em>예) 닭 2위 2명 → 5÷2 = 2.5 → 각 2점</em><br><br>
+              <strong>• 왕실 진상품:</strong> 해당 일반 상품 <strong>2장 또는 3장</strong>으로 수량 합산!
+            </td>
+          </tr>
+          <tr class="row-legal">
+            <td><strong>🧀 치즈</strong></td>
+            <td>3원</td>
+            <td><span class="c-amber">+15점</span></td>
+            <td><span class="c-blue">+10점</span></td>
+          </tr>
+          <tr class="row-legal">
+            <td><strong>🍞 빵</strong> <span style="font-size:11px; color:#64748b;">(3인 제외)</span></td>
+            <td>3원</td>
+            <td><span class="c-amber">+15점</span></td>
+            <td><span class="c-blue">+10점</span></td>
+          </tr>
+          <tr class="row-legal">
+            <td><strong>🐔 닭</strong></td>
+            <td>4원</td>
+            <td><span class="c-amber">+10점</span></td>
+            <td><span class="c-blue">+5점</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 5. 전체 상품 카드 구성표 -->
+      <h2 id="sec-cards" class="section-header">5. 전체 상품 카드 구성표 (총 216장: 일반 144 + 밀수품 60 + 왕실 진상품 12)</h2>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:110px;">구분</th>
+            <th>상품 종류</th>
+            <th style="width:85px;">3인 게임</th>
+            <th style="width:95px;">4~6인 게임</th>
+            <th style="width:75px;">가치</th>
+            <th style="width:75px;">벌금</th>
+            <th>비고 / 왕·여왕 수량 환산</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-legal">
+            <td><span class="badge-type bt-legal">일반 상품</span></td>
+            <td><strong>🍎 사과</strong></td>
+            <td>48장</td>
+            <td>48장</td>
+            <td><strong>2원</strong></td>
+            <td>2원</td>
+            <td>왕 +20 / 여왕 +10</td>
+          </tr>
+          <tr class="row-legal">
+            <td><span class="badge-type bt-legal">일반 상품</span></td>
+            <td><strong>🧀 치즈</strong></td>
+            <td>36장</td>
+            <td>36장</td>
+            <td><strong>3원</strong></td>
+            <td>2원</td>
+            <td>왕 +15 / 여왕 +10</td>
+          </tr>
+          <tr class="row-legal">
+            <td><span class="badge-type bt-legal">일반 상품</span></td>
+            <td><strong>🍞 빵</strong></td>
+            <td><span class="c-red">0장</span></td>
+            <td>36장</td>
+            <td><strong>3원</strong></td>
+            <td>2원</td>
+            <td>전량 <code>4+</code> 표시 (3인 제거), 왕 +15 / 여왕 +10</td>
+          </tr>
+          <tr class="row-legal">
+            <td><span class="badge-type bt-legal">일반 상품</span></td>
+            <td><strong>🐔 닭</strong></td>
+            <td>24장</td>
+            <td>24장</td>
+            <td><strong>4원</strong></td>
+            <td>2원</td>
+            <td>왕 +10 / 여왕 +5</td>
+          </tr>
+          <tr class="row-contra">
+            <td><span class="badge-type bt-contra">밀수품</span></td>
+            <td><strong>🌶️ 후추</strong></td>
+            <td>18장</td>
+            <td>22장</td>
+            <td><strong>6원</strong></td>
+            <td>4원</td>
+            <td>4장 <code>4+</code> 표시 · 암시장 교환 대상 (3장)</td>
+          </tr>
+          <tr class="row-contra">
+            <td><span class="badge-type bt-contra">밀수품</span></td>
+            <td><strong>🍯 벌꿀 술</strong></td>
+            <td>16장</td>
+            <td>21장</td>
+            <td><strong>7원</strong></td>
+            <td>4원</td>
+            <td>5장 <code>4+</code> 표시 · 암시장 교환 대상 (3장)</td>
+          </tr>
+          <tr class="row-contra">
+            <td><span class="badge-type bt-contra">밀수품</span></td>
+            <td><strong>🟣 비단</strong></td>
+            <td>9장</td>
+            <td>12장</td>
+            <td><strong>8원</strong></td>
+            <td>4원</td>
+            <td>3장 <code>4+</code> 표시 · 암시장 교환 대상 (3장)</td>
+          </tr>
+          <tr class="row-contra">
+            <td><span class="badge-type bt-contra">밀수품</span></td>
+            <td><strong>🏹 석궁</strong></td>
+            <td>5장</td>
+            <td>5장</td>
+            <td><strong>9원</strong></td>
+            <td>4원</td>
+            <td>최고가 일반 밀수품 (암시장 대상 아님)</td>
+          </tr>
+          <tr class="row-royal">
+            <td><span class="badge-type bt-royal">왕실 진상품</span></td>
+            <td><strong>🍏 풋사과</strong></td>
+            <td>2장</td>
+            <td>2장</td>
+            <td><strong>4원</strong></td>
+            <td>3원</td>
+            <td>밀수품 취급 · 왕/여왕 계산 시 <strong>사과 2장</strong></td>
+          </tr>
+          <tr class="row-royal">
+            <td><span class="badge-type bt-royal">왕실 진상품</span></td>
+            <td><strong>🌟 황금 사과</strong></td>
+            <td>1장</td>
+            <td>2장</td>
+            <td><strong>6원</strong></td>
+            <td>4원</td>
+            <td>1장 <code>4+</code> · 왕/여왕 계산 시 <strong>사과 3장</strong></td>
+          </tr>
+          <tr class="row-royal">
+            <td><span class="badge-type bt-royal">왕실 진상품</span></td>
+            <td><strong>🧀 고다치즈</strong></td>
+            <td>2장</td>
+            <td>2장</td>
+            <td><strong>6원</strong></td>
+            <td>4원</td>
+            <td>밀수품 취급 · 왕/여왕 계산 시 <strong>치즈 2장</strong></td>
+          </tr>
+          <tr class="row-royal">
+            <td><span class="badge-type bt-royal">왕실 진상품</span></td>
+            <td><strong>🧀 블루치즈</strong></td>
+            <td><span class="c-red">0장</span></td>
+            <td>1장</td>
+            <td><strong>9원</strong></td>
+            <td>5원</td>
+            <td>1장 <code>4+</code> · 왕/여왕 계산 시 <strong>치즈 3장</strong></td>
+          </tr>
+          <tr class="row-royal">
+            <td><span class="badge-type bt-royal">왕실 진상품</span></td>
+            <td><strong>🥖 호밀빵</strong></td>
+            <td><span class="c-red">0장</span></td>
+            <td>2장</td>
+            <td><strong>6원</strong></td>
+            <td>4원</td>
+            <td>2장 <code>4+</code> · 왕/여왕 계산 시 <strong>빵 2장</strong></td>
+          </tr>
+          <tr class="row-royal">
+            <td><span class="badge-type bt-royal">왕실 진상품</span></td>
+            <td><strong>🍞 통호밀 흑빵</strong></td>
+            <td><span class="c-red">0장</span></td>
+            <td>1장</td>
+            <td><strong>9원</strong></td>
+            <td>5원</td>
+            <td>1장 <code>4+</code> · 왕/여왕 계산 시 <strong>빵 3장</strong></td>
+          </tr>
+          <tr class="row-royal">
+            <td><span class="badge-type bt-royal">왕실 진상품</span></td>
+            <td><strong>🐓 왕실 수탉</strong></td>
+            <td>1장</td>
+            <td>2장</td>
+            <td><strong>8원</strong></td>
+            <td>4원</td>
+            <td>1장 <code>4+</code> · 왕/여왕 계산 시 <strong>닭 2장</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== TAB 2: 추가 규칙 & 확장 ==================== -->
+    <div id="tab-expansions" class="tab-content" style="display:none;">
+
+      <div class="exp-banner purple">
+        <h2 class="exp-title">👑 2판 통합 확장 &amp; 추가 규칙 (왕실 진상품 · 6인 부관 · 암시장)</h2>
+        <p class="exp-sub">노팅엄의 지방관 2판 기본 박스에는 기존 확장 모듈인 왕실 진상품(12장), 6인 부관 규칙, 암시장(6장) 및 3가지 간편 변형 규칙이 모두 포함되어 있습니다. 원하는 모듈만 조합해 적용할 수 있습니다.</p>
+      </div>
+
+      <!-- 1. 왕실 진상품 & 간편 변형 3종 -->
+      <h2 id="sec-royal" class="section-header purple">1. 왕실 진상품 (12장) &amp; 간편 변형 규칙 3종</h2>
+
+      <div class="info-box">
+        <strong>👑 왕실 진상품 (Royal Goods, 보라색 테두리 · 12장)</strong>
+        <ul style="margin:6px 0 0 0; padding-left:18px;">
+          <li><strong>준비:</strong> 상품 카드 더미를 섞을 때 왕실 진상품 12장을 함께 섞습니다. <strong>3인 게임</strong>이라면 <code>4+</code> 표시 6장(황금 사과 1, 블루치즈 1, 호밀빵 2, 통호밀 흑빵 1, 왕실 수탉 1)을 제거합니다.</li>
+          <li><strong>밀수품 취급:</strong> 존 왕자의 포고령에 따라 <strong>전부 밀수품</strong>으로 취급됩니다. 검문에 걸리면 벌금(3~5원)을 내고 압류되며, 통과하면 가판대 위쪽에 <strong>뒷면</strong>으로 쌓아둡니다.</li>
+          <li><strong>주머니 신고:</strong> 주머니에 넣고 신고할 때는 일반 카드와 똑같이 <strong>1장</strong>으로 셉니다.</li>
+          <li><strong>왕과 여왕 판정:</strong> 게임 종료 후 일반 상품별 왕과 여왕을 가릴 때, 카드에 그려진 상품 그림 수(<strong>2장 또는 3장 분량</strong>)만큼 해당하는 일반 상품 수에 합산됩니다! (예: 치즈 10장 + 고다치즈 1장 = 치즈 12장으로 취급)</li>
+        </ul>
+      </div>
+
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>⏱️ 검문 시간 제한하기</h4>
+          <p style="margin:0;">검문 단계에서 지방관에게 <strong>상인 1명당 1분</strong>을 부여합니다(예: 4인 게임 = 상인 3명 = <strong>3분</strong>). 시간이 다 되면 미처 검문하지 못한 상인의 주머니는 <strong>뇌물 없이 무료로 돌려줘야</strong> 합니다.</p>
+        </div>
+        <div class="mini-card">
+          <h4>🎲 무작위로 카드 빼기</h4>
+          <p style="margin:0;">카드 카운팅을 막는 변형입니다. 게임 시작 시 카드 더미에서 <strong>무작위로 10장을 비공개로 뽑아 상자에 제거</strong>합니다. 아무도 어떤 카드가 빠졌는지 알 수 없습니다.</p>
+        </div>
+        <div class="mini-card">
+          <h4>🃏 이제 7장의 카드로!</h4>
+          <p style="margin:0;">상인의 손패 상한을 <strong>6장에서 7장</strong>으로 늘립니다(초기 배분 및 거래·라운드 종료 보충 모두 7장 기준). 상인의 선택지가 넓어지고 지방관의 난도가 올라갑니다.</p>
+        </div>
+      </div>
+
+      <!-- 2. 6인 게임 규칙 -->
+      <h2 id="sec-6p" class="section-header crimson">2. 6인 게임 규칙 (부관 2명 &amp; 노획물 타일)</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🛡️ 6인 게임 준비 &amp; 라운드 흐름</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>지방관 말 제거</strong> → 대신 <strong>부관 말 2개</strong>, <strong>부관 카드 6장 더미(뒷면)</strong>, <strong>노획물 타일 1개</strong> 사용.</li>
+            <li>매 라운드 부관 카드 더미에서 <strong>2장을 공개</strong> → 해당 캐릭터 가판대를 가진 <strong>2명이 부관</strong>(부관 말 획득), 나머지 <strong>4명이 상인</strong>이 됩니다.</li>
+            <li>1단계(거래)~3단계(신고)까지는 기본 규칙과 동일하며, <strong>4단계 검문</strong>부터 두 부관이 협력 또는 단독으로 검문합니다.</li>
+            <li><strong>라운드 종료:</strong> 남은 부관 카드에서 새로 2장 공개. 3라운드마다 6명 전원 1회씩 부관을 맡으면 부관 카드 6장을 다시 섞어 새 더미를 만듭니다.</li>
+            <li><strong>게임 종료:</strong> 부관 카드 더미가 <strong>3번 소진(총 9라운드, 각자 부관 3회)</strong>되면 종료 후 기본 규칙대로 점수 계산.</li>
+          </ul>
+        </div>
+
+        <div class="mini-card">
+          <h4>💰 노획물 타일 분배 규칙</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li>두 부관이 <strong>함께 합의</strong>하여 받은 뇌물과 <strong>공동 조사</strong>로 받아낸 벌금은 모두 <strong>노획물 타일</strong> 위에 쌓아둡니다.</li>
+            <li><strong>검문 단계가 끝나면</strong> 노획물 타일 위의 카드와 금화를 두 부관이 <strong>똑같이 반씩</strong> 나눠 가집니다.</li>
+            <li>균등하게 나누지 못하고 남은 카드·금화는 두 부관이 <strong>추가 합의</strong>해 분배할 수 있습니다.</li>
+            <li><span class="c-red">합의에 실패하면 남은 상품과 금화는 모두 버려집니다!</span></li>
+            <li><span class="c-red">주의:</span> 공동 조사 실패 시 물어줘야 하는 벌금은 <strong>노획물 타일 금화로 낼 수 없으며</strong> 반드시 개인 금화로 반반 부담합니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>⚖️ 6인 검문 단계 3가지 상황 처리표</h3>
+      <table class="rule-table crimson-th">
+        <thead>
+          <tr>
+            <th style="width:190px;">두 부관의 의견</th>
+            <th>협상 및 조사 처리</th>
+            <th style="width:205px;">뇌물 · 벌금 귀속</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td><strong>① 둘 다 통과 동의</strong></td>
+            <td>상인은 주머니를 돌려받아 규칙대로 가판대에 배치합니다.</td>
+            <td>받은 뇌물은 <strong>노획물 타일</strong> 위에 적립 (종료 시 균등 분배).</td>
+          </tr>
+          <tr class="row-contra">
+            <td><strong>② 둘 다 조사 동의</strong></td>
+            <td>주머니를 열어 공개합니다.</td>
+            <td>
+              • <strong>정직:</strong> 두 부관이 개인 금화로 <strong>반반 부담</strong> (노획물 사용 불가).<br>
+              • <strong>거짓:</strong> 상인의 벌금을 <strong>노획물 타일</strong>에 적립.
+            </td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>③ 의견 불일치</strong><br>(1명 통과 vs 1명 조사)</td>
+            <td><strong>조사하려는 부관 혼자</strong> 상인을 상대합니다(협상·뇌물 수락·개봉 단독 결정).</td>
+            <td>
+              • 뇌물 수락 시 <strong>그 부관 독차지</strong>.<br>
+              • 조사 시 벌금 지불/수령 모두 <strong>그 부관 단독 처리</strong> (노획물 타일 미사용).
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 3. 암시장 확장 -->
+      <h2 id="sec-blackmarket" class="section-header">3. 암시장 확장 (Black Market, 6장)</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🏴 암시장 세팅 &amp; 교환 규칙</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>세팅:</strong> 암시장 카드 6장을 품목별(후추·벌꿀 술·비단)로 2장씩 모아 <strong>앞면 더미 3개</strong>를 만듭니다. 각 더미는 <strong>왼쪽에 적힌 가치가 더 큰 카드를 위</strong>에 올려 모두의 손이 닿는 곳에 일렬 배치합니다.</li>
+            <li><strong>교환 타이밍:</strong> 검문 단계에서 지방관에게 <strong>상품 주머니를 돌려받아 가판대에 배치한 직후</strong> 조건이 맞으면 교환할 수 있습니다.</li>
+            <li><strong>교환 조건:</strong> 가판대에 <strong>같은 종류의 밀수품 카드 3장</strong>이 모여 있어야 합니다(이전 라운드에 모아둔 것 포함 가능).</li>
+            <li><strong>처리:</strong> 조건을 만족한 밀수품 3장을 다른 사람들에게 <strong>공개한 뒤 버리고</strong>, 해당 품목 암시장 더미의 <strong>맨 위 카드 1장</strong>을 가져와 가판대 위(밀수품 더미)에 쌓습니다.</li>
+          </ol>
+        </div>
+
+        <div class="mini-card">
+          <h4>💎 암시장 더미 구성 &amp; 제한</h4>
+          <table class="rule-table" style="margin:0 0 8px 0; font-size:12px;">
+            <thead>
+              <tr>
+                <th>밀수품 (3장 필요)</th>
+                <th>기본 3장 가치</th>
+                <th>상위 카드 (선착순 1위)</th>
+                <th>하위 카드 (2위)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-contra">
+                <td><strong>🌶️ 후추 ×3</strong></td>
+                <td>18원 (6×3)</td>
+                <td><strong class="c-green">30원</strong> (+12)</td>
+                <td><strong>27원</strong> (+9)</td>
+              </tr>
+              <tr class="row-contra">
+                <td><strong>🍯 벌꿀 술 ×3</strong></td>
+                <td>21원 (7×3)</td>
+                <td><strong class="c-green">32원</strong> (+11)</td>
+                <td><strong>29원</strong> (+8)</td>
+              </tr>
+              <tr class="row-contra">
+                <td><strong>🟣 비단 ×3</strong></td>
+                <td>24원 (8×3)</td>
+                <td><strong class="c-green">34원</strong> (+10)</td>
+                <td><strong>하위 카드</strong>*</td>
+              </tr>
+            </tbody>
+          </table>
+          <ul style="margin:0; padding-left:18px; font-size:12.2px;">
+            <li><strong>획득 제한:</strong> 상인은 <strong>라운드당 암시장 카드 1장</strong>만 획득 가능.</li>
+            <li><strong>전체 제한 없음:</strong> 두 라운드에 걸쳐 같은 품목의 암시장 카드 2장을 모두 획득할 수도 있습니다.</li>
+            <li><strong>점수 계산:</strong> 게임 종료 시 밀수품과 함께 암시장 카드의 가치를 총점에 더합니다.</li>
+            <li style="color:#64748b;">*규칙서 p.15 도해에는 비단 2장 모두 34로 인쇄되어 있으나, 규칙 본문상 왼쪽 가치가 더 큰 카드를 위에 놓도록 안내합니다.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: 공식 FAQ & 에라타 ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+
+      <div class="exp-banner crimson">
+        <h2 class="exp-title">⚠️ 공식 FAQ · BGG Q&amp;A &amp; 1판/2판 차이·에라타 (10선)</h2>
+        <p class="exp-sub">CMON 2판 공식 한국어판 규칙서(보드엠) 및 BoardGameGeek(BGG ID: 298638 / 157969) 공식 규칙 명확화를 토대로 실전에서 가장 자주 묻는 10가지 쟁점을 정리했습니다.</p>
+      </div>
+
+      <h2 id="sec-faq" class="section-header crimson">공식 FAQ · BGG Q&amp;A · 에라타 10선</h2>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-dark">FAQ 01 · 1판 vs 2판</span> 거래 단계에서 앞면 버린 카드 더미에 있는 카드를 뽑을 수 있나요?</div>
+        <div class="faq-a">
+          <strong>아니요(2판 규칙).</strong> 구판(1판, 〈노팅엄의 보안관〉)에서는 버린 카드 더미가 2개였고 거기서도 뽑을 수 있었지만, <strong>2판(〈노팅엄의 지방관〉)에서는 규칙이 간소화</strong>되었습니다. 상인은 최대 5장을 앞면으로 낸 뒤 반드시 <strong>뒷면 카드 더미(메인 덱)에서만</strong> 손패가 6장이 되도록 보충하며, 모든 상인이 끝난 뒤 지방관이 낸 카드를 1개의 버린 카드 더미로 모읍니다. (규칙서 p.7 · BGG 2판 공식 변경점)
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-contra">FAQ 02 · 협상</span> 뇌물 합의가 끝난 뒤 지방관이 마음을 바꿔 주머니를 열어볼 수 있나요?</div>
+        <div class="faq-a">
+          <strong>불가합니다.</strong> 한쪽이 조건을 제시해 상대방이 동의("OK / 거래 성립")하고 주머니를 돌려주기로 확정되면 양측 모두 구속됩니다. 지방관이 주머니를 열거나 돌려주는 순간 협상은 즉시 종료되며 번복할 수 없습니다. 반대로, 주머니를 열어본 뒤에는 이전의 뇌물 제안이 모두 무효화되고 정식 벌금 절차가 진행됩니다. (규칙서 p.9, 11 · BGG 공식 Q&amp;A)
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-contra">FAQ 03 · 뇌물 제한</span> 손에 든 카드나 외상(가진 돈 초과 금화)을 뇌물로 제시하거나, 주머니 안에 금화를 넣을 수 있나요?</div>
+        <div class="faq-a">
+          <strong>모두 불가합니다.</strong> 뇌물로 제시할 수 있는 것은 ① 보유 금화(소지액 이하), ② 가판대 일반 상품, ③ 가판대 밀수품, ④ 주머니 속 상품, ⑤ 나중 약속뿐입니다. <strong>손에 든 카드</strong>와 <strong>보유액 초과 금화</strong>는 제시 불가이며, 상품 주머니 안에는 오직 상품 카드만 넣을 수 있습니다(금화·메모 투입 금지). (규칙서 p.9 · BGG 공식 Q&amp;A)
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">FAQ 04 · 도둑들의 에티켓</span> 주머니에 실제로 없는 상품을 뇌물로 약속해 통과했는데, 어떻게 처리하나요?</div>
+        <div class="faq-a">
+          <strong>지불 의무가 면제됩니다(단, 공개 증명 필수).</strong> 상인은 주머니 속 상품으로 거짓 뇌물을 제시할 수 있습니다. 지방관이 이를 믿고 통과시켰으나 가판대와 주머니 양쪽 어디에도 약속한 상품이 없다면 줄 수 없으므로 지불 의무가 사라집니다. 단, 상인은 <strong>가판대와 주머니 속 카드를 지방관에게 공개</strong>해 해당 상품이 정말 없음을 증명해야 합니다. (규칙서 p.11 '도둑들의 에티켓')
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">FAQ 05 · 미래 약속</span> "이번에 통과시켜 주면 다음 라운드에 당신 주머니를 안 열어보겠다"는 약속을 어겨도 되나요?</div>
+        <div class="faq-a">
+          <strong>예, 다음 라운드에 배신할 수 있습니다.</strong> 이번 라운드 내에서 즉시 이행 가능한 합의(예: "20원 줄 테니 이번 라운드에 저 사람 주머니를 반드시 열어라")는 강제 이행해야 하지만, <strong>나중에 도와주겠다는 약속은 이번 라운드가 끝나는 순간 효력이 소멸</strong>됩니다. (규칙서 p.11 예시 · BGG 공식 Q&amp;A)
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-legal">FAQ 06 · 신고 규칙</span> 주머니에 4장을 넣고 "사과 3장"이라고 수량을 속이거나, "사과 2장+치즈 2장"으로 신고할 수 있나요?</div>
+        <div class="faq-a">
+          <strong>둘 다 불가합니다.</strong> 신고 단계에서는 ① 주머니에 넣은 <strong>카드 장수는 반드시 정직하게</strong> 말해야 하고, ② <strong>일반 상품 정확히 1종류</strong>만 신고해야 합니다. 밀수품을 신고하거나 일반 상품 2종류 이상을 섞어서 신고할 수 없습니다. (규칙서 p.8 · BGG 공식 Q&amp;A)
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-legal">FAQ 07 · 부분 적발</span> "사과 4장"이라 신고했는데 실제로 사과 1장 + 치즈 1장 + 벌꿀 술 2장이 들어있다면?</div>
+        <div class="faq-a">
+          신고한 종류와 일치하는 <strong>사과 1장은 정상 통과</strong>해 상인의 가판대에 앞면으로 놓습니다. 신고와 다른 <strong>치즈 1장 + 벌꿀 술 2장만 압류</strong>되어 버린 카드 더미에 폐기되며, 상인은 <strong>압류된 3장의 벌금 합(치즈 2 + 벌꿀 술 4×2 = 10원)</strong>만 지방관에게 지불합니다. (규칙서 p.10 예시)
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-green">FAQ 08 · 파산 처리</span> 벌금 10원을 내야 하는데 금화가 3원뿐입니다. 가판대 상품으로 대신 낼 때 거스름돈을 받나요?</div>
+        <div class="faq-a">
+          <strong>거스름돈은 받지 못합니다.</strong> 먼저 보유 금화 3원을 내고, 남은 7원 이상이 되도록 가판대 <strong>일반 상품</strong>(예: 닭 2장 = 가치 8원)을 건넵니다(초과분 1원은 돌려받지 못함). 일반 상품이 전부 소진되어도 모자랄 때만 <strong>밀수품</strong>을 내며, 모든 자산(금화·일반·밀수품)을 내고도 남은 벌금은 면제됩니다. (규칙서 p.10)
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-royal">FAQ 09 · 왕실 진상품 &amp; 암시장</span> 왕실 진상품은 주머니 신고 매수와 최종 왕/여왕 계산 시 몇 장으로 세나요? 암시장 교환은 기존 밀수품과 합쳐도 되나요?</div>
+        <div class="faq-a">
+          • <strong>왕실 진상품:</strong> 주머니에 넣고 신고할 때는 일반 카드와 똑같이 <strong>1장</strong>으로 셉니다(예: 사과 3장 + 고다치즈 1장 → 총 4장 신고). 게임 종료 후 왕/여왕 계산 시에만 카드에 그려진 수량(<strong>2장 또는 3장</strong>)으로 해당 일반 상품 수에 더해집니다. (규칙서 p.13)<br>
+          • <strong>암시장:</strong> 검문 통과 후 주머니의 카드를 가판대에 배치한 직후, <strong>이전 라운드에 모아둔 밀수품과 합쳐</strong> 같은 종류 3장이 되면 즉시 공개·폐기 후 암시장 카드 1장을 획득할 수 있습니다(라운드당 1장 제한). (규칙서 p.15)
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-dark">FAQ 10 · 6인 부관 &amp; 규칙서 오기</span> 6인 공동 조사 실패 시 노획물 타일 금화로 벌금을 낼 수 있나요? (및 한글 규칙서 오기 참고)</div>
+        <div class="faq-a">
+          • <strong>노획물 타일 사용 불가:</strong> 두 부관이 공동 조사했다가 정직한 상인에게 벌금을 물어줘야 할 때는 <strong>노획물 타일 위 금화를 건드릴 수 없으며</strong>, 반드시 두 부관이 자신의 개인 금화로 반반 부담해야 합니다. (규칙서 p.14)<br>
+          • <strong>한글판 규칙서 오기 메모:</strong> p.5 하단의 <code>왕실 진상품 규칙(12페이지 참조)</code>은 실제로 <strong>13페이지</strong>에 수록되어 있습니다. 또한 p.15 암시장 예시 도해에서 비단 카드 2장이 모두 <code>34</code>로 인쇄되어 있으나, 규칙 본문대로 실제 구성물에서는 <strong>왼쪽 가치가 더 큰 카드를 위</strong>에 올려 사용합니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="color:#475569; margin-bottom:14px;">우리 모임의 하우스 룰(예: 1판 버린 카드 더미 드로우 적용 여부, 검문 타이머 시간 조정, 단골 심리전 팁 등)을 기록해두세요. 브라우저 <code>localStorage</code>에 자동 저장되며 JSON 백업/복원을 지원합니다.</p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 검문 타이머 2분 룰, 6인 부관 분배 팁)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'sheriff_of_nottingham_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `sheriff_of_nottingham_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

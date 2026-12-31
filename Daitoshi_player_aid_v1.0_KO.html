@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>다이토시 (Daitoshi) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.2px;
+    line-height: 1.42;
+    color: #1e293b;
+    background-color: #f1f5f9;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #1e293b;
+    color: #5eead4;
+    border-color: #0f766e;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #134e4a;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #0d3a37;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #0f766e;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #f0fdfa;
+    border-color: #0f766e;
+    color: #134e4a;
+  }
+  .badge-game {
+    background: #f0fdfa;
+    color: #134e4a;
+    border: 1px solid #5eead4;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 360px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #0f766e;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #64748b; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #134e4a; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #f0fdfa; border-color: #0f766e; color: #134e4a; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #dc2626; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #854d0e;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #134e4a;
+    color: #ffffff;
+    outline: 2px solid #0f766e;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 15px 19px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+  }
+  .page-divider {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #134e4a;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: #134e4a;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.4px; color: #475569; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.8px;
+    color: #134e4a;
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시적 색상) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    background: #134e4a;
+    color: #ffffff;
+    border-radius: 7px;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .flow-step {
+    font-size: 10.4px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .flow-step strong { color: #fef08a; }
+  .flow-arrow { color: #5eead4; font-weight: 900; font-size: 11px; }
+
+  /* 2단 그리드 */
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    align-items: start;
+  }
+  .col-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* 섹션 박스 (어두운 헤더 고대비 명시적 색상) */
+  .sec-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #134e4a;
+    color: #ffffff;
+    padding: 4px 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .sec-head.copper { background: #9a3412; }
+  .sec-head.crimson { background: #991b1b; }
+  .sec-head.dark { background: #1e293b; }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.4px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .sec-head .sec-tag {
+    font-size: 9.6px;
+    font-weight: 700;
+    color: #fef08a;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 1px 6px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .sec-body {
+    padding: 6px 9px;
+    font-size: 10.6px;
+    color: #1e293b;
+  }
+  .sec-body ul, .sec-body ol {
+    margin: 0;
+    padding-left: 15px;
+  }
+  .sec-body li { margin-bottom: 2.5px; }
+  .sec-body p { margin: 0 0 4px 0; }
+
+  code {
+    font-family: 'Noto Sans KR', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 0 4px;
+    border-radius: 3px;
+    border: 1px solid #cbd5e1;
+  }
+
+  /* 미니 테이블 */
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.2px;
+    margin-top: 3px;
+  }
+  .mini-table thead th {
+    background: #134e4a;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    padding: 3.5px 6px;
+    border: 1px solid #0d3a37;
+  }
+  .mini-table.copper thead th { background: #9a3412; border-color: #7c2d12; }
+  .mini-table.crimson thead th { background: #991b1b; border-color: #7f1d1d; }
+  .mini-table tbody td {
+    padding: 3px 6px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+    color: #1e293b;
+  }
+  .mini-table tbody tr.r-river { background: #eff6ff; }
+  .mini-table tbody tr.r-forest { background: #f0fdf4; }
+  .mini-table tbody tr.r-mountain { background: #fefce8; }
+  .mini-table tbody tr.r-cavern { background: #fdf2f8; }
+  .mini-table tbody tr.r-red { background: #fef2f2; }
+
+  .alert-strip {
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    border-left: 3px solid #991b1b;
+    color: #7f1d1d;
+    border-radius: 5px;
+    padding: 4px 7px;
+    margin-top: 4px;
+    font-size: 10.2px;
+  }
+  .tip-strip {
+    background: #f0fdfa;
+    border: 1px solid #5eead4;
+    border-left: 3px solid #0f766e;
+    color: #134e4a;
+    border-radius: 5px;
+    padding: 4px 7px;
+    margin-top: 4px;
+    font-size: 10.2px;
+  }
+
+  @media (max-width: 760px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    body { background: #ffffff; padding: 0; font-size: 9.8px; line-height: 1.35; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      box-shadow: none;
+      border: none;
+      max-width: 100%;
+      padding: 0;
+      margin: 0;
+      border-radius: 0;
+    }
+    .sec-body { font-size: 9.4px; padding: 4.5px 7px; }
+    .mini-table { font-size: 9px; }
+    .mini-table thead th, .mini-table tbody td { padding: 2.2px 4.5px; }
+  }
+</style>
+</head>
+<body>
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Daitoshi.html" class="btn-web">📖 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">⚙️ Daitoshi Aid v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 1: 핵심 규칙 요약 ==================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">⚙️ 다이토시 (Daitoshi) — 플레이어 에이드 (1/2)</h1>
+        <div class="aid-subtitle">인원별 세팅 · 생산 차례 · 도시 차례 · 5대 구역 행동 · 요우카이 적대 · 최종 승점</div>
+      </div>
+      <div class="credits-tag">
+        <strong>1~4인 · 120분 · Dani Garcia</strong><br>
+        한국어 규칙서 v1.0 · BGG #402677
+      </div>
+    </div>
+
+    <div class="flow-banner">
+      <span class="flow-step"><strong>택 1:</strong> 생산 차례 (대표+전원) <em>OR</em> 도시 차례 (①이동→②일꾼→③채굴→④행동→⑤정리)</span>
+      <span class="flow-arrow">➜</span>
+      <span class="flow-step"><strong>차례 종료:</strong> 요우카이 적대 확인 (2개+)</span>
+      <span class="flow-arrow">➜</span>
+      <span class="flow-step"><strong>종료 확인:</strong> 끝에서 2번째 칸 공개</span>
+    </div>
+
+    <div class="two-col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>1. 인원별 세팅 &amp; 초기 배치 핵심</h2>
+            <span class="sec-tag">비적대 면 앞면</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:48px;">인원</th><th>땅 트랙 (숲·산·지하동굴)</th><th>강 트랙</th><th>메가머신 / 2인</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>4인</strong></td><td>전 칸 1개 + <strong>3인·4인 칸</strong> +1(총2)</td><td>모든 칸 배치</td><td>가림 타일 없음</td></tr>
+                <tr><td><strong>3인</strong></td><td>전 칸 1개 + <strong>3인 칸</strong> +1(총2)</td><td>좌측 <strong>4칸</strong> 비움</td><td>3인 가림(1칸)</td></tr>
+                <tr><td><strong>1~2인</strong></td><td>전 칸 1개씩만 배치</td><td>좌측 <strong>8칸</strong> 비움</td><td>2인 가림(2칸)+중립 명망가</td></tr>
+              </tbody>
+            </table>
+            <ul style="margin-top:4px;">
+              <li><strong>초기 보유:</strong> 4종 자원 각 <code>1</code>, 자금 <code>1</code>, <strong>증기 <code>7</code></strong>, 깃발 5, 정부 지원 타일 1, 생산 마커 <strong>가운데</strong>, 굴뚝 <code>0</code>, 평판 맨 왼쪽(<code>2점</code>), 순례자 <strong>강 사원 1 + 땅 사원 3</strong>.</li>
+              <li><strong>시작 발명품(좌측 건물 1층 하단부)별 명망가 초기 구역 (가운데 칸):</strong> <code>식량</code>=발명품 획득 · <code>자재</code>=구역 확장 · <code>에너지</code>=전력 공급 · <code>사치품</code>=교역.</li>
+              <li><strong>발명품 시장:</strong> 일반 2 · 상급 2 · 최상급 1 공개. 도시 타일 5개 배치.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>2. 생산 차례 &amp; 발명품 진척 · 자원</h2>
+            <span class="sec-tag">생산 마커 가운데 필수</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>개시:</strong> 생산 마커를 <strong>가운데 → 오른쪽</strong> 이동(생산 대표). 타 플레이어도 마커 위치 무관하게 동시 참여 가능(마커 불변).</li>
+              <li><strong>건물 비용 (최대 3동, 각 1회):</strong> <strong>좌 <code>증기 2</code></strong>(3층) · <strong>중 <code>증기 1</code></strong>(2층, 산 적대 <code>3</code>) · <strong>우 <code>증기 4</code></strong>(3층, 산 적대 <code>7</code>).</li>
+              <li><strong>정부 지원 타일 (게임당 1회):</strong> 남의/내 생산 차례에 반환해 <strong>증기 0으로 전 건물 활성화</strong> OR 게임 종료 시 반환해 <strong>진척 마커 총 +3칸</strong>.</li>
+              <li><strong>보상 &amp; 진척:</strong> <strong>하단부</strong>=좌측 1칸만 활성 / <strong>상단부</strong>=3칸 모두 활성. <strong>생산 대표</strong>는 분홍 체크(1층 좌측) <strong>2번 획득</strong> + 진척 <strong>2칸</strong>(일반 1칸; 강 적대 시 대표 1 / 일반 0) + 활성화 건물당 <strong>원하는 순례자 1칸</strong> → 종료 시 마커 <strong>가장 왼쪽</strong>으로 이동.</li>
+              <li><strong>진척 트랙 5보상:</strong> ↑업그레이드(하→상) · ⚙투자 준비 · 승점(우측) · 헥스 제거 · 승점×2.</li>
+              <li><strong>자원 규칙:</strong> 4종 자원 <strong>최대 9</strong>. <strong>자금</strong>=만능 자원. <strong>증기는 자원 아님(자금 대체 불가!)</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head crimson">
+            <h2>3. 4대 자연지역 헥스 &amp; 요우카이 적대</h2>
+            <span class="sec-tag">차례 종료 시 판정!</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table crimson">
+              <thead>
+                <tr><th style="width:52px;">지형</th><th style="width:86px;">채굴 보상(위)</th><th style="width:82px;">적대 보상(아래)</th><th>2개+ 보유 시 적대 운영 타일 (🔥)</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-river"><td><strong>강(파랑)</strong></td><td>파란 일꾼+<strong>물 2</strong></td><td><strong>강 순례자 +1</strong></td><td>생산 진척 감소 (일반 1→0 / 대표 2→1)</td></tr>
+                <tr class="r-forest"><td><strong>숲(초록)</strong></td><td>초록 일꾼+<strong>석탄 1</strong></td><td><strong>식량 1</strong></td><td>증기기관 화살표당 증기 <strong>3 → 2</strong></td></tr>
+                <tr class="r-mountain"><td><strong>산(노랑)</strong></td><td>노란 일꾼+<strong>석탄 1</strong></td><td><strong>진척 마커 +1</strong></td><td>건물 증기 중 <strong>1→3</strong>, 우 <strong>4→7</strong></td></tr>
+                <tr class="r-cavern"><td><strong>지하동굴</strong></td><td>분홍 일꾼+<strong>석탄 1</strong></td><td><strong>웜버스 +2</strong></td><td>공장 일꾼 한도 <strong>6 → 2명</strong> (초과 버림)</td></tr>
+              </tbody>
+            </table>
+            <div class="alert-strip">
+              <strong>⚠️ 타이밍 주의:</strong> 같은 종류 2개째부터 요우카이 면으로 쌓되, <strong>차례 종료 단계</strong>에만 적대 전환/해제! 같은 차례에 1개 이하로 치우면 적대 회피 가능.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>4. 도시 차례 (5단계 순서대로 진행)</h2>
+            <span class="sec-tag">이동·채굴 필수</span>
+          </div>
+          <div class="sec-body">
+            <ol>
+              <li><strong>명망가 이동:</strong> 시계 방향 <strong>1~2구역 무료</strong> (+증기 1당 +1구역, 최대 +3증기=제자리 복귀 시 <strong>다른 칸</strong> 필수).
+                <br>• <strong>좌측(1명):</strong> <code>증기 2</code> → 구역(+메가머신) 모든 일꾼 제거 후 일꾼 놓기.
+                <br>• <strong>가운데(1명):</strong> <code>증기 1</code> → 일꾼 놓기. / <strong>우측(4명):</strong> 무료, 일꾼 놓기 생략.
+                <br>• <em>2인 중립 명망가:</em> 도착 구역에 있으면 시계 3구역 이동(가운데→좌측). 그곳 메가머신은 반시계 1구역.</li>
+              <li><strong>일꾼 놓기(선택):</strong> 구역 색깔 일치 일꾼을 빈 일터에 원하는 만큼 배치(시청=만능 색). 메가머신 일터 사용 시 기본 + 해제된 업그레이드 보상 모두 획득.</li>
+              <li><strong>채굴하기(필수):</strong> 사원에 가장 가까운 헥스 획득(트랙 소진 시 버림 더미). 시청=<strong>원하는 땅 1 + 강 1</strong>. 굴뚝 마커: 물(↑, 최대 5) / 석탄(↓, 최대 4) → <code>0</code>을 향한 화살표마다 <strong>증기 3</strong>(숲 적대 2).</li>
+              <li><strong>행동 수행(선택):</strong> 구역 행동 1개(시청=만능, 메가머신 있으면 투자 대체 가능).</li>
+              <li><strong>정리하기:</strong> 자기 구역에 메가머신 있으면 <strong>반시계 1구역 이동</strong>(2인: 중립 명망가 구역이면 1구역 더). 생산 마커 <strong>가운데 복귀</strong>.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head copper">
+            <h2>5. 5대 구역 행동 &amp; 메가머신 · 핵심 트랙</h2>
+            <span class="sec-tag">비용 지불 필수</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table copper">
+              <thead>
+                <tr><th style="width:68px;">행동</th><th style="width:66px;">비용</th><th>핵심 효과</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>발명품 획득</strong></td><td>일반 <code>식1</code><br>상 <code>2</code> / 최상 <code>3</code></td><td><strong>1개 구매</strong>(모든 보상+승점 즉시) <strong>OR 2개 구매</strong>(즉시 보상 없음). 빈 가장 아래 층 하단부 배치 → 시장 보충.</td></tr>
+                <tr><td><strong>구역 확장<br>/ 재정비</strong></td><td>부도심 <code>자2</code><br>외곽 <code>자4</code><br>재정비 <code>자3</code></td><td>부도심→외곽 순 미개발 칸에 전력 미공급 타일 배치 + 내 채굴 기록 헥스 <strong>1개(부)/2개(외)</strong>를 적대 면 배치 → <strong>적대 보상 획득</strong>.<br><em>재정비:</em> 자재 3 → 헥스 1개 버림 + 적대 보상.</td></tr>
+                <tr><td><strong>전력 공급</strong></td><td><code>에 2/3/4</code></td><td>보드 위 <strong>아무 미공급 타일</strong> 1개 선택 → 명망+표시 보상+<strong>놓인 헥스 적대 보상</strong> 모두 획득 → 일꾼 반환·헥스 버림 후 <strong>전력 공급 면</strong> 뒤집기(명망가 유지).</td></tr>
+                <tr><td><strong>타 도시 교역</strong></td><td>표시 <code>증기</code><br>+<code>사치 1~5</code></td><td>왼쪽부터 사치품 수만큼 보상 획득. <code>↑깃발</code>=현재 도시 배치 / <code>발동</code>=깃발 유지 즉시 효과 / <code>조건 종료</code>=깃발 회수 후 효과(방금 놓은 깃발 교역 즉시 회수 불가).</td></tr>
+                <tr class="r-mountain"><td><strong>메가머신 투자</strong></td><td><code>4종 각1</code>+<code>금1</code><br>+준비 발명품</td><td>시청 또는 메가머신 구역에서 실행. 투자 발명품 뒷면 배치 → 칸 보상 획득 → <strong>대학 발명품</strong> 동일 슬롯 교체(<strong>진척 유지</strong>, 재투자 불가). 직선 완성 시 업그레이드 해금!</td></tr>
+              </tbody>
+            </table>
+            <p style="margin-top:4px;"><strong>트랙:</strong> 평판 <code>2→3→5→7점</code> · 명망/웜버스=진입·통과 보상 즉시 · 순례자=<strong>헥스 남은 칸 진입 불가</strong>(불가 시 포기). 메가머신 일터(평판+2점 / 명망1 / 순례자1 / 적대보상×2) + 업그레이드(헥스 제거 / 웜버스3 / 명망1).</p>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>6. 게임 종료 &amp; 최종 승점 계산</h2>
+            <span class="sec-tag">동점 처리 4단계</span>
+          </div>
+          <div class="sec-body">
+            <p><strong>종료 트리거:</strong> 자연지역 트랙 중 하나라도 <strong>끝에서 2번째 칸 공개</strong> → 전원 동일 차례 수 맞추고 <strong>전원 1차례씩 추가</strong> → 종료! (점수 전 미사용 정부 지원 타일 = <strong>진척 +3칸</strong>)</p>
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:66px;">항목</th><th>최종 승점 계산 공식</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-forest"><td><strong>숲 순례자</strong></td><td>칸 승점 × <strong>공장의 대학 발명품 개수</strong></td></tr>
+                <tr class="r-mountain"><td><strong>산 순례자</strong></td><td>칸 승점 × <strong>가장 오른쪽(끝) 칸에 도달한 진척 마커 수</strong></td></tr>
+                <tr class="r-cavern"><td><strong>지하동굴</strong></td><td>칸 승점 × <strong>현재 평판 승점</strong> (2 / 3 / 5 / 7)</td></tr>
+                <tr class="r-river"><td><strong>강 (가산)</strong></td><td>칸 승점 × <strong>채굴 기록에 0개인 자연지역 헥스 종류 수</strong> (0~4)</td></tr>
+                <tr class="r-red"><td><strong>강 (감점)</strong></td><td><strong>−</strong> [빨간색 감점(사원 잔류 시 <code>-10</code>) × <strong>적대 운영 타일 수</strong>]</td></tr>
+                <tr><td><strong>잔여물</strong></td><td>남은 <strong>일꾼 + 4종 자원 + 자금</strong> 합계 <strong>2개당 1점</strong> (증기 제외!)</td></tr>
+              </tbody>
+            </table>
+            <p style="margin-top:3px;"><strong>동점:</strong> ① 적대 운영 타일 최소 → ② 공장 발명품 최다 → ③ 순례자 최다 전진 → ④ 공동 승리.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: 18종 도시 효과 · 1인 게임 · 참모 10종 · FAQ ==================== -->
+  <div class="page-card page-divider">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🏛️ 다이토시 (Daitoshi) — 도시 효과 · 1인 게임 · FAQ (2/2)</h1>
+        <div class="aid-subtitle">18종 타 도시 협력 효과 일람 · 1인 게임(다이토시 시장) · 참모 카드 10종 · 공식 FAQ</div>
+      </div>
+      <div class="credits-tag">
+        <strong>규칙서 p.26~35 완전 정리</strong><br>
+        자동화 솔로 모드 &amp; BGG 명확화
+      </div>
+    </div>
+
+    <div class="two-col">
+      <!-- 왼쪽 열: 18종 도시 효과 + FAQ -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head copper">
+            <h2>🏛️ 타 도시 협력 효과 18종 일람 (규칙서 p.26~27)</h2>
+            <span class="sec-tag">깃발 회수 / 교역 발동</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table copper">
+              <thead>
+                <tr><th style="width:78px;">종료 조건</th><th>A 유형 / B 유형 효과</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-forest"><td><strong>숲 헥스 획득</strong></td><td><strong>A:</strong> 사치품1 + 초록 일꾼1 + 숲 순례자1<br><strong>B:</strong> 시장 최상급 발명품 좌·중 보상 + 승점 3 (미획득)</td></tr>
+                <tr class="r-mountain"><td><strong>산 헥스 획득</strong></td><td><strong>A:</strong> 에너지1 + 노란 일꾼1 + 산 순례자1<br><strong>B:</strong> 메가머신 일터 보상 + 해제 업그레이드 보상 모두</td></tr>
+                <tr class="r-cavern"><td><strong>지하동굴 획득</strong></td><td><strong>A:</strong> 자재1 + 분홍 일꾼1 + 지하동굴 순례자1<br><strong>B:</strong> 웜버스 4칸 전진</td></tr>
+                <tr class="r-river"><td><strong>강 헥스 획득</strong></td><td><strong>A:</strong> 식량1 + 파란 일꾼1 + 강 순례자1<br><strong>B:</strong> 승점 9점 즉시 획득</td></tr>
+                <tr><td><strong>발명품 획득</strong></td><td><strong>A:</strong> 발명 진척 마커 총 3칸 전진 (분할 가능)<br><strong>B:</strong> 증기 4개 획득</td></tr>
+                <tr><td><strong>구역 확장<br>/ 재정비</strong></td><td><strong>A:</strong> 채굴 기록 헥스 1개의 적대 보상 3번 획득<br><strong>B:</strong> 현재 구역 일터 1곳 보상(점유 무관, 메가머신 제외)</td></tr>
+                <tr><td><strong>구역 전력 공급</strong></td><td><strong>A:</strong> 평판 마커 1칸 전진<br><strong>B:</strong> 평판 승점 2번 획득</td></tr>
+                <tr><td><strong>타 도시 교역</strong></td><td><strong>A:</strong> 다른 도시 1곳의 효과 획득<br><strong>B:</strong> 채굴 기록 헥스 1개 버리고 해당 적대 보상 획득</td></tr>
+                <tr><td><strong>생산 차례 대표</strong></td><td><strong>A:</strong> 자금1 + 원하는 색 일꾼1 + 원하는 순례자1<br><strong>B:</strong> 원하는 <strong>단일 트랙</strong> 순례자 최대 3칸 전진</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head crimson">
+            <h2>⚠️ 공식 에라타 &amp; 자주 틀리는 핵심 규칙 (FAQ)</h2>
+            <span class="sec-tag">BGG #402677</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>최상급 발명품 수량:</strong> 일부 영문 초판 29개 오기 → 정상 <strong>20개</strong> (한글판 v1.0 정상).</li>
+              <li><strong>제자리 복귀 이동:</strong> 증기 3개(+3구역)로 5구역 돌아 원래 구역 복귀 가능, 단 <strong>이전과 다른 명망가 칸</strong> 필수.</li>
+              <li><strong>적대 판정 시점:</strong> 채굴 직후가 아닌 <strong>차례 종료 단계</strong>에만 전환/해제. 같은 차례에 헥스를 치우면 적대 안 됨.</li>
+              <li><strong>교역 깃발 회수:</strong> 이번 교역으로 방금 놓은 깃발은 교역 조건 종료로 즉시 회수 불가(기존 깃발만 가능).</li>
+              <li><strong>증기 ≠ 자원:</strong> 자금으로 증기 대체 불가, 최종 점수(잔여 2개당 1점)에서도 증기 제외.</li>
+              <li><strong>대학 발명품:</strong> 교체 시 <strong>진척 마커 위치 유지</strong>, 대학 발명품은 메가머신 재투자 불가.</li>
+              <li><strong>트랙 소진/막힘:</strong> 채굴 헥스 소진 시 버림 더미 사용 / 순례자는 헥스 남은 칸 진입 불가(포기).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열: 1인 게임(시장) + 참모 10종 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>👤 1인 게임 — 다이토시 시장 규칙 요약 (p.28~34)</h2>
+            <span class="sec-tag">2인 세팅 · 플레이어 선</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>세팅:</strong> 시장 <strong>증기 0</strong>(증기 무료, 물·석탄 무시), 굴뚝·생산 마커·운영타일 3종 미사용(일꾼 운영타일만). 시장 덱 위에 <strong>뇌물 타일</strong>(보유 중 모든 카드에 발명품 획득 아이콘 간주; 첫 발명품 획득 시 폐기). 참모 카드 <strong>3장(쉬움)~7장(매우 어려움)</strong>.</li>
+              <li><strong>차례 판정:</strong> 카드 1장 공개 → 현재 구역부터 시계 방향으로 <strong>기준1(카드 표시) + 기준2(실행 가능)</strong> 충족 첫 구역 이동(도시 차례). 없으면 <strong>생산 차례</strong>.</li>
+              <li><strong>생산(순차 진행):</strong> 동시 불가! 시장 생산(발명품 있는 모든 건물 무료 활성, 좌→우·하→상) 완료 후 플레이어 선택 생산.</li>
+              <li><strong>도시 차례:</strong> 명망가(일꾼 없음=우측 / 일터 충분=가운데→좌 / 부족=좌→가운데). 일꾼 놓기 우선순위: <strong>메가머신→외곽→부도심→도심</strong>. 채굴: 최대 <strong>4헥스</strong> 보유(초과 버림, <strong>적대 완전 무시</strong>). 행동 우선순위: ①메가머신 → ②구역(시청=최다 자원 행동, 동률 시 공개 카드 우하단 상→좌).</li>
+              <li><strong>시장 행동 처리:</strong>
+                <br>• <em>발명품:</em> 2개 우선(식량5=최상+상, 4=최상+일반, 3=상+일반, 2=일반2), 1개=최고가. 동급 선택=덱 맨 위 화살표(위/아래). 배치 좌→우, 하→상.
+                <br>• <em>확장/전력:</em> <strong>외곽→부도심→도심(재정비)</strong> 순, 덱 맨 위 카드 구역부터 시계 방향. 헥스 상→하 사용(보상은 <strong>타일 종류</strong> 기준).
+                <br>• <em>교역:</em> 깃발 없는 가장 왼쪽(전부 있으면 맨 오른쪽), 최대 5사치품 지불, <strong>깃발 절대 회수 안 함</strong>.
+                <br>• <em>메가머신:</em> ①우측 승점 최고 → ②남은 진척 칸 최소 → ③가장 오른쪽·아래.</li>
+              <li><strong>아이콘 &amp; 종료:</strong> 만능 일꾼=덱 맨 위 일꾼색 / 만능 순례자=덱 맨 위 헥스 좌→우 / 진척=남은 칸 최다(하→상, 좌→우) / 헥스 제거=최상단 / 만능 깃발=없는 맨 왼쪽 / 타 도시 복사=왼쪽(맨 왼쪽이면 오른쪽) / 일터 복사=가장 바깥(메가머신 제외). 종료 시 참모 효과 + 순례자(<strong>강 감점 무시!</strong>) + 잔여 2개당 1점.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>🃏 1인 게임 참모 카드 10종 일람 (규칙서 p.35)</h2>
+            <span class="sec-tag">난이도 조절</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:24px;">#</th><th style="width:52px;">시점</th><th>참모 효과</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>1</strong></td><td>준비</td><td>시장 평판 마커 우측 <strong>1칸 전진</strong>.</td></tr>
+                <tr><td><strong>2</strong></td><td>준비</td><td>시장 협력 깃발 1개를 <strong>가장 왼쪽 도시</strong>에 배치.</td></tr>
+                <tr><td><strong>3</strong></td><td>준비</td><td>시장 시작 발명품 <strong>상단부(완성)</strong> 이동 + 진척 마커 <strong>5칸 전진</strong>.</td></tr>
+                <tr><td><strong>4</strong></td><td>준비/중</td><td>[준비] 모든 진척 마커 +1칸. [중] 업그레이드 통과 층 배치 시 즉시 <strong>상단부</strong> 배치.</td></tr>
+                <tr><td><strong>5</strong></td><td>준비/중</td><td>[준비] 4색 일꾼 각 1명 배치. [중] 자리 부족으로 못 얻은 일꾼 1명당 <strong>승점 5점</strong>.</td></tr>
+                <tr><td><strong>6</strong></td><td>게임 중</td><td>채굴 기록 헥스 버릴 때마다 <strong>적대 보상</strong> 획득 (제거 보상과 중복 획득).</td></tr>
+                <tr><td><strong>7</strong></td><td>게임 중</td><td>증기 획득 시(수량 무관) <strong>자금 1개</strong> 획득 (차례당 최대 1회).</td></tr>
+                <tr><td><strong>8</strong></td><td>게임 중</td><td>협력 깃발 배치 시 <strong>그 도시 보상 즉시 획득</strong> (깃발 없으면 맨 오른쪽 도시 보상).</td></tr>
+                <tr><td><strong>9</strong></td><td>종료</td><td>순례자 칸 중 <strong>가장 높은 승점 값을 2번</strong> 획득.</td></tr>
+                <tr><td><strong>10</strong></td><td>종료</td><td>최종 승점 계산 전 <strong>원하는 순례자 3칸 전진</strong> 수행.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!matches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function jump(n) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (n + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const t = (q || '').trim();
+        if (!t) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, t)); });
+        if (matches.length) jump(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); jump(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => jump(idx - 1));
+      nextBtn.addEventListener('click', () => jump(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

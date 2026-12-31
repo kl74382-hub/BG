@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>니폰: 자이바츠 (Nippon: Zaibatsu) – 통합 웹 매뉴얼 · 60공장 도감 · 솔로 · 공식 에라타 v1.1.2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #eef2f3;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 실시간 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(15, 61, 71, 0.10);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #fef08a;
+      border-color: #0f3d47;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f3d47;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #09262c;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #155563;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-nippon {
+      background: #ecfeff;
+      color: #0f3d47;
+      border: 1px solid #67b7c4;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #0f3d47;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(15, 61, 71, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #0f3d47;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #ecfeff;
+      border-color: #0f3d47;
+      color: #0f3d47;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 바 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f8fafc;
+      color: #0f3d47;
+      border-color: #67b7c4;
+    }
+    .tab-btn.active {
+      background: #0f3d47;
+      color: #fef08a;
+      border-color: #0f3d47;
+      box-shadow: 0 2px 8px rgba(15, 61, 71, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #b45309;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(15, 61, 71, 0.08);
+      border: 1px solid #dbe4e6;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #0f3d47;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #0f3d47;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.teal    { background: #ecfeff; color: #0f3d47; border-color: #67b7c4; }
+    .pill.crimson { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+    .pill.gold    { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .pill.green   { background: #f0fdf4; color: #166534; border-color: #86efac; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #dbe4e6;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #ecfeff;
+      border-color: #0f3d47;
+      color: #0f3d47;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f3d47;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #0f766e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.crimson {
+      color: #7f1d1d;
+      border-bottom-color: #b91c1c;
+    }
+    h2.section-header.gold {
+      color: #78350f;
+      border-bottom-color: #b45309;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f3d47;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #0f3d47 0%, #155563 58%, #7f1d1d 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 110px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #f8fafc; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #0f3d47;
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .rule-table.soft-head th {
+      background: #ecfeff;
+      color: #0f3d47;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-green td { background: #f0fdf4 !important; }
+    .row-amber td { background: #fffbeb !important; }
+    .row-red td   { background: #fef2f2 !important; }
+    .row-teal td  { background: #ecfeff !important; }
+    .row-gray td  { background: #f1f5f9 !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #ecfeff;
+      border: 1px solid #a5f3fc;
+      border-left: 4px solid #0f766e;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #0f3d47;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #b91c1c;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #b45309;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-teal  { color: #0f3d47; font-weight: 800; }
+    .c-green { color: #166534; font-weight: 800; }
+    .c-amber { color: #92400e; font-weight: 800; }
+    .c-red   { color: #b91c1c; font-weight: 800; }
+    .c-slate { color: #334155; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-dark  { background: #1e293b; color: #ffffff; border: 1px solid #0f172a; }
+    .bt-red   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-gray  { background: #e2e8f0; color: #1e293b; border: 1px solid #94a3b8; }
+    .bt-blue  { background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd; }
+    .bt-white { background: #ffffff; color: #0f172a; border: 1px solid #64748b; }
+    .bt-gold  { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+    .bt-green { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .bt-teal  { background: #cffafe; color: #0f3d47; border: 1px solid #22d3ee; }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f3d47;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 배너 (어두운 배경 고대비 명시적 색상 선언) */
+    .exp-banner {
+      background: linear-gradient(135deg, #0f3d47 0%, #155563 55%, #78350f 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner.crimson {
+      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 55%, #0f3d47 100%);
+    }
+    .exp-banner.solo {
+      background: linear-gradient(135deg, #1e293b 0%, #0f3d47 60%, #115e59 100%);
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f8fafc;
+    }
+
+    /* 공장 카드 헤더 (어두운 배경 고대비 명시적 색상 선언) */
+    .factory-block {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      background: #ffffff;
+    }
+    .factory-header {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      color: #ffffff;
+    }
+    .factory-header.lv1-cotton { background: linear-gradient(135deg, #78350f 0%, #a16207 100%); }
+    .factory-header.lv1-paper  { background: linear-gradient(135deg, #334155 0%, #475569 100%); }
+    .factory-header.lv2-bento  { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
+    .factory-header.lv2-lens   { background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%); }
+    .factory-header.lv3-bulb   { background: linear-gradient(135deg, #0f3d47 0%, #0f766e 100%); }
+    .factory-header.lv3-clock  { background: linear-gradient(135deg, #14532d 0%, #15803d 100%); }
+    .factory-header h3.factory-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .factory-header .factory-meta {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .factory-block .rule-table {
+      margin: 0;
+      border: none;
+    }
+    .factory-block .rule-table th {
+      background: #f1f5f9;
+      color: #0f172a;
+      border-top: none;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #f8fafc;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #0f3d47;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #0f3d47;
+      color: #ffffff;
+      outline: 2px solid #b45309;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #0f3d47;
+      box-shadow: 0 0 0 2px rgba(15, 61, 71, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #0f3d47;
+      color: #ffffff;
+      border: 1px solid #09262c;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #155563; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #ecfeff; border-color: #0f3d47; color: #0f3d47; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0f3d47;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #0f3d47; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .exp-banner, .factory-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .badge-type, .pill,
+      .row-green td, .row-amber td, .row-red td, .row-teal td, .row-gray td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="NipponZaibatsu_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-nippon">🏭 Nippon: Zaibatsu</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="행동·결산·공장 60종·오토마·에라타 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-factories">
+      <span>🏭 공장 타일 60종 도감</span>
+      <span class="tab-count">60</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-solo">
+      <span>👤 솔로 모드 (오토마)</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 에라타 &amp; FAQ</span>
+      <span class="tab-count">13</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">
+        <span>🏭 니폰: 자이바츠 (Nippon: Zaibatsu)</span>
+      </h1>
+      <p class="game-hero-subtitle">
+        메이지 시대 일본의 급속한 산업 혁명을 이끄는 기업 집단(자이바츠) 경영 경제 전략 게임 — 공식 한국어판 규칙서 v1.1.2 + 플레이어 참조서 v1.0(공장 60종) + 솔로 오토마 + 공식 에라타(26.04.21/05.08) 완전 통합판
+      </p>
+      <div class="meta-pills">
+        <span class="pill teal">👥 1~4인 (솔로 오토마 포함)</span>
+        <span class="pill gold">⏱️ 60~120분 · 3시대 (5R + 최종 3R)</span>
+        <span class="pill green">⚙️ 일꾼 가져오기 · 구역 영향력 · 엔진 빌딩</span>
+        <span class="pill">✍️ Paulo Soledade · Nuno Bizarro Sentieiro</span>
+        <span class="pill crimson">📘 규칙서 v1.1.2 (히트 게임즈 / CrowD Games)</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (클릭 시 해당 탭 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-setup" class="chip-link">1. 세팅 &amp; 시작 토큰</a>
+        <a href="#sec-turn" class="chip-link">2. 턴 흐름 &amp; 비단·기본 개념</a>
+        <a href="#sec-actions" class="chip-link">3. 9가지 행동 &amp; 부서 보너스</a>
+        <a href="#sec-consolidation" class="chip-link">4. 결산 4단계</a>
+        <a href="#sec-scoring" class="chip-link">5. 라운드·영향력·최종 점수</a>
+        <a href="#sec-modules" class="chip-link">6. 후반 공장·공통 목표 모듈</a>
+        <a href="#sec-factories" class="chip-link">🏭 공장 타일 60종 도감</a>
+        <a href="#sec-solo" class="chip-link">👤 솔로 모드 (오토마)</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 에라타 &amp; FAQ (13)</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+
+      <div class="flow-bar">
+        <div class="flow-node"><strong>자기 턴 선택</strong><span>행동 수행 (노동자 1개 획득)<br>또는 결산 수행 (노동자 1+개)</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>턴 종료 체크</strong><span>빈 고용 공간 있으면<br>대기열 최상단 줄 이동</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>라운드 종료</strong><span>대기열 비면 라운드 끝<br>시대 끝 → 영향력 점수 계산</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>3시대 종료</strong><span>5R 후 전원 최종 3턴<br>최종 결산 → 최종 점수 계산</span></div>
+      </div>
+
+      <!-- 1. 게임 구성 및 초기 세팅 -->
+      <h2 id="sec-setup" class="section-header">1. 게임 구성 · 인원별 세팅 &amp; 시작 토큰 A/B</h2>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:24%;">인원별 세팅 항목</th>
+            <th style="width:19%;">1인 (솔로)</th>
+            <th style="width:19%;">2인</th>
+            <th style="width:19%;">3인</th>
+            <th style="width:19%;">4인</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>주머니 노동자 수</strong><br><span style="font-size:11px; color:#64748b;">(6색 × 각 8개 = 48개)</span></td>
+            <td><strong>36개</strong><br>(2묶음 12개 제외)</td>
+            <td><strong>36개</strong><br>(색별 2개씩 총 12개 제외)</td>
+            <td><strong>42개</strong><br>(색별 1개씩 총 6개 제외)</td>
+            <td><strong>48개 전부</strong></td>
+          </tr>
+          <tr>
+            <td><strong>노동자 대기열 구역</strong></td>
+            <td><strong>상단</strong> 1줄만</td>
+            <td><strong>상단</strong> 1줄만</td>
+            <td><strong>상단 · 중간</strong> 2줄</td>
+            <td><strong>상·중·하</strong> 3줄 전부</td>
+          </tr>
+          <tr>
+            <td><strong>업그레이드 부서 토큰</strong></td>
+            <td>유형별 <strong>1개</strong></td>
+            <td>유형별 <strong>2개</strong></td>
+            <td>유형별 <strong>3개</strong></td>
+            <td>유형별 <strong>4개</strong></td>
+          </tr>
+          <tr>
+            <td><strong>일반 공장 타일 (1~4번)</strong></td>
+            <td>유형별 <strong>2개</strong></td>
+            <td>유형별 <strong>2개</strong></td>
+            <td>유형별 <strong>3개</strong></td>
+            <td>유형별 <strong>4개</strong></td>
+          </tr>
+          <tr>
+            <td><strong>후반 공장 모듈 (5번)</strong></td>
+            <td>미사용</td>
+            <td>무작위 <strong>3개</strong></td>
+            <td>무작위 <strong>4개</strong></td>
+            <td>무작위 <strong>5개</strong></td>
+          </tr>
+          <tr>
+            <td><strong>공통 목표 모듈</strong></td>
+            <td>미사용</td>
+            <td>시대당 <strong>1개</strong></td>
+            <td>시대당 <strong>2개</strong></td>
+            <td>시대당 <strong>3개</strong></td>
+          </tr>
+          <tr>
+            <td><strong>시작 토큰 A+B 쌍 공개</strong></td>
+            <td><strong>2쌍</strong> 중 택1</td>
+            <td><strong>3쌍</strong></td>
+            <td><strong>4쌍</strong></td>
+            <td><strong>5쌍</strong></td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>보드 공간 한도</strong><br>(무역선 / 열차 / 시장)</td>
+            <td>목적지 <strong>2</strong> / 지역 <strong>3</strong> / 시장 <strong>2</strong></td>
+            <td>목적지 <strong>2</strong> / 지역 <strong>3</strong> / 시장 <strong>2</strong></td>
+            <td>목적지 <strong>3</strong> / 지역 <strong>5</strong> / 시장 <strong>3</strong></td>
+            <td>목적지 <strong>4</strong> / 지역 <strong>7</strong> / 시장 <strong>4</strong></td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>영향력 2위 점수</strong></td>
+            <td><strong>무시</strong> (2위→3위점)</td>
+            <td><strong>무시</strong> (2위→3위점)</td>
+            <td>정상 적용</td>
+            <td>정상 적용</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🗺️ 공용 보드 준비</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>수요 타일 8개</strong>를 무작위 방향·앞면으로 각 도시 공간에 배치(남은 1개 상자).</li>
+            <li><strong>라운드 마커 2개</strong>를 라운드 트랙 가장 왼쪽 어두운 칸과 가장 왼쪽 밝은 칸에 1개씩 배치.</li>
+            <li><strong>이와쿠라 사절단:</strong> 외국인 고문 6개 + 인원별 업그레이드 부서 토큰 배치.</li>
+            <li><strong>고용 구역:</strong> 주머니에서 각 고용 공간당 노동자 <strong>3개씩</strong> 배치 → 대기열 채우기.</li>
+            <li><strong>일반 공장 타일:</strong> 유형별(6종) 인원수만큼 뽑아 보드 옆 배치(초플은 <strong>전부 A면</strong> 권장).</li>
+            <li><strong>공급처:</strong> 석탄·비단·강철·생산품 큐브, 엔화(1000/3000/5000) 토큰 배치(무제한).</li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>🏢 플레이어별 준비 &amp; 시작 드래프트</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>자이바츠 보드:</strong> 무역선 6, 기계 6, 열차 6 전용 칸 배치. R&amp;D·광업·금융 트랙 마커 3개를 가장 왼쪽 시작 칸에 배치.</li>
+            <li><strong>영향력 토큰(10개):</strong> 추가 <code>3, 5, 7</code> 3개 + 승점 원반은 보드 왼쪽(미해금). 나머지 <strong>7개(1,2,3,4,5,6,7)</strong>는 오른쪽 저장소(사용 가능).</li>
+            <li><strong>계약서 8개:</strong> 보드 왼쪽 배치(시작부터 이행 가능). <strong>호의 토큰 9개:</strong> 레벨별 3더미로 전용 칸 배치.</li>
+            <li><strong>시작 드래프트:</strong> 시작 플레이어 무작위 결정 → <strong>시작 플레이어의 오른쪽부터 반시계 방향</strong>으로 A+B 1쌍씩 선택 후 즉시 해결:<br>
+              ① 시작 토큰 A 효과 적용(지속 효과 제외) → ② A 오른쪽 숫자에 <code>0/100</code> 승점 원반 배치(무숫자 면) → ③ B 보너스 획득.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h3>🎴 시작 토큰 A 8종 효과 일람</h3>
+      <table class="rule-table soft-head">
+        <thead>
+          <tr><th style="width:16%;">시작 토큰 A</th><th style="width:9%;">시작 승점</th><th>효과 및 예외 규칙</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>⚙️ 기계 보관</strong></td><td><strong>6점</strong></td><td>자이바츠에서 기계 1개를 저장소에 추가. <strong>첫 번째 건설 공장의 왼쪽 공간</strong>에 즉시 배치해야 함(기계가 저장소에 들어가는 유일한 예외).</td></tr>
+          <tr><td><strong>🚢 무역선 제작</strong></td><td><strong>8점</strong></td><td>무역선 1개 제작(일반 규칙대로 외국인 고문 1개 + 업그레이드 부서 토큰 1개 획득).</td></tr>
+          <tr><td><strong>🚂 열차 제작</strong></td><td><strong>10점</strong></td><td>열차 1개 제작(해당 공간 보너스가 있다면 즉시 획득).</td></tr>
+          <tr><td><strong>📦 생산품 2개</strong></td><td><strong>5점</strong></td><td>생산품 2개를 저장소에 추가. <strong>첫 번째 건설 공장</strong>에 즉시 놓아야 함(생산품이 저장소에 들어가는 유일한 예외).</td></tr>
+          <tr><td><strong>🏚️ 노후 공장</strong></td><td><strong>12점</strong></td><td>노후 공장 타일을 공장 구역 가장 왼쪽 칸에 배치(종이/면직물 면 선택) + 생산품 1개 배치. <strong>생산 불가</strong>하나 효과로 생산품 배치 가능(예: 전구 1A).</td></tr>
+          <tr><td><strong>🧑 노동자 1개</strong></td><td><strong>14점</strong></td><td>주머니에서 <strong>원하는 색상 노동자 1개</strong>를 골라 노동자 구역 가장 아래쪽 칸에 배치.</td></tr>
+          <tr><td><strong>⚫ 석탄 3개 보관</strong></td><td><strong>7점</strong></td><td>석탄 3개를 가져와 이 토큰 위에 놓음. 일반 석탄처럼 사용 가능하며 <strong>결산 B단계에서 버리지 않음</strong>.</td></tr>
+          <tr class="row-teal"><td><strong>🏭 공장 할인 (지속)</strong></td><td><strong>9점</strong></td><td><strong>지속 효과:</strong> 공장 행동으로 공장을 건설할 때마다 <strong>엔화 2개(2,000엔)</strong> 덜 소모.</td></tr>
+        </tbody>
+      </table>
+
+      <!-- 2. 턴 흐름, 비단 규칙 & 기본 개념 -->
+      <h2 id="sec-turn" class="section-header">2. 턴 진행 · 비단(Silk) 특수 규칙 &amp; 기본 개념</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🔄 자기 턴 진행 (시계 방향)</h4>
+          <p>자기 턴에 다음 중 <strong>하나</strong>를 반드시 선택합니다:</p>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>행동 수행:</strong><br>
+              • <strong>A. 행동 선택 &amp; 노동자 가져오기:</strong> 원하는 행동 위 고용 공간에서 노동자 1개를 가져와 노동자 구역 <strong>가장 아래쪽 빈 공간</strong>에 놓음.<br>
+              • <strong>B. 활성화 비용 지불 &amp; 효과 적용:</strong> 최소 1회 이상 활성화할 수 있는 행동만 선택 가능. 여러 번 활성화해도 노동자는 1개만 가져옴.</li>
+            <li><strong>결산 수행:</strong> 노동자 구역에 노동자가 <strong>1개 이상</strong> 있을 때 가능. 노동자 구역(6칸)이 꽉 찼거나 수행할 수 있는 행동이 없으면 <strong>반드시 결산</strong>.</li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>🧵 비단(Silk) 핵심 규칙 (언제든 활용!)</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>임시 R&amp;D 부스트 (공장 건설 시):</strong><br>
+              • 비단 <strong>1개</strong> 소모 → R&amp;D 레벨 일시 <strong>+1</strong><br>
+              • 비단 <strong>3개</strong> 소모 → R&amp;D 레벨 일시 <strong>+2</strong><br>
+              • 비단 <strong>6개</strong> 소모 → R&amp;D 레벨 일시 <strong>+3</strong><br>
+              <em>(R&amp;D 마커는 실제로 옮기지 않음)</em></li>
+            <li><strong>자유 환전 (엔화 전환):</strong><br>
+              <strong>최종 결산을 포함해 자신의 턴 도중 언제든지</strong> 횟수 제한 없이 <strong>비단 1개 → 엔화 1개(1,000엔)</strong> 획득 가능!</li>
+            <li><strong>결산 시 보존:</strong> 비단과 강철은 결산 B단계에서 <strong>버리지 않음</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>📌 반드시 기억할 기본 개념 &amp; 보너스 처리 규칙:</strong>
+        <ul style="margin:6px 0 0 0; padding-left:18px;">
+          <li><strong>효과 실행 순서:</strong> 현재 발생한 여러 효과는 어떤 순서로든 적용 가능하나, <strong>각 효과를 완전히 마친 뒤</strong> 다음 효과로 넘어가야 합니다. 보너스 획득도 효과로 간주됩니다.</li>
+          <li><strong>보너스 포기 및 부분 획득:</strong> 어떤 이유로든 보너스를 받지 않기로 선택하거나 일부만 받을 수 있습니다(예: 트랙 끝 도달, 공장 보관함 만석). 단, <strong>비용을 지불해야 하는 보너스</strong>는 일부만 받더라도 <strong>비용을 전액 지불</strong>해야 합니다.</li>
+          <li><strong>트랙 &amp; 구역 보너스 발동:</strong> R&amp;D·광업·금융 트랙은 해당 칸에 <strong>도달 또는 통과</strong> 시 즉시 획득. 무역선·기계·열차 사이는 <strong>위·아래 인접 두 공간이 모두 비게 될 때</strong> 획득. 무역선·기계·열차는 항상 <strong>가장 왼쪽</strong> 것부터 꺼냅니다.</li>
+          <li><strong>하한/상한선:</strong> R&amp;D·광업·금융 마커는 끝 칸 너머/첫 칸 이전으로 이동 불가. <strong>승점도 0점 미만 불가</strong>. 공급처 자원·생산품·엔화는 무제한입니다.</li>
+        </ul>
+      </div>
+
+      <!-- 3. 9가지 행동 & 6대 부서 보너스 -->
+      <h2 id="sec-actions" class="section-header">3. 9가지 행동 상세 &amp; 6대 부서 보너스</h2>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:17%;">행동 (활성화)</th>
+            <th style="width:23%;">활성화당 비용</th>
+            <th>상세 효과 및 제한 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>📚 R&amp;D</strong><br><span class="badge-type bt-dark">×1회</span></td>
+            <td>엔화 <strong>1 / 3 / 6개</strong></td>
+            <td>R&amp;D 트랙 <strong>1 / 2 / 3칸</strong> 전진. (트랙 보너스 도달·통과 시 즉시 획득)</td>
+          </tr>
+          <tr>
+            <td><strong>⛏️ 광업</strong><br><span class="badge-type bt-dark">×1회</span></td>
+            <td>엔화 <strong>1 / 3 / 6개</strong></td>
+            <td>광업 트랙 <strong>1 / 2 / 3칸</strong> 전진. (결산 시 광업 위치만큼 석탄 수입)</td>
+          </tr>
+          <tr class="row-teal">
+            <td><strong>🏭 공장</strong><br><span class="badge-type bt-dark">×1회</span></td>
+            <td>엔화 <strong>6개</strong><br><span style="font-size:11px;">(+필요시 비단 1/3/6)</span></td>
+            <td>
+              사용 가능한 공장 1개 건설 → 자이바츠 공장 구역 <strong>가장 왼쪽 빈 칸</strong> 배치 → 즉시 효과(⚡) 발동.<br>
+              • <strong>R&amp;D 요구치:</strong> Lv1(면직물·종이)=<strong>2</strong> / Lv2(도시락·렌즈)=<strong>4</strong> / Lv3(전구·시계)=<strong>6</strong>.<br>
+              • 같은 유형의 공장을 여러 개 건설 가능.<br>
+              • <strong>행동 보정 규칙:</strong> 행동 보정 아이콘이 있는 공장은 <strong>활성화가 아니라 행동 1개당 공장 1개의 보정만</strong> 적용 가능. 공장 효과·보너스에는 행동 보정 미적용!
+            </td>
+          </tr>
+          <tr>
+            <td><strong>⚙️ 기계</strong><br><span class="badge-type bt-teal">1~3회 (≠ 다른 공장)</span></td>
+            <td>엔화 <strong>5개</strong><br><span style="font-size:11px;">(2번째 칸: +강철 1개)</span></td>
+            <td>빈 기계 공간이 있는 <strong>서로 다른 공장</strong> 선택 → 가장 왼쪽 기계 배치. 공장당 2칸(1칸 무료, 1칸 <strong>강철 1개</strong> 추가). 기계 1개당 해당 공장 생산량 <strong>+1</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>📦 생산</strong><br><span class="badge-type bt-teal">1~3회 (≠ 다른 공장)</span></td>
+            <td>Lv1: 석탄 <strong>2개</strong><br>Lv2: 석탄 <strong>3개</strong><br>Lv3: 석탄 <strong>4개</strong></td>
+            <td><strong>서로 다른 공장</strong> 선택 → 생산품 <strong>기본 1개 + 기계당 +1개</strong>(최대 3개)를 해당 공장 아래 칸에 배치.<br>• 공장당 보관 한도 <strong>4칸</strong>(초과분 버림). 같은 유형 공장끼리도 <strong>생산품 이동 불가</strong>.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>🚢 무역선</strong><br><span class="badge-type bt-teal">1~3회 (≠ 다른 목적지)</span></td>
+            <td>강철 <strong>3개</strong><br><em>또는</em><br>엔화 <strong>5개</strong> + 강철 <strong>1개</strong></td>
+            <td>
+              이와쿠라 사절단 6개 목적지 중 <strong>외국인 고문이 있고</strong> 빈 무역선 칸(2/3/4인: 2/3/4칸)이 있는 <strong>서로 다른 목적지</strong> 선택:<br>
+              ① 가장 왼쪽 무역선 배치 → ② 외국인 고문 가져와 노동자 구역 가장 아래 빈 칸 배치 → ③ 업그레이드 부서 토큰 가져와 부서 구역 배치(이미 업그레이드 시 미획득).<br>
+              • <strong>빈 칸 규칙(에라타):</strong> 노동자 구역에 빈 칸이 있으면 고문을 반드시 놓아야 함. <strong>빈 칸이 없어도 무역선 제작 가능</strong>(고문만 미획득, 부서 업글은 정상 획득!).<br>
+              • 같은 목적지에 여러 척 가능(2번째 이후 부서 중복 업글 불가). 고문은 결산 시 일반 노동자와 동일 취급.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>🚂 열차</strong><br><span class="badge-type bt-teal">1~3회 (≠ 다른 지역)</span></td>
+            <td>강철 <strong>3개</strong><br><em>또는</em><br>엔화 <strong>5개</strong> + 강철 <strong>1개</strong></td>
+            <td>
+              빈 열차 칸(2/3/4인: 3/5/7칸)이 있는 <strong>서로 다른 지역</strong> 선택 → 가장 왼쪽 열차 배치 → 해당 칸 보너스 즉시 획득.<br>
+              • 게임 전체적으로 한 지역에 여러 열차 배치 가능.<br>
+              • <strong>영향력 조건:</strong> 해당 지역에 내 <strong>영향력 토큰이 1개 이상 있을 때만</strong> 열차 1개당 영향력 <strong>+2</strong> (렌즈 5A 보유 시 +3).
+            </td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>⚔️ 지역 시장</strong><br><span class="badge-type bt-green">1~3회 (= 한 지역 내)</span></td>
+            <td>인접 수요 유형<br>생산품 <strong>1~3개</strong></td>
+            <td>
+              <strong>한 지역 내</strong> 적절한 영향력 공간 선택 → 인접 수요 타일 면의 생산품 1~3개 소모 → 아래 표의 값에 맞는 영향력 토큰 배치 → <strong>지역 보너스(비단 2 / 강철 2 / 석탄 2 / 엔화 3)</strong> 또는 <strong>승점 2</strong> 선택 획득.<br>
+              • <strong>빈 칸:</strong> 배치 가능(미리 인쇄된 외국 기업 숫자는 무시).<br>
+              • <strong>교체:</strong> 기존 토큰(상대·자신 모두 가능, 같은 행동 내 내 토큰도 교체 가능)보다 <strong>값이 더 높을 때만</strong> 교체(기존 토큰은 소유자 저장소 반환).<br>
+              • <strong>2/3인 한도(2/3칸) 초과 배치:</strong> 한도 도달 후 3/4번째 빈 칸에 놓을 수 있으나, 시장 내 기존 토큰 중 <strong>최소 1개보다 높은 값</strong>이어야 하며 시장 내 <strong>가장 낮은 값의 토큰 1개</strong>를 골라 소유자에게 즉시 반환!
+            </td>
+          </tr>
+          <tr class="row-gray">
+            <td><strong>📜 투자 및 계약</strong><br><span class="badge-type bt-teal">1~3회 (≠ 다른 유형)</span></td>
+            <td>1회: 임의 생산품 <strong>1개</strong><br>2회: 다른 유형 <strong>2개</strong><br>3회: 또 다른 유형 <strong>3개</strong></td>
+            <td>
+              각 활성화마다 <strong>금융 트랙 2칸 전진</strong> 또는 <strong>계약서 1개 이행</strong> 중 선택.<br>
+              • <strong>계약서 이행:</strong> 사용 가능한 계약서 선택 → 보너스 획득 → 자이바츠 아래 가장 왼쪽 빈 칸에 배치(위 공장과 무관, 재이행 불가).<br>
+              • <strong>특수 계약서 2종(에라타):</strong> ① <code>렌즈/도시락</code> 전용, ② <code>시계/전구</code> 전용. <strong>해당 활성화에 지불한 생산품이 그 계약서에 표시된 유형</strong>이어야 이행 가능 → <strong>원하는 부서 보너스 1회</strong> 획득!
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📊 생산품 레벨별 영향력 토큰 값</h4>
+          <table class="rule-table soft-head" style="margin:0;">
+            <thead>
+              <tr><th>생산품 레벨 (유형)</th><th>1개</th><th>2개</th><th>3개</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Lv1</strong> (면직물 · 종이)</td><td><strong>1</strong></td><td><strong>2</strong></td><td><strong>3</strong></td></tr>
+              <tr><td><strong>Lv2</strong> (도시락 · 렌즈)</td><td><strong>3</strong></td><td><strong>4</strong></td><td><strong>5</strong></td></tr>
+              <tr><td><strong>Lv3</strong> (전구 · 시계)</td><td><strong>5</strong></td><td><strong>6</strong></td><td><strong>7</strong></td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:11.5px; color:#475569; margin:6px 0 0 0;">※ 생산품 레벨과 일치하지 않는 값의 영향력 토큰은 놓을 수 없습니다. (자신의 저장소에 해당 숫자 토큰이 있어야 배치 가능)</p>
+        </div>
+        <div class="mini-card">
+          <h4>🏛️ 6대 부서 보너스 (기본 / 업그레이드)</h4>
+          <table class="rule-table soft-head" style="margin:0;">
+            <thead>
+              <tr><th>부서 (색상)</th><th>기본</th><th>업그레이드</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="badge-type bt-dark">검정</span> 에너지 부서</td><td>석탄 <strong>2</strong></td><td>석탄 <strong>3</strong></td></tr>
+              <tr><td><span class="badge-type bt-red">빨강</span> 탐사 부서</td><td>비단 <strong>2</strong></td><td>비단 <strong>3</strong></td></tr>
+              <tr><td><span class="badge-type bt-gray">회색</span> 운송 부서</td><td>강철 <strong>2</strong></td><td>강철 <strong>3</strong></td></tr>
+              <tr><td><span class="badge-type bt-blue">파랑</span> 금융 부서</td><td>엔화 <strong>3</strong></td><td>엔화 <strong>5</strong></td></tr>
+              <tr><td><span class="badge-type bt-white">흰색</span> 혁신 부서</td><td>R&amp;D/광업 <strong>+1</strong></td><td>합산 <strong>+2</strong> (각1 가능)</td></tr>
+              <tr><td><span class="badge-type bt-gold">노랑</span> 외무 부서</td><td>승점 <strong>2</strong></td><td>승점 <strong>4</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4. 결산 4단계 -->
+      <h2 id="sec-consolidation" class="section-header crimson">4. 결산 (Consolidation) — 필수 4단계 절차</h2>
+      <p>노동자 구역에 노동자(외국인 고문 포함)가 <strong>최소 1개 이상</strong> 있을 때 선택할 수 있으며, 6칸이 꽉 차거나 수행 가능한 행동이 없으면 <strong>반드시 결산</strong>해야 합니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:18%;">단계</th><th>진행 절차 및 주의사항</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>A. 호의 토큰 획득</strong></td>
+            <td>
+              1. 노동자 구역 <strong>가장 위쪽 노동자 오른쪽</strong>에 있는 호의 토큰 획득 (1~2칸: Lv1 / 3~4칸: Lv2 / 5~6칸: Lv3). 해당 레벨이 없거나 원한다면 <strong>더 낮은 레벨</strong> 획득 가능.<br>
+              2. 자이바츠의 비어 있는 <strong>개인 목표 공간</strong> 1곳에 배치 (배치 후 이동·폐기 불가).
+            </td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>B. 엔화·석탄 폐기</strong></td>
+            <td>
+              보유한 모든 <strong>엔화</strong>와 <strong>석탄</strong>을 공급처로 버립니다.<br>
+              <span style="font-size:12px;">※ <strong>보존되는 것:</strong> 비단, 강철, 생산품, 시작 토큰 A(석탄3) 위 석탄, 도시락 2B 위 석탄, 종이 3B 특수 효과(엔화/석탄 합 3개 보존).</span>
+            </td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>C. 부서 보너스 &amp; 수입</strong></td>
+            <td>
+              1. 노동자 구역 <strong>가장 아래쪽(1번 칸)</strong> 노동자 색상의 부서 보너스 획득.<br>
+              2. 노동자가 <strong>4개 이상</strong>이고, 가장 위쪽과 가장 아래쪽 노동자의 색상이 <strong>서로 다르다면</strong> 가장 위쪽 노동자 색상의 부서 보너스도 획득! <em>(2·3번 회색 칸은 부서 보너스 없음)</em><br>
+              3. <strong>광업 마커</strong> 위치만큼 <strong>석탄</strong> 수입 획득.<br>
+              4. <strong>금융 마커</strong> 위치만큼 <strong>엔화</strong> 수입 획득.
+            </td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>D. 급여 지급 &amp; 정리</strong></td>
+            <td>
+              1. 노동자 구역의 <strong>서로 다른 노동자 색상 수(외국인 고문 포함) × 엔화 3개(3,000엔)</strong> 소모.<br>
+              2. <strong class="c-red">마지막 엔화 1개(1,000엔)는 급여로 소모할 수 없습니다!</strong><br>
+              3. 지불하지 못한 엔화 1개당(마지막 엔화 1개 포함) <strong>승점 1점 상실</strong> (0점 미만 불가). <em>※ 급여 전 비단→엔화 환전 가능!</em><br>
+              4. 외국인 고문 → 이와쿠라 사절단 전용 공간 복귀 / 일반 노동자 → 천 주머니 복귀.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 5. 라운드 종료, 영향력 점수 계산 & 게임 종료 -->
+      <h2 id="sec-scoring" class="section-header">5. 라운드 종료 · 시대 영향력 점수 · 최종 라운드 &amp; 최종 점수</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>⏳ 노동자 부족 &amp; 라운드 종료</h4>
+          <p>자기 턴 종료 시 완전히 빈 고용 공간이 1곳 이상 있으면 <strong>노동자 대기열 가장 위쪽 줄</strong>을 그 공간으로 옮깁니다. <strong>대기열 모든 줄이 비어 옮길 수 없으면</strong> 라운드가 종료됩니다:</p>
+          <ol style="margin:0; padding-left:18px;">
+            <li>첫 번째 라운드 마커가 <strong>현재 시대 가장 오른쪽 칸</strong>이면 즉시 <strong>영향력 점수 계산</strong> 수행.</li>
+            <li>첫 번째 라운드 마커를 <strong>1칸 전진</strong>.</li>
+            <li>노동자가 <strong>3개 미만</strong>인 고용 공간마다 주머니에서 무작위 노동자 <strong>1개씩만</strong> 추가 (기존 말 유지; 추가 후 여전히 3개 미만이어도 정상).</li>
+            <li><strong>대기열 채우기:</strong> 4인=3줄 / 3인=상·중 2줄 / 2인=상단 1줄. (주머니 부족 시 최대한 채우고 이후 반환 노동자로 보충)</li>
+            <li>현재 플레이어의 왼쪽 플레이어 턴 시작.</li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>🏁 최종 3라운드 (5라운드 종료 후)</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>★ 5라운드 종료 시 보충 필수 (에라타):</strong> 첫 번째 최종 라운드 시작 직전(5라운드 종료 시)에는 <strong>일반 라운드와 똑같이 고용 공간 보충 및 대기열 채우기</strong>를 수행합니다!</li>
+            <li>첫 번째 마커가 첫 번째 <strong>밝은 공간</strong>에 도달하면, 현재 플레이어가 두 번째 라운드 마커를 <strong>왼쪽 플레이어</strong>에게 전달합니다.</li>
+            <li>그 플레이어부터 전원 <strong>정확히 3번의 턴</strong>을 수행합니다.</li>
+            <li>전원이 1턴씩 마치면 라운드 마커를 1칸 전진시키되, <strong>최종 라운드 중에는 고용 공간·대기열에 노동자를 추가하지 않습니다</strong>(단, 턴 종료 시 빈 공간이 있으면 남은 대기열 줄 이동은 계속 발생).</li>
+            <li>마지막 칸 도달 → <strong>3시대 영향력 점수 계산</strong> → 즉시 게임 종료!</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🏆 시대별 지역 영향력 점수 계산 (총 3회: 1·2·3시대 종료 시)</h3>
+      <table class="rule-table soft-head">
+        <thead>
+          <tr><th>시대 (시점)</th><th>1위 승점</th><th>2위 승점 (2인/솔로 무시!)</th><th>3위 승점</th><th>4위 승점</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1시대 종료</strong> (2라운드 끝)</td><td><strong>10점</strong></td><td>8점 <span style="color:#b91c1c; font-size:11px;">(2인 무시)</span></td><td><strong>6점</strong></td><td><strong>2점</strong></td></tr>
+          <tr><td><strong>2시대 종료</strong> (4라운드 끝)</td><td><strong>18점</strong></td><td>14점 <span style="color:#b91c1c; font-size:11px;">(2인 무시)</span></td><td><strong>10점</strong></td><td><strong>3점</strong></td></tr>
+          <tr><td><strong>3시대 종료</strong> (최종 3R 끝)</td><td><strong>26점</strong></td><td>20점 <span style="color:#b91c1c; font-size:11px;">(2인 무시)</span></td><td><strong>14점</strong></td><td><strong>4점</strong></td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>계산 순서:</strong> 4개 지역을 왼쪽→오른쪽 순서로 하나씩 계산.</li>
+        <li><strong>플레이어 영향력:</strong> 해당 지역의 내 영향력 토큰 값 합 + <strong>(내 영향력 토큰이 1개 이상일 때만)</strong> 내 열차당 <strong>+2</strong> (렌즈 5A 보유 시 +3). 총 영향력이 0이면 점수 미참여.</li>
+        <li><strong>외국 기업 영향력:</strong> 플레이어 토큰이 놓이지 않은 <strong>미리 인쇄된 값의 총합</strong>. 순위 비교에 참여(상위 점수 잠식)하나 점수는 기록하지 않음.</li>
+        <li><strong>동점 처리:</strong> 동점 순위(예: 공동 2위 2명 → 2위+3위) 점수를 합산해 동점자 수로 나누고 <strong>소수점 버림</strong>. 다음 순위는 건너뜀(공동 1위 2명이면 다음은 3위 점수). 공동 4위는 4위 점수 ÷ 2 (버림).</li>
+        <li><strong>2인/솔로 특칙:</strong> 2위 점수를 건너뛰므로 실질 순위 보상은 <strong>1위 → 1위 점수 / 2위 → 3위 점수 / 3위 → 4위 점수</strong>입니다.</li>
+      </ul>
+
+      <h3>🎯 최종 결산 &amp; 최종 점수 계산</h3>
+      <div class="warn-box">
+        <strong>1단계 — 전원 동시 최종 결산:</strong> 노동자 구역에 노동자가 <strong>0개여도 반드시 수행</strong>합니다! (노동자 0개면 호의·부서 없이 B단계 엔화/석탄 폐기 → C단계 광업/금융 수입 획득 → D단계 급여 0원. 노동자가 있다면 일반 결산과 동일하게 호의 배치·폐기·부서/수입·급여 지불 진행. 최종 결산 중에도 비단→엔화 환전 가능!)
+      </div>
+      <table class="rule-table soft-head">
+        <thead>
+          <tr><th style="width:26%;">최종 점수 항목</th><th>점수 계산 기준</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>A-1. 6대 영역 개인 목표</strong><br>(무역선·기계·열차·R&amp;D·광업·금융)</td>
+            <td>
+              개인 목표 공간에 놓인 호의 토큰 레벨(1/2/3)과 해당 영역 기준점 도달 여부에 따라 획득:<br>
+              • <strong>낮은 기준점만</strong> 도달·통과: Lv1=<strong>5점</strong> / Lv2=<strong>8점</strong> / Lv3=<strong>10점</strong><br>
+              • <strong>높은 기준점</strong> 도달·통과: Lv1=<strong>10점</strong> / Lv2=<strong>16점</strong> / Lv3=<strong>20점</strong><br>
+              <em>※ 무역선·기계·열차는 기준점 표시 칸이 <strong>비었을 때</strong> 도달한 것으로 간주.</em>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>A-2. 공장 &amp; 계약서 목표</strong></td>
+            <td>
+              해당 개인 목표 공간에 호의 토큰이 있을 때:<br>
+              • <strong>가장 오른쪽에 건설된 공장 아래</strong> 표시된 숫자 (호의 Lv1/2/3 기준: 1공장 2/4/6 · 2공장 6/9/12 · 3공장 12/16/20 · 4공장 14/18/22 · 5공장 16/20/24점).<br>
+              • <strong>가장 오른쪽에 놓인 이행 계약서 위</strong> 표시된 숫자 (호의 Lv1/2/3 기준).
+            </td>
+          </tr>
+          <tr>
+            <td><strong>B. 잔여 자원·생산품·엔화</strong></td>
+            <td>
+              • 보유한 <strong>생산품 + 비단 + 석탄 + 강철</strong> 합산 <strong>3개당 승점 1점</strong>.<br>
+              • 보유한 <strong>엔화 5개(5,000엔)당 승점 1점</strong>.
+            </td>
+          </tr>
+          <tr class="row-teal">
+            <td><strong>🏅 승리 &amp; 동점 처리</strong></td>
+            <td>최종 승점이 가장 높은 플레이어 승리. <strong>동점 시 그중 마지막 턴을 나중에 수행한 플레이어</strong>가 승리!</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 6. 선택 모듈 -->
+      <h2 id="sec-modules" class="section-header gold">6. 선택 모듈 (후반 공장 모듈 · 공통 목표 모듈)</h2>
+      <div class="tip-box">
+        <strong>💡 모듈 조합 권장:</strong> 두 모듈은 목적이 유사하므로 <strong>함께 사용하는 것은 권장하지 않습니다</strong>. 첫 게임에서는 기본 규칙을 권장하나, 초반 방향성 가이드가 필요하다면 <strong>공통 목표 모듈</strong>을 첫 게임에 넣어도 좋습니다(v1.1.2 업데이트).
+      </div>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🏗️ 후반 공장 모듈 (5번 타일 6종)</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>준비:</strong> 무작위 후반 공장(5번) <strong>3/4/5개</strong>(2/3/4인)를 일반 공장에 추가(A/B면 무작위 가능).</li>
+            <li><strong>특징:</strong> 누적 달성도(기계 수, 호의 토큰 레벨, 기준점 수, 공장 유형 수 등)에 비례해 큰 승점·자원을 주거나 열차 영향력 +3 특수 효과를 부여합니다.</li>
+            <li>일찍 선점할지, 조건을 더 쌓아 크게 터뜨릴지 치열한 타이밍 경쟁이 벌어집니다. <em>(상세 효과는 🏭 공장 도감 탭 5A/5B 참조)</em></li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🎯 공통 목표 모듈 (9종 목표 토큰)</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>준비:</strong> 공통 목표 보드를 메인 보드 왼쪽에 놓고 각 시대마다 무작위 목표 <strong>1/2/3개</strong>(2/3/4인) 배치.</li>
+            <li><strong>보상 시점:</strong> 각 시대 종료 영향력 점수 계산 4단계 직후, 해당 공통 목표 <strong>선두 또는 공동 선두</strong>인 플레이어 전원 보상 획득!</li>
+            <li><strong>보상 내용:</strong> 1·2시대는 보드 오른쪽 표시 보상 중 <strong>택1</strong>, 3시대는 지정된 승점(12/10/7점 등) 획득.</li>
+            <li><strong>9종 목표:</strong> 최다 무역선 / 최다 기계 / 최다 열차 / R&amp;D 최선두 / 광업 최선두 / 금융 최선두 / 최다 건설 공장 / 최다 이행 계약서 / 지역 최다 영향력 토큰 보유.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div><!-- /#tab-manual -->
+
+    <!-- ==================== TAB 2: 공장 타일 60종 도감 ==================== -->
+    <div id="tab-factories" class="tab-content" style="display:none;">
+
+      <div class="exp-banner">
+        <h2 class="exp-title">🏭 공장 타일 60종 완전 도감 (1A~5B · 참조표 v1.0 기준)</h2>
+        <p class="exp-sub">6개 생산품 유형 × 일반 공장(1~4번 A/B면) + 후반 공장 모듈(5번 A/B면) 전체 60종 효과 및 아이콘 완벽 정리</p>
+      </div>
+
+      <h2 id="sec-factories" class="section-header">공장 효과 유형 &amp; 60종 전체 일람표</h2>
+      <div class="info-box">
+        <strong>⚡ 효과 유형 구분:</strong>
+        <strong>즉시</strong>(건설 직후 1회 발동) ·
+        <strong>행동 보정</strong>(표시된 행동을 수행할 때 적용; <strong>활성화가 아니라 행동 1개당 공장 1개 보정만 적용</strong>, 공장 효과·보너스에는 미적용) ·
+        <strong>특수</strong>(지속 효과 또는 특정 조건 발동).
+        <em>※ 5A/5B는 후반 공장 모듈 전용입니다.</em>
+      </div>
+
+      <!-- 1. 면직물 -->
+      <div class="factory-block">
+        <div class="factory-header lv1-cotton">
+          <h3 class="factory-title">☁️ 면직물 공장 (Cotton)</h3>
+          <span class="factory-meta">레벨 1 · R&amp;D 2 · 생산 석탄 2</span>
+        </div>
+        <table class="rule-table">
+          <thead><tr><th style="width:14%;">번호 / 유형</th><th style="width:36%;">A면 효과</th><th style="width:14%;">번호 / 유형</th><th style="width:36%;">B면 효과</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1A · 즉시</strong></td><td>R&amp;D 트랙 <strong>2칸</strong> 전진.</td><td><strong>1B · 즉시</strong></td><td><strong>비단 2개</strong> 획득 + R&amp;D 트랙 <strong>1칸</strong> 전진.</td></tr>
+            <tr><td><strong>2A · 즉시</strong></td><td><strong>비단 3개</strong> 획득.</td><td><strong>2B · 즉시</strong></td><td><strong>빨간색</strong> 또는 <strong>흰색</strong> 부서 보너스 획득.</td></tr>
+            <tr><td><strong>3A · R&amp;D</strong></td><td>R&amp;D 트랙 <strong>1칸</strong> 전진.</td><td><strong>3B · 즉시</strong></td><td><strong>생산품 1개</strong>를 가져와 이 공장에 놓음.</td></tr>
+            <tr><td><strong>4A · 기계</strong></td><td>이 공장에 기계를 설치한 후, R&amp;D 트랙 <strong>2칸</strong> 전진.</td><td><strong>4B · 생산</strong></td><td><strong>비단 1개</strong> 획득.</td></tr>
+            <tr class="row-amber"><td><strong>5A · 즉시</strong><br><span style="font-size:10.5px;">(후반 모듈)</span></td><td>R&amp;D 개인 목표 공간에 2레벨 또는 3레벨 호의 토큰이 있으면 각각 <strong>노란색 부서 보너스 1 또는 2회</strong> 획득.</td><td><strong>5B · 즉시</strong><br><span style="font-size:10.5px;">(후반 모듈)</span></td><td>보유한 <strong>공장 유형 하나당 승점 2</strong> 획득.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 2. 종이 -->
+      <div class="factory-block">
+        <div class="factory-header lv1-paper">
+          <h3 class="factory-title">📄 종이 공장 (Paper)</h3>
+          <span class="factory-meta">레벨 1 · R&amp;D 2 · 생산 석탄 2</span>
+        </div>
+        <table class="rule-table">
+          <thead><tr><th style="width:14%;">번호 / 유형</th><th style="width:36%;">A면 효과</th><th style="width:14%;">번호 / 유형</th><th style="width:36%;">B면 효과</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1A · 즉시</strong></td><td><strong>엔화 3개</strong> 획득 + 금융 트랙 <strong>1칸</strong> 전진.</td><td><strong>1B · 즉시</strong></td><td>금융 트랙 <strong>2칸</strong> 전진.</td></tr>
+            <tr><td><strong>2A · 즉시</strong></td><td><strong>엔화 5개</strong> 획득.</td><td><strong>2B · 즉시</strong></td><td>이 공장을 건설하는 데 사용한 <strong>노동자 색상</strong>에 따라 부서 보너스 획득.</td></tr>
+            <tr><td><strong>3A · 투자/계약</strong></td><td>이번 행동에서 이행한 <strong>계약서 하나당 금융 트랙 1칸</strong> 전진.</td><td><strong>3B · 특수</strong></td><td>결산 B단계에서 버려지는 <strong>엔화 및/또는 석탄을 합산 총 3개까지 보존</strong> 가능.</td></tr>
+            <tr><td><strong>4A · 생산</strong></td><td>이 공장에서 생산을 한 경우, <strong>엔화 2개</strong> 획득.</td><td><strong>4B · 생산</strong></td><td>이번 행동에서 생산한 <strong>각 공장마다 엔화 1개</strong> 획득.</td></tr>
+            <tr class="row-amber"><td><strong>5A · 즉시</strong><br><span style="font-size:10.5px;">(후반 모듈)</span></td><td>금융 개인 목표 공간에 2레벨 또는 3레벨 호의 토큰이 있으면 각각 <strong>노란색 부서 보너스 1 또는 2회</strong> 획득.</td><td><strong>5B · 즉시</strong><br><span style="font-size:10.5px;">(후반 모듈)</span></td><td>계약서 개인 목표 공간에 2레벨 또는 3레벨 호의 토큰이 있으면 각각 <strong>노란색 부서 보너스 1 또는 2회</strong> 획득.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 3. 도시락 -->
+      <div class="factory-block">
+        <div class="factory-header lv2-bento">
+          <h3 class="factory-title">🍱 도시락 공장 (Bento)</h3>
+          <span class="factory-meta">레벨 2 · R&amp;D 4 · 생산 석탄 3</span>
+        </div>
+        <table class="rule-table">
+          <thead><tr><th style="width:14%;">번호 / 유형</th><th style="width:36%;">A면 효과</th><th style="width:14%;">번호 / 유형</th><th style="width:36%;">B면 효과</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1A · 즉시</strong></td><td>광업 트랙 <strong>3칸</strong> 전진.</td><td><strong>1B · 즉시</strong></td><td>광업 트랙 <strong>2칸</strong> 전진. 그 후 금융 트랙 <strong>2칸 되돌리고</strong> 광업 트랙 <strong>2칸 전진</strong> 가능.</td></tr>
+            <tr><td><strong>2A · 즉시</strong></td><td><strong>석탄 4개</strong> 획득.</td><td><strong>2B · 즉시</strong></td><td><strong>석탄 3개</strong>를 이 공장 타일 위에 놓음. 일반 석탄처럼 사용 가능하며 <strong>결산 B단계에서 버리지 않음</strong>.</td></tr>
+            <tr><td><strong>3A · 광업</strong></td><td>광업 트랙 <strong>1칸</strong> 전진 + <strong>석탄 1개</strong> 획득.</td><td><strong>3B · 광업</strong></td><td><strong>석탄 2개</strong> 획득.</td></tr>
+            <tr><td><strong>4A · 기계</strong></td><td>이 공장에 기계를 설치한 후, 광업 트랙 <strong>3칸</strong> 전진.</td><td><strong>4B · 생산</strong></td><td><strong>석탄 1개 덜 소모</strong> (활성화가 아니라 <strong>행동당</strong> 1개 할인).</td></tr>
+            <tr class="row-amber"><td><strong>5A · 즉시</strong><br><span style="font-size:10.5px;">(후반 모듈)</span></td><td>광업 트랙에서 마커가 <strong>도달하거나 통과한 모든 부서 보너스</strong> 획득.</td><td><strong>5B · 즉시</strong><br><span style="font-size:10.5px;">(후반 모듈)</span></td><td>광업 개인 목표 공간에 2레벨 또는 3레벨 호의 토큰이 있으면 각각 <strong>노란색 부서 보너스 1 또는 2회</strong> 획득.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 4. 렌즈 -->
+      <div class="factory-block">
+        <div class="factory-header lv2-lens">
+          <h3 class="factory-title">🔍 렌즈 공장 (Lens)</h3>
+          <span class="factory-meta">레벨 2 · R&amp;D 4 · 생산 석탄 3</span>
+        </div>
+        <table class="rule-table">
+          <thead><tr><th style="width:14%;">번호 / 유형</th><th style="width:36%;">A면 효과</th><th style="width:14%;">번호 / 유형</th><th style="width:36%;">B면 효과</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1A · 즉시</strong></td><td><strong>열차 1개 제작</strong> + 금융 트랙 <strong>1칸</strong> 전진.</td><td><strong>1B · 즉시</strong></td><td><strong>열차 1개 제작</strong>. 그 후 해당 전용 공간 보너스(있다면)를 <strong>두 번째로 한 번 더</strong> 획득.</td></tr>
+            <tr><td><strong>2A · 즉시</strong></td><td><strong>열차 1개 제작</strong>. 그 후 <strong>엔화 5개 + 강철 1개</strong>를 소모해 다른 지역에 열차 1개 추가 제작 가능.</td><td><strong>2B · 즉시</strong></td><td><strong>열차 1개 제작</strong>. 그 후 금융 트랙 <strong>2칸 되돌리고 강철 1개</strong>를 소모해 다른 지역에 열차 1개 추가 제작 가능.</td></tr>
+            <tr><td><strong>3A · 열차</strong></td><td>이번 행동으로 열차를 제작한 <strong>지역 하나에서 지역 보너스</strong> 획득.</td><td><strong>3B · 열차</strong></td><td>이번 행동에 사용한 <strong>노동자 색상</strong>에 따라 부서 보너스 획득 (보너스 전 1회 이상 활성화 필수).</td></tr>
+            <tr><td><strong>4A · 기계</strong></td><td>이 공장에 기계를 설치한 후, <strong>열차 1개 제작</strong>.</td><td><strong>4B · 투자/계약</strong></td><td>이번 행동에서 계약서를 <strong>2개 이상</strong> 이행한 경우, <strong>열차 1개 제작</strong>.</td></tr>
+            <tr class="row-amber"><td><strong>5A · 특수</strong><br><span style="font-size:10.5px;">(후반 모듈)</span></td><td>열차가 영향력 <strong>3</strong> (2 대신)을 부여. <em>(단, 해당 지역에 내 영향력 토큰 1개 이상 조건은 유지)</em></td><td><strong>5B · 즉시</strong><br><span style="font-size:10.5px;">(후반 모듈)</span></td><td>열차 개인 목표 공간에 2레벨 또는 3레벨 호의 토큰이 있으면 각각 <strong>노란색 부서 보너스 1 또는 2회</strong> 획득.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 5. 전구 -->
+      <div class="factory-block">
+        <div class="factory-header lv3-bulb">
+          <h3 class="factory-title">💡 전구 공장 (Lightbulb)</h3>
+          <span class="factory-meta">레벨 3 · R&amp;D 6 · 생산 석탄 4</span>
+        </div>
+        <table class="rule-table">
+          <thead><tr><th style="width:14%;">번호 / 유형</th><th style="width:36%;">A면 효과</th><th style="width:14%;">번호 / 유형</th><th style="width:36%;">B면 효과</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1A · 즉시</strong></td><td><strong>생산품 3개</strong>를 가져와 <strong>서로 다른 공장 3곳</strong>에 놓음 (노후 공장 포함 가능).</td><td><strong>1B · 즉시</strong></td><td><strong>생산품 2개</strong>를 가져와 이 공장에 놓음.</td></tr>
+            <tr><td><strong>2A · 즉시</strong></td><td><strong>서로 다른 공장 2곳</strong>에 기계를 1개씩 설치 (2번째 칸 강철 비용 정상 적용).</td><td><strong>2B · 즉시</strong></td><td><strong>기계 1개 설치</strong>. 그 후 해당 기계를 설치한 공장에서 <strong>생산</strong> 가능(석탄 비용 정상 지불).</td></tr>
+            <tr><td><strong>3A · 생산</strong></td><td>이 공장에서 생산을 한 경우, <strong>강철 2개</strong> 획득.</td><td><strong>3B · 생산</strong></td><td>이번 행동에서 생산한 <strong>공장 하나당 강철 1개</strong> 획득.</td></tr>
+            <tr><td><strong>4A · 기계</strong></td><td>이 공장에 기계를 설치한 후, <strong>강철 4개</strong> 획득.</td><td><strong>4B · 투자/계약</strong></td><td>이번 행동에서 계약서를 <strong>1개 이상</strong> 이행한 경우, <strong>기계 1개 설치</strong>.</td></tr>
+            <tr class="row-amber"><td><strong>5A · 즉시</strong><br><span style="font-size:10.5px;">(후반 모듈)</span></td><td>지금까지 설치한 <strong>기계 하나당 강철 2개</strong> (최대 <strong>강철 8개</strong>) 획득.</td><td><strong>5B · 즉시</strong><br><span style="font-size:10.5px;">(후반 모듈)</span></td><td>무역선·기계·열차 구역에서 달성한 <strong>점수 기준점마다 승점 2</strong> (낮은·높은 모두 계산, 최대 <strong>12점</strong>).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 6. 시계 -->
+      <div class="factory-block">
+        <div class="factory-header lv3-clock">
+          <h3 class="factory-title">⌚ 시계 공장 (Watch)</h3>
+          <span class="factory-meta">레벨 3 · R&amp;D 6 · 생산 석탄 4</span>
+        </div>
+        <table class="rule-table">
+          <thead><tr><th style="width:14%;">번호 / 유형</th><th style="width:36%;">A면 효과</th><th style="width:14%;">번호 / 유형</th><th style="width:36%;">B면 효과</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1A · 즉시</strong></td><td><strong>무역선 1개 제작</strong> + 금융 트랙 <strong>3칸</strong> 전진.</td><td><strong>1B · 즉시</strong></td><td><strong>무역선 / 기계 / 열차 중 1개 제작(설치)</strong> + 금융 트랙 <strong>2칸</strong> 전진.</td></tr>
+            <tr><td><strong>2A · 즉시</strong></td><td><strong>무역선 1개 제작</strong>. 그 후 <strong>강철 1개</strong>를 소모해 <strong>열차 1개 제작</strong> 가능.</td><td><strong>2B · 즉시</strong></td><td><strong>무역선 1개 제작</strong> + 가져온 <strong>외국인 고문 색상</strong>에 따라 부서 보너스 획득.</td></tr>
+            <tr><td><strong>3A · 즉시</strong></td><td><strong>무역선 1개 제작</strong>. 그 후 <strong>강철 2개</strong>를 소모해 무역선 1개 추가 제작해 다른 목적지 파견 가능.</td><td><strong>3B · 즉시</strong></td><td><strong>무역선 1개 제작</strong>. 그 후 금융 트랙 <strong>3칸 되돌리고</strong> 무역선 1개 추가 제작해 다른 목적지 파견 가능.</td></tr>
+            <tr><td><strong>4A · 기계</strong></td><td>이 공장에 기계를 설치한 후, <strong>무역선 1개 제작</strong> + 금융 트랙 <strong>2칸</strong> 전진.</td><td><strong>4B · 투자/계약</strong></td><td>이번 행동에서 계약서를 <strong>1개 이상</strong> 이행한 경우, <strong>무역선 1개 제작</strong>.</td></tr>
+            <tr class="row-amber"><td><strong>5A · 즉시</strong><br><span style="font-size:10.5px;">(후반 모듈)</span></td><td>도달한 <strong>낮은 기준점 하나당 승점 2</strong> (공장·계약서 제외, 최대 <strong>12점</strong>).</td><td><strong>5B · 즉시</strong><br><span style="font-size:10.5px;">(후반 모듈)</span></td><td>R&amp;D·광업·금융 구역에서 달성한 <strong>점수 기준점마다 승점 2</strong> (낮은·높은 모두 계산, 최대 <strong>12점</strong>).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div><!-- /#tab-factories -->
+
+    <!-- ==================== TAB 3: 솔로 모드 (오토마) ==================== -->
+    <div id="tab-solo" class="tab-content" style="display:none;">
+
+      <div class="exp-banner solo">
+        <h2 class="exp-title">👤 솔로 모드 — 오토마 (Automa) 완전 가이드</h2>
+        <p class="exp-sub">오토마는 보너스·자원·생산품·승점을 일절 획득하지 않으며, 열차와 지역 시장 행동으로 플레이어의 영향력을 압박합니다. 승리하려면 선택한 모든 솔로 목표를 달성해야 합니다!</p>
+      </div>
+
+      <h2 id="sec-solo" class="section-header">솔로 준비 변경사항 &amp; 오토마 진행 규칙</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>⚙️ 솔로 준비 변경 (2인 게임 기반)</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>노동자 제외 묶음 활용:</strong> 첫 번째 제외 묶음(6개) 중 무작위 <strong>4개를 메인 보드 4개 지역에 1개씩</strong> 배치(지역 색상 식별용; 남은 2개 상자). 두 번째 제외 묶음(6색 6개)은 오토마 보드 <strong>우선순위 구역</strong>에 무작위 나열.</li>
+            <li><strong>업그레이드 부서 토큰:</strong> 유형별 <strong>1개씩</strong>만 배치. 후반 공장(4b)·공통 목표(6a) 모듈 미사용.</li>
+            <li><strong>개인 &amp; 시작 준비:</strong> 오토마 자이바츠 준비 안 함. 시작 토큰 A+B <strong>2쌍 중 1쌍 선택</strong>. <strong>플레이어가 항상 선공</strong>.</li>
+            <li><strong>오토마 보드 준비:</strong>
+              • 난이도별 솔로 목표 배치(위→아래): <strong>쉬움 1개 / 보통 2개 / 어려움 3개</strong>.<br>
+              • 미사용 색상의 열차 6개 &amp; 영향력 토큰 10개를 오토마 보드 오른쪽 전용 칸 배치.<br>
+              • 행동 토큰 9개 셔플해 뒷면 더미 배치.</li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>🤖 오토마 턴 4단계 (A → B → C → D)</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>A. 토큰 공개:</strong> 행동 더미 맨 위 1장 공개해 오른쪽 칸 배치.</li>
+            <li><strong>B. 노동자 반환:</strong>
+              • <strong>행동 아이콘:</strong> 해당 행동 위 고용 공간에서 <strong>우선순위(좌→우)</strong>에 맞는 첫 노동자 1개를 주머니로 반환.<br>
+              • <strong>노동자 아이콘:</strong> 노동자가 <strong>가장 많은 고용 공간</strong>에서 우선순위대로 1개 반환 (동수면 화살표 방향 <code>←</code> 가장 왼쪽 / <code>→</code> 가장 오른쪽 공간).</li>
+            <li><strong>C. 오토마 행동 수행 (열차 / 지역 시장만):</strong>
+              • 토큰에 <strong>열차/지역 시장 아이콘</strong>이 직접 표시되면 즉시 수행.<br>
+              • <strong>노동자 아이콘</strong>이고 B단계에서 <strong>열차/지역 시장 공간의 노동자를 되돌렸다면</strong>, 토큰 테두리 색상과 <strong>같은 색 칸에 솔로 목표가 있을 때(난이도 이하)</strong>만 해당 행동 수행!</li>
+            <li><strong>D. 더미 리셋:</strong> 행동 더미가 비면 <strong>우선순위 노동자 6개 재배열 + 행동 토큰 9개 재셔플</strong>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h3>🧭 오토마 행동 AI 상세 (지역 결정 · 열차 · 지역 시장)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:22%;">항목</th><th>상세 결정 알고리즘</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 지역 결정 순서</strong><br>(우선순위 좌→우 확인)</td>
+            <td>
+              지역에 놓인 노동자 색상을 우선순위(좌→우)대로 확인:<br>
+              ① 오토마 영향력 ≤ 플레이어 영향력이고 행동 가능 → <strong>해당 지역 선택</strong>.<br>
+              ② 오토마 영향력 &gt; 플레이어 영향력이거나 공간이 없으면 → 다음 우선순위 지역 확인.<br>
+              ③ 행동 가능한 <strong>모든 지역</strong>에서 오토마가 앞서면 → <strong>우선순위 첫 번째(행동 가능한) 지역</strong> 선택.<br>
+              ④ 모든 지역에 공간 없음 → 행동 수행 안 함.
+            </td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>2. 오토마 열차 행동</strong></td>
+            <td>
+              열차 구역에서 1개를 가져와 결정된 지역의 <strong>가장 위쪽 빈 칸</strong>에 배치 (열차 소진 시 아무것도 안 함).<br>
+              <strong class="c-red">★ 핵심 예외:</strong> 플레이어와 달리 <strong>오토마 열차는 해당 지역에 영향력 토큰이 없어도 항상 영향력 +2</strong>를 부여!
+            </td>
+          </tr>
+          <tr class="row-teal">
+            <td><strong>3. 오토마 지역 시장</strong></td>
+            <td>
+              1. <strong>시대별 줄 선택:</strong> 1시대=아래 줄(Lv1 종이·면직물 취급) / 2시대=중간 줄(Lv2 렌즈·도시락) / 3시대=위 줄(Lv3 시계·전구). 현재 시대 줄이 비었으면 <strong>다음 시대 줄</strong>만 선택(<strong>이전 시대 줄 절대 불가</strong>, 없으면 무행동).<br>
+              2. <strong>토큰 선택:</strong> 해당 줄 <strong>가장 왼쪽(가장 낮은 값)</strong> 토큰 사용. 생산품 유형 일치 공간 없으면 다른 지역 결정.<br>
+              3. <strong>공간 우선순위:</strong> ① <strong>플레이어의 가장 높은 값 토큰 교체/반환</strong>(플레이어 저장소 복귀) → ② <strong>미리 인쇄된 값이 가장 높은 빈 칸</strong>(인쇄값 없음=0) → 동률 시 <strong>가장 왼쪽 공간</strong>.<br>
+              ※ 오토마는 자기 토큰 절대 교체 불가. 시장 한도는 2인 규칙(2칸) 동일. 플레이어가 교체한 오토마 토큰은 <strong>즉시 상자 반환</strong>!
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>🏅 솔로 게임 종료 &amp; 성취 등급표</h3>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>⚖️ 승패 판정 규칙</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>영향력 점수 계산:</strong> 2인 규칙 적용(<strong>2위 승점 무시</strong>). 오토마는 외국 기업처럼 순위에 참여하지만 점수 미계산.</li>
+            <li><strong>패배 조건:</strong> 게임 종료 시 선택한 <strong>솔로 목표를 하나라도 달성 못 하면 즉시 패배</strong> (최종 결산·점수 계산 생략).</li>
+            <li><strong>승리 조건:</strong> 모든 솔로 목표 달성 시 승리! 일반 규칙대로 최종 결산·최종 점수 계산 후 아래 등급 확인.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🎖️ 최종 점수 등급표</h4>
+          <table class="rule-table soft-head" style="margin:0;">
+            <thead><tr><th>최종 승점</th><th>칭호 (평가)</th></tr></thead>
+            <tbody>
+              <tr class="row-amber"><td><strong>240점 이상</strong></td><td><strong>덴노의 총애</strong></td></tr>
+              <tr class="row-green"><td><strong>210점 이상</strong></td><td><strong>뛰어난</strong></td></tr>
+              <tr class="row-teal"><td><strong>180점 이상</strong></td><td><strong>상당한</strong></td></tr>
+              <tr><td><strong>150점 이상</strong></td><td>기억에 남지 않는</td></tr>
+              <tr><td><strong>0점 이상</strong></td><td>불필요한</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- /#tab-solo -->
+
+    <!-- ==================== TAB 4: 공식 에라타 & FAQ ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+
+      <div class="exp-banner crimson">
+        <h2 class="exp-title">⚠️ 공식 에라타 &amp; 규칙 명확화 FAQ (13선)</h2>
+        <p class="exp-sub">CrowD Games 영문판 공식 에라타·업데이트(26.04.21 / 26.05.08) + 히트 게임즈 한국어판 규칙서 v1.1.2 번역 교정 및 BGG·규칙서 핵심 Q&amp;A 총정리</p>
+      </div>
+
+      <h2 id="sec-faq" class="section-header crimson">공식 에라타 · 번역 교정 · 핵심 Q&amp;A</h2>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">번역 교정 · p.4/8/18/24</span> 1. "고용 구역" vs "고용 공간" — 라운드 종료 시 노동자 보충 개수</div>
+        <div class="faq-a">초판의 "각 고용 구역당"은 <strong>"각 고용 공간당"</strong>으로 교정되었습니다. 라운드 종료 시에는 노동자가 3개 미만인 각 <strong>고용 공간</strong>마다 주머니에서 무작위 노동자를 <strong>1개씩만 추가</strong>합니다(기존 노동자를 버리지 않으며, 1개 추가 후 여전히 3개 미만인 공간이 있어도 정상입니다).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-dark">영문판 에라타 26.04.21 · p.6/7</span> 2. 시작 토큰 A의 '지속 효과' 및 기계 배치 공간</div>
+        <div class="faq-a">공장 행동 시 엔화 2개 할인 시작 토큰 A는 <strong>지속 효과</strong>이므로 시작 준비 단계에서 즉시 적용하지 않습니다. 또한 기계 보관 시작 토큰 A의 기계는 첫 건설 공장의 "가장 왼쪽 공간"이 아니라 <strong>"왼쪽 공간"</strong>(추가 강철 비용이 없는 무료 공간)에 즉시 놓아야 합니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-dark">영문판 에라타 26.04.21 · p.7</span> 3. 승점의 하한선은 0점인가요?</div>
+        <div class="faq-a">네, 공식 영문판 에라타로 명시되었습니다. 결산 급여 미지급 등으로 승점을 잃더라도 <strong>승점은 0점 미만으로 내려갈 수 없습니다</strong>(트랙 마커가 0칸에 그대로 머뭅니다).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-dark">영문판 에라타 26.04.21 · p.8/18</span> 4. 턴 종료 시 노동자 보충과 라운드 종료의 정확한 조건은?</div>
+        <div class="faq-a">자신의 턴이 끝날 때 고용 구역에 <strong>완전히 비어 있는(노동자가 0개인) 고용 공간이 하나라도 있다면</strong>, 노동자 대기열에서 노동자가 남아 있는 줄 중 <strong>가장 위쪽 줄</strong>을 그 공간으로 옮깁니다. 만약 <strong>대기열의 모든 줄이 비어 있어 옮길 수 없다면</strong> 즉시 라운드가 종료됩니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-dark">영문판 업데이트 26.04.21 · p.9</span> 5. 보너스를 일부만 받거나 포기할 수 있나요?</div>
+        <div class="faq-a">보너스 획득도 일반 효과로 간주되므로 <strong>받지 않기로 포기</strong>하거나 <strong>일부만 획득</strong>(예: 트랙 끝 도달, 공장 생산품 4칸 초과)할 수 있습니다. <strong>단, 비용을 지불해야 하는 보너스</strong>는 일부만 받더라도 <strong>비용을 전액 지불</strong>해야 합니다. 무역선·기계·열차 사이 보너스는 <strong>위·아래 인접 두 칸이 모두 비었을 때</strong> 획득합니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-dark">영문판 업데이트 26.04.21 · p.10/16/24</span> 6. 행동 보정 공장이 여러 개이거나 3회 활성화하면 몇 번 적용되나요?</div>
+        <div class="faq-a">행동 보정은 <strong>활성화가 아니라 행동 1개당 공장 1개의 보정만</strong> 적용할 수 있습니다(같은 행동에 대한 보정 공장이 여러 개여도 턴당 1개만 선택). 또한 <strong>공장 효과와 보너스는 행동이 아니므로</strong> 행동 보정의 영향을 받지 않습니다(예: 시계 공장의 즉시 무역선 제작에는 보정 미적용).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-dark">영문판 에라타 26.04.21 · p.12</span> 7. 노동자 구역이 꽉 찼을 때도 무역선을 제작할 수 있나요?</div>
+        <div class="faq-a"><strong>네, 제작할 수 있습니다!</strong> (중요 에라타 수정). 노동자 구역에 빈 공간이 있으면 외국인 고문 토큰을 <strong>반드시</strong> 가져와 놓아야 하지만, 빈 공간이 없다면 <strong>외국인 고문 토큰만 가져오지 않고</strong> 무역선 배치 및 <strong>업그레이드 부서 토큰 획득은 정상 진행</strong>합니다(단, 목적지에 외국인 고문 토큰이 남아 있어야 선택 가능).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-dark">영문판 업데이트 26.04.21 · p.16</span> 8. 특수 계약서 2종(원하는 부서 보너스)의 정확한 생산품 조건은?</div>
+        <div class="faq-a">기존 문구("해당 행동에서 2/3레벨 1개 이상")가 공식 수정되었습니다. 특수 계약서를 이행하려면 <strong>해당 활성화를 위해 지불한 생산품 자체가 그 계약서에 표시된 유형</strong>(① 렌즈 또는 도시락 / ② 시계 또는 전구)이어야 합니다. 이행 시 원하는 부서 보너스를 1회 획득합니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-dark">영문판 업데이트 26.04.21 · p.18/24</span> 9. 5라운드 종료 후(최종 3라운드 시작 전) 노동자 보충 &amp; 주머니 부족 시 처리</div>
+        <div class="faq-a"><strong>① 5라운드 종료 후 첫 번째 최종 라운드 시작 전</strong>에는 일반적인 라운드 종료와 동일하게 <strong>고용 공간 보충 및 노동자 대기열 채우기</strong>를 반드시 수행합니다(최종 3라운드가 진행되는 도중에만 보충 생략).<br><strong>② 주머니 부족:</strong> 극히 드물게 대기열을 채울 노동자가 부족하다면 최대한 채운 뒤, 추후 주머니로 돌려보내지는 노동자를 사용해 부족했던 만큼 채웁니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-gold">핵심 규칙 명확화 · p.8/17/24</span> 10. 결산 급여의 '마지막 엔화 1개' 규칙과 비단 환전 타이밍</div>
+        <div class="faq-a">결산 D단계에서 급여(색상당 엔화 3개)를 지불할 때 <strong>마지막 엔화 1개(1,000엔)는 절대로 소모할 수 없으며</strong>, 지불하지 못한 엔화 1개당(그 마지막 1개 포함) 승점 1점을 잃습니다. 단, <strong>최종 결산을 포함해 자신의 턴 도중 언제든지</strong> 비단 1개 → 엔화 1개로 횟수 제한 없이 환전할 수 있으므로 급여 충당에 활용할 수 있습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-gold">핵심 규칙 명확화 · p.14/24</span> 11. 2/3인(솔로 포함) 지역 시장 3·4번째 빈 공간 배치 규칙</div>
+        <div class="faq-a">2/3인 게임에서는 지역 시장당 공간 한도가 2/3개입니다. 한도에 도달한 뒤에도 <strong>3/4번째 빈 공간에 토큰을 놓을 수 있습니다</strong>. 단, 새 토큰은 해당 시장에 놓인 기존 토큰 중 <strong>최소 하나의 토큰보다 값이 높아야</strong> 하며, 배치 후 해당 시장에서 <strong>가장 낮은 영향력 값을 가진 토큰 1개</strong>를 선택해 즉시 소유자에게 돌려보내 한도를 유지해야 합니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">번역 교정 &amp; 업데이트 · p.19/24</span> 12. 부서 보너스 업그레이드 적용 범위 및 공장·계약서 최종 점수</div>
+        <div class="faq-a">자이바츠 보드, 계약서 토큰, 공장 타일에 표시된 모든 부서 보너스는 현재 자신의 해당 부서가 <strong>기본 상태인지 업그레이드 상태인지</strong>에 따라 보상을 제공합니다. 최종 점수 계산 시 공장·계약서 개인 목표는 각각 <strong>가장 오른쪽에 건설된 공장 아래</strong> 및 <strong>가장 오른쪽에 놓인 이행 계약서 위</strong>에 표시된 숫자만큼 승점을 획득합니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-dark">영문판 업데이트 26.04.21 · p.20/21</span> 13. 오토마 보너스 미획득 · 노동자 토큰 발동 조건 · 공통 목표 초플 허용</div>
+        <div class="faq-a"><strong>① 오토마:</strong> 오토마는 어떠한 보너스·자원·생산품·승점도 획득하지 않습니다. 노동자 아이콘 토큰이 공개됐을 때는 <strong>B단계에서</strong> 열차 또는 지역 시장 행동 위의 노동자를 되돌렸고 토큰 테두리 레벨이 선택한 난이도를 초과하지 않을 때만 해당 행동을 수행합니다.<br><strong>② 공통 목표 모듈:</strong> 초반 목표 설정 가이드 역할을 원한다면 첫 게임에서도 공통 목표 모듈을 사용해도 좋습니다.</div>
+      </div>
+
+    </div><!-- /#tab-faq -->
+
+    <!-- ==================== TAB 5: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header" style="margin-top:0;">📝 나만의 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="font-size:12.8px; color:#475569;">작성한 메모는 이 브라우저의 로컬 저장소(<code>nippon_zaibatsu_user_notes</code>)에 자동 저장되며, JSON 파일로 백업·복원할 수 있습니다.</p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 공장 콤보 팁, 2인 세팅 체크 등)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div><!-- /#tab-notes -->
+
+  </div><!-- /.card -->
+
+  <script>
+    (function() {
+      // 1. 탭 전환 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'nippon_zaibatsu_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `nippon_zaibatsu_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

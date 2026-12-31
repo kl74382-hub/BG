@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>달빛 아래에서 수를 (Kamisado) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.2px;
+    line-height: 1.42;
+    color: #1e293b;
+    background-color: #f1f5f9;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(30, 27, 75, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #1e293b;
+    color: #fef08a;
+    border-color: #4f46e5;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #1e1b4b;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #131136;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #312e81;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #eef2ff;
+    border-color: #4338ca;
+    color: #1e1b4b;
+  }
+  .badge-game {
+    background: #eef2ff;
+    color: #1e1b4b;
+    border: 1px solid #a5b4fc;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 340px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #4338ca;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(67, 56, 202, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #64748b; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #312e81; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #eef2ff; border-color: #4338ca; color: #1e1b4b; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #dc2626; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #854d0e;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #1e1b4b;
+    color: #ffffff;
+    outline: 2px solid #4338ca;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 14px 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+  }
+  .page-divider {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #1e1b4b;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: #1e1b4b;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.4px; color: #475569; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.6px;
+    color: #1e1b4b;
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시적 색상) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #0f766e 100%);
+    color: #ffffff;
+    padding: 7px 11px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #1e1b4b;
+    font-size: 10px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.2px; font-weight: 500; color: #e2e8f0; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 12px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 8px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #eef2ff;
+    border-bottom: 1.5px solid #c7d2fe;
+    padding: 4.5px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.jade  { background: #ecfdf5; border-bottom-color: #a7f3d0; }
+  .sec-head.amber { background: #fffbeb; border-bottom-color: #fde68a; }
+  .sec-head.red   { background: #fef2f2; border-bottom-color: #fecaca; }
+  .sec-head.dark  {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+    border-bottom-color: #131136;
+    color: #ffffff;
+  }
+  .sec-head.crimson {
+    background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%);
+    border-bottom-color: #450a0a;
+    color: #ffffff;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.6px;
+    font-weight: 800;
+    color: #1e1b4b;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-head.jade h2    { color: #065f46; }
+  .sec-head.amber h2   { color: #92400e; }
+  .sec-head.red h2     { color: #991b1b; }
+  .sec-head.dark h2    { color: #ffffff; }
+  .sec-head.crimson h2 { color: #ffffff; }
+  .sec-tag {
+    font-size: 9.2px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    white-space: nowrap;
+  }
+  .sec-head.dark .sec-tag,
+  .sec-head.crimson .sec-tag {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .sec-body { padding: 6px 8.5px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 15px; }
+  .sec-body li { margin-bottom: 2.3px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 4px 0; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.2px;
+    margin: 3px 0;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #cbd5e1;
+    padding: 3px 5px;
+    text-align: left;
+    vertical-align: middle;
+  }
+  table.mini-table th {
+    background: #eef2ff;
+    color: #1e1b4b;
+    font-weight: 800;
+  }
+  table.mini-table tr:nth-child(even) td { background: #f8fafc; }
+
+  /* 8대 색상 미니 칩 (WCAG AA 고대비) */
+  .kc {
+    display: inline-block;
+    font-size: 9.4px;
+    font-weight: 800;
+    padding: 1px 4.5px;
+    border-radius: 3px;
+    text-align: center;
+    min-width: 24px;
+    line-height: 1.25;
+  }
+  .kc-brown  { background: #78350f; color: #ffffff; }
+  .kc-jade   { background: #047857; color: #ffffff; }
+  .kc-red    { background: #b91c1c; color: #ffffff; }
+  .kc-yellow { background: #facc15; color: #1e293b; border: 1px solid #ca8a04; }
+  .kc-pink   { background: #be185d; color: #ffffff; }
+  .kc-purple { background: #6d28d9; color: #ffffff; }
+  .kc-blue   { background: #1d4ed8; color: #ffffff; }
+  .kc-orange { background: #c2410c; color: #ffffff; }
+
+  /* 36종 압축 배치표 (2단 18행씩) */
+  .setup-compact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  table.compact-setups {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.3px;
+  }
+  table.compact-setups th, table.compact-setups td {
+    border: 1px solid #cbd5e1;
+    padding: 2px 2px;
+    text-align: center;
+  }
+  table.compact-setups th {
+    background: #1e1b4b;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 9px;
+  }
+  table.compact-setups td.tnum {
+    font-weight: 900;
+    background: #eef2ff;
+    color: #1e1b4b;
+    width: 26px;
+  }
+  table.compact-setups .kc {
+    font-size: 8.8px;
+    padding: 1px 2px;
+    min-width: 19px;
+    width: 100%;
+  }
+
+  .callout-mini {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3px solid #dc2626;
+    border-radius: 5px;
+    padding: 5px 7px;
+    margin-top: 5px;
+    color: #7f1d1d;
+    font-size: 10.2px;
+  }
+  .callout-tip {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3px solid #d97706;
+    border-radius: 5px;
+    padding: 5px 7px;
+    margin-top: 5px;
+    color: #78350f;
+    font-size: 10.2px;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col, .setup-compact-grid { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 10.3px; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      box-shadow: none;
+      border: none;
+      max-width: 100%;
+      padding: 0;
+      margin: 0;
+    }
+    .flow-banner, .sec-head, .sec-head.dark, .sec-head.crimson,
+    table.mini-table th, table.compact-setups th, table.compact-setups td.tnum,
+    .kc, .callout-mini, .callout-tip, .credits-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 & 인쇄/검색 바 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Kamisado.html" class="btn-web">📖 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">🌙 달빛 아래에서 수를 에이드 v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 빠른 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- PAGE 1: 기본 규칙 · 이동 · 막기 · 교착 · 승점제 · 고리 기물 밀기 -->
+  <!-- ============================================================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🌙 달빛 아래에서 수를 (Kamisado) — 플레이어 에이드</h1>
+        <span class="aid-subtitle">2인 추상 전략 · 단판(20~30분) / 3·5·7점 승점제(40~180분) · Peter Burley / MTS Games 한국어판</span>
+      </div>
+      <div class="credits-tag">
+        <strong>AutoManual v1.0 (KO)</strong><br>
+        Page 1/2 · 핵심 규칙 &amp; 밀기
+      </div>
+    </div>
+
+    <div class="flow-banner">
+      <div class="flow-step">
+        <span class="flow-num">1</span>
+        <div>도전자 첫 수<div class="flow-sub">8개 중 자유 선택</div></div>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">
+        <span class="flow-num">2</span>
+        <div>도착 칸 색상 확인<div class="flow-sub">상대 활성화 기물 지정</div></div>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">
+        <span class="flow-num">3</span>
+        <div>활성화 기물 이동<div class="flow-sub">앞·대각선 앞 직진</div></div>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">
+        <span class="flow-num">4</span>
+        <div>상대 시작 줄 도달<div class="flow-sub">승리 (+1점 · 고리 승격)</div></div>
+      </div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 좌측 컬럼 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>⚙️ 게임 준비 &amp; 기물 배치</h2>
+            <span class="sec-tag">Setup</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>게임판 정방향:</strong> 흰색 연꽃=흰색 쪽, 검은색 연꽃=검은색 쪽. 내 시작 줄 <strong>맨 왼쪽=갈색</strong>, <strong>맨 오른쪽=주황색</strong> 칸.</li>
+              <li><strong>색상 &amp; 선공:</strong> 더 능숙한 플레이어가 <strong>흰색(방어자·후공)</strong>, 상대가 <strong>검은색(도전자·선공)</strong>. 첫 판은 모든 기물 <strong>고리 없는 면</strong> 배치.</li>
+              <li><strong>기본 배치 (단판):</strong> 내 시작 줄 칸 색상과 일치하는 기물 배치.</li>
+              <li><strong>승점제식 배치 (3·5·7점 필수 / 단판 선택):</strong> <strong>도전자</strong>(첫판=검은색, 2판~=이전 판 패자)가 초기 배치 토큰 <strong>2개</strong> 무작위 추첨 → <strong>높은 숫자를 상대방(방어자)</strong>에게 주고 2쪽 배치표대로 배치 → <strong>사용한 토큰은 매치 내 영구 제거</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>♟️ 기본 이동 &amp; 활성화 기물</h2>
+            <span class="sec-tag">필수 규칙</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>활성화 기물:</strong> 매 차례 상대방이 직전에 이동을 마친 <strong>칸의 색상과 일치하는 기물 1개</strong>만 이동 (각 판의 첫 수만 도전자가 자유 선택).</li>
+              <li><strong>이동 방향:</strong> <strong>정면 앞</strong> 또는 <strong>좌·우 대각선 앞</strong> 일직선으로 원하는 만큼 이동 (옆·뒤 이동 불가, 다른 기물 통과·점프·겹치기 불가).</li>
+              <li><strong>원샷 승리:</strong> 직진 경로가 비어 있으면 내 시작 줄에서 상대 시작 줄로 단번에 직진 승리 가능.</li>
+              <li><strong>이동 의무:</strong> 이동 가능한 칸이 1곳이라도 있으면 <strong>반드시 최소 1칸 이동</strong>(자발적 패스 불가).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head red">
+            <h2>🚫 막기(0칸 이동) &amp; 교착 상태(Deadlock)</h2>
+            <span class="sec-tag">예외 처리</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>막기 (패스):</strong> 전방 3방향이 모두 막혀 1칸도 못 움직일 때만 차례 건너뜀 → <strong>갇힌 칸에 0칸 이동한 것으로 간주</strong> → 상대방이 <strong>내 기물이 갇힌 칸 색상</strong>의 기물을 즉시 추가 이동 (연쇄 막힘 가능).</li>
+              <li><strong>교착 상태 (Deadlock):</strong> 양측 모두 영원히 움직일 수 없는 무한 순환 막힘 발생 시 <strong>마지막으로 기물을 움직인(교착 유발) 플레이어가 즉시 패배</strong>.</li>
+            </ul>
+            <div class="callout-mini">
+              <strong>★ 승점제 교착 특수 승리:</strong> 교착으로 라운드 종료 시, 승자는 <strong>상대방이 마지막으로 들어간 칸 색상</strong>의 내 기물을 고리 면으로 뒤집음. 만약 <strong>이미 고리 기물이라면 승자가 즉시 전체 매치 승리!</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head jade">
+            <h2>🎨 8대 색상·문양 (내 시작 줄 좌 → 우)</h2>
+            <span class="sec-tag">정방향</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th>열</th><th>색상</th><th>전통 문양</th><th>열</th><th>색상</th><th>전통 문양</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td><span class="kc kc-brown">갈</span></td><td>양반탈</td><td>5</td><td><span class="kc kc-pink">분</span></td><td>무궁화</td></tr>
+                <tr><td>2</td><td><span class="kc kc-jade">옥</span></td><td>고려청자</td><td>6</td><td><span class="kc kc-purple">보</span></td><td>도깨비</td></tr>
+                <tr><td>3</td><td><span class="kc kc-red">빨</span></td><td>삼태극 부채</td><td>7</td><td><span class="kc kc-blue">파</span></td><td>광화문</td></tr>
+                <tr><td>4</td><td><span class="kc kc-yellow">노</span></td><td>달토끼</td><td>8</td><td><span class="kc kc-orange">주</span></td><td>호랑이</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 우측 컬럼 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>💍 승점제 게임 (3·5·7점) &amp; 고리 기물</h2>
+            <span class="sec-tag">Match Rules</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>라운드 종료 &amp; 고리 승격:</strong> 라운드 승자는 상대 시작 줄에 도달한 기물을 <strong>고리 면</strong>으로 뒤집고 승점 +1 (<strong>보유 고리 기물 수 = 현재 승점</strong>).</li>
+              <li><strong>다음 라운드 준비:</strong> 모든 기물(고리 면 유지)을 시작 줄로 회수 → <strong>이전 판 패자(도전자)</strong>가 새 토큰 2개 추첨 → 높은 숫자를 방어자에게 배정 → 배치 후 도전자 선공.</li>
+              <li><strong>고리 기물 이동 제한:</strong> 일직선(앞·대각선 앞) <strong>최대 5칸까지만</strong> 이동 가능.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head crimson">
+            <h2>💥 고리 기물 밀기 (Push) 완전 규칙</h2>
+            <span class="sec-tag">고급 핵심</span>
+          </div>
+          <div class="sec-body">
+            <p><strong>발동 3대 조건 (모두 충족):</strong></p>
+            <ol>
+              <li>내 차례의 활성화 기물이 <strong>고리 기물</strong>일 것.</li>
+              <li>차례 시작 시 상대방의 <strong>일반 기물</strong>이 내 고리 기물 <strong>정면 바로 앞칸</strong>에 있을 것.</li>
+              <li>밀 대상 상대 기물의 <strong>바로 뒷칸이 빈 칸</strong>일 것.</li>
+            </ol>
+            <p style="margin-top:4px;"><strong>밀기 실행 &amp; 연속 차례:</strong></p>
+            <ul>
+              <li>내 고리 기물 정면 <strong>1칸 전진</strong> + 상대 기물 <strong>1칸 후퇴</strong>.</li>
+              <li>상대방은 <strong>즉시 차례를 건너뛰고</strong> 곧바로 <strong>내 추가 차례</strong>!</li>
+              <li>추가 차례에는 <strong>밀린 상대 기물이 도착한 칸의 색상</strong> 기물을 이동.</li>
+            </ul>
+            <div class="callout-tip">
+              <strong>선택 vs 강제:</strong> 대각선 앞 이동이 가능하면 밀지 않고 피할 수 있으나, <strong>밀기만이 유일한 수라면 반드시 밀어야 함</strong>(패스 불가).
+            </div>
+            <p style="margin-top:5px;"><strong>🚫 밀기 6대 금지 사항:</strong></p>
+            <ul>
+              <li><strong>대각선 밀기 불가</strong> (정면 직선 인접만 가능)</li>
+              <li><strong>상대 고리 기물</strong> 밀기 불가 / <strong>자신의 기물</strong> 밀기 불가</li>
+              <li><strong>상대 시작 줄</strong>에 있는 기물(판 밖으로) 밀기 불가</li>
+              <li>한 번에 <strong>1개만</strong> 밀기 가능 (연쇄 2개 이상 / 원거리 돌진 불가)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head amber">
+            <h2>🏆 게임 종료 &amp; 승리 조건 비교</h2>
+            <span class="sec-tag">Victory</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:20%;">모드</th><th>전체 게임 승리 조건 (먼저 달성 시 즉시 승리)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>단판</strong></td><td>상대 시작 줄에 기물 1개 도달 <em>또는</em> 상대가 교착 상태 유발</td></tr>
+                <tr><td><strong>3점</strong></td><td>고리 기물 <strong>3개</strong> 확보 <strong>OR 고리 기물 1개 상대 시작 줄 도달 (즉승!)</strong></td></tr>
+                <tr><td><strong>5점</strong></td><td>고리 기물 <strong>5개</strong> 확보 <strong>OR 고리 기물 1개 상대 시작 줄 도달 (즉승!)</strong></td></tr>
+                <tr><td><strong>7점</strong></td><td>고리 기물 <strong>7개</strong> 확보 <strong>OR 고리 기물 1개 상대 시작 줄 도달 (즉승!)</strong></td></tr>
+              </tbody>
+            </table>
+            <p style="margin-top:4px; font-size:9.8px; color:#475569;">
+              ※ 규칙서 p.3 그림 4(c) 오타 주의: <em>"에이미의 옥색 기물"</em> → 실제는 <strong>"헬렌의 옥색 기물"</strong>이 노란색 칸에 갇혀 에이미가 노란색 기물로 승리.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- PAGE 2: 승점제 게임용 시작 기물 배치 36종 압축 일람표 -->
+  <!-- ============================================================== -->
+  <div class="page-card page-divider">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🎲 승점제 게임용 시작 기물 배치 36종 일람표 (#1 ~ #36)</h1>
+        <span class="aid-subtitle">규칙서 6~7쪽 완벽 수록 · 정방향 기준 내 시작 줄 8칸(좌=갈색 칸 → 우=주황색 칸)에 놓을 기물 색상</span>
+      </div>
+      <div class="credits-tag">
+        <strong>AutoManual v1.0 (KO)</strong><br>
+        Page 2/2 · 36종 배치표
+      </div>
+    </div>
+
+    <div class="callout-tip" style="margin:0 0 8px 0;">
+      <strong>📌 사용법:</strong> 도전자(첫판=검은색, 이후=이전 판 패자)가 토큰 2개를 뽑아 <strong>높은 숫자 → 방어자(후공)</strong>, <strong>낮은 숫자 → 도전자(선공)</strong> 배정. 사용한 토큰 2개는 매치가 끝날 때까지 제거합니다. (예: 9번 &amp; 31번 → 도전자 #9, 방어자 #31)
+    </div>
+
+    <div class="setup-compact-grid">
+      <div>
+        <table class="compact-setups">
+          <thead>
+            <tr>
+              <th>#</th><th>갈칸</th><th>옥칸</th><th>빨칸</th><th>노칸</th><th>분칸</th><th>보칸</th><th>파칸</th><th>주칸</th>
+            </tr>
+          </thead>
+          <tbody id="compactLeft"></tbody>
+        </table>
+      </div>
+      <div>
+        <table class="compact-setups">
+          <thead>
+            <tr>
+              <th>#</th><th>갈칸</th><th>옥칸</th><th>빨칸</th><th>노칸</th><th>분칸</th><th>보칸</th><th>파칸</th><th>주칸</th>
+            </tr>
+          </thead>
+          <tbody id="compactRight"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const CLS = {
+        '갈': 'kc-brown', '옥': 'kc-jade', '빨': 'kc-red', '노': 'kc-yellow',
+        '분': 'kc-pink', '보': 'kc-purple', '파': 'kc-blue', '주': 'kc-orange'
+      };
+      const SETUPS = {
+        1:  ['파','분','빨','주','갈','보','노','옥'],
+        2:  ['파','분','빨','갈','주','보','노','옥'],
+        3:  ['파','빨','분','주','갈','노','보','옥'],
+        4:  ['노','주','옥','보','빨','파','갈','분'],
+        5:  ['파','주','빨','분','노','보','갈','옥'],
+        6:  ['노','파','빨','주','갈','보','옥','분'],
+        7:  ['파','빨','분','갈','주','노','보','옥'],
+        8:  ['노','옥','주','보','빨','갈','파','분'],
+        9:  ['분','주','옥','보','빨','파','갈','노'],
+        10: ['노','파','빨','갈','주','보','옥','분'],
+        11: ['분','파','빨','주','갈','보','옥','노'],
+        12: ['파','분','주','빨','보','갈','노','옥'],
+        13: ['노','파','주','보','빨','갈','옥','분'],
+        14: ['노','옥','보','주','갈','빨','파','분'],
+        15: ['분','옥','보','주','갈','빨','파','노'],
+        16: ['옥','분','빨','주','갈','보','노','파'],
+        17: ['파','빨','주','분','노','갈','보','옥'],
+        18: ['분','옥','주','보','빨','갈','파','노'],
+        19: ['분','파','빨','갈','주','보','옥','노'],
+        20: ['노','옥','보','갈','주','빨','파','분'],
+        21: ['분','주','옥','빨','보','파','갈','노'],
+        22: ['옥','분','빨','갈','주','보','노','파'],
+        23: ['옥','빨','분','주','갈','노','보','파'],
+        24: ['옥','주','빨','분','노','보','갈','파'],
+        25: ['분','옥','보','갈','주','빨','파','노'],
+        26: ['빨','옥','분','주','갈','노','파','보'],
+        27: ['옥','빨','분','갈','주','노','보','파'],
+        28: ['분','파','주','빨','보','갈','옥','노'],
+        29: ['빨','파','분','주','갈','노','옥','보'],
+        30: ['옥','분','주','빨','보','갈','노','파'],
+        31: ['빨','옥','분','갈','주','노','파','보'],
+        32: ['빨','주','옥','분','노','파','갈','보'],
+        33: ['옥','빨','주','분','노','갈','보','파'],
+        34: ['빨','파','분','갈','주','노','옥','보'],
+        35: ['빨','옥','주','분','노','갈','파','보'],
+        36: ['빨','파','주','분','노','갈','옥','보']
+      };
+      function makeRows(start, end) {
+        let html = '';
+        for (let i = start; i <= end; i++) {
+          const tds = SETUPS[i].map(c => `<td><span class="kc ${CLS[c]}">${c}</span></td>`).join('');
+          html += `<tr><td class="tnum">${i}</td>${tds}</tr>`;
+        }
+        return html;
+      }
+      document.getElementById('compactLeft').innerHTML = makeRows(1, 18);
+      document.getElementById('compactRight').innerHTML = makeRows(19, 36);
+
+      // 실시간 검색 스크립트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!matches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function jump(n) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (n + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const t = (q || '').trim();
+        if (!t) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, t)); });
+        if (matches.length) jump(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); jump(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => jump(idx - 1));
+      nextBtn.addEventListener('click', () => jump(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

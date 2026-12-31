@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>뉴클리엄 (Nucleum) – 통합 웹 매뉴얼 &amp; 확장·실험·솔로·FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f1f5f9;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #6ee7b7;
+      border-color: #047857;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f2a24;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #064e3b;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #115e59;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-nucleum {
+      background: #ecfdf5;
+      color: #064e3b;
+      border: 1px solid #6ee7b7;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #047857;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(4, 120, 87, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #065f46;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #ecfdf5;
+      border-color: #047857;
+      color: #064e3b;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.6px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .tab-btn:hover {
+      background: #f0fdf4;
+      color: #064e3b;
+      border-color: #34d399;
+    }
+    .tab-btn.active {
+      background: #0f2a24;
+      color: #fef08a;
+      border-color: #0f2a24;
+      box-shadow: 0 2px 8px rgba(15, 42, 36, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #047857;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #0f2a24;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #0f2a24;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.emerald { background: #ecfdf5; color: #064e3b; border-color: #6ee7b7; }
+    .pill.brass   { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .pill.violet  { background: #f5f3ff; color: #5b21b6; border-color: #c4b5fd; }
+    .pill.crimson { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+    .pill.slate   { background: #e2e8f0; color: #0f172a; border-color: #94a3b8; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #ecfdf5;
+      border-color: #047857;
+      color: #064e3b;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f2a24;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #047857;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.brass {
+      color: #78350f;
+      border-bottom-color: #b45309;
+    }
+    h2.section-header.violet {
+      color: #4c1d95;
+      border-bottom-color: #7c3aed;
+    }
+    h2.section-header.crimson {
+      color: #7f1d1d;
+      border-bottom-color: #b91c1c;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f2a24;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #0f2a24 0%, #115e59 60%, #78350f 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 125px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #f1f5f9; }
+    .flow-sep { color: #bef264; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.6px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e2e8f0;
+      padding: 7.5px 9.5px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #ecfdf5;
+      color: #064e3b;
+      font-weight: 800;
+    }
+    .rule-table.brass th {
+      background: #fef3c7;
+      color: #78350f;
+    }
+    .rule-table.violet th {
+      background: #f5f3ff;
+      color: #4c1d95;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-emerald td { background: #ecfdf5 !important; }
+    .row-brass td   { background: #fffbeb !important; }
+    .row-crimson td { background: #fef2f2 !important; }
+    .row-violet td  { background: #f5f3ff !important; }
+    .row-blue td    { background: #eff6ff !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-left: 4px solid #047857;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #064e3b;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #b45309;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+    .violet-box {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-left: 4px solid #6d28d9;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #4c1d95;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-emerald { color: #065f46; font-weight: 800; }
+    .c-brass   { color: #92400e; font-weight: 800; }
+    .c-red     { color: #b91c1c; font-weight: 800; }
+    .c-violet  { color: #5b21b6; font-weight: 800; }
+    .c-blue    { color: #1d4ed8; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-emerald { background: #dcfce7; color: #065f46; border: 1px solid #6ee7b7; }
+    .bt-brass   { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-red     { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-violet  { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
+    .bt-blue    { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .bt-slate   { background: #e2e8f0; color: #0f172a; border: 1px solid #94a3b8; }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f2a24;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 실험 / 정당 카드 (어두운 헤더 고대비 명시!) */
+    .exp-card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .exp-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .exp-card-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .exp-card-header.exp-a { background: linear-gradient(135deg, #064e3b 0%, #047857 100%); }
+    .exp-card-header.exp-b { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
+    .exp-card-header.exp-c { background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%); }
+    .exp-card-header.exp-d { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
+    .exp-card-header.exp-e { background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%); }
+    .exp-card-header.exp-f { background: linear-gradient(135deg, #1e293b 0%, #334155 100%); }
+    .exp-card-header h3,
+    .exp-card-header h4,
+    .exp-card-header .exp-card-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-card-header .exp-card-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fef08a;
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .exp-card-body {
+      padding: 10px 12px;
+      font-size: 12.2px;
+    }
+    .exp-card-body ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+    .exp-card-body li {
+      margin-bottom: 4px;
+    }
+
+    /* 확장 배너 (어두운 배경 고대비 명시) */
+    .exp-banner {
+      background: linear-gradient(135deg, #0f2a24 0%, #115e59 55%, #92400e 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner.court {
+      background: linear-gradient(135deg, #3b0764 0%, #5b21b6 55%, #1e293b 100%);
+    }
+    .exp-banner.solo {
+      background: linear-gradient(135deg, #1e293b 0%, #334155 55%, #7f1d1d 100%);
+    }
+    .exp-banner h2,
+    .exp-banner h3,
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f1f5f9;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #f8fafc;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #0f2a24;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #0f2a24;
+      color: #ffffff;
+      outline: 2px solid #047857;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #047857;
+      box-shadow: 0 0 0 2px rgba(4, 120, 87, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #0f2a24;
+      color: #ffffff;
+      border: 1px solid #064e3b;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #115e59; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #ecfdf5; border-color: #047857; color: #064e3b; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #047857;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #0f2a24; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .exp-card-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .exp-banner, .exp-card-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .violet-box, .badge-type, .pill,
+      .row-emerald td, .row-brass td, .row-crimson td, .row-violet td, .row-blue td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Nucleum_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-nucleum">⚛️ Nucleum</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·실험·계약·확장·솔로·FAQ 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-appendix">
+      <span>🧪 실험·계약·마일스톤</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-expansions">
+      <span>🦘 확장 &amp; 프로모</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-solo">
+      <span>👤 1인 모드 (남작)</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 에라타 &amp; FAQ</span>
+      <span class="tab-count">12</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+    <div class="game-hero">
+      <h1 class="game-hero-title">⚛️ 뉴클리엄 (Nucleum)</h1>
+      <p class="game-hero-subtitle">
+        19세기 작센의 원자력 산업혁명 — 행동 타일을 개인판에 써서 개발하거나 지도에 선로로 깔아 철도망과 우라늄·석탄 전력망을 구축하는 헤비 유로 전략 게임
+      </p>
+      <div class="meta-pills">
+        <span class="pill emerald">👥 1~4인 (남작 오토마 포함)</span>
+        <span class="pill brass">⏱️ 60~150분 · 웨이트 4.19</span>
+        <span class="pill violet">⚙️ 네트워크 · 핸드/타일 관리 · 비대칭 실험</span>
+        <span class="pill slate">✍️ Dávid Turczi &amp; Simone Luciani</span>
+        <span class="pill crimson">📚 기본 + 호주 + 진보의 궁정 + 솔로 + 프로모 2종 v1.0</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">빠른 목차 바로가기 (클릭 시 해당 탭 자동 이동)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-overview" class="chip-link">1. 개요·핵심 흐름</a>
+        <a href="#sec-setup" class="chip-link">2. 인원별 세팅</a>
+        <a href="#sec-turn" class="chip-link">3. 차례·선로·네트워크</a>
+        <a href="#sec-actions" class="chip-link">4. 5대 행동·전력공급</a>
+        <a href="#sec-recharge" class="chip-link">5. 재충전·국왕의 날</a>
+        <a href="#sec-endgame" class="chip-link">6. 종료·최종 승점</a>
+        <a href="#sec-experiments" class="chip-link">🧪 실험 A~F 기술</a>
+        <a href="#sec-contracts" class="chip-link">📜 계약 C01~C67</a>
+        <a href="#sec-milestones" class="chip-link">🏆 마일스톤·아이콘</a>
+        <a href="#sec-australia" class="chip-link">🦘 호주 확장</a>
+        <a href="#sec-court" class="chip-link">🏛️ 진보의 궁정</a>
+        <a href="#sec-promos" class="chip-link">✨ 프로모 2종</a>
+        <a href="#sec-solo" class="chip-link">👤 남작 솔로</a>
+        <a href="#sec-faq" class="chip-link">⚠️ FAQ 12선</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 기본 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content">
+
+      <h2 id="sec-overview" class="section-header">⚛️ 1. 게임 개요 및 핵심 차례 흐름</h2>
+      <p>
+        <strong>뉴클리엄</strong>에는 라운드나 단계 구분이 없습니다. 선 플레이어부터 시계 방향으로 자신의 차례에 <strong>3가지 선택지 중 정확히 1개</strong>를 수행하며, 게임 종료 조건 5개 중 <strong>2개(2인 게임은 3개)</strong>가 발동되면 남은 차례를 동등하게 맞춘 뒤 각자 1차례씩 더 진행하고 최종 승점을 합산합니다.
+      </p>
+
+      <div class="flow-bar">
+        <div class="flow-node">
+          <strong>A. 개인판에 타일 놓기</strong>
+          <span>행동 1~2개 수행 (임의 순서) + 계약 1개 완료 가능</span>
+        </div>
+        <span class="flow-sep">|</span>
+        <div class="flow-node">
+          <strong>B. 지도에 선로 놓기</strong>
+          <span>일꾼 1개 배치 → 색깔 일치 행동 해결 → 철도 완공 보상</span>
+        </div>
+        <span class="flow-sep">|</span>
+        <div class="flow-node">
+          <strong>C. 재충전 수행</strong>
+          <span>수입 획득 → 마일스톤 배치(국왕의 날) → 업적 버림 → 타일 회수</span>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>🔄 언제든 가능한 무료 단방향 변환 (보조 행동) &amp; 구성물 제한</strong><br>
+        • <code>우라늄 1개 → 일꾼 1개</code> / <code>일꾼 1개 → 1 탈러</code> (언제든 가능, <strong>역변환 불가</strong> · 최종 승점 계산 직전에도 가능)<br>
+        • 예비 보관소에 일꾼이 없어 일꾼을 못 받을 때는 대신 <strong>1 탈러</strong> 획득. 수입 트랙 맨 끝 칸 초과 전진 시 1칸마다 <strong>승점 1점</strong> 획득.<br>
+        • <strong>무제한 구성물(부족 시 대체물):</strong> 우라늄, 탈러, 업적 토큰, 마일스톤 마커. 그 외 모든 구성물(일꾼 18개, 광산 4개, 터빈 4개, 건물 12개 등)은 제공 수량 엄수.
+      </div>
+
+      <!-- 2. 세팅 -->
+      <h2 id="sec-setup" class="section-header">⚙️ 2. 게임 준비 및 인원별 세팅</h2>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th>항목</th>
+            <th>2인 게임</th>
+            <th>3인 게임</th>
+            <th>4인 게임</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>주요 게임판 면</strong></td>
+            <td>1~2인용 면 (동쪽 석탄: 드레스덴)</td>
+            <td>3~4인용 면 (동쪽 석탄: 괴를리츠)</td>
+            <td>3~4인용 면 (동쪽 석탄: 괴를리츠)</td>
+          </tr>
+          <tr>
+            <td><strong>석탄 수입 화차 (-1탈러 면)</strong></td>
+            <td>루르·실레시아 구역 모두 채움</td>
+            <td><strong>각 구역마다 1칸씩 비워 둠</strong></td>
+            <td>루르·실레시아 구역 모두 채움</td>
+          </tr>
+          <tr>
+            <td><strong>행동 타일 더미</strong></td>
+            <td>기본 20 + 무작위 <strong>10개</strong> (총 30)</td>
+            <td>기본 20 + 무작위 <strong>15개</strong> (총 35)</td>
+            <td>기본 20 + 무작위 <strong>25개</strong> (총 45)</td>
+          </tr>
+          <tr>
+            <td><strong>은색 / 금색 계약 더미</strong></td>
+            <td>은색 <strong>6개</strong> / 금색 <strong>10개</strong></td>
+            <td>은색 <strong>9개</strong> / 금색 <strong>12개</strong></td>
+            <td>은색 <strong>12개</strong> / 금색 <strong>16개</strong></td>
+          </tr>
+          <tr>
+            <td><strong>지도 잔해 타일</strong></td>
+            <td>준비 카드 1장 기준 도시·광산 잔해 배치<br>(<code>2인 생략</code> 아이콘 도시는 생략)</td>
+            <td>준비 카드 1장 기준 도시·광산 잔해 +<br><strong>3인 아이콘 터빈 칸 3곳에 터빈 잔해</strong></td>
+            <td>잔해 타일 미사용</td>
+          </tr>
+          <tr class="row-emerald">
+            <td><strong>게임 종료 발동 조건 수</strong></td>
+            <td>5개 중 <strong>3개</strong> 달성 시 종료</td>
+            <td>5개 중 <strong>2개</strong> 달성 시 종료</td>
+            <td>5개 중 <strong>2개</strong> 달성 시 종료</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🗺️ 공용 게임판 &amp; 지도 준비 요약</h4>
+          <ul>
+            <li><strong>행동 타일 시장:</strong> 구성한 더미를 3더미로 나누어 1더미를 보조판 맨 위 배치, <strong>5장 공개</strong>.</li>
+            <li><strong>계약 시장:</strong> 기본 계약 1개씩 배분(개인판 맨 아래, 보상 없음). 보라색 3종류 각 1개 앞면 배치. 은색 2개·금색 2개 공개.</li>
+            <li><strong>마일스톤 &amp; 뉴클리엄:</strong> 마일스톤 타일 4개 무작위 공개, 뉴클리엄 3개 지정 칸 배치. 승점 깃발을 <code>70</code> 칸 아래에 배치.</li>
+            <li><strong>발전소 &amp; 준비 카드 4장:</strong> 리자(Riesa)에 석탄 발전소, 나머지 4곳에 발전소 모형. 1번째 준비 카드: ①중립 건물(빨간 칸 우선→단일 아이콘) ②네 번째 뉴클리엄 배치 ③도시 잔해(3인 이하) ④광산 잔해(3인 이하, 최소 보너스 칸). 이후 3장 더 뽑아 중립 건물 최대 4개까지 배치.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🧑 플레이어 개인판 &amp; 실험 선택</h4>
+          <ul>
+            <li><strong>시작 자원:</strong> 4 탈러, 개인 공급처 일꾼 <strong>2개</strong> (초보자 권장 3개), 예비 보관소 일꾼 16개(총 18개), 승점 마커 <code>0</code> 칸.</li>
+            <li><strong>수입 마커 시작:</strong> 4 탈러 / 일꾼 2개 / 승점 0점 칸에 배치.</li>
+            <li><strong>광산 순서 (위→아래):</strong> 우라늄 칸 <code>3 → 2 → 3 → 2</code> 순서대로 배치. 터빈 4개, 도시 건물 12개 배치.</li>
+            <li><strong>마일스톤 마커 6개:</strong> 보조판 하단 3칸에 각 1개씩, 나머지 3개는 보조판 옆 예비 배치.</li>
+            <li><strong>실험 선택 (역순):</strong> 마지막 플레이어부터 시계 반대 방향으로 실험 A~D 선택 → 실험판, 기술 8개(오름차순, 완전히 밀지 않음), 터빈 효과 타일(2번째 터빈 아래), 시작 행동 타일 5개 수령. (B 실험은 특수 행동 타일 2개 아래에 뒷면 보관)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3. 차례 구조 & 선로 타일 & 네트워크 -->
+      <h2 id="sec-turn" class="section-header">🚂 3. 차례 선택 · 선로 배치 · 네트워크 판정</h2>
+
+      <h3>A. 개인판 상단에 행동 타일 놓기</h3>
+      <ul>
+        <li>행동 타일 공급처에서 타일 1개를 개인판 상단 <strong>가장 왼쪽 빈 칸</strong>에 놓고, 그려진 행동 1개 또는 2개를 원하는 순서로 수행(건너뛰기 가능).</li>
+        <li><strong>특수 명령 타일 (검은 배경, 뒷면 선로 없음):</strong> 5대 주요 행동(도시화/산업화/개발/계약/전력 공급) 중 <strong>정확히 1개</strong> 선택, <code>1 탈러 할인</code> 적용. (자원 지원 행동 불가, 선로 배치 불가)</li>
+        <li><strong>계약 완료 (차례당 1회):</strong> 행동 전/중/후 원하는 시점에 개인판 계약 또는 보조판의 보라색 계약 중 <strong>1개</strong> 완료 가능 → 조건 충족 확인 → 보상 획득 → 플레이 영역에 뒷면 보관 (개인판 빈 칸 확보, 보라색 계약은 보충 안 됨).</li>
+      </ul>
+
+      <h3>B. 지도 상에 선로 타일 놓기 (도미노 색깔 일치 &amp; 철도 완공)</h3>
+      <ol>
+        <li><strong>배치 &amp; 일꾼:</strong> 아무 도시나 기존 선로 타일에 인접한 빈 선로 칸에 타일을 원하는 방향으로 앞면 배치 + 개인 공급처에서 <strong>일꾼 1개</strong> 올림. (자기 네트워크일 필요 없음! 단, <strong>빨간색 경계선 선로 칸</strong>은 먼저 <code>2 탈러</code> 지불)</li>
+        <li><strong>색깔 일치 판정:</strong> 타일 양쪽 끝 색깔이 인접한 도시 색깔 / <code>Praha(모든 색)</code> / 다색(무지개) 끝 / 인접 타일 끝 색깔과 일치하면 발동 (빈 칸에 인접한 끝은 불일치).</li>
+        <li><strong>행동 해결 순서:</strong> ① 방금 놓은 타일의 일치 행동 먼저(임의 순서) → ② 인접한 다른 타일의 일치 행동(내 타일 먼저, 그다음 타인 타일은 현재 플레이어 기준 시계 방향). 그 시점에 수행 불가면 기회 소멸.</li>
+        <li><strong>철도 완공 보상 &amp; 뒤집기:</strong> 노선의 모든 빈 칸이 채워지면 완공! 해당 노선에 일꾼이 1개 이상 있는 모든 플레이어가 <strong>승점 수입 마커 전진</strong>:
+          <ul>
+            <li><strong>2칸짜리 노선 (고정 보상):</strong> 일꾼 수와 무관하게 승점 수입 <strong>+2칸</strong>.</li>
+            <li><strong>3칸짜리 노선 (2인 지도의 일부 2칸 노선 포함, 타일당 보상):</strong> 해당 노선에 놓인 자신의 일꾼 1개당 승점 수입 <strong>+2칸</strong>.</li>
+          </ul>
+          보상 후 노선의 모든 타일을 <strong>뒷면(선로 면)</strong>으로 뒤집음. (단, 연결 효력은 배치 즉시 발휘되므로 색깔 일치 행동에 바로 활용 가능!)
+        </li>
+      </ol>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>자신의 네트워크 (Network)</th>
+            <th>연결된 도시 (Connected)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-emerald">
+            <td><strong>판정 기준</strong></td>
+            <td>① 자신의 건물/광산/터빈이 있는 도시 (크기 1)<br>② 자신이 놓은 선로(미완공 포함)에 맞닿은 도시 (크기 1)<br>③ <strong>자신 소유의 선로가 1개 이상 포함된 완공 철도</strong>로 이어진 도시 집단 (크기 2+)</td>
+            <td><strong>누구 소유든 상관없이</strong> 완공된 철도(및 석탄용 장거리 철도)로 경로 추적이 가능한 모든 도시</td>
+          </tr>
+          <tr>
+            <td><strong>적용 규칙</strong></td>
+            <td>• <strong>도시화</strong> (도시 건물 건설)<br>• <strong>산업화</strong> (광산/터빈 건설)<br>• <strong>정부 건물(4등급)</strong> 최종 승점 계산<br>• 네트워크 크기 계약 (C14: 4도시, C34: 7도시)</td>
+            <td>• <strong>전력 공급</strong> 행동 전체 (석탄 수입·우라늄 수송·건물 전력 활성화)<br>• <em>주의:</em> 장거리 철도는 석탄 수입 전용이며 네트워크를 형성·연결하지 못함</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 4. 5대 주요 행동 & 자원 지원 & 기술 -->
+      <h2 id="sec-actions" class="section-header">🏭 4. 5대 주요 행동 · 자원 지원 · 기술 획득</h2>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:15%;">행동</th>
+            <th>상세 절차 및 핵심 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>🏙️ 도시화</strong></td>
+            <td>
+              개인판 건물 1개 선택 → 해당 행 왼쪽 탈러 비용 지불(1행 2탈러, 2행 3탈러...) → <strong>자신의 네트워크</strong> 내 빈 도시 부지에 건설. (지도에 내 구성물이 하나도 없는 첫 건설은 아무 곳이나 가능)<br>
+              • <strong>빨간색 경계선 부지:</strong> <code>+2 탈러</code> 추가 지불.<br>
+              • <strong>우호적 배치 제한:</strong> 해당 도시에 건물 종류가 <strong>단독으로 그려진 검은 칸</strong>이 비어 있다면 반드시 단일 칸에 우선 배치(복수 아이콘 칸 금지). 빨간색 칸은 이 제한과 무관.<br>
+              • <strong>4등급(정부 건물):</strong> 해당 열의 건물 아이콘 칸 또는 정부 아이콘 칸에 건설 가능.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>⛏️ 산업화</strong></td>
+            <td>
+              개인판의 <strong>광산</strong> 또는 <strong>터빈</strong> 1개 선택 → 해당 행 왼쪽 일꾼 비용 지불(1행 1일꾼, 2행 2일꾼...) → <strong>자신의 네트워크</strong> 내 지정 칸에 건설(첫 건설은 아무 곳이나 가능, 빨간 칸 <code>+2 탈러</code>).<br>
+              • <strong>터빈:</strong> 발전소 터빈 칸에 배치(뉴클리엄 없어도 가능) → 개인판의 지속 능력 해제.<br>
+              • <strong>광산:</strong> 광산 부지에 배치 → 방금 놓은 것 포함 <strong>지도상 내 광산 총 개수만큼 우라늄 획득</strong> + 부지에 <code>+1 우라늄</code> 아이콘 있으면 추가 1개. (내 아무 광산에 빈 칸 한도 2/3개까지 배치, 넘치거나 원하면 즉시 일꾼으로 변환)<br>
+              • <strong>터빈-광산 쌍 보상:</strong> 같은 행의 터빈과 광산을 모두 건설하면 연결선 보상 즉시 획득.<br>
+              • <strong>수정자:</strong> <code>-1 일꾼</code> 할인 / <code>+1 우라늄</code> 보너스(행동 완료 후 획득, 터빈 건설 시에도 적용, 빈 광산 칸 없으면 일꾼 1개).
+            </td>
+          </tr>
+          <tr>
+            <td><strong>📜 개발</strong></td>
+            <td>
+              시장에서 행동 타일 1개 선택해 아래 탈러 비용(<code>0~2 탈러</code>) 지불 후 획득. 추가로 <strong>+2 탈러</strong>와 두 번째 타일 비용을 지불해 <strong>최대 2개</strong>까지 구입 가능.<br>
+              구입 후 남은 타일을 오른쪽으로 밀고 더미에서 보충. (할인 아이콘은 총 비용에서 차감. 더미가 완전히 고갈되면 <strong>게임 종료 조건 1개 발동!</strong>)
+            </td>
+          </tr>
+          <tr>
+            <td><strong>🤝 계약</strong></td>
+            <td>
+              진열대에서 <strong>은색 또는 금색</strong> 계약 1개 선택(보라색 불가!) → 개인판 오른쪽 빈 계약 칸에 배치 → 그 칸의 즉시 보상 획득 (<code>×2</code> 아이콘 있으면 보상 2배):<br>
+              <code>2 탈러</code> / <code>일꾼 1개</code> / <code>우라늄 1개</code> / <code>업적 토큰 2개</code>.<br>
+              • 빈 칸 없으면 수행 불가, 기존 계약 제거·교체 불가.<br>
+              • 같은 색 더미에서 보충(없으면 다른 색 더미에서 보충). 은·금 두 더미가 모두 떨어지면 <strong>게임 종료 조건 1개 발동!</strong>
+            </td>
+          </tr>
+          <tr class="row-emerald">
+            <td><strong>⚡ 전력 공급</strong></td>
+            <td>
+              <strong>1) 발전소 1개 선택</strong> (리자, 치타우, 글라슈테, 그리마, 플라우엔).<br>
+              <strong>2) 연료 수송</strong> (<strong>아무 플레이어의 완공 철도</strong> 사용 가능):<br>
+              • <strong>석탄:</strong> 완공 철도+장거리 철도로 연결된 석탄 생산 구역(루르/실레시아)에서 원하는 만큼 수입 → 화차 비용 지불(<code>1→2→제거 후 3탈러</code>, <strong>개당 전력 +1</strong>). 할인은 총 석탄 비용에서 차감.<br>
+              • <strong>우라늄:</strong> <strong>뉴클리엄이 있는 발전소</strong>만 처리 가능! 연결된 내 광산에서 수송(공급처로 반환, <strong>개당 전력 +2</strong>). 처리 한도 = <strong>기본 1개 + 해당 발전소 총 터빈 수</strong>(B2/C2 기술로 +1). <strong>타인 터빈 사용 시 개당 1탈러를 해당 플레이어에게 지불</strong>.<br>
+              <strong>3) 총 전력량 합산:</strong> 석탄(×1) + 우라늄(×2) + 타일 추가 전력 + 내 터빈 보너스 + 기술 보너스.<br>
+              <strong>4) 건물 선택:</strong> 선택한 발전소에 완공 철도로 연결된 미활성 <strong>내 건물 또는 중립 건물 1개</strong>(요구 전력 ≤ 총 생산 전력).<br>
+              <strong>5) 보상 &amp; 활성화:</strong> 건물 <strong>요구 전력량만큼 업적 토큰</strong> 획득(초과 전력 버림) + 앞면 혜택 획득 → 건물을 <strong>전력 활성화 면(전구 켜짐)</strong>으로 뒤집기.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>💎 자원 지원 행동 (특수 명령 타일 불가)</h4>
+          <ul>
+            <li><code>2 탈러</code> 또는 <code>일꾼 1개</code> 획득</li>
+            <li>탈러 / 일꾼 / 승점 수입 마커 1칸 전진</li>
+            <li>업적 토큰 1개 획득</li>
+            <li>원하는 수입 마커 1칸 전진</li>
+            <li><code>1 탈러 지불</code> → 원하는 수입 마커 1칸 전진</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🔬 기술 획득 및 3종류 효과</h4>
+          <ul>
+            <li>보상 등급 <strong>이하</strong>의 기술 1개를 오른쪽으로 밀어 해제 (또는 해제 대신 <strong>보상 등급만큼 승점</strong> 획득 가능).</li>
+            <li><span class="badge-type bt-blue">파란색 (즉각)</span> 해제 즉시 해결(보류 불가), 사용 후 뒤집음.</li>
+            <li><span class="badge-type bt-brass">갈색 (지속)</span> 왼쪽 조건 충족 시 오른쪽 효과 상시 적용.</li>
+            <li><span class="badge-type bt-violet">보라색 (최종 목표)</span> 8번째 기술. 게임 종료 시 조건 승점(4/10/21). 8개 모두 해제 시 <strong>종료 조건 발동!</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5. 재충전 & 마일스톤 & 국왕의 날 -->
+      <h2 id="sec-recharge" class="section-header brass">🔋 5. 재충전 · 마일스톤 · 국왕의 날 승점 계산</h2>
+      <p>재충전을 선택하면 아래 <strong>4단계</strong>를 순서대로 수행합니다:</p>
+      <ol>
+        <li><strong>수입 획득:</strong> 탈러·일꾼·승점 각 수입 트랙에서, 자신의 수입 마커 왼쪽 값 중 <strong>개인판 상단에 놓인 행동 타일 아래에 위치한 가장 높은 값</strong>을 획득합니다. (탈러·일꾼 트랙이 전진하면 추가 승점도 함께 획득! 트랙 끝 3칸 아래의 3/6/10점은 게임 종료 시 점수이므로 여기서 받지 않음)</li>
+        <li><strong>마일스톤 마커 배치:</strong> 보조판 하단 마일스톤 칸(왼쪽→오른쪽)의 마커 1개를 가져와, 자신이 보유한 <strong>업적 토큰 총합 이하</strong>의 업적 칸에 놓습니다. (3개 다 쓰면 예비 마커 3개 사용)
+          <ul>
+            <li><strong>등급 제한 (좌측 6등급):</strong> <code>1~2(×1)</code>, <code>3~6(×2)</code>, <code>7~9(×3)</code>, <code>10~14(×4)</code>, <code>16~26(×5)</code>, <code>28~40(×7)</code> — 플레이어당 <strong>각 등급에 최대 1개</strong>만 배치 가능 (타인과 같은 등급·같은 칸 가능).</li>
+            <li><strong>구역 보상 (우측 4구역):</strong> <code>1~6</code> / <code>7~12</code> / <code>13~22</code> / <code>24~40</code> — 아직 <strong>뉴클리엄</strong>이 남아 있는 구역에 놓으면 그 뉴클리엄을 지도 발전소 칸에 배치하고 지도 보너스 획득! 맨 위 구역(<code>24~40</code>)은 <strong>3등급 기술</strong> 획득, 맨 위 칸(<code>40</code>)은 즉시 <strong>+9 승점</strong>.</li>
+            <li><strong>'0' 업적 칸 (구제):</strong> 놓을 등급이 없거나 업적이 0(또는 자발적)일 때 배치 → 즉시 <strong>2 탈러 + 일꾼 1개</strong> 획득. 단, 게임 종료 시 마커당 <strong>-3점</strong>, 국왕의 날 순위에서 무시.</li>
+          </ul>
+        </li>
+        <li><strong>국왕의 날 승점 계산 (마일스톤 칸 1곳이 빌 때마다 발동!):</strong> 즉, 모든 플레이어가 1번째·2번째·3번째 재충전을 마칠 때마다 발동합니다.
+          <ul>
+            <li>마일스톤 트랙에서 마커가 <strong>가장 높은 플레이어 +6점</strong> (동률 전원 +6점).</li>
+            <li><strong>두 번째로 높은 마커 보유 플레이어 +2점</strong> (동률 전원 +2점). 한 플레이어가 1·2등 마커를 모두 차지하면 <strong>총 +8점</strong>! ('0' 칸 마커 제외)</li>
+            <li>3번째 마일스톤 칸이 비면 <strong>게임 종료 조건 발동!</strong></li>
+          </ul>
+        </li>
+        <li><strong>업적 토큰 전부 버리기 &amp; 행동 타일 회수:</strong> 남은 업적 토큰은(낮은 칸에 놓았더라도) <strong>모두 버림</strong>. 개인판 상단의 행동 타일을 모두 공급처로 회수합니다. (지도 위 선로 타일 제외)</li>
+      </ol>
+
+      <!-- 6. 게임 종료 & 최종 승점 -->
+      <h2 id="sec-endgame" class="section-header crimson">🏁 6. 게임 종료 조건 및 최종 승점 계산</h2>
+
+      <div class="warn-box">
+        <strong>🚨 게임 종료 발동 (2인: 3개 달성 / 3~4인: 2개 달성 — 호주·진보의 궁정 확장 시 3~4인도 3개!)</strong><br>
+        ① 행동 타일 더미 고갈 · ② 은색·금색 계약 더미 모두 고갈 · ③ 모든 플레이어 재충전 3회 완료 · ④ 1명 이상 기술 8개 모두 해제 · ⑤ 1명 이상 승점 <code>70점</code> 도달 (호주 <code>75</code>, 궁정 <code>90</code>, 둘 다 <code>95</code>)<br>
+        • 각 조건을 최초 달성한 플레이어는 종료 마커를 해당 칸으로 옮기고 즉시 <strong>+3 승점</strong> 획득. (발동 후에도 추가 조건 달성으로 +3점 가능)<br>
+        • <strong>잔여 차례:</strong> 마지막 순서 플레이어까지 차례를 맞춘 뒤, <strong>모든 플레이어가 차례를 1번씩 더</strong> 진행하고 최종 승점 계산!
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th>점수 항목</th>
+            <th>계산 방식 및 주의사항</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>0. 마지막 마일스톤 배치</strong></td>
+            <td>업적 토큰 1개 이상 보유 시 마일스톤 트랙에 마커 1개 배치 가능(등급 제한 유지). 단, <strong>수입·국왕의 날·뉴클리엄·기술 등 일절 발동 안 함</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>1. 마일스톤 승점</strong></td>
+            <td>트랙 위 자신의 마커마다 <code>(해당 구역 마일스톤 조건 수) × (등급 배수)</code> 승점 획득. <strong>'0' 업적 칸 마커 1개당 -3점</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>2. 최종 목표 기술 (8번)</strong></td>
+            <td>8번째 기술(보라색)을 해제했다면 조건 달성 단계에 따라 <strong>4 / 10 / 21점</strong> 획득.</td>
+          </tr>
+          <tr class="row-emerald">
+            <td><strong>3. 전력 활성화된 건물</strong></td>
+            <td>전력이 활성화된 자신의 건물에 표시된 승점 획득. <strong>Praha(프라하)에 있는 활성 건물은 승점 2배!</strong><br>
+            • <strong>정부 건물 (4등급):</strong> 같은 <strong>자신의 네트워크</strong>(내 완공 철도로 연결) 내에 있는 표시된 종류의 <strong>모든 건물(본인 + 타인 + 비활성 + 정부 건물 자신 포함)</strong>마다 승점 획득. (프라하에 있으면 이 점수마저 2배!)</td>
+          </tr>
+          <tr>
+            <td><strong>4. 수입 트랙 보너스</strong></td>
+            <td>탈러·일꾼·승점 각 수입 트랙의 마지막 3칸에 도달한 마커마다 <strong>3 / 6 / 10점</strong> 획득.</td>
+          </tr>
+          <tr>
+            <td><strong>5. 남은 자원 승점</strong></td>
+            <td>광산 위 우라늄 <strong>2개당 1점</strong> / 개인 공급처 일꾼 <strong>2개당 1점</strong> / 보유 탈러 <strong>5개당 1점</strong>.<br><em>(계산 직전 우라늄→일꾼→탈러 단방향 변환 가능!)</em></td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>승리 판정:</strong> 가장 높은 승점의 플레이어가 승리하며, 동률일 경우 <strong>승리를 공유</strong>합니다.</p>
+    </div>
+
+    <!-- ==================== TAB 2: 실험·계약·마일스톤 도감 ==================== -->
+    <div id="tab-appendix" class="tab-content" style="display:none;">
+
+      <h2 id="sec-experiments" class="section-header">🧪 실험 A~F 기술 &amp; 2번째 터빈 효과 완전 도감</h2>
+      <p>기본 게임의 <strong>실험 A~D</strong>와 『진보의 궁정』 확장의 <strong>실험 E~F</strong> 전체 기술 및 고유 터빈 효과를 정리했습니다. <span class="badge-type bt-blue">파란색=즉각</span> <span class="badge-type bt-brass">갈색=지속</span> <span class="badge-type bt-violet">보라색=최종목표</span></p>
+
+      <div class="info-box">
+        <strong>⚙️ 공통 터빈 효과 (모든 실험 동일):</strong><br>
+        • <strong>1번째 터빈:</strong> 전력 공급 시 석탄 1개 이상 수입하면 총 석탄 비용 <strong>-1 탈러</strong>.<br>
+        • <strong>2번째 터빈:</strong> 실험별 고유 효과 (아래 각 실험 카드 상단 참고).<br>
+        • <strong>3번째 터빈:</strong> 전력 공급 시 전력량 <strong>+2</strong> 추가. / <strong>4번째 터빈:</strong> 전력 공급 시 전력량 <strong>+1</strong> 추가.
+      </div>
+
+      <div class="exp-card-grid">
+        <!-- A 실험 -->
+        <div class="exp-card">
+          <div class="exp-card-header exp-a">
+            <h3 class="exp-card-title">🧪 A 실험 (기본)</h3>
+            <span class="exp-card-badge">도시화·석탄 특화</span>
+          </div>
+          <div class="exp-card-body">
+            <p><strong>2번째 터빈:</strong> 전력 공급 시 석탄 1+ 수입하면 총 석탄 비용 <strong>-2 탈러</strong> (1번 터빈과 중첩 총 -3).</p>
+            <ul>
+              <li><span class="badge-type bt-brass">1등급 A1</span> 광산/터빈 배치 후 <strong>우라늄 +1</strong>.</li>
+              <li><span class="badge-type bt-brass">1등급 A2</span> 건물 전력 활성화마다 <strong>+1 탈러</strong>.</li>
+              <li><span class="badge-type bt-blue">1등급 A3</span> 즉시 <strong>도시화 1회</strong> (-2 탈러 할인).</li>
+              <li><span class="badge-type bt-brass">2등급 A4</span> 전력 활성화마다 <strong>일꾼 +1</strong> 또는 시장 타일 <strong>-2 탈러</strong> 구입.</li>
+              <li><span class="badge-type bt-blue">2등급 A5</span> 즉시 <strong>일꾼 3개 + 3 탈러</strong>.</li>
+              <li><span class="badge-type bt-blue">2등급 A6</span> 즉시 <strong>전력 공급 1회</strong> (+4 전력).</li>
+              <li><span class="badge-type bt-brass">3등급 A7</span> 도시화 시 <strong>-2 탈러 &amp; 네트워크 조건 무시</strong>.</li>
+              <li><span class="badge-type bt-violet">3등급 A8</span> 서로 다른 <code>5/7/9</code>개 도시에 건물·광산·터빈 1+ 보유 → <strong>4/10/21점</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- B 실험 -->
+        <div class="exp-card">
+          <div class="exp-card-header exp-b">
+            <h3 class="exp-card-title">🧪 B 실험 (기본)</h3>
+            <span class="exp-card-badge">업적·선로·특수타일</span>
+          </div>
+          <div class="exp-card-body">
+            <p><strong>2번째 터빈:</strong> 전력 공급 수행 후 <strong>업적 토큰 +2개</strong> 추가 획득.</p>
+            <ul>
+              <li><span class="badge-type bt-brass">1등급 B1</span> 선로 타일 배치마다 <strong>업적 토큰 +1</strong>.</li>
+              <li><span class="badge-type bt-brass">1등급 B2</span> 전력 공급 시 모든 발전소에 <strong>가상 터빈 +1</strong> (우라늄 +1 처리).</li>
+              <li><span class="badge-type bt-blue">1등급 B3</span> 즉시 <strong>산업화 1회</strong> (네트워크 무시).</li>
+              <li><span class="badge-type bt-brass">2등급 B4</span> 계약 획득마다 <strong>다른 계약 칸 보상 1개 추가</strong> (×2 미적용).</li>
+              <li><span class="badge-type bt-brass">2등급 B5</span> 선로 타일 배치마다 <strong>+2 탈러</strong>.</li>
+              <li><span class="badge-type bt-blue">2등급 B6</span> 즉시 <strong>업적 토큰 +8개</strong>.</li>
+              <li><span class="badge-type bt-blue">3등급 B7</span> 전용 <strong>특수 행동 타일 2개</strong> 획득.</li>
+              <li><span class="badge-type bt-violet">3등급 B8</span> 마일스톤 <code>10</code> 이상 칸에 마커 <code>1/2/3</code>개 → <strong>4/10/21점</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- C 실험 -->
+        <div class="exp-card">
+          <div class="exp-card-header exp-c">
+            <h3 class="exp-card-title">🧪 C 실험 (기본)</h3>
+            <span class="exp-card-badge">우라늄·원격 전력망</span>
+          </div>
+          <div class="exp-card-body">
+            <p><strong>2번째 터빈:</strong> 우라늄 1개당 전력량 <strong>3 생산</strong> (기본 2 대신).</p>
+            <ul>
+              <li><span class="badge-type bt-brass">1등급 C1</span> 건물 전력 활성화마다 <strong>+1 탈러</strong>.</li>
+              <li><span class="badge-type bt-brass">1등급 C2</span> 전력 공급 시 모든 발전소에 <strong>가상 터빈 +1</strong>.</li>
+              <li><span class="badge-type bt-blue">1등급 C3</span> 즉시 <strong>도시화 1회</strong> (-2 탈러 할인).</li>
+              <li><span class="badge-type bt-brass">2등급 C4</span> 전력 활성화마다 <strong>일꾼 +1</strong> 또는 시장 타일 <strong>-2 탈러</strong> 구입.</li>
+              <li><span class="badge-type bt-blue">2등급 C5</span> 시장 타일 1개 <strong>-2 탈러</strong> 구입 → 즉시 그 타일로 <strong>선로 놓기</strong> 가능.</li>
+              <li><span class="badge-type bt-blue">2등급 C6</span> 즉시 <strong>전력 공급 1회</strong> (+4 전력).</li>
+              <li><span class="badge-type bt-brass">3등급 C7</span> 전력 공급 시 <strong>네트워크 제한 없이</strong> 석탄·우라늄·전력 전달 가능!</li>
+              <li><span class="badge-type bt-violet">3등급 C8</span> 전력 활성화된 건물 <code>4/6/8</code>개 → <strong>4/10/21점</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- D 실험 -->
+        <div class="exp-card">
+          <div class="exp-card-header exp-d">
+            <h3 class="exp-card-title">🧪 D 실험 (기본)</h3>
+            <span class="exp-card-badge">철도·무지개 선로</span>
+          </div>
+          <div class="exp-card-body">
+            <p><strong>2번째 터빈:</strong> 전력 공급 수행 후 <strong>일꾼 +1개</strong> 획득.</p>
+            <ul>
+              <li><span class="badge-type bt-brass">1등급 D1</span> 선로 타일 배치마다 <strong>업적 토큰 +1</strong>.</li>
+              <li><span class="badge-type bt-brass">1등급 D2</span> 계약 획득마다 <strong>업적 토큰 +1</strong>.</li>
+              <li><span class="badge-type bt-blue">1등급 D3</span> 즉시 <strong>산업화 1회</strong> (네트워크 무시).</li>
+              <li><span class="badge-type bt-brass">2등급 D4</span> 선로 타일 배치마다 <strong>+2 탈러</strong>.</li>
+              <li><span class="badge-type bt-blue">2등급 D5</span> 시장 타일 1개 <strong>-2 탈러</strong> 구입 → 즉시 <strong>선로 놓기</strong> 가능.</li>
+              <li><span class="badge-type bt-blue">2등급 D6</span> 즉시 <strong>업적 토큰 +8개</strong>.</li>
+              <li><span class="badge-type bt-brass">3등급 D7</span> 내 선로 타일 양쪽 끝이 <strong>항상 모든 색깔(다색)</strong> + 선로 차례에도 <strong>계약 완료 가능</strong>!</li>
+              <li><span class="badge-type bt-violet">3등급 D8</span> 선로 타일 <code>6/8/10</code>개 보유 → <strong>4/10/21점</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- E 실험 -->
+        <div class="exp-card">
+          <div class="exp-card-header exp-e">
+            <h3 class="exp-card-title">🧪 E 실험 (진보의 궁정 전용)</h3>
+            <span class="exp-card-badge">정당·정치가 특화</span>
+          </div>
+          <div class="exp-card-body">
+            <p><strong>2번째 터빈:</strong> 전력 공급 후 <strong>승점 수입 마커 +1칸</strong> (E·F 중 궁정 규칙 필수).</p>
+            <ul>
+              <li><span class="badge-type bt-brass">1등급 E1</span> 우라늄 광산/터빈 배치 후 <strong>우라늄 +1</strong>.</li>
+              <li><span class="badge-type bt-brass">1등급 E2</span> 빨간색 경계선 추가 비용 <strong>1 탈러</strong>로 감소 (기존 2).</li>
+              <li><span class="badge-type bt-brass">1등급 E3</span> 타인 터빈 사용 시 1탈러를 <strong>은행이 대납 + 전력 +1</strong> (뉴클리엄 무료 우라늄보다 먼저 타인 터빈 사용 가능).</li>
+              <li><span class="badge-type bt-blue">2등급 E4</span> 즉시 <strong>업적 4개 + 4 탈러</strong>.</li>
+              <li><span class="badge-type bt-blue">2등급 E5</span> 즉시 <strong>일꾼 2개 + 궁정 행동 1회</strong> 가능.</li>
+              <li><span class="badge-type bt-brass">2등급 E6</span> 계약 획득마다 다른 계약 칸 보상 1개 추가.</li>
+              <li><span class="badge-type bt-brass">3등급 E7</span> 궁정 행동마다 <strong>일꾼 +1</strong> 또는 <strong>선택 정당 혜택 1회 추가</strong>.</li>
+              <li><span class="badge-type bt-violet">3등급 E8</span> 궁정판 정치가 <code>5/7/9</code>개 보유 → <strong>4/10/21점</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- F 실험 -->
+        <div class="exp-card">
+          <div class="exp-card-header exp-f">
+            <h3 class="exp-card-title">🧪 F 실험 (기본판 호환 가능)</h3>
+            <span class="exp-card-badge">체인 타일·타일 엔진</span>
+          </div>
+          <div class="exp-card-body">
+            <p><strong>2번째 터빈:</strong> 전력 공급 후 시장 <strong>맨 오른쪽(가장 싼) 행동 타일 무료 획득</strong>. <em>(기본판 단독 사용 시 <code>*</code> 시작 타일 사용)</em></p>
+            <ul>
+              <li><span class="badge-type bt-brass">1등급 F1</span> 계약 획득마다 <strong>업적 토큰 +1</strong>.</li>
+              <li><span class="badge-type bt-brass">1등급 F2</span> 빨간색 경계선 추가 비용 <strong>1 탈러</strong>로 감소.</li>
+              <li><span class="badge-type bt-brass">1등급 F3</span> 타인 터빈 사용 시 1탈러 은행 대납 + <strong>전력 +1</strong>.</li>
+              <li><span class="badge-type bt-blue">2등급 F4</span> 즉시 <strong>일꾼 3개 + 3 탈러</strong>.</li>
+              <li><span class="badge-type bt-blue">2등급 F5</span> 즉시 <strong>도시화 1회</strong> (-3 탈러 할인 &amp; 네트워크 무시).</li>
+              <li><span class="badge-type bt-brass">2등급 F6</span> 계약 완료마다 <strong>가장 낮은 수입 마커 +1칸</strong> (동률 선택).</li>
+              <li><span class="badge-type bt-blue">3등급 F7</span> <strong>체인 타일 3개</strong> 획득.</li>
+              <li><span class="badge-type bt-violet">3등급 F8</span> 선로 제외 행동 타일 <code>12/14/16</code>개 → <strong>4/10/21점</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 계약 전체 도감 -->
+      <h2 id="sec-contracts" class="section-header brass">📜 계약 타일 완전 도감 (기본 C01~C50 + 확장)</h2>
+      <p>계약 조건은 <strong>최소 요구사항</strong>이며, 프라하는 어떤 색깔 도시로도 간주하지 않습니다. 아이콘 2개 건물은 두 아이콘 요구에 모두 기여하지만, 종류 무관 개수 조건에서는 1개로 셉니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:12%;">구분 / 코드</th>
+            <th>완료 조건</th>
+            <th style="width:32%;">완료 보상</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- 기본 계약 -->
+          <tr class="row-emerald"><td colspan="3"><strong>기본 계약 (4개 — 각 1개씩 시작 지급)</strong></td></tr>
+          <tr><td><strong>C01</strong></td><td>초록색 도시에 건물·광산·터빈 총 2개</td><td>2점, 2탈러, 1등급 기술</td></tr>
+          <tr><td><strong>C02 / C03 / C04</strong></td><td>보라색(C02) / 흰색(C03) / 주황색(C04) 도시에 건물·광산·터빈 총 2개</td><td>1등급 기술</td></tr>
+
+          <!-- 은색 계약 -->
+          <tr class="row-blue"><td colspan="3"><strong>은색 계약 (기본 13개: C05~C17)</strong></td></tr>
+          <tr><td><strong>C05</strong></td><td>실험실 2개 (전력 무관)</td><td>3점, 우라늄 1 (또는 일꾼 1)</td></tr>
+          <tr><td><strong>C06</strong> <span class="badge-type bt-red">호주제거</span></td><td>선로 제외 행동 타일 8개 보유</td><td>일꾼 1, 1등급 기술</td></tr>
+          <tr><td><strong>C07</strong></td><td>업적 토큰 6개 보유</td><td>4점</td></tr>
+          <tr><td><strong>C08</strong></td><td>선로 타일 5개 보유</td><td>2점, 1등급 기술</td></tr>
+          <tr><td><strong>C09</strong></td><td>터빈 2개 보유</td><td>2점, 일꾼 1</td></tr>
+          <tr><td><strong>C10</strong></td><td>전력 활성화 건물 2개</td><td>2점, 2탈러</td></tr>
+          <tr><td><strong>C11 / C12</strong></td><td>주거지 2개(C11) / 공장 2개(C12) (전력 무관)</td><td>C11: 1등급 기술 / C12: 2점, 1등급 기술</td></tr>
+          <tr><td><strong>C13</strong> <span class="badge-type bt-red">호주제거</span></td><td>Praha에 도시 건물 1개 (전력 무관)</td><td>1등급 기술</td></tr>
+          <tr><td><strong>C14</strong></td><td>도시 4개가 연결된 1개의 네트워크</td><td>3점, 1등급 기술</td></tr>
+          <tr><td><strong>C15</strong></td><td>정부 건물 1개 (전력 무관)</td><td>1등급 기술, 승점 수입 +2칸</td></tr>
+          <tr><td><strong>C16</strong></td><td>Praha 제외 서로 다른 색 2도시에 건물 각 1개</td><td>3점, 2탈러</td></tr>
+          <tr><td><strong>C17</strong></td><td>광산(우라늄) 2개 보유</td><td>2점, 2탈러</td></tr>
+
+          <!-- 금색 계약 -->
+          <tr class="row-brass"><td colspan="3"><strong>금색 계약 (기본 18개: C18~C35)</strong></td></tr>
+          <tr><td><strong>C18~C21</strong></td><td>주황(C18)/초록(C19)/보라(C20)/흰색(C21) 도시에 건물·광산·터빈 총 5개</td><td>6점, 2등급 기술 (C19만 <strong>+일꾼 2</strong>)</td></tr>
+          <tr><td><strong>C22</strong></td><td>Praha 제외 서로 다른 색 3도시에 건물 각 1개</td><td>6점</td></tr>
+          <tr><td><strong>C23</strong></td><td>전력 활성화 건물 4개</td><td>6점, 3탈러</td></tr>
+          <tr><td><strong>C24</strong> <span class="badge-type bt-red">호주제거</span></td><td>Praha에 전력 활성화 건물 1개</td><td>4탈러, 2등급 기술</td></tr>
+          <tr><td><strong>C25</strong></td><td>선로 타일 7개 보유</td><td>6점, 2등급 기술</td></tr>
+          <tr><td><strong>C26</strong> <span class="badge-type bt-red">호주제거</span></td><td>선로 제외 행동 타일 11개 보유</td><td>5점, 일꾼 2, 2등급 기술</td></tr>
+          <tr><td><strong>C27</strong></td><td>업적 토큰 13개 보유</td><td>8점</td></tr>
+          <tr><td><strong>C28 / C29 / C30</strong></td><td>주거지 3(C28) / 공장 3(C29) / 실험실 3(C30) (전력 무관)</td><td>C28: 3점+2기술 / C29: 5점+2기술 / C30: 5점+우라늄 2</td></tr>
+          <tr><td><strong>C31</strong></td><td>정부 건물 2개 (전력 무관)</td><td>2등급 기술, 승점 수입 +2칸</td></tr>
+          <tr><td><strong>C32 / C33</strong></td><td>터빈 3개(C32) / 광산 3개(C33)</td><td>C32: 5점+일꾼 2 / C33: 6점+4탈러</td></tr>
+          <tr><td><strong>C34 / C35</strong></td><td>도시 7개 1개 네트워크(C34) / 완료 계약 5개(C35)</td><td>C34: 6점+2기술 / C35: 2점+2기술</td></tr>
+
+          <!-- 보라색 계약 -->
+          <tr class="row-violet"><td colspan="3"><strong>보라색 계약 (기본 15개: C36~C50 — 보조판 3장 선착순, 보충 없음)</strong></td></tr>
+          <tr><td><strong>C36 / C37 / C38</strong></td><td>터빈 4개(C36) / 업적 17개(C37) / 정부 건물 3개(C38)</td><td>6점(C37은 4점), 3등급 기술</td></tr>
+          <tr><td><strong>C39 / C40</strong></td><td>광산 4개(C39) / 지도 위 우라늄 큐브 8개(C40)</td><td>6점, 3등급 기술</td></tr>
+          <tr><td><strong>C41~C44</strong></td><td>보라(C41)/주황(C42)/초록(C43)/흰색(C44) 도시에 건물·광산·터빈 총 6개</td><td>7점(C43은 <strong>10점</strong>), 3등급 기술</td></tr>
+          <tr><td><strong>C45 / C46 / C47</strong></td><td>공장 4(C45) / 실험실 4(C46) / 주거지 4(C47) (전력 무관)</td><td>5점(C45)/7점(C46)/6점(C47), 3등급 기술</td></tr>
+          <tr><td><strong>C48 / C49 / C50</strong></td><td>전력 활성 건물 6(C48) / 완료 계약 8(C49) / 선로 타일 9(C50)</td><td><strong>12점</strong></td></tr>
+
+          <!-- 확장 계약 -->
+          <tr class="row-emerald"><td colspan="3"><strong>🦘 호주 확장 신규·대체 계약 (11개: 은5·금5·보1)</strong></td></tr>
+          <tr><td><strong>은 C06B / C51 / C52</strong></td><td>선로 제외 행동타일 9개(C06B) / 석탄광산 1(C51) / 배 2개(C52)</td><td>C06B: 일꾼1+1기술 / C51: 3점+무료타일1 / C52: 1기술+일꾼수입+1</td></tr>
+          <tr><td><strong>은 C53 / C54</strong></td><td>서로 다른 색 도시에 우라늄·석탄광산 총 2개(C53) / 태즈메이니아 건물 1(C54)</td><td>C53: 1기술+탈러수입+2 / C54: 1기술</td></tr>
+          <tr><td><strong>금 C26B / C55 / C56</strong></td><td>선로 제외 행동타일 12개(C26B) / 석탄광산 3(C55) / 배 4개(C56)</td><td>C26B: 5점+2기술+일꾼2 / C55: 6점+무료타일2 / C56: 3점+2기술+일꾼수입+2</td></tr>
+          <tr><td><strong>금 C57 / C58</strong></td><td>서로 다른 색 도시에 우라늄·석탄광산 총 3개(C57) / 태즈메이니아 활성 건물 2(C58)</td><td>C57: 2기술+탈러수입+2 / C58: 4탈러+2기술</td></tr>
+          <tr><td><strong>보 C59</strong></td><td>서로 다른 색 도시에 우라늄·석탄광산 총 4개</td><td>6점, 3등급 기술, 일꾼 수입 +2칸</td></tr>
+
+          <tr class="row-violet"><td colspan="3"><strong>🏛️ 진보의 궁정 확장 신규 계약 (4개: 은2·금1·보1)</strong></td></tr>
+          <tr><td><strong>은 C64 / C65</strong></td><td>집권당의 정당 대표(C64) / 궁정판 정치가 3개(C65)</td><td>C64: 원하는 수입 +1칸 / C65: 1등급 기술</td></tr>
+          <tr><td><strong>금 C66 / 보 C67</strong></td><td>궁정판 정치가 5개(C66) / 궁정판 정치가 6개(C67)</td><td>C66: 5점+원하는 수입 +2칸(분할가능) / C67: <strong>12점</strong></td></tr>
+        </tbody>
+      </table>
+
+      <!-- 마일스톤 & 아이콘 -->
+      <h2 id="sec-milestones" class="section-header">🏆 마일스톤 타일 9종 &amp; 핵심 기호</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🏆 마일스톤 타일 목록 (게임당 4개 사용)</h4>
+          <ol>
+            <li><strong>도시 건물 2개 묶음마다</strong> (전력 무관)</li>
+            <li><strong>주거지</strong> 건물마다 (전력 무관)</li>
+            <li><strong>공장</strong> 건물마다 (전력 무관)</li>
+            <li><strong>실험실</strong> 건물마다 (전력 무관)</li>
+            <li><strong>우라늄 광산</strong>마다 (호주 석탄 광산 제외!)</li>
+            <li><strong>터빈</strong>마다</li>
+            <li><strong>선로 타일 2개 묶음마다</strong> (호주 배 제외!)</li>
+            <li><strong>전력 활성화된 내 건물이 있는 도시마다</strong> (Praha 포함)</li>
+            <li><strong>[호주 확장]</strong> 지도상 자신의 <strong>배</strong>마다</li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>🔢 마일스톤 등급 배수 &amp; 구역 보상표</h4>
+          <table class="rule-table" style="margin:0;">
+            <thead>
+              <tr><th>업적 칸 (등급)</th><th>배수</th><th>구역 보상 (우측)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>0</code> (구제)</td><td class="c-red">-3점/개</td><td>즉시 2탈러+1일꾼 (국왕의 날 무시)</td></tr>
+              <tr><td><code>1~2</code> / <code>3~6</code></td><td>×1 / ×2</td><td><strong>1~6 구역:</strong> 뉴클리엄 배치</td></tr>
+              <tr><td><code>7~9</code> / <code>10~14</code></td><td>×3 / ×4</td><td><strong>7~12 구역:</strong> 뉴클리엄 배치</td></tr>
+              <tr><td><code>16~26</code></td><td>×5</td><td><strong>13~22 구역:</strong> 뉴클리엄 배치</td></tr>
+              <tr class="row-emerald"><td><code>28~40</code></td><td>×7</td><td><strong>24~40 구역:</strong> 3등급 기술 (+<code>40</code>칸 즉시 +9점)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: 확장 & 프로모 ==================== -->
+    <div id="tab-expansions" class="tab-content" style="display:none;">
+
+      <!-- 확장 1: 호주 -->
+      <div class="exp-banner" id="sec-australia">
+        <h2 class="exp-title">🦘 확장 1: 뉴클리엄: 호주 (Nucleum: Australia)</h2>
+        <p class="exp-sub">새로운 호주·태즈메이니아 지도 · 운항로(배) · 석탄 광산 · 실험 발전소 · 숙련자 실험 경매 변형</p>
+      </div>
+
+      <h3>1) 세팅 및 종료 조건 변경사항</h3>
+      <ul>
+        <li><strong>호주 지도 &amp; 승점 깃발:</strong> 호주 주요 게임판 사용, 승점 깃발을 <code>75</code> 칸 아래에 배치(진보의 궁정 병행 시 <code>95</code>). 보조 게임판 덮개 2개 배치.</li>
+        <li><strong>석탄 수입:</strong> 북쪽 <strong>Queensland(퀸즐랜드)</strong>에 화차 배치. 남쪽 <strong>Adelaide(애들레이드)</strong>에서는 개당 <code>3 탈러</code>로 무제한 수입 가능.</li>
+        <li><strong>발전소:</strong> 리자 석탄 발전소 미사용 → 대신 <strong>Hobart(호바트)</strong>에 발전소 모형 + 미리 생산된 뉴클리엄 1개 배치(추가 뉴클리엄 배치 불가).</li>
+        <li><strong>행동 타일 &amp; 계약 &amp; 마일스톤:</strong> 기본 20개 제외 30개에 신규 행동 타일 5개 혼합. 기본 계약 <strong>C06, C13, C24, C26 제거</strong> → 신규 계약 11개 추가 후 은/금 계약 각 <strong>+2개씩 더 뽑음</strong>(2/3/4인: 은 8/11/14, 금 12/14/18). 신규 마일스톤(배) 혼합.</li>
+        <li><strong>중립 배 &amp; 개인 구성물:</strong> 첫 준비 카드 운항로에 중립 배 배치(2인 3개, 3~4인 2개). 각 플레이어에게 <strong>특수 운항 타일 1개</strong>(시작 타일 +1), <strong>석탄 채광 타일 1개</strong>, 자기 색 배 4개 지급.</li>
+        <li><strong>변경된 게임 종료 조건:</strong> 1인 <code>2개</code> / <strong>2·3·4인 모두 <code>3개</code> 달성 시 종료</strong>!</li>
+      </ul>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>⛵ 운항로 &amp; 배 놓기 행동</h4>
+          <ul>
+            <li><strong>비용:</strong> <code>1 탈러 + 해당 운항로에 이미 놓인 배(중립 포함) 1개당 +1 탈러</code>. (한 운항로에 플레이어당 1개 제한, 내 네트워크 무관)</li>
+            <li><strong>특수 명령 타일 불가!</strong> (배 놓기에는 사용 불가)</li>
+            <li><strong>특수 운항 타일 (연속 행동):</strong> 배 놓기 수행 후 즉시 이 타일 <strong>위에</strong> 다른 행동 타일 1개를 올려 해결. (선로 배치 불가)</li>
+            <li><strong>운항로 기능:</strong> 내 배가 있는 운항로는 <strong>네트워크 확장 + 석탄·우라늄 수송 가능</strong>. 단, <strong>전력 수송 불가</strong>, 타인/중립 배 사용 불가, 선로 타일 수량에 미포함!</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>⛏️ 석탄 광산 &amp; 호주 고유 지도 규칙</h4>
+          <ul>
+            <li><strong>산업화 신규 선택:</strong> 일꾼 1개 사용(할인 시 공급처 일꾼 배치)해 내 네트워크 도시의 석탄 광산 타일 획득 → 빈 칸에 내 일꾼 배치, 타일은 내 <strong>석탄 채광 타일 4칸</strong>에 배치(인접 칸 배치 시 사이 보상 즉시 획득).</li>
+            <li><strong>효과:</strong> 전력 공급 시 각 석탄 광산 지역에서 <strong>무료 석탄 1개</strong> 생산(수송 필요). 우라늄 광산·선로 일꾼 조건엔 미포함, 건물 관련 색깔 도시 계약엔 포함!</li>
+            <li><strong>발전소 뉴클리엄 보상:</strong> <code>Lucas Heights</code> = 1등급 기술 / <code>Geelong</code> = 무료 배 놓기 1회.</li>
+            <li><strong>소량 우라늄 발견:</strong> 우라늄 아이콘 선로 칸에 선로 배치 시 <strong>행동 해결 전 즉시 우라늄 +1</strong> (광산 없으면 기존 일꾼 배치 후 변환).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>🔨 숙련자 변형 규칙 — 실험 선택 순서 승점 경매 (호주 &amp; 진보의 궁정 공통, 1인 제외)</strong><br>
+        역순 선택 대신 <strong>플레이 순서대로 승점 공개 입찰</strong>(더 높은 승점 제의 또는 패스). 가장 먼저 패스한 사람이 마지막 선택(승점 감점 0). 이후 패스한 순서대로 뒤에서부터 선택하며 <strong>마지막 입찰 승점</strong>을 게임 종료 직전에 감점 (4인: 1·2·3순위 감점 / 3인: 1·2순위 / 2인: 1순위만).
+      </div>
+
+      <!-- 확장 2: 진보의 궁정 -->
+      <div class="exp-banner court" id="sec-court" style="margin-top:22px;">
+        <h2 class="exp-title">🏛️ 확장 2: 뉴클리엄: 진보의 궁정 (Court of Progress)</h2>
+        <p class="exp-sub">4대 정당 정치 대결 · 정치가 &amp; 집권당 · 변경된 국왕의 날 · 신규 실험 E &amp; F (체인 타일)</p>
+      </div>
+
+      <h3>1) 세팅 및 종료 조건 변경사항</h3>
+      <ul>
+        <li><strong>타일 교체:</strong> 기본 행동 타일 중 지정 7개 제거 → <strong>궁정 행동</strong> 포함 신규 12개로 대체. 각 실험 시작 타일 1개도 궁정 대체 타일로 교체.</li>
+        <li><strong>일꾼 &amp; 승점 깃발 &amp; 계약:</strong> 모든 플레이어 예비 보관소 일꾼 <strong>+2개</strong>(총 20개). 승점 깃발 <code>90</code> 칸(호주 병행 시 <code>95</code>). 신규 계약 4개(C64~C67) 혼합. 보조판 덮개 4개 배치.</li>
+        <li><strong>궁정 보조판 준비:</strong> 정당 의제 타일 4개 양면 무작위 배치. 미사용 준비 카드 1장 번호로 <code>화살표 중립 정치가 + 숫자 '2' 중립 정치가 + 국왕 마커</code> 배치 (<code>1~3</code> 자본가당 / <code>4~6</code> 자유사상가당 / <code>7~9</code> 공산당 / <code>10~12</code> 왕당파 / <code>13</code> 다시 뽑음). 2장 더 뽑아 숫자 <code>'3'</code>, <code>'4'</code> 중립 정치가 배치(이미 있으면 다음 정당). 숫자 중립 정치가를 정당 대표 칸으로 이동.</li>
+        <li><strong>게임 종료 조건:</strong> 3~4인 게임 종료 조건 <strong>2개 → 3개</strong>로 증가 (호주 병행 시에도 3개 유지).</li>
+      </ul>
+
+      <h3>2) 궁정 행동 &amp; 4개 정당 즉시 혜택</h3>
+      <p><strong>궁정 행동</strong> (특수 명령 타일 가능, 비용 없으므로 -1탈러 할인 없음): 개인 공급처 일꾼 1개를 4개 정당 중 1곳에 <strong>정치가</strong>로 배치 → ① 즉시 혜택 획득 → ② <strong>정당 대표 확인</strong>(현 대표보다 내 정치가가 많거나 대표 공석이면 대표 교체) → ③ <strong>집권당 확인</strong>(선택 정당의 총 정치가[중립 포함]가 현 집권당보다 많으면 국왕 마커 이동).</p>
+
+      <table class="rule-table violet">
+        <thead>
+          <tr>
+            <th>정당 (위→아래 순)</th>
+            <th>궁정 행동 즉시 혜택</th>
+            <th>정당 의제 타일 (양면 중 1면 무작위 사용)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 자본가당</strong></td>
+            <td><code>2 탈러</code> + 탈러 수입 +1칸</td>
+            <td>• 완료한 계약마다 1점 / • 지도상 광산(석탄 포함)·터빈마다 1점</td>
+          </tr>
+          <tr>
+            <td><strong>2. 자유사상가당</strong></td>
+            <td>시장 원하는 행동 타일 <strong>1개 무료</strong></td>
+            <td>• 내 마커가 있는 가장 높은 마일스톤 타일 <code>×2</code> 승점 / • 해제한 기술마다 1점</td>
+          </tr>
+          <tr>
+            <td><strong>3. 공산당</strong></td>
+            <td><code>2 승점</code> + 일꾼 수입 +1칸</td>
+            <td>• 가장 큰 네트워크 내 도시마다 1점 / • 건물·광산(석탄 포함)·터빈 1+ 있는 서로 다른 도시마다 1점</td>
+          </tr>
+          <tr>
+            <td><strong>4. 왕당파</strong></td>
+            <td><code>업적 2개</code> + 승점 수입 +1칸</td>
+            <td>• 정치가 제거 전 당원/대표인 정당마다 2점 / • 비정부 전력 활성 건물 중 최대 요구 전력량만큼 승점</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>3) 변경된 국왕의 날 &amp; 최종 승점 계산</h3>
+      <ol>
+        <li>기본 국왕의 날 승점(6점/2점) 계산 후, 위→아래 순으로 <strong>각 정당 대표(인간)</strong>가 자기 정당 의제 승점 획득.</li>
+        <li><strong>집권당의 모든 당원</strong>이 집권당 의제 승점 획득 (<strong>집권당 대표는 2번 계산!</strong>).</li>
+        <li><strong>정치가 제거 (최종 승점 계산 시에는 생략!):</strong> 각 정당 대표(인간)는 해당 정당 정치가 1개를 예비 보관소로 반납(1개뿐이면 대표 칸 반납, 즉시 재선출 안 함) → 이어서 집권당에 남은 각 플레이어 정치가 1개씩 반납.</li>
+        <li><strong>중립 정치가 변동 &amp; 재선출:</strong> 가장 높은 숫자 중립 정치가 게임에서 제거 → <code>화살표</code> 중립 정치가를 바로 아래 정당으로 이동(왕당파→자본가당) → 공석인 정당 대표는 단독 최다 정치가 보유자 선출(동률 시 공석) → 총 정치가 단독 최다 정당으로 국왕 마커 이동(동률 시 현 집권당 유지).</li>
+      </ol>
+
+      <div class="violet-box">
+        <strong>⛓️ F 실험 체인 타일 3개 규칙 (F7 기술로 획득)</strong><br>
+        • 체인 타일 행동을 <strong>완전히 해결한 뒤</strong> 그 위에 일반(또는 특수 명령) 행동 타일 1개를 올려 해결.<br>
+        • <strong>제한:</strong> 선로 배치 불가 / 한 차례에 연속 타일(체인 타일·호주 특수 운항 타일 포함) <strong>최대 1개만</strong> 사용 가능 / 계약 완료 횟수는 여전히 차례당 1회 / 계약·마일스톤·F8 기술 판정 시 행동 타일로 간주.
+      </div>
+
+      <!-- 프로모 2종 -->
+      <h2 id="sec-promos" class="section-header brass">✨ 공식 프로모 2종 (보너스 타일 &amp; 행동 조각 타일)</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>⚛️ 아크릴 뉴클리엄 &amp; 보너스 타일 프로모</h4>
+          <ul>
+            <li><strong>구성물:</strong> 아크릴 뉴클리엄 토큰 4개, 뉴클리엄 보너스 타일 4개.</li>
+            <li><strong>준비:</strong> 목재 뉴클리엄을 아크릴로 교체. 뉴클리엄 발전소 4곳의 지도 보너스 칸에 보너스 타일 4개를 무작위 덮음. (준비 중 뉴클리엄 1개 배치 시 해당 타일 뒤집기)</li>
+            <li><strong>플레이:</strong> 해당 발전소에 새 뉴클리엄을 놓으면 즉시 타일 보너스 획득 후 뒤집기.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🧩 행동 조각 타일 (반쪽짜리 타일) 프로모</h4>
+          <ul>
+            <li><strong>구성물:</strong> 계약 칸 타일 4개, 행동 조각 타일 5개, 진열대 타일 1개.</li>
+            <li><strong>획득:</strong> 계약 행동 시 새 계약을 개인 <strong>계약 칸 타일</strong>에 놓으면 진열대에서 행동 조각 타일 1개 획득 (<strong>최대 1개 보유</strong>, 이미 있으면 진열대와 교환 가능; <code>×2</code> 계약에도 적용).</li>
+            <li><strong>사용:</strong> 타일을 개인판 또는 지도에 놓을 때 행동 수행 전 <strong>한쪽 행동을 덮어 대체</strong> → 수행 후 진열대로 반납. 지도에 놓았는데 <strong>빈 칸에 인접한 끝</strong>을 덮었다면 지도 위에 남겨둠(보유 1개 한도에 포함) → 나중에 다른 타일이 인접하면 발동 후 반납!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: 1인 모드 (남작 오토마) ==================== -->
+    <div id="tab-solo" class="tab-content" style="display:none;">
+      <div class="exp-banner solo" id="sec-solo">
+        <h2 class="exp-title">👤 1인 모드: ‘남작(The Baron)’ 오토마</h2>
+        <p class="exp-sub">남작 1개(2인 세팅) 또는 2개(3인 세팅) 상대 · 이론 카드 15장 &amp; 1인 주사위(1,1,2,2,3,4) · 프리드리히의 도전과제 10종</p>
+      </div>
+
+      <h3>1) 솔로 게임 준비 변경사항 (2인 게임 기준)</h3>
+      <ul>
+        <li><strong>남작 구성물:</strong> 개인판·실험판·기술·수입 마커·기본 계약 미사용. 도시 건물은 종류별 아래→위 <code>III, IV, II, I</code> 순 3더미. 시작 <strong>3 탈러 + 일꾼 3개</strong>.</li>
+        <li><strong>대기열 구성:</strong> 남작 시작 타일 4개 + 미사용 행동 타일(점 없는 것) 2개 = 6개를 섞어 앞면 가로 대기열 배치 → 맨 오른쪽에 특수 명령 타일을 뒷면으로 놓음(<strong>행동 정지 타일</strong>).</li>
+        <li><strong>마일스톤 &amp; 시작 건물:</strong> 보조판 하단 3칸에 3개 + <strong>'1' 업적 칸에 마커 1개 추가</strong>(뉴클리엄 미제거). 준비 카드 1장 추가 공개해 1행 도시에 남작 건물 1개 배치(빨간/정부 칸 무시, 요구 전력 최소 우선).</li>
+        <li><strong>플레이어 선 + 종료 마커 4개:</strong> 플레이어 선. 종료 조건 마커 4개만 사용(모두 3회 재충전 제외).</li>
+      </ul>
+
+      <h3>2) 남작의 차례 흐름 (재충전 → 선로 → 일반)</h3>
+      <ol>
+        <li><strong>재충전 차례 우선 확인:</strong> <code>행동 정지 타일이 맨 앞(왼쪽)</code>이거나 <code>남작에게 일꾼과 탈러가 모두 0</code>이면 즉시 재충전:
+          <br>→ <strong>4 탈러 + 일꾼 3개</strong> 획득 → 이전 마커보다 <strong>+6칸 위</strong>에 마일스톤 마커 배치(뉴클리엄·기술 무시) → 뒷면 계약 전부 버림 → 행동 정지 타일을 대기열 맨 끝으로 이동.
+        </li>
+        <li><strong>타일 선택:</strong> 주사위(<code>1,1,2,2,3,4</code>) 굴려 왼쪽부터 해당 위치 타일 선택 (행동 정지 타일이거나 그 오른쪽이면 <strong>행동 정지 타일 바로 왼쪽 타일</strong> 선택).</li>
+        <li><strong>선로 차례 조건 판정 (a·b·c 모두 충족 시 선로 배치):</strong>
+          <ul>
+            <li>(a) 일꾼 1+ 보유 &amp; (b) 선택 타일의 주요 행동(자원 지원 제외)이 대기열의 다른 타일에도 1+ 존재 (마지막 1개 주요 행동은 절대 선로로 제거 안 함!).</li>
+            <li>(c) 우선순위 <strong>I</strong> 2칸+ 철도 완공(1+ 일치) → <strong>II</strong> 1칸 철도 완공(양쪽 일치) → <strong>III</strong> (3/4인 지도) 남작 선로 있는 3칸 미완공 노선 연장(1+ 일치) → <strong>IV</strong> 남작 건물·광산·터빈 있는 기존 네트워크 연장(1+ 일치).</li>
+            <li>배치 우선: 양쪽 일치 &gt; 행동 우선순위(<code>[배&gt;궁정&gt;]도시화&gt;산업화&gt;개발&gt;계약&gt;전력공급&gt;자원지원</code>) &gt; 일치 대상(남작&gt;도시&gt;다른 남작&gt;플레이어). 철도 완공 시 승점 수입 대신 <strong>칸당 승점 +1점</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>일반 차례:</strong> 타일 두 행동을 우선순위대로 해결(할인·보너스 무시, 명시된 비용만 지불). 끝나면 타일을 대기열 맨 끝으로 이동. <strong>2개 행동 모두 포기 시 1번 절차로 돌아가 재진행!</strong></li>
+      </ol>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:16%;">남작 행동</th>
+            <th>AI 해결 규칙 (이론 카드 1장은 차례 내내 공유, 도시 고유 번호 높은/낮은 기준)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>도시화</strong><br><span class="badge-type bt-red">1탈러 필수</span></td>
+            <td>이론 카드 선호도 순 건물 더미 맨 위 선택. 도시 우선: ① 발전소 연결(뉴클리엄 선호) → ② Praha → ③ 남작 건물 없는 도시 → ④ 이론 카드 기준. 부지: 1아이콘 &gt; 2아이콘 &gt; 빨간 칸(추가비 면제). 완료 후 <strong>1 탈러 지불</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>산업화</strong><br><span class="badge-type bt-red">1탈러 필수</span></td>
+            <td>이론 카드 선호도(광산/터빈/최소 종류[동률=터빈]) 선택. 플레이어 네트워크 포함 도시 우선 → 터빈은 뉴클리엄 발전소, 광산은 최대 우라늄 칸(우라늄 미배치) → 이론 카드 기준 → 비빨간 칸 우선(추가비 면제). 완료 후 <strong>1 탈러 지불</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>개발</strong></td>
+            <td>① 남작 대기열에 단 1개뿐인 주요 행동 포함 최우측 타일 → ② 시장에 단 1개뿐인 주요 행동 포함 최우측 타일 → ③ 최우측 타일 중 <strong>최대 2개</strong> 순서대로 획득해 대기열 <strong>맨 앞</strong> 배치. (시장 고갈 시 남작 +3점)</td>
+          </tr>
+          <tr>
+            <td><strong>계약</strong></td>
+            <td>뒷면 계약 3개 보유 시 대신 <strong>1 탈러</strong>. 아니면 첫 재충전 전 <strong>최고 승점 은색</strong> / 후 <strong>최고 승점 금색</strong>(동률: 고등급 기술 &gt; 위 타일) 획득 → 표시 승점 + 기술 등급만큼 승점 즉시 획득 후 뒷면 보관.</td>
+          </tr>
+          <tr>
+            <td><strong>전력 공급</strong><br><span class="badge-type bt-red">1탈러 필수</span></td>
+            <td>발전소 연결 + (석탄 구역 또는 남작 광산 연결) 건물 대상. <strong>1 탈러 지불</strong> → 우선: 정부 &gt; 저전력 내 건물 &gt; 중립 &gt; 이론 카드. 석탄 연결 시 등급(I~IV/중립)당 1/2/3/4/1개 무료 수입(최저가 구역). 같은 네트워크 남작 터빈당 +1점, 뉴클리엄 있으면 남작 광산당 +1점. (플레이어 터빈 미사용, 플레이어가 남작 터빈 쓰면 1탈러는 은행, 남작은 <strong>+1승점</strong>!)</td>
+          </tr>
+          <tr>
+            <td><strong>자원 지원</strong></td>
+            <td>• 2탈러/1일꾼: 적은 쪽 1개(동률 일꾼, 예비 없으면 1탈러) · • 탈러수입: 1(2)탈러+1(2)점 · • 일꾼수입: 1(2)일꾼(부족시 개당 3점) · • 승점수입: 3(6)점 · • 업적: 1(2)점 · • 임의수입(1탈러 포함): 무료 3점.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>3) 솔로 게임 종료 · 최종 승점 · 확장 오토마 규칙</h3>
+      <ul>
+        <li><strong>종료 발동:</strong> 종료 마커 4개 중 <strong>2개</strong> 배치(남작은 70점/8기술 발동 불가) <strong>또는</strong> 남작 재충전 <strong>3회</strong> 완료 → 라운드 마무리 후 각 1차례 추가 (<strong>남작 마지막 차례는 무료 전력 공급 2회!</strong>).</li>
+        <li><strong>남작 최종 승점:</strong> 활성 건물(기본 동일) + 마일스톤 4개 전부 계산(아래→위 <strong>×2 / ×4 / ×6 / ×8</strong>) + 남은 탈러·일꾼 <strong>개당 1점</strong>. (플레이어가 남작보다 <strong>초과</strong>해야 승리, 동점 패배!)</li>
+        <li><strong>프리드리히의 도전과제 (10종 중 선택):</strong> ① 개발 후 최우측 타일 제거 ② 계약 후 최저점 은계약 제거 ③ 선로 차례 항상 양쪽 다색 ④ 시작 남작 건물 +1 ⑤ 전력 공급 시 타인 네트워크 연결된 남작 터빈·광산도 +1점 ⑥ 남작 재충전 후 즉시 추가 차례 ⑦ 플레이어 뉴클리엄 배치 시 이론 카드 강제·보상 없음 ⑧ 남작 터빈-광산 쌍당 +5점 ⑨ 남작 건물 활성 시 요구 전력만큼 승점 ⑩ 시작 시 남작 선로 1개 추가.</li>
+        <li><strong>호주 확장 남작 &amp; 교활한 남작:</strong> 특수 운항 타일 추가(배 놓기 최우선: 배 최소 운항로, 플레이어 배 있으면 1탈러 지불 + 오른쪽 타일 연속 해결). 산업화 최저 순위로 석탄 광산 채굴(뉴클리엄 발전소 활성 시 동일 네트워크 석탄 광산당 +1점). <em>교활한 남작 변형:</em> 시작 타일 2개를 정지 타일 뒤에 배치 / 재충전 수입 일꾼2·3탈러·4점 / 정지 타일 뒤 8+ 타일 시 개발 대신 제거 후 일꾼1+2점 / 남작도 승점 종료 조건 발동.</li>
+        <li><strong>진보의 궁정 남작:</strong> 우선순위 <code>[배&gt;]궁정&gt;도시화...</code>. 정당 선택: ① 대표 탈환/공석 정당 ② 집권당(남작 미진출 시) ③ 남작 정치가 최소 정당 ④ 이론 카드. 혜택: 자본 +1탈러 / 자유 최우측 타일 제거 / 공산 +1일꾼(부족 시 3점) / 왕당 +2점. 정당 승점은 의제 무시하고 <strong>대표 정당당 +4점 + 집권당 당원 +4점</strong> (어려움: 2·3차 국왕의 날 및 최종 시 각 +6점).</li>
+      </ul>
+    </div>
+
+    <!-- ==================== TAB 5: 공식 에라타 & FAQ ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+      <h2 id="sec-faq" class="section-header crimson">⚠️ 공식 에라타 &amp; 자주 묻는 규칙 FAQ (12선)</h2>
+      <p style="color:#475569; margin-bottom:14px;">
+        한국어판 공식 규칙서(기본·호주·진보의 궁정·솔로·프로모) 및 BoardGameGeek 공식 디자이너(Dávid Turczi) Q&amp;A에서 가장 빈번하게 확인되는 12가지 핵심 규칙 명확화입니다.
+      </p>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">FAQ 01</span> [핵심] 자신의 네트워크 vs 연결된 도시 — 남의 철도를 언제 쓸 수 있나요?</div>
+        <div class="faq-a">
+          <strong>• 건설(도시화·산업화) 및 정부 건물 승점:</strong> 반드시 <strong>자신의 네트워크</strong>(내 선로가 1개 이상 포함된 완공 철도, 또는 내 선로/건물/광산/터빈이 직접 위치한 도시)만 사용 가능합니다.<br>
+          <strong>• 전력 공급(석탄·우라늄·전력 수송):</strong> <strong>아무 플레이어 소유의 완공 철도</strong>로 연결되어 있으면 소유권과 무관하게 무료로 사용할 수 있습니다. (단, 호주 확장의 <strong>배/운항로</strong>는 자기 배만 석탄·우라늄 수송 가능하며 전력 수송 불가!)
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-emerald">FAQ 02</span> 선로 타일을 놓아 철도를 완공한 바로 그 차례의 색깔 일치 행동에 새 네트워크를 바로 쓸 수 있나요?</div>
+        <div class="faq-a">
+          <strong>예!</strong> 타일을 뒷면으로 뒤집는 것은 색깔 일치 행동을 모두 해결한 뒤이지만, <strong>철도 연결 및 네트워크 확장 효력은 배치 즉시 발휘</strong>됩니다. 따라서 방금 완공한 철도로 연결된 도시에서 색깔 일치 도시화·산업화·전력 공급을 즉시 수행할 수 있습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-emerald">FAQ 03</span> 석탄은 리자(Riesa) 석탄 발전소에서만 쓸 수 있나요? 타인 터빈 사용료 할인도 되나요?</div>
+        <div class="faq-a">
+          • <strong>석탄 사용처:</strong> 아닙니다! 석탄은 뉴클리엄 유무와 상관없이 석탄 수입 구역과 연결된 <strong>모든 발전소</strong>에서 사용할 수 있습니다. 반대로 <strong>우라늄</strong>은 반드시 <strong>뉴클리엄이 놓인 발전소</strong>에서만 처리 가능합니다.<br>
+          • <strong>타인 터빈 사용료(1탈러) 할인:</strong> 특수 명령 타일의 <code>-1 탈러</code> 할인을 석탄 수입에 쓰지 않았다면, 타인 터빈에 지불하는 첫 1탈러를 면제할 수 있습니다(이 경우 해당 플레이어는 <strong>은행에서 1탈러</strong>를 받음).
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-brass">FAQ 04</span> 우호적 배치 제한(Friendly Placement)은 빨간색 경계선 부지에도 적용되나요?</div>
+        <div class="faq-a">
+          <strong>적용되지 않습니다.</strong> 우호적 배치 제한은 일반(검은색) 부지 중에서 해당 건물 아이콘이 <strong>단독으로 표시된 빈 칸</strong>이 있을 때 복수 아이콘 칸을 먼저 막지 않도록 강제하는 규칙입니다. 빨간색 경계선 부지(+2탈러)는 이 제한에 영향을 주지도, 받지도 않습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-violet">FAQ 05</span> 프라하(Praha)는 계약 조건에서도 모든 색깔 도시로 인정되나요?</div>
+        <div class="faq-a">
+          <strong>아니오!</strong> 프라하는 <strong>선로 타일 색깔 일치 판정</strong>에서만 모든 색깔로 취급되며, 전력 활성화된 건물은 게임 종료 시 <strong>승점 2배</strong>(정부 건물 포함)를 제공합니다. 하지만 <strong>계약 완료 조건</strong>(C16, C22 등 서로 다른 색 도시 조건)에서는 <strong>어떠한 색깔 도시로도 간주하지 않습니다</strong>.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-violet">FAQ 06</span> 4등급 정부 건물의 최종 승점에 비활성 건물이나 다른 플레이어 건물도 포함되나요?</div>
+        <div class="faq-a">
+          <strong>예, 포함됩니다!</strong> 전력이 활성화된 정부 건물은 <strong>정부 건물 자신 + 타인 소유 건물 + 전력 비활성화 건물</strong>을 모두 포함해 표시된 종류의 건물마다 승점을 줍니다. 단, 해당 건물들이 반드시 <strong>자신의 동일한 네트워크</strong>(자신 소유의 선로가 포함된 완공 철도 경로)로 정부 건물과 연결되어 있어야 합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-brass">FAQ 07</span> 재충전할 때 수입 트랙은 높지만 개인판 상단에 타일이 2개만 놓여 있으면 어떻게 되나요?</div>
+        <div class="faq-a">
+          수입 마커의 왼쪽에 있는 값 중에서도 <strong>개인판 상단에 놓인 행동 타일 바로 아래에 위치한 가장 높은 값</strong>만 획득합니다. 즉, 타일을 적게 내려놓고 일찍 재충전하면 수입 트랙이 높아도 더 낮은 칸의 수입만 받게 됩니다. 또한 재충전 시 마일스톤을 낮은 칸에 놓았더라도 <strong>남은 업적 토큰은 전부 버립니다</strong>.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">FAQ 08</span> 특수 명령 타일(검은색)로 확장 행동(배 놓기·궁정 행동)도 할 수 있나요?</div>
+        <div class="faq-a">
+          • <strong>진보의 궁정 — 궁정 행동:</strong> <strong>가능합니다</strong> (단, 탈러 비용이 없으므로 -1탈러 할인 없음).<br>
+          • <strong>호주 — 배 놓기 행동:</strong> <strong>불가능합니다!</strong><br>
+          • <strong>자원 지원 행동 / 선로 배치:</strong> 둘 다 <strong>불가능합니다</strong>.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">FAQ 09</span> 개인판 계약이 꽉 찼는데 교체할 수 있나요? 보라색 계약도 계약 행동으로 가져오나요?</div>
+        <div class="faq-a">
+          • <strong>교체 불가:</strong> 개인판에 놓은 계약은 완료하기 전까지 제거·교체할 수 없으며, 빈 칸이 없으면 계약 행동을 수행할 수 없습니다.<br>
+          • <strong>보라색 계약:</strong> 계약 행동으로 가져올 수 없습니다. 개인판에 타일을 놓은 차례(또는 D7 보유 시 선로 차례)에 조건을 충족하면 보조판에서 즉시 완료(선착순, 보충 없음)합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-emerald">FAQ 10</span> 예비 보관소에 일꾼이 다 떨어지거나, 수입 트랙 끝칸을 넘기면 어떻게 처리하나요?</div>
+        <div class="faq-a">
+          • <strong>일꾼 부족 시:</strong> 예비 보관소에 일꾼이 없어 일꾼을 획득할 수 없다면 그 대신 <strong>1 탈러</strong>를 획득합니다.<br>
+          • <strong>수입 트랙 초과 시:</strong> 이미 마지막 칸에 도달한 수입 트랙을 전진해야 한다면 전진 1칸당 즉시 <strong>승점 1점</strong>을 획득합니다.<br>
+          • <strong>최종 승점 자원 변환:</strong> 게임 종료 시 남은 자원 승점(우라늄 2/일꾼 2/탈러 5당 1점)을 계산하기 직전에 <code>우라늄→일꾼→탈러</code> 변환이 가능합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-brass">FAQ 11</span> [호주 확장] 제거하는 기본 계약 4개와 석탄 광산 일꾼의 계약/마일스톤 판정</div>
+        <div class="faq-a">
+          • <strong>제거 필수:</strong> 호주 확장 적용 시 기본 계약 <strong>C06, C13, C24, C26</strong>을 제거합니다 (C06B, C26B로 대체).<br>
+          • <strong>석탄 광산 일꾼 판정:</strong> 네트워크 형성 및 색깔 도시 건물 관련 계약(<code>C01~C04, C18~C21</code>)에는 <strong>포함</strong>되지만, 우라늄 광산 전용 계약(<code>C17, C33, C39</code>)·우라늄 광산 마일스톤·선로 일꾼 계약(<code>C08, C25, C50</code>)에는 <strong>포함되지 않습니다</strong>.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-violet">FAQ 12</span> [진보의 궁정] 체인 타일(F실험)·특수 운항 타일(호주) 동시 사용 및 궁정 일꾼 최종 점수</div>
+        <div class="faq-a">
+          • <strong>연속 타일 제한:</strong> 한 차례에 F실험 체인 타일과 호주 특수 운항 타일을 합쳐 <strong>최대 1개만</strong> 사용할 수 있습니다(체인 2연속 불가). 반드시 연속 타일의 행동을 완전히 마친 뒤 그 위에 다음 타일을 놓으며, 계약 완료는 여전히 차례당 1회입니다.<br>
+          • <strong>궁정 정치가 최종 점수:</strong> 게임 종료 시 궁정 보조판에 남은 정치가(일꾼)는 개인 공급처 일꾼이 아니므로 <strong>남은 자원 승점 계산에 포함되지 않습니다</strong>.
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 6: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="color:#475569; margin-bottom:14px;">
+        브라우저 로컬 스토리지(<code>nucleum_user_notes</code>)에 자동 저장됩니다. 테이블별 하우스 룰, 실험별 오프닝 전략, 확장 조합 메모를 기록하고 JSON으로 백업/복원하세요.
+      </p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목을 입력하세요 (예: 호주+진보의 궁정 4인 세팅 체크)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 자세히 적어두세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">📤 JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">📥 JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'nucleum_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `nucleum_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

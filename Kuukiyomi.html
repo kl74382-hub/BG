@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>다함께 쿠키요미, 궁극의 이지선다 (Kuukiyomi) – 공식 웹 매뉴얼 &amp; 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f1f5f9;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #fef08a;
+      border-color: #0369a1;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #991b1b;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #7f1d1d;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #b91c1c;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-kuukiyomi {
+      background: #f0f9ff;
+      color: #0c4a6e;
+      border: 1px solid #7dd3fc;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #0369a1;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(3, 105, 161, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #0c4a6e;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #f0f9ff;
+      border-color: #0369a1;
+      color: #0c4a6e;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #64748b;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #b91c1c;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f8fafc;
+      color: #0f172a;
+      border-color: #0369a1;
+    }
+    .tab-btn.active {
+      background: #0f172a;
+      color: #fef08a;
+      border-color: #0f172a;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.26);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .tab-btn.active .tab-count {
+      background: #b91c1c;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 3px solid #0f172a;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      position: relative;
+    }
+    .hero-accent-line {
+      display: flex;
+      height: 5px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .hero-accent-red { flex: 1; background: #b91c1c; }
+    .hero-accent-blue { flex: 1; background: #0369a1; }
+    .game-hero-title {
+      font-size: 24.5px;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      letter-spacing: -0.4px;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+    }
+    .pill.red   { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+    .pill.blue  { background: #f0f9ff; color: #0c4a6e; border-color: #7dd3fc; }
+    .pill.amber { background: #fffbeb; color: #92400e; border-color: #fcd34d; }
+    .pill.slate { background: #f8fafc; color: #0f172a; border-color: #94a3b8; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1e293b;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #f0f9ff;
+      border-color: #0369a1;
+      color: #0c4a6e;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #0369a1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.red-accent {
+      color: #7f1d1d;
+      border-bottom-color: #b91c1c;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: linear-gradient(135deg, #991b1b 0%, #1e293b 50%, #0369a1 100%);
+      color: #ffffff;
+      padding: 13px 15px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 96px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 12.6px; color: #fef08a; }
+    .flow-node span { font-size: 11px; color: #f8fafc; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 15px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-red td   { background: #fef2f2 !important; }
+    .row-blue td  { background: #f0f9ff !important; }
+    .row-amber td { background: #fffbeb !important; }
+    .row-green td { background: #f0fdf4 !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 4px solid #0369a1;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #0c4a6e;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #b91c1c;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #b45309;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-red   { color: #b91c1c; font-weight: 800; }
+    .c-blue  { color: #0369a1; font-weight: 800; }
+    .c-amber { color: #92400e; font-weight: 800; }
+    .c-green { color: #166534; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-red   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-blue  { background: #e0f2fe; color: #0c4a6e; border: 1px solid #7dd3fc; }
+    .bt-amber { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-slate { background: #e2e8f0; color: #0f172a; border: 1px solid #94a3b8; }
+
+    /* 6단계 카드 리스트 */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0 18px 0;
+    }
+    .step-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .step-head {
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: #ffffff;
+    }
+    .step-head.red-h  { background: linear-gradient(135deg, #991b1b 0%, #b91c1c 100%); }
+    .step-head.blue-h { background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%); }
+    .step-head .step-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .step-head .step-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 1.5px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .step-body {
+      padding: 11px 14px;
+      font-size: 13px;
+      color: #1e293b;
+    }
+
+    /* 4대 테마 카드 그리드 */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .theme-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .theme-card-head {
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0f172a;
+      color: #ffffff;
+    }
+    .theme-card-head .theme-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .theme-card-head .theme-count {
+      font-size: 10.8px;
+      font-weight: 700;
+      color: #fef08a;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .theme-card-body {
+      padding: 10px 12px;
+      font-size: 12.6px;
+    }
+    .theme-q {
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 8px;
+      font-size: 12.8px;
+    }
+    .choice-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .choice-pill-red {
+      background: #b91c1c;
+      color: #ffffff;
+      padding: 7px 8px;
+      border-radius: 7px;
+      text-align: center;
+      font-size: 11.8px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .choice-pill-blue {
+      background: #0369a1;
+      color: #ffffff;
+      padding: 7px 8px;
+      border-radius: 7px;
+      text-align: center;
+      font-size: 11.8px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    /* 2단 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #78350f;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #0f172a;
+      color: #ffffff;
+      outline: 2px solid #b91c1c;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #0369a1;
+      box-shadow: 0 0 0 2px rgba(3, 105, 161, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #0f172a;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #1e293b; color: #fef08a; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #f0f9ff; border-color: #0369a1; color: #0c4a6e; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0369a1;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #0f172a; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #991b1b;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .theme-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .hero-accent-red, .hero-accent-blue, .flow-bar, .step-head, .theme-card-head,
+      .choice-pill-red, .choice-pill-blue, .rule-table th,
+      .info-box, .warn-box, .tip-box, .badge-type, .pill,
+      .row-red td, .row-blue td, .row-amber td, .row-green td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Kuukiyomi_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-kuukiyomi">🔴🔵 Kuukiyomi</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·테마·행복 포인트 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <div class="hero-accent-line" aria-hidden="true">
+        <div class="hero-accent-red"></div>
+        <div class="hero-accent-blue"></div>
+      </div>
+      <h1 class="game-hero-title">🔴🔵 다함께 쿠키요미, 궁극의 이지선다 (Kuukiyomi)</h1>
+      <p class="game-hero-subtitle">서로의 가치관을 분위기를 읽고 판단! 선이 고른 이지선다 선택지(빨강 vs 파랑)를 토론과 눈치로 맞히는 커뮤니케이션 파티 게임</p>
+      <div class="meta-pills">
+        <span class="pill red">👥 3~8인</span>
+        <span class="pill blue">⏱️ 10~20분 (1~3바퀴)</span>
+        <span class="pill amber">🎯 파티 · 밸런스 · 심리 추리</span>
+        <span class="pill slate">🛠️ MOGURA ENTERTAINMENT / G-MODE 검수</span>
+        <span class="pill slate">🇰🇷 엠티에스게임즈 한국어판 v1.0</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">빠른 목차 바로가기</div>
+      <div class="shortcut-chips-wrap">
+        <a class="chip-link" href="#sec-overview">📦 개요 &amp; 내용물</a>
+        <a class="chip-link" href="#sec-setup">⚙️ 게임 준비 (A·B·C)</a>
+        <a class="chip-link" href="#sec-flow">🔄 플레이 방법 6단계</a>
+        <a class="chip-link" href="#sec-scoring">🏆 득점 · 행복 포인트 &amp; 승리</a>
+        <a class="chip-link" href="#sec-themes">🃏 4대 테마 &amp; 카드 구조</a>
+        <a class="chip-link" href="#sec-checkpoints">💡 규칙서 핵심 팁 &amp; 변형</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content" style="display: block;">
+
+      <!-- 1. 게임 개요 및 내용물 -->
+      <h2 id="sec-overview" class="section-header">📦 1. 게임 개요 및 내용물 (Components)</h2>
+      <p><strong>《다함께 쿠키요미, 궁극의 이지선다》</strong>는 매 차례 <strong>선(출제자)</strong>이 주제 카드의 두 선택지(<strong>빨강</strong> vs <strong>파랑</strong>) 중 하나를 비밀리에 고르면, 나머지 플레이어들이 선의 가치관과 분위기를 읽고 토론해 같은 색을 맞히는 파티 보드게임입니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 170px;">구성물</th>
+            <th style="width: 110px;">수량</th>
+            <th>세부 구성 및 비고</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-blue">
+            <td><strong>주제 카드 (4종 테마)</strong></td>
+            <td><strong>총 108장</strong></td>
+            <td>
+              <code>생활</code> 27장 · <code>업무</code> 27장 · <code>연애</code> 27장 · <code>자유</code> 27장<br>
+              ※ <strong>테마별로 2장씩 공백 카드 제공</strong> (테마당 기본 주제 25장 + 공백 카드 2장 = 27장)
+            </td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>투표 카드</strong></td>
+            <td><strong>총 16장</strong></td>
+            <td><span class="c-red">빨강 카드 8장</span> + <span class="c-blue">파랑 카드 8장</span> (최대 8인까지 1인당 빨강·파랑 각 1장씩 배분)</td>
+          </tr>
+          <tr>
+            <td><strong>쿠키요미 토큰</strong></td>
+            <td><strong>64개</strong></td>
+            <td>정답 보상 및 「행복 포인트」용 공용 토큰 (도중 부족 시 주변 물건으로 대체 가능)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>크레딧 (정식 한국어판):</strong> 게임 디자인 <code>주식회사 MOGURA ENTERTAINMENT</code> · 아트 디렉션·디자인 <code>카와사키 루이</code> · 원작 검수 <code>주식회사 지-모드(G-MODE)</code> · 한국어판 총괄 <code>엠티에스게임즈</code> (Elitism 독점 출판 계약) · 번역 <code>전병학</code> · 편집 <code>재미스튜디오</code> · 검수 <code>긍무나</code>
+      </div>
+
+      <!-- 2. 게임 준비 -->
+      <h2 id="sec-setup" class="section-header red-accent">⚙️ 2. 게임 준비 (Setup — A · B · C)</h2>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 75px;">단계</th>
+            <th style="width: 165px;">준비 항목</th>
+            <th>공식 세팅 방법</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge-type bt-slate">준비 A</span></td>
+            <td><strong>주제 카드 4더미 구성</strong></td>
+            <td>주제 카드 <code>업무</code>, <code>연애</code>, <code>생활</code>, <code>자유</code> 4종류를 각각 더미로 만들어 중앙에 준비합니다.</td>
+          </tr>
+          <tr class="row-red">
+            <td><span class="badge-type bt-red">준비 B</span></td>
+            <td><strong>투표 카드 배분</strong></td>
+            <td>투표 카드(<span class="c-red">빨강</span>·<span class="c-blue">파랑</span>)를 모든 플레이어가 색깔별로 <strong>1장씩(총 2장)</strong> 나눠 가집니다.</td>
+          </tr>
+          <tr class="row-blue">
+            <td><span class="badge-type bt-blue">준비 C</span></td>
+            <td><strong>쿠키요미 토큰 배치</strong></td>
+            <td>쿠키요미 토큰(64개)을 테이블 가운데에 모아 놓습니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tip-box">
+        <strong>※ 공식 변형 세팅 OK!</strong> 주제 카드는 반드시 4개 테마로 나누지 않아도 됩니다. <strong>① 모든 카드를 하나로 섞어서</strong> 즐기거나, <strong>② 원하는 한 가지 테마로만</strong> 즐기는 것도 공식 규칙상 허용됩니다.
+      </div>
+
+      <!-- 3. 플레이 방법 6단계 -->
+      <h2 id="sec-flow" class="section-header">🔄 3. 플레이 방법 (6단계 진행 흐름)</h2>
+
+      <div class="flow-bar">
+        <div class="flow-node"><strong>① 선 결정</strong><span>첫 출제자 지정</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>② 주제·선택</strong><span>테마 1장(3회 리드로우)<br>선 뒷면 투표</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>③ 토론·추측</strong><span>선 제외 토론 후<br>뒷면 투표</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>④ 일제 공개</strong><span>「다함께 쿠키요미」<br>토큰 지급</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>⑤ 돌이켜 보기</strong><span>선택 이유 대화<br>다음 차례 힌트</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>⑥ 선 교대</strong><span>시계 방향 전달<br>1~3바퀴 후 종료</span></div>
+      </div>
+
+      <div class="step-list">
+        <div class="step-card">
+          <div class="step-head red-h">
+            <h3 class="step-title">STEP 1. 선을 정합니다</h3>
+            <span class="step-tag">게임 시작 시 1회</span>
+          </div>
+          <div class="step-body">
+            가위바위보 등 적당한 방법으로 첫 번째 <strong>선(출제자)</strong>을 정합니다.
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head blue-h">
+            <h3 class="step-title">STEP 2. 주제 선택 &amp; 선의 비밀 투표</h3>
+            <span class="step-tag">최대 3회 다시 뽑기 가능</span>
+          </div>
+          <div class="step-body">
+            <ul>
+              <li>선이 4가지 테마(<code>생활</code>·<code>업무</code>·<code>연애</code>·<code>자유</code>) 중 <strong>1가지를 골라</strong> 해당 더미에서 주제 카드를 <strong>1장 뽑아 공개</strong>합니다.</li>
+              <li><strong>※ 다시 뽑기(리드로우):</strong> 마음에 들지 않거나 상황에 맞지 않는 주제라면 <strong>세 번까지 다시 뽑을 수 있습니다.</strong></li>
+              <li>선은 주제 카드에 적힌 두 선택지(<span class="c-red">왼쪽 빨강</span> / <span class="c-blue">오른쪽 파랑</span>) 중 하나를 마음속으로 고른 뒤, 해당하는 투표 카드(<strong>빨강</strong> 혹은 <strong>파랑</strong>)를 <strong>뒷면으로</strong> 자기 앞에 내려놓습니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head red-h">
+            <h3 class="step-title">STEP 3. 토론 및 추측의 시간</h3>
+            <span class="step-tag">선 제외 전원 참여</span>
+          </div>
+          <div class="step-body">
+            <ul>
+              <li>선을 제외한 <strong>나머지 플레이어들이 자유롭게 토론</strong>하며 선이 어느 쪽을 골랐을지 추측합니다.</li>
+              <li>토론이 마무리되면 각자 선이 골랐을 것으로 추측한 투표 카드(<span class="c-red">빨강</span> 혹은 <span class="c-blue">파랑</span>)를 <strong>뒷면으로</strong> 자기 앞에 내려놓습니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head blue-h">
+            <h3 class="step-title">STEP 4. 일제 공개 &amp; 쿠키요미 토큰 지급</h3>
+            <span class="step-tag">구호: 「다함께 쿠키요미」</span>
+          </div>
+          <div class="step-body">
+            <ul>
+              <li><strong>「다함께 쿠키요미」</strong>라는 구호에 맞춰 선과 모든 플레이어가 <strong>일제히 투표 카드를 공개</strong>합니다.</li>
+              <li><strong>정답자 보상:</strong> 선과 <strong>같은 색의 카드</strong>를 낸 플레이어들에게 선이 중앙의 <strong>쿠키요미 토큰을 1개씩</strong> 나누어 줍니다.</li>
+              <li><strong>★ 행복 포인트 (만장일치 보너스):</strong> 만약 <strong>모든 플레이어가 선과 같은 색의 카드</strong>를 냈다면, 다함께 분위기를 잘 읽어냈다는 의미로 <strong>「행복 포인트」</strong>로서 <strong>선 플레이어도 쿠키요미 토큰을 1개</strong> 받습니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head red-h">
+            <h3 class="step-title">STEP 5. 돌이켜 보는 시간 (이야기하기)</h3>
+            <span class="step-tag">소통 · 다음 차례 힌트</span>
+          </div>
+          <div class="step-body">
+            선은 <strong>왜 빨강 또는 파랑 카드를 냈는지</strong>, 나머지 플레이어들은 <strong>자신이라면 어느 쪽을 냈을지</strong> 등을 자유롭게 이야기해 봅니다. 이야기를 나눔으로써 서로의 가치관에 대한 이해가 깊어지고, <strong>이후의 차례에서 중요한 힌트</strong>가 될 수 있습니다.
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head blue-h">
+            <h3 class="step-title">STEP 6. 차례 교대 및 게임 종료</h3>
+            <span class="step-tag">시계 방향 · 1~3바퀴</span>
+          </div>
+          <div class="step-body">
+            선을 <strong>시계 방향</strong>으로 옆 사람에게 넘기고 <strong>STEP 2~5</strong>의 과정을 반복합니다. <strong>1~3번 정도 차례가 돈 후</strong>(전원이 선을 1~3회씩 진행한 후) 게임을 종료하고 최종 승자를 가립니다.
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 득점 규칙 및 승리 조건 -->
+      <h2 id="sec-scoring" class="section-header red-accent">🏆 4. 득점 규칙 · 행복 포인트 &amp; 승리 조건</h2>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 170px;">상황</th>
+            <th style="width: 140px;">보상 대상</th>
+            <th>토큰 획득 및 처리</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-blue">
+            <td><strong>일부 플레이어 적중</strong></td>
+            <td>선과 같은 색을 낸 플레이어</td>
+            <td>해당 플레이어 각자 <strong>쿠키요미 토큰 +1개</strong> (선 플레이어는 <code>0개</code>)</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>전원 적중 (만장일치)</strong><br><span class="badge-type bt-amber">행복 포인트</span></td>
+            <td><strong>모든 플레이어 + 선 본인</strong></td>
+            <td>전원 각자 <strong>쿠키요미 토큰 +1개</strong> + <strong>선 플레이어도 「행복 포인트」로 +1개</strong></td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>전원 오답</strong></td>
+            <td>없음</td>
+            <td>아무도 토큰을 얻지 못하고 돌이켜 보는 시간(STEP 5)으로 진행</td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>최종 승리 조건</strong></td>
+            <td>토큰 최다 보유자</td>
+            <td>1~3바퀴 진행 후 <strong>쿠키요미 토큰 합계 개수가 가장 많은 플레이어</strong>가 <strong>「쿠키요미 왕(킹)·여왕(퀸)」</strong>으로 승리!</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="warn-box">
+        <strong>※ 토큰(64개)이 도중에 부족해졌다면?</strong><br>
+        모두가 분위기를 너무 잘 읽어서 게임 도중 중앙의 쿠키요미 토큰 64개가 모두 소진되었다면, 공식 규칙에 따라 <strong>주변에 있는 물건(동전, 칩, 종이 등)으로 대체</strong>하여 계속 기록합니다.
+      </div>
+
+      <!-- 5. 4대 주제 테마 & 카드 구조 -->
+      <h2 id="sec-themes" class="section-header">🃏 5. 4대 주제 테마 &amp; 카드 구조</h2>
+      <p>모든 주제 카드는 앞면 상단에 <strong>테마명</strong>과 <strong>질문</strong>이 적혀 있으며, 하단이 <span class="c-red">왼쪽 빨강 영역</span>과 <span class="c-blue">오른쪽 파랑 영역</span>으로 나뉘어 있습니다. 자신이 고른 선택지의 배경색과 일치하는 투표 카드(빨강/파랑)를 제출합니다.</p>
+
+      <div class="theme-grid">
+        <div class="theme-card">
+          <div class="theme-card-head">
+            <h3 class="theme-title">🏠 생활 (Life)</h3>
+            <span class="theme-count">27장 (공백 2장)</span>
+          </div>
+          <div class="theme-card-body">
+            <div class="theme-q">공식 예시: "집에 있으면 더 싫은 쪽은?"</div>
+            <div class="choice-split">
+              <div class="choice-pill-red">🔴 빨강<br>나방 10마리</div>
+              <div class="choice-pill-blue">🔵 파랑<br>모기 100마리</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="theme-card">
+          <div class="theme-card-head">
+            <h3 class="theme-title">💼 업무 (Work)</h3>
+            <span class="theme-count">27장 (공백 2장)</span>
+          </div>
+          <div class="theme-card-body">
+            <div class="theme-q">공식 예시: "고른다면 어느 쪽?"</div>
+            <div class="choice-split">
+              <div class="choice-pill-red">🔴 빨강<br>연봉을 주사위로 정하기</div>
+              <div class="choice-pill-blue">🔵 파랑<br>근무지를 다트로 정하기</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="theme-card">
+          <div class="theme-card-head">
+            <h3 class="theme-title">❤️ 연애 (Love)</h3>
+            <span class="theme-count">27장 (공백 2장)</span>
+          </div>
+          <div class="theme-card-body">
+            <div class="theme-q">공식 예시: "사귄다면 어느 쪽?"</div>
+            <div class="choice-split">
+              <div class="choice-pill-red">🔴 빨강<br>한결같은 백수</div>
+              <div class="choice-pill-blue">🔵 파랑<br>바람둥이 부자</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="theme-card">
+          <div class="theme-card-head">
+            <h3 class="theme-title">✨ 자유 (Free)</h3>
+            <span class="theme-count">27장 (공백 2장)</span>
+          </div>
+          <div class="theme-card-body">
+            <div class="theme-q">공식 예시: "얻는다면 어느 쪽?"</div>
+            <div class="choice-split">
+              <div class="choice-pill-red">🔴 빨강<br>미래로 가는 능력</div>
+              <div class="choice-pill-blue">🔵 파랑<br>과거로 돌아가는 능력</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. 공식 규칙서 핵심 체크포인트 & 변형 -->
+      <h2 id="sec-checkpoints" class="section-header red-accent">💡 6. 공식 규칙서 체크포인트 &amp; 원활한 진행 팁</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📌 놓치기 쉬운 공식 규칙 4가지</h4>
+          <ul>
+            <li><strong>다시 뽑기 최대 3회:</strong> 선이 뽑은 주제 카드가 애매할 경우 최대 3번까지 다시 뽑을 수 있습니다.</li>
+            <li><strong>선의 유일한 득점 경로:</strong> 선은 오직 <strong>나머지 전원 일치(행복 포인트)</strong>일 때만 토큰 1개를 얻습니다.</li>
+            <li><strong>투표 카드 회수:</strong> 매 라운드 공개 후 사용한 투표 카드(빨강·파랑)는 각자 손으로 되가져와 다음 차례에 재사용합니다.</li>
+            <li><strong>공백 카드 8장 제공:</strong> 4개 테마별 2장씩 포함된 공백 카드에 모임만의 커스텀 이지선다 주제를 직접 적어 즐길 수 있습니다.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🎲 모임별 추천 세팅 변형</h4>
+          <ul>
+            <li><strong>올 믹스 모드 (공식 허용):</strong> 4개 테마(108장)를 구분하지 않고 한 더미로 섞어 예측 불허의 질문을 즐깁니다.</li>
+            <li><strong>단일 테마 모드 (공식 허용):</strong> 직장 동료 모임은 <code>업무</code>, 친구·커플 모임은 <code>연애</code>나 <code>생활</code> 한 가지 테마만 선택해 집중 플레이합니다.</li>
+            <li><strong>바퀴 수 조절:</strong> 인원이 적을 때(3~4인)는 <strong>2~3바퀴</strong>, 인원이 많을 때(6~8인)는 <strong>1~2바퀴</strong>로 맞추면 10~20분 템포가 쾌적합니다.</li>
+            <li><strong>STEP 5 적극 활용:</strong> 돌이켜 보는 시간의 짧은 대화가 다음 차례 선의 성향을 읽는 핵심 단서가 됩니다.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div><!-- /#tab-manual -->
+
+    <!-- ==================== TAB 2: 하우스 룰 & 메모 (필수 표준) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display: none;">
+      <h2 class="section-header">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="font-size:12.8px; color:#475569; margin-bottom:14px;">
+        모임만의 커스텀 주제 아이디어, 동점 처리 하우스 룰, 인원별 바퀴 수 합의 등을 기록해 두세요. 모든 메모는 이 브라우저의 로컬 저장소(<code>kuukiyomi_user_notes</code>)에 안전하게 저장됩니다.
+      </p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 공백 카드 자작 질문 목록, 동점자 연장전 규칙)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="상세 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div><!-- /#tab-notes -->
+
+  </div><!-- /.card -->
+
+  <script>
+    (function() {
+      // 1. 탭 전환 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'kuukiyomi_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `kuukiyomi_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

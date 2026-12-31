@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>크툴루: 다크 프로비던스 (Cthulhu: Dark Providence) – 통합 웹 매뉴얼 &amp; 1인 모드·FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #eef2f3;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #5eead4;
+      border-color: #0f766e;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0c2d27;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #064e3b;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #115e59;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-dp {
+      background: #f0fdfa;
+      color: #0c2d27;
+      border: 1px solid #5eead4;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #0f766e;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #0c2d27;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #f0fdfa;
+      border-color: #0f766e;
+      color: #0c2d27;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f0fdfa;
+      color: #0c2d27;
+      border-color: #14b8a6;
+    }
+    .tab-btn.active {
+      background: #0c2d27;
+      color: #fef08a;
+      border-color: #0c2d27;
+      box-shadow: 0 2px 8px rgba(12, 45, 39, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #0f766e;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #0c2d27;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: #0c2d27;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.teal    { background: #f0fdfa; color: #0c2d27; border-color: #5eead4; }
+    .pill.magenta { background: #fdf2f8; color: #831843; border-color: #f9a8d4; }
+    .pill.indigo  { background: #eef2ff; color: #312e81; border-color: #a5b4fc; }
+    .pill.gold    { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #f0fdfa;
+      border-color: #0f766e;
+      color: #0c2d27;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0c2d27;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #0f766e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.magenta {
+      color: #831843;
+      border-bottom-color: #be185d;
+    }
+    h2.section-header.indigo {
+      color: #312e81;
+      border-bottom-color: #4338ca;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0c2d27;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시적 색상) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #0c2d27 0%, #134e4a 55%, #1e1b4b 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 110px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #f1f5f9; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #f0fdfa;
+      color: #0c2d27;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-green td   { background: #f0fdf4 !important; }
+    .row-amber td   { background: #fffbeb !important; }
+    .row-red td     { background: #fef2f2 !important; }
+    .row-magenta td { background: #fdf2f8 !important; }
+    .row-indigo td  { background: #eef2ff !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 4px solid #0f766e;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #0c2d27;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-green   { color: #065f46; font-weight: 800; }
+    .c-magenta { color: #9d174d; font-weight: 800; }
+    .c-amber   { color: #92400e; font-weight: 800; }
+    .c-red     { color: #b91c1c; font-weight: 800; }
+    .c-indigo  { color: #3730a3; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-green   { background: #dcfce7; color: #065f46; border: 1px solid #86efac; }
+    .bt-magenta { background: #fce7f3; color: #831843; border: 1px solid #f9a8d4; }
+    .bt-amber   { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-red     { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-indigo  { background: #e0e7ff; color: #312e81; border: 1px solid #a5b4fc; }
+    .bt-dark    { background: #e2e8f0; color: #0f172a; border: 1px solid #94a3b8; }
+
+    /* 2단/3단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 13.8px;
+      font-weight: 800;
+      color: #0c2d27;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 진영 카드 (어두운 헤더 고대비 명시적 색상) */
+    .faction-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .faction-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faction-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      color: #ffffff;
+    }
+    .faction-header.investigator { background: linear-gradient(135deg, #831843 0%, #be185d 100%); }
+    .faction-header.cultist      { background: linear-gradient(135deg, #064e3b 0%, #047857 100%); }
+    .faction-header.dissident    { background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%); }
+    .faction-header .faction-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .faction-header .faction-badge {
+      font-size: 10.2px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .faction-body {
+      padding: 10px 13px;
+      font-size: 12.4px;
+    }
+
+    /* 탭 상단 배너 (어두운 배경 고대비 명시적 색상) */
+    .exp-banner {
+      background: linear-gradient(135deg, #0c2d27 0%, #115e59 55%, #1e1b4b 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner.faq-banner {
+      background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #831843 100%);
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f1f5f9;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #f8fafc;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #0c2d27;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #0c2d27;
+      color: #ffffff;
+      outline: 2px solid #0f766e;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #0f766e;
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #0c2d27;
+      color: #ffffff;
+      border: 1px solid #064e3b;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #115e59; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #f0fdfa; border-color: #0f766e; color: #0c2d27; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0c2d27;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #0c2d27; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .grid-3, .faction-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .exp-banner, .faction-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .badge-type, .pill,
+      .row-green td, .row-amber td, .row-red td, .row-magenta td, .row-indigo td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="DarkProvidence_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-dp">🐙 Dark Providence</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·1인 모드·FAQ 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-solo">
+      <span>👤 1인 게임 (솔로)</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 FAQ &amp; 주의</span>
+      <span class="tab-count">8</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">
+        <span>🐙 크툴루: 다크 프로비던스 (Cthulhu: Dark Providence)</span>
+      </h1>
+      <p class="game-hero-subtitle">
+        대공황 시기의 미국 동부를 무대로 조사자·추종자·변절자가 비밀리에 맞붙는 덱빌딩 · 구역 영향력 · 히든롤 전략 게임 — 기본 2~5인 규칙 + 1인 솔로 모드 + BGG 공식 확인·FAQ 통합 참조표
+      </p>
+      <div class="meta-pills">
+        <span class="pill teal">👥 1~5인 (1인 솔로 포함)</span>
+        <span class="pill magenta">🕵️ 히든롤 · 최하위 진영 탈락</span>
+        <span class="pill indigo">🃏 덱빌딩 · 영향력 점유 · 암살</span>
+        <span class="pill gold">✍️ Martin Wallace · Travis R. Chance (솔로: Chris Hamm)</span>
+        <span class="pill">📘 한국어판 v1.0 (CMON / 히트 게임즈)</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (클릭 시 해당 탭 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-setup" class="chip-link">1. 세팅 &amp; 인원별 배분</a>
+        <a href="#sec-concepts" class="chip-link">2. 진영 · 게임판 · 트랙 · 요원</a>
+        <a href="#sec-turn" class="chip-link">3. 차례 흐름 &amp; 핵심 행동</a>
+        <a href="#sec-combat-sanity" class="chip-link">4. 암살 · 차원문 · 자물쇠 · 정신력</a>
+        <a href="#sec-scoring" class="chip-link">5. 종료 조건 · 최종 승점 · 탈락</a>
+        <a href="#sec-solo-setup" class="chip-link">👤 1인 세팅 &amp; 추종자 규칙</a>
+        <a href="#sec-solo-ai" class="chip-link">👁️ 고대의 존재 AI &amp; 자원 행동</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 FAQ &amp; 주의 8선</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 (기본 게임) ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+
+      <!-- 1. 게임 준비 -->
+      <h2 id="sec-setup" class="section-header">1. 구성물 및 게임 준비 (2~5인)</h2>
+
+      <p><strong>크툴루: 다크 프로비던스</strong>는 비밀 진영에 따라 최종 승점 계산이 달라지지만, 최종 승자는 언제나 <strong>단 한 명</strong>인 경쟁 게임입니다. 게임 종료 시 <strong>최하위 승점 플레이어가 속한 진영 전원</strong>이 탈락하고, 살아남은 플레이어 중 최고점자가 승리합니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:20%;">준비 단계</th>
+            <th>세팅 내용 (2~5인 기준)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1~4. 보드 &amp; 트랙 · 주머니</strong></td>
+            <td>중앙 <strong>게임판</strong> 배치 후 오른쪽에 <strong>트랙판</strong> 배치. <strong>조사 트랙 토큰</strong>과 <strong>의식 트랙 토큰</strong>을 각 시작 칸(맨 아래 <code>▲</code>)에 놓습니다. <strong>이성 토큰 6개</strong>와 <strong>광기 토큰 12개</strong>를 정신력 테스트 주머니에 넣습니다.</td>
+          </tr>
+          <tr>
+            <td><strong>5. 도시 자산 카드</strong></td>
+            <td>도시 자산 카드 덱(13장)을 트랙판의 <strong>도시 카드 슬롯(E)</strong> 오른쪽에 앞면으로 놓습니다.</td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>6~7. 상급 자산 카드</strong></td>
+            <td>상급 자산 카드 60장을 섞어 12개 도시의 덱 슬롯에 뒷면으로 배분합니다.<br>
+            • <strong>2~3인:</strong> 도시당 <code>3장</code> &nbsp;|&nbsp; <strong>4~5인:</strong> 도시당 <code>4장</code><br>
+            배분 후 각 도시의 맨 위 카드 1장을 앞면으로 공개합니다. 공개된 카드가 <strong>독립 요원</strong>이면 해당 요원 토큰을 카드 위에 올려놓습니다. 남은 상급 자산 카드는 트랙판 <strong>은닉처(F)</strong> 오른쪽에 뒷면으로 놓습니다.</td>
+          </tr>
+          <tr class="row-indigo">
+            <td><strong>8. 신화 카드 공급처</strong></td>
+            <td>신화 카드 24장을 섞어 트랙판 <strong>신화 카드 슬롯(D)</strong> 오른쪽에 뒷면으로 두고, 인원수에 맞게 공개해 공급처를 만듭니다.<br>
+            • <strong>2~3인:</strong> <code>3장</code> 공개 &nbsp;|&nbsp; <strong>4~5인:</strong> <code>4장</code> 공개</td>
+          </tr>
+          <tr>
+            <td><strong>9. 개인 구성물</strong></td>
+            <td>색깔 1개를 선택해 <strong>개인판 1, 지배 토큰 12, 프레임 6, 영향력 큐브 7개</strong>를 개인 공급처로 가져옵니다. <strong>영향력 큐브 1개</strong>는 트랙판 승점 <code>0칸</code>에 배치하고, 남은 색깔 큐브(11개)는 공용 공급처에 분류해 둡니다. 기본 요원 1명을 골라 <strong>일반 모드</strong>로 프레임에 끼우고, 해당 <strong>시작 자산 카드 10장</strong>을 섞어 <strong>5장</strong>을 패로 뽑습니다.</td>
+          </tr>
+          <tr class="row-magenta">
+            <td><strong>10. 비밀 진영 배분</strong></td>
+            <td>인원수에 따라 아래 진영 카드를 뒷면으로 섞어 1장씩 비밀 배분하고 남은 카드는 <strong>비공개</strong>로 상자에 되돌립니다.<br>
+            • <strong>2~3인:</strong> 추종자 1 + 조사자 1 + 변절자 2 (총 4장)<br>
+            • <strong>4~5인:</strong> 추종자 2 + 조사자 2 + 무작위 변절자 1 (총 5장)</td>
+          </tr>
+          <tr>
+            <td><strong>11. 공용 공급처</strong></td>
+            <td>크툴루 말(받침대 조립), 독립 요원 토큰(22), 자물쇠(12), 차원문(12), 미고(1), 심해인(8), 웨이틀리(3), 계엄령 토큰(1)을 종류별로 정리해 둡니다.</td>
+          </tr>
+          <tr>
+            <td><strong>12. 선 플레이어 &amp; 시작 도시</strong></td>
+            <td>가장 수상해 보이는 플레이어가 선 플레이어입니다. 다른 요원이 없는 원하는 도시 칸에 기본 요원을 1명씩 배치합니다(규칙서 표기: 선 플레이어부터 반시계 방향 / BGG 디자이너 확인: 선 플레이어가 마지막이 되도록 오른쪽부터 반시계 방향). <strong>초플 추천:</strong> 각자 도시 자산 카드를 무작위 1장 뽑아 시작 도시 결정(<code>르리에</code> 뽑으면 무시 후 다시 뽑기).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>구성물 유한 원칙 (p.6):</strong> 모든 구성물은 실물로 제공된 수량만큼만 사용할 수 있습니다. 특정 효과로 구성물을 받아야 할 때 수량이 부족하면 받을 수 있는 만큼만 받고 남은 효과는 무시합니다. (예: 자물쇠 12개 소진 시 자물쇠 놓기 불가, 영향력 큐브 공용 공급처 소진 시 구입 불가)
+      </div>
+
+      <!-- 2. 기본 개념 -->
+      <h2 id="sec-concepts" class="section-header">2. 진영 · 게임판 · 트랙판 · 카드 · 요원</h2>
+
+      <h3>① 3대 진영 및 변절자 구조</h3>
+      <div class="faction-grid">
+        <div class="faction-card">
+          <div class="faction-header investigator">
+            <h4 class="faction-title">🔍 조사자 (Investigator)</h4>
+            <span class="faction-badge">분홍 승점</span>
+          </div>
+          <div class="faction-body">
+            <ul>
+              <li><strong>목표:</strong> 비활성 <strong>차원문 닫기</strong>, 조사자 승점(분홍) 있는 <strong>독립 요원</strong> 점유, <strong>조사 트랙</strong> 전진.</li>
+              <li><strong>취약점:</strong> 기본 요원 암살 또는 3번째 광기 시 <strong>즉시 게임 종료</strong>.</li>
+              <li><strong>반대 세력:</strong> 추종자.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="faction-card">
+          <div class="faction-header cultist">
+            <h4 class="faction-title">🐙 추종자 (Cultist)</h4>
+            <span class="faction-badge">초록 승점</span>
+          </div>
+          <div class="faction-body">
+            <ul>
+              <li><strong>목표:</strong> 비활성 <strong>차원문 열기</strong>, 요원 <strong>암살</strong>, 추종자 승점(초록) 있는 <strong>신화 카드</strong> 점유, <strong>의식 트랙</strong> 전진, 레버넌트·심해인 활용.</li>
+              <li><strong>불멸성:</strong> 기본 요원 암살(취소)이나 3번째 광기 시 진영만 공개되고 <strong>게임 계속 진행</strong>.</li>
+              <li><strong>반대 세력:</strong> 조사자.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="faction-card">
+          <div class="faction-header dissident">
+            <h4 class="faction-title">🗡️ 변절자 (Dissident)</h4>
+            <span class="faction-badge">단독·비밀</span>
+          </div>
+          <div class="faction-body">
+            <ul>
+              <li><strong>2종류:</strong> <strong>변절한 조사자</strong>(조사 트랙) / <strong>변절한 추종자</strong>(의식 트랙).</li>
+              <li><strong>득점:</strong> <strong>닫은·연 차원문 모두</strong> + <strong>암살</strong> + 본래 진영 트랙. 단, 카드·요원의 조사자/추종자 전용 승점은 <strong>획득 불가</strong>!</li>
+              <li><strong>위험:</strong> 조기 정체 공개 시 <strong>승점 -3점</strong>! 반대 세력은 다른 진영의 변절자.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3>② 게임판 &amp; 트랙판 핵심 요소</h3>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🗺️ 중앙 게임판 (12개 도시)</h4>
+          <ul>
+            <li><strong>도시 칸:</strong> 영향력 큐브 배치, 자물쇠(점유 차단), 요원 배치·통과.</li>
+            <li><strong>도시 지배 슬롯 &amp; 지배 값:</strong> 도시 점유 시 즉시 획득하는 승점이자, 해당 도시에서 <strong>암살 시 필요한 힘(주먹) 기준치</strong>.</li>
+            <li><strong>차원문 &amp; 차원문 값:</strong> 차원문 닫기/열기 시 필요한 <strong>힘(주먹) 기준치</strong>이며, 종료 시 진영 조건 충족 시 획득하는 승점.</li>
+            <li><strong>상급 자산 카드 덱 슬롯:</strong> 덱의 <strong>마지막 카드 점유 즉시</strong> <code>의식 트랙 +2칸</code> 및 <code>신화 카드 1장 공급처 추가</code>!</li>
+            <li><strong>경로:</strong> 도시 연결선. 표시된 자금(지폐) 지불로 통과(경로 1개 연결 = 인접 도시).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>📊 트랙판 &amp; 구간별 승점 (p.5)</h4>
+          <ul>
+            <li><strong>승점 트랙 (-5 ~ 35):</strong> <code>5점 칸</code>(기본 요원 암살 가능 기준선), 종료선(<code>5인 22 / 4인 26 / 3인 30 / 2인 33 / 1인 35</code>).</li>
+            <li><strong>조사(분홍 ▲) · 의식(초록 ▲) 트랙 (총 16칸):</strong>
+              <br>• 시작~+2칸(3칸): <code>0점</code>
+              <br>• +3~+5칸(3칸): <code>2점</code> &nbsp;|&nbsp; +6~+8칸(3칸): <code>4점</code>
+              <br>• +9~+11칸(3칸): <code>6점</code> &nbsp;|&nbsp; +12~+14칸(3칸): <code>9점</code>
+              <br>• <strong>마지막 칸(+15칸, 1칸):</strong> <code>12점</code> + <strong>즉시 게임 종료!</strong></li>
+            <li><strong>공허(G):</strong> 점유에 사용한 내 영향력 큐브가 회수될 때까지 대기하는 공간.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>③ 카드 4종 &amp; 요원 · 말소 규칙</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:18%;">구분</th>
+            <th>특징 및 핵심 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>자산 카드 3종</strong></td>
+            <td>플레이어 덱을 구성합니다. <strong>시작 자산(10장)</strong>, <strong>상급 자산(도시 슬롯, 덱 강화)</strong>, <strong>도시 자산(도시 지배 보상, 13장)</strong>으로 나뉩니다.</td>
+          </tr>
+          <tr>
+            <td><strong>신화 카드 (24장)</strong></td>
+            <td>강력한 효과와 승점을 제공하지만 <strong>어떠한 경우에도 플레이어 덱에 섞이지 않고</strong> 개인판 옆에 배치합니다. 공급처에서 점유되어도 즉시 보충되지 않습니다(상급 자산 덱 소진 등으로 보충).</td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>요원 &amp; 통솔 한도</strong></td>
+            <td>기본 요원 1명으로 시작하며 독립 요원·미고를 영입해 <strong>동시 최대 6명</strong>까지 통솔할 수 있습니다(6명 도달 시 추가 요원 점유 불가). 도시 칸의 요원은 점유 시 <strong>영향력 +1</strong>, 암살·차원문 시 해당 도시 <strong>힘(주먹)</strong>을 제공합니다. 양면 토큰으로 <strong>레버넌트 카드 효과</strong>로만 레버넌트 면으로 뒤집습니다.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>고유 지속 요원 3인</strong></td>
+            <td>
+              • <strong>앨리스 오크스:</strong> 도시 점유 시 추가 영향력이 1이 아닌 <strong>2</strong> 제공.<br>
+              • <strong>릴리앙 라 프랑스:</strong> 차례마다 1회 이동 비용 없이 인접 도시로 무료 이동.<br>
+              • <strong>해리 후디니:</strong> <strong>어떠한 경우에도 암살당하지 않음</strong>.
+            </td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>말소 (Obliterate)</strong></td>
+            <td>게임에서 영구 제거(상자로 반납). 요원 말소 시 프레임은 소유자에게 반환하고 카드·토큰만 제거. <strong>단, 도시 자산 카드는 말소 불가</strong> → 제거 대신 트랙판 도시 카드 영역으로 되돌립니다!</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 3. 차례 흐름 및 핵심 행동 -->
+      <h2 id="sec-turn" class="section-header">3. 차례 흐름 &amp; 핵심 행동 총정리</h2>
+
+      <div class="flow-bar">
+        <div class="flow-node">
+          <strong>① 행동 2회 + 추가 행동</strong>
+          <span>점유는 반드시 첫 행동만!</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>② 사용 카드 정리</strong>
+          <span>행동 완료 후 버린 더미로</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>③ 패 5장 보충</strong>
+          <span>덱 소진 시 버린 더미 셔플</span>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>자산 카드 사용 원칙 (p.8):</strong> 패의 자산 카드 1장은 <strong>① 한 가지 종류의 자원 사용 / ② 행동 효과 적용 / ③ 추가 행동 효과 적용</strong> 중 <strong>단 한 가지 용도</strong>로만 사용할 수 있습니다. <strong>격발 효과</strong>(말소·버림·특정 조건 발동)는 차례당 2회 행동에 포함되지 않습니다. 카드 효과가 규칙과 상충하면 <strong>카드 효과가 우선</strong>입니다.
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:18%;">행동</th>
+            <th style="width:15%;">필요 카드/자원</th>
+            <th>세부 처리 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-magenta">
+            <td><strong>점유하기</strong><br><span class="badge-type bt-magenta">첫 번째 행동 전용</span></td>
+            <td>카드 불필요<br>(최다 영향력)</td>
+            <td>
+              차례의 <strong>첫 번째 행동</strong>으로만 가능. 대상에 <strong>내 영향력 큐브가 1개 이상</strong>이고, 모든 상대보다 <strong>단독 최다 영향력</strong>(동률 불가)이며 <strong>자물쇠가 없어야</strong> 합니다. (도시에 내 요원 1명당 영향력 +1, 앨리스 오크스는 +2)<br>
+              <strong>절차:</strong> ① 내 큐브 전부 <strong>공허</strong>로, 상대 큐브 전부 각자 <strong>개인 공급처</strong>로 반환 → ② 대상별 점유 적용 → ③ 점유 효과 적용 → ④ 정신력 테스트 아이콘(눈) 있으면 <strong>정신력 테스트</strong>.<br>
+              • <strong>상급 자산:</strong> 내 버린 더미로. 독립 요원이면 일반 모드로 프레임 결합 후 <strong>점유한 도시 칸</strong>에 배치. 해당 도시 덱 다음 카드 공개(마지막 카드였다면 <strong>의식 트랙 +2 &amp; 신화 공급처 +1장</strong>).<br>
+              • <strong>도시:</strong> (내 지배 중인 도시는 점유 불가) 지배 토큰 교체 → 신규 지배자 도시 지배 값만큼 <strong>즉시 승점 획득</strong>, 기존 지배자는 즉시 상실. 도시 자산 카드를 버린 더미로 가져옴(타인 지배 시 그 사람의 덱/패/버린 더미에서 빼앗음: 패면 1장 보충, 덱이면 셔플).<br>
+              • <strong>신화 카드:</strong> 개인판 옆에 배치(크툴루·미고·웨이틀리 구성물 포함). 공급처 자동 보충 없음.<br>
+              <em>※ 카드 효과로 점유할 때는 별도 지시 없으면 영향력·첫 행동 조건 불필요!</em>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>영향력 놓기</strong></td>
+            <td>영향력(큐브) 카드 1장+</td>
+            <td>개인 공급처에서 카드에 표시된 만큼 영향력 큐브를 가져와 <strong>원하는 카드 1장 또는 도시 칸 1곳</strong>에 배치(요원 유무 무관, 개수 상한 없음). 필요한 만큼만 카드 사용(개인 공급처 큐브 부족 시에만 표시 수량 미만 배치 가능).</td>
+          </tr>
+          <tr>
+            <td><strong>영향력 회수하기</strong></td>
+            <td>영향력(큐브) 카드 1장+</td>
+            <td>표시된 수량만큼 도시 칸·신화 카드·상급 자산·<strong>공허</strong> 중 원하는 조합으로 회수해 개인 공급처로 가져옴. <em>(공용 공급처 큐브는 회수 불가)</em></td>
+          </tr>
+          <tr>
+            <td><strong>영향력 구입하기</strong></td>
+            <td>자금(지폐) 카드 1장+</td>
+            <td>사용한 <strong>자금 2개당</strong> 공용 공급처에서 내 색깔 영향력 큐브 <strong>1개</strong>를 개인 공급처로 가져옴. 남은 자금은 소멸. 공용 공급처가 비면 불가(필요한 카드 수만 사용).</td>
+          </tr>
+          <tr>
+            <td><strong>이동하기</strong></td>
+            <td>자금(지폐) 카드 1장+</td>
+            <td>내 요원 및/또는 심해인 1명 이상을 최단 경로 비용 합계만큼 자금을 내고 이동. 자금만 충분하면 여러 요원을 여러 도시로 동시 이동 가능. 남은 자금은 소멸. <em>(릴리앙 라 프랑스: 차례당 1회 인접 무료 이동)</em></td>
+          </tr>
+          <tr>
+            <td><strong>의식/조사 개입</strong></td>
+            <td>트랙 아이콘 카드 1장+</td>
+            <td>행동 1회로 <strong>트랙 1개·한 방향</strong>(초록 ▲/▼ 의식 또는 분홍 ▲/▼ 조사)만 골라 표시 수만큼 토큰 이동. 마지막 칸 도달 시 행동 완료 직후 <strong>게임 종료</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>카드 행동 / 추가 행동</strong></td>
+            <td>자산 또는 신화 카드</td>
+            <td>카드 텍스트 효과 적용(암살, 차원문 닫기/열기, 자물쇠 등). <strong>추가 행동</strong>은 차례당 행동 2회에 포함되지 않으며 원하는 만큼 수행 가능.</td>
+          </tr>
+          <tr>
+            <td><strong>카드 버리기</strong></td>
+            <td>패의 자산 카드</td>
+            <td>패에서 원하는 만큼 카드를 버린 카드 더미에 버림(덱 회전용; 차례 종료 시 패 5장 보충).</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>진영 공개하기</strong></td>
+            <td>카드 불필요<br>(미공개 한정)</td>
+            <td>미공개 플레이어가 <strong>공개 즉시 얻을 차원문 승점 + 자기 진영 트랙 승점</strong>을 합산해 <strong>인원별 게임 종료 승점 조건을 충족할 때만</strong> 수행 가능. 공개한 플레이어는 최종 승점 단계에서 차원문·트랙 승점을 중복 수령하지 않으며, 미공개 보너스(+3)를 잃고(변절자는 <strong>-3점</strong>) 게임 종료.<br>
+            <span class="c-red">계산 착오 시:</span> 승점 원복 + 진영 카드 다시 뒷면 + <strong>사용한 행동 1회 상실</strong> 후 게임 재개!</td>
+          </tr>
+          <tr>
+            <td><strong>패스하기</strong></td>
+            <td>없음</td>
+            <td>행동이 남아 있어도 즉시 차례 종료.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 4. 암살 · 차원문 · 자물쇠 · 정신력 테스트 -->
+      <h2 id="sec-combat-sanity" class="section-header magenta">4. 암살 · 차원문 · 자물쇠 · 정신력 테스트 &amp; 광기</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>💀 암살하기 (Assassinate)</h4>
+          <ol>
+            <li>내 요원이 암살 대상 상대 요원과 <strong>같은 도시 칸</strong>에 있어야 함. (별도 지시 없으면 <strong>레버넌트·해리 후디니</strong> 암살 불가)</li>
+            <li>해당 요원의 <code>암살(해골)</code> 카드 또는 임의 요원 암살 카드 사용.</li>
+            <li><strong>힘(파란 주먹) 합계 ≥ 도시 지배 값</strong> 충족 필요.
+              <br>• 해당 도시에 있는 <strong>내 모든 요원의 힘</strong> 합산(직접 암살 안 하는 요원 포함) + 패의 힘 카드 추가.
+              <br>• <span class="c-red">암살 행동을 발동한 카드의 힘은 세지 않음!</span> 필요한 최소 카드만 사용, 남은 힘 소멸.</li>
+            <li>성공 시 상대 요원 토큰을 내 개인판 <strong>지하실</strong>에 배치.</li>
+            <li>피해자는 해당 요원 카드 <strong>말소</strong>(패에서 말소 시 1장 보충, 덱이면 셔플) 후 빈 프레임 회수. (심해인 암살 시 공용 공급처 반환)</li>
+          </ol>
+          <div class="warn-box" style="margin-bottom:0;">
+            <strong>기본 요원 암살 3대 조건 (p.12):</strong><br>
+            ① 대상 플레이어에게 <strong>다른 요원이 없을 것</strong><br>
+            ② 대상 플레이어 승점이 <strong>5점 이상</strong>일 것<br>
+            ③ 이미 공개된 <strong>추종자</strong>의 기본 요원이 아닐 것<br>
+            → 적중 시 피해자가 진영 공개: <strong>추종자</strong>면 암살 취소·진행 / <strong>조사자·변절자</strong>면 <strong>즉시 게임 종료!</strong>
+          </div>
+        </div>
+
+        <div class="mini-card">
+          <h4>🌀 차원문 닫기 / 열기 (Close / Open Gate)</h4>
+          <ol>
+            <li>차원문 토큰이 <strong>없는 도시</strong>에 내 요원 1명 이상 위치.</li>
+            <li>해당 요원의 <code>닫기(분홍 X)</code> / <code>열기(초록 원)</code> 카드 또는 임의 요원 카드 사용.</li>
+            <li><strong>힘(파란 주먹) 합계 ≥ 차원문 값</strong> 충족 필요.
+              <br>• 해당 도시의 <strong>내 모든 요원의 힘</strong> + 패의 힘 카드 추가.
+              <br>• <span class="c-red">차원문 행동을 발동한 카드의 힘은 세지 않음!</span> 남은 힘 소멸.</li>
+            <li>공용 공급처의 차원문 토큰을 해당 면(닫기/열기)으로 슬롯에 놓고, 그 위에 <strong>내 지배 토큰</strong> 배치.</li>
+            <li><strong>정신력 테스트 수행!</strong> <span class="c-red">광기 토큰</span>이 나왔고 행동을 수행한 요원이 <strong>독립 요원</strong>이면 그 독립 요원을 <strong>즉시 말소</strong>(카드·토큰 제거, 빈 프레임 회수; 패면 1장 보충, 덱이면 셔플). <em>기본 요원은 말소되지 않음!</em></li>
+          </ol>
+          <hr style="border:none; border-top:1px solid #e2e8f0; margin:10px 0;">
+          <h4>🔒 자물쇠 놓기 / 제거하기</h4>
+          <p style="margin-bottom:0;">자물쇠 카드 1장으로 상급 자산·신화 카드·도시 칸에 자물쇠 배치/제거(곳당 최대 1개, 총 12개 한도). 자물쇠가 있으면 <strong>어떠한 방법으로도 점유 불가</strong>(영향력 놓기·회수는 가능).</p>
+        </div>
+      </div>
+
+      <h3>👁️ 정신력 테스트 &amp; 광기에 사로잡히기 (p.14)</h3>
+      <div class="info-box">
+        <strong>발동 조건:</strong> ① 정신력 테스트 아이콘(눈)이 있는 카드 점유 시 / ② 차원문 열기 또는 닫기 수행 후.<br>
+        <strong>처리:</strong> 주머니(이성 6 + 광기 12)에서 토큰 1개를 뽑아 개인판 정신력 영역에 배치합니다.<br>
+        • <strong>이성 토큰 (붉은 원):</strong> 제정신. 몇 개를 뽑아도 광기에 걸리지 않음.<br>
+        • <strong>광기 토큰 (초록 촉수):</strong> <strong>3번째 광기 토큰</strong>을 뽑는 즉시 <strong>광기에 사로잡힘</strong>! 미공개 상태라면 즉시 진영 카드를 공개합니다.<br>
+        &nbsp;&nbsp;↳ <strong>추종자:</strong> 진영을 공개한 상태로 게임 계속 진행.<br>
+        &nbsp;&nbsp;↳ <strong>조사자 또는 변절자:</strong> <strong>즉시 게임 종료 조건 충족!</strong>
+      </div>
+
+      <!-- 5. 게임 종료 및 최종 승점 -->
+      <h2 id="sec-scoring" class="section-header">5. 게임 종료 조건 · 진영별 최종 승점 · 승자 결정</h2>
+
+      <h3>① 5대 게임 종료 조건 (해당 행동 완전 수행 후 종료 단계 진입)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:28%;">종료 조건</th>
+            <th>세부 기준</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-amber">
+            <td><strong>1. 승점 목표 도달</strong></td>
+            <td>한 플레이어가 인원별 승점 트랙 요구치 도달: <strong>2인 <code>33점</code></strong> · <strong>3인 <code>30점</code></strong> · <strong>4인 <code>26점</code></strong> · <strong>5인 <code>22점</code></strong></td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>2. 조사자/변절자 광기</strong></td>
+            <td>플레이어가 <strong>3번째 광기 토큰</strong>을 뽑아 공개한 진영 카드가 <strong>조사자</strong> 또는 <strong>변절자</strong>일 때</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>3. 기본 요원 암살</strong></td>
+            <td>플레이어의 <strong>기본 요원</strong>이 암살당해 공개된 진영이 <strong>조사자</strong> 또는 <strong>변절자</strong>일 때 (추종자는 취소·계속)</td>
+          </tr>
+          <tr class="row-indigo">
+            <td><strong>4. 트랙 마지막 칸 도달</strong></td>
+            <td><strong>조사 트랙</strong> 또는 <strong>의식 트랙</strong> 토큰이 맨 위 마지막 칸(<code>12점</code> 칸)에 도달했을 때</td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>5. 심해인 8명 전원 출현</strong></td>
+            <td><strong>심해인</strong> 상급 자산 카드 행동을 사용하고 심해인 <strong>8명</strong>이 현재 전부 게임판에 사용 중인 상태일 때</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>② 일반 승점 + 진영별 최종 승점 비교표 (p.15)</h3>
+      <p style="font-size:12.5px; color:#475569;">※ 게임 도중 얻는 승점은 별도 카드 지시(사라진 도시, 네크로노미콘 등)가 없는 한 <strong>도시 지배 승점</strong>뿐입니다. <strong>진영 공개하기</strong> 행동으로 이미 트랙·차원문 승점을 받은 플레이어는 최종 단계에서 중복 수령하지 않습니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:20%;">구분</th>
+            <th style="width:20%;">공통 (일반 승점)</th>
+            <th style="width:20%;">🔍 조사자</th>
+            <th style="width:20%;">🐙 추종자</th>
+            <th style="width:20%;">🗡️ 변절자</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>진영 은닉 보너스 / 페널티</strong></td>
+            <td>종료까지 미공개 시 <strong>+3점</strong> 후 공개</td>
+            <td>(공통 적용)</td>
+            <td>(공통 적용)</td>
+            <td class="c-red">종료 전 공개되었으면 <strong>-3점</strong> (미공개 시 +3점)</td>
+          </tr>
+          <tr>
+            <td><strong>트랙 승점</strong></td>
+            <td>—</td>
+            <td><strong>조사 트랙</strong> 구간 점수 (0/2/4/6/9/12)</td>
+            <td><strong>의식 트랙</strong> 구간 점수 (0/2/4/6/9/12)</td>
+            <td>변절한 조사자 → <strong>조사 트랙</strong><br>변절한 추종자 → <strong>의식 트랙</strong></td>
+          </tr>
+          <tr>
+            <td><strong>차원문 승점</strong></td>
+            <td>—</td>
+            <td>본인이 <strong>닫은</strong> 차원문 값</td>
+            <td>본인이 <strong>연</strong> 차원문 값</td>
+            <td>본인이 <strong>닫은·연 차원문 모두</strong></td>
+          </tr>
+          <tr>
+            <td><strong>암살 (지하실)</strong></td>
+            <td>—</td>
+            <td>0점</td>
+            <td>지하실 요원당 <strong>+1점</strong></td>
+            <td>지하실 요원당 <strong>+1점</strong></td>
+          </tr>
+          <tr>
+            <td><strong>카드·요원 승점 아이콘</strong></td>
+            <td>일반 승점(검정) 아이콘<br><em>(덴버 주립 병원, 허버트 웨스트, 카나 미시마, 랜돌프 카터, 은열쇠 등)</em></td>
+            <td>점유한 독립 요원의 <strong>조사자 승점(분홍)</strong></td>
+            <td>점유한 신화 카드의 <strong>추종자 승점(초록)</strong></td>
+            <td class="c-red"><strong>조사자·추종자 전용 승점 획득 불가!</strong></td>
+          </tr>
+          <tr>
+            <td><strong>특수·종료 효과</strong></td>
+            <td>보유 신화 카드의 게임 종료 효과 확인</td>
+            <td>—</td>
+            <td>통솔 중인 <strong>레버넌트당 +1점</strong><br>심해인 카드 점유 &amp; 8명 전부 사용 중 시 <strong>+8점</strong></td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>③ 승자 결정: 최하위 진영 전원 탈락 &amp; 동점 처리 (p.17)</h3>
+      <div class="warn-box">
+        <strong>1단계 — 최하위 진영 탈락:</strong> 모든 승점 합산 후 <strong>승점이 가장 낮은 플레이어가 속한 진영의 모든 플레이어가 탈락</strong>합니다.<br>
+        • 최하위가 단독 변절자면 그 변절자만 탈락.<br>
+        • 최하위가 변절자 2명 동률이면 <strong>변절한 추종자</strong>가 탈락.<br>
+        • 최하위가 서로 다른 진영 간 동률이면 <strong>변절자 &lt; 추종자 &lt; 조사자</strong> 순으로 패배하여 하위 진영이 탈락합니다.<br><br>
+        <strong>2단계 — 생존자 중 최고점 승리:</strong> 탈락하지 않고 남은 플레이어 중 <strong>최고 승점자</strong>가 단독 승리합니다.<br>
+        • <strong>최고점 동률 시:</strong> ① <strong>신화 카드</strong>가 가장 많은 플레이어 → ② 진영 우선순위(<strong>조사자 &gt; 추종자 &gt; 변절자</strong>) → ③ 그래도 동률이면 공동 승리.
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: 1인 게임 (솔로 모드) ==================== -->
+    <div id="tab-solo" class="tab-content" style="display:none;">
+      <div class="exp-banner">
+        <h2 class="exp-title">👤 1인 게임 (Solo Mode vs 고대의 존재)</h2>
+        <p class="exp-sub">조사자 1명이 2명의 추종자를 조종하는 고대의 존재(Elder One)와 번갈아 차례를 진행하는 공식 솔로 모드 (규칙서 p.18~22)</p>
+      </div>
+
+      <h2 id="sec-solo-setup" class="section-header">1. 1인 게임 준비 &amp; 핵심 변경 규칙</h2>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:22%;">항목</th>
+            <th>1인 게임 세팅 및 변경 사항 (다인 규칙 기준 변경점)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>플레이어 진영</strong></td>
+            <td>항상 <strong>조사자 진영 카드</strong>를 가져가 개인판 옆에 뒷면으로 놓습니다. <strong>플레이어가 선공</strong>입니다.</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>신화 카드 3장 제거</strong></td>
+            <td>신화 카드 덱에서 <strong>위장술, 미고, 대혼란</strong> 3장을 제거합니다. 남은 카드를 섞어 공급처에 <strong>2장</strong>만 공개합니다. <em>(점유 시 공급처 카드를 왼쪽 덱 방향으로 밀고, 공급처가 완전히 비면 즉시 1장 공개)</em></td>
+          </tr>
+          <tr>
+            <td><strong>상급 자산 카드</strong></td>
+            <td>12개 도시에 각 <strong>2장씩</strong> 뒷면 배치 후 맨 위 1장 공개.</td>
+          </tr>
+          <tr class="row-indigo">
+            <td><strong>고대의 존재 &amp; 추종자</strong></td>
+            <td>
+              • <strong>고대의 존재 카드 1장</strong>을 무작위 공개해 개인판 왼쪽 배치(고유 목표 달성 시 <strong>고대의 존재 즉시 승리!</strong>).<br>
+              • <strong>추종자 행동 카드 8장</strong>을 섞어 옆에 배치.<br>
+              • <strong>추종자 카드 2장</strong>을 <strong>미공개 면</strong>으로 번호순 배치, 남은 색깔 2개를 배정해 각 색깔 프레임·큐브·지배 토큰을 추종자 공급처로 구성.<br>
+              • 초기 위치: <strong>추종자 1 → 아컴</strong> / <strong>추종자 2 → 뉴욕</strong>.<br>
+              • 고대의 존재 승점 마커(남은 색 큐브 1개)를 승점 트랙 <strong><code>6점 칸</code></strong>에 배치(미공개 추종자 2장 × 3점).
+            </td>
+          </tr>
+          <tr>
+            <td><strong>플레이어 상호작용 규칙</strong></td>
+            <td>다른 플레이어의 패·덱·버린 더미와 직접 상호작용하는 효과 부분만 무시하고, 나머지 효과는 가능한 선에서 전부 적용합니다.</td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>고대의 존재 특수 규칙</strong></td>
+            <td>
+              • 덱·패·버린 더미 없음. 점유한 상급 자산 카드는 자원 행동 수행 후 <strong>말소</strong>(도시 자산 카드는 트랙판 반환).<br>
+              • <strong>트랙 아이콘 치환 (p.18):</strong> 고대의 존재는 <strong>의식 내리기(초록 ▼) → 의식 올리기(초록 ▲)</strong>로, <strong>조사 올리기(분홍 ▲) → 조사 내리기(분홍 ▼)</strong>로 간주!<br>
+              • 고대의 존재 승점은 <strong>즉시 계산</strong>합니다. 추종자 1명이 암살당해 공개 면이 되면 고대의 존재는 <strong>즉시 승점 -3점</strong>.
+            </td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>추종자 요원 특수 규칙</strong></td>
+            <td>
+              • 추종자 2명은 고대의 존재의 <strong>기본 요원</strong>으로 간주(추종자 카드 = 진영 카드).<br>
+              • 카드·도시 칸에서 추종자 요원 자체의 추가 영향력은 계산하지 않습니다.<br>
+              • <span class="c-red">점유 차단:</span> <strong>미공개 상태의 추종자가 있는 도시 칸</strong>에서는 플레이어가 도시나 상급 자산 카드를 점유할 수 없습니다!<br>
+              • 보유 영향력이 부족해 전부 놓지 못하면 있는 만큼만 놓고, <strong>보유 영향력이 0개</strong>이면 새로 놓는 대신 <strong>공허의 자기 영향력을 전부 추종자 공급처로 회수</strong>하고 해당 행동은 <strong>실패</strong> 처리(다음 도시 이동).
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="sec-solo-ai" class="section-header indigo">2. 고대의 존재 차례 · 추종자 특별 경로 · 자원 행동</h2>
+
+      <div class="info-box">
+        <strong>🗺️ 추종자 특별 경로 (S자 순환, p.19):</strong><br>
+        추종자는 <strong>아컴(우상단)</strong>에서 시작해 1행(오른쪽→왼쪽) → 2행(왼쪽→오른쪽) → 3행(오른쪽→왼쪽) 순으로 <strong>뉴올리언스(좌하단)</strong>까지 이동합니다. <strong>뉴올리언스에는 아컴으로 직결되는 추종자 전용 포털</strong>이 있어 인접 도시로 취급합니다. "첫 번째" 도시 탐색은 현재 추종자 위치에서 이 경로를 따라 순차 탐색합니다.<br>
+        <em>※ 크툴루 말이나 계엄령 토큰으로 진입 불가 시 경로상 진입 가능한 그 다음 도시로 이동(아컴/뉴올리언스 봉쇄 시 가장 가까운 진입 가능 도시에 포털이 있는 것으로 간주).</em>
+      </div>
+
+      <h3>① 고대의 존재 차례 및 추종자 8대 행동 (실패 시 무조건 1칸 이동!)</h3>
+      <p>고대의 존재 차례마다 <strong>추종자 행동 덱 맨 위 1장</strong>을 공개해 지시된 행동을 전부 해결합니다. 수행 불가능한 행동은 <strong>실패</strong>하며, 실패 시 그 추종자는 특별 경로를 따라 <strong>다음 도시로 이동</strong>합니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:22%;">추종자 행동</th>
+            <th>실행 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>도시에 영향력 놓기</strong></td>
+            <td>추종자 1·2 모두 아직 지배하지 않은 현재 도시에 <code>행동 카드 + 추종자 카드</code> 영향력 합만큼 배치. (이미 추종자 지배 시 실패)</td>
+          </tr>
+          <tr>
+            <td><strong>상급 자산 영향력</strong></td>
+            <td>현재 도시의 상급 자산 카드에 <code>행동 카드 + 추종자 카드</code> 영향력 합만큼 배치. (상급 자산 없으면 실패)</td>
+          </tr>
+          <tr>
+            <td><strong>신화 카드 영향력</strong></td>
+            <td>공급처(좌→우)에서 ① <strong>어느 추종자의 영향력도 없는 첫 카드</strong> → ② <strong>행동 추종자의 영향력이 없는 첫 카드</strong> → ③ <strong>첫 번째 카드</strong> 순으로 합산 영향력 배치.</td>
+          </tr>
+          <tr>
+            <td><strong>도시 점유하기</strong></td>
+            <td>플레이어보다 영향력이 많고 자물쇠 없는 첫 도시 점유(없으면 자물쇠 있는 첫 도시의 자물쇠 제거, 그것도 없으면 실패).<br>
+            ① 자기 큐브 공허 / 타 큐브 각 공급처 → ② 플레이어 지배 제거(플레이어 승점 감소) → ③ 추종자 지배 토큰 + 가능하면 <strong>자물쇠 배치</strong> → ④ 고대의 존재 <strong>도시 지배 값 즉시 득점</strong> → ⑤ 도시 자산 카드 <strong>자원 행동 수행</strong> 후 트랙판 반환(플레이어 패/덱 약탈 규칙 동일).</td>
+          </tr>
+          <tr>
+            <td><strong>상급 자산 점유하기</strong></td>
+            <td>플레이어보다 영향력이 많고 자물쇠 없는 첫 상급 자산 점유(없으면 자물쇠 제거, 없으면 실패).<br>
+            ① 큐브 정산 → ② 다음 카드 공개(소진 시 <strong>의식 +2 &amp; 신화 +1</strong>) → ③ <strong>자원 행동 수행</strong> 후 별도 지시 없으면 말소 → ④ 눈 아이콘 있으면 솔로 정신력 테스트.</td>
+          </tr>
+          <tr>
+            <td><strong>신화 카드 점유하기</strong></td>
+            <td>플레이어보다 영향력이 많고 자물쇠 없는 첫 신화 카드 점유(없으면 자물쇠 제거, 없으면 실패).<br>
+            ① 큐브 정산 → ② 고대의 존재 옆 배치 &amp; <strong>자원 행동 수행</strong> → ③ 고대의 존재 <strong>+1점</strong> (고대의 존재와 일치하는 신화 카드면 <strong>+3점 추가</strong>; 카드 자체 승점도 포함) → ④ 공급처 왼쪽 밀기 → ⑤ 눈 아이콘 있으면 솔로 정신력 테스트.</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>암살하기</strong></td>
+            <td>플레이어 승점 <strong>5점 이상</strong>일 때만 가능. 현재 도시의 플레이어 요원 대상(독립 요원 2+면 플레이어가 선택; 기본 요원은 다른 요원이 없을 때만 가능). <code>행동 카드 + 추종자 카드 + 해당 도시 모든 추종자 힘</code> ≥ 도시 지배 값이면 성공 → 요원 토큰 고대의 존재 옆 배치 &amp; <strong>+1점</strong>(기본 요원이면 진영 공개 후 고대의 존재 차례 끝에 게임 종료, 독립 요원이면 카드 말소).</td>
+          </tr>
+          <tr>
+            <td><strong>차원문 열기</strong></td>
+            <td>비활성 차원문 도시에서 <code>행동 카드 + 추종자 카드 + 해당 도시 모든 추종자 힘</code> ≥ 차원문 값이면 성공 → 열림 차원문 + 지배 토큰 배치 → 고대의 존재 <strong>차원문 값 즉시 득점</strong> → 솔로 정신력 테스트.</td>
+          </tr>
+          <tr class="row-indigo">
+            <td><strong>추종자 효과</strong></td>
+            <td>고대의 존재 카드에 적힌 추종자 특별 효과 적용(불가 시 실패→이동). 덱의 추종자 효과 카드 <strong>2장</strong>이 모두 적용되면 버린 행동 더미를 덱에 섞어 리셔플합니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>② 점유 카드의 자원 행동 수행 순서 (p.22 — 반드시 1→5 순서!)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:10%;">순서</th>
+            <th style="width:24%;">아이콘</th>
+            <th>수행 내용</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1</strong></td>
+            <td><strong>영향력 (큐브)</strong></td>
+            <td><code>추종자 카드 + 점유 카드</code> 영향력 합만큼 현재 도시의 상급 자산 카드에 배치. (상급 자산 없으면 실패)</td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td><strong>자금 (지폐)</strong></td>
+            <td><code>추종자 카드 + 점유 카드</code> 총 자금 수만큼 추종자 특별 경로를 따라 도시 이동.</td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td><strong>힘 (파란 주먹)</strong></td>
+            <td>점유 카드의 힘까지 합산해 현재 도시의 차원문 열기 시도. (불가하거나 힘 부족 시 실패)</td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td><strong>의식 ▲ / 의식 ▼</strong></td>
+            <td>점유 카드의 초록 화살표(▲/▼ 모두) 개수만큼 <strong>의식 트랙 상승</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>5</strong></td>
+            <td><strong>조사 ▲ / 조사 ▼</strong></td>
+            <td>점유 카드의 분홍 화살표(▲/▼ 모두) 개수만큼 <strong>조사 트랙 하락</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>👁️ 1인 게임 정신력 테스트 (추종자)</h4>
+          <ul>
+            <li><strong>이성 토큰:</strong> 아무 일도 없이 해당 토큰을 <strong>말소</strong>(주머니에 남는 광기 비율 증가!).</li>
+            <li><strong>광기 토큰:</strong> 고대의 존재 카드 옆에 배치(광기에 걸리지 않음). <strong>5개 이상</strong> 모이면 플레이어가 진영을 공개하고 <strong>고대의 존재 차례 끝에 게임 종료!</strong></li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🏆 1인 게임 종료 &amp; 승자 결정</h4>
+          <ul>
+            <li><strong>즉시 패배:</strong> 고대의 존재 카드의 <strong>목표 달성</strong> 시 즉시 패배.</li>
+            <li><strong>종료 조건 6종:</strong> ① 어느 한쪽 <strong>35점 이상</strong> ② 플레이어 광기(3개) ③ 고대의 존재 광기 <strong>5개</strong> ④ 플레이어 기본 요원 암살 ⑤ 의식/조사 트랙 마지막 칸 ⑥ 심해인 8명 전원 사용 중.</li>
+            <li><strong>판정:</strong> 플레이어 조사자 최종 승점 계산 후 비교. 높은 쪽 승리, <strong>동점 시 플레이어 승리!</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: 공식 FAQ & 주의 ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+      <div class="exp-banner faq-banner">
+        <h2 class="exp-title">⚠️ 공식 FAQ · BGG 디자이너 확인 &amp; 주의 규칙</h2>
+        <p class="exp-sub">BoardGameGeek(BGG #404509) 디자이너 확인 사항, 한국어판 규칙서 v1.0 오기 주의, 그리고 실전에서 가장 자주 혼동되는 핵심 규칙 8선을 정리했습니다.</p>
+      </div>
+
+      <h2 id="sec-faq" class="section-header magenta">공식 확인 및 핵심 규칙 Q&amp;A (8선)</h2>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-indigo">BGG 공식 확인</span>
+          <span>Q1. 게임 준비 12단계에서 기본 요원 배치 순서는 선 플레이어가 먼저인가요, 마지막인가요?</span>
+        </div>
+        <div class="faq-a">
+          한국어판 규칙서(p.7) 및 영문 규칙서에는 "선 플레이어부터 반시계 방향"으로 적혀 있으나, BGG 공식 규칙 포럼의 디자이너 확인(Clarification)에 따르면 <strong>선 플레이어가 가장 마지막에 배치</strong>하도록 <strong>선 플레이어의 오른쪽 플레이어부터 반시계 방향</strong>으로 배치하는 것이 본래 의도입니다. 첫 플레이에서는 각자 도시 자산 카드(르리에 제외)를 1장씩 무작위로 뽑아 시작 도시를 정하는 방식을 권장합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-indigo">BGG 공식 확인</span>
+          <span>Q2. 닫거나 연 차원문 승점은 같은 진영 플레이어 전원이 받나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>아니요, 해당 차원문을 직접 닫거나 연 플레이어 본인만</strong> 획득합니다. 차원문을 닫거나 열 때 차원문 토큰 위에 <strong>자신의 지배 토큰</strong>을 올려두는 이유가 바로 소유자를 구분하기 위함입니다(규칙서 p.13·p.15·p.16 예시 및 BGG 공식 확인).
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-red">한국어판 오기 주의</span>
+          <span>Q3. 1인 게임 규칙서 p.20 쪽수 참조와 p.21 추종자 암살 실패 조건의 정확한 의미는?</span>
+        </div>
+        <div class="faq-a">
+          한국어판 규칙서 v1.0의 1인 게임 파트에 두 군데 주의할 표기가 있습니다.<br>
+          1) <strong>p.20 신화 카드 점유하기 5번:</strong> <code>(12쪽 참고)</code>는 <strong>22쪽(1인 게임 정신력 테스트)</strong>의 오기입니다.<br>
+          2) <strong>p.21 추종자 암살하기:</strong> 실패 사유 괄호의 "해당 요원이 플레이어의 기본 요원이고 게임판에 플레이어의 독립 요원이 없음"은 기본 암살 규칙(p.12: <em>"기본 요원을 암살하려면 다른 요원이 없고 승점이 5점 이상이어야 합니다"</em>)에 비추어 볼 때, <strong>게임판에 플레이어의 독립 요원이 아직 남아 있어 기본 요원을 암살할 수 없는 경우</strong>에 실패한다는 의미로 적용해야 합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-green">규칙서 p.9</span>
+          <span>Q4. 점유하기를 두 번째 행동으로 할 수 있나요? 카드 효과로 점유할 때도 제약이 같나요?</span>
+        </div>
+        <div class="faq-a">
+          일반 <strong>점유하기</strong>는 반드시 차례의 <strong>첫 번째 행동</strong>으로만 가능하며, 대상에 내 큐브가 1개 이상 있고 다른 모든 플레이어보다 <strong>단독 최다 영향력</strong>(동률 불가)이어야 합니다. 반면 <strong>카드 효과</strong>로 카드나 도시를 점유하는 경우에는 별도 지시가 없는 한 <strong>영향력이 필요 없고 첫 번째 행동일 필요도 없으며</strong>, 점유 효과와 정신력 테스트는 정상 적용됩니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-green">규칙서 p.8·12·13</span>
+          <span>Q5. 암살이나 차원문 닫기/열기를 발동한 카드에 인쇄된 힘(주먹)도 합산하나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>합산하지 않습니다!</strong> 자산 카드는 한 가지 용도로만 쓸 수 있으므로, 암살 또는 차원문 닫기/열기 행동을 <strong>발동하기 위해 사용한 카드에 인쇄된 힘(주먹)은 세지 않습니다</strong>. 해당 도시에 있는 내 모든 요원(직접 실행하지 않는 요원 포함)의 힘과, 힘 자원을 보태기 위해 추가로 낸 카드의 힘만 합산합니다. 또한 모든 자원 지불은 필요한 최소 카드 수만 써야 하며 남은 자원은 사라집니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-amber">규칙서 p.14</span>
+          <span>Q6. 진영 공개하기 행동을 선언했는데 승점이 모자라 게임 종료 조건이 안 채워지면 어떻게 되나요?</span>
+        </div>
+        <div class="faq-a">
+          승점 계산 착오로 인원별 게임 종료 기준치에 도달하지 못했다면, 진영 공개하기로 얻었던 승점을 <strong>전부 되돌리고 진영 카드를 다시 뒷면</strong>으로 덮습니다. 단, <strong>진영 공개하기에 소모한 행동 1회는 그대로 상실</strong>되며 게임을 정상 재개합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-magenta">규칙서 p.12·14·15</span>
+          <span>Q7. 추종자가 광기에 걸리거나 기본 요원이 암살당하면 어떻게 되나요? 변절자는요?</span>
+        </div>
+        <div class="faq-a">
+          • <strong>추종자:</strong> 3번째 광기 토큰을 뽑거나 기본 요원이 암살당하면 진영 카드만 공개하고 <strong>게임이 끝나지 않습니다</strong>(기본 요원 암살은 취소됨). 단, 최종 단계에서 미공개 보너스(+3점)는 받지 못합니다.<br>
+          • <strong>조사자 / 변절자:</strong> 3번째 광기 또는 기본 요원 암살 중 하나만 발생해도 <strong>즉시 게임 종료 조건 충족</strong>! 추가로 <strong>변절자</strong>는 최종 승점 단계 전에 정체가 공개되면 <strong>승점 -3점 페널티</strong>를 받습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-dark">규칙서 p.17</span>
+          <span>Q8. 최하위 점수나 최고 점수가 동률일 때 탈락 및 승자는 어떻게 가리나요?</span>
+        </div>
+        <div class="faq-a">
+          • <strong>최하위(탈락) 동률:</strong> 서로 다른 진영 간 동률이면 <strong>변절자 &lt; 추종자 &lt; 조사자</strong> 순으로 불리해 하위 진영이 탈락합니다. 변절자 2명이 최하위 동률이면 <strong>변절한 추종자</strong>가 탈락합니다.<br>
+          • <strong>최고점(승자) 동률:</strong> 생존자 중 ① <strong>신화 카드</strong>가 가장 많은 플레이어 → ② 진영 우선순위(<strong>조사자 &gt; 추종자 &gt; 변절자</strong>) → ③ 그래도 동률이면 <strong>공동 승리</strong>입니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 id="sec-notes" class="section-header">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="font-size:12.8px; color:#475569;">이 브라우저(LocalStorage)에 다크 프로비던스 전용 하우스 룰, 카드 해석 메모, 세팅 팁 등을 저장하고 JSON으로 백업·복원할 수 있습니다.</p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 초플 시작 도시 추첨 규칙)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">📤 JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">📥 JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'dark_providence_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `dark_providence_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>다이스 쓰론 (Dice Throne) – 통합 웹 매뉴얼 &amp; 다인플·에라타·FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f4f1f7;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #d6ccde;
+      box-shadow: 0 4px 16px rgba(28, 16, 38, 0.1);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #1c1026;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #3b224f;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #321b42;
+      color: #fef08a;
+      border-color: #b91c1c;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #7f1d1d;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #450a0a;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #991b1b;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-dicethrone {
+      background: #fef2f2;
+      color: #7f1d1d;
+      border: 1px solid #fca5a5;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #991b1b;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(153, 27, 27, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #7f1d1d;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #fef2f2;
+      border-color: #b91c1c;
+      color: #7f1d1d;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #d6ccde;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #fef2f2;
+      color: #7f1d1d;
+      border-color: #f87171;
+    }
+    .tab-btn.active {
+      background: #1c1026;
+      color: #fef08a;
+      border-color: #1c1026;
+      box-shadow: 0 2px 8px rgba(28, 16, 38, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .tab-btn.active .tab-count {
+      background: #b91c1c;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(28, 16, 38, 0.07);
+      border: 1px solid #e2dce8;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #7f1d1d;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #1c1026;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.crimson { background: #fef2f2; color: #7f1d1d; border-color: #fca5a5; }
+    .pill.plum    { background: #f3e8ff; color: #581c87; border-color: #d8b4fe; }
+    .pill.gold    { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .pill.blue    { background: #eff6ff; color: #1e40af; border-color: #93c5fd; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #faf8fc;
+      border: 1px solid #e2dce8;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #fef2f2;
+      border-color: #b91c1c;
+      color: #7f1d1d;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1c1026;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #991b1b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.plum {
+      color: #581c87;
+      border-bottom-color: #7e22ce;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #1c1026;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: linear-gradient(135deg, #1c1026 0%, #4c1d3d 55%, #7f1d1d 100%);
+      color: #ffffff;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+    }
+    .flow-node {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .flow-node strong { font-size: 12.6px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #f8fafc; line-height: 1.38; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #1c1026;
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #faf8fc;
+    }
+    .row-red td    { background: #fef2f2 !important; }
+    .row-blue td   { background: #eff6ff !important; }
+    .row-orange td { background: #fff7ed !important; }
+    .row-green td  { background: #f0fdf4 !important; }
+    .row-purple td { background: #faf5ff !important; }
+    .row-amber td  { background: #fffbeb !important; }
+    .td-center { text-align: center !important; font-weight: 800; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #1d4ed8;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #1e3a8a;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #b91c1c;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #b45309;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-red    { color: #991b1b; font-weight: 800; }
+    .c-blue   { color: #1d4ed8; font-weight: 800; }
+    .c-orange { color: #c2410c; font-weight: 800; }
+    .c-green  { color: #166534; font-weight: 800; }
+    .c-purple { color: #6b21a8; font-weight: 800; }
+    .c-amber  { color: #92400e; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.8px;
+      font-weight: 800;
+      padding: 1.5px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-red    { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-blue   { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .bt-orange { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+    .bt-green  { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .bt-purple { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .bt-dark   { background: #1c1026; color: #fef08a; border: 1px solid #1c1026; }
+    .bt-gray   { background: #e2e8f0; color: #1e293b; border: 1px solid #94a3b8; }
+
+    /* 피해 동그라미 배지 */
+    .dmg-black {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 11.5px;
+    }
+    .dmg-red {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #b91c1c;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 11.5px;
+    }
+    .cp-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+      height: 20px;
+      border-radius: 4px;
+      background: #0e7490;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 11px;
+    }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #faf8fc;
+      border: 1px solid #d6ccde;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #1c1026;
+      border-bottom: 1px solid #e2dce8;
+      padding-bottom: 5px;
+    }
+
+    /* 모드 / 강조 카드 (어두운 헤더 고대비 명시) */
+    .mode-card {
+      border: 1px solid #d6ccde;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+      margin-bottom: 14px;
+    }
+    .mode-header {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: #ffffff;
+    }
+    .mode-header.crimson { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
+    .mode-header.plum    { background: linear-gradient(135deg, #1c1026 0%, #581c87 100%); }
+    .mode-header.amber   { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
+    .mode-header.navy    { background: linear-gradient(135deg, #0f2942 0%, #1d4ed8 100%); }
+    .mode-header .mode-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .mode-header .mode-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fef08a;
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .mode-body {
+      padding: 12px 15px;
+      font-size: 13px;
+    }
+
+    /* 배너 (어두운 배경 고대비 명시) */
+    .section-banner {
+      background: linear-gradient(135deg, #1c1026 0%, #4c1d3d 55%, #7f1d1d 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .section-banner.faq-theme {
+      background: linear-gradient(135deg, #1c1026 0%, #7f1d1d 60%, #92400e 100%);
+    }
+    .section-banner .banner-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .section-banner .banner-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f8fafc;
+    }
+
+    /* 계산 예시 박스 */
+    .math-box {
+      background: #faf8fc;
+      border: 1.5px solid #c4b5d6;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 12px 0 16px 0;
+    }
+    .math-box h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #581c87;
+    }
+    .math-step {
+      background: #ffffff;
+      border: 1px solid #e2dce8;
+      border-radius: 7px;
+      padding: 8px 12px;
+      margin-top: 8px;
+      font-size: 12.8px;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #faf8fc;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #1c1026;
+      border-bottom: 1px solid #e2dce8;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #78350f;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #7f1d1d;
+      color: #ffffff;
+      outline: 2px solid #b91c1c;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #faf8fc;
+      border: 1px solid #e2dce8;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #991b1b;
+      box-shadow: 0 0 0 2px rgba(153, 27, 27, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #7f1d1d;
+      color: #ffffff;
+      border: 1px solid #450a0a;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #991b1b; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #fef2f2; border-color: #b91c1c; color: #7f1d1d; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #7f1d1d;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #1c1026; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .flow-bar { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .section-banner, .mode-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .badge-type, .pill,
+      .dmg-black, .dmg-red, .cp-badge,
+      .row-red td, .row-blue td, .row-orange td, .row-green td, .row-purple td, .row-amber td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="DiceThrone_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-dicethrone">🎲 Dice Throne</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·피해유형·타이밍·다인플·FAQ 검색 (/)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-multiplayer">
+      <span>👥 다인플 규칙 (3~6인)</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 에라타 &amp; FAQ</span>
+      <span class="tab-count">12</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">
+        <span>🎲 다이스 쓰론 (Dice Throne)</span>
+      </h1>
+      <p class="game-hero-subtitle">
+        매드 킹의 토너먼트에서 고유 영웅들의 주사위 콤보와 카드로 맞붙는 고속 전투 게임 — 공식 한국어판 규칙서 v2.5 + 공식 다인플(3~6인) + 주요 사항 쉬운말 해설 + BGG/공식 FAQ 통합 참조표
+      </p>
+      <div class="meta-pills">
+        <span class="pill crimson">👥 2~6인 (최적 1:1 / 2:2)</span>
+        <span class="pill plum">⏱️ 20~40분 · 3회 주사위 굴림</span>
+        <span class="pill gold">⚔️ 야찌 전투 · 핸드 관리 · 비대칭 영웅</span>
+        <span class="pill blue">✍️ Nate Chatellier · Manny Trembley</span>
+        <span class="pill">📘 한국어판 규칙서 v2.5 (보드엠 팩토리 · 2025.06)</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (클릭 시 해당 탭 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-setup" class="chip-link">1. 개요 &amp; 초기 세팅</a>
+        <a href="#sec-turn" class="chip-link">2. 차례 8단계 상세</a>
+        <a href="#sec-abilities" class="chip-link">3. 영웅 보드 · 카드 4종</a>
+        <a href="#sec-status" class="chip-link">4. 상태 효과 &amp; 동료</a>
+        <a href="#sec-damage" class="chip-link">5. 피해 5유형 &amp; 최종 계산</a>
+        <a href="#sec-timing" class="chip-link">6. 주사위 변경 &amp; 타이밍 충돌</a>
+        <a href="#sec-glossary" class="chip-link">7. 용어 빠른 참조</a>
+        <a href="#sec-2v2" class="chip-link">🤝 2:2 팀전</a>
+        <a href="#sec-koth" class="chip-link">👑 언덕 위의 제왕</a>
+        <a href="#sec-6p" class="chip-link">👥 6인전 (3:3 / 2:2:2)</a>
+        <a href="#sec-errata" class="chip-link">📝 v2.4~2.5 에라타</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 FAQ 12선</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+
+      <!-- 1. 개요 및 초기 세팅 -->
+      <h2 id="sec-setup" class="section-header">⚙️ 1. 게임 개요 · 승리 조건 &amp; 초기 세팅</h2>
+      <p>
+        <strong>다이스 쓰론</strong>은 선택한 영웅의 주사위를 차례마다 <strong>최대 3번</strong>까지 굴려 아이콘·숫자 조합으로 공격 능력을 활성화하고, 행동·강화 카드와 상태 효과를 조합해 <strong>상대방(들)의 체력을 0으로 만들어 쓰러뜨리는</strong> 빠른 속도의 대전 게임입니다.
+        (시즌 1 리롤드, 시즌 2, 마블 다이스 쓰론 등 모든 영웅이 본 규칙서 v2.5를 공유합니다.)
+      </p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📦 8단계 초기 세팅 (1대1 기준)</h4>
+          <ol>
+            <li><strong>영웅 보드:</strong> 자신 앞에 펼쳐 놓습니다.</li>
+            <li><strong>영웅 시트:</strong> 주사위 면 구성, 난이도(1~6), 상태 효과·동료 설명, 뒷면 상세 규칙을 확인합니다.</li>
+            <li><strong>토큰:</strong> 상태 효과 및 동료 토큰을 영웅 시트 각 자리에 모아둡니다.</li>
+            <li><strong>체력 다이얼:</strong> 시작 체력 <strong>50</strong>으로 설정합니다. <em>(언덕 위의 제왕은 35, 팀전은 팀 공유 50)</em></li>
+            <li><strong>컴뱃 포인트(CP) 다이얼:</strong> 시작 CP를 <span class="cp-badge">2 CP</span>로 설정합니다.</li>
+            <li><strong>덱 &amp; 시작 손패:</strong> 영웅 덱을 섞고 맨 위에서 <strong>4장</strong>을 뽑아 손에 듭니다. (버린 더미는 앞면 공개)</li>
+            <li><strong>선공 결정:</strong> 각자 주사위 1개를 굴려 <strong>더 높은 눈</strong>이 나온 플레이어가 시작 플레이어가 됩니다.</li>
+            <li><strong>추가 준비:</strong> 일부 영웅은 시작 전 추가 준비 단계가 있으므로 <strong>영웅 시트 뒷면</strong>을 확인합니다.</li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>❤️ 체력 · 💠 CP · 🃏 손패 핵심 상한선</h4>
+          <ul>
+            <li><strong>패배 &amp; 무승부:</strong> 체력이 <strong>0</strong>이 되면 패배합니다. 만약 <strong>모든 플레이어의 체력이 동시에 0</strong>이 되면 <strong>무승부</strong>입니다 (상대보다 '더 죽는' 상태는 없음).</li>
+            <li><strong>치유 상한:</strong> <code>시작 체력 + 10</code>을 초과하여 치유할 수 없습니다. (1대1 기준 최대 <strong>60</strong>, 언덕 위의 제왕 최대 <strong>45</strong>)</li>
+            <li><strong>CP 상한:</strong> 최대 <span class="cp-badge">15 CP</span>까지만 보유 가능합니다. 이미 15 CP인 상태에서 CP를 얻어도 초과분은 버려집니다.</li>
+            <li><strong>손패 상한:</strong> 차례 끝 <strong>버리기 단계</strong>에 <strong>6장 이하</strong>가 되도록 카드를 팔아야 합니다 (장당 <span class="cp-badge">+1 CP</span>).</li>
+            <li><strong>덱 소진:</strong> 카드를 뽑아야 하는데 덱이 비었다면, 버린 카드 더미를 섞어 새 덱을 만듭니다.</li>
+          </ul>
+          <div class="warn-box" style="margin:8px 0 0 0; padding:8px 10px; font-size:12.2px;">
+            <strong>🚨 선공 첫 차례 예외:</strong> 시작 플레이어는 자신의 <strong>첫 번째 차례의 수입 단계(+1 CP, 카드 1장 뽑기)를 건너뜁니다.</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 차례와 8단계 -->
+      <h2 id="sec-turn" class="section-header">🔄 2. 차례와 8단계 상세 진행</h2>
+
+      <div class="flow-bar">
+        <div class="flow-node">
+          <strong>1. 유지 단계</strong>
+          <span>유지 시점 상태 효과·지속 효과 처리 (피해/치유 끝 동시 적용)</span>
+        </div>
+        <div class="flow-node">
+          <strong>2. 수입 단계</strong>
+          <span>+1 CP 획득 &amp; 덱 1장 뽑기 (선공 1턴 생략!)</span>
+        </div>
+        <div class="flow-node">
+          <strong>3. 주요 단계 (1)</strong>
+          <span>영웅 강화 · 주요 단계 카드 사용 · 카드 팔기(+1 CP)</span>
+        </div>
+        <div class="flow-node">
+          <strong>4. 공격 굴림 단계</strong>
+          <span>주사위 5개 최대 3회 굴림 → 공격 능력 1개 선언·활성화</span>
+        </div>
+        <div class="flow-node">
+          <strong>5. 대상 굴림 단계</strong>
+          <span>1:1 생략 · 2:2/3:3/2:2:2 주사위 대상 선정 · 언위제 직접 선택</span>
+        </div>
+        <div class="flow-node">
+          <strong>6. 방어 굴림 단계</strong>
+          <span>방어 가능 피해 시 방어 주사위 1회 굴림 → 끝 동시 정산</span>
+        </div>
+        <div class="flow-node">
+          <strong>7. 주요 단계 (2)</strong>
+          <span>주요 단계 (1)과 동일 (강화·주요 카드·판매)</span>
+        </div>
+        <div class="flow-node">
+          <strong>8. 버리기 단계</strong>
+          <span>손패 6장 이하 될 때까지 팔기 (장당 +1 CP)</span>
+        </div>
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:128px;">단계</th>
+            <th>세부 진행 순서 및 핵심 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 유지 단계</strong></td>
+            <td>
+              ① 유지 단계에 발동하는 상태 효과나 지속 능력을 확인하고 처리합니다.<br>
+              ② 효과가 여럿이라면 <strong>현재 차례 플레이어</strong>가 처리 순서를 정합니다.<br>
+              ③ 모든 피해·치유 효과는 누적되어 <strong>유지 단계 끝에 동시에 적용</strong>됩니다.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>2. 수입 단계</strong></td>
+            <td>
+              <strong>※ 시작 플레이어의 첫 번째 차례에는 건너뜁니다.</strong><br>
+              ① CP 다이얼을 돌려 <span class="cp-badge">+1 CP</span> 획득 (상한 15 CP).<br>
+              ② 덱 맨 위에서 <strong>카드 1장</strong>을 뽑아 손에 듭니다.
+            </td>
+          </tr>
+          <tr class="row-blue">
+            <td><strong>3. 주요 단계 (1)</strong></td>
+            <td>
+              아래 3가지 행동을 원하는 순서대로, 원하는 만큼 수행합니다.<br>
+              • <strong>카드 팔기:</strong> 손패 1장 버리고 <span class="cp-badge">+1 CP</span> 획득 (원래 비용과 무관하게 장당 1 CP).<br>
+              • <strong>주요 단계 행동 카드(파랑):</strong> CP 지불 → 효과 처리 → 버린 더미.<br>
+              • <strong>영웅 강화 카드(흰/초/보):</strong> CP 지불 → 같은 이름 칸 위에 덮어 배치 (레벨 II→III은 <strong>비용 차액만 지불</strong>).
+            </td>
+          </tr>
+          <tr class="row-orange">
+            <td><strong>4. 공격 굴림 단계</strong></td>
+            <td>
+              <em>이 단계의 각 세부 단계 끝마다 누구라도 굴림 단계 행동 카드(주황)를 사용할 수 있습니다.</em><br>
+              <strong>① 주사위 굴리기 (최대 3회):</strong> 5개 전부 굴림 → (선택) 원하는 만큼 재굴림 1회 → (선택) 원하는 만큼 재굴림 2회.<br>
+              <strong>② 능력 선언 (또는 포기):</strong> 활성화 조건을 만족하는 <strong>공격 능력 1개</strong>를 선언하고, 상대에게 주사위 눈을 바꿀 것인지 묻습니다. (강한 방어 능력을 가진 상대 앞에서 약한 공격을 아예 선언하지 않을 수도 있음)<br>
+              <strong>③ 주사위 변경 시 분기:</strong> 이 시점에 누군가(본인·팀원·상대) 당신의 주사위를 변경했다면, <strong>새 결과로 다른 공격 능력을 선언</strong>하거나 <strong>①번으로 돌아가 남은 재굴림 횟수를 사용</strong>할 수 있습니다!<br>
+              <strong>④ 능력 활성화:</strong> 고정적이지 않은 추가 굴림 효과 및 <strong>대상을 필요로 하지 않는 효과</strong>(회피·기습 획득, 치유 등)를 처리합니다.
+            </td>
+          </tr>
+          <tr class="row-orange">
+            <td><strong>5. 대상 굴림 단계</strong></td>
+            <td>
+              <strong>1대1 게임에서는 건너뜁니다.</strong> 상대가 2명 이상일 때 공격 대상을 결정합니다.<br>
+              • 피해를 주지 않더라도 다른 플레이어에게 처리할 효과가 있는 능력(예: '목표 지정'으로 현상금 적용)은 대상을 정해야 합니다.<br>
+              • 궁극기가 아닌 한 대상 굴림 주사위도 카드로 변경 가능. (단, <strong>궁극기는 이미 4단계에서 활성화되었으므로</strong> 대상 굴림 주사위 변경 불가)
+            </td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>6. 방어 굴림 단계</strong></td>
+            <td>
+              공격 굴림 결과로 공격(최소 1 피해)이 발생하면 방어자가 진행합니다.<br>
+              <strong>① 대상 필요 비피해 효과 처리:</strong> 공격 능력 중 대상이 필요하지만 피해와 무관한 효과 처리 (현상금 적용, CP 훔치기 등).<br>
+              <strong>② 방어 능력 선택 &amp; 굴림:</strong> 피해 유형이 <strong>방어 가능(일반 피해)</strong>이라면 방어 능력을 활성화합니다. 방어 능력이 2개라면 <strong>굴리기 전에 선택</strong>하고, 표시된 수의 방어 주사위를 <strong>단 1회</strong> 굴립니다.<br>
+              <strong>③ 방어 비피해 효과 처리:</strong> 방어 결과에 따른 비피해 효과 처리 (토큰 획득/적용, CP 획득 등).<br>
+              <strong>④ 마지막 행동 기회:</strong> 모든 플레이어가 카드·상태 효과·공격 보정을 사용할 마지막 기회입니다.<br>
+              <strong>⑤ 최종 동시 정산:</strong> 모든 피해, 방지, 치유가 축적되어 <strong>굴림 단계 끝에 동시에 적용</strong>됩니다.
+            </td>
+          </tr>
+          <tr class="row-blue">
+            <td><strong>7. 주요 단계 (2)</strong></td>
+            <td>주요 단계 (1)과 완전히 동일합니다 (강화 카드, 주요 단계 카드, 카드 팔기).</td>
+          </tr>
+          <tr>
+            <td><strong>8. 버리기 단계</strong></td>
+            <td>손에 카드가 7장 이상이라면 <strong>6장 이하</strong>가 될 때까지 카드를 팔아 버린 더미에 놓습니다 (장당 <span class="cp-badge">+1 CP</span>).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 3. 영웅 보드 · 카드 4종 & 효과 문구 -->
+      <h2 id="sec-abilities" class="section-header">🃏 3. 영웅 보드 · 카드 4종 &amp; 효과 처리 문구</h2>
+
+      <h3>3.1 영웅 보드 능력 4종 &amp; 활성화 조건</h3>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>⚔️ 공격 · 🛡️ 방어 · ✨ 지속 · 💥 궁극기</h4>
+          <ul>
+            <li><strong>공격 능력:</strong> 공격 굴림 단계 끝에 최종 주사위 결과로 <strong>1개만</strong> 활성화합니다.</li>
+            <li><strong>방어 능력:</strong> 상대의 방어 가능 공격을 받을 때 <strong>주사위를 1번만</strong> 굴립니다. (방어불가·고정·부수적·궁극기 피해에는 발동 불가)</li>
+            <li><strong>지속 효과(Passive):</strong> 언제나 활성화되어 상시 사용 가능합니다.</li>
+            <li><strong>궁극기 능력(Ultimate):</strong> 활성화 순간부터 굴림 단계 끝까지 <strong>상대는 어떠한 행동도 불가</strong>! 피해·효과는 강화(증가)만 가능하며 감소·방지·모면·방해 일절 불가. <strong>유일한 저지법은 활성화 전 주사위 변경</strong>뿐입니다.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🎲 주사위 활성화 조건</h4>
+          <ul>
+            <li><strong>아이콘 조합:</strong> 표시된 특정 영웅 주사위 아이콘 조합이 필요합니다.</li>
+            <li><strong>연속 숫자 4개 (Small Straight):</strong> <code>1-2-3-4</code>, <code>2-3-4-5</code>, <code>3-4-5-6</code> 중 하나 (커지는 주사위 4개 아이콘).</li>
+            <li><strong>연속 숫자 5개 (Large Straight):</strong> <code>1-2-3-4-5</code> 또는 <code>2-3-4-5-6</code> (커지는 주사위 5개 아이콘).</li>
+            <li><strong>같은 숫자 N개:</strong> 아이콘이 아니라 <strong>주사위 숫자</strong>가 같은 경우를 뜻합니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>3.2 카드 2대 분류 (영웅 강화 vs 행동 카드 색상별 타이밍)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:155px;">카드 종류 (테두리 색)</th>
+            <th style="width:170px;">사용 가능 시점</th>
+            <th>핵심 규칙 및 주의사항</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-red">
+            <td><span class="badge-type bt-red">즉발 행동 카드</span><br>(빨간색 테두리)</td>
+            <td><strong>아무 차례, 아무 때나</strong></td>
+            <td>특정 행동·능력을 <strong>방해(인터럽트)</strong>하여 즉시 처리 후 원래 행동 이어감. <strong>다른 즉발 행동 카드·굴림 단계 카드·상태 효과 사용은 방해 불가.</strong></td>
+          </tr>
+          <tr class="row-blue">
+            <td><span class="badge-type bt-blue">주요 단계 행동 카드</span><br>(파란색 테두리)</td>
+            <td><strong>자신의</strong> 주요 단계 (1)/(2)</td>
+            <td>비용(0 CP면 무료) 지불 후 효과 처리하고 버린 더미로. 즉발이 아니므로 처리 완료 전 상대가 즉발/상태 효과로 개입 가능.</td>
+          </tr>
+          <tr class="row-orange">
+            <td><span class="badge-type bt-orange">굴림 단계 행동 카드</span><br>(주황색 테두리)</td>
+            <td><strong>아무 차례의</strong> 공격·대상·방어 굴림 단계</td>
+            <td>주사위 조작, 공격 보정, 피해 방지 등에 주로 사용. 일반 게임플레이 방해 가능 (즉발/굴림 카드/상태 효과 방해 불가).</td>
+          </tr>
+          <tr class="row-purple">
+            <td><span class="badge-type bt-purple">영웅 강화 카드</span><br>공격(흰) · 방어(초) · 지속(보)</td>
+            <td><strong>자신의</strong> 주요 단계 (1)/(2)</td>
+            <td>영웅 보드의 같은 이름 칸을 <strong>영구 업그레이드</strong>. 설치 후 판매 불가. <strong>곧장 레벨 III</strong> 설치 가능하며, <strong>레벨 II→III 업그레이드 시 두 카드 비용의 차액만 지불!</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>3.3 능력 텍스트 &amp; 아이콘 처리 규칙</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:140px;">표기 문구</th>
+            <th>정확한 규칙 해석</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>"1 [#]개 굴림"</strong></td>
+            <td>표시된 수만큼 주사위를 <strong>새로 1번</strong> 굴려 이어지는 효과를 처리합니다. <strong>이전에 굴린 주사위는 사용 불가!</strong></td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>"[아이콘]으로"</strong></td>
+            <td>
+              굴림 결과에 해당 아이콘이 포함되어 있으면 혜택을 <strong>항목당 1회만</strong> 받습니다 (아이콘이 3개 나와도 1회).<br>
+              <strong>★ 중요 (소모 안 됨):</strong> 한 능력에 같은 아이콘 조건이 여러 줄 나와도 <strong>아이콘은 소모되지 않고 각 줄에 중복 적용</strong>됩니다! 예: 그림자 도둑 방어에서 아이콘 2개 조건을 만족하면 1개 조건 줄과 2개 조건 줄을 <strong>둘 다 각각 1회씩</strong> 받습니다.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>곱하기 (예: "4 × [아이콘]")</strong></td>
+            <td>아이콘이 나온 주사위 개수만큼 횟수를 곱해 적용할 때는 반드시 <code>×</code> 기호로 명시됩니다. (예: 단검 3개 → 피해 3)</td>
+          </tr>
+          <tr>
+            <td><strong>"그런 뒤,"</strong></td>
+            <td>문구 앞의 효과를 먼저 완전 처리한 뒤, 이 시점에 즉발·굴림 카드 및 상태 효과 개입이 가능하며 그 후 뒷문구를 처리합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>"추가로"</strong></td>
+            <td>이전 문구들의 효과를 처리한 다음 이어서 처리합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>"또는" / "혹은"</strong></td>
+            <td>문구 바로 위·아래 선택지 중 <strong>하나만</strong> 선택합니다. 선택지 위아래로 한 줄 띄워진 효과는 별개로 모두 처리합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>"훔치기"</strong></td>
+            <td>상대 다이얼(체력/CP)에서 깎고 자신 다이얼에 더합니다. 상대 보유량이 부족하면 <strong>가지고 있는 만큼만</strong> 훔칩니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 4. 상태 효과 & 동료 -->
+      <h2 id="sec-status" class="section-header">✨ 4. 상태 효과 · 동료 &amp; 누적 제한</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🔮 상태 효과 (Status Effects)</h4>
+          <ul>
+            <li><strong>획득(자신) / 적용(대상):</strong> 영웅 시트에서 토큰을 가져와 대상의 영웅 보드 중앙에 놓으면 게임 내에 "존재"하게 됩니다. (토큰 부족 시 대체품 사용 가능)</li>
+            <li><strong>탈락 후 유지:</strong> 플레이어가 쓰러져도 그 플레이어가 남에게 적용해둔 상태 효과는 <strong>계속 남습니다.</strong></li>
+            <li><strong>제거:</strong> 원래 영웅 시트 자리로 되돌립니다. 특정 개수 제거 효과는 정확히 그만큼 제거합니다.</li>
+            <li><strong>사용 가능한 상태 효과:</strong> 별도 명시 없으면 <strong>아무 차례, 어느 단계에서나 0 CP로 즉시 사용</strong>하고 제거합니다. (즉발 행동 취급 — 방해 불가)</li>
+            <li><strong>지속 상태 효과:</strong> 제거 카드/능력이 없는 한 게임 종료까지 유지됩니다.</li>
+            <li><strong>고유 상태 효과:</strong> 기본 규칙을 따르지 않는 특수 토큰 (영웅 시트 참조).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>📚 누적 제한 &amp; 🐾 동료 (Companions)</h4>
+          <ul>
+            <li><strong>누적 제한(Stack Limit):</strong> 한 영웅 보드에 동일 토큰이 올라갈 수 있는 최대 개수입니다 (예: 부패 누적 제한 2 → 최대 2개).</li>
+            <li><strong>누적 제한 증가:</strong> 특정 플레이어의 누적 제한이 늘어나면 <strong>그 플레이어에게만</strong> 적용되며 <strong>게임 종료까지 영구 지속</strong>됩니다.</li>
+            <li><strong>동료(Companions):</strong> 토큰·다이얼 등으로 구현된 영웅 고유의 동반자입니다.</li>
+            <li><strong>동료 ≠ 상태 효과:</strong> 동료는 상태 효과가 아니므로 상태 효과 제거/이동 카드의 <strong>영향을 전혀 받지 않습니다.</strong> 동료 고유 규칙이 허락하지 않는 한 제거·이동·파괴 불가!</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5. 피해 5유형 · 공격 보정 & 최종 피해 계산 -->
+      <h2 id="sec-damage" class="section-header">💥 5. 피해 5유형 · 공격 보정 &amp; 최종 피해 계산</h2>
+
+      <div class="info-box">
+        <strong>💡 쉬운말 핵심 요약 (v2.5):</strong><br>
+        • <strong>방어 주사위를 굴리는 것은 오직 '일반 피해(검은 숫자)'뿐!</strong> 빨간 숫자는 방어 주사위를 굴리지 않습니다.<br>
+        • 하지만 궁극기를 제외한 <strong>모든 피해(방어불가·고정·부수적 포함)는 '대응 가능'</strong>합니다 — 즉 카드나 상태 효과(회피·보호·이번엔 아니야! 등)로 <strong>모면(피하기)</strong>하거나 <strong>방지·감소</strong>할 수 있습니다!<br>
+        • <strong>'고정 피해'</strong>는 방어불가 피해와 거의 같되 <strong>공격자가 보정으로 딜을 못 늘린다</strong>는 차이만 있습니다.
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:155px;">피해 종류 (표기)</th>
+            <th class="td-center" style="width:72px;">방어 가능</th>
+            <th class="td-center" style="width:72px;">대응 가능</th>
+            <th class="td-center" style="width:86px;">보정 가능</th>
+            <th class="td-center" style="width:82px;">대상 선정 특수</th>
+            <th>특징 및 처리 요점</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>일반 피해</strong><br><span class="dmg-black">5</span> 피해</td>
+            <td class="td-center c-green">✔</td>
+            <td class="td-center c-green">✔</td>
+            <td class="td-center c-green">✔</td>
+            <td class="td-center c-red">✘</td>
+            <td>가장 흔한 공격 피해. 방어 굴림·대응(감소/방지/모면)·공격 보정 모두 가능.</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>방어불가 피해</strong><br><span class="dmg-red">2</span> 방어불가 피해</td>
+            <td class="td-center c-red">✘</td>
+            <td class="td-center c-green">✔</td>
+            <td class="td-center c-green">✔</td>
+            <td class="td-center c-red">✘</td>
+            <td>방어 능력 활성화 불가. 단, 카드·상태 효과로 대응 가능 &amp; 공격 보정 가능.</td>
+          </tr>
+          <tr class="row-orange">
+            <td><strong>고정 피해</strong><br><span class="dmg-red">2</span> 고정 피해</td>
+            <td class="td-center c-red">✘</td>
+            <td class="td-center c-green">✔</td>
+            <td class="td-center c-red">✘</td>
+            <td class="td-center c-red">✘</td>
+            <td>방어 불가 &amp; <strong>공격 보정 불가</strong>. 대응·방지·모면은 가능! ('공격'으로 간주됨)</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>부수적인 피해</strong><br><span class="dmg-red">2</span> 부수적인 피해</td>
+            <td class="td-center c-red">✘</td>
+            <td class="td-center c-green">✔</td>
+            <td class="td-center c-red">✘</td>
+            <td class="td-center c-green">✔</td>
+            <td>대상이 명시됨(대상 굴림 불필요). <strong>'공격'으로 보지 않음</strong>. 방어·보정 불가, 대응 가능. 같은 팀 여러 명이 동시 피격 시 <strong>합산해 팀 체력 감소</strong>.</td>
+          </tr>
+          <tr class="row-purple">
+            <td><strong>궁극기 피해</strong><br><span class="dmg-red">10</span> (궁극기 능력)</td>
+            <td class="td-center c-red">✘</td>
+            <td class="td-center c-red">✘</td>
+            <td class="td-center c-purple">✔ (증가만)</td>
+            <td class="td-center c-red">✘</td>
+            <td>방어·대응 일절 불가. <strong>증가 보정만 가능</strong>(감소 불가). 발동 후 상대 모든 행동 금지.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>5.1 공격 보정 (Attack Modifiers) 규칙</h3>
+      <ul>
+        <li><strong>사용 조건:</strong> <strong>공격</strong>(상대 1명을 대상으로 하며 <strong>최소 1 피해</strong>를 주는 공격 능력)에만 사용할 수 있습니다. (0 피해 능력·부수적 피해·고정 피해에는 불가)</li>
+        <li><strong>사용 타이밍 (v2.4 에라타 반영):</strong> 방어 능력이 활성화되기 <strong>전/후 어느 시점에나</strong> 사용할 수 있습니다! (상대의 방어 굴림 결과를 보고 결정 가능)</li>
+        <li><strong>피해 유형 계승:</strong> 공격 보정으로 추가된 피해는 <strong>원래 공격의 피해 유형과 동일한 유형</strong>으로 간주됩니다 (예: 방어불가 공격에 +3 보정 → 총합 전부 방어불가; 궁극기에 보정 → 궁극기 피해).</li>
+      </ul>
+
+      <h3>5.2 최종 피해 총량 3단계 계산 공식 (★ 토너먼트 표준)</h3>
+      <p>모든 플레이어가 카드·상태 효과 사용을 마친 뒤, 실제 사용 순서와 관계없이 반드시 아래 <strong>3단계 순서</strong>대로 계산합니다.</p>
+      <ol>
+        <li><strong>1단계 — 가해지는 피해(Incoming Damage) 확인:</strong> 공격·방어 능력 또는 상태 효과(불사르기·독 등)로 대기 중인 기본 피해량을 잡습니다.</li>
+        <li><strong>2단계 — 더하기와 빼기 (중간 계산):</strong> 특정 수치를 더하거나 빼는(방지하는) 모든 공격 보정·방어 능력·카드·상태 효과를 먼저 합산합니다.</li>
+        <li><strong>3단계 — 곱하기와 나누기 (최종 계산):</strong> 모든 곱셈·나눗셈(예: 보호 1/2 방지, 징벌 절반 반사)은 <strong>항상 마지막에</strong> 적용합니다.
+          <ul>
+            <li>다이스 쓰론의 <strong>모든 나눗셈은 반올림(0.5 올림)</strong>합니다! (예: <code>17 ÷ 2 = 8.5 → 9</code>)</li>
+            <li>곱셈/나눗셈 효과가 2개 이상이면 순차 적용이 아니라, <strong>모두 2단계의 '중간 계산 값'을 기준으로 동시에·개별적으로 계산</strong>한 뒤 한꺼번에 적용합니다!</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="math-box">
+        <h4>📐 공식 규칙서 예시: 야만인(공격) vs 성기사(방어)</h4>
+        <p style="font-size:12.4px; margin-bottom:6px;">
+          ① 야만인 '압도' <span class="dmg-black">18</span> 피해 → ② 성기사 <strong>징벌</strong>(절반 반사) 사용 → ③ 성기사 <strong>보호</strong>(1/2 방지) 사용 → ④ 성기사 '천상의 방어 III'로 <strong>3 피해 방지 + 보호 1개 신규 획득</strong> → ⑤ 야만인 '덤벼!' 공격 보정으로 <strong>+5 피해</strong> → ⑥ 성기사 '사면!' 카드로 <strong>3 피해 방지</strong> → ⑦ 성기사 새로 얻은 <strong>보호</strong>(1/2 방지) 추가 사용!
+        </p>
+        <div class="math-step">
+          <strong>[1단계] 가해지는 피해:</strong> 야만인 '압도' = <strong>18</strong><br>
+          <strong>[2단계] 더하기·빼기 (중간 계산):</strong> <code>18 - 3(천상의 방어 III) + 5(덤벼!) - 3(사면!)</code> = <strong>17</strong><br>
+          <strong>[3단계] 곱하기·나누기 (각각 중간 계산 17 기준, 반올림):</strong><br>
+          • ② 징벌(반사) = <code>17 ÷ 2 = 8.5 → 9 피해</code> (야만인에게 반사)<br>
+          • ③ 보호 1차 = <code>17 ÷ 2 = 8.5 → 9 방지</code> / ⑦ 보호 2차 = <code>17 ÷ 2 = 8.5 → 9 방지</code><br>
+          • 최종 적용: <code>17 - 9 - 9 = -1</code> → <strong>성기사 최종 피해 0, 야만인 반사 피해 9!</strong>
+        </div>
+      </div>
+
+      <!-- 6. 주사위 변경 & 타이밍 충돌 -->
+      <h2 id="sec-timing" class="section-header">⏱️ 6. 주사위 변경 타이밍 &amp; 타이밍 충돌</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🎲 주사위 변경 가능 시점</h4>
+          <ul>
+            <li><strong>원칙:</strong> 즉발 행동 카드·굴림 단계 행동 카드·토큰으로 남이 굴린 주사위도 바꿀 수 있으며, 변경된 결과를 다시 바꾸는 연쇄 조작도 가능합니다.</li>
+            <li><strong>마감 시점:</strong> 주사위를 굴린 플레이어가 <strong>"자, 더 이상 없죠? 그럼 이 결과로 사용하겠습니다."</strong>라고 최종 선언하는 순간부터 더 이상 변경 불가!</li>
+            <li><strong>능력 내 추가 굴림:</strong> 능력 처리 중 굴리는 주사위도 동일하게 확정 선언 전까지 변경 가능합니다.</li>
+            <li><strong>3인+ 주의:</strong> <code>① 굴림 및 변경 → ② 결과 확정 선언 → ③ 대상 지정 → ④ 처리</code> 순서이므로 <strong>대상을 지정한 뒤에는 주사위 변경 불가!</strong></li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>⚡ 타이밍 충돌 (동시 사용 우선권)</h4>
+          <ul>
+            <li><strong>기본 원칙:</strong> 즉발 행동 카드(빨강)와 상태 효과 토큰 사용(즉발 취급)은 <strong>방해할 수 없습니다.</strong></li>
+            <li><strong>동시 사용(충돌) 시:</strong> 할리갈리식 순발력 싸움을 막기 위해, 두 사람이 거의 동시에 즉발/상태 효과를 선언했다면 <strong>누가 먼저 냈든 현재 차례인 플레이어가 우선권</strong>을 가집니다!
+              <br><em>예: 내 차례에 상대가 '회피'를 쓰려 할 때 내가 동시에 '잘 가!'(즉발)를 쓰면 내 '잘 가!' 먼저 처리. 반대로 상대 차례에 상대가 '재장전'을 쓰려 할 때 내가 '잘 가!'를 동시에 내면 상대 우선!</em></li>
+            <li><strong>3인+ 우선권:</strong> 현재 차례 플레이어 최우선 → 이후 <strong>차례 순서대로</strong> 우선권 적용.</li>
+            <li><strong>비즉발 카드:</strong> 주요 단계 카드 등 비즉발 행동은 처리 완료 전 상대가 유효한 상태 효과/즉발로 방해 가능.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 7. 빠른 참조 용어 사전 -->
+      <h2 id="sec-glossary" class="section-header">📖 7. 공식 빠른 참조 용어 사전 (규칙서 p.16)</h2>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:165px;">용어</th>
+            <th>공식 정의 (v2.5 기준)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>가해지는 피해 / 상태 효과</strong></td><td>플레이어에게 곧 할당되거나 받게 될 대기 중인 피해 또는 상태 효과.</td></tr>
+          <tr><td><strong>공격 (Attack)</strong></td><td>상대 1명을 대상으로 하며 <strong>최소 1 피해</strong>를 주는 공격 능력 (부수적인 피해·0 피해 능력은 공격 아님).</td></tr>
+          <tr><td><strong>공격 보정</strong></td><td>공격 및/또는 그 피해에 효과를 추가하는 상태 효과나 카드 (방어 전/후 사용 가능).</td></tr>
+          <tr><td><strong>굴림 단계의 끝에</strong></td><td>해당 문구가 있으면 <strong>주요 단계 (2)가 시작하기 직전</strong>에 발생합니다.</td></tr>
+          <tr><td><strong>굴림 시도</strong></td><td>공격 또는 방어 능력을 활성화하기 위해 주사위를 굴리는 것.</td></tr>
+          <tr><td><strong>대응 / 모면 / 방지</strong></td><td><strong>대응</strong>은 카드·상태 효과로 피해를 줄이거나 없애는 모든 행위의 총칭. <strong>모면</strong>은 공격을 피하는 것, <strong>방지</strong>는 피해를 무효화/감소시키는 것.</td></tr>
+          <tr><td><strong>방어자</strong></td><td>공격의 대상으로 지정된 플레이어.</td></tr>
+          <tr><td><strong>사용 / 사용된</strong></td><td>상태 효과 토큰을 <strong>0 CP</strong>로 버리고 혜택을 받음 (추후 같은 토큰 재획득 가능).</td></tr>
+          <tr><td><strong>이 토큰의 영향을 받는</strong></td><td>특정(주로 나쁜) 상태 효과 토큰을 자신의 영웅 보드에 보유하고 있는 상태.</td></tr>
+          <tr><td><strong>최종 주사위 결과</strong></td><td>모든 재굴림과 주사위 보정이 끝난 뒤의 주사위 5개 결과.</td></tr>
+          <tr><td><strong>판매 (Sell)</strong></td><td>주요 단계(1)/(2) 또는 버리기 단계에서 손패를 버리고 장당 <span class="cp-badge">+1 CP</span> 획득.</td></tr>
+          <tr><td><strong>피해 받기</strong></td><td>본인이 직접 피해를 받음.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== TAB 2: 다인플 규칙 (3~6인) ==================== -->
+    <div id="tab-multiplayer" class="tab-content" style="display:none;">
+      <div class="section-banner">
+        <h2 class="banner-title">👥 공식 다인플 규칙 (3~6인)</h2>
+        <p class="banner-sub">규칙서 v2.5 (11·13p) + 공식 다인플 규칙 (2024.02.25) — 2v2 팀전 · 언덕 위의 제왕 · 3v3 · 2v2v2 완전 정리</p>
+      </div>
+
+      <div class="tip-box">
+        <strong>💡 초보자 5~6인 주의 (공식 권고):</strong> 다이스 쓰론은 2~4인(특히 1:1) 밸런스에 가장 최적화되어 있습니다. 처음 해보는 플레이어가 있다면 6인전 대신 <strong>1:1 게임 3판</strong>으로 각 영웅을 먼저 익힌 뒤 다인플로 모이는 것을 공식 권장합니다.
+      </div>
+
+      <!-- 2v2 팀 게임 -->
+      <h2 id="sec-2v2" class="section-header">🤝 2 대 2 팀 게임 (4인)</h2>
+      <div class="mode-card">
+        <div class="mode-header navy">
+          <h3 class="mode-title">2 vs 2 팀 대전 (팀 공유 체력 50)</h3>
+          <span class="mode-badge">4인 추천 모드</span>
+        </div>
+        <div class="mode-body">
+          <ul>
+            <li><strong>자리 배치 &amp; 정보 공유:</strong> 팀원끼리 나란히 앉으며, <strong>서로의 손패를 보며 전략을 상의</strong>할 것을 권장합니다.</li>
+            <li><strong>차례 순서:</strong> 주사위로 시작 플레이어를 정하고, 팀 간 <strong>지그재그 방향</strong>으로 번갈아 진행합니다. (시작 플레이어 첫 차례 수입 단계 생략)</li>
+            <li><strong>체력 &amp; CP:</strong> 팀원 2명이 <strong>체력 다이얼 1개(시작 50)</strong>를 공유합니다. 팀원 2명이 동시에 피해를 받으면 <strong>합산만큼</strong> 팀 체력에서 깎습니다. 단, <strong>CP 다이얼은 각자 사용</strong>하며 내 CP는 내 카드/능력에만 씁니다.</li>
+            <li><strong>팀원 지원 범위:</strong>
+              <ul>
+                <li>카드/상태 효과가 허락하지 않는 한 팀원에게 가해지는 피해를 줄이기 위해 임의로 끼어들 수 없습니다. <em>(예: "선택한 플레이어 1명"이라 명시된 '이번엔 아니야!'는 팀원에게 사용 가능)</em></li>
+                <li>팀원이 피해를 덜 받게 하거나 팀원의 공격 주사위를 좋게 만들기 위한 <strong>주사위 눈 변경은 가능</strong>합니다!</li>
+              </ul>
+            </li>
+          </ul>
+          <table class="rule-table" style="margin-bottom:0;">
+            <thead>
+              <tr><th style="width:130px;">대상 굴림 (주사위 1개)</th><th>2 대 2 방어자 지정 결과</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>1</code> 또는 <code>2</code></td><td>당신의 <strong>왼편</strong>에 있는 상대</td></tr>
+              <tr><td><code>3</code> 또는 <code>4</code></td><td>당신의 <strong>오른편</strong>에 있는 상대</td></tr>
+              <tr><td><code>5</code></td><td><strong>상대 팀</strong>이 방어자를 결정</td></tr>
+              <tr class="row-green"><td><code>6</code></td><td><strong>공격자</strong>가 원하는 상대를 방어자로 결정</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 언덕 위의 제왕 -->
+      <h2 id="sec-koth" class="section-header">👑 언덕 위의 제왕 (3~6인 개인전)</h2>
+      <div class="mode-card">
+        <div class="mode-header amber">
+          <h3 class="mode-title">King of the Hill (개인 시작 체력 35)</h3>
+          <span class="mode-badge">3~6인 프리 포 올</span>
+        </div>
+        <div class="mode-body">
+          <ul>
+            <li><strong>시작 체력 &amp; 진행:</strong> 모든 플레이어는 <strong>시작 체력 35</strong> (치유 상한 45)로 시작하며, <strong>시계 방향</strong>으로 차례를 진행합니다.</li>
+            <li><strong>대상 선정:</strong> 대상 굴림 주사위 없이 <strong>원하는 상대 1명을 직접 선택</strong>합니다.</li>
+            <li><strong>선두(리더) 공격 보너스 카드 +1장:</strong> 현재 체력이 가장 높은 플레이어(공동 선두 포함)를 공격 대상으로 선택하면 <strong>추가 카드 1장</strong>을 뽑습니다.</li>
+            <li><strong>뽑는 시점:</strong> 공격 대상을 선택하자마자 <strong>다른 어떤 효과보다 먼저 즉시</strong> 뽑습니다!</li>
+            <li><strong>예외 조건 2가지 (필수 체크):</strong>
+              <ol>
+                <li><strong>공동 선두 OK / 단독 선두 NO:</strong> 나와 상대가 체력 30으로 공동 선두일 때 그 상대를 치면 <strong>+1장 받음</strong>. 내가 혼자 체력이 가장 높은 <strong>단독 선두</strong>라면 보너스 불가!</li>
+                <li><strong>피해 할당 공격 한정 (2024 공식 추가):</strong> 리더에게 <strong>피해가 할당되는 공격</strong>을 했을 경우에만 보너스 카드를 뽑습니다.</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 6인 팀 게임 -->
+      <h2 id="sec-6p" class="section-header">⚔️ 6인 공식 팀전 (3 vs 3 &amp; 2 vs 2 vs 2)</h2>
+
+      <div class="grid-2">
+        <div class="mode-card" style="margin-bottom:0;">
+          <div class="mode-header crimson">
+            <h3 class="mode-title">3 vs 3 팀 게임</h3>
+            <span class="mode-badge">3인 1팀 · 체력 50</span>
+          </div>
+          <div class="mode-body">
+            <ul>
+              <li>3명씩 한쪽에 나란히 앉아 손패를 공유하며 전략 협의.</li>
+              <li><strong>팀 공유 체력 50</strong>, 차례는 팀 간 <strong>지그재그</strong> 진행.</li>
+              <li><strong>대상 굴림 (주사위 1개):</strong>
+                <table class="rule-table" style="margin:6px 0 0 0; font-size:12px;">
+                  <tbody>
+                    <tr><td><code>1</code> / <code>2</code></td><td>상대편 중 <strong>왼쪽</strong> 플레이어</td></tr>
+                    <tr><td><code>3</code> / <code>4</code></td><td>상대편 중 <strong>가운데</strong> 플레이어</td></tr>
+                    <tr><td><code>5</code> / <code>6</code></td><td>상대편 중 <strong>오른쪽</strong> 플레이어</td></tr>
+                  </tbody>
+                </table>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mode-card" style="margin-bottom:0;">
+          <div class="mode-header plum">
+            <h3 class="mode-title">2 vs 2 vs 2 팀 게임</h3>
+            <span class="mode-badge">2인 3팀 · 체력 50</span>
+          </div>
+          <div class="mode-body">
+            <ul>
+              <li>3면 중 한쪽에 2명씩 나란히 앉아 손패 공유. <strong>각 팀 공유 체력 50</strong>.</li>
+              <li><strong>차례 순서:</strong> 각 팀의 <strong>1번 플레이어 전원</strong>이 순서대로 마친 후, 각 팀의 <strong>2번 플레이어 전원</strong>이 진행.</li>
+              <li><strong>대상 굴림 (주사위 1개):</strong>
+                <table class="rule-table" style="margin:6px 0 0 0; font-size:12px;">
+                  <tbody>
+                    <tr><td><code>1</code> ~ <code>4</code></td><td>내 <strong>다음 차례 상대부터 시계방향</strong>으로 굴림 수만큼 카운트 (내 팀원 제외!)</td></tr>
+                    <tr class="row-green"><td><code>5</code> / <code>6</code></td><td>원하는 상대를 방어자로 지정</td></tr>
+                  </tbody>
+                </table>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <strong>🚨 팀전 부수적인 피해(Collateral) 합산 주의:</strong> 부수적인 피해로 한 팀의 여러 플레이어가 동시에 피해를 입으면, <strong>피해를 입은 팀원들의 피해량을 모두 합산하여 팀 체력 다이얼에서 깎아야</strong> 합니다! (예: 2v2에서 상대 2명에게 각 2 부수적 피해 → 팀 체력 -4)
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: 공식 에라타 & FAQ ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+      <div class="section-banner faq-theme">
+        <h2 class="banner-title">⚠️ 공식 에라타 &amp; FAQ (v2.3 → v2.5 + BGG/Rulepop)</h2>
+        <p class="banner-sub">보드엠 공식 한국어판 규칙서 v2.5 에라타 · 주요 사항 쉬운말 설명(2025.06.23) · Dice Throne Official Living Rules FAQ 12선</p>
+      </div>
+
+      <h2 id="sec-errata" class="section-header">📝 한국어판 규칙서 공식 에라타 &amp; 개정 이력</h2>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:110px;">버전 / 날짜</th>
+            <th style="width:140px;">위치 / 항목</th>
+            <th>수정 내용 (구버전 → 최신 공식 v2.5)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-red">
+            <td><strong>v2.4 에라타</strong><br>(2024.02.23)</td>
+            <td>11p "공격 보정"<br>2번째 줄</td>
+            <td>방어 능력이 활성화되기 전에 사용 → <strong>방어 능력이 활성화되기 전/후에 모두 사용 가능</strong>으로 정정.</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>v2.4 에라타</strong><br>(2024.02.23)</td>
+            <td>16p "빠른 참조"<br>'고정 피해'</td>
+            <td>방지와 회피가 불가능합니다 → <strong>방지와 대응은 가능합니다</strong>로 정정!</td>
+          </tr>
+          <tr>
+            <td><strong>v2.4 변경</strong><br>(2024.02.23)</td>
+            <td>4p 공격 굴림 /<br>15p 타이밍 충돌</td>
+            <td>"공격 능력 하나를" → <strong>"공격 능력 1개를"</strong> 명확화. '타이밍 충돌'은 <strong>거의 동시에 사용하는 상황</strong>의 해결 규칙임을 강조하도록 전면 수정.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>v2.5 변경</strong><br>(2025.06.24)</td>
+            <td>규칙서 전반<br>용어 통일</td>
+            <td>상태 효과 <strong>'회피(Evasive)'</strong>와의 혼동을 없애기 위해, 일반적인 공격 대처 표현을 모두 <strong>'대응'</strong>으로, 세부 의미인 '피하다'는 <strong>'모면하다'</strong>로 전면 통일.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="sec-faq" class="section-header">❓ 공식 FAQ &amp; 핵심 규칙 해설 12선</h2>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">FAQ #1 · 에라타 v2.4</span> Q. 공격 보정은 상대가 방어 주사위를 굴린 결과를 보고 나서 써도 되나요?</div>
+        <div class="faq-a">
+          <strong>네, 가능합니다!</strong> v2.3 인쇄판 오기에서 v2.4 에라타로 정정된 핵심 규칙입니다. 공격 보정은 방어 능력이 활성화되기 <strong>전/후 어느 때나</strong> 사용할 수 있으므로, 상대가 회피하거나 방어로 피해를 다 막았는지 확인한 뒤 쓸지 말지 결정할 수 있습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">FAQ #2 · 에라타 v2.4</span> Q. '고정 피해(Pure Damage)'는 카드나 상태 효과로 막거나 피할 수 있나요?</div>
+        <div class="faq-a">
+          <strong>네, 대응(감소·방지·모면)할 수 있습니다!</strong> 고정 피해는 <strong>방어 굴림 불가</strong> 및 <strong>공격 보정(공격자의 딜 증가) 불가</strong>라는 제약만 있을 뿐, 방어불가 피해와 동일하게 카드('이번엔 아니야!' 등)나 상태 효과(회피·보호 등)로 피하거나 줄일 수 있습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">FAQ #3 · 쉬운말 v2.5</span> Q. '방어', '대응', '모면', '방지' 용어의 정확한 차이는 무엇인가요?</div>
+        <div class="faq-a">
+          • <strong>방어:</strong> 영웅 보드의 <strong>방어 능력 주사위</strong>를 굴리는 것 (오직 검은 숫자 <strong>일반 피해</strong>에만 가능).<br>
+          • <strong>대응:</strong> 카드나 상태 효과로 피해를 피하거나 줄이는 모든 행위의 총칭 (궁극기 제외 모든 피해에 가능).<br>
+          • <strong>모면(Avoid):</strong> 공격/피해를 샥 피해서 아예 받지 않는 것 / <strong>방지(Prevent):</strong> 피해량을 줄이거나 무효화하는 것.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-orange">FAQ #4 · 쉬운말 v2.5</span> Q. 남이 굴린 주사위도 아무 때나 바꿀 수 있나요? 언제까지 변경 가능한가요?</div>
+        <div class="faq-a">
+          <strong>네, 즉발·굴림 단계 행동 카드나 토큰으로 가능합니다.</strong> 서로 연쇄적으로 주사위를 다시 바꾸는 것도 가능합니다. 변경이 마감되는 순간은 주사위를 굴린 플레이어가 <strong>"자, 더 이상 없죠? 이제 이 결과로 사용하겠습니다."</strong>라고 확정 선언을 할 때입니다. (능력 처리 중 추가 굴림도 동일하며, 3인+에서는 대상 지정 후에는 절대 변경 불가!)
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">FAQ #5 · 쉬운말 v2.5</span> Q. 즉발 행동·상태 효과는 방해할 수 없다는데, 왜 '타이밍 충돌' 우선권이 있나요?</div>
+        <div class="faq-a">
+          '타이밍 충돌'은 상대의 즉발 행동을 끊는 규칙이 아니라, <strong>두 플레이어가 거의 동시에 효과를 선언했을 때</strong> 할리갈리(슬랩잭)식 속도 경쟁을 막기 위한 분쟁 해결 규칙입니다. 동시 선언 시 누가 먼저 냈는지 다투지 않고 <strong>현재 차례 플레이어 우선</strong>(3인+는 이후 차례순)으로 처리합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-orange">FAQ #6 · 쉬운말 v2.5</span> Q. 한 능력 안에 "[아이콘]으로" 조건이 여러 줄 있을 때, 주사위 아이콘이 소모되나요?</div>
+        <div class="faq-a">
+          <strong>아니요, 소모되지 않습니다!</strong> 예컨대 그림자 도둑 '암흑의 방어'에서 특정 아이콘 1개 줄과 2개 줄이 있다면, 아이콘이 2개 나왔을 때 <strong>두 줄 모두 각각 1회씩 적용</strong>됩니다. 단, 같은 아이콘이 4개 나와도 각 줄은 <strong>항목당 1회만</strong> 적용됩니다(개수 비례 적용은 반드시 <code>×</code> 기호 표기).
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-dark">FAQ #7 · BGG/Rulepop</span> Q. 피해를 0 주는 공격 능력을 활성화했을 때도 상대가 방어 주사위를 굴리나요?</div>
+        <div class="faq-a">
+          <strong>아니요!</strong> 방어 능력은 <strong>최소 1 이상의 방어 가능 피해를 주는 '공격'</strong>을 받았을 때만 활성화할 수 있습니다. (단, 원래 1+ 피해를 주는 공격이 방어나 카드로 최종 0 피해가 된 경우에는 여전히 '공격'으로 인정되므로 피해 외 부가 효과는 정상 처리됩니다.)
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-dark">FAQ #8 · BGG/Rulepop</span> Q. 방어 능력으로 공격자에게 되돌려주는 반격 피해에 대해, 공격자도 방어 굴림을 하나요?</div>
+        <div class="faq-a">
+          <strong>아니요!</strong> 방어 능력(예: 성기사·블랙 팬서 등의 반격/반사)으로 공격자에게 되돌려주는 피해는 <strong>방어불가 피해</strong>로 취급되므로 공격자는 방어 주사위를 굴리지 않습니다(무한 방어 루프 방지). 단, 카드나 상태 효과로 <strong>대응(감소/모면/방지)</strong>하는 것은 가능합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">FAQ #9 · 규칙서/Rulepop</span> Q. 궁극기(Ultimate)를 막을 수 있는 방법과 공격 보정 적용 여부는?</div>
+        <div class="faq-a">
+          궁극기를 막는 <strong>유일한 방법은 능력이 활성화되기 전에 주사위 결과를 바꾸는 것</strong>뿐입니다. 일단 활성화되면 굴림 단계 끝까지 상대는 카드·상태 효과·방어 굴림 등 <strong>그 어떤 행동도 불가</strong>합니다. 반면 공격자 본인은 <strong>공격 보정으로 피해·효과를 증가(강화)</strong>시킬 수 있으며, 추가된 피해 역시 방어·대응 불가 궁극기 피해로 취급됩니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-dark">FAQ #10 · BGG/Rulepop</span> Q. 부수적인 피해·상태 효과 피해와 고정 피해는 '공격' 판정이 어떻게 다른가요?</div>
+        <div class="faq-a">
+          • <strong>부수적인 피해 &amp; 상태 효과 피해(독·불사르기 등):</strong> <strong>'공격'이 아닙니다.</strong> 따라서 공격 보정 불가, 방어 굴림 불가, 그리고 "'공격'을 받을 때"가 조건인 일부 특수 토큰(예: 투명화로 방어 굴림 강제 등)도 쓸 수 없습니다. (일반 피해 방지/모면 카드는 가능)<br>
+          • <strong>고정 피해(Pure):</strong> 공격 보정은 불가하지만 <strong>'공격'으로 인정</strong>됩니다!
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-dark">FAQ #11 · 규칙서/Rulepop</span> Q. 공격과 반격(또는 유지 단계 피해)으로 양쪽 체력이 동시에 0이 되면 누가 이기나요?</div>
+        <div class="faq-a">
+          <strong>무승부입니다!</strong> 유지 단계 및 방어 굴림 단계의 모든 피해·방지·치유는 <strong>단계 끝에 동시에 적용</strong>됩니다. 설령 한쪽이 -5, 다른 쪽이 0이 되더라도 "상대보다 더 죽는" 상태는 없으므로 체력이 동시에 0 이하가 된 남은 플레이어들 간 무승부로 종료됩니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-green">FAQ #12 · 규칙서 14p</span> Q. '보호(피해 1/2 방지)' 토큰을 2개 동시에 쓰면 피해의 75%만 막나요, 100% 다 막나요?</div>
+        <div class="faq-a">
+          <strong>100% 전부 막습니다!</strong> 곱셈/나눗셈은 순차 적용(절반의 절반=75%)이 아니라, <strong>2단계 중간 계산 값을 기준으로 각각 독립·동시 계산</strong>한 뒤 모두 빼기 때문입니다. 또한 모든 나눗셈은 <strong>반올림(0.5 올림)</strong>하므로, 중간 피해가 홀수(예: 17)여도 각 보호가 9씩 막아 총 18 방지 → 최종 피해 0이 됩니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <div class="section-banner">
+        <h2 class="banner-title">📝 하우스 룰 &amp; 개인 메모</h2>
+        <p class="banner-sub">우리 모임의 다이스 쓰론 하우스 룰, 영웅별 매치업 메모, 토너먼트 밴픽 규칙을 브라우저에 영구 저장하세요 (JSON 백업/복원 지원)</p>
+      </div>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 2v2 대상 굴림 변형, 성기사 vs 그림자 도둑 팁)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 전환 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 바로가기 클릭 시 탭 자동 전환 + 스크롤
+      document.querySelectorAll('.shortcut-nav .chip-link').forEach(link => {
+        link.addEventListener('click', e => {
+          const href = link.getAttribute('href');
+          if (href && href.startsWith('#')) {
+            e.preventDefault();
+            const targetId = href.substring(1);
+            const targetEl = document.getElementById(targetId);
+            if (targetEl) {
+              const parentTab = targetEl.closest('.tab-content');
+              if (parentTab) switchTab(parentTab.id);
+              history.replaceState(null, '', href);
+              setTimeout(() => {
+                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }, 60);
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 키보드 단축키
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'dice_throne_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#faf8fc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `dice_throne_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

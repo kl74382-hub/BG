@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>다함께 쿠키요미, 궁극의 이지선다 (Kuukiyomi) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.4px;
+    line-height: 1.44;
+    color: #1e293b;
+    background-color: #f1f5f9;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #1e293b;
+    color: #fef08a;
+    border-color: #0369a1;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #991b1b;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #7f1d1d;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #b91c1c;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #f0f9ff;
+    border-color: #0369a1;
+    color: #0c4a6e;
+  }
+  .badge-game {
+    background: #f0f9ff;
+    color: #0c4a6e;
+    border: 1px solid #7dd3fc;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 340px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #0369a1;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(3, 105, 161, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #64748b; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #0c4a6e; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #f0f9ff; border-color: #0369a1; color: #0c4a6e; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #b91c1c; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #78350f;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #0f172a;
+    color: #ffffff;
+    outline: 2px solid #b91c1c;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 16px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+  }
+
+  /* 헤더 */
+  .accent-strip {
+    display: flex;
+    height: 4px;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+  .accent-strip .a-red  { flex: 1; background: #b91c1c; }
+  .accent-strip .a-blue { flex: 1; background: #0369a1; }
+
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #0f172a;
+    padding-bottom: 6px;
+    margin-bottom: 9px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 17.5px;
+    font-weight: 900;
+    color: #0f172a;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.6px; color: #475569; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.8px;
+    color: #0c4a6e;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시적 색상) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    background: linear-gradient(135deg, #991b1b 0%, #1e293b 50%, #0369a1 100%);
+    color: #ffffff;
+    padding: 8px 11px;
+    border-radius: 8px;
+    margin-bottom: 9px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 5px; font-size: 10.4px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #0f172a;
+    font-size: 10.2px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.3px; font-weight: 500; color: #f1f5f9; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 11.5px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 9px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #f0f9ff;
+    border-bottom: 1.5px solid #bae6fd;
+    padding: 5px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.red   { background: #fef2f2; border-bottom-color: #fecaca; }
+  .sec-head.amber { background: #fffbeb; border-bottom-color: #fde68a; }
+  .sec-head.dark {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border-bottom-color: #0f172a;
+    color: #ffffff;
+  }
+  .sec-head.crimson {
+    background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%);
+    border-bottom-color: #7f1d1d;
+    color: #ffffff;
+  }
+  .sec-head.cobalt {
+    background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%);
+    border-bottom-color: #0c4a6e;
+    color: #ffffff;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.8px;
+    font-weight: 800;
+    color: #0c4a6e;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-head.red h2     { color: #991b1b; }
+  .sec-head.amber h2   { color: #92400e; }
+  .sec-head.dark h2    { color: #ffffff; }
+  .sec-head.crimson h2 { color: #ffffff; }
+  .sec-head.cobalt h2  { color: #ffffff; }
+  .sec-tag {
+    font-size: 9.3px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    white-space: nowrap;
+  }
+  .sec-head.dark .sec-tag,
+  .sec-head.crimson .sec-tag,
+  .sec-head.cobalt .sec-tag {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .sec-body { padding: 7px 9.5px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 16px; }
+  .sec-body li { margin-bottom: 3px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 4px 0; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.3px;
+    margin-top: 3px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #cbd5e1;
+    padding: 3.5px 5.5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table th {
+    background: #0f172a;
+    color: #ffffff;
+    font-weight: 800;
+  }
+  table.mini-table tr:nth-child(even) td { background: #f8fafc; }
+  table.mini-table tr.r-red td   { background: #fef2f2; }
+  table.mini-table tr.r-blue td  { background: #f0f9ff; }
+  table.mini-table tr.r-amber td { background: #fffbeb; }
+  table.mini-table tr.r-green td { background: #f0fdf4; }
+
+  code {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 3px;
+    padding: 0 3.5px;
+    font-family: inherit;
+    font-size: 9.8px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .c-red   { color: #b91c1c; font-weight: 800; }
+  .c-blue  { color: #0369a1; font-weight: 800; }
+  .c-amber { color: #92400e; font-weight: 800; }
+  .c-green { color: #166534; font-weight: 800; }
+
+  .alert-strip {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3.5px solid #b91c1c;
+    border-radius: 6px;
+    padding: 5px 7.5px;
+    font-size: 10.1px;
+    margin-top: 5px;
+    color: #7f1d1d;
+  }
+  .tip-strip {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #b45309;
+    border-radius: 6px;
+    padding: 5px 7.5px;
+    font-size: 10.1px;
+    margin-top: 5px;
+    color: #78350f;
+  }
+
+  .choice-inline-red {
+    display: inline-block;
+    background: #b91c1c;
+    color: #ffffff;
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  .choice-inline-blue {
+    display: inline-block;
+    background: #0369a1;
+    color: #ffffff;
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+    .page-card { padding: 14px; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 10.2px; line-height: 1.38; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .accent-strip .a-red, .accent-strip .a-blue, .flow-banner,
+    .sec-head, .sec-head.red, .sec-head.amber, .sec-head.dark, .sec-head.crimson, .sec-head.cobalt,
+    table.mini-table th, table.mini-table tr.r-red td, table.mini-table tr.r-blue td,
+    table.mini-table tr.r-amber td, table.mini-table tr.r-green td,
+    .choice-inline-red, .choice-inline-blue, .alert-strip, .tip-strip, .credits-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Kuukiyomi.html" class="btn-web">📖 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">🔴🔵 Kuukiyomi v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== A4 단일 페이지 완전 요약 ==================== -->
+  <div class="page-card">
+    <div class="accent-strip" aria-hidden="true">
+      <div class="a-red"></div>
+      <div class="a-blue"></div>
+    </div>
+
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🔴🔵 다함께 쿠키요미, 궁극의 이지선다 — 플레이어 에이드</h1>
+        <div class="aid-subtitle">3~8인 · 10~20분 (1~3바퀴) · MOGURA ENTERTAINMENT / G-MODE 검수 · 한국어판 엠티에스게임즈 v1.0</div>
+      </div>
+      <div class="credits-tag">
+        <strong>공식 한국어판 규칙서 v1.0</strong><br>
+        서로의 가치관을 분위기를 읽고 판단!
+      </div>
+    </div>
+
+    <div class="flow-banner">
+      <div class="flow-step"><span class="flow-num">1</span><div>선 결정 <span class="flow-sub">(첫 출제자)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">2</span><div>주제·선택 <span class="flow-sub">(3회 리드로우 / 뒷면 투표)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">3</span><div>토론·추측 <span class="flow-sub">(선 제외 전원 뒷면 투표)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">4</span><div>일제 공개 <span class="flow-sub">(구호 후 토큰·행복 포인트)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">5</span><div>돌이켜 보기 <span class="flow-sub">(이유 대화·힌트)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">6</span><div>선 교대 <span class="flow-sub">(시계 방향 1~3바퀴)</span></div></div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <!-- 구성물 & 게임 준비 -->
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>📦 내용물 &amp; 게임 준비 (A · B · C)</h2>
+            <span class="sec-tag">주제 108장 · 토큰 64개</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table" style="margin-top:0;">
+              <thead>
+                <tr><th style="width:76px;">구성물</th><th style="width:52px;">수량</th><th>내용 및 세팅</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-blue"><td><strong>주제 카드</strong></td><td><strong>108장</strong></td><td><code>생활</code>·<code>업무</code>·<code>연애</code>·<code>자유</code> 각 27장 <em>(테마별 공백 카드 2장 포함)</em></td></tr>
+                <tr class="r-red"><td><strong>투표 카드</strong></td><td><strong>16장</strong></td><td><span class="c-red">빨강 8장</span> + <span class="c-blue">파랑 8장</span> → 각자 색별 <strong>1장씩(총 2장)</strong> 배분</td></tr>
+                <tr><td><strong>쿠키요미 토큰</strong></td><td><strong>64개</strong></td><td>테이블 중앙에 모두 모아 놓음</td></tr>
+              </tbody>
+            </table>
+            <ul style="margin-top:5px;">
+              <li><strong>준비 A:</strong> 4가지 테마별로 각각 더미를 만들어 준비.</li>
+              <li><strong>준비 B:</strong> 모든 플레이어가 빨강·파랑 투표 카드를 1장씩 수령.</li>
+              <li><strong>준비 C:</strong> 쿠키요미 토큰을 가운데에 모아 배치.</li>
+            </ul>
+            <div class="tip-strip">
+              <strong>※ 변형 세팅 허용:</strong> 4개 테마를 나누지 않고 <strong>전체 섞어 플레이</strong>하거나, <strong>한 가지 테마만</strong> 골라 즐겨도 OK!
+            </div>
+          </div>
+        </div>
+
+        <!-- 4대 테마 & 공식 카드 구조 -->
+        <div class="sec-box">
+          <div class="sec-head cobalt">
+            <h2>🃏 4대 주제 테마 &amp; 선택지 색상 배치</h2>
+            <span class="sec-tag">좌=빨강 / 우=파랑</span>
+          </div>
+          <div class="sec-body">
+            <p style="font-size:10px; color:#475569;">주제 카드 앞면은 항상 <strong>왼쪽이 빨강</strong>, <strong>오른쪽이 파랑</strong> 선택지입니다.</p>
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:56px;">테마</th><th>공식 예시 질문 &amp; 이지선다</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>🏠 생활</strong><br>(27장)</td>
+                  <td><em>집에 있으면 더 싫은 쪽은?</em><br><span class="choice-inline-red">🔴 나방 10마리</span> vs <span class="choice-inline-blue">🔵 모기 100마리</span></td>
+                </tr>
+                <tr>
+                  <td><strong>💼 업무</strong><br>(27장)</td>
+                  <td><em>고른다면 어느 쪽?</em><br><span class="choice-inline-red">🔴 연봉을 주사위로 정하기</span> vs <span class="choice-inline-blue">🔵 근무지를 다트로 정하기</span></td>
+                </tr>
+                <tr>
+                  <td><strong>❤️ 연애</strong><br>(27장)</td>
+                  <td><em>사귄다면 어느 쪽?</em><br><span class="choice-inline-red">🔴 한결같은 백수</span> vs <span class="choice-inline-blue">🔵 바람둥이 부자</span></td>
+                </tr>
+                <tr>
+                  <td><strong>✨ 자유</strong><br>(27장)</td>
+                  <td><em>얻는다면 어느 쪽?</em><br><span class="choice-inline-red">🔴 미래로 가는 능력</span> vs <span class="choice-inline-blue">🔵 과거로 돌아가는 능력</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <!-- 6단계 라운드 상세 -->
+        <div class="sec-box">
+          <div class="sec-head crimson">
+            <h2>🔄 플레이 방법 6단계 상세</h2>
+            <span class="sec-tag">구호: 「다함께 쿠키요미」</span>
+          </div>
+          <div class="sec-body">
+            <ol>
+              <li><strong>선 정하기:</strong> 첫 번째 선(출제자)을 정합니다.</li>
+              <li><strong>주제 선택 &amp; 선의 투표:</strong> 선이 4가지 테마 중 1가지를 골라 1장을 뽑습니다(<strong>※ 세 번까지 다시 뽑기 가능</strong>). 두 선택지 중 하나를 골라 해당 색 투표 카드(<span class="c-red">빨강</span>/<span class="c-blue">파랑</span>)를 <strong>뒷면으로</strong> 내려놓습니다.</li>
+              <li><strong>토론 및 추측의 시간:</strong> 선을 제외한 나머지 플레이어들은 선이 어느 쪽을 골랐는지 토론하며 추측한 뒤, 추측한 투표 카드를 <strong>뒷면으로</strong> 자기 앞에 내려놓습니다.</li>
+              <li><strong>일제 공개 &amp; 토큰 분배:</strong> <strong>「다함께 쿠키요미」</strong> 구호에 맞춰 일제히 공개! 선과 <strong>같은 색 카드</strong>를 낸 플레이어에게 선이 중앙의 <strong>쿠키요미 토큰을 1개씩</strong> 나누어 줍니다.</li>
+              <li><strong>돌이켜 보는 시간 (이야기하기):</strong> 선이 해당 색을 고른 이유, 다른 플레이어라면 무엇을 골랐을지 대화합니다. <em>(서로의 가치관 이해 + 다음 차례 힌트!)</em></li>
+              <li><strong>선 교대 &amp; 반복:</strong> 선을 <strong>시계 방향</strong>으로 옆 사람에게 넘기고 <strong>2~5과정</strong>을 반복합니다.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 득점 · 행복 포인트 · 승리 조건 -->
+        <div class="sec-box">
+          <div class="sec-head amber">
+            <h2>🏆 득점 규칙 · 행복 포인트 &amp; 종료</h2>
+            <span class="sec-tag">1~3바퀴 후 최다 토큰</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table" style="margin-top:0;">
+              <thead>
+                <tr><th style="width:92px;">결과</th><th>토큰 획득</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-blue"><td><strong>일반 적중</strong></td><td>선과 같은 색을 낸 플레이어 각자 <strong>+1개</strong> <em>(선 0개)</em></td></tr>
+                <tr class="r-amber"><td><strong>★ 전원 일치</strong><br>(행복 포인트)</td><td><strong>모든 플레이어 +1개</strong> + <strong>선 본인도 「행복 포인트」로 +1개!</strong></td></tr>
+                <tr class="r-red"><td><strong>전원 오답</strong></td><td>토큰 지급 없음 → 바로 STEP 5 대화 진행</td></tr>
+                <tr class="r-green"><td><strong>게임 종료·승리</strong></td><td><strong>1~3번 정도 차례가 돈 후</strong> 토큰 합계 최다 플레이어가 <strong>「쿠키요미 왕(킹)·여왕(퀸)」</strong>!</td></tr>
+              </tbody>
+            </table>
+            <div class="alert-strip">
+              <strong>※ 토큰 부족 시 처리:</strong> 모두가 분위기를 너무 잘 읽어 64개 토큰이 도중에 부족해지면 <strong>주변의 물건으로 대체</strong>하여 계속 진행합니다.
+            </div>
+            <div class="tip-strip">
+              <strong>💡 공백 카드 8장 활용:</strong> 테마별 2장씩 제공되는 공백 카드에 우리 모임만의 질문을 직접 작성해 섞어 넣을 수 있습니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!matches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function jump(n) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (n + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const t = (q || '').trim();
+        if (!t) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, t)); });
+        if (matches.length) jump(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); jump(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => jump(idx - 1));
+      nextBtn.addEventListener('click', () => jump(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

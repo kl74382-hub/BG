@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>넥스트 스테이션: 런던 (Next Station: London) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.3px;
+    line-height: 1.44;
+    color: #1e293b;
+    background-color: #f1f5f9;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(17, 36, 86, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #1e293b;
+    color: #93c5fd;
+    border-color: #1c3f94;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #112456;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #0a1738;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #1c3f94;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #eff6ff;
+    border-color: #1c3f94;
+    color: #112456;
+  }
+  .badge-game {
+    background: #fdf2f8;
+    color: #9d174d;
+    border: 1px solid #f472b6;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 360px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #1c3f94;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(28, 63, 148, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #64748b; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #112456; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #eff6ff; border-color: #1c3f94; color: #112456; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #be123c; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #854d0e;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #112456;
+    color: #ffffff;
+    outline: 2px solid #be123c;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 15px 19px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+  }
+  .page-divider {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #112456;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 17.5px;
+    font-weight: 900;
+    color: #112456;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.6px; color: #475569; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.8px;
+    color: #112456;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #112456 0%, #1c3f94 58%, #9d174d 100%);
+    color: #ffffff;
+    padding: 7px 11px;
+    border-radius: 8px;
+    margin-bottom: 9px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 6px; font-size: 10.6px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #112456;
+    font-size: 10.2px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.4px; font-weight: 500; color: #e2e8f0; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 12px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 8px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #eff6ff;
+    border-bottom: 1.5px solid #bfdbfe;
+    padding: 4.5px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.green  { background: #f0fdf4; border-bottom-color: #bbf7d0; }
+  .sec-head.amber  { background: #fffbeb; border-bottom-color: #fde68a; }
+  .sec-head.pink   { background: #fdf2f8; border-bottom-color: #fbcfe8; }
+  .sec-head.purple { background: #faf5ff; border-bottom-color: #e9d5ff; }
+  .sec-head.red    { background: #fef2f2; border-bottom-color: #fecaca; }
+  .sec-head.dark   {
+    background: linear-gradient(135deg, #112456 0%, #1c3f94 100%);
+    border-bottom-color: #0a1738;
+    color: #ffffff;
+  }
+  .sec-head.crimson {
+    background: linear-gradient(135deg, #831843 0%, #be123c 100%);
+    border-bottom-color: #500724;
+    color: #ffffff;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.8px;
+    font-weight: 800;
+    color: #112456;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-head.green h2   { color: #166534; }
+  .sec-head.amber h2   { color: #92400e; }
+  .sec-head.pink h2    { color: #9d174d; }
+  .sec-head.purple h2  { color: #6b21a8; }
+  .sec-head.red h2     { color: #991b1b; }
+  .sec-head.dark h2    { color: #ffffff; }
+  .sec-head.crimson h2 { color: #ffffff; }
+  .sec-tag {
+    font-size: 9.3px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    white-space: nowrap;
+  }
+  .sec-head.dark .sec-tag,
+  .sec-head.crimson .sec-tag {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .sec-body { padding: 6.5px 9px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 15px; }
+  .sec-body li { margin-bottom: 2.5px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 4px 0; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.2px;
+    margin-top: 3px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #cbd5e1;
+    padding: 3px 5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table th {
+    background: #112456;
+    color: #ffffff;
+    font-weight: 800;
+  }
+  table.mini-table.center th, table.mini-table.center td {
+    text-align: center;
+    padding: 3px 2px;
+  }
+  table.mini-table tr:nth-child(even) td { background: #f8fafc; }
+  table.mini-table tr.r-purple td { background: #faf5ff; }
+  table.mini-table tr.r-blue td   { background: #eff6ff; }
+  table.mini-table tr.r-pink td   { background: #fdf2f8; }
+  table.mini-table tr.r-green td  { background: #f0fdf4; }
+  table.mini-table tr.r-amber td  { background: #fffbeb; }
+  table.mini-table tr.r-red td    { background: #fef2f2; }
+
+  code {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 3px;
+    padding: 0 3.5px;
+    font-family: inherit;
+    font-size: 9.8px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .c-purple { color: #6b21a8; font-weight: 800; }
+  .c-blue   { color: #1d4ed8; font-weight: 800; }
+  .c-pink   { color: #9d174d; font-weight: 800; }
+  .c-green  { color: #166534; font-weight: 800; }
+  .c-red    { color: #b91c1c; font-weight: 800; }
+  .c-amber  { color: #92400e; font-weight: 800; }
+
+  .alert-strip {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3.5px solid #be123c;
+    border-radius: 6px;
+    padding: 4.5px 7px;
+    font-size: 10px;
+    margin-top: 5px;
+    color: #7f1d1d;
+  }
+  .tip-strip {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #d97706;
+    border-radius: 6px;
+    padding: 4.5px 7px;
+    font-size: 10px;
+    margin-top: 5px;
+    color: #78350f;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+    .page-card { padding: 14px; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 9.8px; line-height: 1.34; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .flow-banner, .sec-head, .sec-head.green, .sec-head.amber, .sec-head.pink, .sec-head.purple, .sec-head.red, .sec-head.dark, .sec-head.crimson,
+    table.mini-table th, table.mini-table tr.r-purple td, table.mini-table tr.r-blue td, table.mini-table tr.r-pink td,
+    table.mini-table tr.r-green td, table.mini-table tr.r-amber td, table.mini-table tr.r-red td,
+    .alert-strip, .tip-strip, .credits-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="NextStationLondon.html" class="btn-web">📖 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">🚇 Next Station: London v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 1: 기본 규칙 · 건설 제약 · 특별 역/카드 · 점수 계산 ==================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🚇 넥스트 스테이션: 런던 (Next Station: London) — 플레이어 에이드 (1/2)</h1>
+        <div class="aid-subtitle">1~4인 · 25분 · 8세 이상 · 총 4라운드 · Matthew Dunstan / Blue Orange · MTS Games v1.0</div>
+      </div>
+      <div class="credits-tag">
+        <strong>공식 한국어판 통합 요약</strong><br>
+        기본판 + 추가 모듈 2종 + 오픈 데이 + 1인
+      </div>
+    </div>
+
+    <div class="flow-banner">
+      <div class="flow-step"><span class="flow-num">1</span><div>출발 역 확인 <span class="flow-sub">(보라□ · 초록△ · 분홍○ · 파랑⬠)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">2</span><div>노선 건설 <span class="flow-sub">(5~10차례 · 5번째 지하역 공개 시 종료)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">3</span><div>노선 정산 <span class="flow-sub">((구역×최다역)+강×2 · 관광지 ×표시)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">4</span><div>다음 준비 <span class="flow-sub">(색연필·관리자 왼쪽 이동 / 4R 생략)</span></div></div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <!-- 초기 세팅 & 인원별 색연필 -->
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>⚙️ 초기 세팅 &amp; 인원별 색연필 순환</h2>
+            <span class="sec-tag">첫 관리자: 최근 지하철 탑승자</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li>각자 <strong>런던 지도 시트 1장 + 색연필 1개</strong> 수령 (첫 게임은 추가 모듈 제외 권장).</li>
+              <li><strong>4인:</strong> 1개씩 배분 → 라운드 종료 시 전원 <strong>왼쪽</strong>으로 전달.</li>
+              <li><strong>3인:</strong> 남은 1개를 아무 2명 사이에 배치. 오른쪽에 미사용 색연필이 있으면 그것을 가져오고, 오른쪽 플레이어는 방금 쓴 색연필을 사이에 둠.</li>
+              <li><strong>2인:</strong> 남은 2개를 양 플레이어 왼쪽에 1개씩 배치 (동일 순환).</li>
+              <li><strong>1인:</strong> 색연필 4개를 원하는 순서대로 앞에 배치해 순서대로 사용.</li>
+            </ul>
+            <table class="mini-table center" style="margin-top:5px;">
+              <thead>
+                <tr><th>보라선</th><th>초록선</th><th>분홍선</th><th>파란선</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="c-purple">□ 사각형 출발</td>
+                  <td class="c-green">△ 삼각형 출발</td>
+                  <td class="c-pink">○ 원 출발</td>
+                  <td class="c-blue">⬠ 오각형 출발</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 역 카드 11장 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>🃏 역 카드 11장 구성 &amp; 라운드 종료</h2>
+            <span class="sec-tag">매 라운드 11장 재셔플</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:88px;">구분</th><th style="width:36px;">장수</th><th>기호 구성 &amp; 역할</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-blue">
+                  <td><strong>지상역 (파랑)</strong></td>
+                  <td><strong>6장</strong></td>
+                  <td><code>□</code> <code>△</code> <code>⬠</code> <code>○</code> 각 1 + <strong>만능 1</strong> + <strong>선로 전환기 1</strong></td>
+                </tr>
+                <tr class="r-pink">
+                  <td><strong>지하역 (분홍/노랑)</strong></td>
+                  <td><strong>5장</strong></td>
+                  <td><code>□</code> <code>△</code> <code>⬠</code> <code>○</code> 각 1 + <strong>만능 1</strong> → <strong>5번째 공개 시 종료!</strong></td>
+                </tr>
+              </tbody>
+            </table>
+            <p style="margin-top:4px; font-size:9.8px; color:#475569;">• 공개한 카드는 전부 보이게 펼침. 5번째 지하역 공개 시 그 마지막 구간까지 그린 뒤 라운드 종료.</p>
+          </div>
+        </div>
+
+        <!-- 특별 역 & 특별 카드 -->
+        <div class="sec-box">
+          <div class="sec-head purple">
+            <h2>⭐ 특별 역 &amp; 특별 카드</h2>
+            <span class="sec-tag">지도: 13구역(주9+부4)</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>중앙역 (<code>?</code>):</strong> 정중앙 위치. 어떤 기호 카드가 나와도 연결 가능. <strong>5개 관광지 중 1곳</strong> 포함.</li>
+              <li><strong>관광지 (5곳, 방위표):</strong> 노선 연결 시 라운드 종료 때 트랙에 <code>×</code> 표시. 타 색상 노선 재방문 시에도 매 라운드 중복 카운트!</li>
+              <li><strong>만능 카드 (2장):</strong> 원하는 기호의 역에 새 구간 연결 가능.</li>
+              <li><strong>선로 전환기 (지상 1장):</strong> 공개 시 <strong>즉시 다음 카드 1장 추가 공개</strong>. 현재 노선의 <strong>이미 포함된 원하는 역</strong>에서 새 분기 시작 가능 (이후 새 분기 끝점에서도 계속 연장). <span class="c-red">1~2번째 차례에 나오면 무시!</span></li>
+              <li><strong>환승역 (2R~):</strong> 2개 이상 서로 다른 노선이 만나는 역. <strong>출발 역</strong>도 타 라운드에 일반 역으로 연결해 환승역 생성 가능.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <!-- 7대 건설 규칙 -->
+        <div class="sec-box">
+          <div class="sec-head crimson">
+            <h2>🚫 지하철 노선 건설 7대 필수 규칙</h2>
+            <span class="sec-tag">에러플 주의</span>
+          </div>
+          <div class="sec-body">
+            <ol>
+              <li><strong>선택사항:</strong> 못 그리거나 원치 않으면 카드를 무시(패스) 가능.</li>
+              <li><strong>회색 점선 직선:</strong> 항상 인쇄된 회색 점선을 따라 수평·수직·대각선 <strong>하나의 직선</strong>으로 2역 연결.</li>
+              <li><strong>출발 &amp; 연장:</strong> 첫 구간은 반드시 <strong>이번 색 출발 역</strong>에서 시작. 이후 모든 구간은 <strong>현재 노선의 끝점</strong>(분기 끝점 포함)에서 시작. <em>(예외: 선로 전환기)</em></li>
+              <li><strong>중간 역 통과 금지:</strong> 1개 구간이 도중에 다른 역을 건너뛰거나 통과 불가.</li>
+              <li><strong>선로 교차 금지:</strong> 이미 그려진 구간(자신·타 색상 모두) 위를 가로질러 교차 불가. <em>(역에서의 만남=환승만 허용)</em></li>
+              <li><strong>동일 노선 루프 금지:</strong> 이미 같은 노선에 포함된 역으로 되돌아갈 수 없음.</li>
+              <li><strong class="c-red">동일 2역 중복 구간 금지:</strong> 동일한 2개 역 사이에는 구간을 <strong>1개 초과</strong>하여 그릴 수 없음 — <strong>다른 색상 노선이라도 이미 연결된 두 역 사이에 덧그리기 절대 불가!</strong></li>
+            </ol>
+            <div class="alert-strip">
+              <strong>핵심 기억법:</strong> 두 노선은 <strong>역(점)</strong>에서는 얼마든지 만날 수 있지만(환승역), <strong>선로(선분)</strong>는 교차도 공유(덧그리기)도 절대 불가!
+            </div>
+          </div>
+        </div>
+
+        <!-- 라운드 노선 점수 & 최종 점수 -->
+        <div class="sec-box">
+          <div class="sec-head green">
+            <h2>🧮 라운드 점수 &amp; 최종 점수 계산</h2>
+            <span class="sec-tag">4R 종료 후 합산</span>
+          </div>
+          <div class="sec-body">
+            <p><strong>[매 라운드 노선 총점]</strong> <code>(통과 구역 수 × 최다 구역 역 수) + (템스강 통과 × 2)</code></p>
+            <ul style="margin-bottom:5px;">
+              <li><strong>통과 구역 수(<code>#</code>):</strong> 주 9 + 부 4 중 통과한 각기 다른 구역 수 (최대 13).</li>
+              <li><strong>최다 구역 역 수(<code>○+</code>):</strong> 이 노선이 가장 많은 역을 연결한 단 1개 구역의 역 수.</li>
+              <li><strong>템스강 통과:</strong> 강을 건너는 구간 1개마다 <code>+2점</code>.</li>
+              <li><strong>관광지 체크:</strong> 이 노선에 포함된 관광지 수만큼 하단 트랙 왼쪽부터 <code>×</code> 표시 (최대 10칸).</li>
+            </ul>
+
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:92px;">최종 점수 항목</th><th>계산 방식</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-pink"><td><strong>① 4개 노선 합</strong></td><td>4라운드 동안 얻은 4개 노선 점수 총합.</td></tr>
+                <tr class="r-amber"><td><strong>② 관광지 점수</strong></td><td>트랙에서 <strong><code>×</code> 없는 맨 왼쪽 칸의 숫자</strong> (최대 25점).</td></tr>
+                <tr class="r-green"><td><strong>③ 환승역 점수</strong></td><td>2노선 <code>×2점</code> / 3노선 <code>×5점</code> / 4노선 <code>×9점</code> 합산.</td></tr>
+                <tr class="r-blue"><td><strong>④ 공용 목표</strong></td><td>(모듈 적용 시) 달성한 목표 1개당 <code>+10점</code>.</td></tr>
+              </tbody>
+            </table>
+
+            <table class="mini-table center" style="margin-top:5px;">
+              <thead>
+                <tr><th>관광지 ×</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10+</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-amber"><td><strong>점수</strong></td><td><strong>0</strong></td><td><strong>1</strong></td><td><strong>2</strong></td><td><strong>4</strong></td><td><strong>6</strong></td><td><strong>8</strong></td><td><strong>11</strong></td><td><strong>14</strong></td><td><strong>17</strong></td><td><strong>21</strong></td><td><strong>25</strong></td></tr>
+              </tbody>
+            </table>
+
+            <div class="tip-strip">
+              <strong>🏆 동률 처리:</strong> 최종 점수 동률 시 <strong>단일 노선 1개 최고 점수</strong> 비교 → 여전히 동률 시 공동 승리.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: 추가 모듈 · 오픈 데이 · 1인 모드 · 공식 FAQ ==================== -->
+  <div class="page-card page-divider">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🚇 넥스트 스테이션: 런던 — 추가 모듈 · 오픈 데이 · 1인 · FAQ (2/2)</h1>
+        <div class="aid-subtitle">공용 목표(5) · 색연필 능력(4) · 오픈 데이 프로모(4) · 1인 등급표 · 공식 규칙 명확화 요약</div>
+      </div>
+      <div class="credits-tag">
+        <strong>확장 모듈 &amp; 규칙 체크리스트</strong><br>
+        단독/조합 적용 및 1인 호환
+      </div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <!-- 공용 목표 5종 -->
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>🎯 추가 모듈 ①: 공용 목표 (5장 중 2장)</h2>
+            <span class="sec-tag">달성당 +10점</span>
+          </div>
+          <div class="sec-body">
+            <p style="font-size:9.8px; color:#475569;">5장 중 2장 앞면 공개. 4라운드 전체 네트워크 기준으로 각 독립 달성 시 <code>+10점</code>(최대 +20점).</p>
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:98px;">목표</th><th>달성 조건 (전체 네트워크 기준)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>환승역 8+ (<code>8≠</code>)</strong></td><td>2개 이상 노선이 연결된 환승역 <strong>8개 이상</strong> 포함.</td></tr>
+                <tr><td><strong>전 구역 (<code>13</code>)</strong></td><td>도시의 <strong>13개 구역(주9+부4) 모두</strong> 1개 이상 역 연결.</td></tr>
+                <tr><td><strong>관광지 (<code>×5</code>)</strong></td><td>도시에 있는 <strong>5개 관광지 모두</strong> 연결. <em>(오픈 데이: <strong>5개 이상</strong>)</em></td></tr>
+                <tr><td><strong>중앙 9역 (<code>?</code>)</strong></td><td>도시 <strong>중앙 구역의 9개 역 전부</strong> 연결.</td></tr>
+                <tr><td><strong>템스강 (<code>×6</code>)</strong></td><td>전체 네트워크에서 <strong>템스강 6회 이상</strong> 통과.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 색연필 능력 4종 -->
+        <div class="sec-box">
+          <div class="sec-head pink">
+            <h2>✏️ 추가 모듈 ②: 색연필 능력 (카드 4장)</h2>
+            <span class="sec-tag">라운드당 1회 · 색연필과 이동</span>
+          </div>
+          <div class="sec-body">
+            <p style="font-size:9.8px; color:#475569;">색연필 4개(미사용 포함)에 1장씩 앞면 배정. 사용 시 뒷면 뒤집고, 라운드 종료 시 <strong>색연필과 함께 왼쪽 전달</strong>.</p>
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:94px;">능력</th><th>효과 및 주의사항</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-blue"><td><strong>🔁 2구간 건설</strong></td><td>이번 차례 카드와 <strong>같은 기호</strong>의 다른 역에 2번째 구간 추가. <span class="c-red">만능 카드 후 사용 시 첫 구간 역과 같은 기호로 연결!</span></td></tr>
+                <tr class="r-purple"><td><strong>🃏 만능 변환</strong></td><td>이번 차례 뒤집힌 역 카드를 <strong>만능 카드</strong>로 취급.</td></tr>
+                <tr class="r-pink"><td><strong>🔀 전환기 적용</strong></td><td>이번 차례를 <strong>선로 전환기</strong>가 나온 것처럼 취급 (원하는 역 분기).</td></tr>
+                <tr class="r-green"><td><strong>⭕ 역 2배 (<code>×2</code>)</strong></td><td>현재 노선 역 1개에 점선 원 표시 → 구역 역 수 <strong>2개로 계산</strong>. <span class="c-red">이번 라운드 노선 1개에만 적용!</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 오픈 데이 프로모 -->
+        <div class="sec-box">
+          <div class="sec-head crimson">
+            <h2>🏛️ 프로모 확장: 오픈 데이 (Open Day)</h2>
+            <span class="sec-tag">4장 중 1장 공개</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>세팅:</strong> 1R 관리자가 오픈 데이 카드 4장 중 <strong>1장 무작위 공개</strong> (3장 보관).</li>
+              <li><strong>시트 표시:</strong> 지정된 <strong>구역 중앙 역</strong> 주변에 전원 <strong>관광지 기호(방위표)</strong> 그리기.</li>
+              <li><strong>효과:</strong> 해당 역이 <strong>6번째 관광지</strong>가 되어 매 라운드 관광지 수에 합산.</li>
+              <li><strong>모듈 호환:</strong> 추가 모듈 2종 모두 호환. 공용 목표 <code>×5</code>는 <strong>"5개 이상 연결"</strong>로 완화!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <!-- 1인 모드 -->
+        <div class="sec-box">
+          <div class="sec-head green">
+            <h2>👤 1인 모드 (Solo Mode) &amp; 등급표</h2>
+            <span class="sec-tag">모듈당 -10점 보정</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>세팅:</strong> 4개 색연필을 <strong>원하는 순서</strong>대로 앞에 배치 후 순서대로 4라운드 진행.</li>
+              <li><strong>모듈 보정:</strong> 공용 목표 또는 색연필 능력 모듈 사용 시, 등급 판정 전 <strong>사용 모듈 1개당 <code>-10점</code></strong> 차감! (2개 모두 사용 시 <code>-20점</code>)</li>
+            </ul>
+            <table class="mini-table" style="margin-top:5px;">
+              <thead>
+                <tr><th style="width:86px;">보정 후 점수</th><th style="width:94px;">등급</th><th>시장 평가</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-red"><td><strong>90점 미만</strong></td><td><strong>종착역 하차</strong></td><td>소매를 걷어붙이고 더 노력 필요</td></tr>
+                <tr class="r-amber"><td><strong>91 ~ 105점</strong></td><td><strong>터널 재도전</strong></td><td>올바른 선로 전환기 활용 권장</td></tr>
+                <tr class="r-amber"><td><strong>106 ~ 120점</strong></td><td><strong>계획 승인</strong></td><td>건설팀장 자리 예약!</td></tr>
+                <tr class="r-purple"><td><strong>121 ~ 135점</strong></td><td><strong>현장 관리자</strong></td><td>여행객 대만족, 목표가 코앞</td></tr>
+                <tr class="r-blue"><td><strong>136 ~ 150점</strong></td><td><strong>시장 공식 고용</strong></td><td>지하철 네트워크 확장 고용 확정</td></tr>
+                <tr class="r-green"><td><strong>150점 초과</strong></td><td><strong>운송 전문가</strong></td><td>땅속을 훤히 아는 최고의 전문가!</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 공식 규칙 FAQ 핵심 -->
+        <div class="sec-box">
+          <div class="sec-head amber">
+            <h2>⚠️ 에러플 방지 공식 규칙 FAQ 핵심</h2>
+            <span class="sec-tag">규칙서 + BGG 검증</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>다른 색 중복 구간 금지:</strong> 이미 선이 그어진 두 역 사이에는 <strong>색이 달라도</strong> 두 번째 선을 그릴 수 없음 (규칙서 p.8 도해 ❌).</li>
+              <li><strong>선로 교차 금지:</strong> 다른 색 선로라도 선분 중간 교차 불가 (오직 역에서만 환승).</li>
+              <li><strong>초반 선로 전환기:</strong> 라운드 <strong>1번째 또는 2번째 차례</strong>에 나오면 효과 무시하고 다음 카드 공개.</li>
+              <li><strong>분기 이후 연장:</strong> 선로 전환기로 생긴 새 분기의 끝점도 해당 라운드 끝까지 계속 연장 가능.</li>
+              <li><strong>관광지 재방문:</strong> 같은 관광지를 다른 색 노선들이 각각 방문하면 매 라운드 모두 카운트 (트랙 상한 10칸 = 25점).</li>
+              <li><strong>출발 역 환승:</strong> 4개 출발 역도 타 라운드에 일반 역으로 연결해 환승역 점수 획득 가능.</li>
+              <li><strong>만능 + 2구간 능력:</strong> 만능 카드 후 2구간 연속 건설 시 <strong>첫 구간과 같은 기호</strong>의 역으로 2번째 구간 연결 필수.</li>
+              <li><strong>역 2배(<code>×2</code>) 범위:</strong> 점선 원 보너스는 해당 라운드 노선 1개에만 적용 (이후 라운드 노선 미적용).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!matches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function jump(n) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (n + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const t = (q || '').trim();
+        if (!t) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, t)); });
+        if (matches.length) jump(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); jump(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => jump(idx - 1));
+      nextBtn.addEventListener('click', () => jump(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
