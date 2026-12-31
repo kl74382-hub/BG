@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>라이벌 시티 (Rival Cities) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.3px;
+    line-height: 1.42;
+    color: #1e293b;
+    background-color: #f3f1eb;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(19, 41, 61, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #1e293b;
+    color: #fde047;
+    border-color: #b45309;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #13293d;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #0b1926;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #1e3a5f;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #fef3c7;
+    border-color: #b45309;
+    color: #78350f;
+  }
+  .badge-game {
+    background: #fef3c7;
+    color: #78350f;
+    border: 1px solid #f59e0b;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 360px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #b45309;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #64748b; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #13293d; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #fef3c7; border-color: #b45309; color: #78350f; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #dc2626; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #854d0e;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #13293d;
+    color: #ffffff;
+    outline: 2px solid #d97706;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 15px 19px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(19, 41, 61, 0.07);
+    border: 1px solid #ddd6c8;
+  }
+  .page-divider {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #13293d;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 17.5px;
+    font-weight: 900;
+    color: #13293d;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.6px; color: #475569; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.8px;
+    color: #78350f;
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #13293d 0%, #1e3a5f 58%, #7f1d1d 100%);
+    color: #ffffff;
+    padding: 7px 11px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #13293d;
+    font-size: 10.2px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.4px; font-weight: 500; color: #e2e8f0; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 12px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 8px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #eff6ff;
+    border-bottom: 1.5px solid #bfdbfe;
+    padding: 4.5px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.green { background: #f0fdf4; border-bottom-color: #bbf7d0; }
+  .sec-head.amber { background: #fffbeb; border-bottom-color: #fde68a; }
+  .sec-head.red   { background: #fef2f2; border-bottom-color: #fecaca; }
+  .sec-head.dark  {
+    background: linear-gradient(135deg, #13293d 0%, #1e3a5f 100%);
+    border-bottom-color: #0b1926;
+    color: #ffffff;
+  }
+  .sec-head.crimson {
+    background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%);
+    border-bottom-color: #450a0a;
+    color: #ffffff;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.8px;
+    font-weight: 800;
+    color: #13293d;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-head.green h2   { color: #166534; }
+  .sec-head.amber h2   { color: #78350f; }
+  .sec-head.red h2     { color: #991b1b; }
+  .sec-head.dark h2    { color: #ffffff; }
+  .sec-head.crimson h2 { color: #ffffff; }
+  .sec-tag {
+    font-size: 9.3px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    white-space: nowrap;
+  }
+  .sec-head.dark .sec-tag,
+  .sec-head.crimson .sec-tag {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .sec-body { padding: 6px 8.5px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 15px; }
+  .sec-body li { margin-bottom: 2.3px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 4px 0; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.1px;
+    margin-top: 3px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #cbd5e1;
+    padding: 2.8px 5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table th {
+    background: #13293d;
+    color: #ffffff;
+    font-weight: 800;
+  }
+  table.mini-table tr:nth-child(even) td { background: #f8fafc; }
+  table.mini-table tr.r-green td { background: #f0fdf4; }
+  table.mini-table tr.r-amber td { background: #fffbeb; }
+  table.mini-table tr.r-red td   { background: #fef2f2; }
+  table.mini-table tr.r-blue td  { background: #eff6ff; }
+
+  code {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 3px;
+    padding: 0 3.5px;
+    font-family: inherit;
+    font-size: 9.8px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .c-green { color: #166534; font-weight: 800; }
+  .c-amber { color: #92400e; font-weight: 800; }
+  .c-red   { color: #b91c1c; font-weight: 800; }
+  .c-blue  { color: #1e40af; font-weight: 800; }
+
+  .alert-strip {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3.5px solid #b91c1c;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 10px;
+    margin-top: 4px;
+    color: #7f1d1d;
+  }
+  .tip-strip {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #d97706;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 10px;
+    margin-top: 4px;
+    color: #78350f;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+    .page-card { padding: 14px; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 9.6px; line-height: 1.32; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .flow-banner, .sec-head, .sec-head.green, .sec-head.amber, .sec-head.red, .sec-head.dark, .sec-head.crimson,
+    table.mini-table th, table.mini-table tr.r-green td, table.mini-table tr.r-amber td,
+    table.mini-table tr.r-red td, table.mini-table tr.r-blue td,
+    .alert-strip, .tip-strip, .credits-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="RivalCities.html" class="btn-web">📖 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">⚓ Rival Cities v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 1: 세팅 · 차례 흐름 · 행동 · 휴식기 · 승리/종료 ==================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">⚓ 라이벌 시티 (Rival Cities) — 플레이어 에이드 (1/2)</h1>
+        <div class="aid-subtitle">알토나 VS 함부르크 · 2인 전용 · Andreas Steding · Deep Print Games / 한국어판 DiceTree Games v1.0</div>
+      </div>
+      <div class="credits-tag">
+        <strong>공식 한국어판 규칙서 v1.0</strong><br>
+        세팅 · 차례 · 행동 · 휴식기 · 승리 조건
+      </div>
+    </div>
+
+    <div class="flow-banner">
+      <div class="flow-step"><span class="flow-num">1</span><div>잉크병 이동 <span class="flow-sub">(시계방향 1칸+: 1~2칸 무료 / 3~4칸 -1 / 5칸+ -2)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">🔔</span><div>종 통과 시 휴식기 <span class="flow-sub">(A~D 전에 8단계 먼저 진행!)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">2</span><div>A~D 행동 택 1 <span class="flow-sub">(A보드 / B손패 / C편지1→A+B / D특수획득)</span></div></div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <!-- 초기 세팅 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>⚙️ 초기 세팅 핵심 (13단계)</h2>
+            <span class="sec-tag">함부르크(빨) vs 알토나(파)</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>보드 &amp; 종:</strong> 명성 트랙이 양측을 향하게 배치. 휴식기 요약표를 종 그림에 맞추고 <strong>종 토큰</strong> 배치.</li>
+              <li><strong>기본 행동 15장:</strong> 흰색 칸 15곳 배치(<em>초플: 1번부터 휴식기 다음 칸부터 시계방향 / 숙련: 무작위</em>). 짙은 노란색 칸 4곳은 특수 카드용.</li>
+              <li><strong>특수 행동 24장:</strong> 더미 배치 → <strong>4장</strong> 짙은 노란색 칸 공개(휴식기 옆 버린 더미 공간 확보).</li>
+              <li><strong>배 21장 → 10장 더미</strong>(11장 제거) → <strong>4장 공개</strong> / <strong>동맹 8장 → 4장 공개</strong>(4장 제거).</li>
+              <li><strong>분쟁 10장 → 7장 더미</strong>(3장 제거) → <strong>3장 공개</strong>(Ⅰ·Ⅱ·Ⅲ) + L자 분쟁 보드 3개 + 마커 <code>0</code>칸.</li>
+              <li><strong>잉크병 &amp; 명성:</strong> 잉크병=휴식기 요약표 아래 칸 / 명성 마커=중립 칸 / 각자 <strong>공장 1개(집게=활성)</strong>.</li>
+              <li><strong>시작 상품:</strong> 선=<code>맥주 1 + 원하는 1</code> / 후=<code>맥주 2 + 원하는 1</code> <em>(추천: 가구)</em>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 잉크병 이동 & A~D 선택 -->
+        <div class="sec-box">
+          <div class="sec-head amber">
+            <h2>🖋️ 잉크병 이동 비용 &amp; A~D 행동 선택</h2>
+            <span class="sec-tag">배 #17: +1칸 무료</span>
+          </div>
+          <div class="sec-body">
+            <p><strong>이동(시계방향 1칸+):</strong> 1~2칸 <code>무료</code> · 3칸 <code>총 1개</code> · 4칸 <code>총 2개</code> · 5칸 <code>총 4개</code> · 6칸 <code>총 6개</code> (5번째 칸부터 칸당 <code>+2개</code>, 원하는 상품 자유 지불).</p>
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:48px;">선택</th><th>효과 및 제한 사항</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-blue"><td><strong>A</strong></td><td>도착 칸의 행동 카드(기본/특수) 실행. <strong>카드는 그 자리에 유지.</strong></td></tr>
+                <tr class="r-green"><td><strong>B</strong></td><td>손의 특수 행동 카드 1장 실행 후 <strong>버린 더미에 앞면 버림</strong>.</td></tr>
+                <tr class="r-amber"><td><strong>C</strong></td><td><strong>편지 1장 선지불</strong> → <strong>A와 B 원하는 순서대로 모두 실행</strong> <em>(배 #18 무료)</em>. 두 행동 교차 불가 / 이번 차례 얻은 편지 사용 불가!</td></tr>
+                <tr><td><strong>D</strong></td><td>도착 칸이 <strong>특수 카드</strong>면 손으로 가져옴(빈칸 유지). <em>기본 카드 불가</em>.</td></tr>
+              </tbody>
+            </table>
+            <p style="margin-top:4px; font-size:9.8px;"><strong>카드 규칙:</strong> 중앙이 찢어진 <strong>분리 카드</strong>는 양쪽 중 택 1 <em>(동맹 그단스크: 둘 다 가능)</em>. 일반 카드는 모든 행동 원하는 순서대로 실행(일부 생략 가능).</p>
+          </div>
+        </div>
+
+        <!-- 개별 행동 총정리 -->
+        <div class="sec-box">
+          <div class="sec-head green">
+            <h2>🎯 개별 행동 총정리 (13종)</h2>
+            <span class="sec-tag">편지 상시 변환 가능</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table" style="margin-top:0;">
+              <thead>
+                <tr><th style="width:68px;">행동</th><th>세부 처리 및 핵심 주의</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-amber"><td><strong>생산</strong></td><td>표기 상품 획득 + <strong>활성 공장(집게)</strong> 원하는 만큼 비활성(X) 뒤집어 <strong>공장당 해당 상품 +1</strong>.</td></tr>
+                <tr class="r-amber"><td><strong>후원받기</strong></td><td>표기 상품 숫자만큼 획득 (공장 사용 불가).</td></tr>
+                <tr class="r-green"><td><strong>기부하기</strong></td><td>표기 자원 지불 → 별 토큰 획득(화살표 횟수 <code>1x/2x</code>까지 반복).</td></tr>
+                <tr><td><strong>상품 변환</strong></td><td>최대 <code>2회</code>, 내 상품 1개 → 공급처 다른 상품 1개 변환.</td></tr>
+                <tr class="r-blue"><td><strong>편지</strong></td><td>표기 수 획득. <strong>[상시]</strong> 언제든 <code>편지 1 + 내 상품 1 → 원하는 상품 1</code> 변환!</td></tr>
+                <tr><td><strong>특수 뽑기</strong></td><td>행동 더미에서 특수 행동 카드 1장 손으로 드로우.</td></tr>
+                <tr><td><strong>공장 건설/재활성</strong></td><td>상품 2개(또는 무료 아이콘) → <strong>활성 공장</strong> 1개 획득 / 재활성화=비활성 공장 1개 집게 면으로 뒤집기.</td></tr>
+                <tr class="r-red"><td><strong>명성 얻기</strong></td><td>하트 마커를 내 도시 쪽으로 <code>1칸</code> 이동. 아이콘은 휴식기 4단계만 적용. <strong>도시 끝 칸 도착 시 즉시 승리!</strong></td></tr>
+                <tr class="r-green"><td><strong>동맹 결성</strong></td><td>보드(무료) 또는 상대(<strong>편지 1장</strong> 지불)에게서 1장 가져옴. <strong>4장 보유 시 즉시 승리!</strong></td></tr>
+                <tr class="r-blue"><td><strong>배 구매</strong></td><td>좌상단 상품 지불 → 즉시 효과 적용 → 빈칸 보충. <strong>상대보다 +3장 시 즉시 승리!</strong></td></tr>
+                <tr class="r-red"><td><strong>분쟁 (⚖)</strong></td><td>소송 비용 지불 → 보너스 + 마커 내 쪽 <code>1칸(✓)</code>(최대 4). 추가 지불로 <code>✓</code>만 추가 가능(<strong>Ⅱ: +1회 / Ⅲ: +2회</strong>, Ⅰ 불가).</td></tr>
+                <tr class="r-amber"><td><strong>판결 (🔨)</strong></td><td><strong>택 1:</strong> ① Ⅰ 분쟁 마커가 내 방향 <code>2·3·4</code>면 즉시 해결(승리+줄 밀기) ② 인접 분쟁 2장 교환(<strong>Ⅰ↔Ⅱ / Ⅱ↔Ⅲ</strong>, 보드·마커 함께 이동, <strong>Ⅰ↔Ⅲ 불가</strong>).</td></tr>
+                <tr><td><strong>약탈</strong></td><td>단순: 상대 상품 <code>1개</code> 강탈 / 대규모: 상대 상품 <code>1~3개</code> 강탈 + <strong>상대 즉시 "명성 얻기" 1회</strong>!</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <!-- 휴식기 8단계 -->
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>🔔 휴식기 8단계 (종 토큰 통과 시)</h2>
+            <span class="sec-tag">A~D 행동 전 먼저 진행</span>
+          </div>
+          <div class="sec-body">
+            <div class="alert-strip" style="margin-top:0; margin-bottom:4px;">
+              이동 &amp; 비용 지불 완료 후 <strong>종 토큰을 내 앞에 가져오고</strong> 진행 (휴식기 요약표 아래 칸 도착도 통과로 간주!).
+            </div>
+            <ol>
+              <li><strong>동맹 유지비:</strong> 동맹마다 종 아이콘 옆 자원 지불해 유지 or 보드 반환 <em>(순서 중요 시 <strong>종 토큰 보유자</strong>부터 1장씩 교대 결정)</em>.</li>
+              <li><strong>배 우위 명성:</strong> 배가 <strong>더 많은 플레이어</strong>가 "명성 얻기" 1회 <em>(동률 무효)</em>.</li>
+              <li><strong>배 휴식기 수입:</strong> <strong><code>#6~#10</code></strong> 배 카드의 휴식기 수입 획득.</li>
+              <li><strong>명성 누적 수입:</strong> 내 도시 쪽에 있으면 <strong>종 아이콘~마커 칸</strong>까지 전부 획득 <em>(1칸 종 시작→2맥주→3옷감→4가죽→5가구→6편지→7별 토큰→8도시 즉시 승리)</em>.</li>
+              <li><strong>Ⅰ 분쟁 해결 &amp; 줄 밀기:</strong>
+                <br>• <code>0</code>: 카드 상자 반환 / <code>1</code>: 해당 도시 <strong>별 토큰 1</strong> + 카드 반환.
+                <br>• <code>2·3·4</code>: 해당 도시 <strong>분쟁 승리!</strong> 카드+하단 보너스 획득 <em>(3승 즉시 승리 / 배 #15 별 +2)</em>.
+                <br>• <strong>밀기:</strong> Ⅰ 보드 빼기 → Ⅱ→Ⅰ, Ⅲ→Ⅱ(보드·마커 동반) → 더미에서 Ⅲ 보충 &amp; 마커 <code>0</code> <em>(더미 소진 시 보충 안 함, 남는 보드·마커 반환)</em>.</li>
+              <li><strong>특수 카드 교체:</strong> 짙은 노란색 칸 4장 모두 버린 더미로 → 새로 4장 공개.</li>
+              <li><strong>공장 전체 재활성화:</strong> 양측 X 면 공장을 모두 집게 면으로 뒤집기.</li>
+              <li><strong>종료 확인:</strong> 아래 4개 중 1개라도 달성 시 종료! 아니면 <strong>종 토큰 반환</strong> 후 이동시킨 플레이어가 <strong>A~D 행동 재개</strong>.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 즉시 승리 & 종료 조건 & 점수 -->
+        <div class="sec-box">
+          <div class="sec-head crimson">
+            <h2>🏆 4대 즉시 승리 &amp; 일반 종료 별 점수</h2>
+            <span class="sec-tag">동점 시 종 토큰 보유자 승!</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table" style="margin-top:0;">
+              <thead>
+                <tr><th style="width:50%;">⚡ 즉시 승리 4대 조건 (즉시 종료)</th><th>🏁 일반 종료 조건 (휴식기 8단계)</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-blue"><td>• 상대보다 <strong>배 카드 +3장</strong> 더 많을 때</td><td>• 보드 남은 <strong>배 카드 0장</strong> (10장 판매)</td></tr>
+                <tr class="r-red"><td>• <strong>분쟁 3번 승리</strong>했을 때</td><td>• 보드 남은 <strong>분쟁 카드 0장</strong> (최대 7휴식기)</td></tr>
+                <tr class="r-green"><td>• <strong>동맹 카드 4장 전부</strong> 모았을 때</td><td>• 공급처 <strong>공장 0개</strong> (12개 건설)</td></tr>
+                <tr class="r-amber"><td>• <strong>명성 마커</strong>가 내 도시 끝 칸 도착</td><td>• 공급처 <strong>별 토큰 0개</strong> (12개 소진)</td></tr>
+              </tbody>
+            </table>
+            <p style="margin-top:5px;"><strong>⭐ 일반 종료 별 합산:</strong> ① 내 앞 모든 카드(배·동맹·승리 분쟁)의 별 + ② 명성 마커가 내 도시 쪽이면 해당 칸의 별 + ③ 보유 별 토큰 수.<br>
+            <strong>동점 타이브레이커:</strong> 마지막 휴식기를 발동해 <strong>종 토큰을 가진 플레이어 승리!</strong></p>
+          </div>
+        </div>
+
+        <!-- 구성물 제한 & 주의사항 -->
+        <div class="sec-box">
+          <div class="sec-head red">
+            <h2>⚠️ 구성물 제한 &amp; 실전 주의사항</h2>
+            <span class="sec-tag">공급처 소진 규칙 필독</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>보유 한도 없음:</strong> 손패 특수 행동 카드, 개인 보유 상품, 편지는 제한 없음.</li>
+              <li><strong>행동 더미 소진:</strong> 버린 더미를 잘 섞어 새 행동 더미 구성.</li>
+              <li><strong>공급처 상품·편지 소진 시 강탈:</strong> 공급처에 없는데 <strong>상대방이 나보다 해당 상품(또는 편지)을 더 많이 가지고 있다면</strong> 상대에게서 가져올 수 있음! <em>(동수 이하이면 획득 불가)</em></li>
+              <li><strong>별 토큰·공장 소진:</strong> 공급처에 없으면 더는 획득 불가(상대 강탈 불가).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: 동맹 카드 8장 & 배 카드 21장 완전 도감 ==================== -->
+  <div class="page-card page-divider">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🃏 라이벌 시티 부록 — 동맹 8장 &amp; 배 카드 #1~#21 도감 (2/2)</h1>
+        <div class="aid-subtitle">규칙서 16페이지 부록 전 카드 효과 · 연쇄 상호작용 빠른 조회표</div>
+      </div>
+      <div class="credits-tag">
+        <strong>매 게임 무작위 세팅</strong><br>
+        동맹 8장 중 4장 · 배 21장 중 10장 사용
+      </div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열: 동맹 8장 + 배 #1~#10 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>🏰 동맹 카드 8장 도감</h2>
+            <span class="sec-tag">반영구 혜택 · 휴식기 유지비</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table" style="margin-top:0;">
+              <thead>
+                <tr><th style="width:94px;">동맹 도시</th><th>효과 및 연쇄 제한</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-amber"><td><strong>오슬로 · 런던 · 노브고로드</strong> (3장)</td><td><strong>"생산"</strong> 또는 <strong>"후원받기"</strong> 행동으로 표기된 자원을 획득했다면, 해당 자원 <strong>+1개</strong> 추가 획득. <em>(반드시 "생산/후원받기" 표기 시에만 적용!)</em></td></tr>
+                <tr class="r-green"><td><strong>암스테르담</strong></td><td><strong>"기부하기"</strong> 행동마다 추가로 <strong>별 토큰 +1개</strong> 획득.</td></tr>
+                <tr class="r-blue"><td><strong>그단스크</strong></td><td><strong>분리 행동 카드</strong>(찢어진 카드) 실행 시, 양쪽 행동을 <strong>원하는 순서대로 전부</strong> 실행 가능.</td></tr>
+                <tr class="r-red"><td><strong>브뤼셀</strong></td><td><strong>"명성 얻기"</strong>마다 <strong>가구 1개</strong> 사용 → 즉시 "명성 얻기" 1회 추가. <em>(추가 행동에 재반복 불가)</em></td></tr>
+                <tr class="r-red"><td><strong>르아브르</strong></td><td><strong>"분쟁"</strong>마다 <strong>원하는 상품 1개</strong> 사용 → 즉시 "분쟁" 1회 추가. <em>(추가 행동에 재반복 불가)</em></td></tr>
+                <tr class="r-blue"><td><strong>코펜하겐</strong></td><td><strong>"특수 행동 카드 뽑기"</strong>마다 <strong>맥주 1개</strong> 사용 → 즉시 1회 추가 뽑기. <em>(추가 행동에 재반복 불가)</em></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>⛵ 배 카드 #1 ~ #10 (즉시 &amp; 휴식기 수입)</h2>
+            <span class="sec-tag">우하단 번호 조회</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table" style="margin-top:0;">
+              <thead>
+                <tr><th style="width:52px;">번호</th><th>효과 및 연쇄 시너지</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-red"><td><strong>#1</strong></td><td>구매 즉시 <strong>"명성 얻기" 2번</strong>. <em>(브뤼셀 동맹 2번 적용 가능 / 배 #16 효과도 2번 적용 가능)</em></td></tr>
+                <tr class="r-red"><td><strong>#2</strong></td><td>구매 즉시 <strong>"분쟁" 2번</strong>. <em>(르아브르 동맹 2번 적용 가능)</em></td></tr>
+                <tr class="r-blue"><td><strong>#3</strong></td><td>구매 즉시 <strong>"특수 행동 카드 뽑기" 2번</strong>. <em>(코펜하겐 동맹 2번 적용 가능)</em></td></tr>
+                <tr class="r-blue"><td><strong>#4, #5</strong></td><td>구매 즉시 표기된 숫자만큼 <strong>편지</strong> 획득.</td></tr>
+                <tr class="r-amber"><td><strong>#6~#10</strong></td><td>매 휴식기 <strong>3번째 단계</strong>에서 표기된 <strong>수입</strong> 획득.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열: 배 #11~#21 + 핵심 시너지 비교 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head amber">
+            <h2>⛵ 배 카드 #11 ~ #21 (상시 능력 &amp; 점수)</h2>
+            <span class="sec-tag">영구 보유</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table" style="margin-top:0;">
+              <thead>
+                <tr><th style="width:58px;">번호</th><th>효과 및 주의사항</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-amber"><td><strong>#11~#14</strong></td><td><strong>"생산"</strong> 행동마다 추가 상품 획득. <strong>생산한 상품 종류와 무관하게 배 카드에 표기된 자원을 추가 획득!</strong></td></tr>
+                <tr class="r-green"><td><strong>#15</strong></td><td><strong>분쟁에서 승리</strong>할 때마다 <strong>별 토큰 2개</strong> 추가 획득.</td></tr>
+                <tr class="r-red"><td><strong>#16</strong></td><td><strong>"명성 얻기"</strong>마다 <strong>맥주 2개</strong> 사용 → 즉시 "명성 얻기" 1회 추가. <em>(추가 행동에 재사용 불가)</em></td></tr>
+                <tr><td><strong>#17</strong></td><td>잉크병 이동 시마다 <strong>비용 없이 추가로 1칸 더</strong> 이동 가능.</td></tr>
+                <tr><td><strong>#18</strong></td><td>잉크병 이동 후 <strong>C 행동(A+B)</strong> 선택 시 <strong>편지 무료</strong>.</td></tr>
+                <tr><td><strong>#19</strong></td><td>이 배 구매 이후부터, 배 구매 시 <strong>상품 1개 할인</strong>.</td></tr>
+                <tr class="r-green"><td><strong>#20</strong></td><td>특수 기능 없음 / <strong>별 5개</strong>.</td></tr>
+                <tr class="r-green"><td><strong>#21</strong></td><td><strong>이 배 포함</strong> 보유한 <strong>배마다 별 1개씩</strong> 제공.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head green">
+            <h2>💡 헷갈리기 쉬운 시너지 빠른 비교</h2>
+            <span class="sec-tag">룰 체크</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>생산 보너스 조건 차이:</strong> 동맹(오슬로·런던·노브고로드)은 <em>"생산/후원받기"로 그 자원</em>을 얻을 때만 발동 ↔ 배 <code>#11~#14</code>는 <em>어떤 상품을 생산하든</em> "생산" 행동마다 배의 자원을 추가 획득!</li>
+              <li><strong>2회 실행 배(#1~#3) + 연쇄 동맹:</strong> #1 구매 시 명성 얻기가 2번 별도 발동되므로, 가구 2개가 있으면 브뤼셀을 2번(맥주 4개면 #16도 2번) 발동 가능!</li>
+              <li><strong>명성 트랙 8칸 구조:</strong> 중립 → ①종 시작 → ②맥주 1 → ③옷감 1 → ④가죽 1 → ⑤가구 1 → ⑥편지 1 → ⑦별 토큰 1 → ⑧도시 이름(즉시 승리).</li>
+              <li><strong>공급처 고갈 룰:</strong> 상품·편지가 공급처에 없을 때 <strong>상대가 나보다 더 많이 가지고 있으면</strong> 상대로부터 가져올 수 있음(별 토큰·공장은 불가).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (matches.length === 0) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function go(i) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (i + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function run(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const trimmed = (q || '').trim();
+        if (!trimmed) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, trimmed)); });
+        if (matches.length) go(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => run(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); go(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; run(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => go(idx - 1));
+      nextBtn.addEventListener('click', () => go(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; run(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

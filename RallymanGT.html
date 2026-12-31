@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>랠리맨 GT (Rallyman: GT) – 통합 웹 매뉴얼 &amp; 확장·1인모드·FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f1f5f9;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #111827;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #374151;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1f2937;
+      color: #fef08a;
+      border-color: #dc2626;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #991b1b;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #7f1d1d;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #b91c1c;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-rallyman {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #b91c1c;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #991b1b;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #fef2f2;
+      border-color: #b91c1c;
+      color: #991b1b;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f8fafc;
+      color: #991b1b;
+      border-color: #f87171;
+    }
+    .tab-btn.active {
+      background: #111827;
+      color: #fef08a;
+      border-color: #111827;
+      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #b91c1c;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 3px solid #991b1b;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #111827;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.dark    { background: #111827; color: #f8fafc; border-color: #111827; }
+    .pill.crimson { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+    .pill.gold    { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .pill.blue    { background: #eff6ff; color: #1e3a8a; border-color: #93c5fd; }
+    .pill.green   { background: #f0fdf4; color: #166534; border-color: #86efac; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1f2937;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #fef2f2;
+      border-color: #b91c1c;
+      color: #991b1b;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #111827;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #b91c1c;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.steel {
+      color: #0f2942;
+      border-bottom-color: #1d4ed8;
+    }
+    h2.section-header.amber {
+      color: #78350f;
+      border-bottom-color: #d97706;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #111827;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #111827 0%, #1f2937 55%, #991b1b 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 110px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #f1f5f9; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #111827;
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .rule-table.light-head th {
+      background: #f1f5f9;
+      color: #111827;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .rule-table td.center, .rule-table th.center { text-align: center; }
+    .row-green td { background: #f0fdf4 !important; }
+    .row-amber td { background: #fffbeb !important; }
+    .row-red td   { background: #fef2f2 !important; }
+    .row-blue td  { background: #eff6ff !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #1d4ed8;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #0f2942;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-green { color: #166534; font-weight: 800; }
+    .c-amber { color: #92400e; font-weight: 800; }
+    .c-red   { color: #b91c1c; font-weight: 800; }
+    .c-blue  { color: #1d4ed8; font-weight: 800; }
+    .c-dark  { color: #111827; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-dark  { background: #111827; color: #ffffff; border: 1px solid #111827; }
+    .bt-green { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .bt-amber { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-red   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-blue  { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #111827;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 컬러 헤더 카드 (어두운 배경 고대비 명시) */
+    .module-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .module-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+      gap: 8px;
+    }
+    .module-header.carbon  { background: linear-gradient(135deg, #111827 0%, #374151 100%); }
+    .module-header.crimson { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
+    .module-header.steel   { background: linear-gradient(135deg, #0f2942 0%, #1d4ed8 100%); }
+    .module-header.amber   { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
+    .module-header.emerald { background: linear-gradient(135deg, #064e3b 0%, #047857 100%); }
+    .module-header .module-title {
+      margin: 0;
+      font-size: 14.2px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .module-header .module-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .module-body {
+      padding: 11px 13px;
+      font-size: 12.6px;
+    }
+
+    /* 배너 (어두운 배경 고대비 명시) */
+    .exp-banner {
+      background: linear-gradient(135deg, #111827 0%, #1f2937 55%, #991b1b 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner.solo {
+      background: linear-gradient(135deg, #0f2942 0%, #1e3a8a 60%, #065f46 100%);
+    }
+    .exp-banner.faq {
+      background: linear-gradient(135deg, #450a0a 0%, #7f1d1d 60%, #92400e 100%);
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f1f5f9;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #f8fafc;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #111827;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #991b1b;
+      color: #ffffff;
+      outline: 2px solid #dc2626;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #b91c1c;
+      box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #111827;
+      color: #ffffff;
+      border: 1px solid #111827;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #991b1b; border-color: #991b1b; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #fef2f2; border-color: #b91c1c; color: #991b1b; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #991b1b;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #111827; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .exp-banner, .module-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .badge-type, .pill,
+      .row-green td, .row-amber td, .row-red td, .row-blue td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="RallymanGT_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-rallyman">🏁 Rallyman: GT</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·코너·확장·FAQ 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-expansions">
+      <span>🏎️ 확장 &amp; 모듈</span>
+      <span class="tab-count">4종</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-solo">
+      <span>⏱️ 1인 모드</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 에라타 &amp; FAQ</span>
+      <span class="tab-count">8</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">🏁 랠리맨 GT (Rallyman: GT)</h1>
+      <p class="game-hero-subtitle">기어·유지·브레이크 주사위를 조합해 주행 경로를 설계하고, 플랫 아웃의 위험을 감수하며 가장 먼저 결승선을 통과하는 서킷 레이싱 보드게임</p>
+      <div class="meta-pills">
+        <span class="pill dark">👥 1~6명 (팀 챌린지 시 최대 12명)</span>
+        <span class="pill crimson">⏱️ 30~60분</span>
+        <span class="pill gold">🎲 롤 &amp; 무브 · 푸시 유어 럭 · 레이싱</span>
+        <span class="pill blue">✍️ Jean-Christophe Bouvier</span>
+        <span class="pill green">📘 본판 + 확장 4종(아드레날린·팀챌린지·챔피언십·월드투어) v1.0</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (클릭 시 해당 탭 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-setup" class="chip-link">1. 세팅·구성품</a>
+        <a href="#sec-turn" class="chip-link">2. 라운드·순서</a>
+        <a href="#sec-dice" class="chip-link">3. 주사위·조합</a>
+        <a href="#sec-road" class="chip-link">4. 코너·추월·차단</a>
+        <a href="#sec-roll" class="chip-link">5. 굴림·플랫 아웃</a>
+        <a href="#sec-loc" class="chip-link">6. 제어 불능·손상</a>
+        <a href="#sec-pit" class="chip-link">7. 피트 스톱·상급</a>
+        <a href="#sec-adrenaline" class="chip-link">⚡ 아드레날린 팩</a>
+        <a href="#sec-team" class="chip-link">🏁 팀 챌린지</a>
+        <a href="#sec-champ" class="chip-link">🏆 챔피언십·월드투어</a>
+        <a href="#sec-solo" class="chip-link">⏱️ 1인 타임 어택</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 에라타·FAQ</a>
+      </div>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- TAB 1: 규칙 및 참조표 -->
+    <!-- ===================================================== -->
+    <div id="tab-manual" class="tab-content" style="display: block;">
+
+      <div class="flow-bar">
+        <div class="flow-node">
+          <strong>1. 순서 판정</strong>
+          <span>속도 &gt; 거리 &gt; 안쪽 차선</span>
+        </div>
+        <div class="flow-sep">▶</div>
+        <div class="flow-node">
+          <strong>2. 주행 계획</strong>
+          <span>트랙에 주사위 사전 배치</span>
+        </div>
+        <div class="flow-sep">▶</div>
+        <div class="flow-node">
+          <strong>3. 굴림 &amp; 이동</strong>
+          <span>하나씩(안전) vs 플랫 아웃(집중)</span>
+        </div>
+        <div class="flow-sep">▶</div>
+        <div class="flow-node">
+          <strong>4. 차례 종료</strong>
+          <span>기어 마커 반대색 면 배치</span>
+        </div>
+      </div>
+
+      <!-- 1. 게임 준비 & 구성품 -->
+      <h2 id="sec-setup" class="section-header">1. 게임 준비 &amp; 구성품 (Setup)</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📦 본판 핵심 구성품</h4>
+          <ul>
+            <li><strong>양면 트랙 타일 31개</strong> + <strong>피트 스톱 타일 1개</strong> (타일 가장자리 = 칸 경계선)</li>
+            <li><strong>차량 6대</strong> (빨강·노랑·파랑·초록·주황·보라), 드라이버 카드 6장, 참조 카드 6장</li>
+            <li><strong>대시보드 12장</strong> (색상별 아스팔트/레인 2종 × 양면 맑음/비)</li>
+            <li><strong>주사위 11개</strong>: 검은색 기어(1~6) 6개, 흰색 유지 2개, 빨간색 브레이크 3개</li>
+            <li><strong>기어 마커 48개</strong> (색상별 <code>00, 0, 1~6</code> 양면 흰/검), <strong>라운드 마커 1개</strong></li>
+            <li><strong>집중 토큰 160개</strong>, 손상 토큰 주머니 1개, <strong>손상 토큰 42개</strong></li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🛠️ 준비 6단계</h4>
+          <ol>
+            <li><strong>트랙 조립</strong>: 원하는 서킷 제작(피트 스톱 타일은 트랙에 인접 배치, 추천 개수 미포함).</li>
+            <li><strong>집중 토큰</strong>: 트랙 근처 공동 더미 배치.</li>
+            <li><strong>손상 토큰 42개</strong>: 모두 손상 토큰 주머니에 넣어 섞음.</li>
+            <li><strong>색상·대시보드</strong>: 차량·드라이버·기어 마커·대시보드 수령. 첫 게임은 <strong>아스팔트 타이어 + 맑은 날씨 면</strong> 추천.</li>
+            <li><strong>출발 순서 결정</strong>: 플레이어별 기어 마커 1개씩 무작위 추첨 → 첫 번째가 <strong>폴 포지션</strong>(첫 코너 기준 안쪽 차선 맨 앞 칸).</li>
+            <li><strong>초기 마커</strong>: 전원 <code>0</code> 기어 마커 <strong>흰색 면</strong>, 라운드 마커 <strong>흰색 면</strong>으로 세팅 후 1번 플레이어부터 시작!</li>
+          </ol>
+        </div>
+      </div>
+
+      <h3>트랙 길이 추천 (4인 기준) &amp; 손상 토큰 42개 구성</h3>
+      <div class="grid-2">
+        <table class="rule-table">
+          <thead>
+            <tr>
+              <th>경주 길이</th>
+              <th>예상 시간</th>
+              <th>추천 타일 수 (피트 별도)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>짧은 경주</strong></td>
+              <td>30분 이하</td>
+              <td>15개 (1바퀴)</td>
+            </tr>
+            <tr>
+              <td><strong>중간 경주</strong></td>
+              <td>45분 이하</td>
+              <td>18개 (1바퀴) 또는 12개 (2바퀴)</td>
+            </tr>
+            <tr>
+              <td><strong>긴 경주</strong></td>
+              <td>60분 이하</td>
+              <td>21개 (1바퀴) 또는 16개 (2바퀴)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="rule-table">
+          <thead>
+            <tr>
+              <th>손상 토큰 종류</th>
+              <th class="center">개수</th>
+              <th>즉시 효과 요약</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-red">
+              <td><strong>기어/브레이크/유지 손상 (-1)</strong></td>
+              <td class="center">각 6개 (18)</td>
+              <td>대시보드에 배치, 해당 주사위 -1</td>
+            </tr>
+            <tr class="row-green">
+              <td><strong>초록색 깃발</strong></td>
+              <td class="center">12개</td>
+              <td>행운! 아무 효과 없음</td>
+            </tr>
+            <tr class="row-amber">
+              <td><strong>노란색 깃발</strong></td>
+              <td class="center">6개</td>
+              <td>차량 옆 배치, 트랙 전체 추월 금지</td>
+            </tr>
+            <tr class="row-blue">
+              <td><strong>날씨 변화</strong></td>
+              <td class="center">6개</td>
+              <td>전원 대시보드 뒤집기 (맑음 ↔ 비)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 2. 라운드 구조 & 플레이 순서 -->
+      <h2 id="sec-turn" class="section-header">2. 라운드 구조 &amp; 플레이 순서 (Turn Order)</h2>
+
+      <p>랠리맨: GT는 <strong>흰색 라운드</strong>와 <strong>검은색 라운드</strong>가 번갈아 진행됩니다. 라운드마다 모든 플레이어가 한 번씩 차례를 진행하며, 차례를 마칠 때 최종 속도에 해당하는 <strong>기어 마커를 다음 라운드 색깔 면</strong>으로 뒤집어 차량 옆에 놓습니다. 전원 기어 마커 색이 라운드 마커와 달라지면 라운드 마커를 뒤집고 새 라운드를 시작합니다.</p>
+
+      <div class="info-box">
+        <strong>🚦 매 라운드 플레이 순서 판정 우선 기준: <code>속도 &gt; 거리 &gt; 위치</code></strong>
+        <ul style="margin-top:6px; margin-bottom:0;">
+          <li><strong>1순위 속도</strong>: 차량 위치와 무관하게 <strong>현재 기어 단수가 더 높은 차량</strong>이 먼저 진행합니다. (예: 뒤처진 5단 차량이 선두 3단 차량보다 먼저 이동!)</li>
+          <li><strong>2순위 거리</strong>: 기어 단수가 같다면 트랙에서 <strong>더 멀리 달린 차량</strong>이 먼저 진행합니다.</li>
+          <li><strong>3순위 위치</strong>: 기어와 거리가 모두 같다면 <strong>다음 코너(속도 제한 구간) 기준으로 더 안쪽 차선</strong>에 있는 차량이 먼저 진행합니다.</li>
+        </ul>
+      </div>
+
+      <h3>표준 GT6 대시보드 기준 (맑은 날씨 · 아스팔트 타이어)</h3>
+      <ul>
+        <li><strong>사용 가능 주사위</strong>: 기어(검정) <code>6개</code>, 유지(흰색) <code>2개</code>, 브레이크(빨강) <code>3개</code></li>
+        <li><strong>제어 불능 기준값</strong>: 한 차례에 <code>⚠️ 3개</code> 이상 누적 시 즉시 제어 불능! (타이어·날씨 조합에 따라 대시보드 상단 <code>⚠️</code> 기준값 및 사용 가능 주사위 개수가 달라짐)</li>
+        <li><strong>타이어 2종 특성</strong>: <strong>아스팔트 타이어</strong>는 건조 시 최고 효율이지만 우천 시 취약(<code>⚠️</code> 한도·주사위 감소), <strong>레인 타이어</strong>는 우천 시 안정적이지만 건조 시 아스팔트보다 효율 저하.</li>
+      </ul>
+
+      <!-- 3. 주사위 & 주행 계획 -->
+      <h2 id="sec-dice" class="section-header">3. 주사위 규칙 &amp; 주행 경로 계획 (Dice &amp; Planning)</h2>
+
+      <p>차례 시작 시 사용할 주사위를 골라 트랙 칸 위에 미리 올려 주행 경로를 계획합니다. <strong>모든 주사위는 한 차례에 최대 1번씩만</strong> 사용할 수 있으며, 가능하다면 <strong>반드시 1칸 이상 이동</strong>해야 합니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th>주사위</th>
+            <th>역할 및 배치 규칙</th>
+            <th class="center">⚠️ 면 수 (확률)</th>
+            <th>주의사항</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge-type bt-dark">검정 기어 1~6</span></td>
+            <td>속도를 점진적으로 가속/감속하며 <strong>1칸 이동</strong>.<br>
+            • 첫 기어 주사위: <code>현재 기어 +1 / 같음 / -1</code> 중 택1.<br>
+            • 이후 기어 주사위: 직전 기어에서 <code>±1단</code>씩 순차 증감(한 차례에 가속 후 감속 가능).</td>
+            <td class="center">1·2단: <strong>1/6</strong> (16.7%)<br>3~6단: <strong>2/6</strong> (33.3%)</td>
+            <td>같은 숫자 기어 주사위를 한 차례에 두 번 쓸 수 없음.</td>
+          </tr>
+          <tr>
+            <td><span class="badge-type bt-blue">흰색 유지 (×2)</span></td>
+            <td>현재 속도를 유지하며 <strong>1칸 이동</strong>.<br>차례의 처음·중간·마지막 언제든 사용 가능하며 유지 주사위만 단독 사용도 가능.</td>
+            <td class="center"><strong>1/6</strong> (16.7%)</td>
+            <td>현재 속도가 <code>0</code> 또는 <code>00</code>일 때는 <strong>사용 불가</strong>.</td>
+          </tr>
+          <tr class="row-red">
+            <td><span class="badge-type bt-red">빨강 브레이크 (×3)</span></td>
+            <td>기어를 <strong>2단 이상 급감속</strong>하며 목표 기어 주사위와 함께 <strong>1칸 이동</strong>.<br>
+            • 필요 개수 = <strong>건너뛰는 기어 단수</strong> (<code>감속 단수 - 1</code>).<br>
+            • 예: 5단→2단 = <code>2단 기어 + 브레이크 2개</code>(4·3단 생략).</td>
+            <td class="center"><strong>2/6</strong> (33.3%)</td>
+            <td>• 목표 기어 주사위와 <strong>동시에 굴림</strong>.<br>• <code>0단</code> 감속 불가 (최저 1단).<br>• 플랫 아웃 시 <strong>집중 토큰 미제공</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 4. 도로·코너·추월·차단 규칙 -->
+      <h2 id="sec-road" class="section-header">4. 도로 · 코너 · 추월 · 차단 규칙 (Track &amp; Overtaking)</h2>
+
+      <h3>기본 이동 원칙</h3>
+      <ul>
+        <li><strong>1칸 1차량</strong>: 한 칸에는 차량 1대만 위치 가능.</li>
+        <li><strong>전진 전용</strong>: 항상 앞으로만 이동(직진 또는 대각선 차선 변경). <strong>좌우 수평 이동 불가</strong>. 차선 변경 횟수 제한 없음.</li>
+        <li><strong>타일 경계</strong>: 본판 기본 타일의 가장자리는 항상 칸의 경계선입니다(단, 챔피언십/월드투어 연결 표시 타일 제외).</li>
+      </ul>
+
+      <h3>코너 구간 4종 비교</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th>코너 유형</th>
+            <th>표시</th>
+            <th>진입·탈출 규칙 및 페널티</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>일반 코너</strong></td>
+            <td>동그라미 안 숫자 (예: <code>②</code>)</td>
+            <td>해당 칸 진입 시 허용되는 <strong>최대 기어 단수</strong>. 초과 기어 진입 시 <strong>즉시 제어 불능</strong>. 낮은 기어는 불이익 없음. <em>탈출 시 가속 가능</em>.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>위험한 코너</strong></td>
+            <td>삼각형 + <code>!</code> + 숫자 (예: <code>5!</code>)</td>
+            <td>최대 기어 제한 + <strong>제한 최대 속도 딱 맞게 진입 시 <code>⚠️ 1개</code> 즉시 추가!</strong> 제한보다 낮게 들어가면 무해, 초과 시 즉시 제어 불능.</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>급격한 코너<br>(퍼펙트 라인)</strong></td>
+            <td>경계선 점선 + 숫자 또는 <code>!</code></td>
+            <td>• <strong>점선 통과(직진 진입/탈출)</strong>: 점선에 적힌 숫자가 제한 속도(또는 <code>!</code>마다 <code>⚠️ +1</code>, 두 점선 모두 통과 시 <code>⚠️ +2</code> 중첩!).<br>
+            • <strong>퍼펙트 라인</strong>: <strong>대각선 진입 + 대각선 탈출</strong> 시 점선 제약을 회피! (단, 칸 중앙 동그라미 제한 속도는 여전히 적용)</td>
+          </tr>
+          <tr>
+            <td><strong>3차선 이중 코너</strong></td>
+            <td>안쪽 차선이 이중으로 된 코너</td>
+            <td>맨 안쪽 차선에서는 코너 칸으로 <strong>대각선 진입 불가</strong> → 반드시 직진 진입하여 점선 페널티를 감수해야 함.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🏎️ 추월 (Overtaking)</h4>
+          <ul>
+            <li>다른 차량의 <strong>옆 칸(같은 트랙 진행 거리)</strong>에 들어가려면 <strong>상대 현재 기어와 같거나 더 높은 기어/유지 주사위</strong>를 사용해야 합니다.</li>
+            <li>예: 3단 기어로는 1·2·3단 차량 옆 칸 진입 가능, 4·5·6단 차량 옆 칸 진입 불가.</li>
+            <li>이미 옆 칸에 진입했다면 <strong>그 칸에서 나갈 때는 원하는 속도</strong>로 이동 가능. 두 차량 사이 대각선 추월도 가능!</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🛑 차단 (Blocked)</h4>
+          <ul>
+            <li>추월 가능한 속도에 도달할 수 없거나, 빈칸이 없거나, 다른 차량 때문에 이동이 가로막히면 <strong>차단</strong>됩니다.</li>
+            <li><strong>즉시 현재 칸·현재 기어 단수로 이동 종료</strong>하고 기어 마커를 뒤집어 차례를 마칩니다.</li>
+            <li><em>(공식 2020 FAQ)</em> 다른 차량 때문에 이동 시 <strong>피할 수 없는 제어 불능</strong>에 빠지는 경우에도 강제 사고 대신 <strong>차단</strong>으로 차례를 마칩니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5. 주사위 굴림 & 플랫 아웃·집중 토큰 -->
+      <h2 id="sec-roll" class="section-header">5. 주사위 굴림 · 플랫 아웃 · 집중 토큰 (Rolling &amp; Focus)</h2>
+
+      <div class="grid-2">
+        <div class="module-card">
+          <div class="module-header steel">
+            <h4 class="module-title">🎲 1) 하나씩 굴리기 (안전 주행)</h4>
+            <span class="module-badge">집중 토큰 사용 가능</span>
+          </div>
+          <div class="module-body">
+            <ul>
+              <li>계획한 주사위를 순서대로 1개씩 굴려 1칸씩 이동(브레이크+기어 조합은 동시 굴림).</li>
+              <li><code>⚠️</code>가 나온 주사위를 옆에 모아두고, 위험하다 판단되면 <strong>남은 주사위를 포기하고 언제든 차례 종료 가능</strong>.</li>
+              <li><code>⚠️</code> 합계(코너 추가분 포함)가 기준값 도달 시 마지막 <code>⚠️</code> 칸에서 <strong>즉시 제어 불능</strong>.</li>
+              <li><strong>집중 토큰 사용</strong>: 굴리기 전에 주사위를 <strong>고정(자동 성공, <code>⚠️</code> 없음)</strong> 가능!</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="module-card">
+          <div class="module-header crimson">
+            <h4 class="module-title">⚡ 2) 플랫 아웃 이동 (전속력 일괄 굴림)</h4>
+            <span class="module-badge">집중 토큰 획득 유일 수단</span>
+          </div>
+          <div class="module-body">
+            <ul>
+              <li>주행 계획 후 도착 칸에 기어 마커를 표시하고, <strong>계획한 모든 주사위를 한꺼번에 굴림</strong>.</li>
+              <li><code>⚠️</code> 총합(코너 추가 포함) &lt; 기준값이면 성공 → 표시한 칸으로 이동 완료.</li>
+              <li><strong>집중 토큰 획득</strong>: <strong>제어 불능 여부와 무관하게</strong> 굴린 <strong>검정(기어) + 흰색(유지) 주사위 1개당 집중 토큰 1개</strong> 획득! <em>(빨강 브레이크 제외)</em></li>
+              <li><strong>제어 불능 시 주사위 재배치</strong>: 나온 결과값 그대로 트랙에 다시 배치해 제어 불능이 일어날 칸·속도를 유리하게 선택 가능(단, 제어 불능 자체 회피 불가 &amp; 배치 규칙 준수).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>💡 집중 토큰 고정 비용 (한 차례 내 누적 증가):</strong>
+        1번째 주사위 고정 = <code>1개</code> / 2번째 = <code>2개</code> / 3번째 = <code>3개</code> / N번째 = <code>N개</code>.<br>
+        • <strong>주의 1</strong>: <strong>플랫 아웃 중에는 사용 불가</strong>, 이미 굴린 주사위 변경 불가, <strong>코너/위험 토큰에 의한 추가 <code>⚠️</code> 방어 불가</strong>.<br>
+        • <strong>주의 2 (브레이크 조합 고정)</strong>: 브레이크가 포함된 조합은 <strong>조합 내 모든 주사위를 전부 고정</strong>해야 함! 예: 기어1 + 브레이크2 = 주사위 3개 → <code>1 + 2 + 3 = 6개</code> 소모!
+      </div>
+
+      <!-- 6. 제어 불능 & 손상 토큰 -->
+      <h2 id="sec-loc" class="section-header">6. 제어 불능 &amp; 손상 토큰 (Loss of Control &amp; Damage)</h2>
+
+      <p>대시보드 <code>⚠️</code> 기준값에 도달하거나 코너 제한 속도를 초과하면 <strong>원인이 발생한 그 칸에서 즉시 제어 불능</strong>을 처리하고 차례를 종료합니다. 대시보드 결과표에서 <strong>현재 기어 단수(행) × 타일 양 끝 위험 표지판 색상(열)</strong>이 교차하는 칸을 확인합니다.</p>
+
+      <h3>표준 GT6 대시보드 제어 불능 결과표</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th class="center">사고 시 기어</th>
+            <th class="center">결과 기어</th>
+            <th>차량 상태 및 복귀 방법</th>
+            <th class="center">🟡 노랑 (원형)</th>
+            <th class="center">🟠 주황 (마름모)</th>
+            <th class="center">🔴 빨강 (삼각형)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td class="center"><strong>1단</strong></td>
+            <td class="center"><code>1 → 0</code></td>
+            <td rowspan="2"><strong>미끄러짐 (트랙 유지)</strong>: 해당 칸에서 차량을 180° 반대로 돌리고 <code>0</code> 마커 배치.<br>다음 차례에 방향을 돌려 <strong>정상 이동 가능</strong>.</td>
+            <td class="center">손상 0</td>
+            <td class="center">손상 0</td>
+            <td class="center">손상 0</td>
+          </tr>
+          <tr class="row-green">
+            <td class="center"><strong>2단</strong></td>
+            <td class="center"><code>2 → 0</code></td>
+            <td class="center">손상 0</td>
+            <td class="center">손상 0</td>
+            <td class="center">손상 0</td>
+          </tr>
+          <tr class="row-amber">
+            <td class="center"><strong>3단</strong></td>
+            <td class="center"><code>3 → 00</code></td>
+            <td rowspan="4"><strong>트랙 이탈 (1턴 손실)</strong>: 가장 가까운 트랙 가장자리에 차량을 빼고 <code>00</code> 마커 배치(중앙 차선은 방향 선택).<br>
+            • <strong>다음 차례</strong>: 인접 칸에 차량을 반대 방향으로 되돌려 놓고 <code>0</code> 마커 교체(다른 행동 불가). <em>※ 그 칸에 다른 차가 있으면 복귀 불가 → <code>00</code> 뒤집고 턴 종료!</em><br>
+            • <strong>그다음 차례</strong>: 방향을 돌려 정상 출발.</td>
+            <td class="center">손상 0</td>
+            <td class="center">손상 0</td>
+            <td class="center"><span class="c-red">손상 1개 ■</span></td>
+          </tr>
+          <tr class="row-amber">
+            <td class="center"><strong>4단</strong></td>
+            <td class="center"><code>4 → 00</code></td>
+            <td class="center">손상 0</td>
+            <td class="center"><span class="c-amber">손상 1개 ■</span></td>
+            <td class="center"><span class="c-red">손상 2개 ■■</span></td>
+          </tr>
+          <tr class="row-red">
+            <td class="center"><strong>5단</strong></td>
+            <td class="center"><code>5 → 00</code></td>
+            <td class="center"><span class="c-amber">손상 1개 ■</span></td>
+            <td class="center"><span class="c-red">손상 2개 ■■</span></td>
+            <td class="center"><span class="c-red">손상 3개 ■■■</span></td>
+          </tr>
+          <tr class="row-red">
+            <td class="center"><strong>6단</strong></td>
+            <td class="center"><code>6 → 00</code></td>
+            <td class="center"><span class="c-red">손상 2개 ■■</span></td>
+            <td class="center"><span class="c-red">손상 3개 ■■■</span></td>
+            <td class="center"><span class="c-red">손상 4개 ■■■■</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>손상 토큰 6종 상세 효과</h3>
+      <ul>
+        <li><strong>기어 / 브레이크 / 유지 손상 (<code>-1</code>)</strong>: 대시보드에 배치. 놓인 토큰 수만큼 해당 색 주사위 사용량 감소(최저 0개, 0개여도 토큰은 대시보드에 유지). <em>기어 손상 시 매 차례 뺄 기어 주사위 숫자를 새로 고를 수 있음!</em></li>
+        <li><strong>날씨 변화</strong>: 대시보드에 배치하고, <strong>모든 플레이어가 대시보드를 반대 날씨 면으로 뒤집음</strong>(<code>⚠️</code> 기준값과 주사위 수 즉시 재확인).</li>
+        <li><strong>노란색 깃발</strong>: 대시보드가 아닌 <strong>자기 차량 옆 트랙에 배치</strong>. 트랙에 놓여 있는 동안 <strong>전체 추월 금지</strong>(타 차량 옆 칸 진입 불가). 단, <code>0</code> 또는 <code>00</code> 기어 차량(노란색 깃발 차량 본인 포함) 옆 칸은 진입 가능! 뽑은 차량이 <strong>이동할 때</strong> 제거하여 자기 대시보드로 옮김.</li>
+        <li><strong>초록색 깃발</strong>: 아무 효과 없음(대시보드에 보관, 피트 수리 시 주머니 복귀).</li>
+      </ul>
+
+      <!-- 7. 피트 스톱 & 상급 규칙 -->
+      <h2 id="sec-pit" class="section-header">7. 피트 스톱 · 상급 규칙 · 게임 종료 (Pit Stop &amp; Advanced)</h2>
+
+      <h3>피트 스톱 (Pit Stop)</h3>
+      <p><strong>진입 조건</strong>: <strong>1단 기어</strong>로, 속도 제한이나 <code>⚠️</code> 제한이 없는 <strong>일반 트랙 가장자리 칸(중앙 차선 불가)</strong>에서 차례를 정상 종료했을 때 선언 가능. <em>(제어 불능으로 종료한 직후에는 피트 스톱 불가!)</em> 차량을 피트 스톱 타일의 원하는 차선으로 옮기고, 트랙의 원래 칸 옆에 <code>0</code> 또는 <code>00</code> 마커를 남깁니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th>피트 스톱 차선</th>
+            <th class="center">기어 마커</th>
+            <th>효과 및 트랙 복귀 절차</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td><strong>🔧 타이어 교체</strong></td>
+            <td class="center"><code>0</code></td>
+            <td>같은 색상·같은 차종의 다른 타이어 대시보드로 교체(소프트 타이어는 T1 초기화).<br>→ <strong>다음 차례</strong>: 트랙 원래 칸에 차량 복귀 후 <strong>즉시 정상 이동 가능</strong>.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>🛠️ 수리</strong></td>
+            <td class="center"><code>00</code></td>
+            <td>대시보드의 <strong>모든 손상 토큰</strong>을 손상 토큰 주머니에 되돌려 섞음.<br>→ <strong>다음 차례</strong>: <code>00 → 0</code> 교체(복귀 대기, 행동 불가) → <strong>그다음 차례</strong>: 정상 출발.</td>
+          </tr>
+          <tr class="row-blue">
+            <td><strong>🛠️+🔧 수리 및 타이어 교체</strong></td>
+            <td class="center"><code>00</code></td>
+            <td>모든 손상 토큰 주머니 복귀 + 다른 타이어 대시보드로 동시 교체.<br>→ <strong>다음 차례</strong>: <code>00 → 0</code> 교체(행동 불가) → <strong>그다음 차례</strong>: 정상 출발.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>※ 트랙 원래 칸에 다른 차량이 서 있다면 복귀 불가 → <code>00</code> 마커를 뒤집고 차례를 마칩니다. (공식 2020 FAQ의 피트 타이밍 통일은 FAQ 탭 참조)</p>
+
+      <h3>상급 규칙 &amp; 게임 종료</h3>
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>🌦️ 날씨 &amp; 타이어 선택</h4>
+          <p>경주 전 합의하여 시작 날씨(맑음/비)를 고르고, 각 드라이버가 원하는 타이어(아스팔트/레인/소프트)를 자유롭게 선택해 시작합니다.</p>
+        </div>
+        <div class="mini-card">
+          <h4>🚀 재빠른 출발 (Flying Start)</h4>
+          <p><code>0</code> 기어에서 출발 시 1단을 건너뛰어 <strong>2단 기어 주사위</strong>로 바로 가속 가능! 단, 2단 주사위에서 <code>⚠️</code>가 나오면(플랫 아웃 여부 무관) <strong>1칸 전진·2단 종료</strong>하며 <strong>제어 불능은 무시</strong>됩니다. (집중 토큰 고정 가능)</p>
+        </div>
+        <div class="mini-card">
+          <h4>⏱️ 예선전 &amp; 🏆 승리 조건</h4>
+          <p><strong>예선전</strong>: 무작위 추첨 대신 각자 1인 규칙으로 1바퀴 기록 측정 → 빠른 순으로 그리드 배정.<br><strong>승리</strong>: 정해진 바퀴를 돌아 <strong>맨 먼저 결승선을 통과</strong>한 플레이어가 승리!</p>
+        </div>
+      </div>
+
+    </div><!-- /#tab-manual -->
+
+    <!-- ===================================================== -->
+    <!-- TAB 2: 확장 & 모듈 -->
+    <!-- ===================================================== -->
+    <div id="tab-expansions" class="tab-content" style="display: none;">
+      <div class="exp-banner">
+        <h2 class="exp-title">🏎️ 확장팩 &amp; 보너스 모듈 통합 가이드</h2>
+        <p class="exp-sub">아드레날린 팩 · 팀 챌린지 · 챔피언십 · 월드 투어 — 모든 확장 규칙과 트랙·점수표를 한눈에 정리했습니다.</p>
+      </div>
+
+      <!-- 아드레날린 팩 -->
+      <h2 id="sec-adrenaline" class="section-header">⚡ 아드레날린 팩 (Adrenaline Pack — 5개 모듈)</h2>
+
+      <div class="grid-2">
+        <div class="module-card">
+          <div class="module-header carbon">
+            <h4 class="module-title">🌉 1. 다리 (Bridge)</h4>
+            <span class="module-badge">입체 서킷</span>
+          </div>
+          <div class="module-body">
+            <p>기존 트랙 타일 위를 가로질러 입체 교차 트랙을 구성할 수 있는 모듈입니다. 일반 타일과 동일하게 이동 칸과 위험 수준을 가지며, 별도의 특수 이동 규칙 없이 자유롭게 조합합니다.</p>
+          </div>
+        </div>
+
+        <div class="module-card">
+          <div class="module-header emerald">
+            <h4 class="module-title">🛡️ 5. SISU 토큰 (핀란드식 배짱)</h4>
+            <span class="module-badge">게임당 1회</span>
+          </div>
+          <div class="module-body">
+            <ul>
+              <li>준비 4단계에서 1인당 <strong>SISU 토큰 1개</strong> 수령.</li>
+              <li>게임 중 단 1회, 자기 차례에 버리면 <strong>이번 차례 주사위 결과의 모든 <code>⚠️</code> 무시</strong>!</li>
+              <li><strong>플랫 아웃 제어 불능도 취소 가능!</strong></li>
+              <li>단, <strong>코너 속도 제한 초과</strong>로 인한 제어 불능은 방어 불가. (장거리 경주나 초보자 핸디캡 권장)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3>🛞 2. 소프트 타이어 (Soft Tires — 대시보드 30장 + 내구력 마커 18장)</h3>
+      <p>초반에는 <code>4×⚠️</code>라는 압도적 접지력을 제공하지만 차례가 지날수록 마모되는 전략 타이어입니다. 시작 시 <code>T1</code> 내구력 마커를 대시보드 <code>⚠️</code> 칸에 올려두고, <strong>매 차례 종료 시</strong> 다음 마커로 교체/뒤집기합니다.</p>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th class="center">진행 차례</th>
+            <th class="center">T1 ~ T3 (1~3차례)</th>
+            <th class="center">T4 ~ T6 (4~6차례)</th>
+            <th class="center">T7 이후 (마커 제거)</th>
+            <th>우천 시 / 피트 스톱 특수 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td class="center"><strong>제어 불능 한도</strong></td>
+            <td class="center"><span class="c-green">4× ⚠️</span></td>
+            <td class="center"><span class="c-amber">3× ⚠️</span></td>
+            <td class="center"><span class="c-red">2× ⚠️ 고정</span></td>
+            <td>• <strong>우천 시</strong>: 대시보드 뒤집어 비 면 <code>⚠️</code> 제한 적용 &amp; <strong>내구력 마커 뒤집지 않음(마모 정지!)</strong>. 맑아지면 이전 마커 그대로 재개.<br>
+            • <strong>피트 스톱</strong>: 타이어 교체 차선에서 대시보드 유지한 채 <strong>내구력 마커만 T1으로 리셋</strong> 가능!</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>🛢️ 3. 오일과 잔해 (Oil &amp; Debris — 오일 4개 · 잔해 4개)</h3>
+      <ul>
+        <li><strong>발생 조건</strong>: 제어 불능으로 주머니에서 <strong>기어·유지·브레이크 손상 토큰</strong>을 정확히 <strong>1개</strong> 뽑으면 사고 칸에 <strong>오일 토큰</strong> 배치 / <strong>2개</strong> 뽑으면 <strong>잔해 토큰</strong> 배치.</li>
+        <li><strong>오일 토큰</strong>: 해당 칸을 <strong>제한 속도 1 코너</strong>로 간주 (1단 초과 진입 시 즉시 제어 불능).</li>
+        <li><strong>잔해 토큰</strong>: 해당 칸을 지나가는 <strong>모든 차량은 <code>⚠️ 1개</code> 추가</strong> 획득.</li>
+        <li><strong>제거</strong>: 모든 플레이어 차량이 지나갈 때까지 유지되며, 다바퀴 경주에서는 다음 바퀴 차량이 오기 전에 치웁니다.</li>
+      </ul>
+
+      <h3>💥 4. 밀어내기 &amp; 티본 만들기 (Push / T-Bone — 위험 토큰 12개, 인당 2개)</h3>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🚗 밀어내기 (Push)</h4>
+          <ul>
+            <li><strong>조건</strong>: 대상 차 바로 뒤에서 <strong>대상 기어와 같거나 1단 높은 기어</strong>로 대상 칸에 진입. 관련된 3칸(내 칸·대상 칸·대상 바로 앞 칸)에 코너 제한·장애물(차량·잔해)이 없어야 함.</li>
+            <li><strong>효과</strong>: 대상 차량이 <strong>1칸 앞으로 밀려남</strong>. 내 <strong>위험 토큰 1개</strong>를 대상 주인에게 전달(상대는 다음 차례 <code>⚠️ +1</code> 적용 후 턴 끝에 반환).</li>
+            <li><strong>본인 페널티</strong>: 밀어내기 1회당 <strong>이번 차례 내 주사위 결과에 <code>⚠️ +1</code></strong> (집중 토큰 취소 불가). 토큰이 있다면 1턴 최대 2회 가능.</li>
+            <li>플랫 아웃 시 밀어내기 칸 도달 전에 제어 불능이면 발동 불가.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>💢 티본 만들기 (T-Bone — 팀 챌린지 교차로 전용)</h4>
+          <ul>
+            <li><strong>조건</strong>: 교차로 정중앙에 있는 타 차량을 다른 방향에서 진입하며 충돌(<strong>교차로 중앙에서 이동 종료 불가</strong>, 제어 불능이 나도 중앙 이후 칸에서 처리).</li>
+            <li><strong>효과</strong>: 대상 차량은 같은 색 <strong>0 기어 마커 교체 + 180° 회전</strong>(다음 차례 시작 시 원복; 돌아있는 동안 타 차량 중앙 자유 통과!).</li>
+            <li><strong>토큰 &amp; 페널티</strong>: 내 <strong>위험 토큰 2개 전부</strong>를 상대에게 전달(상대 다음 차례 <code>⚠️ +2</code> 후 반환) + <strong>이번 차례 내 결과에 <code>⚠️ +2</code></strong> (집중 토큰 취소 불가). 2개 모두 보유 시에만 사용 가능!</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 팀 챌린지 -->
+      <h2 id="sec-team" class="section-header steel">🏁 팀 챌린지 확장 (Team Challenge)</h2>
+      <p><strong>구성품</strong>: 차량 6대, 기어 마커 48개(구별 표시 포함), 대시보드 12장, 트랙 타일 12개(4차선·교차로·이중 출발선), 드라이버 카드 6장, 참조 카드 6장, 집중 토큰 64개.</p>
+
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>👥 최대 12대 경주 &amp; 넓은 트랙</h4>
+          <ul>
+            <li><strong>최대 12명</strong> 각 1대 또는 <strong>6명 각 2대</strong>(같은 색 차량을 확장 기어 마커 표식으로 구별).</li>
+            <li><strong>7대 이상 권장</strong>: 기본 2차선 타일을 뒤집어 3차선으로 사용, 직선·곡선·출발선을 <strong>4차선 타일</strong>로 교체 가능(차단 빈도 완화).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>♾️ 8자형 트랙 &amp; 교차로</h4>
+          <ul>
+            <li>교차로 타일 + 같은 방향 이중 출발선으로 8자형 서킷 제작.</li>
+            <li><strong>교차로 중앙 칸</strong>: 이미 서 있는 차량과 <strong>같은 방향 차량만 진입</strong> 가능(일반 추월·차단 적용).</li>
+            <li><strong>다른 방향 차량</strong>이 중앙 진입 시도 시 중앙 직전 칸에서 <strong>차단 종료</strong>.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>⚡ 추격전 (Pursuit)</h4>
+          <ul>
+            <li>반대 방향 이중 출발선으로 코스를 <strong>A/B 두 그룹</strong>으로 분할(월드투어/챔피언십 타일 필요). 2대 조종 시 A·B에 1대씩 배치.</li>
+            <li><strong>진행</strong>: 그룹별 라운드 분리 진행(1R 동전 던지기, 이후 앞선 그룹 먼저).</li>
+            <li><strong>승리 판정</strong>: 같은 라운드에 1대만 완주→우승 / 같은 그룹 다수 완주→선착 우승 / <strong>서로 다른 그룹 동시 라운드 완주→각 그룹 1등 중 집중 토큰이 더 많은 드라이버 우승!</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 챔피언십 & 월드 투어 -->
+      <h2 id="sec-champ" class="section-header amber">🏆 챔피언십 &amp; 🌍 월드 투어 확장 (Championship &amp; World Tour)</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🏆 챔피언십 (Championship)</h4>
+          <ul>
+            <li><strong>구성</strong>: 트랙 타일 12개, 집중 토큰 48개, 신규 트랙 8종(트랙 11~18).</li>
+            <li><strong>캠페인 방식</strong>: 서로 다른 <strong>8개 트랙에서 각 2바퀴씩</strong> 연속 경주 후 순위 점수 합산! (1인 다차량 조종 시 차량마다 별도 드라이버 간주)</li>
+            <li><strong>타이틀</strong>: <strong>최우수 드라이버</strong>(개인 최고점) &amp; 선택 규칙 <strong>최우수 팀</strong>(동일 인원 팀원 점수 합산, 개인 우승자와 팀 우승자가 다를 수 있음).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🌍 월드 투어 (World Tour) &amp; 확장 타일 연결</h4>
+          <ul>
+            <li><strong>구성</strong>: 트랙 타일 12개, 세계 서킷 영감 <strong>신규 트랙 10종</strong>(스웨덴·마카오·모나코·이탈리아·독일·프랑스·미국·영국·벨기에·호주 — 챔피언십 타일 병행 사용).</li>
+            <li><strong>특수 연결 표시 타일</strong>: 챔피언십·월드 투어 확장 타일 중 특수 연결 표시가 있는 가장자리는 <strong>칸을 나누는 경계선이 아니며</strong>, 인접 타일 칸과 하나의 연속된 칸으로 합쳐집니다!</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🏆 챔피언십 라운드별 순위 점수표 (1~12위)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th class="center">순위</th>
+            <th class="center">1위</th>
+            <th class="center">2위</th>
+            <th class="center">3위</th>
+            <th class="center">4위</th>
+            <th class="center">5위</th>
+            <th class="center">6위</th>
+            <th class="center">7위</th>
+            <th class="center">8위</th>
+            <th class="center">9위</th>
+            <th class="center">10위</th>
+            <th class="center">11위</th>
+            <th class="center">12위</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-amber">
+            <td class="center"><strong>점수</strong></td>
+            <td class="center"><strong class="c-red">25</strong></td>
+            <td class="center"><strong>18</strong></td>
+            <td class="center"><strong>15</strong></td>
+            <td class="center">12</td>
+            <td class="center">10</td>
+            <td class="center">8</td>
+            <td class="center">6</td>
+            <td class="center">4</td>
+            <td class="center">2</td>
+            <td class="center">1</td>
+            <td class="center">0</td>
+            <td class="center">0</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:12px; color:#475569;">※ 7~12위 점수는 팀 챌린지 확장팩으로 7~12대 경주 진행 시 적용됩니다.</p>
+
+    </div><!-- /#tab-expansions -->
+
+    <!-- ===================================================== -->
+    <!-- TAB 3: 1인 모드 -->
+    <!-- ===================================================== -->
+    <div id="tab-solo" class="tab-content" style="display: none;">
+      <div class="exp-banner solo">
+        <h2 class="exp-title">⏱️ 1인 게임 — 타임 어택 (Solo Time Attack)</h2>
+        <p class="exp-sub">오직 당신과 서킷만의 승부! 매 차례 종료 시 기어 단수에 따라 시간이 누적되며, 남은 집중 토큰으로 최종 기록을 단축합니다.</p>
+      </div>
+
+      <h2 id="sec-solo" class="section-header steel">⏱️ 1인 게임 규칙 &amp; 기록 계산표</h2>
+
+      <div class="warn-box">
+        <strong>📌 1인 게임 2가지 핵심 예외 사항 (그 외 본판 표준 규칙 동일)</strong>
+        <ul style="margin-top:6px; margin-bottom:0;">
+          <li><strong>피트 스톱 불가</strong>: 경주 도중 타이어 교체나 차량 수리를 할 수 없습니다.</li>
+          <li><strong>날씨 고정 (기본)</strong>: 손상 토큰 주머니에서 <strong>날씨 변화 토큰</strong>을 뽑으면 <strong>초록색 깃발(무효과)</strong>로 간주합니다.<br>
+          <em>※ 변형 규칙: 무작위 날씨 변화를 원하면 이 예외를 무시하고, 기록지 상자에 <code>X</code> 대신 현재 날씨에 맞춰 <code>S</code>(맑음) 또는 <code>R</code>(비)로 표기합니다.</em></li>
+        </ul>
+      </div>
+
+      <h3>진행 방식 &amp; 최종 기록 공식</h3>
+      <ol>
+        <li><strong>기록지 작성</strong>: 트랙 이름, 드라이버 이름, 날짜, 날씨(맑음/비), 차종(<code>GT6 / GT6 BOP / GT5 / GT5 BOP / GT4</code>), 타이어(<code>아스팔트 / 레인 / 소프트</code>)를 체크합니다.</li>
+        <li><strong>매 차례 기록</strong>: 차례를 마칠 때마다 최종 기어 단수 행의 해당 턴(<code>T1, T2, ...</code>) 칸에 <code>X</code> 표시를 합니다. <strong>높은 기어로 마칠수록 증가하는 시간이 적습니다!</strong></li>
+        <li><strong>트랙 기록 합산</strong>: 완주 후 각 기어 행의 체크 횟수 × 배정 시간을 모두 더합니다.</li>
+        <li><strong>단축 시간 차감</strong>: 완주 시 <strong>보유하고 있는 집중 토큰 1개당 <code>-1초</code></strong>씩 기록을 단축합니다! (주행 중 고정용으로 쓸지, 기록 단축용으로 아낄지 전략적 선택!)</li>
+        <li><strong>최종 기록</strong>: <code>최종 기록 = 트랙 기록 - 단축 시간 (보유 집중 토큰 × 1초)</code></li>
+      </ol>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th class="center">종료 기어</th>
+            <th class="center">차례당 추가 시간</th>
+            <th>예시 및 전략 포인트</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td class="center"><strong>6단</strong></td>
+            <td class="center"><strong class="c-green">0:10</strong> (10초)</td>
+            <td>최단 시간! 6단으로 3번 종료 시 <code>0:30</code>만 누적.</td>
+          </tr>
+          <tr class="row-green">
+            <td class="center"><strong>5단</strong></td>
+            <td class="center"><strong class="c-green">0:15</strong> (15초)</td>
+            <td>고속 코너 탈출 시 최고의 효율 구간.</td>
+          </tr>
+          <tr>
+            <td class="center"><strong>4단</strong></td>
+            <td class="center"><strong>0:20</strong> (20초)</td>
+            <td>중고속 주행 표준 시간.</td>
+          </tr>
+          <tr>
+            <td class="center"><strong>3단</strong></td>
+            <td class="center"><strong>0:30</strong> (30초)</td>
+            <td>6단 대비 3배 시간 소모.</td>
+          </tr>
+          <tr class="row-amber">
+            <td class="center"><strong>2단</strong></td>
+            <td class="center"><strong class="c-amber">0:40</strong> (40초)</td>
+            <td>급코너 감속 후 재가속 못하면 시간 손실 큼.</td>
+          </tr>
+          <tr class="row-amber">
+            <td class="center"><strong>1단</strong></td>
+            <td class="center"><strong class="c-amber">0:50</strong> (50초)</td>
+            <td>헤어핀 코너 구간.</td>
+          </tr>
+          <tr class="row-red">
+            <td class="center"><strong>0단</strong></td>
+            <td class="center"><strong class="c-red">1:00</strong> (60초)</td>
+            <td>저속 스핀(제어 불능) 또는 00 복귀 턴 — 큰 기록 손실!</td>
+          </tr>
+          <tr class="row-red">
+            <td class="center"><strong>00단</strong></td>
+            <td class="center"><strong class="c-red">2:00</strong> (120초)</td>
+            <td>고속 이탈! 이탈 턴 <code>2:00</code> + 다음 복귀 턴 <code>1:00</code> = <strong>최소 3분 손실</strong>!</td>
+          </tr>
+        </tbody>
+      </table>
+    </div><!-- /#tab-solo -->
+
+    <!-- ===================================================== -->
+    <!-- TAB 4: 공식 에라타 & FAQ -->
+    <!-- ===================================================== -->
+    <div id="tab-faq" class="tab-content" style="display: none;">
+      <div class="exp-banner faq">
+        <h2 class="exp-title">⚠️ 공식 에라타 &amp; BGG/퍼블리셔 FAQ (총 8건)</h2>
+        <p class="exp-sub">Holy Grail Games 공식 FAQ(2020년 6월 개정판)·디자이너 재정 및 한국어판 규칙서/기록지 인쇄 오타 정정을 정리했습니다.</p>
+      </div>
+
+      <h2 id="sec-faq" class="section-header">⚠️ 공식 FAQ · 규칙 개정 · 오타 정정</h2>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-red">공식 개정 (2020.06 FAQ)</span>
+          <span>Q1. 다른 차량 때문에 이동하면 무조건 제어 불능이 되는 상황에서도 강제로 이동해야 하나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>아니요, '차단(Blocked)' 처리됩니다.</strong> Holy Grail Games 2020년 6월 공식 FAQ에서 본판 규칙서 p.13의 차단 규칙이 개정되었습니다. 다른 차량 때문에 추월 속도에 도달할 수 없거나, <strong>다른 차량의 존재로 인해 이동 시 즉각적이고 피할 수 없는 제어 불능에 빠지는 경우</strong>, 강제로 사고를 겪지 않고 <strong>차단</strong>되어 현재 칸·현재 기어로 기어 마커를 뒤집고 차례를 마칩니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-red">공식 개정 (2020.06 FAQ)</span>
+          <span>Q2. 피트 스톱(수리 / 수리+타이어 교체)으로 '00'을 놓았을 때 차량은 언제 트랙에 올려놓나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>공식 FAQ 개정안에서는 '00 → 0' 턴에도 차량을 피트 타일에 유지합니다.</strong> 본판 규칙서 p.19에는 다음 차례에 <code>00</code>을 <code>0</code>으로 바꾸면서 트랙에 차량을 올려놓는다고 적혀 있으나, 2020년 6월 공식 FAQ에서는 짧은/긴 피트 스톱 타이밍을 통일하여 <strong>다음 차례에는 <code>00</code>을 <code>0</code>으로 교체만 하고 차량은 피트 타일에 그대로 둔 뒤, 그다음 차례 시작 시 트랙에 올려놓고 0단에서 정상 주행</strong>하도록 개정했습니다(단, 복귀할 칸이 막혀 있으면 대기).
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-blue">공식 FAQ (2020.06)</span>
+          <span>Q3. 3차선·4차선 타일에서 떨어진 차선에 있는 차량을 지날 때도 추월 규칙이 적용되나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>네, 차선이 몇 칸 떨어져 있든 동일하게 적용됩니다.</strong> 트랙 진행 거리가 같은 옆 칸(alongside)에 진입하려면 상대 차량의 현재 기어와 <strong>같거나 더 높은 기어 또는 유지 주사위</strong>를 사용해야 합니다. 단, 일단 옆 칸에 진입한 이후의 남은 이동은 원하는 속도로 자유롭게 진행할 수 있습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-blue">공식 FAQ</span>
+          <span>Q4. 플랫 아웃으로 제어 불능이 났을 때 주사위를 재배치해서 제어 불능 자체를 피할 수 있나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>불가능합니다.</strong> 플랫 아웃 실패 후 주사위를 다시 배치하는 이유는 <em>어느 칸(위험 색깔)과 어느 기어로 제어 불능을 겪을지</em>를 유리하게 선택하기 위함입니다. 공식 FAQ는 주사위 순서나 경로를 바꿔서 트랙 제한이나 <code>⚠️</code> 조건을 회피해 <strong>제어 불능 자체를 없애는 것은 금지</strong>하며, 반드시 제어 불능이 유발되도록 배치해야 한다고 명확히 규정합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-blue">공식 FAQ / 룰북 p.21</span>
+          <span>Q5. 재빠른 출발(2단 출발)과 플랫 아웃을 동시에 선언했는데, 2단 주사위에서 ⚠️가 나오고 전체 결과도 제어 불능이라면?</span>
+        </div>
+        <div class="faq-a">
+          <strong>재빠른 출발 실패가 우선하며 제어 불능은 무시됩니다!</strong> 2단 기어 주사위에서 <code>⚠️</code>가 나오면 나머지 주사위 결과로 제어 불능 조건을 충족했더라도 즉시 2단 주사위 칸으로 1칸 전진해 2단 기어로 차례를 마칩니다. ("출발선에서 떼지도 못했는데 충돌할 수는 없다"는 공식 디자이너 재정!)
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-blue">공식 FAQ / 룰북 p.18</span>
+          <span>Q6. 노란색 깃발이 놓였을 때 모든 차량을 추월할 수 없나요? 언제 해제되나요?</span>
+        </div>
+        <div class="faq-a">
+          노란색 깃발이 트랙에 있는 동안 <strong>주행 중(1~6단)인 모든 차량의 옆 칸 진입(추월)이 금지</strong>되지만, <strong><code>0</code> 또는 <code>00</code> 기어 상태인 차량(노란색 깃발이 놓인 본인 차량 포함)의 옆 칸은 정상 추월 가능</strong>합니다. 노란색 깃발을 뽑은 차량이 이후 차례에 실제로 이동(1단 이상 출발)할 때 깃발을 트랙에서 제거하여 자기 대시보드로 옮깁니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-amber">한국어판 오타 정정</span>
+          <span>Q7. [한국어판 1인 게임 기록지 &amp; 본판 규칙서 p.23] 하단 기록지 마지막 칸 표기 오타</span>
+        </div>
+        <div class="faq-a">
+          한국어판 본판 규칙서 p.23 및 별도 제공 <strong>1인 게임 기록지 PDF</strong>의 <strong>아래쪽 기록지 맨 마지막 합계 칸</strong>이 <code>최종 기록 =</code> 대신 <code>트랙 기록 =</code>으로 잘못 인쇄되어 있습니다. 위쪽 기록지와 동일하게 <strong><code>트랙 기록 - 단축 시간 = 최종 기록</code></strong>으로 계산하여 기입하십시오.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-amber">한국어판 오타 정정</span>
+          <span>Q8. [한국어판 본판 규칙서 p.25] 트랙 번호 오타 ('트랙 5 / 트랙 4')</span>
+        </div>
+        <div class="faq-a">
+          본판 규칙서 p.25 왼쪽 상단 제목이 <strong><code>트랙 5</code></strong>로 잘못 인쇄되어 있으며(p.26에 진짜 <code>트랙 5</code>와 <code>트랙 6</code>이 수록됨), p.25 왼쪽 트랙은 원래 <strong><code>트랙 3</code></strong>입니다.
+        </div>
+      </div>
+
+    </div><!-- /#tab-faq -->
+
+    <!-- ===================================================== -->
+    <!-- TAB 5: 하우스 룰 & 메모 (필수) -->
+    <!-- ===================================================== -->
+    <div id="tab-notes" class="tab-content" style="display: none;">
+      <h2 class="section-header">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="font-size:12.8px; color:#475569; margin-bottom:14px;">우리 모임만의 커스텀 서킷, 챔피언십 시즌 기록, 하우스 룰, 1인 타임 어택 베스트 랩 등을 저장해두세요. 브라우저 <code>localStorage</code>에 자동 보관되며 JSON 백업/복원을 지원합니다.</p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 모나코 1바퀴 최고 기록 / 재빠른 출발 하우스 룰)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">📤 JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">📥 JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div><!-- /#tab-notes -->
+
+  </div><!-- /.card -->
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'rallyman_gt_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `rallyman_gt_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

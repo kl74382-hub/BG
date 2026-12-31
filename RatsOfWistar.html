@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>랫츠 오브 위스타 (Rats of Wistar) – 통합 웹 매뉴얼 &amp; 카드 해설·1인 모드·FAQ v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f3f1eb;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(20, 54, 40, 0.1);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #fef08a;
+      border-color: #b45309;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #143628;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #0b2219;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #1e4d3a;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-wistar {
+      background: #ecfdf5;
+      color: #143628;
+      border: 1px solid #6ee7b7;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #143628;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(20, 54, 40, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #143628;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #ecfdf5;
+      border-color: #143628;
+      color: #143628;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f8fafc;
+      color: #143628;
+      border-color: #059669;
+    }
+    .tab-btn.active {
+      background: #143628;
+      color: #fef08a;
+      border-color: #143628;
+      box-shadow: 0 2px 8px rgba(20, 54, 40, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .tab-btn.active .tab-count {
+      background: #b45309;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(20, 54, 40, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #143628;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #143628;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.forest { background: #ecfdf5; color: #143628; border-color: #6ee7b7; }
+    .pill.cheese { background: #fffbeb; color: #78350f; border-color: #fcd34d; }
+    .pill.copper { background: #fff7ed; color: #7c2d12; border-color: #fdba74; }
+    .pill.slate  { background: #f1f5f9; color: #0f172a; border-color: #cbd5e1; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #ecfdf5;
+      border-color: #143628;
+      color: #143628;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #143628;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #047857;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.copper {
+      color: #7c2d12;
+      border-bottom-color: #c2410c;
+    }
+    h2.section-header.amber {
+      color: #78350f;
+      border-bottom-color: #d97706;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #143628;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #143628 0%, #1e4d3a 60%, #7c2d12 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 110px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #f8fafc; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 어두운 테마 배너 (고대비 명시적 색상 선언) */
+    .banner-dark {
+      background: linear-gradient(135deg, #143628 0%, #1f513d 100%);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 14px 0 18px 0;
+    }
+    .banner-dark h2, .banner-dark h3, .banner-dark h4 {
+      color: #fef08a;
+      margin: 0 0 6px 0;
+      border: none;
+      padding: 0;
+    }
+    .banner-dark p, .banner-dark li {
+      color: #f8fafc;
+    }
+    .banner-copper {
+      background: linear-gradient(135deg, #7c2d12 0%, #9a3412 100%);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 14px 0 18px 0;
+    }
+    .banner-copper h2, .banner-copper h3, .banner-copper h4 {
+      color: #fef08a;
+      margin: 0 0 6px 0;
+      border: none;
+      padding: 0;
+    }
+    .banner-copper p, .banner-copper li {
+      color: #fff7ed;
+    }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #ecfdf5;
+      color: #143628;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-forest td { background: #ecfdf5 !important; }
+    .row-amber td  { background: #fffbeb !important; }
+    .row-copper td { background: #fff7ed !important; }
+    .row-slate td  { background: #f1f5f9 !important; }
+
+    /* 3단 영역 카드 */
+    .zone-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0 18px 0;
+    }
+    .zone-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .zone-head {
+      padding: 8px 12px;
+      font-weight: 800;
+      font-size: 13px;
+      color: #ffffff;
+    }
+    .zone-head h3 {
+      margin: 0;
+      font-size: 13.5px;
+      color: #ffffff;
+    }
+    .zone-head.forest { background: #143628; }
+    .zone-head.burrow { background: #475569; }
+    .zone-head.farm   { background: #9a3412; }
+    .zone-body {
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+    .zone-body ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-left: 4px solid #047857;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #064e3b;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 시맨틱 컬러 */
+    .c-forest { color: #065f46; font-weight: 800; }
+    .c-amber  { color: #92400e; font-weight: 800; }
+    .c-copper { color: #9a3412; font-weight: 800; }
+    .c-red    { color: #b91c1c; font-weight: 800; }
+    .c-slate  { color: #334155; font-weight: 800; }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #143628;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+    .faq-item.errata {
+      border-left-color: #b45309;
+      background: #fffdf7;
+    }
+    .faq-q {
+      font-weight: 800;
+      color: #143628;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .faq-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #143628;
+      color: #fef08a;
+      white-space: nowrap;
+    }
+    .faq-badge.errata {
+      background: #9a3412;
+      color: #ffffff;
+    }
+    .faq-a {
+      margin: 0;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 메모 탭 폼 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    .form-input { flex: 2; min-width: 180px; }
+    .form-select { flex: 1; min-width: 140px; }
+    .form-textarea { width: 100%; min-height: 90px; resize: vertical; margin-bottom: 10px; }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #143628;
+      color: #ffffff;
+      border: 1px solid #0b2219;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: #1e4d3a; color: #fef08a; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 8px 12px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #ecfdf5; border-color: #143628; color: #143628; }
+    .note-item {
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #047857;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-weight: 800; color: #143628; font-size: 14px; }
+    .note-meta {
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+    }
+    .btn-delete-note {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #dc2626; color: #ffffff; }
+
+    /* 검색 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #78350f;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #143628;
+      color: #fef08a;
+      outline: 2px solid #d97706;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 18px 16px; }
+      .zone-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav { display: none !important; }
+      .card { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+      .tab-content { display: block !important; }
+      #tab-notes { display: none !important; }
+      .flow-bar, .banner-dark, .banner-copper, .zone-head, .rule-table th,
+      .row-forest td, .row-amber td, .row-copper td, .row-slate td,
+      .info-box, .warn-box, .tip-box, .faq-badge, .pill {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="RatsOfWistar_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-wistar">🧀 Rats of Wistar</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·카드·래트봇 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-cards">
+      <span>🃏 발명 카드 해설</span>
+      <span class="tab-count">49</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-solo">
+      <span>🤖 1인 모드 (래트봇)</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 에라타 &amp; FAQ</span>
+      <span class="tab-count">13</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">🧀 랫츠 오브 위스타 <span style="font-size:17px; font-weight:700; color:#475569;">(Rats of Wistar)</span></h1>
+      <p class="game-hero-subtitle">위스타 연구소에서 탈출한 천재 쥐들이 5일간 회전 행동 원판·굴 확장·발명품 제작·농장 탐험을 통해 공동체의 새 우두머리를 가리는 전략 유로 게임</p>
+      <div class="meta-pills">
+        <span class="pill forest">👥 1~4인 (1인 래트봇 포함)</span>
+        <span class="pill cheese">⏱️ 약 90분 · 총 5라운드</span>
+        <span class="pill copper">⚙️ 회전 행동 원판 · 일꾼 놓기 · 엔진 빌딩</span>
+        <span class="pill slate">🎨 Danilo Sabia, Simone Luciani (1인: Mauro Gibertoni)</span>
+        <span class="pill slate">📘 HIT Games 규칙서 v1.2 / 1인 v1.1 기준</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">빠른 목차 바로가기 (클릭 시 해당 탭 자동 이동)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-overview" class="chip-link">개요·농장 구조</a>
+        <a href="#sec-setup" class="chip-link">게임 준비·인원별 세팅</a>
+        <a href="#sec-round" class="chip-link">라운드 진행 (a~g)</a>
+        <a href="#sec-wheel" class="chip-link">행동 원판·6대 메인·보너스</a>
+        <a href="#sec-inventions" class="chip-link">발명·전력·임무·개인판 10능력</a>
+        <a href="#sec-alchemist-quick" class="chip-link">연금술사·7대 빠른 행동</a>
+        <a href="#sec-scoring" class="chip-link">게임 종료·최종 점수</a>
+        <a href="#sec-icons" class="chip-link">아이콘·카드 도해</a>
+        <a href="#sec-card-guide" class="chip-link">🃏 발명 카드 해설 49종</a>
+        <a href="#sec-solo-setup" class="chip-link">🤖 래트봇 세팅·난이도</a>
+        <a href="#sec-solo-turn" class="chip-link">🤖 래트봇 차례·행동표</a>
+        <a href="#sec-solo-explore" class="chip-link">🤖 탐험·트랙·점수</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 에라타·FAQ</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content">
+
+      <h2 id="sec-overview" class="section-header">1. 게임 개요 · 구성품 · 농장 구조</h2>
+      <p><strong>랫츠 오브 위스타</strong>에서 플레이어는 연구소에서 탈출한 4마리 천재 쥐(플레밍, 파스퇴르, 히포크라테스, 쿨리시오프) 중 한 마리가 되어 <strong>5라운드(5일)</strong> 동안 가족을 이끌고 공동체의 우두머리 자격을 입증합니다. 게임 종료 시 <strong>가장 높은 승점(VP)</strong>을 획득한 플레이어가 승리합니다(동점 시 <strong>차례 순서가 먼저인 플레이어</strong> 승리).</p>
+
+      <div class="flow-bar">
+        <div class="flow-node"><strong>5라운드 진행</strong><span>라운드당 각 3차례 (우두머리 3개)</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>1. 새 라운드 (2~5R)</strong><span>순서·회수·회전·수입·보충</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>2. 행동 단계</strong><span>원판(메인+보너스) / 연금술사 + 빠른 행동</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>최종 점수 계산</strong><span>순서 최종 갱신 후 9개 항목 합산</span></div>
+      </div>
+
+      <h3>일반 핵심 개념</h3>
+      <ul>
+        <li><strong>플레이 영역:</strong> 플레이어 보드 <strong>위와 옆</strong>에 놓인 모든 카드·토큰·타일을 통칭합니다.</li>
+        <li><strong>자원 &amp; 배수 토큰:</strong> 목재·금속·이동·만능 토큰은 획득 시 일반 공급처에서 가져와 플레이 영역에 두고, 사용 시 일반 공급처로 반환합니다. 목재·금속 토큰이 부족하면 <code>배수 토큰(3X/5X)</code>을 사용합니다.</li>
+        <li><strong>승점(VP):</strong> 획득/상실 즉시 승점 트랙에서 디스크를 전진/후퇴합니다.</li>
+        <li><strong>일부 수행 원칙:</strong> 행동을 수행할 때 자원이 부족하거나 원하지 않으면 <strong>언제나 행동의 일부만 수행</strong>할 수 있습니다.</li>
+        <li><strong>농장 3층 구조 (7개 방):</strong> <strong>지하 · 지상 · 꼭대기</strong>의 3층으로 구성되며, <strong>지상+꼭대기 2개 층을 ‘집’</strong>으로 간주합니다. 방 사이는 문 토큰으로 막혀 있으며, 게임 시작 시 모든 탐험가는 농장 밖 <strong>입구</strong>에서 대기합니다. 입구에서는 외벽 담쟁이덩굴을 통해 <strong>지상 층 문</strong>과 <strong>꼭대기 층 문</strong> 중 선택해 진입할 수 있습니다. 지하 밀실에는 귀중한 <strong>치즈 타일</strong>이 있습니다.</li>
+      </ul>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:24%;">분류</th><th>구성품 내역</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>공용 보드·원판</strong></td>
+            <td>게임 보드 1, 원판 1 + 핀 1, 원판 구역 6개(양면 인원 표시 포함)</td>
+          </tr>
+          <tr>
+            <td><strong>공용 타일·토큰</strong></td>
+            <td>집 손님 생쥐 타일 15, 지하 손님 생쥐 타일 10, 치즈 타일 2(6점·3점), 문 토큰 10, 전력 토큰 4, 기술 토큰 5, 목재 18, 금속 18, 이동 토큰 20, 만능 토큰 12, 1X 토큰 12, 배수 토큰 12(5X×4, 3X×8)</td>
+          </tr>
+          <tr>
+            <td><strong>공용 카드</strong></td>
+            <td>기본 발명 카드 100장(회색), 고급 발명 카드 80장(노랑), 집 임무 카드 6장, 지하 임무 카드 4장, 목표 카드 13장, 영웅 카드 5장</td>
+          </tr>
+          <tr>
+            <td><strong>개인 구성품 (4색)</strong></td>
+            <td>플레이어 보드 1(뒷면: 오토마톤 보드), 요약 타일 1, 침대 타일 6, 지하 타일 6, 우두머리 말 3, 일꾼 말 9, 텐트 말 2, 디스크 5, 큐브 10</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="sec-setup" class="section-header">2. 게임 준비 &amp; 인원별 세팅</h2>
+      <h3>공통 게임 준비 (1~9단계)</h3>
+      <ol>
+        <li><strong>원판 연결:</strong> 원판의 평평한 면이 게임 보드에 닿도록 핀으로 연결합니다.</li>
+        <li><strong>원판 구역 6개 배치:</strong> 6개 구역을 무작위 배치합니다. 인원 아이콘(<code>2</code>, <code>2/3</code>, <code>3/4</code>)이 있는 3개 구역은 <strong>현재 인원수와 일치하는 면</strong>이 위로 오게 놓습니다.</li>
+        <li><strong>목표 카드 3장:</strong> 목표 카드 13장을 섞어 3장을 보드 지정 칸에 앞면 배치(나머지는 보드 옆에 보관 — 열기구 등 카드 효과로 사용). <strong>4인 미만</strong>이면 목표 카드의 인원 아이콘 칸을 <strong>미사용 색상의 디스크</strong>로 가립니다.</li>
+        <li><strong>임무 카드 (집/지하):</strong> 집(6장)·지하(4장) 임무 카드를 각각 섞어 보지 않고 농장 해당 칸에 <strong>뒷면</strong> 배치(인원 아이콘 확인, 미사용 카드는 상자로).</li>
+        <li><strong>치즈 타일:</strong> 지하 밀실에 <strong>6점 타일을 위, 3점 타일을 아래</strong>로 쌓습니다. <strong>2인 게임</strong>에서는 <code>3/4</code> 아이콘이 있는 <strong>3점 치즈 타일을 상자로 제거</strong>합니다.</li>
+        <li><strong>농장 손님 생쥐 타일:</strong> 집·지하 타일을 각각 섞어 보지 않고 농장 해당 칸에 <strong>뒷면</strong> 배치(인원 아이콘 확인).</li>
+        <li><strong>라운드 더미 구성:</strong> 남은 타일 중 <strong>집 손님 생쥐 타일 3장(위) + 지하 손님 생쥐 타일 2장(아래)</strong>을 무작위로 쌓아 보드 우측 하단 라운드 더미 칸에 놓고, <strong>첫 번째 타일 1장을 공개해 바로 위 칸</strong>에 둡니다. 나머지 타일은 집/지하 2개 더미로 나눠 일반 공급처에 둡니다.</li>
+        <li><strong>문 토큰:</strong> 섞어서 농장 문 칸에 <strong>뒷면</strong> 배치(인원 아이콘 확인, 미사용 토큰은 상자로).</li>
+        <li><strong>일반 공급처:</strong> 전력 토큰(<strong>인원수와 동일 개수</strong>), 목재, 금속, 배수, 1X, 만능, 이동 토큰과 영웅 카드 5장, 기술 토큰 5개를 보드 옆에 배치합니다.</li>
+      </ol>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:20%;">항목</th><th>2인 게임</th><th>3인 게임</th><th>4인 게임</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-forest">
+            <td><strong>원판 구역 (3개)</strong></td>
+            <td><code>2</code> / <code>2·3</code> 면 사용</td>
+            <td><code>2·3</code> / <code>3·4</code> 면 사용</td>
+            <td><code>3·4</code> / <code>4</code> 면 사용</td>
+          </tr>
+          <tr>
+            <td><strong>농장 임무·손님·문</strong></td>
+            <td>아이콘 없는 칸만 사용</td>
+            <td>무표시 + <code>3·4</code> 칸 사용</td>
+            <td>모든 칸 사용 (<code>4</code> 포함)</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>치즈 타일</strong></td>
+            <td><strong>6점 1개만</strong> 사용 (3점 제거)</td>
+            <td>6점(위) + 3점(아래) 2개</td>
+            <td>6점(위) + 3점(아래) 2개</td>
+          </tr>
+          <tr>
+            <td><strong>목표 카드 칸 가림</strong></td>
+            <td>미사용 디스크로 <code>3</code>·<code>4</code> 칸 가림</td>
+            <td>미사용 디스크로 <code>4</code> 칸 가림</td>
+            <td>모든 칸 개방</td>
+          </tr>
+          <tr>
+            <td><strong>전력 토큰 공급처</strong></td>
+            <td>2개</td>
+            <td>3개</td>
+            <td>4개</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>플레이어 준비 &amp; 시작 패 드래프트 (10~24단계)</h3>
+      <ol start="10">
+        <li><strong>개인 보드 &amp; 구성품:</strong> 플레이어 보드, 요약 타일 1개, 자기 색상 구성품(디스크 5, 우두머리 3, 일꾼 9, 큐브 10, 텐트 2) 수령.</li>
+        <li><strong>개인 보드 세팅:</strong> 큐브 10개(갈색 6 + 회색 4), 우두머리 3개, 지하 타일 6개(승점 아이콘이 승점 아이콘을 덮도록), 침대 타일 6개(승점 아이콘을 덮도록) 배치.</li>
+        <li><strong>일꾼 9개 배치:</strong> 침대 타일 6개 위에 각 1개씩(총 6개), <strong>침대 위 굴 입구 공간에 2개</strong>, 마지막 1개는 게임 보드 <strong>농장 입구(탐험가)</strong>에 배치.</li>
+        <li><strong>플레이 영역 &amp; 시작 자원:</strong> 디스크 3개 + 텐트 2개 + <strong>목재 2, 금속 2, 이동 토큰 1</strong> 수령. 디스크 1개는 <strong>승점 트랙 10점 칸</strong>에 배치.</li>
+        <li><strong>차례 순서 &amp; 시작 패:</strong> 무작위 차례 순서 결정 후 마지막 디스크를 연금술사 오두막 위 순서 트랙에 왼쪽부터 배치. 기본/고급 발명 덱에서 <strong>인원수만큼씩 공개해 무작위로 1쌍(기본1+고급1)씩 짝지은 뒤, 차례 역순으로 1쌍씩 선택</strong>해 시작 패로 가져갑니다.</li>
+        <li><strong>공개 구역:</strong> 기본 발명 카드 4장, 고급 발명 카드 4장을 각 덱 오른쪽에 앞면으로 펼쳐 공개 구역을 만듭니다(각 덱 왼쪽은 버린 카드 더미 공간).</li>
+      </ol>
+
+      <h2 id="sec-round" class="section-header">3. 라운드 진행 흐름 (총 5라운드)</h2>
+      <p>매 라운드는 <strong>1. 새 라운드 단계</strong> → <strong>2. 행동 단계</strong>로 진행합니다. 단, <strong>1라운드는 새 라운드 단계를 건너뛰고</strong> 바로 행동 단계부터 시작합니다.</p>
+
+      <h3>1단계: 새 라운드 단계 (2~5라운드)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:12%;">순서</th><th style="width:26%;">단계명</th><th>진행 내용</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-amber">
+            <td><strong>a</strong></td>
+            <td><strong>차례 순서 변경</strong></td>
+            <td>연금술사의 오두막에 놓인 우두머리 위치(왼쪽→오른쪽)에 따라 차례 순서를 갱신합니다. 오두막에 우두머리가 없으면 기존 순서 유지. <strong>같은 색상 우두머리가 여러 개면 가장 왼쪽 우두머리만 고려</strong>합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>b</strong></td>
+            <td><strong>우두머리 회수</strong></td>
+            <td>게임 보드 위의 본인 우두머리 3개를 플레이어 보드로 되돌립니다.</td>
+          </tr>
+          <tr>
+            <td><strong>c</strong></td>
+            <td><strong>라운드 손님 갱신</strong></td>
+            <td>보드 우측 하단에 지난 라운드 공개 손님 생쥐 타일이 남아 있으면 버리고, 라운드 더미 맨 위 새 타일을 공개해 바로 위 칸에 둡니다.</td>
+          </tr>
+          <tr class="row-forest">
+            <td><strong>d</strong></td>
+            <td><strong>행동 원판 회전</strong></td>
+            <td>행동 원판을 <strong>시계방향으로 1구역(60도) 회전</strong>합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>e</strong></td>
+            <td><strong>수입 획득</strong></td>
+            <td>수입 아이콘이 있는 플레이한 발명 카드 및 손님 생쥐 타일에서 수입을 얻습니다(동시 진행 가능, 순서가 중요할 경우 차례 순서 준수).</td>
+          </tr>
+          <tr>
+            <td><strong>f</strong></td>
+            <td><strong>1X 토큰 제거</strong></td>
+            <td>모든 발명 카드 위의 <code>1X</code> 토큰을 제거해 일반 공급처로 반환합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>g</strong></td>
+            <td><strong>발명 카드 시장 갱신</strong></td>
+            <td>기본·고급 공개 구역 각각의 <strong>가장 오른쪽 2장</strong>을 해당 버린 카드 더미에 버리고, 남은 2장을 오른쪽으로 민 뒤 덱에서 새 카드 2장을 왼쪽에 채워 4장을 맞춥니다(덱 소진 시 버린 더미 셔플).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>2단계: 행동 단계</h3>
+      <p>차례 순서대로 각 플레이어가 <strong>우두머리 1개를 행동 원판 또는 연금술사의 오두막에 배치</strong>하고 해당 행동을 수행합니다. 차례 중 언제든 <strong>빠른 행동</strong>을 원하는 만큼 추가 수행할 수 있습니다. 모든 플레이어가 <strong>3차례(우두머리 3개 모두 배치)</strong>를 마치면 라운드가 종료됩니다.</p>
+
+      <h2 id="sec-wheel" class="section-header">4. 행동 원판 · 6대 메인 행동 · 보너스 행동</h2>
+      <div class="info-box">
+        <strong>행동 원판 배치 핵심 규칙:</strong>
+        원판의 6개 구역은 2개씩 묶여 외부의 <strong>3개 영역(숲 · 굴 · 농장)</strong>과 연결됩니다. 빈 행동 공간에 우두머리를 배치하면 <strong>① 해당 구역의 메인 행동</strong>과 <strong>② 배치한 칸의 보너스 행동</strong>을 <strong>원하는 순서대로</strong> 수행합니다(단, 첫 번째 행동의 모든 효과를 완료한 뒤 두 번째 행동을 시작). <strong>메인 행동력 = 관련 영역에 놓인 본인 일꾼 수</strong>입니다.<br>
+        <span class="c-red">⚠️ 제한: 같은 원판 구역에는 본인 색상의 우두머리를 2개 이상 배치할 수 없습니다!</span>
+      </div>
+
+      <div class="zone-grid">
+        <div class="zone-card">
+          <div class="zone-head forest"><h3>🌲 숲 영역 (Forest)</h3></div>
+          <div class="zone-body">
+            <ul>
+              <li><strong>목재 수집하기:</strong> 행동력만큼 목재 토큰 획득.</li>
+              <li><strong>방 파내기:</strong> 최대 행동력만큼 방 파기. <strong>방 1개당 금속 2개</strong> 지불 → 플레이어 보드에서 <strong>가장 낮은 승점의 지하 타일</strong>부터 제거해 플레이 영역에 보관. <em>(시작 시 사용 가능 방 3개; 방당 침대 또는 손님 생쥐 타일 1개만 배치 가능)</em></li>
+            </ul>
+          </div>
+        </div>
+        <div class="zone-card">
+          <div class="zone-head burrow"><h3>⛏️ 굴 영역 (Burrow)</h3></div>
+          <div class="zone-body">
+            <ul>
+              <li><strong>금속 수집하기:</strong> 행동력만큼 금속 토큰 획득.</li>
+              <li><strong>침대 만들기:</strong> 최대 행동력만큼 침대 제작. <strong>침대 1개당 목재 2개</strong> 지불 → <strong>가장 낮은 승점의 침대 타일</strong>을 뒤집어 빈방에 배치하고, 그 위에 있던 일꾼을 <strong>굴 입구(상단)</strong>로 이동. <em>(빈방 없으면 불가)</em></li>
+            </ul>
+          </div>
+        </div>
+        <div class="zone-card">
+          <div class="zone-head farm"><h3>🏡 농장 영역 (Farm)</h3></div>
+          <div class="zone-body">
+            <ul>
+              <li><strong>프로젝트 개발하기:</strong> 행동력만큼 <strong>프로젝트 포인트</strong> 사용. 기본 발명 카드 <strong>1점</strong> / 고급 발명 카드 <strong>2점</strong>(공개 구역 또는 덱 상단). <em>손패 수 제한 없음. 차례 종료 시 오른쪽으로 밀고 왼쪽 보충.</em></li>
+              <li><strong>탐험하기:</strong> 행동력만큼 <strong>탐험 포인트</strong> 사용(아래 4종 행동 자유 반복).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3>탐험하기 세부 행동 (각 1 탐험 포인트)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:24%;">탐험 행동</th><th>규칙 및 처리</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>🚪 문 열기</strong></td>
+            <td>탐험가 또는 텐트가 있는 방과 인접한 문 토큰을 뒤집어 <strong>즉시 보너스 획득</strong> 후, 문 토큰을 제거해 자신의 플레이 영역에 뒷면으로 보관합니다(입구에서는 지상/꼭대기 문 선택). 제거된 통로는 남은 게임 동안 모든 플레이어에게 영구 개방됩니다.</td>
+          </tr>
+          <tr>
+            <td><strong>🐾 탐험가 이동하기</strong></td>
+            <td>문 토큰이 제거되어 개방된 통로를 통해 탐험가를 인접한 방으로 이동합니다(같은 방 탐험가 수 제한 없음).</td>
+          </tr>
+          <tr>
+            <td><strong>📜 임무 카드 공개하기</strong></td>
+            <td>탐험가 또는 텐트가 있는 방의 뒷면 임무 카드를 앞면으로 공개하고 <strong>좌측 하단 공개 보너스를 즉시 획득</strong>합니다. 공개된 임무는 이후 조건을 갖춘 누구나 완료할 수 있습니다.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>🐭 손님 생쥐 / 🧀 치즈 가져오기</strong></td>
+            <td>탐험가 또는 텐트가 있는 방의 뒷면 손님 생쥐 타일을 뒤집어 <strong>플레이어 보드의 빈방</strong>에 놓습니다(빈방 없으면 불가). 지하 밀실에 있으면 맨 위 <strong>치즈 타일</strong>을 가져올 수 있습니다(<strong>플레이어당 최대 1개</strong>, 모든 효과에서 <strong>지하 손님 생쥐 타일</strong>과 동일 취급).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>손님 생쥐 타일 효과 3유형</h3>
+      <ul>
+        <li><strong>즉각적 효과:</strong> 타일을 가져온 즉시 1회 발동 (종료 시 표시된 0~3점 승점).</li>
+        <li><strong>수입 효과:</strong> 가져온 즉시 + 매 새 라운드 단계(e)마다 발동.</li>
+        <li><strong>영구적 효과:</strong> 조건을 충족할 때마다 상시 발동 (예: 오토마톤 카드 플레이 시 목재/금속 1 할인).</li>
+      </ul>
+
+      <h3>원판 구역 보너스 행동 9종</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:26%;">보너스 행동</th><th>효과 설명</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>일꾼 이동하기 (1/2)</strong></td><td>아이콘에 표시된 수(1개 또는 2개)만큼 게임 보드 내 한 영역에서 다른 영역으로 일꾼 이동(2개 이동 시 서로 다른 영역 가능).</td></tr>
+          <tr><td><strong>만능 토큰 가져오기</strong></td><td>공급처에서 만능 토큰 1개 획득. 발명 카드 플레이·임무 완료 시 5가지 기술 아이콘 중 하나 대체(소비). <em>목표 달성 불가!</em></td></tr>
+          <tr><td><strong>기본 발명 카드 가져오기</strong></td><td>기본 발명 덱 맨 위 1장을 패에 추가.</td></tr>
+          <tr><td><strong>금속 / 목재 가져오기</strong></td><td>금속 토큰 1개 또는 목재 토큰 1개 획득.</td></tr>
+          <tr><td><strong>탐험 포인트 1점</strong></td><td><strong>즉시 사용</strong>해야 하는 탐험 포인트 1점 획득.</td></tr>
+          <tr><td><strong>연금술사의 물약</strong></td><td>연금술사의 오두막에 우두머리를 두지 않고도 물약 효과 1종(발명 플레이 / 임무 해결 / 금속 1 / 목재 1) 즉시 수행.</td></tr>
+          <tr class="row-amber"><td><strong>현재 라운드 손님 데려오기</strong></td><td>보드 우측 하단에 공개된 현재 라운드 손님 생쥐 타일을 가져와 빈방에 배치(라운드당 1개뿐이며, 빈방 없으면 못 가져감).</td></tr>
+          <tr><td><strong>발명 카드 플레이하기</strong></td><td>요구 조건 충족 후 패에서 기본 또는 고급 발명 카드 1장을 플레이 영역에 공개 배치.</td></tr>
+          <tr><td><strong>임무 완료하기</strong></td><td>공개되었고 탐험가/텐트가 있는 방의 임무 1개 행을 완료(큐브 배치 + 즉시 보상).</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="sec-inventions" class="section-header">5. 발명 카드 · 전력 · 임무 · 개인판 능력 10종</h2>
+      <h3>발명 카드 플레이 &amp; 유형 · 기술 아이콘</h3>
+      <ul>
+        <li><strong>색상 &amp; 유형:</strong> <strong>기본(회색)</strong> / <strong>고급(노랑)</strong>으로 나뉘며, 각 카드는 <strong>건물 · 도구 · 오토마톤</strong> 3유형 중 하나에 속합니다.</li>
+        <li><strong>지불(소모) vs 보유(비소모):</strong> <strong>목재 · 금속 · 이동 토큰</strong>은 일반 공급처로 지불(소모)합니다. 반면 <strong>특정 발명 유형 카드 · 기술/에너지 아이콘(카드/기술 토큰/영웅) · 기본/고급 전력 토큰 · 손님 생쥐 타일 · 파낸 방 수</strong>는 버리지 않고 <strong>보유</strong>만 하면 충족됩니다.</li>
+        <li><strong>6가지 효과 유형:</strong>
+          <code>즉각적</code>(플레이 시 1회 — 하단 아이콘만 보이게 겹쳐 쌓기 가능),
+          <code>1X</code>(라운드당 1회 빠른 행동, 1X 토큰 배치),
+          <code>수입</code>(플레이 즉시 + 매 새 라운드 e단계),
+          <code>게임 종료</code>(최종 점수 계산 시),
+          <code>영구적</code>(조건 충족 시마다 상시),
+          <code>공격적</code>(플레이 즉시 조건에 해당하는 상대에게 피해).
+        </li>
+        <li><strong>5대 기술 아이콘 &amp; 에너지:</strong> <strong>힘 · 지각 · 체력 · 민첩성 · 지능</strong>(발명 카드 하단, 기술 토큰, 영웅 카드로 영구 확보) + <strong>에너지 아이콘</strong>. 플레이한 발명 카드는 종료 시 <strong>긍정적 또는 부정적 승점</strong>에 반영됩니다.</li>
+      </ul>
+
+      <h3>전력 토큰 (기본 → 고급)</h3>
+      <div class="tip-box">
+        <strong>전력 획득 규칙:</strong> 첫 전력 획득 시 공급처에서 토큰을 가져와 <strong>기본 면(회색)</strong>으로 둡니다. 두 번째 전력 획득 시 <strong>고급 면(노란색)</strong>으로 뒤집습니다.
+        <ul>
+          <li><strong>기본 전력 조건:</strong> 회색·노란색 모두 충족 / <strong>고급 전력 조건:</strong> 노란색 면만 충족.</li>
+          <li>이미 고급 전력(노란색)을 보유 중이면 추가 전력 획득 시 별도 혜택이 없습니다.</li>
+          <li><strong>게임 종료 시 고급 전력 보유 = +2점!</strong></li>
+        </ul>
+      </div>
+
+      <h3>임무 완료하기 &amp; 자물쇠 규칙</h3>
+      <ul>
+        <li><strong>완료 조건:</strong> ① <strong>공개된 임무 카드</strong>(누가 공개했든 무관)이고 ② 자신의 <strong>탐험가 또는 텐트</strong>와 같은 방에 있어야 합니다.</li>
+        <li><strong>완료 절차:</strong> 아직 큐브가 없는 <strong>1개 행</strong>을 선택해 요구 조건을 충족하고, 플레이어 보드의 큐브 1개를 해당 행에 놓은 뒤 <strong>즉시 보상</strong>과 <strong>플레이어 보드 해금 능력</strong>을 얻습니다. (한 번에 1행만 완료 가능; 같은 임무 카드의 다른 행에 본인 색상 큐브 추가 배치 가능)</li>
+        <li><strong>자물쇠 (1 / 2):</strong> 큐브 칸에 번호 자물쇠가 있으면, <strong>누군가(본인 또는 상대)</strong>가 같은 카드의 해당 번호 자물쇠가 연결된 선행 행을 이미 완료한 상태여야 선택할 수 있습니다. (자물쇠 외에는 순서 제한 없음)</li>
+      </ul>
+
+      <h3>플레이어 보드 큐브 공간 10종 능력</h3>
+      <div class="warn-box">
+        <strong>갈색 공간(6칸) vs 회색 공간(4칸):</strong>
+        <strong>갈색 공간 6개</strong>의 큐브는 <strong>모든 임무 카드(집·지하)</strong>에 배치할 수 있지만, <strong>회색 공간 4개</strong>의 큐브는 오직 <strong>지하 임무 카드에만</strong> 배치할 수 있습니다!
+      </div>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:16%;">구역</th><th style="width:26%;">해금 능력</th><th style="width:14%;">종료 승점</th><th>상세 효과 및 주의 사항</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-amber">
+            <td><strong>갈색 (집/지하)</strong></td>
+            <td><strong>침대 비용 할인</strong></td>
+            <td>0점 <em>(세트+2점)</em></td>
+            <td>남은 게임 동안 침대 제작 비용 <strong>목재 2 → 1개</strong>. <span class="c-red">※ 이 칸 큐브 제거 시 추가 비용(목재/금속/패 발명 카드 중 1개) 지불 필요!</span></td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>갈색 (집/지하)</strong></td>
+            <td><strong>방 파내기 비용 할인</strong></td>
+            <td>0점 <em>(세트+2점)</em></td>
+            <td>남은 게임 동안 방 파내기 비용 <strong>금속 2 → 1개</strong>. <span class="c-red">※ 이 칸 큐브 제거 시 추가 비용(목재/금속/패 발명 카드 중 1개) 지불 필요!</span><br><em>★ 위 2개 할인 칸 큐브를 모두 제거하면 종료 시 <strong>+2점 추가</strong>!</em></td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>갈색 (집/지하)</strong></td>
+            <td><strong>추가 방 (베란다)</strong></td>
+            <td><strong>+2점</strong></td>
+            <td>남은 게임 동안 플레이어 보드에 침대/손님 생쥐를 둘 수 있는 <strong>추가 방 1칸</strong> 개방.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>갈색 (집/지하)</strong></td>
+            <td><strong>이동 토큰 강화</strong></td>
+            <td><strong>+1점</strong></td>
+            <td>남은 게임 동안 이동 토큰 1개 사용 시 일꾼 <strong>1개 대신 2개 이동</strong>.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>갈색 (집/지하)</strong></td>
+            <td><strong>기술 토큰 획득</strong></td>
+            <td><strong>+2점</strong></td>
+            <td>일반 공급처에서 원하는 <strong>기술 토큰 1개</strong>를 선택해 플레이 영역에 배치(해당 아이콘 영구 추가).</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>갈색 (집/지하)</strong></td>
+            <td><strong>순수 승점 칸</strong></td>
+            <td><strong>+3점</strong></td>
+            <td>별도 능력 대신 게임 종료 시 <strong>3점</strong> 획득.</td>
+          </tr>
+          <tr class="row-slate">
+            <td><strong>회색 (지하 전용)</strong></td>
+            <td><strong>순수 고승점 칸</strong></td>
+            <td><strong>+6점</strong></td>
+            <td>별도 능력 대신 게임 종료 시 <strong>6점</strong> 획득.</td>
+          </tr>
+          <tr class="row-slate">
+            <td><strong>회색 (지하 전용)</strong></td>
+            <td><strong>무료 발명 카드 플레이</strong></td>
+            <td><strong>+1점</strong></td>
+            <td>패에서 발명 카드 1장을 <strong>아무 비용·요구 조건 없이 즉시 무료 플레이</strong>.</td>
+          </tr>
+          <tr class="row-slate">
+            <td><strong>회색 (지하 전용)</strong></td>
+            <td><strong>메인 행동 1회 수행</strong></td>
+            <td><strong>+2점</strong></td>
+            <td>원하는 <strong>메인 행동 1개</strong> 즉시 수행(현재 해당 영역 일꾼 수의 행동력 적용).</td>
+          </tr>
+          <tr class="row-slate">
+            <td><strong>회색 (지하 전용)</strong></td>
+            <td><strong>영웅 카드 영입</strong></td>
+            <td>즉시 점수</td>
+            <td>공급처에서 <strong>영웅 카드 1장</strong> 선택 배치 → <strong>영웅 카드 자체 아이콘 2개 포함</strong>, 플레이 영역에 보유한 동일 유형 기술 아이콘마다 <strong>즉시 +1점</strong> + 남은 게임 동안 해당 아이콘 <strong>2개 영구 제공</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="sec-alchemist-quick" class="section-header">6. 연금술사 행동 &amp; 7대 빠른 행동</h2>
+      <h3>2.3 연금술사 행동 (Alchemist's Hut)</h3>
+      <ul>
+        <li><strong>중복 배치 가능:</strong> 원판과 달리 연금술사의 오두막에는 <strong>한 플레이어가 우두머리를 여러 개</strong> 놓을 수 있습니다. 기존 우두머리들의 <strong>가장 오른쪽</strong>에 배치합니다.</li>
+        <li><strong>즉시 보상:</strong> <strong>이동 토큰 1개</strong> + <strong>연금술사의 물약 1개</strong> 획득.</li>
+        <li><strong>연금술사의 물약 (4택 1):</strong> ① 패에서 발명 카드 1장 플레이(조건 충족) ② 임무 1개 해결 ③ 금속 1개 획득 ④ 목재 1개 획득.</li>
+        <li><strong>차례 순서 결정:</strong> 다음 라운드(및 5R 종료 동점 판정)의 차례 순서는 오두막 우두머리 위치로 정하며, 여러 개 놓았다면 <strong>가장 왼쪽 우두머리</strong>만 반영됩니다.</li>
+      </ul>
+
+      <h3>2.4 빠른 행동 7종 (우두머리 불필요 · 차례 중 횟수 제한 없음)</h3>
+      <p>차례 중 메인/보너스 행동 전후 언제든 원하는 만큼(같은 행동 반복 포함) 수행할 수 있습니다.</p>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:26%;">빠른 행동</th><th style="width:20%;">비용 / 조건</th><th>효과 및 제한</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. 만능 토큰 구입</strong></td><td>아이템 <strong>3개</strong></td><td>목재 · 금속 · 패의 발명 카드 중 임의 조합 3개 지불 → 만능 토큰 1개 획득.</td></tr>
+          <tr><td><strong>2. 전력 토큰 구입</strong></td><td>아이템 <strong>4개</strong></td><td>목재 · 금속 · 패의 발명 카드 중 임의 조합 4개 지불 → 전력 토큰 획득(또는 기본→고급 뒤집기).</td></tr>
+          <tr><td><strong>3. 이동 토큰 사용</strong></td><td>이동 토큰 1개</td><td>일꾼 1개(능력 해금 시 2개)를 게임 보드 한 영역에서 다른 영역으로 이동.</td></tr>
+          <tr><td><strong>4. 1X 효과 사용</strong></td><td>미사용 1X 카드</td><td>발명 카드의 1X 아이콘 위에 <code>1X 토큰</code> 배치 후 효과 즉시 발동(라운드당 1회).</td></tr>
+          <tr class="row-forest"><td><strong>5. 일꾼 게임 보드 이동</strong></td><td>무료</td><td>플레이어 보드 <strong>굴 입구</strong>의 일꾼 1개를 숲·굴·농장 중 원하는 영역으로 이동.</td></tr>
+          <tr class="row-amber"><td><strong>6. 텐트 설치하기</strong></td><td>무료 (최대 2개)</td><td><strong>탐험가가 위치한 방</strong>에 텐트 설치. 이후 탐험가가 없어도 해당 방에서 탐험/임무 상호작용 가능(타인 텐트와 공존 가능). <strong>서로 다른 방에 최대 2개; 설치 후 제거/이동 불가</strong>(캠핑 텐트 카드 예외).</td></tr>
+          <tr class="row-copper"><td><strong>7. 목표 달성하기</strong></td><td>해당 칸 조건 충족</td><td>플레이 영역 디스크 1개를 목표 카드의 <strong>비어 있는 가장 위 칸</strong>에 놓고 즉시 보너스 획득. <strong>카드당 본인 디스크 1개 제한</strong>. <span class="c-red">※ 만능 토큰으로 목표 달성 불가!</span></td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="sec-scoring" class="section-header">7. 게임 종료 &amp; 최종 점수 계산</h2>
+      <p><strong>5라운드가 끝나면</strong>(보드 우측 하단 라운드 더미가 비어 있음) 게임이 종료됩니다. 최종 점수 합산 전, <strong>연금술사의 오두막에 놓인 우두머리 위치에 따라 차례 순서를 마지막으로 갱신</strong>합니다.</p>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:10%;">#</th><th style="width:30%;">점수 항목</th><th>계산 방법</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1</strong></td><td><strong>게임 중 획득 승점</strong></td><td>승점 트랙에 기록된 현재 점수 (시작점 10점 포함)</td></tr>
+          <tr class="row-amber"><td><strong>2</strong></td><td><strong>개인판 능력 공간</strong></td><td>큐브를 제거한 모든 능력 공간에 표시된 승점 합산 (+할인 2칸 모두 제거 시 +2점)</td></tr>
+          <tr><td><strong>3</strong></td><td><strong>침대 공간 (최고점 1개)</strong></td><td>침대 타일을 제거해 드러난 공간 중 <strong>가장 높은 승점 1개만</strong> 획득</td></tr>
+          <tr><td><strong>4</strong></td><td><strong>방(지하 타일) 공간 (최고점 1개)</strong></td><td>지하 타일을 제거해 드러난 공간 중 <strong>가장 높은 승점 1개만</strong> 획득 (방 안의 타일 유무 무관)</td></tr>
+          <tr class="row-forest"><td><strong>5</strong></td><td><strong>손님 생쥐 &amp; 치즈 타일</strong></td><td>플레이어 보드 위 모든 손님 생쥐 타일(0~3점) 및 치즈 타일(6점/3점) 승점 합산</td></tr>
+          <tr><td><strong>6</strong></td><td><strong>발명 카드 기본 승점</strong></td><td>플레이 영역에 놓인 발명 카드에 표시된 승점 합산 (음수 포함)</td></tr>
+          <tr><td><strong>7</strong></td><td><strong>발명 카드 게임 종료 효과</strong></td><td>게임 종료 아이콘이 있는 발명 카드들의 조건부 보너스 승점 합산</td></tr>
+          <tr><td><strong>8</strong></td><td><strong>고급 전력 토큰</strong></td><td>고급 전력(노란색 면) 보유 시 <strong>+2점</strong></td></tr>
+          <tr class="row-slate"><td><strong>9</strong></td><td><strong>잔여 자원 &amp; 만능 토큰</strong></td><td>• 플레이 영역의 <strong>목재 + 금속 + 이동 토큰 + 패의 발명 카드</strong> 임의 조합 <strong>5개당 +1점</strong><br>• 플레이 영역의 <strong>만능 토큰 2개당 +1점</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="info-box">
+        <strong>최종 승리 &amp; 동점 판정:</strong> 총 승점이 가장 높은 플레이어가 승리합니다. 동점일 경우 <strong>방금 최종 갱신된 차례 순서가 먼저인 플레이어</strong>가 승리합니다.
+      </div>
+
+      <h2 id="sec-icons" class="section-header">8. 주요 아이콘 &amp; 발명 카드 도해</h2>
+      <h3>발명 카드 조건·효과 읽는 법 (도해 5종)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:28%;">도해 패턴</th><th style="width:32%;">의미</th><th>규칙서 예시</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong><code>[좌] → [우]</code> (영구적)</strong></td><td>왼쪽 행동을 <strong>수행할 때마다</strong> 오른쪽 획득</td><td><em>생체역학 장갑:</em> 임무 카드 공개할 때마다 금속 1 + 승점 1</td></tr>
+          <tr><td><strong><code>[좌 비용] : [우]</code> (1X/즉시)</strong></td><td>왼쪽을 <strong>지불하거나 버려서</strong> 오른쪽 획득</td><td><em>랜턴:</em> 금속/목재/패 카드 1개 버려 즉시 탐험 포인트 1점</td></tr>
+          <tr class="row-copper"><td><strong><code>[좌] &lt; [우 피해]</code> (공격적)</strong></td><td>왼쪽 아이템을 <strong>자신보다 많이</strong> 가진 모든 상대가 오른쪽 피해/버림</td><td><em>위장복:</em> 자신보다 만능 토큰이 많은 모든 상대는 만능 토큰 1개 버림</td></tr>
+          <tr><td><strong><code>[좌 조건] ? [우]</code></strong></td><td>왼쪽 조건을 <strong>충족하면</strong> 오른쪽 획득</td><td><em>손전등:</em> 전력 토큰 보유 시 즉시 사용할 탐험 포인트 1점</td></tr>
+          <tr><td><strong><code>[좌] × [우]</code> (비례)</strong></td><td>오른쪽 항목을 <strong>보유한 개수만큼</strong> 왼쪽 획득</td><td><em>목재 갑옷:</em> 보유한 체력 아이콘 개수만큼 덱 맨 위 고급 발명 카드 획득</td></tr>
+        </tbody>
+      </table>
+
+      <h3>헷갈리기 쉬운 핵심 아이콘 정리</h3>
+      <ul>
+        <li><strong>아이템 (목재/금속/카드 아이콘):</strong> 플레이 영역의 목재, 금속, 또는 <strong>패의 발명 카드</strong> 중 임의의 1개를 의미합니다.</li>
+        <li><strong>숫자 <code>0</code> 표시 아이콘 (방/침대/발명):</strong> <strong>무료</strong>로 수행함을 뜻합니다. 특히 <code>0</code>이 붙은 발명 카드 플레이 아이콘은 <strong>비용과 모든 요구 조건을 무시하고 무료 플레이</strong>합니다.</li>
+        <li><strong>덱에서 3장 뽑아 1장 무료 (기본/고급):</strong> 해당 덱에서 3장을 뽑아 1장을 요구 조건 없이 무료 플레이하고, 나머지 2장은 버린 카드 더미에 버립니다.</li>
+        <li><strong><code>-1</code> 할인 아이콘:</strong> 목재/금속/기술 아이콘 요구 조건을 1개 할인(무시)합니다.</li>
+        <li><strong>손님 생쥐 타일 색상:</strong> <strong>갈색 = 집 손님 생쥐 타일</strong> / <strong>회색 = 지하 손님 생쥐 타일</strong>(치즈 타일 포함).</li>
+      </ul>
+    </div>
+
+    <!-- ==================== TAB 2: 발명 카드 해설 (49종) ==================== -->
+    <div id="tab-cards" class="tab-content" style="display:none;">
+      <h2 id="sec-card-guide" class="section-header amber">🃏 주요 발명 카드 공식 해설 (49종 · 규칙서 20쪽)</h2>
+      <p>한국어판 규칙서 v1.2(20쪽) 및 Cranio Creations 공식 Errata-Corrige에 수록된 <strong>49종 발명 카드</strong>의 정확한 공식 텍스트입니다. 상단 검색창(<code>/</code>)에서 카드 번호나 이름을 검색하면 즉시 찾을 수 있습니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:12%;">번호</th><th style="width:24%;">카드명</th><th>공식 효과 해설</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>#12, #65</strong></td><td><strong>만능 열쇠 · 시한폭탄</strong></td><td>농장의 <strong>아무 곳에서나</strong> 문 토큰 1개를 가져와 뒤집고, 탐험 포인트로 문을 연 것과 똑같이 보너스 효과를 적용합니다(해당 통로 영구 개방 + 문 토큰 보관).</td></tr>
+          <tr><td><strong>#15</strong></td><td><strong>전동 드릴</strong></td><td>플레이 영역에 보유한 <strong>에너지 아이콘 개수만큼</strong> 무료로 방을 파냅니다(아이콘당 방 1개 무료).</td></tr>
+          <tr><td><strong>#18</strong></td><td><strong>에너지 검</strong></td><td>전력 토큰(기본 또는 고급)을 보유하고 있다면 <strong>만능 토큰 1개</strong>를 가져옵니다.</td></tr>
+          <tr><td><strong>#22, #27</strong></td><td><strong>제트팩 · 음속 제트기</strong></td><td><strong>사용할 수 있는 방</strong>으로 탐험가를 이동합니다. ‘사용할 수 있는 방’이란 문 토큰이 없는 <strong>열린 통로</strong>를 통해 현재 탐험가가 있는 방과 연결된 방입니다.</td></tr>
+          <tr class="row-copper"><td><strong>#25</strong></td><td><strong>타임머신</strong></td><td>자신보다 더 많은 손님 생쥐 타일을 보유한 각 플레이어는 <strong>타일 1개 버리기</strong> 또는 <strong>승점 3점 잃기</strong> 중 하나를 선택합니다.</td></tr>
+          <tr><td><strong>#30</strong></td><td><strong>양전자 스크류 드라이버</strong></td><td>발명 카드를 플레이할 때마다 <strong>목재 1개 또는 금속 1개</strong>를 할인받습니다.</td></tr>
+          <tr class="row-amber"><td><strong>#38</strong></td><td><strong>열기구</strong></td><td>보드 옆 미사용 목표 덱에서 목표 카드 2장을 뽑아 1장을 선택해 플레이 영역에 공개 배치합니다. <strong>뽑은 플레이어 자신만 달성</strong>할 수 있는 새 목표가 되며, 선택하지 않은 1장은 버립니다.</td></tr>
+          <tr><td><strong>#40, #116</strong></td><td><strong>망치 · 정비소</strong></td><td>발명 카드 1장을 플레이합니다. 이때 비용에서 <strong>목재 1개 또는 금속 1개</strong>를 할인받습니다.</td></tr>
+          <tr class="row-copper"><td><strong>#44</strong></td><td><strong>수리검</strong></td><td>자신보다 패에 더 많은 발명 카드를 보유한 각 플레이어는 <strong>패에서 1장을 버립니다</strong>(당사자가 선택).</td></tr>
+          <tr class="row-amber"><td><strong>#50</strong></td><td><strong>캠핑 텐트</strong></td><td><strong>사용할 수 있는 방</strong>(열린 통로로 탐험가와 연결된 방)에 텐트를 설치합니다. 이미 텐트 2개를 모두 설치했다면 이 규칙에 따라 <strong>기존 텐트 1개를 이동</strong>할 수 있습니다.</td></tr>
+          <tr><td><strong>#51</strong></td><td><strong>백과사전</strong></td><td>공개 구역이나 덱에서 <strong>고급 발명 카드</strong>를 가져올 때마다 <strong>이동 토큰 1개</strong>를 가져옵니다.</td></tr>
+          <tr><td><strong>#53</strong></td><td><strong>자석 나침반</strong></td><td>플레이한 모든 <strong>지능 아이콘</strong>마다 <strong>즉시 사용해야 하는 탐험 포인트 1점</strong>을 획득합니다.</td></tr>
+          <tr class="row-amber"><td><strong>#55</strong></td><td><strong>항해 수레</strong></td><td>플레이어 보드의 <strong>갈색 공간</strong> 큐브 1개를 버립니다. (자원이 필요한 할인 칸이라면 <strong>여전히 해당 자원을 지불</strong>해야 합니다.)</td></tr>
+          <tr><td><strong>#59</strong></td><td><strong>손전등</strong></td><td>전력 토큰을 보유하고 있다면 <strong>즉시 사용해야 하는 탐험 포인트 1점</strong>을 획득합니다.</td></tr>
+          <tr><td><strong>#61</strong></td><td><strong>전동 스쿠터</strong></td><td>전력 토큰을 보유하고 있다면 <strong>이동 토큰 1개</strong>를 가져갑니다.</td></tr>
+          <tr><td><strong>#69</strong></td><td><strong>기계식 계산기</strong></td><td><strong>오토마톤 발명 카드 1장</strong>을 무료로 플레이합니다(어떤 요구 조건도 충족할 필요 없음).</td></tr>
+          <tr class="row-forest"><td><strong>#73</strong></td><td><strong>로봇 달팽이</strong></td><td>이 카드 자체가 <strong>추가로 사용할 수 있는 방 1칸</strong>을 제공합니다. 이 카드 위에 침대 타일 또는 손님 생쥐 타일을 배치할 수 있습니다.</td></tr>
+          <tr><td><strong>#75, #114, #165</strong></td><td><strong>로봇 생쥐 · 유전자 연구소 · 여관</strong></td><td><strong>일반 공급처</strong>에서 카드에 표시된 종류(집/지하)의 손님 생쥐 타일을 가져옵니다(빈방에 배치).</td></tr>
+          <tr class="row-amber"><td><strong>#77</strong></td><td><strong>기계 카멜레온</strong></td><td>다른 카드의 <strong>1X 효과</strong>를 적용합니다. <strong>자신의 카드뿐만 아니라 다른 플레이어의 카드</strong>도 복사 적용할 수 있습니다.</td></tr>
+          <tr class="row-amber"><td><strong>#78</strong></td><td><strong>로봇 호랑이</strong></td><td>플레이한 <strong>힘 아이콘 개수만큼</strong>, <strong>힘 아이콘이 없는 발명 카드</strong>를 목재 1개와 금속 1개 할인하여 플레이할 수 있습니다.</td></tr>
+          <tr class="row-copper"><td><strong>#87</strong></td><td><strong>로봇 두더지</strong></td><td>자신보다 더 많은 지하 타일을 제거한 각 플레이어는 <strong>금속 2개 버리기</strong> 또는 <strong>승점 3점 잃기</strong> 중 하나를 선택합니다.</td></tr>
+          <tr><td><strong>#91</strong></td><td><strong>목재 고슴도치</strong></td><td>제거한 <strong>지하 타일마다 승점 1점</strong>을 획득합니다.</td></tr>
+          <tr><td><strong>#94</strong></td><td><strong>기계 소</strong></td><td>발명 카드 1장을 플레이하며, 카드 비용에서 <strong>목재 1개와 금속 1개</strong>를 할인받습니다.</td></tr>
+          <tr class="row-forest"><td><strong>#95</strong></td><td><strong>로봇 개</strong></td><td>남은 게임 동안 <strong>다른 플레이어(또는 래트봇 트랙 카드)</strong>가 발동하는 모든 <strong>공격적인 효과를 무시</strong>합니다.</td></tr>
+          <tr><td><strong>#97</strong></td><td><strong>로봇 치타</strong></td><td>전력 토큰을 보유하고 있다면 <strong>연금술사의 물약</strong>을 획득합니다.</td></tr>
+          <tr><td><strong>#110</strong></td><td><strong>전기 제재소</strong></td><td>목재를 가져갈 때마다(행동 또는 효과로) <strong>추가로 목재 1개 + 승점 1점</strong>을 획득합니다.</td></tr>
+          <tr><td><strong>#112</strong></td><td><strong>자원 추출기</strong></td><td>금속을 가져갈 때마다(행동 또는 효과로) <strong>추가로 금속 1개 + 승점 1점</strong>을 획득합니다.</td></tr>
+          <tr><td><strong>#118</strong></td><td><strong>산업 목공소</strong></td><td>금속·목재·패의 발명 카드 중 1개 아이템을 버려 <strong>침대 1개를 무료로 제작</strong>합니다(빈방 필요).</td></tr>
+          <tr><td><strong>#124</strong></td><td><strong>레이더 타워</strong></td><td>즉시 임무 1개를 해결합니다. 이때 <strong>기술 아이콘 1개의 요구 조건을 무시</strong>할 수 있습니다.</td></tr>
+          <tr><td><strong>#125</strong></td><td><strong>천문대</strong></td><td>발명 카드를 플레이할 때마다 <strong>기술 아이콘 1개의 요구 조건을 무시</strong>할 수 있습니다.</td></tr>
+          <tr><td><strong>#130</strong></td><td><strong>훈련소</strong></td><td>만능 토큰을 가져갈 때마다 <strong>승점 1점</strong>을 획득합니다.</td></tr>
+          <tr><td><strong>#131</strong></td><td><strong>관제탑</strong></td><td>목표를 달성할 때마다 <strong>무료로 발명 카드 1장</strong>을 플레이할 수 있습니다.</td></tr>
+          <tr><td><strong>#134</strong></td><td><strong>데이터 처리 센터</strong></td><td>금속·목재·발명 카드 중 임의 조합 2개를 버린 뒤, <strong>기본 발명 덱에서 3장을 뽑아 1장을 무료 플레이</strong>하고 나머지 2장은 버립니다.</td></tr>
+          <tr><td><strong>#136</strong></td><td><strong>무선 통신실</strong></td><td>플레이어 보드의 <strong>회색 공간</strong>에서 제거한 큐브마다 <strong>승점 2점</strong>을 획득합니다.</td></tr>
+          <tr><td><strong>#137</strong></td><td><strong>자동화 실험실</strong></td><td>공개 구역에서 <strong>도구 발명 카드 2장(기본 1장 + 고급 1장)</strong>을 가져갑니다. 공개 구역에 없다면 찾을 때까지 해당 덱에서 카드를 공개합니다(가져가지 않은 카드는 버린 더미로).</td></tr>
+          <tr><td><strong>#141</strong></td><td><strong>호스텔</strong></td><td>이미 만들어진 <strong>침대 타일 1개를 버리고 목재 2개</strong>를 가져옵니다.</td></tr>
+          <tr><td><strong>#143</strong></td><td><strong>지도제작자의 연구소</strong></td><td>플레이어 보드의 <strong>갈색 공간</strong>에서 제거한 큐브마다 <strong>승점 1점</strong>을 획득합니다.</td></tr>
+          <tr><td><strong>#144</strong></td><td><strong>연구자의 탑</strong></td><td>고급 발명 덱 맨 위 카드를 공개합니다. <strong>도구 카드</strong>라면 가져가고, 그렇지 않으면 버립니다.</td></tr>
+          <tr><td><strong>#148</strong></td><td><strong>개발실</strong></td><td>기본 발명 덱 맨 위 카드를 공개합니다. <strong>건물 카드</strong>라면 가져가고, 그렇지 않으면 버립니다.</td></tr>
+          <tr class="row-amber"><td><strong>#150</strong></td><td><strong>게임 도서관</strong></td><td>승점을 획득할 때마다 <strong>추가로 승점 1점</strong>을 획득합니다.</td></tr>
+          <tr><td><strong>#156</strong></td><td><strong>기록 보관소</strong></td><td>기본 또는 고급 <strong>버린 카드 더미</strong>에서 원하는 발명 카드 1장을 선택해 가져옵니다.</td></tr>
+          <tr><td><strong>#164</strong></td><td><strong>건설 크레인</strong></td><td><strong>건물 카드</strong>를 플레이할 때마다 목재 1개 또는 금속 1개를 할인받습니다.</td></tr>
+          <tr><td><strong>#176</strong></td><td><strong>금속 저장소</strong></td><td>게임이 종료되면 플레이 영역에 보유한 <strong>금속 토큰마다 승점 1점</strong>을 획득합니다.</td></tr>
+          <tr><td><strong>#177</strong></td><td><strong>상인 가판대</strong></td><td>아이템(목재·금속·패의 발명 카드) 1개를 버리고 다른 아이템 1개를 가져갑니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== TAB 3: 1인 모드 (래트봇) ==================== -->
+    <div id="tab-solo" class="tab-content" style="display:none;">
+      <div class="banner-dark">
+        <h3>🤖 1인 모드: 래트봇 (Rat-o-bot) · 1인 게임 디자이너 Mauro Gibertoni</h3>
+        <p style="margin:0;">기본 <strong>2인 게임 규칙</strong>을 따르며, 바이오강화복을 만든 천재 쥐 ‘래트봇’을 상대로 <strong>난이도 0~9레벨</strong>에 도전합니다. 게임 종료 시 <strong>래트봇보다 높은 승점</strong>을 기록해야 승리합니다(<strong style="color:#fef08a;">동점 시 패배!</strong>).</p>
+      </div>
+
+      <h2 id="sec-solo-setup" class="section-header">1. 래트봇 세팅 &amp; 난이도 선택 (0~9레벨)</h2>
+      <p><strong>추가 구성품:</strong> 오토마톤 보드 1개(플레이어 보드 뒷면), 행동 카드 7장, 탐험 카드 7장, 기술 아이콘 토큰 5개, 양면 트랙 카드 6장.</p>
+      <ol>
+        <li><strong>래트봇 오토마톤 보드:</strong> 침대 타일 6개, 지하 타일 6개, <strong>큐브 7개</strong>를 지정 칸에 배치합니다.</li>
+        <li><strong>행동 카드 덱:</strong> 행동 카드 7장을 섞어 뒷면으로 배치합니다.</li>
+        <li><strong>탐험 카드 덱:</strong> <strong>뒷면이 다른 특수 탐험 카드 1장</strong>을 맨 아래에 뒷면으로 두고, 나머지 6장을 섞어 그 위에 쌓습니다.</li>
+        <li><strong>트랙 카드 3장 &amp; 난이도(0~9):</strong> 양면 트랙 카드 6장 중 <strong>3가지 발명 유형 기호(건물/도구/오토마톤)마다 1장씩</strong> 선택해 배치합니다.
+          <ul>
+            <li><strong>난이도 = 선택한 3장 카드의 우측 하단 난이도 수치(0~3)의 합</strong> (최소 0 ~ 최고 9).</li>
+            <li><span class="c-red">⚠️ 조합 제한:</span> 선택한 카드 중 <strong>두 카드의 난이도 차이가 2 이상 날 수 없습니다</strong> (예: <code>0, 1, 2</code>는 <code>2 - 0 = 2</code>이므로 불가!).</li>
+          </ul>
+        </li>
+        <li><strong>트랙 세팅:</strong> 3장의 트랙 카드 지정 칸에 <strong>기술 아이콘 토큰 5개</strong>를 무작위 배치하고, 남은 <strong>큐브 3개</strong>를 각 트랙 카드 상단 시작 칸에 둡니다.</li>
+        <li><strong>말·디스크 배치:</strong> 우두머리 3개, 텐트 2개, 디스크 3개, <strong>일꾼 8개(시작 시 이미 전부 사용 가능!)</strong>를 오토마톤 보드 옆에 둡니다. 마지막 일꾼 1개는 농장 입구(탐험가), 디스크 1개는 승점 10칸, 마지막 디스크는 <strong>차례 순서 트랙 가장 왼쪽(항상 래트봇 선턴!)</strong>에 배치합니다.</li>
+        <li><strong>플레이어 시작 패:</strong> 기본 2장·고급 2장을 공개해 2쌍을 만든 뒤 플레이어가 1쌍을 선택하고, 남은 1쌍은 버린 더미에 버립니다(래트봇은 시작 발명 카드 없음).</li>
+      </ol>
+
+      <h2 id="sec-solo-turn" class="section-header">2. 래트봇 일반 원칙 · 새 라운드 · 차례 4단계</h2>
+      <div class="info-box">
+        <strong>래트봇 4대 일반 원칙:</strong>
+        ① <strong>자원 미사용:</strong> 목재·금속·이동·만능 토큰을 취급·지불하지 않음.
+        ② <strong>효과 무시:</strong> 원판 보너스, 발명 카드·손님 생쥐 효과, 임무 보상, 문/목표 보너스, 전력 토큰을 모두 무시.
+        ③ <strong>트랙 카드 보너스:</strong> 트랙을 전진하며 특수 행동·공격·종료 승점 획득.
+        ④ <strong>빈방 없으면 방 파내기:</strong> 침대를 만들거나 손님 생쥐/치즈를 가져와야 할 때 오토마톤 보드에 빈방이 없으면 <strong>대신 방을 1개 파냅니다</strong>(최저 승점 지하 타일 제거).
+      </div>
+
+      <h3>새 라운드 단계 추가/변경 사항</h3>
+      <ul>
+        <li>기본 새 라운드 단계와 동일하게 진행하며, <strong>래트봇 우두머리 3개를 플레이 영역으로 회수</strong>합니다.</li>
+        <li><strong>추가 h단계:</strong> 매 새 라운드마다 <strong>행동 카드 7장을 모두 회수해 다시 섞어</strong> 새 덱을 만듭니다.</li>
+      </ul>
+
+      <h3>래트봇 차례 4단계 (행동 카드 1장 공개)</h3>
+      <ol>
+        <li><strong>우두머리 배치:</strong> 행동 카드에 표시된 구역의 <strong>가장 바깥쪽 빈 공간</strong>에 배치합니다. 배치 불가(이미 점유) 시 <strong>시계방향으로 첫 번째 유효 구역</strong>에 배치합니다. <em>(7장 중 1장은 연금술사의 오두막에 배치 — 기본 규칙 동일)</em></li>
+        <li><strong>일꾼 배치 (표시 시):</strong> 방금 우두머리를 배치한 구역과 연결된 영역에 일꾼 1개를 추가합니다. <strong>영역당 최대 3개</strong>(이미 3개면 무시). 배치된 일꾼은 남은 게임 동안 이동·제거되지 않습니다.</li>
+        <li><strong>행동 수행:</strong> 우두머리가 위치한 구역의 메인 행동(또는 연금술사 행동)을 아래 표에 따라 수행합니다(행동력 = 해당 영역 래트봇 일꾼 수).</li>
+        <li><strong>보너스 획득:</strong> 원판 보너스 대신 <strong>행동 카드에 표시된 보너스</strong>를 위→아래 순으로 해결합니다.</li>
+      </ol>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:24%;">래트봇 행동</th><th style="width:36%;">행동력 0 ~ 2</th><th>행동력 3</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>목재 / 금속 수집</strong></td><td colspan="2"><strong>행동력과 동일한 승점(VP)</strong> 즉시 획득</td></tr>
+          <tr><td><strong>침대 만들기</strong></td><td>침대 <strong>1개</strong> (최저 승점 → 빈방, 빈방 없으면 방 파기)</td><td>침대 <strong>2개</strong> (1번째 빈방 없으면 방 파고 2번째 침대 배치)</td></tr>
+          <tr><td><strong>방 파내기</strong></td><td>방 <strong>1개</strong> (최저 승점 지하 타일 제거)</td><td>방 <strong>2개</strong> (최저 승점 지하 타일 2개 제거)</td></tr>
+          <tr><td><strong>프로젝트 개발</strong></td><td>공개 구역 가장 왼쪽 <strong>기본 발명 2장</strong></td><td>공개 구역 가장 왼쪽 <strong>기본 2장 + 고급 2장</strong></td></tr>
+          <tr><td><strong>탐험하기</strong></td><td>탐험 카드 <strong>1장</strong> 해결</td><td>탐험 카드 <strong>2장</strong> 해결 (1장 완전 해결 후 2번째)</td></tr>
+          <tr class="row-amber"><td><strong>연금술사 행동</strong></td><td colspan="2">가능하면 <strong>임무 1개 완료</strong>. 불가 시 표시된 <strong>기술 아이콘 트랙 카드 큐브 1칸 전진</strong>.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>행동 카드 보너스 6종</h3>
+      <ul>
+        <li><strong>고급 발명 2장 + 트랙 전진:</strong> 공개 구역 가장 왼쪽 고급 발명 2장을 뒷면 덱에 추가(차례 끝 보충) → 표시된 기술 아이콘 트랙 1칸 전진.</li>
+        <li><strong>라운드 손님 + 트랙 전진:</strong> 가능하면 현재 라운드 공개 손님 생쥐 타일(없으면 공급처 지하 손님 타일)을 빈방에 배치(빈방 없으면 방 파기) → 표시된 기술 아이콘 트랙 1칸 전진.</li>
+        <li><strong>트랙 전진:</strong> 표시된 기술 아이콘 토큰이 있는 트랙 카드의 큐브 1칸 전진 및 효과 해결.</li>
+        <li><strong>임무 완료 (대체 트랙 전진):</strong> 가능하면 임무 1개 완료; 불가 시 표시된 기술 아이콘 트랙 1칸 전진.</li>
+        <li><strong>치즈/손님 가져오기 (대체 트랙 전진):</strong> 탐험가 방에 치즈가 있으면 치즈 획득 → 아니면 탐험가 방 손님 생쥐 획득(빈방 없으면 방 파기) → 둘 다 불가 시 표시된 기술 아이콘 트랙 1칸 전진.</li>
+        <li><strong>복합 기술 아이콘 트랙 전진:</strong> 카드에 표시된 해당 기술 아이콘 트랙 1칸 전진.</li>
+      </ul>
+
+      <h2 id="sec-solo-explore" class="section-header copper">3. 탐험 카드 · 임무 · 트랙 카드 · 공격 효과 &amp; 점수</h2>
+      <h3>탐험 카드 &amp; 임무 완료</h3>
+      <ul>
+        <li><strong>탐험 카드 해결:</strong> 현재 래트봇 탐험가가 위치한 방(<code>A</code> 입구, <code>B~G</code> 방) 행의 효과를 <strong>왼쪽→오른쪽</strong> 순서로 적용합니다(불가능한 아이콘은 무시). 일반 카드 6장은 해결 후 <strong>게임에서 버림</strong>. 맨 아래 <strong>특수 탐험 카드</strong>는 버리지 않고 이후 탐험마다 <strong>우측 하단 효과(치즈 가져오기 / 손님 생쥐 가져오기 / G로 이동)</strong>를 반복합니다.</li>
+        <li><strong>탐험 아이콘 5종:</strong> ① <code>방 문자(예: D)</code>로 이동(사이 문 토큰이 있으면 보너스 없이 제거해 보관) ② 탐험가 방 임무 카드 공개(보너스 없음; 2장이면 덱 상단 탐험 카드 뒷면 평면도 <strong>최저 숫자 우선</strong>) ③ 탐험가 방에 텐트 설치(서로 다른 방 최대 2개) ④ 탐험가 방 → 없으면 텐트 방의 뒷면 손님 생쥐 타일 가져오기(복수 선택 시 플레이어 선택; 빈방 없으면 방 파기) ⑤ 같은 방 치즈 타일 가져오기(빈방 없으면 방 파기).</li>
+        <li><strong>래트봇 임무 완료:</strong> 공개되어 있고 탐험가/텐트가 있는 방의 임무 중, 복수 가능 시 <strong>덱 상단(또는 마지막) 탐험 카드 뒷면 평면도에서 가장 낮은 숫자</strong>의 임무 카드를 선택합니다. 오토마톤 보드 <strong>가장 왼쪽 큐브</strong>를 임무 카드 <strong>위에서 첫 번째 빈 행</strong>에 놓습니다(<strong>요구 조건·자물쇠·보상 모두 무시!</strong>).</li>
+      </ul>
+
+      <h3>트랙 카드 전진 효과</h3>
+      <ul>
+        <li><strong>끝칸 초과 전진:</strong> 큐브가 이미 트랙 맨 끝에 있다면 이동하지 않고 <strong>마지막 칸 아래 표시된 승점을 즉시 획득</strong>합니다. (트랙 칸 안의 승점은 게임 종료 시 획득)</li>
+        <li><strong>즉각적 효과 (3종):</strong> ① 녹색 체크 표시된 목표 카드 상단 빈칸에 디스크 배치(조건 무시, 표시 승점만 즉시 획득, 추가 보너스 무시) ② 탐험 카드 1장 해결 ③ 가능하면 임무 1개 완료.</li>
+        <li><strong>공격적 효과 (플레이어 피해 8종):</strong>
+          금속 2+ → 1개 버림 / 목재 2+ → 1개 버림 / 제거 지하 타일 2+ → 금속 2개 버리거나 승점 -3 / 손님 생쥐 2+ → 1개 버리거나 승점 -3 / 문 토큰 2+ → 승점 -2 / 이동 토큰 2+ → 1개 버림 / 패 발명 카드 3+ → 1장 버림 / 만능 토큰 1+ → 1개 버림.
+        </li>
+        <li><strong>게임 종료 효과 (8종):</strong> 만든 침대당 1점 / 달성 목표당 2점 / 농장 텐트당 2점 / 특정 기술 아이콘 트랙 전진 칸당 2점 / 갈색 집 손님 생쥐당 2점 / 문 토큰당 2점 / 제거한 지하 타일당 1점.</li>
+      </ul>
+
+      <h3>플레이어의 공격적 발명 카드 → 래트봇 적용 규칙</h3>
+      <ul>
+        <li>래트봇은 자원(목재·금속·이동·만능)을 보유하지 않으므로 <strong>자원 손실 전용 효과는 무효</strong>입니다(예: 사냥돌).</li>
+        <li><strong>자원 손실 vs 승점 하락 선택 효과</strong>(예: 로봇 두더지, 흰개미 양식장)는 조건 충족 시 래트봇이 <strong>승점을 잃습니다</strong>.</li>
+        <li><strong>손님 생쥐 타일 버리기 효과</strong>(예: 타임머신)는 항상 <strong>가장 낮은 승점 타일</strong>을 버립니다(동점 시 <strong>지하 타일 우선 버림</strong>).</li>
+      </ul>
+
+      <h3>래트봇 최종 점수 계산 (7개 항목)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:32%;">항목</th><th>점수 계산</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. 게임 중 획득 승점</strong></td><td>승점 트랙 점수 (시작 10점 포함)</td></tr>
+          <tr><td><strong>2. 가져간 발명 카드</strong></td><td>플레이 영역 뒷면 발명 카드 <strong>1장당 +1점</strong></td></tr>
+          <tr><td><strong>3. 트랙 카드 도달 칸 승점</strong></td><td>트랙 카드 3장에서 각 큐브가 도달한 칸의 표시 승점 합산</td></tr>
+          <tr><td><strong>4. 트랙 카드 게임 종료 효과</strong></td><td>트랙 카드에서 도달·달성한 게임 종료 효과 승점 합산</td></tr>
+          <tr><td><strong>5. 오토마톤 보드 최고점 3종</strong></td><td>큐브 제거 칸 / 침대 제거 칸 / 지하 타일 제거 방 각각 <strong>드러난 가장 높은 승점 1개씩</strong></td></tr>
+          <tr><td><strong>6. 손님 생쥐 &amp; 치즈 타일</strong></td><td>오토마톤 보드 위 모든 손님 생쥐 타일 + 치즈 타일 승점</td></tr>
+          <tr class="row-copper"><td><strong>승패 판정</strong></td><td><strong>플레이어 &gt; 래트봇: 승리!</strong> / <strong>플레이어 ≤ 래트봇 (동점 포함): 패배!</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== TAB 4: 공식 에라타 & FAQ ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+      <h2 id="sec-faq" class="section-header copper">⚠️ 공식 에라타 &amp; 규칙 FAQ (Cranio Creations · BGG · v1.2)</h2>
+      <p>퍼블리셔 <strong>Cranio Creations 공식 Errata-Corrige</strong>, <strong>BoardGameGeek (BGG ID: 387780) 공식 확인 사항</strong>, 그리고 <strong>한국어판 HIT Games 규칙서 v1.2 / 1인 v1.1</strong>에서 자주 혼동되는 13개 핵심 항목을 정리했습니다.</p>
+
+      <div class="faq-item errata">
+        <div class="faq-q"><span class="faq-badge errata">공식 에라타</span> #1. 카드 #50 캠핑 텐트 (Camping Tent) — 설치 및 이동 조건</div>
+        <p class="faq-a"><strong>[Cranio 공식 Errata-Corrige / v1.2 반영]</strong> ‘사용할 수 있는 방’은 현재 탐험가가 위치한 방과 <strong>열린 통로(문 토큰 없음)</strong>로 연결된 방을 의미합니다. 이미 2개의 텐트를 모두 설치한 상태라면, 일반 규칙과 달리 이 카드 효과로 기존 텐트 1개를 연결된 방으로 <strong>이동</strong>할 수 있습니다.</p>
+      </div>
+
+      <div class="faq-item errata">
+        <div class="faq-q"><span class="faq-badge errata">공식 에라타</span> #2. 카드 #78 로봇 호랑이 (Robot Tiger) — 할인 적용 범위</div>
+        <p class="faq-a"><strong>[Cranio 공식 Errata-Corrige / v1.2 반영]</strong> 플레이한 <strong>힘 아이콘 1개마다</strong>, <strong>힘 아이콘이 없는 발명 카드</strong> 1장을 목재 1개 및 금속 1개 할인하여 플레이할 수 있습니다.</p>
+      </div>
+
+      <div class="faq-item errata">
+        <div class="faq-q"><span class="faq-badge errata">공식 에라타</span> #3. 카드 #77 기계 카멜레온 (Mechanical Chameleon) — 타인 카드 복사</div>
+        <p class="faq-a"><strong>[Cranio 공식 Errata-Corrige / v1.2 반영]</strong> 다른 카드의 <code>1X</code> 효과를 복사해 적용할 때, 자신의 카드뿐 아니라 <strong>다른 플레이어의 플레이 영역에 있는 카드의 1X 효과</strong>도 선택해 적용할 수 있습니다.</p>
+      </div>
+
+      <div class="faq-item errata">
+        <div class="faq-q"><span class="faq-badge errata">공식 에라타</span> #4. 카드 #55 항해 수레 (Sailing Cart) — 갈색 공간 큐브 제거 비용</div>
+        <p class="faq-a"><strong>[Cranio 공식 Errata-Corrige / v1.2 반영]</strong> 플레이어 보드의 <strong>갈색 공간</strong> 큐브 1개를 버립니다. 단, 침대/방 할인 칸처럼 큐브 제거에 추가 자원(아이템 1개)이 필요한 칸이라면 <strong>여전히 해당 자원을 지불</strong>해야 합니다.</p>
+      </div>
+
+      <div class="faq-item errata">
+        <div class="faq-q"><span class="faq-badge errata">공식 에라타</span> #5. 카드 #87 로봇 두더지 (Robot Mole) — 조건 및 1인 모드 처리</div>
+        <p class="faq-a"><strong>[Cranio 공식 Errata-Corrige / v1.2 반영]</strong> 자신보다 <strong>더 많은 지하 타일</strong>을 제거한 각 플레이어는 금속 2개 버리기 또는 승점 3점 잃기 중 선택합니다. 1인 모드에서 래트봇은 자원을 관리하지 않으므로 조건 충족 시 <strong>승점 3점을 잃습니다</strong>.</p>
+      </div>
+
+      <div class="faq-item errata">
+        <div class="faq-q"><span class="faq-badge errata">공식 에라타</span> #6. 카드 #95 로봇 개 (Robot Dog) — 래트봇 공격 효과 방어</div>
+        <p class="faq-a"><strong>[Cranio 공식 Errata-Corrige / v1.2 반영]</strong> 남은 게임 동안 다른 플레이어의 공격적 발명 카드 효과뿐만 아니라, <strong>1인 모드 래트봇의 트랙 카드 공격적 효과</strong>도 모두 무시합니다.</p>
+      </div>
+
+      <div class="faq-item errata">
+        <div class="faq-q"><span class="faq-badge errata">공식 에라타</span> #7. 카드 #150 게임 도서관 (Game Library) — 추가 승점 트리거</div>
+        <p class="faq-a"><strong>[Cranio 공식 Clarifications / BGA]</strong> 승점을 획득할 때마다(승점 획득 단위/이벤트마다) <strong>추가로 승점 1점</strong>을 획득합니다.</p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="faq-badge">공식 FAQ</span> #8. 만능 토큰은 사용 시 소모되나요? 목표 달성이나 에너지 대체가 가능한가요?</div>
+        <p class="faq-a">만능 토큰은 발명 카드 플레이나 임무 완료 시 <strong>5가지 기술 아이콘(힘·지각·체력·민첩성·지능)</strong> 중 하나를 대체하며, <strong>사용 시 일반 공급처로 반환(소모)</strong>됩니다. <strong>목표 카드 달성에는 절대 사용할 수 없으며</strong>, 에너지 아이콘·전력·발명 유형 대체도 불가합니다.</p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="faq-badge">공식 FAQ</span> #9. 개인판 큐브의 갈색 칸과 회색 칸은 어떤 차이가 있나요?</div>
+        <p class="faq-a"><strong>갈색 공간 6개</strong>의 큐브는 집·지하 모든 임무 카드에 놓을 수 있지만, <strong>회색 공간 4개</strong>의 큐브는 반드시 <strong>지하 임무 카드에만</strong> 놓을 수 있습니다. 또한 같은 임무 카드의 여러 행에 본인 색상 큐브를 복수 배치하는 것도 가능합니다.</p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="faq-badge">공식 FAQ</span> #10. 치즈 타일은 몇 개까지 보유할 수 있고, 손님 생쥐로 인정되나요?</div>
+        <p class="faq-a">플레이어당 <strong>최대 1개만</strong> 보유할 수 있으며, 플레이어 보드의 빈방이 필요합니다. 게임의 모든 효과에서 치즈 타일은 <strong>지하 손님 생쥐 타일(회색)</strong>과 완전히 동일하게 간주합니다. (2인 게임에서는 3점 치즈 타일을 제외하고 6점 타일만 사용)</p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="faq-badge">공식 FAQ</span> #11. 행동 원판 메인/보너스 행동 순서 및 동일 구역 중복 배치 제한은?</div>
+        <p class="faq-a">원판에서 메인 행동과 보너스 행동은 <strong>원하는 순서대로</strong> 수행할 수 있으나, 첫 번째 선택한 행동의 모든 효과를 끝낸 뒤 두 번째 행동을 시작해야 합니다. 또한 한 라운드에 <strong>같은 원판 구역에는 본인 우두머리를 2개 이상 놓을 수 없습니다</strong>(연금술사의 오두막은 중복 배치 가능).</p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="faq-badge">공식 FAQ</span> #12. 5라운드 종료 시 연금술사 오두막 차례 순서가 왜 중요한가요?</div>
+        <p class="faq-a">5라운드가 끝나면 최종 점수 계산 직전에 <strong>연금술사의 오두막 우두머리 위치(가장 왼쪽 기준)로 차례 순서를 마지막으로 한 번 더 갱신</strong>합니다. 다인 게임 동점 시 이 최종 차례 순서가 먼저인 플레이어가 승리합니다. (단, 1인 모드에서 래트봇과 동점이면 플레이어 패배)</p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="faq-badge">룰북 교차 확인</span> #13. 1인 모드 규칙서 v1.1 4쪽의 “‘g’ 단계 우두머리 회수” 표기</div>
+        <p class="faq-a">1인 게임 규칙서 v1.1(원판 영문 포함) 4쪽에는 “‘g’ 단계에서 래트봇 우두머리 3개를 회수”라고 기재되어 있으나, 기본 규칙서 v1.2에서는 우두머리 회수가 <strong>‘b’ 단계</strong>입니다. 새 라운드 단계 진행 시 플레이어 우두머리 회수(b단계)와 함께 래트봇 우두머리 3개도 회수하고, 마지막에 <strong>‘h’ 단계</strong>로 행동 카드 7장을 모두 재셔플하면 됩니다.</p>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 5: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p>이 브라우저의 로컬 저장소(<code>rats_of_wistar_user_notes</code>)에 우리 모임의 하우스 룰, 세팅 팁, 자주 헷갈리는 카드 메모를 저장하고 JSON으로 백업/복원할 수 있습니다.</p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 3인 세팅 체크 / 자주 쓰는 콤보)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">📤 JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">📥 JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'rats_of_wistar_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `rats_of_wistar_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

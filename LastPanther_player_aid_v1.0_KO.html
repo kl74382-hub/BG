@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>라스트 팬서 (Last Panther) – 7-in-1 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 10.6px;
+    line-height: 1.38;
+    color: #1e293b;
+    background-color: #f1f5f9;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #18182b;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #312e81;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover { background-color: #272745; color: #fde047; }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #065f46;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #064e3b;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover { background-color: #047857; color: #fef08a; }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover { background-color: #ecfdf5; border-color: #059669; color: #065f46; }
+  .badge-game {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 340px;
+  }
+  .search-box:focus-within { border-color: #059669; background: #ffffff; }
+  .search-icon { font-size: 13px; color: #64748b; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #065f46; font-weight: 700; white-space: nowrap; }
+  .search-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #334155;
+    height: 22px;
+  }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn { border: none; background: transparent; color: #94a3b8; cursor: pointer; font-size: 14px; display: none; }
+
+  mark.search-highlight { background-color: #fef08a; color: #854d0e; padding: 0 2px; border-radius: 2px; }
+  mark.search-highlight.active-match { background-color: #18182b; color: #fef08a; outline: 2px solid #059669; }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 13px 17px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+  }
+  .page-divider {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #18182b;
+    padding-bottom: 5px;
+    margin-bottom: 7px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 1px; }
+  .aid-title {
+    font-size: 16.5px;
+    font-weight: 900;
+    color: #18182b;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .aid-subtitle { font-size: 10px; color: #475569; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.4px;
+    color: #065f46;
+    background: #ecfdf5;
+    border: 1px solid #6ee7b7;
+    border-radius: 6px;
+    padding: 3px 8px;
+    text-align: right;
+    line-height: 1.32;
+  }
+
+  /* 덱 요약 배너 (어두운 배경 고대비) */
+  .deck-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #18182b 0%, #1e293b 58%, #065f46 100%);
+    color: #ffffff;
+    padding: 6px 10px;
+    border-radius: 7px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    font-size: 9.8px;
+  }
+  .deck-banner strong { color: #fef08a; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 7px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #18182b;
+    color: #ffffff;
+    padding: 4px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.emerald { background: #065f46; }
+  .sec-head.blue    { background: #1e3a8a; }
+  .sec-head.indigo  { background: #312e81; }
+  .sec-head.red     { background: #991b1b; }
+  .sec-head.purple  { background: #581c87; }
+  .sec-head.amber   { background: #92400e; }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.4px;
+    font-weight: 900;
+    color: #ffffff;
+  }
+  .sec-tag {
+    font-size: 9.2px;
+    font-weight: 700;
+    color: #fef08a;
+    background: rgba(15, 23, 42, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 4px;
+    padding: 0.5px 5px;
+    white-space: nowrap;
+  }
+  .sec-body {
+    padding: 6px 8px;
+  }
+  .sec-body ul { margin: 0; padding-left: 14px; }
+  .sec-body li { margin-bottom: 2.5px; }
+  .sec-body p  { margin: 0 0 4px 0; }
+
+  code {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 3px;
+    padding: 0 3px;
+    font-family: inherit;
+    font-size: 9.8px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  /* 컴팩트 표 */
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.6px;
+    margin: 3px 0;
+  }
+  .mini-table th, .mini-table td {
+    border: 1px solid #cbd5e1;
+    padding: 2.5px 4px;
+    text-align: left;
+    vertical-align: middle;
+  }
+  .mini-table.center th, .mini-table.center td {
+    text-align: center;
+    padding: 2px 2.5px;
+  }
+  .mini-table th {
+    background: #f1f5f9;
+    color: #18182b;
+    font-weight: 800;
+  }
+  .r-green td  { background: #f0fdf4; }
+  .r-amber td  { background: #fffbeb; }
+  .r-red td    { background: #fef2f2; }
+  .r-blue td   { background: #eff6ff; }
+  .r-purple td { background: #faf5ff; }
+  .c-green { color: #166534; font-weight: 800; }
+  .c-red   { color: #b91c1c; font-weight: 800; }
+  .c-blue  { color: #1d4ed8; font-weight: 800; }
+
+  .warn-strip {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3px solid #dc2626;
+    border-radius: 5px;
+    padding: 4px 7px;
+    font-size: 9.6px;
+    color: #7f1d1d;
+    margin-top: 6px;
+  }
+
+  @media (max-width: 760px) {
+    .grid-2col { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 9.5px; line-height: 1.32; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      box-shadow: none;
+      border: none;
+      max-width: 100%;
+      padding: 0;
+      margin: 0;
+      border-radius: 0;
+    }
+    .deck-banner, .sec-head, .sec-tag, .credits-tag, .mini-table th,
+    .r-green td, .r-amber td, .r-red td, .r-blue td, .r-purple td, .warn-strip {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="LastPanther.html" class="btn-web">📖 전체 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">🐆 Last Panther 에이드 v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PAGE 1: 덱 + 트릭 테이킹 3종 ===================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🐆 라스트 팬서 (Last Panther / Mü &amp; More) — 7-in-1 플레이어 에이드 (1/2)</h1>
+        <div class="aid-subtitle">60장 공용 덱 요약 · 1. 라스트 팬서 · 2. 비밀른 · 3. 뮤 (목표 점수표·보너스표 완전체)</div>
+      </div>
+      <div class="credits-tag">
+        <strong>2~8인 · 10~60분</strong><br>
+        D. Matthäus &amp; F. Nestel / C. Baek
+      </div>
+    </div>
+
+    <div class="deck-banner">
+      <span><strong>공용 60장 덱:</strong> 5색 × 12장 (<code>0~9</code> + <code>1·7</code> 각 1장 추가) · 삼각형(▲) 총 <code>60점</code> (색상당 12점)</span>
+      <span><strong>5동물:</strong> 파랑(유니콘) · 노랑(고슴도치) · 검정(표범) · 빨강(봉황) · 초록(용)</span>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 좌측: 1. 라스트 팬서 + 2. 비밀른 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head emerald">
+            <h2>1. 라스트 팬서 (Last Panther)</h2>
+            <span class="sec-tag">3~8인 · 쉬움 · 40분</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>제거:</strong> <code>3인</code> 모든 색 1·2 제거(45장) / <code>4~6인</code> 전부 / <code>7~8인</code> 노랑 제외 4색 2 제거(56장).</li>
+              <li><strong>카드 넘기기:</strong> 배분 후 왼쪽에 <code>3장</code>(<code>6인+</code> <code>2장</code>) 뒷면 동시 전달 → 오른쪽 수령.</li>
+              <li><strong>트릭:</strong> 딜러 왼쪽 선 · <strong>머스트 팔로우 · 트럼프 없음</strong> · 리드 최고 숫자 승(<strong>동률 선출 우선</strong>).</li>
+            </ul>
+            <table class="mini-table">
+              <thead><tr><th>점수 항목</th><th style="width:55px;">점수</th><th>종료 &amp; 승리</th></tr></thead>
+              <tbody>
+                <tr class="r-amber"><td>노란색 카드 1장당</td><td class="c-green">+5점</td><td rowspan="4">누적 <strong>-200점 이하</strong> 발생 시 즉시 종료 → <strong>최고점 승</strong> (1등도 음수 가능)</td></tr>
+                <tr class="r-red"><td>빨간색 카드 1장당</td><td class="c-red">-10점</td></tr>
+                <tr><td>검은색 7 카드 1장당</td><td class="c-red">-50점</td></tr>
+                <tr class="r-green"><td>마지막 트릭 승자</td><td class="c-green">+50점</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head blue">
+            <h2>2. 비밀른 (Wimmüln)</h2>
+            <span class="sec-tag">3~6인 · 보통 · 40분</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>준비:</strong> <code>3인</code> 2색 제거(36장), <code>4~6인</code> 60장 전부 균등 배분.</li>
+              <li><strong>트럼프 &amp; 리드:</strong> 딜러 마지막 2장 공개 → <strong>낮은 숫자 색상 = 트럼프</strong>(동숫자·동색 = 노트럼프). 딜러는 트럼프를 손에 넣고 남은 1장으로 첫 리드(노트럼프 시 2장 중 택1 수령).</li>
+              <li><strong>트릭 예측:</strong> 각자 2장을 <strong>십자(+)</strong>로 뒷면 배치 → <strong>위 카드만 동시 공개</strong>(아래 비밀). 예측 카드 2장은 미사용.</li>
+              <li><strong>트릭:</strong> 머스트 팔로우(트럼프 강제 아님). 최고 트럼프 &gt; 최고 리드(동률 선출 우선).</li>
+              <li><strong>점수 &amp; 종료:</strong> 획득 삼각형(▲)당 <code>+1점</code> + 예측 보너스. 누적 <strong>200점+</strong> 종료, 최고점 승.</li>
+            </ul>
+            <table class="mini-table center">
+              <thead><tr><th>예측 적중</th><th>비공개(아래)</th><th>공개(위, ×2)</th></tr></thead>
+              <tbody>
+                <tr><td>낮은 숫자 적중</td><td>+5점</td><td class="c-blue">+10점</td></tr>
+                <tr><td>높은 숫자 적중</td><td>+10점</td><td class="c-green">+20점</td></tr>
+                <tr class="r-amber"><td>같은 숫자 2장 적중</td><td colspan="2"><strong>총 +25점</strong> (10×2 + 5)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 우측: 3. 뮤 규칙 요약 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head indigo">
+            <h2>3. 뮤 (Mü) — 경매 · 이중 트럼프 · 파트너십</h2>
+            <span class="sec-tag">3~6인 · 매우 어려움 · 60분</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>준비:</strong> 종료점 합의(예: 200점). <code>3인</code> 2색 제거(36장), <code>4~6인</code> 60장.</li>
+              <li><strong>경매 (딜러 선):</strong> 앞면으로 카드 내려놓아 누적 장수 입찰(패스 후 재입찰 가능). ①최초 <code>1장</code> ②기존 최대 이하 입찰 가능(어필용) ③최대 갱신 시 <strong>딱 +1장</strong>만 가능 ④연속 전원 패스 종료.</li>
+              <li><strong>경매 무승부 (최다 2명+):</strong> 즉시 라운드 종료! 최다 입찰자 장당 <code>+5점</code>, 단 <strong>마지막 추가 입찰자만 장당 <code>-10점</code></strong>(전원 0장=0점).</li>
+              <li><strong>역할:</strong> 1위=<strong>대장</strong>, 2위=<strong>라이벌</strong>(동률: 최고 숫자 카드 순 비교; 결정불가·단독·3인은 라이벌 없음).</li>
+              <li><strong>트럼프 선택:</strong> <strong>라이벌 먼저 → 대장 나중</strong>. 자기 입찰 카드의 색/숫자 중 택1(<strong>대장만 '없음' 가능</strong>). 대장은 라이벌 제외 1명 파트너 지명(3인 개인전).</li>
+              <li><strong>트럼프 리드 &amp; 서열 (핵심!):</strong>
+                <ul>
+                  <li>숫자 트럼프는 <strong>원래 색상 무시</strong>(독립된 트럼프 슈트 취급).</li>
+                  <li>트럼프 리드 시 대장/라이벌 구분 없이 트럼프 보유자는 반드시 트럼프 제출.</li>
+                  <li><strong>더블 트럼프(색+숫자) &gt; 대장 트럼프 &gt; 라이벌 트럼프 &gt; 리드</strong> (동률 선출 우선).</li>
+                </ul>
+              </li>
+              <li><strong>실패 페널티:</strong> 팀 합산 &lt; 목표 시 <code>차이 = 입찰 − 충족 장수(최소 0)</code> → <strong>대장 차이×<code>-10</code></strong> / 파트너 <code>0</code> / 나머지 전원 차이×<code>+5</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 하단 전폭: 뮤 목표 점수표 + 보너스 점수표 -->
+    <div class="sec-box" style="margin-top:8px;">
+      <div class="sec-head indigo">
+        <h2>3. 뮤 (Mü) — 대장 팀 목표 점수표 &amp; 성공 보너스 점수표</h2>
+        <span class="sec-tag">개별 점수: ▲당 +1점</span>
+      </div>
+      <div class="sec-body">
+        <table class="mini-table center">
+          <thead>
+            <tr><th>인원 \ 입찰</th><th>1장</th><th>2장</th><th>3장</th><th>4장</th><th>5장</th><th>6장</th><th>7장</th><th>8장</th><th>9장</th><th>10장</th><th>11장</th><th>12장</th><th>13장</th><th>14장</th><th>15장</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>3인 (총36)</th><td>12</td><td>14</td><td>16</td><td>18</td><td>20</td><td>22</td><td>24</td><td>26</td><td>28</td><td>30</td><td>32</td><td>34</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><th>4인 (총60)</th><td>30</td><td>32</td><td>34</td><td>36</td><td>38</td><td>40</td><td>42</td><td>44</td><td>46</td><td>48</td><td>50</td><td>52</td><td>54</td><td>56</td><td>58</td></tr>
+            <tr><th>5인 (총60)</th><td>24</td><td>27</td><td>30</td><td>33</td><td>36</td><td>39</td><td>42</td><td>45</td><td>48</td><td>51</td><td>54</td><td>57</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><th>6인 (총60)</th><td>20</td><td>24</td><td>28</td><td>32</td><td>36</td><td>40</td><td>44</td><td>48</td><td>52</td><td>56</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <table class="mini-table center" style="margin-top:5px;">
+          <thead>
+            <tr><th>성공 보너스 (대장·파트너 각)</th><th>+10</th><th>+20</th><th>+30</th><th>+40</th><th>+50</th><th>+60</th><th>+70</th><th>+80</th><th>+90</th><th>+100</th></tr>
+          </thead>
+          <tbody>
+            <tr class="r-blue"><th>색상 트럼프</th><td>1장</td><td>2장</td><td>3장</td><td>4장</td><td>5장</td><td>6장</td><td>7장</td><td>8장</td><td>9장</td><td>10장+</td></tr>
+            <tr class="r-green"><th>숫자 1 또는 7</th><td>—</td><td>1장</td><td>2장</td><td>3장</td><td>4장</td><td>5장</td><td>6장</td><td>7장</td><td>8장</td><td>9장+</td></tr>
+            <tr class="r-amber"><th>그 외의 숫자</th><td>—</td><td>—</td><td>1장</td><td>2장</td><td>3장</td><td>4장</td><td>5장</td><td>6장</td><td>7장</td><td>8장+</td></tr>
+            <tr class="r-red"><th>트럼프 없음</th><td>—</td><td>—</td><td>—</td><td>1장</td><td>2장</td><td>3장</td><td>4장</td><td>5장</td><td>6장</td><td>7장+</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PAGE 2: 기드라 + 루미 + 사파리 + 칼코리 ===================== -->
+  <div class="page-card page-divider">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🐆 라스트 팬서 (Last Panther) — 7-in-1 플레이어 에이드 (2/2)</h1>
+        <div class="aid-subtitle">4. 기드라 · 5. 루미 · 6. 사파리 · 7. 칼코리 · 룰북 오타 주의</div>
+      </div>
+      <div class="credits-tag">
+        <strong>A4 양면 인쇄 최적화</strong><br>
+        1장으로 7종 게임 전체 커버
+      </div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 좌측: 4. 기드라 + 7. 칼코리 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head red">
+            <h2>4. 기드라 (Ghydra) — 클라이밍</h2>
+            <span class="sec-tag">3~5인 · 어려움 · 60분</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>준비:</strong> <code>4~5인</code> 60장 전부 / <code>3인</code> 무작위 12장 제거(또는 파랑 12장 제거).</li>
+              <li><strong>비교 서열:</strong> 큰 숫자 우선 → 동숫자 시 동물 힘: <strong>고슴도치(노)=유니콘(파) &lt; 표범(검) &lt; 봉황(빨)=용(초)</strong>.</li>
+              <li><strong>조합:</strong> 싱글 / 페어(2) / 트리플(3) / 5장: <strong>풀하우스(트리플 우선) &lt; 스트레이트(9-0 불가) &lt; 플러시(단색)</strong>.</li>
+              <li><strong>특수 패(기존 조합 무시):</strong> <strong>포카드 이상</strong>(장수 많을수록 승) <strong>&lt; 스트레이트 플러시(5장+)</strong>(장수 많을수록 승, 포카드+ 항상 제압).</li>
+            </ul>
+            <table class="mini-table">
+              <thead><tr><th style="width:90px;">기드라 (숫자 1)</th><th>특수 능력 (일반 해당 색 1로도 사용 가능)</th></tr></thead>
+              <tbody>
+                <tr class="r-green"><td><strong>초록 1 (용)</strong></td><td>싱글로 사용 시 <strong>다른 어떤 싱글보다 강함</strong></td></tr>
+                <tr class="r-blue"><td><strong>파랑·검정 1</strong></td><td>페어·트리플·풀하우스·스트레이트에서 <strong>원하는 숫자</strong></td></tr>
+                <tr class="r-red"><td><strong>빨강 1 (봉황)</strong></td><td><strong>포카드 이상</strong>(특수 패)에서 원하는 숫자</td></tr>
+                <tr class="r-amber"><td><strong>노랑 1 (고슴)</strong></td><td><strong>플러시·스트레이트 플러시</strong>에서 원하는 색+숫자</td></tr>
+              </tbody>
+            </table>
+            <ul>
+              <li><strong>라운드 종료:</strong> 마지막 2명 중 1명이 털면 종료(해당 트릭 획득). <strong>꼴찌의 손패+트릭 전량을 1등에게 양도!</strong></li>
+              <li><strong>점수 &amp; 종료:</strong> <code>1등 +30 / 2등 +10 / 3·4등 0 / 꼴등 -10</code> + 보유 ▲당 <code>+1점</code>. 다음 선=최저점자. 누적 <strong>200점 초과</strong> 종료.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head amber">
+            <h2>7. 칼코리 (Calcory) — 합 13 메모리</h2>
+            <span class="sec-tag">2~4인 · 쉬움 · 15분</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>준비:</strong> 카드 60장 뒷면 <strong>6×10</strong> 배치 + 각자 토큰 6개(4색 24개).</li>
+              <li><strong>펼치기:</strong> 아직 카드 0장인 사람은 <strong>최소 2장</strong> 펼침.
+                <ul>
+                  <li><strong>실패:</strong> 합 <code>13 초과</code> 또는 <strong>숫자 0 두 장째</strong> → 전부 뒤집고 종료.</li>
+                  <li><strong>적중 (합=13):</strong> 전부 획득 후 <strong>1장 뒷면으로 빈칸 반환</strong>.</li>
+                  <li><strong>보류 (합&lt;13):</strong> 앞면 유지 + 카드마다 자기 토큰 1개 배치.</li>
+                </ul>
+              </li>
+              <li><strong>보류 대응:</strong> 보류보다 <strong>더 큰 합</strong>(또는 <strong>동합 + 더 많은 장수</strong>)을 만들면 보류 교체(기존 토큰 반환·뒤집기). 합 13이면 적중.</li>
+              <li><strong>귀환 &amp; 종료:</strong> 내 토큰이 남아 차례가 돌아오면 보류 카드 전부 획득(1장 빈칸 반환, 새 펼치기 X). <strong>1장만 보류</strong>해 귀환하면 획득 후 <strong>즉시 종료 → 최다 카드 승!</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 우측: 5. 루미 + 6. 사파리 + 오타 주의 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head purple">
+            <h2>5. 루미 (Rummü) — 조합 &amp; 조커</h2>
+            <span class="sec-tag">3~6인 · 쉬움 · 60분</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>시작 손패:</strong> 3인 <code>9</code> / 4인 <code>8</code> / 5인 <code>7</code> / 6인 <code>6장</code> (4·6인 마주보는 팀전).</li>
+              <li><strong>차례:</strong> ①가져오기(덱 1장 or 버림 더미 연속 N장) → ②내려놓기(3장+, 재배치·합체 금지) → ③<strong>1장 버리기 필수!</strong></li>
+              <li><strong>노랑=조커:</strong> 단색 연속은 <code>일반 &gt; 조커</code> / 다색(동수·다색 연속)은 <strong>조커 최대 1장</strong>. 등록 후 테이블 조커 대체 회수 가능.</li>
+            </ul>
+            <table class="mini-table center">
+              <thead><tr><th>등록 (개인 / 팀)</th><th>장수</th><th>잔여 손패 (팀 마감자 팀원 면제)</th><th>점수</th></tr></thead>
+              <tbody>
+                <tr><td>0미만 / 0미만</td><td>3장</td><td>0장 마감</td><td class="c-green">+10점</td></tr>
+                <tr class="r-purple"><td>0~99 / 0~199</td><td>4장</td><td>노란색(조커) 1장당</td><td class="c-red">-10점</td></tr>
+                <tr><td>100~149 / 200~399</td><td>5장</td><td>다른 색 1장당</td><td class="c-red">-5점</td></tr>
+                <tr><td>150+ / 400+</td><td>6장</td><td colspan="2"><strong>종료:</strong> 개인 200+ / 팀 500+</td></tr>
+              </tbody>
+            </table>
+            <table class="mini-table center">
+              <thead><tr><th>동수 조합</th><th>혼합</th><th>순수</th><th>연속 조합</th><th>혼합</th><th>순수(단색)</th></tr></thead>
+              <tbody>
+                <tr><td>3장</td><td>0</td><td>0</td><td>3장</td><td>0</td><td>10</td></tr>
+                <tr><td>4장</td><td>10</td><td>30</td><td>4장</td><td>10</td><td>20</td></tr>
+                <tr class="r-purple"><td>5장</td><td colspan="2">50</td><td>5장</td><td>20</td><td>40</td></tr>
+                <tr class="r-amber"><td>1·7 포함</td><td colspan="2">점수 반(½)</td><td>추가 1장당</td><td colspan="2">+10</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head emerald">
+            <h2>6. 사파리 (Safarü) &amp; 뒤집어진 사파리</h2>
+            <span class="sec-tag">2~4인 · 보통 · 10분</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>준비:</strong> 전원 4장 + 야생 4장 공개 (4인 마주보는 팀전). 4턴마다 4장 재분배 + 야생 4장 추가.</li>
+              <li><strong>사냥 3법 (각 1회/턴, 가능 시 강제 사냥):</strong>
+                ①<strong>더하기</strong>(야생 2장+ 합 = 낸 카드 → 낸 카드 방생) /
+                ②<strong>모두 합하기</strong>(야생 1장+ + 낸 카드 = <code>17</code> → 낸 카드 방생) /
+                ③<strong>짝짓기</strong>(야생 동숫자 1장 + 낸 카드 모두 사냥).
+              </li>
+              <li><strong>0 카드 규칙:</strong> 더하기/합17 시 야생에 <code>0</code>이 있으면 <strong>최소 1장 의무 동반!</strong></li>
+            </ul>
+            <table class="mini-table center">
+              <thead><tr><th>기본 사파리 (최고점 승)</th><th>점수</th><th>뒤집어진 사파리 (최저점 승)</th><th>점수</th></tr></thead>
+              <tbody>
+                <tr><td>▲당 (0 포함)</td><td class="c-green">+1</td><td>최다 카드 사냥</td><td class="c-red">+24</td></tr>
+                <tr class="r-blue"><td>유니콘(파랑) 최다</td><td class="c-green">+24</td><td>고슴도치(노랑) 최다</td><td class="c-red">+12</td></tr>
+                <tr class="r-amber"><td>고슴도치(노랑) 최다</td><td class="c-red">-12</td><td>▲당 (0 포함)</td><td>+1</td></tr>
+                <tr class="r-red"><td>어린 동물(0) 1장당</td><td class="c-red">-5</td><td colspan="2">복수 사냥 시 <strong>다음 차례가 선택</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="warn-strip">
+          <strong>⚠️ 룰북 p.1 오타 주의:</strong> 개요의 <code>-5, +10, -50</code>은 오타! 정식 라스트 팬서 점수는 <strong>노랑 +5 / 빨강 -10 / 검은 7 -50 / 막트릭 +50</strong>입니다.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!matches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function jump(n) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (n + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const t = (q || '').trim();
+        if (!t) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, t)); });
+        if (matches.length) jump(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); jump(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => jump(idx - 1));
+      nextBtn.addEventListener('click', () => jump(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

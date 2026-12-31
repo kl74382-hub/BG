@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>럭키 넘버스 (Lucky Numbers) – 통합 웹 매뉴얼 &amp; 변형 규칙·FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f0fdf4;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #bbf7d0;
+      box-shadow: 0 4px 16px rgba(20, 83, 45, 0.10);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #86efac;
+      border-color: #15803d;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #14532d;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #052e16;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #166534;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-luckynumbers {
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #15803d;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #475569;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #14532d;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #dcfce7;
+      border-color: #15803d;
+      color: #14532d;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #64748b;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #bbf7d0;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f0fdf4;
+      color: #14532d;
+      border-color: #4ade80;
+    }
+    .tab-btn.active {
+      background: #14532d;
+      color: #fef08a;
+      border-color: #14532d;
+      box-shadow: 0 2px 8px rgba(20, 83, 45, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .tab-btn.active .tab-count {
+      background: #15803d;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(20, 83, 45, 0.08);
+      border: 1px solid #bbf7d0;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #14532d;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #14532d;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+    }
+    .pill.emerald { background: #dcfce7; color: #14532d; border-color: #86efac; }
+    .pill.gold    { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .pill.crimson { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+    .pill.purple  { background: #f3e8ff; color: #581c87; border-color: #d8b4fe; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #14532d;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #86efac;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #14532d;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #14532d;
+      border-color: #14532d;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #14532d;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #16a34a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.gold {
+      color: #78350f;
+      border-bottom-color: #d97706;
+    }
+    h2.section-header.crimson {
+      color: #7f1d1d;
+      border-bottom-color: #dc2626;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #14532d;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #052e16 0%, #14532d 55%, #166534 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 115px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #f8fafc; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #dcfce7;
+      color: #14532d;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-green td  { background: #f0fdf4 !important; }
+    .row-amber td  { background: #fffbeb !important; }
+    .row-red td    { background: #fef2f2 !important; }
+    .row-purple td { background: #faf5ff !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid #15803d;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #14532d;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-green  { color: #166534; font-weight: 800; }
+    .c-amber  { color: #92400e; font-weight: 800; }
+    .c-red    { color: #b91c1c; font-weight: 800; }
+    .c-purple { color: #6b21a8; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-green  { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+    .bt-amber  { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-red    { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-purple { background: #f3e8ff; color: #581c87; border: 1px solid #d8b4fe; }
+    .bt-dark   { background: #14532d; color: #ffffff; border: 1px solid #052e16; }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #14532d;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 어두운 헤더 카드 (행동 A/B 및 변형 규칙) */
+    .action-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .action-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .action-header.emerald { background: linear-gradient(135deg, #14532d 0%, #15803d 100%); }
+    .action-header.gold    { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
+    .action-header.purple  { background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%); }
+    .action-header.crimson { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
+    .action-header .action-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .action-header .action-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .action-body {
+      padding: 11px 13px;
+      font-size: 12.8px;
+    }
+
+    /* 4×4 정원 보드 시각화 도해 */
+    .board-demo-wrap {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 14px;
+      margin: 12px 0 16px 0;
+    }
+    .garden-grid-box {
+      background: #14532d;
+      border: 2px solid #052e16;
+      border-radius: 10px;
+      padding: 10px;
+      width: 232px;
+      flex-shrink: 0;
+      position: relative;
+      box-shadow: 0 3px 10px rgba(5, 46, 22, 0.25);
+    }
+    .garden-grid-caption {
+      font-size: 11px;
+      font-weight: 800;
+      color: #fef08a;
+      text-align: center;
+      margin-bottom: 7px;
+      letter-spacing: -0.2px;
+    }
+    .garden-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .g-cell {
+      height: 44px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 900;
+      position: relative;
+    }
+    .g-cell.empty {
+      background: #166534;
+      border: 1.5px dashed #4ade80;
+      color: #bbf7d0;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .g-cell.gold-slot {
+      box-shadow: 0 0 0 2px #facc15;
+    }
+    .g-cell.t-yellow { background: #fef08a; color: #713f12; border: 1.5px solid #ca8a04; }
+    .g-cell.t-red    { background: #fecdd3; color: #881337; border: 1.5px solid #e11d48; }
+    .g-cell.t-purple { background: #e9d5ff; color: #581c87; border: 1.5px solid #9333ea; }
+    .g-cell.t-green  { background: #bbf7d0; color: #14532d; border: 1.5px solid #16a34a; }
+    .g-cell.mark-ok  { background: #22c55e; color: #ffffff; border: 2px solid #ffffff; }
+    .g-cell.mark-no  { background: #dc2626; color: #ffffff; border: 2px solid #fecaca; }
+    .g-cell.mark-swap {
+      background: #fef08a;
+      color: #713f12;
+      border: 2px solid #f97316;
+      box-shadow: 0 0 0 2px #ffffff;
+    }
+    .ladybug-mark {
+      text-align: right;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fecaca;
+      margin-top: 5px;
+    }
+    .board-demo-desc {
+      flex: 1;
+      min-width: 240px;
+      font-size: 12.8px;
+    }
+
+    /* 탭 배너 (어두운 배경 고대비 명시) */
+    .exp-banner {
+      background: linear-gradient(135deg, #052e16 0%, #14532d 55%, #92400e 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f8fafc;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #f0fdf4;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #14532d;
+      border-bottom: 1px solid #bbf7d0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #14532d;
+      color: #ffffff;
+      outline: 2px solid #16a34a;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #15803d;
+      box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #14532d;
+      color: #ffffff;
+      border: 1px solid #052e16;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #166534; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #f0fdf4; border-color: #15803d; color: #14532d; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #14532d;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #14532d; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .garden-grid-box { width: 100%; max-width: 260px; margin: 0 auto; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .exp-banner, .action-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .badge-type, .pill,
+      .garden-grid-box, .g-cell, .faq-q,
+      .row-green td, .row-amber td, .row-red td, .row-purple td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="LuckyNumbers_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-luckynumbers">🍀 Lucky Numbers</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·배치·변형·FAQ 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 FAQ &amp; 규칙 정리</span>
+      <span class="tab-count">8</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">
+        <span>🍀 럭키 넘버스 (Lucky Numbers)</span>
+      </h1>
+      <p class="game-hero-subtitle">
+        1~20 클로버 타일을 뽑아 자신의 4×4 정원 보드에 가로(좌→우)·세로(상→하) 오름차순으로 가장 먼저 16칸을 채우는 패밀리 타일 배치 퍼즐 — 10주년 기념판 한국어 규칙서 통합 참조표
+      </p>
+      <div class="meta-pills">
+        <span class="pill emerald">👥 2~4인 (8세 이상)</span>
+        <span class="pill gold">⏱️ 약 20분</span>
+        <span class="pill purple">🧩 타일 배치 · 오름차순 퍼즐 · 필러</span>
+        <span class="pill crimson">✍️ 미하엘 샤흐트 (Michael Schacht)</span>
+        <span class="pill">📘 10주년 기념판 v1.0 (TIKI Editions · 블룸게임즈)</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-overview" class="chip-link">1. 개요 &amp; 구성품</a>
+        <a href="#sec-setup" class="chip-link">2. 게임 준비 (대각선 세팅)</a>
+        <a href="#sec-turn" class="chip-link">3. 차례 진행 (행동 A/B)</a>
+        <a href="#sec-placement" class="chip-link">4. 클로버 놓는 규칙 &amp; 예시</a>
+        <a href="#sec-endgame" class="chip-link">5. 게임 종료 &amp; 승리</a>
+        <a href="#sec-variants" class="chip-link">6. 색다른 규칙 (어렵게·토너먼트)</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 FAQ (8)</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content" style="display: block;">
+
+      <div class="flow-bar">
+        <div class="flow-node">
+          <strong>1. 게임 준비</strong>
+          <span>인원수 세트 섞기 · 대각선 4칸 오름차순</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>2. 차례 선택</strong>
+          <span>뒷면 1개 뽑기(A) 또는 앞면 1개 가져오기(B)</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>3. 정원 배치/교체</strong>
+          <span>가로·세로 오름차순 유지 (교체 타일은 중앙 공개)</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>4. 승리 판정</strong>
+          <span>16칸 최초 완성 (또는 뒷면 소진 시 빈칸 최소)</span>
+        </div>
+      </div>
+
+      <!-- 1. 개요 & 구성품 -->
+      <h2 id="sec-overview" class="section-header">🍀 1. 게임 개요 &amp; 구성품</h2>
+      <p>
+        <strong>게임 목표:</strong> 각 참가자는 자신의 <strong>4×4 정원 보드(16칸)</strong>를 가장 먼저 클로버로 가득 채워야 합니다.
+        단, 정원 위의 모든 숫자는 언제나 <strong>오름차순(낮은 숫자 → 높은 숫자)</strong>으로 놓여야 합니다.
+        가로는 <strong>왼쪽에서 오른쪽으로</strong>, 세로는 <strong>위에서 아래로</strong> 숫자가 커져야 합니다.
+      </p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 170px;">구성품</th>
+            <th style="width: 110px;">수량</th>
+            <th>세부 사양 및 용도</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td><strong>클로버 타일 (4세트)</strong></td>
+            <td>총 80개<br>(20개 × 4색)</td>
+            <td>
+              <span class="badge-type bt-amber">노란색 1~20</span>
+              <span class="badge-type bt-red">빨간색 1~20</span>
+              <span class="badge-type bt-purple">보라색 1~20</span>
+              <span class="badge-type bt-green">초록색 1~20</span><br>
+              뒷면은 모두 동일한 초록색 네잎클로버 그림입니다.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>게임 보드 (정원)</strong></td>
+            <td>4장</td>
+            <td>4×4 클로버 칸(16칸). 왼쪽 위→오른쪽 아래 대각선 4칸에 <strong>금색 테두리</strong>, 오른쪽 아래 모서리에 <strong>빨간 무당벌레</strong> 그림이 표시되어 있습니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>🎨 클로버 색깔 주의:</strong> 클로버의 색깔(노랑·빨강·보라·초록)은 <strong>게임 진행과는 아무 상관이 없습니다</strong>. 오직 게임 준비 시 참가 인원수에 맞춰 타일 세트를 정확히 나누는 용도로만 사용됩니다.
+      </div>
+
+      <!-- 2. 게임 준비 -->
+      <h2 id="sec-setup" class="section-header">⚙️ 2. 게임 준비 (초기 세팅)</h2>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 90px;">참가 인원</th>
+            <th style="width: 140px;">사용 클로버 세트</th>
+            <th style="width: 120px;">총 타일 수</th>
+            <th>준비 처리</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>2인</strong></td><td>2가지 색 (2세트)</td><td>40개 (1~20 × 2)</td><td>사용하지 않는 2세트는 상자에 보관</td></tr>
+          <tr><td><strong>3인</strong></td><td>3가지 색 (3세트)</td><td>60개 (1~20 × 3)</td><td>사용하지 않는 1세트는 상자에 보관</td></tr>
+          <tr class="row-green"><td><strong>4인</strong></td><td>4가지 색 (전부)</td><td>80개 (1~20 × 4)</td><td>모든 클로버 타일 사용</td></tr>
+        </tbody>
+      </table>
+
+      <ol>
+        <li><strong>타일 섞기:</strong> 인원수만큼 준비한 클로버 타일을 모두 <strong>뒷면</strong>으로 뒤집어 잘 섞은 뒤 테이블 중앙에 늘어놓습니다.</li>
+        <li><strong>보드 방향 맞추기:</strong> 각 참가자는 게임 보드 1장씩을 받아 자신의 앞에 놓습니다. 이때 <strong>무당벌레 그림이 오른쪽 아래</strong>에 오도록 방향을 맞춥니다.</li>
+        <li><strong>초기 대각선 4칸 채우기:</strong> 각 참가자는 중앙에서 뒷면 클로버 <strong>4개</strong>를 가져와 공개하고, 게임 보드 위 <strong>금색 테두리가 된 대각선 4칸</strong>에 각 1개씩 놓습니다.</li>
+        <li><strong>대각선 정렬 규칙:</strong> 반드시 <strong>왼쪽 위 → 오른쪽 아래 방향의 오름차순</strong>(가장 작은 숫자가 맨 왼쪽 맨 위 칸)으로 배치합니다.</li>
+        <li><strong>선 플레이어 결정:</strong> <strong>가장 나이 많은 사람</strong>부터 시작하여 시계 방향으로 차례를 진행합니다.</li>
+      </ol>
+
+      <div class="board-demo-wrap">
+        <div class="garden-grid-box">
+          <div class="garden-grid-caption">규칙서 p.2 준비 예시 (5 - 7 - 15 - 15)</div>
+          <div class="garden-grid">
+            <div class="g-cell t-red gold-slot">5</div>
+            <div class="g-cell empty">·</div>
+            <div class="g-cell empty">·</div>
+            <div class="g-cell empty">·</div>
+
+            <div class="g-cell empty">·</div>
+            <div class="g-cell t-yellow gold-slot">7</div>
+            <div class="g-cell empty">·</div>
+            <div class="g-cell empty">·</div>
+
+            <div class="g-cell empty">·</div>
+            <div class="g-cell empty">·</div>
+            <div class="g-cell t-yellow gold-slot">15</div>
+            <div class="g-cell empty">·</div>
+
+            <div class="g-cell empty">·</div>
+            <div class="g-cell empty">·</div>
+            <div class="g-cell empty">·</div>
+            <div class="g-cell t-red gold-slot">15</div>
+          </div>
+          <div class="ladybug-mark">🐞 무당벌레 (오른쪽 아래)</div>
+        </div>
+        <div class="board-demo-desc">
+          <h3 style="margin-top:0;">💡 초기 세팅 핵심 체크</h3>
+          <ul>
+            <li><strong>무당벌레 위치 고정:</strong> 보드를 거꾸로 두지 않도록 오른쪽 아래 <code>🐞 무당벌레</code>를 확인합니다.</li>
+            <li><strong>대각선 같은 숫자 허용:</strong> 준비 예시처럼 같은 숫자(<code>15</code>, <code>15</code>)를 뽑았더라도 대각선은 서로 다른 가로줄·세로줄이므로 나란히 놓을 수 있습니다.</li>
+            <li><strong>금색 테두리의 의미:</strong> 시작 클로버 4개를 다 놓은 뒤에는 <strong>금색 테두리는 게임 중 아무런 추가 의미가 없습니다</strong>(일반 칸과 동일하게 교체 가능).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3. 차례 진행 -->
+      <h2 id="sec-turn" class="section-header">🔄 3. 차례 진행 (행동 A 또는 행동 B)</h2>
+      <p>
+        가장 나이 많은 사람부터 시계 방향으로 진행합니다. 자신의 차례가 되면 아래의 <strong>두 가지 행동 중 하나</strong>를 반드시 선택해 수행합니다.
+      </p>
+
+      <div class="grid-2">
+        <div class="action-card">
+          <div class="action-header emerald">
+            <h4 class="action-title">A) 뒷면으로 놓인 클로버 가져오기</h4>
+            <span class="action-badge">공개 반납 가능</span>
+          </div>
+          <div class="action-body">
+            <ol style="margin-bottom: 8px;">
+              <li>테이블 가운데에서 <strong>뒷면으로 놓인 클로버 1개</strong>를 가져와 공개합니다.</li>
+              <li>클로버 놓는 규칙에 따라 자신의 보드 위 <strong>빈칸</strong>에 놓거나 <strong>기존 클로버와 교체</strong>합니다.</li>
+            </ol>
+            <div class="tip-box" style="margin: 6px 0 0 0; padding: 8px 10px; font-size: 12.2px;">
+              <strong>놓지 않기 가능:</strong> 클로버를 놓을 수 없거나 <strong>놓기 싫다면</strong>, 그 클로버를 <strong>앞면으로 공개한 채</strong> 테이블 가운데로 되돌려 놓고 차례를 마칩니다.
+            </div>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <div class="action-header gold">
+            <h4 class="action-title">B) 앞면으로 놓인 클로버 가져오기</h4>
+            <span class="action-badge">반드시 배치·교체</span>
+          </div>
+          <div class="action-body">
+            <ol style="margin-bottom: 8px;">
+              <li>뒷면 클로버를 공개하지 않고, 테이블 가운데에 <strong>이미 공개된(앞면) 클로버 1개</strong>를 가져옵니다.</li>
+              <li>클로버 놓는 규칙에 따라 자신의 보드 위 <strong>빈칸</strong>에 놓거나 <strong>기존 클로버와 교체</strong>합니다.</li>
+            </ol>
+            <div class="warn-box" style="margin: 6px 0 0 0; padding: 8px 10px; font-size: 12.2px;">
+              <strong>제한 조건:</strong> 테이블 가운데에 공개된 클로버가 없다면 이 행동은 할 수 없습니다. 또한 앞면 클로버를 가져온 뒤 놓지 않고 다시 내려놓을 수 없습니다.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 클로버 놓는 규칙 & 배치 예시 -->
+      <h2 id="sec-placement" class="section-header">📐 4. 클로버 놓는 규칙 &amp; 배치 예시</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>✅ 배치 방법 (빈칸 배치 또는 교체)</h4>
+          <ul style="margin-bottom: 0;">
+            <li><strong>빈칸에 놓기:</strong> 비어 있는 클로버 자리에 새 클로버를 놓습니다.</li>
+            <li><strong>기존 클로버와 교체:</strong> 이미 클로버가 놓여 있는 자리에 새 클로버를 놓고, <strong>원래 있던 클로버를 테이블 가운데에 앞면으로 공개</strong>해서 놓습니다.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>📏 엄격한 오름차순 규칙 (행·열 전체 비교)</h4>
+          <ul style="margin-bottom: 0;">
+            <li><strong>가로줄(행):</strong> 왼쪽 숫자는 모두 작아야 하고, 오른쪽 숫자는 모두 커야 합니다.</li>
+            <li><strong>세로줄(열):</strong> 위쪽 숫자는 모두 작아야 하고, 아래쪽 숫자는 모두 커야 합니다.</li>
+            <li><strong>연속 불필요:</strong> 7, 8, 9처럼 연속될 필요는 없습니다(예: 3, 5, 13 가능).</li>
+            <li><strong>같은 숫자 금지:</strong> 같은 가로줄이나 같은 세로줄에 <strong>동일 숫자는 불가</strong>합니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="board-demo-wrap">
+        <div class="garden-grid-box">
+          <div class="garden-grid-caption">규칙서 p.3 예시: [13] 클로버 배치 판정</div>
+          <div class="garden-grid">
+            <div class="g-cell t-green">3</div>
+            <div class="g-cell t-red">5</div>
+            <div class="g-cell mark-ok">①</div>
+            <div class="g-cell mark-no">②</div>
+
+            <div class="g-cell t-green">7</div>
+            <div class="g-cell t-yellow">8</div>
+            <div class="g-cell mark-no">②</div>
+            <div class="g-cell mark-swap">10⇄</div>
+
+            <div class="g-cell t-purple">13</div>
+            <div class="g-cell mark-no">③</div>
+            <div class="g-cell t-purple">16</div>
+            <div class="g-cell mark-no">④</div>
+
+            <div class="g-cell mark-no">③</div>
+            <div class="g-cell t-yellow">15</div>
+            <div class="g-cell mark-no">④</div>
+            <div class="g-cell t-green">19</div>
+          </div>
+          <div class="ladybug-mark">예시 선택: 13 ↔ 10 교체 (10 중앙 공개)</div>
+        </div>
+        <div class="board-demo-desc">
+          <h3 style="margin-top:0;">🔍 규칙서 p.3 실제 예시 해설 (준하가 <code>13</code>을 뽑은 상황)</h3>
+          <table class="rule-table" style="margin: 6px 0 8px 0; font-size: 12.2px;">
+            <thead>
+              <tr>
+                <th style="width: 72px;">위치</th>
+                <th style="width: 66px;">가능 여부</th>
+                <th>판정 이유</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-green">
+                <td><strong>① 빈칸</strong><br>(1행 3열)</td>
+                <td><span class="badge-type bt-green">가능</span></td>
+                <td>가로 왼쪽 <code>3, 5</code>보다 크고, 세로 아래 <code>16</code>보다 작으므로 유일하게 놓을 수 있는 빈칸!</td>
+              </tr>
+              <tr class="row-amber">
+                <td><strong>교체</strong><br>(<code>10</code> / <code>15</code>)</td>
+                <td><span class="badge-type bt-amber">교체 가능</span></td>
+                <td><code>10</code>(2행 4열: 좌 <code>7,8</code> &lt; 13 &lt; 하 <code>19</code>) 또는 <code>15</code>(4행 2열: 상 <code>5,8</code> &lt; 13 &lt; 우 <code>19</code>)와 교체 가능. 예시에서는 <strong>13을 10 자리에 놓고, 원래 있던 10을 테이블 중앙에 공개</strong>합니다.</td>
+              </tr>
+              <tr class="row-red">
+                <td><strong>② 불가</strong><br>(1행4열·2행3열)</td>
+                <td><span class="badge-type bt-red">불가</span></td>
+                <td>13이 오른쪽/아래쪽에 있는 <code>10</code>보다 크므로 오름차순 위반!</td>
+              </tr>
+              <tr class="row-red">
+                <td><strong>③ 불가</strong><br>(3행2열·4행1열)</td>
+                <td><span class="badge-type bt-red">불가</span></td>
+                <td>같은 가로줄(3행) 및 같은 세로줄(1열)에 이미 <code>13</code>이 있어 <strong>같은 숫자 중복 불가</strong>!</td>
+              </tr>
+              <tr class="row-red">
+                <td><strong>④ 불가</strong><br>(3행4열·4행3열)</td>
+                <td><span class="badge-type bt-red">불가</span></td>
+                <td>왼쪽에 있는 <code>16</code>(3행 3열) 또는 <code>15</code>(4행 2열)보다 작으므로 오름차순 위반!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 5. 게임 종료 & 승리 조건 -->
+      <h2 id="sec-endgame" class="section-header crimson">🏆 5. 게임 종료 &amp; 승리 조건</h2>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 165px;">종료 조건</th>
+            <th>진행 및 승리 판정</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td><strong>1) 정원 완성 (기본)</strong></td>
+            <td>클로버 놓는 규칙을 지키면서 자신의 게임 보드 <strong>16칸을 제일 먼저 모두 채운 사람</strong>이 즉시 승리합니다.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>2) 뒷면 클로버 소진</strong></td>
+            <td>흔치 않지만, 누군가가 테이블 가운데에 뒤집혀 있던 <strong>마지막 뒷면 클로버를 공개하고 자신의 차례를 마치는 경우</strong> 게임이 즉시 종료됩니다. 이때 보드 위에 <strong>빈칸이 가장 적은 사람</strong>(= 타일이 가장 많은 사람)이 승리합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>동점 처리</strong></td>
+            <td>빈칸 수가 같아 동점일 경우, <strong>무승부로 여러 명이 공동 승리</strong>합니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 6. 색다른 규칙 -->
+      <h2 id="sec-variants" class="section-header gold">✨ 6. 색다른 규칙 (공식 변형 규칙 2종)</h2>
+
+      <div class="grid-2">
+        <div class="action-card">
+          <div class="action-header purple">
+            <h4 class="action-title">색다른 규칙 1 : 어렵게 준비!</h4>
+            <span class="action-badge">고난도 세팅</span>
+          </div>
+          <div class="action-body">
+            <p>시작 타일 4개를 한 번에 보고 정렬하지 않고, <strong>한 개씩 공개하며 즉시 배치</strong>합니다.</p>
+            <ol style="margin-bottom: 8px;">
+              <li>뒷면 클로버 <strong>1개</strong>를 공개해 금색 테두리 시작 자리 4곳 중 원하는 1곳에 놓습니다.</li>
+              <li>다음 클로버 1개를 공개해 남은 3자리 중 1곳에 놓습니다. 3번째·4번째도 동일하게 진행합니다.</li>
+            </ol>
+            <div class="warn-box" style="margin: 6px 0 0 0; padding: 8px 10px; font-size: 12.2px;">
+              <strong>핵심 주의:</strong>
+              <ul style="margin: 4px 0 0 0; padding-left: 16px;">
+                <li>준비 중 <strong>한 번 놓은 타일은 빼거나 옮길 수 없습니다</strong>.</li>
+                <li>대각선 4개가 오름차순이 아닐 수도 있습니다 (규칙서 p.4 예시: <code>5 - 7 - 15 - 14</code> — 서로 다른 행·열이므로 합법!).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <div class="action-header crimson">
+            <h4 class="action-title">색다른 규칙 2 : 토너먼트</h4>
+            <span class="action-badge">인원수 라운드</span>
+          </div>
+          <div class="action-body">
+            <p><strong>참가자 인원수만큼 게임</strong>을 진행하며, 매 게임마다 시작 플레이어를 돌아가면서 맡습니다.</p>
+            <table class="rule-table" style="margin: 6px 0 8px 0; font-size: 12.2px;">
+              <thead>
+                <tr><th>구분</th><th style="width: 90px;">득점</th><th>비고</th></tr>
+              </thead>
+              <tbody>
+                <tr class="row-green"><td><strong>각 게임 승자</strong></td><td><span class="c-green">+2점</span></td><td>해당 판 승리 시</td></tr>
+                <tr class="row-red"><td><strong>다른 참가자</strong></td><td><span class="c-red">빈칸당 -1점</span></td><td>마이너스 점수 가능</td></tr>
+              </tbody>
+            </table>
+            <p style="margin-bottom: 0; font-size: 12.2px;">인원수만큼 게임 종료 후 누적 합산 점수가 <strong>가장 높은 사람</strong>이 최종 승리합니다(동점 시 무승부).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="board-demo-wrap">
+        <div class="garden-grid-box">
+          <div class="garden-grid-caption">규칙서 p.4 어렵게 준비 예시 (5-7-15-14)</div>
+          <div class="garden-grid">
+            <div class="g-cell t-red gold-slot">5</div>
+            <div class="g-cell empty">·</div>
+            <div class="g-cell empty">·</div>
+            <div class="g-cell empty">·</div>
+
+            <div class="g-cell empty">·</div>
+            <div class="g-cell t-green gold-slot">7</div>
+            <div class="g-cell empty">·</div>
+            <div class="g-cell empty">·</div>
+
+            <div class="g-cell empty">·</div>
+            <div class="g-cell empty">·</div>
+            <div class="g-cell t-yellow gold-slot">15</div>
+            <div class="g-cell empty">·</div>
+
+            <div class="g-cell empty">·</div>
+            <div class="g-cell empty">·</div>
+            <div class="g-cell empty">·</div>
+            <div class="g-cell t-yellow gold-slot">14</div>
+          </div>
+          <div class="ladybug-mark">🐞 15 아래·오른쪽이지만 행·열이 달라 합법!</div>
+        </div>
+        <div class="board-demo-desc">
+          <h3 style="margin-top:0;">ℹ️ 10주년 기념판 정보 &amp; 1인 규칙 안내</h3>
+          <p>
+            <strong>럭키 넘버스</strong>는 2012년 독일의 게임 디자이너 <strong>미하엘 샤흐트</strong>(대표작: 줄로레또, 컬러레또, 골드!)가 제작한 게임입니다.
+            본 2021년 10주년 기념판(TIKI Editions / 한국어판 블룸게임즈)은 그래픽 디자이너 크리스틴 알쿠프의 클로버 아트워크와 함께 별책 <strong>‘혼자 즐기기(40개 퍼즐)’</strong>가 추가되어 출시되었습니다.
+          </p>
+          <p style="margin-bottom:0; color:#475569; font-size:12.2px;">
+            ※ 본 참조표는 제공된 공식 2~4인 한국어 규칙서(4쪽) 전문과 BGG 공식 규칙 확인 사항을 기준으로 작성되었습니다.
+          </p>
+        </div>
+      </div>
+
+    </div><!-- /#tab-manual -->
+
+    <!-- ==================== TAB 2: 공식 FAQ & 규칙 정리 ==================== -->
+    <div id="tab-faq" class="tab-content" style="display: none;">
+      <div class="exp-banner">
+        <h2 id="sec-faq" class="exp-title">⚠️ 공식 FAQ &amp; 자주 헷갈리는 규칙 정리 (8선)</h2>
+        <p class="exp-sub">한국어판 공식 규칙서(10주년 기념판) 및 BoardGameGeek(BGG #118247) / BGA 공식 규칙 확인 사항을 정리했습니다.</p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-dark">Q1</span>
+          <span>내 보드에 같은 숫자가 2개 이상 놓일 수 있나요?</span>
+          <span class="badge-type bt-green">규칙서 p.2·p.3 / BGG</span>
+        </div>
+        <div class="faq-a">
+          <strong>같은 가로줄(행)이나 같은 세로줄(열)에는 같은 숫자를 놓을 수 없습니다</strong>(엄격한 오름차순 <code>A &lt; B</code>).
+          하지만 <strong>서로 다른 가로줄·세로줄</strong>(예: 대각선 방향)이라면 같은 숫자가 놓여도 완전히 합법입니다. 실제로 규칙서 p.2 준비 예시 보드에도 대각선에 <code>5 - 7 - 15 - 15</code>가 놓여 있습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-dark">Q2</span>
+          <span>클로버 색깔(노랑·빨강·보라·초록)이 점수나 배치에 영향을 주나요?</span>
+          <span class="badge-type bt-green">규칙서 p.1</span>
+        </div>
+        <div class="faq-a">
+          <strong>아무 상관이 없습니다.</strong> 클로버 색깔은 게임 준비 시 참가 인원수에 맞춰 1~20 세트를 정확히 골라내기 위한 구분 용도일 뿐이며, 게임 중에는 숫자만 봅니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-dark">Q3</span>
+          <span>금색 테두리(대각선) 칸은 게임 중에도 오름차순을 지켜야 하거나 교체할 수 없나요?</span>
+          <span class="badge-type bt-green">규칙서 p.2·p.4 / BGG</span>
+        </div>
+        <div class="faq-a">
+          <strong>아닙니다.</strong> 초기 세팅에서 시작 클로버 4개를 배치하고 나면 금색 테두리는 게임 중 아무 의미가 없습니다. 게임 도중 일반 칸과 똑같이 다른 숫자로 교체할 수 있으며, 대각선 방향 자체에는 오름차순 유지 규칙이 적용되지 않습니다(오직 가로줄과 세로줄만 검사).
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-dark">Q4</span>
+          <span>오름차순은 바로 옆에 붙은 칸만 비교하면 되나요?</span>
+          <span class="badge-type bt-green">규칙서 p.3</span>
+        </div>
+        <div class="faq-a">
+          <strong>아닙니다! 중간에 빈칸이 있더라도 같은 가로줄 전체와 같은 세로줄 전체를 모두 비교해야 합니다.</strong>
+          예를 들어 2행 1열에 <code>7</code>이 있고 2행 2열이 비어 있더라도, 2행 3열에는 <code>7</code>보다 큰 숫자만 놓을 수 있습니다. 반대로 7, 8, 9처럼 연속된 숫자일 필요는 없습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-dark">Q5</span>
+          <span>앞면으로 공개된 클로버(행동 B)를 집었다가 놓지 않고 다시 내려놓을 수 있나요?</span>
+          <span class="badge-type bt-amber">규칙서 p.2 / BGG·BGA 공식 확인</span>
+        </div>
+        <div class="faq-a">
+          <strong>불가합니다.</strong> 놓을 수 없거나 놓기 싫어서 공개 반납할 수 있는 것은 <strong>행동 A(뒷면 클로버 뽑기)</strong>뿐입니다. 행동 B(앞면 클로버 가져오기)를 선택했다면 반드시 자신의 보드 빈칸에 놓거나 기존 클로버와 교체해야 합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-dark">Q6</span>
+          <span>뒷면 클로버를 뽑았을 때 놓을 자리가 있는데도 일부러 안 놓고 버릴 수 있나요?</span>
+          <span class="badge-type bt-green">규칙서 p.2</span>
+        </div>
+        <div class="faq-a">
+          <strong>가능합니다.</strong> 규칙서에 명시된 대로 "클로버를 놓을 수 없거나, <strong>놓기 싫다면</strong>" 그 클로버를 앞면으로 공개한 채 테이블 중앙에 되돌려 놓고 차례를 마칠 수 있습니다(예: 빈칸을 망치거나 상대에게 좋은 타일을 넘겨주지 않기 위해 전략적으로 포기).
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-dark">Q7</span>
+          <span>기존 클로버와 교체할 때 원래 있던 클로버는 어떻게 처리하나요?</span>
+          <span class="badge-type bt-green">규칙서 p.3</span>
+        </div>
+        <div class="faq-a">
+          새 클로버를 기존 자리에 놓을 때도 그 행·열의 오름차순 규칙을 만족해야 합니다. 밀려난 <strong>원래 클로버는 테이블 가운데에 앞면(공개 상태)으로</strong> 놓아두며, 이후 다른 참가자가 행동 B로 가져갈 수 있습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-dark">Q8</span>
+          <span>뒷면 클로버가 모두 떨어지면 남은 앞면 클로버로 계속 진행하나요?</span>
+          <span class="badge-type bt-red">규칙서 p.4</span>
+        </div>
+        <div class="faq-a">
+          <strong>아니요, 즉시 종료됩니다!</strong> 누군가가 테이블 가운데에 뒤집혀 있던 <strong>마지막 뒷면 클로버를 공개하고 자신의 차례를 마치면</strong>(보드 배치·교체·공개 반납 모두 포함) 게임이 바로 끝납니다. 이때 게임 보드 위 <strong>빈칸이 가장 적은 사람</strong>이 승리하며 동점은 공동 승리입니다.
+        </div>
+      </div>
+    </div><!-- /#tab-faq -->
+
+    <!-- ==================== TAB 3: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display: none;">
+      <h2 class="section-header" style="margin-top:0;">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="color:#475569; font-size:12.8px;">
+        모임 전용 하우스 룰(예: 브루노 변형 — 대각선 동일 숫자 인접 시 추가 차례 등), 토너먼트 누적 기록, 팁 등을 저장하세요. 브라우저 로컬 스토리지(<code>lucky_numbers_user_notes</code>)에 자동 보관됩니다.
+      </p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 브루노 변형 규칙 적용)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div><!-- /#tab-notes -->
+
+  </div><!-- /.card -->
+
+  <script>
+    (function () {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function (node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'lucky_numbers_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `lucky_numbers_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

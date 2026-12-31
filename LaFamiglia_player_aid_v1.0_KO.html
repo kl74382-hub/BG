@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>라 파밀리아: 대규모 마피아 전쟁 (La Famiglia) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.2px;
+    line-height: 1.4;
+    color: #1c1917;
+    background-color: #f5f3ef;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #d6d3d1;
+    box-shadow: 0 4px 14px rgba(28, 25, 23, 0.09);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #1c1917;
+    color: #fafaf9;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #44403c;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #292524;
+    color: #fde68a;
+    border-color: #991b1b;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #7f1d1d;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #450a0a;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #991b1b;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #292524;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #d6d3d1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #fef2f2;
+    border-color: #991b1b;
+    color: #7f1d1d;
+  }
+  .badge-game {
+    background: #fef2f2;
+    color: #7f1d1d;
+    border: 1px solid #fca5a5;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #fafaf9;
+    border: 1px solid #d6d3d1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 360px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #991b1b;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(153, 27, 27, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #57534e; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #1c1917;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #7f1d1d; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #d6d3d1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #44403c;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #fef2f2; border-color: #991b1b; color: #7f1d1d; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #78716c;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #b91c1c; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #78350f;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #450a0a;
+    color: #ffffff;
+    outline: 2px solid #b91c1c;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 15px 19px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(28, 25, 23, 0.07);
+    border: 1px solid #e7e5e4;
+  }
+  .page-divider {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #7f1d1d;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: #450a0a;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.5px; color: #57534e; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.7px;
+    color: #450a0a;
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #1c1917 0%, #450a0a 55%, #7f1d1d 100%);
+    color: #ffffff;
+    padding: 7px 11px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #450a0a;
+    font-size: 10px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.3px; font-weight: 500; color: #f5f5f4; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 12px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 8px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #d6d3d1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #fafaf9;
+    border-bottom: 1.5px solid #d6d3d1;
+    padding: 4.5px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.olive   { background: #f0fdf4; border-bottom-color: #bbf7d0; }
+  .sec-head.amber   { background: #fffbeb; border-bottom-color: #fde68a; }
+  .sec-head.red     { background: #fef2f2; border-bottom-color: #fecaca; }
+  .sec-head.sea     { background: #eff6ff; border-bottom-color: #bfdbfe; }
+  .sec-head.dark {
+    background: linear-gradient(135deg, #1c1917 0%, #44403c 100%);
+    border-bottom-color: #1c1917;
+    color: #ffffff;
+  }
+  .sec-head.crimson {
+    background: linear-gradient(135deg, #450a0a 0%, #991b1b 100%);
+    border-bottom-color: #450a0a;
+    color: #ffffff;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.6px;
+    font-weight: 800;
+    color: #1c1917;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-head.olive h2   { color: #14532d; }
+  .sec-head.amber h2   { color: #78350f; }
+  .sec-head.red h2     { color: #7f1d1d; }
+  .sec-head.sea h2     { color: #0f2942; }
+  .sec-head.dark h2    { color: #ffffff; }
+  .sec-head.crimson h2 { color: #ffffff; }
+  .sec-tag {
+    font-size: 9.2px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #44403c;
+    border: 1px solid #d6d3d1;
+    white-space: nowrap;
+  }
+  .sec-head.dark .sec-tag,
+  .sec-head.crimson .sec-tag {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .sec-body { padding: 6px 8.5px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 15px; }
+  .sec-body li { margin-bottom: 2.2px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 4px 0; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.1px;
+    margin-top: 3px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #e7e5e4;
+    padding: 2.7px 5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table th {
+    background: #fef2f2;
+    color: #7f1d1d;
+    font-weight: 800;
+  }
+  table.mini-table tr:nth-child(even) td { background: #fafaf9; }
+  table.mini-table tr.r-green td { background: #f0fdf4; }
+  table.mini-table tr.r-amber td { background: #fffbeb; }
+  table.mini-table tr.r-red td   { background: #fef2f2; }
+  table.mini-table tr.r-blue td  { background: #eff6ff; }
+
+  code {
+    background: #f5f5f4;
+    border: 1px solid #d6d3d1;
+    border-radius: 3px;
+    padding: 0 3.5px;
+    font-family: inherit;
+    font-size: 9.7px;
+    font-weight: 700;
+    color: #1c1917;
+  }
+  .c-green   { color: #166534; font-weight: 800; }
+  .c-amber   { color: #92400e; font-weight: 800; }
+  .c-crimson { color: #991b1b; font-weight: 800; }
+  .c-sea     { color: #1e3a8a; font-weight: 800; }
+
+  .alert-strip {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3.5px solid #b91c1c;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 9.9px;
+    margin-top: 4px;
+    color: #7f1d1d;
+  }
+  .tip-strip {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #b45309;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 9.9px;
+    margin-top: 4px;
+    color: #78350f;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+    .page-card { padding: 14px; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 9.6px; line-height: 1.31; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .flow-banner, .sec-head, .sec-head.olive, .sec-head.amber, .sec-head.red, .sec-head.sea, .sec-head.dark, .sec-head.crimson,
+    table.mini-table th, table.mini-table tr.r-green td, table.mini-table tr.r-amber td,
+    table.mini-table tr.r-red td, table.mini-table tr.r-blue td,
+    .alert-strip, .tip-strip, .credits-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="LaFamiglia.html" class="btn-web">📖 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">🔫 La Famiglia v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 1: 기본 게임 흐름 · 세팅 · 계획 · 조우 · 승리 ==================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🔫 라 파밀리아 (La Famiglia) — 플레이어 에이드 (1/2)</h1>
+        <div class="aid-subtitle">4인 전용 2vs2 (확장 2~3인) · 최대 4라운드 · M. M. Thiel / 보드엠 팩토리 v1.2</div>
+      </div>
+      <div class="credits-tag">
+        <strong>기본판 v1.2 + 2~3인 확장 통합</strong><br>
+        공식 선택 개정 규칙 5종 반영
+      </div>
+    </div>
+
+    <div class="flow-banner">
+      <div class="flow-step"><span class="flow-num">1</span><div>계획 단계 <span class="flow-sub">(토큰 이동 → 행동/영향력 얻기 → 울티마 → 관리)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">2</span><div>조우 단계 <span class="flow-sub">(명령 공개 → 보급[원] → 공격[별] 낮은 숫자순)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">3</span><div>관리 &amp; 승리 <span class="flow-sub">(명령 회수 → 구역/타일 → 승리 체크 → 시트 승격)</span></div></div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <!-- 세팅 & 아무 때나 행동 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>⚙️ 세팅 핵심 &amp; 아무 때나 행동</h2>
+            <span class="sec-tag">돈만 무제한 / 패스 불가</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>팀 &amp; 순서:</strong> 같은 팀 나란히 착석, 보드 화살표 순 진행(다음 차례는 항상 상대 팀원).</li>
+              <li><strong>점령 타일 &amp; 가문:</strong> 11장 중 <strong>7장</strong> 양 팀 동일 배치 → 팀별 3색 중 2가문 선택(초플: 검정·하양 제외).</li>
+              <li><strong>가문 매트:</strong> 기본 명령(•) 5개 본부, 고급 명령(A/B/C) 8개 매트 왼쪽, 영향력 토큰 17개 원형 홈.</li>
+              <li><strong>초기 배치 &amp; 캐릭터:</strong> 구석 기호별 6지역(2~3개)+중립 배치 → 캐릭터 1장씩(① 돈·큐브 본부 + <strong>선→마지막 플레이어 1리라 지급</strong> ② 유닛 배치 ③ 마약 공장 배치[지역당 최대 2]).</li>
+              <li><strong>시트 0:</strong> 회색 원 8칸 중립 토큰 → 차례대로 각자 1개씩 2회(총 2개씩) 배치.</li>
+            </ul>
+            <div class="tip-strip">
+              <strong>⏱️ 아무 때나 행동:</strong> ① 본부 명령 1개 <strong>영구 제거 → +1리라</strong> &nbsp;|&nbsp; ② <code>2리라</code> 소모(공급처 1+팀원 1) → <strong>팀원에게 1리라 전달</strong>.
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. 계획 단계 -->
+        <div class="sec-box">
+          <div class="sec-head olive">
+            <h2>🧭 1. 계획 단계 (A 행동 칸 / B 영향력 얻기)</h2>
+            <span class="sec-tag">상단 토큰 소진까지</span>
+          </div>
+          <div class="sec-body">
+            <p style="font-size:9.7px; color:#57534e;"><strong>타인 토큰 이동(팀원 포함):</strong> 행동 수익 받기 전 토큰 주인에게 <strong>1리라 지급</strong> (내 것·중립 무료). <code>/</code>=택1, <code>+</code>=순서 자유 전부 실행, <code>∞</code>=항상 빈 칸.</p>
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:74px;">선택 / 행동</th><th>규칙 및 비용 계산</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-green"><td><strong>조직원 고용</strong></td><td>공급처→본부: <code>종교(⛪) 기본값 + 칸 보너스</code></td></tr>
+                <tr class="r-blue"><td><strong>조직원 배치</strong></td><td>본부→보드 1지역(내 지역·빈 지역[공장 1 제거]): <code>경찰(🚔) 기본값 + 보너스</code> <em>(+4 칸은 내 지역만!)</em></td></tr>
+                <tr class="r-amber"><td><strong>명령 배치</strong></td><td>내 조직원 있고 명령 없는 지역에 뒷면 배치(회수·교체 불가).</td></tr>
+                <tr><td><strong>장비 구성</strong></td><td>자동차(내 지역) / 마약 공장(내 지역, 최대 2) / 쾌속정(인접 해안 배치 후 1칸 이동 가능; <strong>도착 해안 정확히 3척 시 내 1+타 1 제거</strong>).</td></tr>
+                <tr><td><strong>돈 세탁</strong></td><td>내 소유(내 조직원 1+ 지역) 마약 공장당 <code>+1리라</code>.</td></tr>
+                <tr><td><strong>영향력 행사</strong></td><td>매트 행 맨 왼쪽 토큰 1개 제거 → 공급처 반납 또는 상단(토큰 있는 열 빈 칸)/하단(빈 칸, 행동 안 함) 배치.</td></tr>
+                <tr class="r-red"><td><strong>울티마<br>아지오네</strong></td><td>토큰 옆 흉상 배치 → 계획 종료 후 이 토큰을 다른 칸으로 옮겨 마지막 행동 (<strong>타인 토큰이어도 1리라 무료!</strong>).</td></tr>
+                <tr class="r-blue"><td><strong>B) 영향력<br>얻기 (1열)</strong></td><td>상단 <strong>1열 전체</strong>→하단 빈 칸(<em>개정: 빈 파란 칸 가능</em>, 행동 안 함) → 열 최상단 행동(선+장비 / 1기관 2개 제거 / 2기관 1+1 제거) + <strong>보너스 명령 1개 배치</strong>(전·후 가능).<br><strong>비용:</strong> 열 기본 비용 + <strong>총 토큰×1</strong>(공급처) + <strong>타인 토큰×1</strong>(주인).</td></tr>
+              </tbody>
+            </table>
+            <p style="font-size:9.6px; margin-top:4px;"><strong>가문 매트:</strong> 밝은 칸=새 기본값(최우측만 적용) / 어두운 칸=즉시 1회 효과(경제·사법). <strong>A/B/C 첫 토큰 제거</strong> 시 해당 행 고급 명령 본부 획득.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <!-- 2. 조우 단계 & 전투 -->
+        <div class="sec-box">
+          <div class="sec-head crimson">
+            <h2>⚔️ 2. 조우 단계 — 명령 &amp; 산탄총 전투 (0~4단계)</h2>
+            <span class="sec-tag">보급(원) → 공격(별)</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>실행 순서:</strong> 전체 공개 → ① 보급 낮은 숫자순(합의 시 동시) → ② 공격 낮은 숫자순 (동순위=선부터). 모든 행동 선택 실행.</li>
+              <li><strong>유닛 배치 &amp; 아이콘:</strong> 명령 지역에 배치(쾌속정은 인접 해안). <code>숫자+사람</code>=고정 수 / <code>원 안 +숫자</code>=경찰 기본값+보너스.</li>
+              <li><strong>회수/취소:</strong> 실행 후 방탄 조끼 없는 토큰 본부 회수. <strong>지역 점령 상실(조직원 0)</strong> 시 미실행 명령 즉시 취소·회수!</li>
+            </ul>
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:66px;">산탄총 단계</th><th>유일한 지역 점령 수단 (2개면 연속 2회)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>0. 규합</strong></td><td>인접 지역→명령 지역 조직원·자동차 호출(<em>개정: 1지역 쾌속정 조직원 허용</em>). 원래 지역 0 되면 명령 회수·남은 차 파괴.</td></tr>
+                <tr><td><strong>1. 이동</strong></td><td>최소 1명 인접 이동(팀원 지역 불가). 팀 쾌속정 연속 해안 이동 가능(<strong>차는 육지만 1대, 쾌속정 탑승 불가</strong>). 빈 지역 점령 시 공장 1 제거.</td></tr>
+                <tr class="r-amber"><td><strong>2. 공·방<br>보너스</strong></td><td><strong>공격</strong>=해골+자동차(사법 <strong>위쪽 값</strong>, 공격만) / <strong>방어</strong>=공장(+1)+방탄조끼.<br><code>공&gt;방</code> 차이만큼 방어 제거(0 되면 즉시 점령·공장 1 &amp; 방어차 제거).</td></tr>
+                <tr class="r-red"><td><strong>3. 분쟁<br>(공격자 택1)</strong></td><td><strong>a) 책략:</strong> 3장 중 1장 비밀 선택 → 공격자→방어자 순 상대 카드 획득 여부 결정(1:1 or 2:0) → 공개 적용: <strong>① 배신자</strong>(적 1 제거+내 공급처 1 투입) → <strong>② 겁쟁이</strong>(내 1~2 본부 후퇴). <em>(전멸해도 2장 다 적용 / 변형: 동일 2장은 1장만)</em><br><strong>b) 무차별 공격:</strong> 공격 조직원 <strong>2개 제거</strong> (<em>1vs1·개정 중립전: 1개</em>).</td></tr>
+                <tr class="r-green"><td><strong>4. 녹아웃</strong></td><td>1:1 동시 제거(한쪽 0까지). 전멸 쪽 자동차 전부 파괴. 공격 생존 시 점령(공장 1 제거·방어 명령 회수).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 기타 공격 3종 -->
+        <div class="sec-box">
+          <div class="sec-head red">
+            <h2>💣 타격 (폭탄) · 펜티토 · 선동</h2>
+            <span class="sec-tag">점령 불가 / 마지막 실행</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>타격 (폭탄):</strong> 인접 피해 전용(점령·쾌속정 불가). <strong>자동차 폭탄</strong>=사법 <strong>아래쪽 값</strong> 추가 후 <strong>자동차 파괴</strong>. <code>공−방</code>만큼 제거(0 되면 차·명령 제거). 2개면 연속 2회(차 2회 쓰려면 2대 필요).</li>
+              <li><strong>펜티토:</strong> 명령 지역 내 조직원 <strong>1 제거</strong> → 인접 지역들에서 표시 수 이하 적/중립 제거 (<strong>방어 보너스 무시!</strong>).</li>
+              <li><strong>선동 (항상 마지막):</strong> 거리 <code>1~3</code> 이내 중립으로 인접 지역(내 팀 불가) 산탄총 이동·공격. 제거 중립당 방어자 본부 +1, 중립 점령 시 공장 1 제거.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 승리 조건 · 팀워크 · 마약 공장 -->
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>🏆 승리 조건 · 팀워크 · 관리 · 마약 공장</h2>
+            <span class="sec-tag">조우 관리에서만 종료!</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>구역 점령:</strong> <strong>같은 가문</strong>이 3지역 중 <strong>2+ 점령</strong> (팀원 1+1 불가!). 계획 후 관리는 종료 체크 안 함!</li>
+              <li><strong>즉시 승리 (조우 관리):</strong> <strong>개인 5구역+</strong> 또는 <strong>팀 합계 6구역+</strong>.</li>
+              <li><strong>4R 종료:</strong> ① 구역 최다 → ② <strong>브론테(Bronte)</strong> 점령 팀 → ③ 무승부(<strong>개정 룰: 선마커 보유 팀 승리!</strong>).</li>
+              <li><strong>팀워크:</strong> <span class="c-green">✔</span> 비밀 공유·돈 전달·<strong>쾌속정 공유</strong> / <span class="c-crimson">✘</span> 동시 배치·통과·팀원 지역 명령·구역 합산.</li>
+              <li><strong>마약 공장:</strong> 지역당 최대 2, 방어 +1(펜티토 무효), <strong>새 가문/중립 점령(빈 지역 배치 포함) 시 1개 파괴</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: 점령 타일 · 가문 고유 명령 · 2~3인 확장 · 공식 개정 룰 ==================== -->
+  <div class="page-card page-divider">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">⚔️ 라 파밀리아 — 점령 타일 · 가문 부록 · 2~3인 확장 · 개정 룰 (2/2)</h1>
+        <div class="aid-subtitle">점령 타일 11종 · 6대 가문 고유 고급 명령 · 1vs1 쿠폴라 · 2vs1 비대칭 · 공식 선택 개정 규칙 5종</div>
+      </div>
+      <div class="credits-tag">
+        <strong>부록 &amp; 2~3인 확장 완전 요약</strong><br>
+        Boardgame Atelier 공식 개정 룰 포함
+      </div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열: 점령 타일 & 가문 부록 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head olive">
+            <h2>🏅 점령 타일 11종 (게임당 7종, 타일당 1가문)</h2>
+            <span class="sec-tag">구역 1개 = 타일 토큰 1개</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table" style="margin-top:0;">
+              <thead>
+                <tr><th style="width:62px;">타일</th><th style="width:44px;">단계</th><th>효과 (제거 먼저 → 추가 나중)</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-blue"><td><strong>영향력</strong></td><td>계획전</td><td>본부 조직원 1 제거 → 중립 영향력 1개를 내 토큰으로 교체</td></tr>
+                <tr><td><strong>소집</strong></td><td>계획</td><td>차례당 1회, <code>1리라</code> → 조직원 3명 고용</td></tr>
+                <tr><td><strong>증원</strong></td><td>계획</td><td>차례당 1회, <code>2리라</code> → 내 지역 1곳에 조직원 3명 배치</td></tr>
+                <tr><td><strong>자동차</strong></td><td>계획</td><td>차례당 1회, <code>2리라</code> → 내 지역 1곳에 자동차 1대 배치</td></tr>
+                <tr><td><strong>쾌속정</strong></td><td>계획</td><td>차례당 1회, <code>2리라</code> → 해역에 쾌속정 1대 배치(규칙대로)</td></tr>
+                <tr class="r-amber"><td><strong>지휘체계</strong></td><td>계획</td><td>내 지역당 배치 가능 명령 2개(기존 내 명령 지역에 +1 가능)</td></tr>
+                <tr class="r-red"><td><strong>고용</strong></td><td>조우</td><td>점령 후(생존 1+) 본부에서 1명 배치, 또는 <code>1리라</code>로 2명 배치</td></tr>
+                <tr class="r-red"><td><strong>동맹</strong></td><td>조우</td><td>비쾌속정 공격 시 중립/빈 지역 목표 가능하면 <code>1리라</code>로 그 인접 1곳 공격</td></tr>
+                <tr class="r-red"><td><strong>뇌물</strong></td><td>조우</td><td>이동 지역 선택 후 적 제거→공급처 (산탄총 2개면 2회 적용)</td></tr>
+                <tr class="r-red"><td><strong>시한폭탄</strong></td><td>조우</td><td>자동차 타격 시 비인접 원거리 지역 공격 가능(중간 상태 무관)</td></tr>
+                <tr class="r-red"><td><strong>미니건</strong></td><td>조우</td><td>쾌속정 사용 이동·공격 시 추가 공격 보너스 <code>+1</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head amber">
+            <h2>🎭 가문 고유 고급 명령 &amp; 특수 행동 칸 (부록 1·2)</h2>
+            <span class="sec-tag">초플: 검정·하양 제외</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong class="c-green">초록 A:</strong> 이동 확정 후 방어 조직원 1개 → 내 공급처 조직원 1개로 교체.</li>
+              <li><strong class="c-amber">노랑 B:</strong> 자동차 1+공장 1 배치 → (신규 포함) 공장 있는 모든 지역에 공장당 조직원 1 배치. / <strong>C:</strong> 이동 확정 후 <code>X리라</code> 지불 → 방어 X개 제거.</li>
+              <li><strong class="c-sea">파랑 B:</strong> 타격과 산탄총을 원하는 순서로 실행 (산탄총 점령 후 인접 타격 가능; 같은 곳 2회 시 방어 2회 적용).</li>
+              <li><strong>검정 B:</strong> 이동 확정 후 상대 조직원 최대 2개 → 내 공급처 조직원으로 교체.</li>
+              <li><strong>하양 A:</strong> 명령 지역+인접 내 지역 1~2곳에 각 2명 배치(팀원 지역=팀원, 중립 지역=공급처 중립 가능!). / <strong>B:</strong> 인접 1+ 지역 적 최대 3명 내 조직원으로 교체 후 명령 지역 이동.</li>
+            </ul>
+            <div class="tip-strip">
+              <strong>부록 특수 칸:</strong> 명령 2곳 각 1 / 1곳에 2개(지휘체계 무관, 최대 2) / 1행 토큰 2제거 / <code>+4</code> 배치(<strong>내 지역만!</strong>) / 돈 세탁+규합(쾌속정 불가).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열: 공식 개정 룰 & 2~3인 확장 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head crimson">
+            <h2>⚠️ 공식 선택 개정 규칙 5종 (기본판 권장!)</h2>
+            <span class="sec-tag">2~3인 확장 p.2</span>
+          </div>
+          <div class="sec-body">
+            <ol>
+              <li><strong>중립 조직원 개정:</strong> ① 중립 공격/선동 시 무차별 공격은 <strong>1개만 제거</strong>. ② 중립 지역 점령 시 수량 무관 <strong>고정 2개</strong> 본부 획득(<strong>제거 비례 '배신자' 폐지!</strong> 폭탄·펜티토 후 빈 지역 점령=0개).</li>
+              <li><strong>영향력 얻기:</strong> 하단 빈 행동 칸뿐 아니라 <strong>빈 파란색 칸</strong>에도 이동 가능.</li>
+              <li><strong>규합 개정:</strong> <strong>1개 지역에 한해 쾌속정으로 조직원 이동</strong> 허용(차 불가).</li>
+              <li><strong>점령 타일 이동:</strong> 조우 단계 후 관리 때 <strong>다른 점령 타일로 토큰 이동</strong> 가능.</li>
+              <li><strong>동률 종료:</strong> 브론테 미점령 동률 시 무승부 대신 <strong>선마커 보유 팀 승리</strong>.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head sea">
+            <h2>⚔️ 2~3인용 확장 공통 &amp; 1vs1 · 2vs1 요약</h2>
+            <span class="sec-tag">싱글: 노랑·초록 추천</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>공통 변경:</strong> 싱글은 <strong>쾌속정 +2척(총 6척)</strong>, 가문 매트 <strong>A·B 2열 5칸 2겹</strong>(위원회 토큰 먼저 제거 → 솔로 보드 무료 행동 칸 실행). 가상 가문=공격 안 함(상대 방어 대리, 선동·본부 보충 불가). <strong>계획 종료: 상단 1열만 남으면 즉시 종료</strong>(남은 열→다음 라운드 같은 열)! 승리=싱글 5구역 / 팀 개인 5·합 6.</li>
+              <li><strong>1vs1 (쿠폴라 12칸 줄다리기):</strong> 가상 가문 8지역(고정 4+무작위 4), 싱글 각 <strong>8지역</strong> 시작, 캐릭터 2택1(+본부 4·보드 2, 선 -2/후 -1리라), 시트 0 각 4개. <strong>무차별 공격 1개만 제거!</strong>
+                <br>• 고용/배치 때마다 일반 vs <strong>위원회 원로</strong> 선택. <strong>12칸 독점 시</strong> 상대 무료 행동 차단.
+                <br>• <strong>조우 관리:</strong> <strong>11칸+ 차지=1구역 인정</strong>(점령 마커+타일 토큰, 다음 라운드 조우 끝까지 유지).
+                <br>• <strong>라운드 시작:</strong> 과반(7+) 플레이어 <code>(원로수−6)</code> 배치(원로 가능) → 상대 본부 원로로 최대 6칸 복구.</li>
+              <li><strong>2vs1 (비대칭·난이도):</strong> 추가 행동 토큰 7개 + 차단 토큰(<strong>쉬움 3[+1 초록 개방] / 보통 4 / 어려움 5</strong>). 가상 가문 4지역, 싱글 8지역·캐릭터 2택1(+본부 5·1리라, 보드 5·공장·차·정 1, 선마커)·시트 0에 2개씩 4개.
+                <br>• 싱글은 차례당 1회 <strong>추가 행동 토큰</strong> 사용(울티마 불가). 라운드 끝 복귀(매트 토큰 제거)+차단 1개 초록면 개방.
+                <br>• <strong>2인 팀 연속 차례 제한:</strong> 팀 두 번째 플레이어는 <strong>첫 번째가 방금 제거한 열을 비울 수 없음</strong>(제한 토큰 표시)!</li>
+            </ul>
+            <div class="alert-strip">
+              <strong>무료 행동 칸 부록:</strong> ① 내 마약 공장 지역마다(또는 최대 3곳) 본부 큐브 1개씩 ② 내 지역 1곳에 본부 큐브 2~3개(빈 지역 불가). <em>(1vs1은 원로 치환 가능)</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!matches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goTo(i) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (i + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const trimmed = (q || '').trim();
+        if (!trimmed) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => {
+          matches = matches.concat(highlight(c, trimmed));
+        });
+        if (matches.length) goTo(0);
+        else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); goTo(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => goTo(idx - 1));
+      nextBtn.addEventListener('click', () => goTo(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput) {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
