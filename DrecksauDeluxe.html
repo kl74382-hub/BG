@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>드렉사우 딜럭스 (Drecksau Deluxe) – 통합 웹 매뉴얼 &amp; 확장·FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #faf7f2;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #d6ccc2;
+      box-shadow: 0 4px 16px rgba(69, 26, 3, 0.09);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #1c1917;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #44403c;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #292524;
+      color: #fef08a;
+      border-color: #b45309;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #451a03;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #2e1102;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #78350f;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-drecksau {
+      background: #fef3c7;
+      color: #451a03;
+      border: 1px solid #d97706;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #9a3412;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(154, 52, 18, 0.18);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #7c2d12;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #fef3c7;
+      border-color: #b45309;
+      color: #451a03;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #d6ccc2;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #fffbeb;
+      color: #451a03;
+      border-color: #d97706;
+    }
+    .tab-btn.active {
+      background: #451a03;
+      color: #fef08a;
+      border-color: #451a03;
+      box-shadow: 0 2px 8px rgba(69, 26, 3, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e7e5e4;
+      color: #1c1917;
+      font-weight: 800;
+    }
+    .tab-btn.active .tab-count {
+      background: #9a3412;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(69, 26, 3, 0.07);
+      border: 1px solid #e7e5e4;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #451a03;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #451a03;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #44403c;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f5f5f4;
+      color: #292524;
+      border: 1px solid #d6d3d1;
+    }
+    .pill.mud    { background: #fef3c7; color: #451a03; border-color: #f59e0b; }
+    .pill.barn   { background: #ffedd5; color: #7c2d12; border-color: #fb923c; }
+    .pill.rose   { background: #fce7f3; color: #831843; border-color: #f472b6; }
+    .pill.rain   { background: #eff6ff; color: #1e3a8a; border-color: #93c5fd; }
+    .pill.green  { background: #f0fdf4; color: #14532d; border-color: #86efac; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #faf7f2;
+      border: 1px solid #e7e5e4;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #57534e;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #d6d3d1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #292524;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #fef3c7;
+      border-color: #b45309;
+      color: #451a03;
+      transform: translateY(-1px);
+    }
+    .chip-link.rose:hover {
+      background: #fce7f3;
+      border-color: #be185d;
+      color: #831843;
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #451a03;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #b45309;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.rose {
+      color: #831843;
+      border-bottom-color: #be185d;
+    }
+    h2.section-header.rain {
+      color: #1e3a5f;
+      border-bottom-color: #1d4ed8;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #451a03;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f5f5f4;
+      border: 1px solid #d6d3d1;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1c1917;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시적 색상) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #451a03 0%, #7c2d12 58%, #9a3412 100%);
+      color: #ffffff;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 110px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.4px; color: #ffffff; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 방어 4단계 트리 배너 */
+    .fortress-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 14px 0 18px 0;
+    }
+    .fortress-step {
+      border-radius: 9px;
+      padding: 10px 11px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .fortress-step.s1 { background: #78350f; border: 1px solid #451a03; }
+    .fortress-step.s2 { background: #9a3412; border: 1px solid #7c2d12; }
+    .fortress-step.s3 { background: #1e3a5f; border: 1px solid #0f2942; }
+    .fortress-step.s4 { background: #14532d; border: 1px solid #052e16; }
+    .fortress-step .step-num {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #fef08a;
+    }
+    .fortress-step .step-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #ffffff;
+      margin: 0;
+    }
+    .fortress-step .step-desc {
+      font-size: 11.5px;
+      color: #f8fafc;
+      line-height: 1.4;
+    }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #d6d3d1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #fef3c7;
+      color: #451a03;
+      font-weight: 800;
+    }
+    .rule-table.rose-head th {
+      background: #fce7f3;
+      color: #831843;
+    }
+    .rule-table.dark-head th {
+      background: #451a03;
+      color: #ffffff;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #fafaf9;
+    }
+    .row-mud td   { background: #fffbeb !important; }
+    .row-rain td  { background: #eff6ff !important; }
+    .row-barn td  { background: #fff7ed !important; }
+    .row-rose td  { background: #fdf2f8 !important; }
+    .row-green td { background: #f0fdf4 !important; }
+    .row-red td   { background: #fef2f2 !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #1d4ed8;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #1e3a5f;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #b91c1c;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #b45309;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #451a03;
+    }
+    .rose-box {
+      background: #fdf2f8;
+      border: 1px solid #fbcfe8;
+      border-left: 4px solid #be185d;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #831843;
+    }
+
+    /* 뱃지 */
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-mud   { background: #fef3c7; color: #451a03; border: 1px solid #f59e0b; }
+    .bt-barn  { background: #ffedd5; color: #7c2d12; border: 1px solid #fb923c; }
+    .bt-rain  { background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd; }
+    .bt-red   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-green { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+    .bt-rose  { background: #fce7f3; color: #831843; border: 1px solid #f472b6; }
+    .bt-dark  { background: #451a03; color: #ffffff; border: 1px solid #2e1102; }
+
+    /* 2단 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #fafaf9;
+      border: 1px solid #d6d3d1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #451a03;
+      border-bottom: 1px solid #e7e5e4;
+      padding-bottom: 5px;
+    }
+
+    /* 카드 상세 박스 (어두운 헤더 고대비 명시적 색상) */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .card-box {
+      border: 1px solid #d6d3d1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .card-box-head {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: #ffffff;
+    }
+    .card-box-head.mud   { background: linear-gradient(135deg, #451a03 0%, #78350f 100%); }
+    .card-box-head.rain  { background: linear-gradient(135deg, #1e3a5f 0%, #1d4ed8 100%); }
+    .card-box-head.barn  { background: linear-gradient(135deg, #7c2d12 0%, #b45309 100%); }
+    .card-box-head.bolt  { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
+    .card-box-head.rod   { background: linear-gradient(135deg, #14532d 0%, #15803d 100%); }
+    .card-box-head.bath  { background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%); }
+    .card-box-head.lock  { background: linear-gradient(135deg, #3b0764 0%, #6b21a8 100%); }
+    .card-box-head.rose  { background: linear-gradient(135deg, #831843 0%, #be185d 100%); }
+    .card-box-head .cb-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+    .card-box-head .cb-count {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #ffffff;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .card-box-body {
+      padding: 10px 13px;
+      font-size: 12.6px;
+      color: #1e293b;
+    }
+    .card-box-body p:last-child,
+    .card-box-body ul:last-child { margin-bottom: 0; }
+
+    /* 확장 배너 (어두운 배경 고대비 명시적 색상) */
+    .exp-banner {
+      background: linear-gradient(135deg, #831843 0%, #9d174d 55%, #7c2d12 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner.faq {
+      background: linear-gradient(135deg, #451a03 0%, #7c2d12 55%, #1e3a5f 100%);
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f8fafc;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #d6d3d1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #faf7f2;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #451a03;
+      border-bottom: 1px solid #e7e5e4;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 검색 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #451a03;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #451a03;
+      color: #ffffff;
+      outline: 2px solid #d97706;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #faf7f2;
+      border: 1px solid #e7e5e4;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #9a3412;
+      box-shadow: 0 0 0 2px rgba(154, 52, 18, 0.16);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #451a03;
+      color: #ffffff;
+      border: 1px solid #2e1102;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #78350f; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #292524;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-secondary:hover {
+      background: #fef3c7;
+      border-color: #b45309;
+      color: #451a03;
+    }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #d6d3d1;
+      border-left: 4px solid #9a3412;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title {
+      font-weight: 800;
+      color: #451a03;
+      font-size: 14px;
+    }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: #57534e;
+      margin-bottom: 8px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      color: #1e293b;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .btn-delete-note {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover {
+      background: #b91c1c;
+      color: #ffffff;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .card-grid { grid-template-columns: 1fr; }
+      .fortress-bar { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background: #ffffff;
+        padding: 0;
+        font-size: 11.5px;
+      }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes {
+        display: none !important;
+      }
+      .tab-content {
+        display: block !important;
+      }
+      .card {
+        box-shadow: none;
+        border: none;
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+      .card-box, .faq-item, .mini-card, .info-box, .warn-box, .tip-box, .rose-box {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. 상단 고정 내비게이션 & 검색창 -->
+  <nav class="top-nav-bar" aria-label="상단 탐색 및 검색">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="DrecksauDeluxe_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-drecksau">🐷 Drecksau Deluxe</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙 검색 (예: 헛간, 벼락, 행운의 새, 토너먼트...)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" title="이전 결과 (Shift+Enter)" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" title="다음 결과 (Enter)" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="tab-manual" role="tab">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-expansion" role="tab">
+      <span>🎀 아름다운 돼지 확장 &amp; 토너먼트</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq" role="tab">
+      <span>⚠️ 공식 FAQ &amp; 주의사항</span>
+      <span class="tab-count">8</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes" role="tab">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <main class="card">
+    <!-- 히어로 헤더 -->
+    <header class="game-hero">
+      <h1 class="game-hero-title">🐷 드렉사우 딜럭스 (Drecksau Deluxe)</h1>
+      <p class="game-hero-subtitle">
+        농부의 목욕과 비를 피해 내 돼지 모두를 행복한 <strong>더러운 돼지(드렉사우)</strong>로 만드는 가족·파티 카드 게임!
+        딜럭스 에디션에 수록된 <strong>기본 게임(66장)</strong>, <strong>아름다운 돼지 확장(32장)</strong>, <strong>토너먼트 규칙</strong>을 한곳에 정리했습니다.
+      </p>
+      <div class="meta-pills">
+        <span class="pill mud">👥 2~4명</span>
+        <span class="pill barn">⏱️ 약 10~15분</span>
+        <span class="pill green">🎂 8세 이상</span>
+        <span class="pill rain">🃏 핸드 관리 · 견제(Take That)</span>
+        <span class="pill rose">🎀 아름다운 돼지 확장 포함</span>
+        <span class="pill">✍️ Frank Bebenroth (KOSMOS / 만두게임즈)</span>
+        <span class="pill">📘 한국어 공식 규칙서 v1.0</span>
+      </div>
+    </header>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <span class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (다른 탭 섹션도 클릭 시 자동 이동)</span>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-overview" class="chip-link">1. 개요 &amp; 구성물</a>
+        <a href="#sec-setup" class="chip-link">2. 게임 준비</a>
+        <a href="#sec-turn" class="chip-link">3. 차례 진행 &amp; 손패</a>
+        <a href="#sec-base-cards" class="chip-link">4. 기본 카드 7종</a>
+        <a href="#sec-defense-matrix" class="chip-link">5. 방어 4단계 &amp; 상성표</a>
+        <a href="#sec-end-variant" class="chip-link">6. 승리 &amp; 변형 규칙</a>
+        <a href="#sec-exp-setup" class="chip-link rose">7. 확장 세팅 변경</a>
+        <a href="#sec-exp-cards" class="chip-link rose">8. 확장 카드 3종</a>
+        <a href="#sec-tournament" class="chip-link rose">9. 토너먼트 규칙</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 FAQ 8선</a>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 1: 기본 규칙 및 참조표                 -->
+    <!-- ========================================== -->
+    <div id="tab-manual" class="tab-content" style="display: block;">
+      <!-- 차례 흐름 배너 -->
+      <div class="flow-bar">
+        <div class="flow-node">
+          <strong>① 행동 선택</strong>
+          <span>손패 1장 사용 OR 1장 버리기</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>② 효과 즉시 해결</strong>
+          <span>진흙·방어 배치 / 상대 견제</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>③ 승리 조건 확인</strong>
+          <span>내 돼지 전부 더러움 → 즉시 승!</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>④ 카드 보충</strong>
+          <span>더미에서 1장 뽑아 항상 3장 유지</span>
+        </div>
+      </div>
+
+      <!-- 섹션 1: 개요 & 구성물 -->
+      <h2 id="sec-overview" class="section-header">1. 게임 개요 및 구성물</h2>
+      <p>
+        돼지는 진흙 속에서 뒹굴 때 가장 행복합니다. 독일어로 <strong>‘드렉사우(Drecksau)’</strong>는 ‘더러운 돼지’를 뜻합니다.
+        비가 내리면 진흙이 씻겨 내려가고, 비를 피해 헛간에 들어가면 농부가 목욕을 시키며, 헛간 문을 잠그면 벼락이 쳐서 헛간을 태워버립니다.
+        헛간 문을 잠그고 지붕에 피뢰침까지 달아 완벽한 진흙 보금자리를 완성하고, 자신의 돼지를 모두 더러운 상태로 만들어 승리하세요!
+      </p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:18%;">구분</th>
+            <th style="width:28%;">구성물명</th>
+            <th style="width:12%;">수량</th>
+            <th>역할 요약</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-mud">
+            <td rowspan="8"><strong>기본 게임</strong><br>(카드 66장)</td>
+            <td><strong>양면 돼지 카드</strong></td>
+            <td>12장</td>
+            <td>앞면 <code>깨끗한 돼지</code> / 뒷면 <code>더러운 돼지</code> (플레이어 앞 배치)</td>
+          </tr>
+          <tr>
+            <td><strong>진흙 카드</strong></td>
+            <td>21장</td>
+            <td>“드렉사우!” 외치며 내 깨끗한 돼지 1마리를 더러운 면으로 뒤집기</td>
+          </tr>
+          <tr class="row-rain">
+            <td><strong>비 카드</strong></td>
+            <td>4장</td>
+            <td>자신 포함 모든 플레이어의 헛간 밖 더러운 돼지를 전부 깨끗하게 만듦</td>
+          </tr>
+          <tr class="row-barn">
+            <td><strong>헛간 카드</strong></td>
+            <td>9장</td>
+            <td>내 돼지 위에 배치 → <strong>비</strong> 방어 (목욕은 못 막음)</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>벼락 카드</strong></td>
+            <td>4장</td>
+            <td>피뢰침 없는 상대 헛간 1개 파괴 (잠금 카드 포함 동시 제거)</td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>피뢰침 카드</strong></td>
+            <td>4장</td>
+            <td>내 헛간 위에 배치 → <strong>벼락</strong> 영구 방어</td>
+          </tr>
+          <tr class="row-rain">
+            <td><strong>목욕 카드</strong></td>
+            <td>8장</td>
+            <td>상대의 더러운 돼지 1마리를 깨끗하게 뒤집기 (잠긴 헛간 불가)</td>
+          </tr>
+          <tr class="row-barn">
+            <td><strong>헛간 잠금 카드</strong></td>
+            <td>4장</td>
+            <td>헛간 안 내 <strong>더러운 돼지</strong>에 배치 → <strong>목욕</strong>(및 아름다운 돼지) 방어</td>
+          </tr>
+          <tr class="row-rose">
+            <td rowspan="4"><strong>아름다운 돼지 확장</strong><br>(카드 32장 + 타일 6개)</td>
+            <td><strong>아름다운 돼지 카드</strong></td>
+            <td>16장</td>
+            <td>누구의 돼지든 위에 덮어씌움 (비 면역, 잠긴 헛간 불가)</td>
+          </tr>
+          <tr class="row-rose">
+            <td><strong>도망 카드</strong></td>
+            <td>12장</td>
+            <td>누구의 돼지든 위에 놓인 아름다운 돼지 카드 1장 제거 (유일한 제거 수단)</td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>행운의 새 카드</strong></td>
+            <td>4장</td>
+            <td>손에 든 나머지 카드를 모두 즉시 사용 후 새 카드 3장 보충</td>
+          </tr>
+          <tr class="row-mud">
+            <td><strong>토너먼트 타일</strong></td>
+            <td>6개</td>
+            <td>양동이 타일 3개(당근 1~3점) + 트로피 타일 3개(별 1~3점)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 섹션 2: 게임 준비 -->
+      <h2 id="sec-setup" class="section-header">2. 게임 준비 (세팅)</h2>
+      <ol>
+        <li><strong>돼지 카드 배치:</strong> 플레이 인원에 맞춰 양면 돼지 카드를 받아 <strong>깨끗한 면</strong>이 보이게 자기 앞에 펼쳐 놓습니다. 남은 돼지 카드는 상자에 넣습니다.</li>
+        <li><strong>덱 구성 &amp; 손패 배분:</strong> 돼지 카드를 제외한 나머지 카드(기본 54장 / 확장 포함 시 86장)를 모두 잘 섞어 각 플레이어에게 <strong>3장씩</strong> 나누어 줍니다.</li>
+        <li><strong>뽑기 더미:</strong> 남은 카드는 뒷면이 보이게 테이블 가운데에 더미로 놓습니다.</li>
+        <li><strong>선 플레이어:</strong> <strong>가장 어린 플레이어</strong>부터 시계방향으로 차례를 진행합니다.</li>
+      </ol>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th>플레이 인원</th>
+            <th>기본 게임 돼지 수</th>
+            <th>아름다운 돼지 확장 돼지 수</th>
+            <th>기본 손패</th>
+            <th>변형 규칙 손패</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>2명</strong></td>
+            <td><strong>5장</strong> (2장 상자 보관)</td>
+            <td><strong>3장 고정</strong> (6장 상자 보관)</td>
+            <td>3장</td>
+            <td>4장</td>
+          </tr>
+          <tr>
+            <td><strong>3명</strong></td>
+            <td><strong>4장</strong> (남는 카드 없음)</td>
+            <td><strong>3장 고정</strong> (3장 상자 보관)</td>
+            <td>3장</td>
+            <td>4장</td>
+          </tr>
+          <tr>
+            <td><strong>4명</strong></td>
+            <td><strong>3장</strong> (남는 카드 없음)</td>
+            <td><strong>3장 고정</strong> (남는 카드 없음)</td>
+            <td>3장</td>
+            <td>4장</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 섹션 3: 차례 진행 & 손패 관리 -->
+      <h2 id="sec-turn" class="section-header">3. 차례 진행 및 손패 관리</h2>
+      <p>자기 차례에는 아래 <strong>두 가지 행동 중 하나</strong>를 선택해 실행합니다.</p>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🅰️ 카드 1장 사용하기</h4>
+          <ul>
+            <li>손에 든 카드 <strong>1장</strong>을 내려놓아 즉시 효과를 적용합니다.</li>
+            <li>일회성 효과 카드(진흙·비·벼락·목욕·도망·행운의 새)는 사용 후 버린 카드 더미에 놓습니다.</li>
+            <li>지속 배치 카드(헛간·피뢰침·헛간 잠금·아름다운 돼지)는 대상 돼지/헛간 카드 위에 겹쳐 놓습니다.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🅱️ 카드 1장 버리기 (패스)</h4>
+          <ul>
+            <li>사용하고 싶은 카드가 없거나 아끼고 싶을 때, 손에 든 카드 <strong>1장을 사용하지 않고 버린 카드 더미에 버립니다.</strong></li>
+            <li>행동 종료 후 카드 더미에서 1장을 뽑아 손패 3장을 유지합니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <strong>🃏 예외 규칙 ① — 손패 3장 모두 사용 불가능할 때 (막힌 손패 전체 교체):</strong><br>
+        자기 손에 든 카드 <strong>3장 중 단 한 장도 합법적으로 사용할 수 없는 경우</strong>(예: 자기 앞에 헛간이 없는데 손에 피뢰침 카드만 3장 있는 경우 등)에는, 손에 든 카드를 <strong>모두에게 공개하고 전부 버린 뒤</strong> 카드 더미에서 새로운 카드 <strong>3장</strong>을 뽑아 받습니다. (이것으로 해당 차례 종료)
+      </div>
+
+      <div class="tip-box">
+        <strong>♻️ 예외 규칙 ② — 카드 더미가 바닥나면?</strong><br>
+        뽑을 카드 더미가 모두 떨어지면 버려진 카드를 하나로 모아 잘 섞은 뒤 새로운 뽑기 더미를 만듭니다.
+      </div>
+
+      <!-- 섹션 4: 기본 게임 카드 7종 상세 -->
+      <h2 id="sec-base-cards" class="section-header">4. 기본 게임 카드 7종 상세 효과</h2>
+      <div class="card-grid">
+        <div class="card-box">
+          <div class="card-box-head mud">
+            <h3 class="cb-title">💩 진흙 카드</h3>
+            <span class="cb-count">21장 · 내 돼지</span>
+          </div>
+          <div class="card-box-body">
+            <ul>
+              <li>사용 시 큰 소리로 <strong>“드렉사우!”</strong>라고 외치고, 자신의 깨끗한 돼지 1마리를 <strong>더러운 면</strong>이 보이게 뒤집습니다.</li>
+              <li>이미 더러운 돼지나 아름다운 돼지 카드가 덮인 돼지에는 사용할 수 없습니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <div class="card-box-head rain">
+            <h3 class="cb-title">🌧️ 비 카드</h3>
+            <span class="cb-count">4장 · 전원 광역</span>
+          </div>
+          <div class="card-box-body">
+            <ul>
+              <li><strong>자신을 포함한 모든 플레이어</strong>의 더러운 돼지가 모두 깨끗해집니다(깨끗한 면으로 뒤집기).</li>
+              <li><strong>면역:</strong> <strong>헛간</strong> 안에 있는 더러운 돼지 및 확장의 <strong>아름다운 돼지</strong>(우산 보유)는 영향을 받지 않습니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <div class="card-box-head barn">
+            <h3 class="cb-title">🏚️ 헛간 카드</h3>
+            <span class="cb-count">9장 · 내 돼지 위 배치</span>
+          </div>
+          <div class="card-box-body">
+            <ul>
+              <li>자신의 돼지 카드(깨끗한 돼지·더러운 돼지 무관) 위에 놓습니다.</li>
+              <li><strong>비 카드</strong>로 진흙이 씻겨 내려가는 것을 막아줍니다.</li>
+              <li><strong>주의:</strong> 문이 열려 있으므로 농부의 <strong>목욕 카드</strong>는 막지 못합니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <div class="card-box-head bolt">
+            <h3 class="cb-title">⚡ 벼락 카드</h3>
+            <span class="cb-count">4장 · 상대 헛간 공격</span>
+          </div>
+          <div class="card-box-body">
+            <ul>
+              <li><strong>다른 플레이어</strong>의 헛간 하나를 선택해 태워버립니다.</li>
+              <li>불에 탄 헛간은 벼락 카드와 함께 버려집니다.</li>
+              <li><strong>연쇄 파괴:</strong> 선택한 헛간에 <strong>헛간 잠금 카드</strong>가 함께 있다면 <strong>헛간 + 잠금 카드 모두</strong> 함께 버려집니다. (피뢰침이 달린 헛간에는 사용 불가)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <div class="card-box-head rod">
+            <h3 class="cb-title">⚡🛡️ 피뢰침 카드</h3>
+            <span class="cb-count">4장 · 내 헛간 위 배치</span>
+          </div>
+          <div class="card-box-body">
+            <ul>
+              <li>자신의 <strong>헛간 카드 위</strong>에 놓습니다. (헛간이 없으면 사용 불가)</li>
+              <li>피뢰침이 달린 헛간은 상대가 <strong>벼락 카드</strong>로 태워버릴 수 없습니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <div class="card-box-head bath">
+            <h3 class="cb-title">🛁 목욕 카드</h3>
+            <span class="cb-count">8장 · 상대 돼지 공격</span>
+          </div>
+          <div class="card-box-body">
+            <ul>
+              <li><strong>다른 플레이어</strong> 앞에 놓인 더러운 돼지 1마리를 깨끗한 면이 보이도록 뒤집습니다.</li>
+              <li>일반(열린) 헛간 안에 있는 돼지에게도 사용할 수 있습니다.</li>
+              <li><strong>불가:</strong> <strong>잠긴 헛간</strong> 안에 있는 돼지에게는 사용할 수 없습니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-box" style="grid-column: 1 / -1;">
+          <div class="card-box-head lock">
+            <h3 class="cb-title">🔒 헛간 잠금 카드</h3>
+            <span class="cb-count">4장 · 내 헛간 안 '더러운 돼지' 전용</span>
+          </div>
+          <div class="card-box-body">
+            <ul>
+              <li><strong>배치 조건:</strong> 반드시 <strong>이미 헛간 안에 있는 자신의 ‘더러운 돼지’</strong>를 대상으로만 헛간 카드 위에 놓을 수 있습니다. (깨끗한 돼지·아름다운 돼지 불가)</li>
+              <li><strong>방어 효과:</strong> 상대의 <strong>목욕 카드</strong>와 확장의 <strong>아름다운 돼지 카드</strong> 배치를 모두 차단합니다.</li>
+              <li><strong>절대 방어 완성:</strong> <code>더러운 돼지 + 헛간 + 헛간 잠금 + 피뢰침</code>이 모두 갖춰지면, 그 돼지는 게임이 끝날 때까지 더러운 상태로 고정되어 <strong>깨끗하게 하거나 아름답게 만들 방법이 전혀 없습니다.</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 섹션 5: 방어 4단계 & 상성 매트릭스 -->
+      <h2 id="sec-defense-matrix" class="section-header">5. 완벽한 진흙 보금자리 4단계 &amp; 카드 상성표</h2>
+      <div class="fortress-bar">
+        <div class="fortress-step s1">
+          <span class="step-num">STEP 1</span>
+          <h4 class="step-title">💩 더러운 돼지</h4>
+          <span class="step-desc">진흙 카드로 뒤집기<br>(취약: 비, 목욕, 아름다운 돼지)</span>
+        </div>
+        <div class="fortress-step s2">
+          <span class="step-num">STEP 2</span>
+          <h4 class="step-title">🏚️ + 헛간</h4>
+          <span class="step-desc"><strong>비</strong> 완전 방어!<br>(취약: 목욕, 벼락, 아름다운 돼지)</span>
+        </div>
+        <div class="fortress-step s3">
+          <span class="step-num">STEP 3</span>
+          <h4 class="step-title">🔒 + 헛간 잠금</h4>
+          <span class="step-desc"><strong>목욕·아름다운 돼지</strong> 방어!<br>(취약: 벼락 → 헛간+잠금 동시 파괴)</span>
+        </div>
+        <div class="fortress-step s4">
+          <span class="step-num">STEP 4</span>
+          <h4 class="step-title">🛡️ + 피뢰침</h4>
+          <span class="step-desc"><strong>벼락</strong>까지 완전 차단!<br>게임 종료까지 <strong>무적 확정!</strong></span>
+        </div>
+      </div>
+
+      <table class="rule-table dark-head">
+        <thead>
+          <tr>
+            <th>대상 돼지 상태</th>
+            <th>🌧️ 비</th>
+            <th>🛁 목욕</th>
+            <th>⚡ 벼락</th>
+            <th>🎀 아름다운 돼지 (확장)</th>
+            <th>💨 도망 (확장)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>깨끗한 돼지 (노천)</strong></td>
+            <td>효과 없음</td>
+            <td>사용 불가</td>
+            <td>사용 불가</td>
+            <td><strong>배치 가능</strong></td>
+            <td>사용 불가</td>
+          </tr>
+          <tr class="row-mud">
+            <td><strong>더러운 돼지 (노천)</strong></td>
+            <td><strong>깨끗해짐</strong></td>
+            <td><strong>깨끗해짐</strong></td>
+            <td>사용 불가</td>
+            <td><strong>배치 가능</strong></td>
+            <td>사용 불가</td>
+          </tr>
+          <tr class="row-barn">
+            <td><strong>더러운 돼지 + 헛간</strong></td>
+            <td>🛡️ <strong>방어됨</strong></td>
+            <td><strong>깨끗해짐</strong></td>
+            <td><strong>헛간 파괴</strong></td>
+            <td><strong>배치 가능</strong></td>
+            <td>사용 불가</td>
+          </tr>
+          <tr class="row-barn">
+            <td><strong>더러운 돼지 + 헛간 + 잠금</strong></td>
+            <td>🛡️ <strong>방어됨</strong></td>
+            <td>🛡️ <strong>방어됨</strong></td>
+            <td><strong>헛간+잠금 동시 파괴</strong></td>
+            <td>🛡️ <strong>방어됨 (배치 불가)</strong></td>
+            <td>사용 불가</td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>더러운 + 헛간 + 잠금 + 피뢰침</strong></td>
+            <td>🛡️ <strong>무적</strong></td>
+            <td>🛡️ <strong>무적</strong></td>
+            <td>🛡️ <strong>무적</strong></td>
+            <td>🛡️ <strong>무적 (배치 불가)</strong></td>
+            <td>사용 불가</td>
+          </tr>
+          <tr class="row-rose">
+            <td><strong>아름다운 돼지 (확장)</strong></td>
+            <td>☂️ <strong>면역 (우산)</strong></td>
+            <td>❌ <strong>제거 불가</strong></td>
+            <td>헛간만 파괴 가능*</td>
+            <td>이미 아름다운 돼지</td>
+            <td><strong>유일한 제거 수단!</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:12px; color:#57534e; margin-top:-8px;">
+        * 아름다운 돼지가 일반(열린) 헛간 안에 있다면 피뢰침이 없는 헛간 자체는 벼락으로 태울 수 있으나, 아름다운 돼지 카드는 오직 <strong>도망 카드</strong>로만 제거할 수 있습니다. (아름다운 돼지에는 진흙·비·목욕·헛간 잠금 사용 불가)
+      </p>
+
+      <!-- 섹션 6: 게임 종료 & 변형 규칙 -->
+      <h2 id="sec-end-variant" class="section-header">6. 게임 종료 및 변형 규칙</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🏆 기본 게임 종료 및 승리</h4>
+          <p>누군가 자기 앞에 놓인 돼지를 <strong>모두 더러운 돼지</strong>로 만들면 게임이 <strong>즉시 종료</strong>되며, 그 플레이어가 승리합니다.</p>
+          <p style="font-size:12px; color:#57534e; margin-bottom:0;">(턴 끝이나 라운드 종료를 기다리지 않고 조건 달성 즉시 승리)</p>
+        </div>
+        <div class="mini-card">
+          <h4>⚡ 숙련자용 변형 규칙 (손패 4장)</h4>
+          <p>게임 경험이 쌓인 후 좀 더 빠르고 박진감 있는 게임을 즐기고 싶다면, 각자 손패를 3장이 아니라 <strong>4장씩</strong> 들고 게임을 진행합니다.</p>
+          <p style="font-size:12px; color:#57534e; margin-bottom:0;">(카드 사용/버리기 후 항상 4장을 유지하도록 보충)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: 아름다운 돼지 확장 & 토너먼트       -->
+    <!-- ========================================== -->
+    <div id="tab-expansion" class="tab-content" style="display: none;">
+      <div class="exp-banner">
+        <h2 class="exp-title">🎀 아름다운 돼지 확장 (Sauschön) &amp; 토너먼트 규칙</h2>
+        <p class="exp-sub">
+          시장에서 열리는 “가장 아름다운 돼지” 경연대회! 더러운 돼지로 맛있는 먹이 양동이를 노릴 것인가, 아름다운 돼지로 빛나는 트로피를 거머쥘 것인가? 두 가지 승리 루트가 충돌하는 심리전 확장입니다.
+        </p>
+      </div>
+
+      <!-- 섹션 7: 확장 세팅 변경점 -->
+      <h2 id="sec-exp-setup" class="section-header rose">7. 확장 게임 목표 및 준비 변경점</h2>
+      <div class="rose-box">
+        <strong>🎯 확장 승리 목표 (2가지 중 택1 달성 즉시 승리):</strong><br>
+        • 자기 앞에 놓인 돼지가 <strong>모두 더러운 돼지</strong>인 경우, <strong>또는</strong><br>
+        • 자기 앞에 놓인 돼지가 <strong>모두 아름다운 돼지</strong>인 경우 즉시 승리합니다!
+      </div>
+
+      <div class="warn-box">
+        <strong>🚨 중요 세팅 변경점 — 인원 무관 돼지 3장 고정!</strong><br>
+        드렉사우 기본 게임(2인 5장 / 3인 4장 / 4인 3장)과 달리, <strong>아름다운 돼지 확장을 적용할 때는 플레이 인원(2~4명)과 관계없이 항상 1인당 돼지 카드 3장</strong>을 깨끗한 면으로 놓고 시작합니다.
+      </div>
+
+      <ul>
+        <li><strong>덱 섞기:</strong> 기본 게임의 액션/방어 카드 <strong>54장</strong> + 확장 카드 <strong>32장</strong> = 총 <strong>86장</strong>을 모두 합쳐 잘 섞은 뒤 각자 3장씩 나누어 가집니다.</li>
+        <li><strong>기본 카드 규칙 유지:</strong> 기본 게임에 들어 있는 모든 카드는 기본 게임의 규칙을 그대로 따릅니다.</li>
+      </ul>
+
+      <!-- 섹션 8: 확장 카드 3종 상세 -->
+      <h2 id="sec-exp-cards" class="section-header rose">8. 확장 신규 카드 3종 상세 규칙</h2>
+      <div class="card-grid">
+        <div class="card-box" style="grid-column: 1 / -1;">
+          <div class="card-box-head rose">
+            <h3 class="cb-title">🎀 아름다운 돼지 카드</h3>
+            <span class="cb-count">16장 · 누구의 돼지든 배치</span>
+          </div>
+          <div class="card-box-body">
+            <p>농부가 돼지를 깨끗하게 씻기고 리본과 우산으로 단장했습니다. <strong>더러운 돼지든 깨끗한 돼지든, 누구의 돼지든 상관없이</strong> 아무 돼지 카드 위에 올려놓을 수 있습니다.</p>
+            <ul>
+              <li><strong>우산 면역:</strong> 아름다운 돼지는 우산이 있어 <strong>비 카드</strong>가 내려도 깨끗해지지(제거되지) 않습니다.</li>
+              <li><strong>잠금 불가:</strong> 아름다운 돼지가 있는 헛간에는 <strong>헛간 잠금 카드</strong>를 놓을 수 없습니다.</li>
+              <li><strong>잠긴 헛간 침투 불가:</strong> 이미 <strong>헛간 잠금 카드</strong>가 놓인 헛간의 더러운 돼지 위에는 아름다운 돼지 카드를 놓을 수 없습니다. (즉, 피뢰침이 달린 잠긴 헛간의 더러운 돼지는 끝까지 더러운 돼지로 남으며 아름다워질 방법이 없습니다.)</li>
+              <li><strong>양면 전략 활용:</strong> 내 돼지를 모두 아름답게 만들어 우승할 수도 있고, 더러운 돼지로 승리하려는 상대의 돼지 위에 일부러 아름다운 돼지를 올려 <strong>진흙 승리를 방해</strong>할 수도 있습니다!</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <div class="card-box-head barn">
+            <h3 class="cb-title">💨 도망 카드</h3>
+            <span class="cb-count">12장 · 아름다운 돼지 제거</span>
+          </div>
+          <div class="card-box-body">
+            <ul>
+              <li><strong>누구의 돼지이든 상관없이</strong> 돼지 카드 위에 놓인 <strong>아름다운 돼지 카드 1장</strong>을 제거하여 버립니다.</li>
+              <li>제거되면 아래에 깔려 있던 원래 돼지 카드(깨끗한 면 또는 더러운 면)가 다시 드러납니다.</li>
+              <li><strong>주의:</strong> <strong>오직 도망 카드로만</strong> 아름다운 돼지 카드를 제거할 수 있습니다. 진흙·비·목욕 카드로는 절대 제거할 수 없습니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <div class="card-box-head rod">
+            <h3 class="cb-title">🐦🍀 행운의 새 카드</h3>
+            <span class="cb-count">4장 · 연쇄 행동 &amp; 3장 리필</span>
+          </div>
+          <div class="card-box-body">
+            <ul>
+              <li>이 카드를 사용하면 <strong>손에 든 다른 카드를 모두 즉시 사용</strong>합니다. (손패 3장 기준 나머지 2장 연속 사용)</li>
+              <li>그 후 카드 더미에서 <strong>새로운 카드 3장</strong>을 뽑아 손에 듭니다.</li>
+              <li><strong>중복 주의:</strong> 손에 행운의 새 카드를 여러 장 들고 있을 때 행운의 새 카드를 사용하면, <strong>다른 행운의 새 카드의 능력은 발동하지 않고 그대로 버려집니다.</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 섹션 9: 토너먼트 규칙 -->
+      <h2 id="sec-tournament" class="section-header">9. 토너먼트 규칙 (다라운드 점수전)</h2>
+      <p>아름다운 돼지 확장을 여러 라운드로 이어서 즐길 때 적용하는 공식 다라운드 규칙입니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:22%;">토큰 종류</th>
+            <th style="width:24%;">획득 조건</th>
+            <th style="width:24%;">점수 구성 (적층 순서)</th>
+            <th>비고</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-mud">
+            <td><strong>🪣 먹이 양동이 타일</strong></td>
+            <td><strong>더러운 돼지</strong>로 라운드 승리</td>
+            <td>당근 <code>1점</code> → <code>2점</code> → <code>3점</code> (3개)</td>
+            <td>1점이 맨 위로 오게 쌓음</td>
+          </tr>
+          <tr class="row-rose">
+            <td><strong>🏆 트로피 타일</strong></td>
+            <td><strong>아름다운 돼지</strong>로 라운드 승리</td>
+            <td>별 <code>1점</code> → <code>2점</code> → <code>3점</code> (3개)</td>
+            <td>1점이 맨 위로 오게 쌓음</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ol>
+        <li><strong>토큰 적층 세팅:</strong> 양동이 타일(당근 1~3개)과 트로피 타일(별 1~3개)을 각각 <strong>1점짜리가 맨 위에 보이도록 1-2-3 순서</strong>로 두 더미 쌓아둡니다.</li>
+        <li><strong>라운드 승리 보상:</strong> 각 라운드 승자는 자신이 달성한 승리 방식에 맞는 더미의 <strong>맨 위 토큰 1개</strong>를 가져갑니다. (더러운 돼지 승리 → 양동이 / 아름다운 돼지 승리 → 트로피)</li>
+        <li><strong>다음 라운드:</strong> 모든 카드를 회수해 새로 세팅하고 다음 라운드를 시작합니다.</li>
+        <li><strong>토너먼트 종료 시점:</strong> 두 종류의 토큰 더미 중 <strong>어느 한 종류라도 모두 바닥날 때까지</strong> 진행합니다. (최소 3라운드 ~ 최대 5라운드)</li>
+        <li><strong>최종 우승 및 동점 처리:</strong> 모은 토큰의 총점(당근 + 별 합산)이 가장 높은 플레이어가 최종 우승합니다. <strong>2명 이상이 동점인 경우, 동점자들끼리 최종 결승 라운드</strong>를 진행해 승자를 가립니다.</li>
+      </ol>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: 공식 FAQ & 주의사항                 -->
+    <!-- ========================================== -->
+    <div id="tab-faq" class="tab-content" style="display: none;">
+      <div class="exp-banner faq">
+        <h2 class="exp-title">⚠️ 공식 규칙 FAQ &amp; 테이블 핵심 주의사항</h2>
+        <p class="exp-sub">
+          KOSMOS 공식 한국어 규칙서의 모든 ‘주의 사항’과 BoardGameGeek(BGG) 공식 규칙 Q&amp;A를 정리했습니다. 플레이 중 헷갈리기 쉬운 카드 상성과 예외 규칙을 즉시 확인하세요.
+        </p>
+      </div>
+
+      <h2 id="sec-faq" class="section-header rain">공식 FAQ &amp; 규칙 명확화 (8선)</h2>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-mud">Q1 · 손패 관리</span>
+          <span>손에 든 카드 3장 중 쓰고 싶은 카드가 없을 때도 3장을 전부 바꿀 수 있나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>아니요.</strong> 3장을 전부 공개하고 버린 뒤 새로 3장을 뽑는 규칙은 <strong>손에 든 3장 중 단 1장도 합법적으로 사용할 수 없는 경우</strong>(예: 내 앞에 헛간이 없는데 손에 피뢰침 카드만 있는 경우)에만 허용됩니다. 사용할 수 있는 카드가 1장이라도 있는데 쓰기 싫다면, 기본 행동인 <strong>‘카드 1장 버리기’</strong>를 선택해 1장만 버리고 1장을 뽑아야 합니다. <span style="color:#57534e; font-size:12px;">(출처: 공식 규칙서 p.2 &amp; BGG FAQ)</span>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-barn">Q2 · 헛간 vs 잠금</span>
+          <span>헛간만 지어두면 상대의 ‘목욕 카드’도 막아주나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>아니요! 가장 흔한 오해입니다.</strong> 일반 <strong>헛간 카드</strong>는 <strong>비 카드</strong>만 막아주며, 문이 열려 있기 때문에 농부가 들어와 씻기는 <strong>목욕 카드</strong>는 막지 못합니다. 목욕 카드를 막으려면 반드시 <strong>헛간 잠금 카드</strong>를 추가로 놓아야 합니다. <span style="color:#57534e; font-size:12px;">(출처: 공식 규칙서 p.2~3)</span>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-barn">Q3 · 헛간 잠금 조건</span>
+          <span>깨끗한 돼지나 아름다운 돼지가 들어 있는 헛간에도 ‘헛간 잠금 카드’를 놓을 수 있나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>아니요.</strong> 헛간 잠금 카드는 오직 <strong>이미 헛간 안에 있는 자신의 ‘더러운 돼지’</strong>에게만 사용할 수 있습니다. 깨끗한 돼지가 있는 헛간이나 아름다운 돼지가 있는 헛간에는 놓을 수 없습니다. (단, 일반 <strong>헛간 카드</strong> 자체는 깨끗한 돼지 위에도 미리 지어둘 수 있습니다.) <span style="color:#57534e; font-size:12px;">(출처: 공식 규칙서 p.3, p.5 &amp; BGG FAQ)</span>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-red">Q4 · 벼락 연쇄 파괴</span>
+          <span>헛간 잠금 카드가 놓인 헛간에 벼락을 맞으면 잠금 카드만 파괴되나요, 헛간도 같이 타나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>두 카드 모두 함께 버려집니다!</strong> 피뢰침이 없는 헛간에 벼락이 치면 <strong>헛간 카드와 헛간 잠금 카드가 모두 벼락 카드와 함께 버려집니다.</strong> 단, 그 아래에 있던 돼지 카드 자체는 더러운 면/깨끗한 면 상태가 그대로 유지된 채 노천에 드러납니다. <span style="color:#57534e; font-size:12px;">(출처: 공식 규칙서 p.3 &amp; BGG FAQ)</span>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-green">Q5 · 무적 돼지</span>
+          <span>‘더러운 돼지 + 헛간 + 헛간 잠금 + 피뢰침’을 모두 갖춘 돼지를 되돌릴 방법이 있나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>없습니다.</strong> 기본 게임과 아름다운 돼지 확장 전체를 통틀어, <strong>피뢰침이 달린 잠긴 헛간 속의 더러운 돼지</strong>는 비·목욕·벼락·아름다운 돼지 카드 중 어느 것으로도 건드릴 수 없으며, 게임이 끝날 때까지 영구히 더러운 돼지로 남습니다. <span style="color:#57534e; font-size:12px;">(출처: 공식 규칙서 p.3, p.5)</span>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-rose">Q6 · 아름다운 돼지 제거</span>
+          <span>아름다운 돼지 위에 진흙을 뿌리거나 비/목욕 카드를 써서 없앨 수 있나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>아니요.</strong> 아름다운 돼지는 우산을 쓰고 있어 비에 영향을 받지 않으며, 진흙·비·목욕 카드 모두 효과가 없습니다. <strong>오직 ‘도망 카드’로만</strong> 아름다운 돼지 카드를 제거할 수 있습니다. 제거하면 아래에 깔려 있던 원래 돼지 카드 상태(깨끗함 또는 더러움)가 다시 나타납니다. <span style="color:#57534e; font-size:12px;">(출처: 공식 규칙서 p.5 &amp; KOSMOS Sauschön FAQ)</span>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-green">Q7 · 행운의 새 중복</span>
+          <span>손에 ‘행운의 새’ 카드가 2장 이상 있을 때 행운의 새를 쓰면 연쇄 발동하나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>아니요.</strong> 행운의 새를 사용해 손에 든 나머지 카드를 즉시 내려놓을 때, 손에 있던 <strong>다른 행운의 새 카드는 능력이 발동하지 않고 그대로 버려집니다.</strong> 나머지 사용 가능한 카드를 모두 사용한 뒤, 카드 더미에서 새 카드 3장을 뽑아 손패를 보충합니다. <span style="color:#57534e; font-size:12px;">(출처: 공식 규칙서 p.5 &amp; KOSMOS Sauschön FAQ)</span>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-rose">Q8 · 확장 인원별 세팅</span>
+          <span>2인/3인 게임에서 아름다운 돼지 확장을 섞을 때도 돼지를 5장/4장 쓰나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>아니요! 항상 3장입니다.</strong> 기본 게임만 할 때는 2인 5장 / 3인 4장 / 4인 3장이지만, 아름다운 돼지 확장을 포함할 때는 <strong>플레이 인원과 관계없이 항상 각자 돼지 카드 3장</strong>만 사용합니다. <span style="color:#57534e; font-size:12px;">(출처: 공식 규칙서 p.4)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: 하우스 룰 & 메모 (필수 탑재)        -->
+    <!-- ========================================== -->
+    <div id="tab-notes" class="tab-content" style="display: none;">
+      <h2 class="section-header">📝 나만의 하우스 룰 &amp; 플레이 메모</h2>
+      <p>우리 모임만의 하우스 룰, 토너먼트 기록, 자주 헷갈리는 규칙 메모를 브라우저에 영구 저장(LocalStorage)하고 JSON으로 백업·복원할 수 있습니다.</p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 4인전 손패 4장 룰 적용 후기)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">📤 JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">📥 JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+  </main>
+
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'drecksau_deluxe_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#faf7f2; border:1px dashed #d6d3d1; border-radius:8px; color:#57534e;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `drecksau_deluxe_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

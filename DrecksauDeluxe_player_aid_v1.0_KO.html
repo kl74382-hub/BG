@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>드렉사우 딜럭스 (Drecksau Deluxe) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.2px;
+    line-height: 1.42;
+    color: #1e293b;
+    background-color: #faf7f2;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #d6ccc2;
+    box-shadow: 0 4px 14px rgba(69, 26, 3, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #1c1917;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #44403c;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #292524;
+    color: #fef08a;
+    border-color: #b45309;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #451a03;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #2e1102;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #78350f;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #292524;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #d6d3d1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #fef3c7;
+    border-color: #b45309;
+    color: #451a03;
+  }
+  .badge-game {
+    background: #fef3c7;
+    color: #451a03;
+    border: 1px solid #d97706;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 340px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #9a3412;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(154, 52, 18, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #64748b; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #7c2d12; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #fef3c7; border-color: #b45309; color: #451a03; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #dc2626; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #451a03;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #451a03;
+    color: #ffffff;
+    outline: 2px solid #d97706;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 14px 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(69, 26, 3, 0.06);
+    border: 1px solid #e7e5e4;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #451a03;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 17.5px;
+    font-weight: 900;
+    color: #451a03;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.5px; color: #57534e; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.7px;
+    color: #451a03;
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시적 색상) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #451a03 0%, #7c2d12 58%, #9a3412 100%);
+    color: #ffffff;
+    padding: 7px 11px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 6px; font-size: 10.6px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #451a03;
+    font-size: 10.2px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.4px; font-weight: 500; color: #f8fafc; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 12px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 8px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #d6d3d1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #fef3c7;
+    border-bottom: 1.5px solid #f59e0b;
+    padding: 4.5px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.dark {
+    background: linear-gradient(135deg, #451a03 0%, #78350f 100%);
+    border-bottom-color: #2e1102;
+    color: #ffffff;
+  }
+  .sec-head.rose {
+    background: linear-gradient(135deg, #831843 0%, #be185d 100%);
+    border-bottom-color: #500724;
+    color: #ffffff;
+  }
+  .sec-head.rain {
+    background: linear-gradient(135deg, #1e3a5f 0%, #1d4ed8 100%);
+    border-bottom-color: #0f2942;
+    color: #ffffff;
+  }
+  .sec-head.green {
+    background: #f0fdf4;
+    border-bottom-color: #86efac;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.6px;
+    font-weight: 800;
+    color: #451a03;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-head.green h2 { color: #14532d; }
+  .sec-head.dark h2,
+  .sec-head.rose h2,
+  .sec-head.rain h2 { color: #ffffff; }
+  .sec-tag {
+    font-size: 9.2px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #292524;
+    border: 1px solid #d6d3d1;
+    white-space: nowrap;
+  }
+  .sec-head.dark .sec-tag,
+  .sec-head.rose .sec-tag,
+  .sec-head.rain .sec-tag {
+    background: rgba(0, 0, 0, 0.28);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .sec-body { padding: 6px 8.5px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 15px; }
+  .sec-body li { margin-bottom: 2.4px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 4px 0; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.1px;
+    margin-top: 3px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #d6d3d1;
+    padding: 2.8px 5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table th {
+    background: #fef3c7;
+    color: #451a03;
+    font-weight: 800;
+  }
+  table.mini-table.dark-th th {
+    background: #451a03;
+    color: #ffffff;
+  }
+  table.mini-table.rose-th th {
+    background: #fce7f3;
+    color: #831843;
+  }
+  table.mini-table tr:nth-child(even) td { background: #fafaf9; }
+  table.mini-table tr.r-mud td   { background: #fffbeb; }
+  table.mini-table tr.r-rain td  { background: #eff6ff; }
+  table.mini-table tr.r-barn td  { background: #fff7ed; }
+  table.mini-table tr.r-red td   { background: #fef2f2; }
+  table.mini-table tr.r-green td { background: #f0fdf4; }
+  table.mini-table tr.r-rose td  { background: #fdf2f8; }
+
+  code {
+    background: #f5f5f4;
+    border: 1px solid #d6d3d1;
+    border-radius: 3px;
+    padding: 0 3.5px;
+    font-family: inherit;
+    font-size: 9.7px;
+    font-weight: 700;
+    color: #1c1917;
+  }
+
+  .highlight-strip {
+    background: #fffbeb;
+    border: 1px solid #f59e0b;
+    border-left: 3.5px solid #b45309;
+    border-radius: 5px;
+    padding: 4.5px 7px;
+    margin-top: 5px;
+    font-size: 10.1px;
+    color: #451a03;
+  }
+  .rose-strip {
+    background: #fdf2f8;
+    border: 1px solid #f472b6;
+    border-left: 3.5px solid #be185d;
+    border-radius: 5px;
+    padding: 4.5px 7px;
+    margin-top: 5px;
+    font-size: 10.1px;
+    color: #831843;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    body {
+      background: #ffffff;
+      padding: 0;
+      font-size: 9.9px;
+      line-height: 1.35;
+    }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      box-shadow: none;
+      border: none;
+      max-width: 100%;
+      padding: 0;
+      margin: 0;
+    }
+    table.mini-table { font-size: 9.2px; }
+    .sec-box { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+  <!-- 상단 고정 내비게이션 -->
+  <nav class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="DrecksauDeluxe.html" class="btn-web">📖 통합 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄하기</button>
+        <span class="badge-game">🐷 Drecksau Deluxe v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색..." autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- A4 1페이지 요약 카드 -->
+  <main class="page-card">
+    <header class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🐷 드렉사우 딜럭스 (Drecksau Deluxe) — A4 플레이어 에이드</h1>
+        <span class="aid-subtitle">기본 게임(66장) + 아름다운 돼지 확장(32장) + 토너먼트 규칙 + 핵심 FAQ 한 장 요약</span>
+      </div>
+      <div class="credits-tag">
+        <strong>2~4명 · 10~15분 · 8세+</strong><br>
+        Frank Bebenroth · KOSMOS / 만두게임즈
+      </div>
+    </header>
+
+    <!-- 차례 흐름 배너 -->
+    <div class="flow-banner">
+      <div class="flow-step"><span class="flow-num">1</span> <div><strong>행동 선택</strong> <span class="flow-sub">손패 1장 사용 OR 1장 버리기</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">2</span> <div><strong>즉시 해결</strong> <span class="flow-sub">진흙·방어 / 견제 처리</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">3</span> <div><strong>승리 확인</strong> <span class="flow-sub">전부 더러움(확장: 전부 아름다움) 즉시 승!</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">4</span> <div><strong>손패 보충</strong> <span class="flow-sub">더미에서 1장 뽑아 항상 3장</span></div></div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열: 세팅 + 기본 카드 7종 + 차례 예외 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>⚙️ 게임 준비 &amp; 손패·종료 규칙</h2>
+            <span class="sec-tag">선: 가장 어린 사람</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>인원</th>
+                  <th>기본 돼지 수</th>
+                  <th>확장 돼지 수</th>
+                  <th>기본 손패 (변형)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>2인</strong></td><td><strong>5장</strong> (깨끗한 면)</td><td><strong>3장 고정</strong></td><td>3장 (숙련 4장)</td></tr>
+                <tr><td><strong>3인</strong></td><td><strong>4장</strong> (깨끗한 면)</td><td><strong>3장 고정</strong></td><td>3장 (숙련 4장)</td></tr>
+                <tr><td><strong>4인</strong></td><td><strong>3장</strong> (깨끗한 면)</td><td><strong>3장 고정</strong></td><td>3장 (숙련 4장)</td></tr>
+              </tbody>
+            </table>
+            <ul style="margin-top:5px;">
+              <li><strong>덱 구성:</strong> 남은 돼지 제외, 나머지 카드(기본 54장 / 확장 합산 86장) 셔플 후 각자 <code>3장</code> 배분.</li>
+              <li><strong>막힌 손패 교체:</strong> 손의 <code>3장</code> 중 <strong>단 1장도 사용 불가</strong>할 때만 전원에게 공개 후 전부 버리고 새 <code>3장</code> 뽑기(차례 종료).</li>
+              <li><strong>더미 소진:</strong> 버린 카드 더미를 섞어 새 뽑기 더미 구성.</li>
+              <li><strong>승리 조건:</strong> 기본=내 돼지 <strong>모두 더러움</strong> 즉시 승 / 확장=<strong>모두 더러움</strong> OR <strong>모두 아름다움</strong> 즉시 승.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>🃏 기본 게임 카드 7종 (66장 중 액션 54장)</h2>
+            <span class="sec-tag">돼지 카드 12장 별도</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:74px;">카드 (매수)</th><th style="width:52px;">대상</th><th>효과 및 핵심 제한</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-mud"><td><strong>💩 진흙</strong> (21)</td><td>내 돼지</td><td><strong>“드렉사우!”</strong> 외치며 내 깨끗한 돼지 1마리를 더러운 면으로 뒤집기.</td></tr>
+                <tr class="r-rain"><td><strong>🌧️ 비</strong> (4)</td><td>전원 광역</td><td><strong>자신 포함</strong> 모든 플레이어의 노천 더러운 돼지 → 깨끗하게. (헛간·아름다운 돼지 면역)</td></tr>
+                <tr class="r-barn"><td><strong>🏚️ 헛간</strong> (9)</td><td>내 돼지</td><td>내 돼지 위에 배치. <strong>비 방어</strong> (⚠ 목욕은 못 막음!). 깨끗한 돼지 위도 가능.</td></tr>
+                <tr class="r-red"><td><strong>⚡ 벼락</strong> (4)</td><td>상대 헛간</td><td>피뢰침 없는 상대 헛간 파괴. <strong>잠금 카드가 있으면 헛간+잠금 동시 파괴!</strong></td></tr>
+                <tr class="r-green"><td><strong>🛡️ 피뢰침</strong> (4)</td><td>내 헛간</td><td>내 헛간 위에 배치 → <strong>벼락 영구 차단</strong>.</td></tr>
+                <tr class="r-rain"><td><strong>🛁 목욕</strong> (8)</td><td>상대 돼지</td><td>상대 더러운 돼지 1마리 → 깨끗하게. (열린 헛간 가능 / <strong>잠긴 헛간 불가</strong>)</td></tr>
+                <tr class="r-barn"><td><strong>🔒 잠금</strong> (4)</td><td>내 헛간</td><td>이미 헛간 안의 내 <strong>더러운 돼지</strong> 전용! <strong>목욕·아름다운 돼지 차단</strong>.</td></tr>
+              </tbody>
+            </table>
+            <div class="highlight-strip">
+              <strong>🏰 무적 4단계:</strong> <code>더러운 돼지</code> → <code>+헛간(비 방어)</code> → <code>+잠금(목욕·아름다운 돼지 방어)</code> → <code>+피뢰침(벼락 방어)</code> = <strong>게임 끝까지 절대 불변!</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열: 확장 카드 3종 + 상성 매트릭스 + 토너먼트 + 핵심 FAQ -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head rose">
+            <h2>🎀 아름다운 돼지 확장 (신규 32장 + 타일 6개)</h2>
+            <span class="sec-tag">항상 돼지 3장</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table rose-th">
+              <thead>
+                <tr><th style="width:78px;">카드 (매수)</th><th style="width:52px;">대상</th><th>효과 및 주의사항</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-rose"><td><strong>🎀 아름다운 돼지</strong> (16)</td><td>아무 돼지</td><td>깨끗/더러움·소유자 무관 덮어씌움. <strong>우산=비 면역</strong>. <strong>잠긴 헛간 배치 불가</strong> / 아름다운 돼지 헛간에 잠금 불가.</td></tr>
+                <tr class="r-barn"><td><strong>💨 도망</strong> (12)</td><td>아무 돼지</td><td>돼지 위의 아름다운 돼지 카드 1장 제거(원래 돼지 복귀). <strong>유일한 제거 수단!</strong> (진흙·비·목욕 제거 불가)</td></tr>
+                <tr class="r-green"><td><strong>🐦 행운의 새</strong> (4)</td><td>내 손패</td><td>손의 <strong>나머지 카드 전부 즉시 사용</strong> 후 새 카드 <code>3장</code> 보충. (손에 다른 행운의 새가 있으면 <strong>능력 미발동·버림</strong>)</td></tr>
+              </tbody>
+            </table>
+            <div class="rose-strip">
+              <strong>🏆 토너먼트 규칙 (3~5라운드):</strong> 양동이(당근 1~3점, 더러운 승리) &amp; 트로피(별 1~3점, 아름다운 승리)를 <strong>1점이 맨 위(1-2-3)</strong>로 쌓아 매 라운드 승자가 해당 맨 위 획득. <strong>한 더미 소진 시 종료</strong> → 최고점 우승 (동점자는 최종 결승 라운드).
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head rain">
+            <h2>🛡️ 한눈에 보는 방어 · 공격 상성표</h2>
+            <span class="sec-tag">기본 + 확장 통합</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table dark-th">
+              <thead>
+                <tr>
+                  <th>돼지 상태</th>
+                  <th>비</th>
+                  <th>목욕</th>
+                  <th>벼락</th>
+                  <th>아름다운</th>
+                  <th>도망</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="r-mud"><td><strong>더러움 (노천)</strong></td><td>깨끗</td><td>깨끗</td><td>-</td><td>배치O</td><td>-</td></tr>
+                <tr class="r-barn"><td><strong>+ 헛간</strong></td><td>🛡️</td><td>깨끗</td><td>헛간파괴</td><td>배치O</td><td>-</td></tr>
+                <tr class="r-barn"><td><strong>+ 헛간 + 잠금</strong></td><td>🛡️</td><td>🛡️</td><td>둘다파괴</td><td>🛡️불가</td><td>-</td></tr>
+                <tr class="r-green"><td><strong>+ 헛간 + 잠금 + 피뢰침</strong></td><td>🛡️</td><td>🛡️</td><td>🛡️</td><td>🛡️불가</td><td>-</td></tr>
+                <tr class="r-rose"><td><strong>아름다운 돼지</strong></td><td>☂️면역</td><td>❌불가</td><td>헛간만*</td><td>-</td><td><strong>제거O</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head green">
+            <h2>⚠️ 테이블 단골 질문 TOP 5 (공식 FAQ)</h2>
+            <span class="sec-tag">오해 방지</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>헛간 ≠ 목욕 방어:</strong> 일반 헛간은 <code>비</code>만 막음. <code>목욕</code> 차단은 반드시 <strong>헛간 잠금</strong> 필요!</li>
+              <li><strong>잠금 제한:</strong> <code>더러운 돼지</code>가 든 내 헛간에만 가능(깨끗·아름다운 돼지 불가).</li>
+              <li><strong>벼락 연쇄:</strong> 피뢰침 없는 잠긴 헛간 피격 시 <code>헛간+잠금</code> 동시 버림(돼지 앞/뒷면 유지).</li>
+              <li><strong>전체 교체 조건:</strong> 손패 3장 중 <code>단 1장도</code> 사용 불가일 때만 전체 공개 교체(1장이라도 가능하면 1장 버리기).</li>
+              <li><strong>아름다운 돼지 제거:</strong> 진흙·비·목욕 무효! 오직 <strong>도망 카드</strong>로만 제거(아래 원래 돼지 복귀).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!matches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function jump(n) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (n + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const t = (q || '').trim();
+        if (!t) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, t)); });
+        if (matches.length) jump(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); jump(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => jump(idx - 1));
+      nextBtn.addEventListener('click', () => jump(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

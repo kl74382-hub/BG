@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>듄: 임페리움 (Dune: Imperium) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.2px;
+    line-height: 1.4;
+    color: #1c1917;
+    background-color: #f5f2eb;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 253, 248, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #d6cbb8;
+    box-shadow: 0 4px 14px rgba(28, 25, 23, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #1c1917;
+    color: #fafaf9;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #44403c;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #292524;
+    color: #fde047;
+    border-color: #b45309;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #7c2d12;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #431407;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #9a3412;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #44403c;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #d6cbb8;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #fffbeb;
+    border-color: #b45309;
+    color: #7c2d12;
+  }
+  .badge-game {
+    background: #fef3c7;
+    color: #78350f;
+    border: 1px solid #f59e0b;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #faf8f5;
+    border: 1px solid #d6cbb8;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 360px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #b45309;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #78716c; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #1c1917;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #7c2d12; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #d6cbb8;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #44403c;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #fef3c7; border-color: #b45309; color: #7c2d12; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #a8a29e;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #dc2626; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #78350f;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #451a03;
+    color: #ffffff;
+    outline: 2px solid #d97706;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 15px 19px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(28, 25, 23, 0.06);
+    border: 1px solid #e7e0d3;
+  }
+  .page-divider {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #7c2d12;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 17.5px;
+    font-weight: 900;
+    color: #451a03;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.5px; color: #57534e; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.8px;
+    color: #78350f;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시적 색상) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    background: linear-gradient(135deg, #1c1917 0%, #451a03 55%, #9a3412 100%);
+    color: #ffffff;
+    padding: 7px 11px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 5px; font-size: 10.4px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #451a03;
+    font-size: 10px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.2px; font-weight: 500; color: #fef3c7; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 12px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 8px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #d6cbb8;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #fef3c7;
+    border-bottom: 1.5px solid #fcd34d;
+    padding: 4.5px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.green  { background: #f0fdf4; border-bottom-color: #bbf7d0; }
+  .sec-head.water  { background: #eff6ff; border-bottom-color: #bfdbfe; }
+  .sec-head.red    { background: #fef2f2; border-bottom-color: #fecaca; }
+  .sec-head.purple { background: #f5f3ff; border-bottom-color: #ddd6fe; }
+  .sec-head.dark {
+    background: linear-gradient(135deg, #1c1917 0%, #451a03 100%);
+    border-bottom-color: #1c1917;
+    color: #ffffff;
+  }
+  .sec-head.spice {
+    background: linear-gradient(135deg, #7c2d12 0%, #b45309 100%);
+    border-bottom-color: #431407;
+    color: #ffffff;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.6px;
+    font-weight: 800;
+    color: #451a03;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-head.green h2  { color: #166534; }
+  .sec-head.water h2  { color: #0c4a6e; }
+  .sec-head.red h2    { color: #991b1b; }
+  .sec-head.purple h2 { color: #5b21b6; }
+  .sec-head.dark h2   { color: #ffffff; }
+  .sec-head.spice h2  { color: #ffffff; }
+  .sec-tag {
+    font-size: 9.2px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #44403c;
+    border: 1px solid #d6cbb8;
+    white-space: nowrap;
+  }
+  .sec-head.dark .sec-tag,
+  .sec-head.spice .sec-tag {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .sec-body { padding: 6px 8.5px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 15px; }
+  .sec-body li { margin-bottom: 2.2px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 4px 0; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+    margin-top: 3px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #e7e0d3;
+    padding: 2.5px 4.8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table th {
+    background: #fef3c7;
+    color: #451a03;
+    font-weight: 800;
+  }
+  table.mini-table tr:nth-child(even) td { background: #fafaf9; }
+  table.mini-table tr.r-emp td   { background: #fffbeb; }
+  table.mini-table tr.r-guild td { background: #fef2f2; }
+  table.mini-table tr.r-bg td    { background: #f5f3ff; }
+  table.mini-table tr.r-fre td   { background: #eff6ff; }
+  table.mini-table tr.r-land td  { background: #f0fdf4; }
+  table.mini-table tr.r-city td  { background: #f8fafc; }
+  table.mini-table tr.r-spice td { background: #fff7ed; }
+
+  code {
+    background: #f5f5f4;
+    border: 1px solid #e7e5e4;
+    border-radius: 3px;
+    padding: 0 3.5px;
+    font-family: inherit;
+    font-size: 9.6px;
+    font-weight: 700;
+    color: #1c1917;
+  }
+  .c-spice  { color: #9a3412; font-weight: 800; }
+  .c-water  { color: #0369a1; font-weight: 800; }
+  .c-green  { color: #166534; font-weight: 800; }
+  .c-purple { color: #5b21b6; font-weight: 800; }
+  .c-red    { color: #b91c1c; font-weight: 800; }
+  .c-amber  { color: #92400e; font-weight: 800; }
+
+  .alert-strip {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3.5px solid #dc2626;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 9.8px;
+    margin-top: 4px;
+    color: #7f1d1d;
+  }
+  .tip-strip {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #d97706;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 9.8px;
+    margin-top: 4px;
+    color: #78350f;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+    .page-card { padding: 14px; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 9.6px; line-height: 1.32; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .flow-banner, .sec-head, .sec-head.green, .sec-head.water, .sec-head.red, .sec-head.purple,
+    .sec-head.dark, .sec-head.spice, table.mini-table th,
+    table.mini-table tr.r-emp td, table.mini-table tr.r-guild td, table.mini-table tr.r-bg td,
+    table.mini-table tr.r-fre td, table.mini-table tr.r-land td, table.mini-table tr.r-city td,
+    table.mini-table tr.r-spice td, .alert-strip, .tip-strip, .credits-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="DuneImperium.html" class="btn-web">📖 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">🏜️ Dune: Imperium v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 1: 초기 세팅 · 라운드 5단계 · 차례 · 팩션 · 전투 · 종료 ==================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🏜️ 듄: 임페리움 (Dune: Imperium) — 플레이어 에이드 (1/2)</h1>
+        <div class="aid-subtitle">1~4인 · 60~120분 · 덱빌딩 일꾼 놓기 · Paul Dennen / Dire Wolf Digital / 별빛바다 한국어판 v1.0</div>
+      </div>
+      <div class="credits-tag">
+        <strong>공식 한국어 규칙서 + BGG FAQ</strong><br>
+        기본 규칙 · 22개 장소 · 1인·2인 하갈 가문
+      </div>
+    </div>
+
+    <div class="flow-banner">
+      <div class="flow-step"><span class="flow-num">1</span><div>라운드 시작 <span class="flow-sub">(교전 1장 · 방어 보너스 · 5장 뽑기)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">2</span><div>플레이어 차례 <span class="flow-sub">(에이전트 차례 반복 → 공개 차례)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">3</span><div>전투 <span class="flow-sub">(전투 책략 → 보상 → 병력 공급처)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">4</span><div>메이커스 <span class="flow-sub">(빈 메이커 +1 스파이스)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">5</span><div>소환 <span class="flow-sub">(10VP/덱 소진 종료 · 회수 · 선 넘김)</span></div></div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <!-- 초기 세팅 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>⚙️ 초기 세팅 핵심 체크리스트</h2>
+            <span class="sec-tag">4인 시작 1VP!</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>교전 덱 (10장):</strong> 아래부터 <code>III 4장</code> → <code>II 무작위 5장</code> → 맨 위 <code>I 무작위 1장</code> (남은 8장 비공개 보관).</li>
+              <li><strong>임페리움 열 &amp; 예비 카드:</strong> 임페리움 덱 <strong>5장 공개</strong>(빈자리 즉시 보충). 예비 카드 3종 배치: <code>아라키스 연락책</code>(8) · <code>스파이스는 흘러야 한다</code>(10) · <code>접힘 공간</code>(6).</li>
+              <li><strong>보드 공용:</strong> 멘타트 지정 장소 배치, 4대 팩션 동맹 토큰 배치, 책략 덱 40장 배치.</li>
+              <li><strong>개인 세팅:</strong> 지도자 1명(초플 권장: 폴·라반·멤논·일반), 시작 덱 10장, <strong>물 1</strong>, 에이전트 2명(3번째 소드마스터는 보드 옆), 4팩션 큐브 0칸, <strong>주둔지 병력 3</strong>(나머지 9 공급처), 전투 마커 0칸.</li>
+              <li><strong>시작 승점:</strong> <strong class="c-red">4인 게임은 1칸</strong>, 1~3인 게임은 <strong>0칸</strong>에서 시작. 무작위 선 플레이어 결정.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 에이전트 차례 & 공개 차례 -->
+        <div class="sec-box">
+          <div class="sec-head green">
+            <h2>🃏 2단계: 에이전트 차례 vs 공개 차례</h2>
+            <span class="sec-tag">음모 책략: 내 차례 언제든</span>
+          </div>
+          <div class="sec-body">
+            <p><strong>🕵️ 에이전트 차례 (에이전트 칸만 적용):</strong></p>
+            <ul>
+              <li>에이전트 아이콘이 있는 카드 1장 플레이 → <strong>아이콘 1개</strong> 선택 → 일치하는 <strong>빈 장소</strong>에 에이전트 배치.</li>
+              <li><strong>장소 비용·조건 선지불:</strong> 카드/장소 효과 적용 전에 즉시 지불·충족 가능해야 진입 가능.</li>
+              <li><strong>효과 적용:</strong> 카드 에이전트 칸 + 장소 효과(+팩션 영향력 1)를 원하는 순서로 적용. 화살표(<code>비용 → 효과</code>)는 선택.</li>
+              <li><strong>⚔️ 전투 장소 병력 배치:</strong> 이번 차례 소집한 병력(카드+장소) 원하는 만큼 + <strong>주둔지 병력 최대 2</strong>를 교전 칸에 배치. (비전투 장소는 주둔지에만 소집)</li>
+            </ul>
+            <p style="margin-top:4px;"><strong>📣 공개 차례 (남은 에이전트 있어도 선택 가능 · 이후 차례 스킵):</strong></p>
+            <ol>
+              <li><strong>카드 공개:</strong> 남은 핸드 전부 공개(공개 칸 효과만 원하는 순서 적용).</li>
+              <li><strong>카드 획득:</strong> 총 설득(카드+원로회+강당)으로 임페리움 열/예비 카드 원하는 만큼 획득 → <strong>버림 더미</strong>(빈자리 즉시 보충, 남은 설득 소멸).</li>
+              <li><strong>전투력 세팅:</strong> <code>교전 칸 병력×2 + 공개 검×1</code>. <span class="c-red">병력 0이면 검도 무효(전투력 0)!</span> (20 초과 시 <code>+20</code>면 뒤집기)</li>
+              <li><strong>정리:</strong> 에이전트+공개 플레이 카드 전부 버림 더미로.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 예비 카드 & 핵심 용어 -->
+        <div class="sec-box">
+          <div class="sec-head purple">
+            <h2>🔖 예비 카드 3종 &amp; 자주 찾는 용어</h2>
+            <span class="sec-tag">룰북 16p</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:30%;">예비 카드</th><th style="width:18%;">획득</th><th>효과</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>아라키스 연락책</strong> (8)</td><td>설득 <code>2</code></td><td>에이전트 아이콘 없음 · 공개: 설득 <code>+2</code></td></tr>
+                <tr><td><strong>스파이스는 흘러야 한다</strong> (10)</td><td>설득 <code>9</code></td><td><strong>획득 즉시 +1VP</strong> · 공개: <code>1 스파이스</code></td></tr>
+                <tr><td><strong>접힘 공간</strong> (6)</td><td>길드 장소</td><td><strong>7아이콘 만능</strong> · 에이전트: 1장 뽑기 &amp; <strong>폐기(예비 더미 반환)</strong></td></tr>
+              </tbody>
+            </table>
+            <ul style="margin-top:4px;">
+              <li><strong>획득 효과:</strong> 카드 획득 시 1회만 발동. <strong>프레멘의 유대감:</strong> 플레이 영역에 다른 프레멘 카드 1+장(2장 동시 시 순서 무관 둘 다 발동).</li>
+              <li><strong>폐기:</strong> 핸드/버림 더미/플레이 영역에서 제거(비용·강제 외 선택, 예비 카드는 예비 더미 복귀).</li>
+              <li><strong>후퇴:</strong> 교전 칸 → <strong>주둔지</strong> / <strong>병력 잃기:</strong> → <strong>개인 공급처</strong> / <strong>소환:</strong> 보드 에이전트 → 지도자(당 라운드 재사용).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <!-- 4대 팩션 & 동맹 -->
+        <div class="sec-box">
+          <div class="sec-head spice">
+            <h2>🏛️ 4대 팩션 영향력 트랙 &amp; 동맹</h2>
+            <span class="sec-tag">2칸 +1VP · 4칸 보너스+동맹</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th>팩션</th><th>2칸 도달</th><th>4칸 보너스 (하락 미반납)</th><th>동맹 (최초 4칸)</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-emp"><td><span class="c-amber">황제</span></td><td>승점 <code>+1</code></td><td><strong>병력 2 소집</strong></td><td>승점 <code>+1</code></td></tr>
+                <tr class="r-guild"><td><span class="c-red">우주 항행 길드</span></td><td>승점 <code>+1</code></td><td><strong>3 솔라리</strong></td><td>승점 <code>+1</code></td></tr>
+                <tr class="r-bg"><td><span class="c-purple">베네 게세리트</span></td><td>승점 <code>+1</code></td><td><strong>책략 카드 1장</strong></td><td>승점 <code>+1</code></td></tr>
+                <tr class="r-fre"><td><span class="c-water">프레멘</span></td><td>승점 <code>+1</code> + 시치 해금</td><td><strong>물 1</strong></td><td>승점 <code>+1</code></td></tr>
+              </tbody>
+            </table>
+            <div class="tip-strip">
+              <strong>동맹 탈취 &amp; 하락:</strong> 2칸 미만으로 내려가면 <strong>2칸 승점 반납</strong>. 타인이 4칸 이상에서 나를 <strong>더 높은 칸으로 추월</strong>하면 동맹 토큰(+1VP)을 즉시 넘김. "영향력 2 얻기(?)"는 1개 팩션 몰아주기(분할 불가).
+            </div>
+          </div>
+        </div>
+
+        <!-- 지배권 · 메이커 · 책략 -->
+        <div class="sec-box">
+          <div class="sec-head water">
+            <h2>🚩 장소 지배권 · 🪱 메이커 · 🗡️ 책략 3종</h2>
+            <span class="sec-tag">방어 보너스 주의</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>지배 3곳:</strong> <strong>아라킨</strong>(<code>1 솔라리</code>) · <strong>카르타그</strong>(<code>1 솔라리</code>) · <strong>제국 분지</strong>(<code>1 스파이스</code>). 지배 교전 승리 시 깃발 칸에 마커 배치. 아무나(<strong>본인 포함</strong>) 방문 시 지배자가 보너스 수령!</li>
+              <li><strong>방어 보너스:</strong> 라운드 시작 시 내가 지배 중인 장소의 교전이 공개되면 개인 공급처의 <strong>병력 1을 교전 칸에 배치</strong> 가능.</li>
+              <li><strong>4단계 메이커스:</strong> <strong>대평지·하가 분지·제국 분지</strong> 중 에이전트가 없는 곳에 <code>+1 스파이스</code> 누적. 방문 시 기본+보너스 전부 수령.</li>
+              <li><strong>책략 3종 (덱 외 별도 보관):</strong> <strong>음모</strong>(내 차례 언제든) / <strong>전투</strong>(3단계, 병력 1+ 필수; "교전 승리 시"는 승리 확정 후) / <strong>종료 단계</strong>(게임 끝).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 전투 단계 & 동순위 & 게임 종료 -->
+        <div class="sec-box">
+          <div class="sec-head red">
+            <h2>⚔️ 3단계 전투 · 동순위 &amp; 🏆 게임 종료</h2>
+            <span class="sec-tag">3등 보상은 4인 전용</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>전투 책략 루프:</strong> 교전 칸 병력 1+ 플레이어가 선부터 시계방향으로 전투 책략 사용/패스. 이전 패스자도 다시 차례 오면 사용 가능. <strong>전원 연속 패스</strong> 시 전투 해결.</li>
+              <li><strong>동순위 보상:</strong>
+                <ul>
+                  <li><strong>1등 동점:</strong> <strong>승자 없음!</strong> 동점자 각자 <strong>2등 보상</strong> (지배권·"교전 승리 시" 책략 불가; 4인 시 남은 2명이 3등 경쟁).</li>
+                  <li><strong>2등 동점:</strong> 동점자 각자 <strong>3등 보상</strong> / <strong>3등 동점·전투력 0:</strong> 보상 없음.</li>
+                </ul>
+              </li>
+              <li><strong>전투 정리:</strong> 교전 칸 병력은 전부 <strong>개인 공급처</strong>로 회수(주둔지 아님!), 전투 마커 0칸.</li>
+              <li><strong>종료 조건 (5단계 소환 시):</strong> <strong>10점 이상</strong> 도달자 발생 <strong>OR</strong> <strong>교전 덱 소진</strong> → 종료 책략 해결 후 최다 승점 우승.</li>
+            </ul>
+            <div class="alert-strip">
+              <strong>🏆 최종 동점 처리 (순서대로 비교):</strong><br>
+              ① <strong>스파이스</strong> → ② <strong>솔라리</strong> → ③ <strong>물</strong> → ④ <strong>주둔지 병력 수</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: 22개 장소 일람 · 하갈 가문 (1P/2P) · 공식 FAQ ==================== -->
+  <div class="page-card page-divider">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🗺️ 듄: 임페리움 — 보드 22개 장소 &amp; 하갈 가문 · 공식 FAQ (2/2)</h1>
+        <div class="aid-subtitle">7대 에이전트 아이콘별 전체 장소 · 멜란지 환율 · 1인/2인 하갈 가문 · Dire Wolf / BGG 공식 FAQ 핵심</div>
+      </div>
+      <div class="credits-tag">
+        <strong>⚔️ 전투 장소 = 총 11곳</strong><br>
+        소집 병력 전부 + 주둔지 최대 2 배치
+      </div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열: 보드 22개 전체 장소 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>🗺️ 게임 보드 22개 전체 장소 일람표</h2>
+            <span class="sec-tag">⚔️전투 · 🪱메이커 · 🚩지배</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:17%;">아이콘</th><th style="width:22%;">장소</th><th style="width:17%;">비용/조건</th><th>효과</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-emp"><td><span class="c-amber">황제</span></td><td><strong>흑막</strong></td><td><code>4 스파이스</code></td><td>황제+1 · 5솔라리 · 병력2 · 책략1</td></tr>
+                <tr class="r-emp"><td><span class="c-amber">황제</span></td><td><strong>재물</strong></td><td>무료</td><td>황제+1 · 2솔라리</td></tr>
+                <tr class="r-guild"><td><span class="c-red">길드</span></td><td><strong>하이라이너</strong></td><td><code>6 스파이스</code></td><td>⚔️ 길드+1 · 병력5 · 물2</td></tr>
+                <tr class="r-guild"><td><span class="c-red">길드</span></td><td><strong>접힘 공간</strong></td><td>무료</td><td>길드+1 · 접힘 공간 카드 1장</td></tr>
+                <tr class="r-bg"><td><span class="c-purple">베네</span></td><td><strong>선별 교배</strong></td><td><code>2 스파이스</code></td><td>베네+1 · 폐기1 → 2장 뽑기</td></tr>
+                <tr class="r-bg"><td><span class="c-purple">베네</span></td><td><strong>비밀</strong></td><td>무료</td><td>베네+1 · 책략1 · 4+장 타인 1장 훔침</td></tr>
+                <tr class="r-fre"><td><span class="c-water">프레멘</span></td><td><strong>강인한 전사들</strong></td><td><code>물 1</code></td><td>⚔️ 프레멘+1 · 병력2</td></tr>
+                <tr class="r-fre"><td><span class="c-water">프레멘</span></td><td><strong>스틸슈트</strong></td><td>무료</td><td>⚔️ 프레멘+1 · 물1</td></tr>
+                <tr class="r-land"><td><span class="c-green">랜드</span></td><td><strong>원로회</strong></td><td><code>5 솔라리</code></td><td>[1회] 매 라운드 공개 설득 +2</td></tr>
+                <tr class="r-land"><td><span class="c-green">랜드</span></td><td><strong>강당</strong></td><td>무료</td><td>병력1 · 이번 공개 설득 +1</td></tr>
+                <tr class="r-land"><td><span class="c-green">랜드</span></td><td><strong>멘타트</strong></td><td><code>2 솔라리</code></td><td>1장 뽑기 · 멘타트 임시 에이전트</td></tr>
+                <tr class="r-land"><td><span class="c-green">랜드</span></td><td><strong>병력 소집</strong></td><td><code>4 솔라리</code></td><td>병력 4 소집 (주둔지)</td></tr>
+                <tr class="r-land"><td><span class="c-green">랜드</span></td><td><strong>소드마스터</strong></td><td><code>8 솔라리</code></td><td>[1회] 3번째 에이전트 영구 획득</td></tr>
+                <tr class="r-city"><td><strong>도시</strong></td><td><strong>아라킨</strong></td><td>무료</td><td>⚔️🚩(1솔) 병력1 · 1장 뽑기</td></tr>
+                <tr class="r-city"><td><strong>도시</strong></td><td><strong>카르타그</strong></td><td>무료</td><td>⚔️🚩(1솔) 병력1 · 책략1</td></tr>
+                <tr class="r-city"><td><strong>도시</strong></td><td><strong>연구 기지</strong></td><td><code>물 2</code></td><td>⚔️ 카드 3장 뽑기</td></tr>
+                <tr class="r-city"><td><strong>도시</strong></td><td><strong>시치 타브르</strong></td><td><code>프레멘 2+</code></td><td>⚔️ 병력1 · 물1</td></tr>
+                <tr class="r-spice"><td><span class="c-spice">스파이스</span></td><td><strong>멜란지 판매</strong></td><td><code>2~5 스파</code></td><td><code>2→6 / 3→8 / 4→10 / 5→12 솔</code> (1회)</td></tr>
+                <tr class="r-spice"><td><span class="c-spice">스파이스</span></td><td><strong>계약 체결</strong></td><td>무료</td><td>3솔라리</td></tr>
+                <tr class="r-spice"><td><span class="c-spice">스파이스</span></td><td><strong>대평지</strong></td><td><code>물 2</code></td><td>⚔️🪱 3스파이스 + 보너스 전부</td></tr>
+                <tr class="r-spice"><td><span class="c-spice">스파이스</span></td><td><strong>하가 분지</strong></td><td><code>물 1</code></td><td>⚔️🪱 2스파이스 + 보너스 전부</td></tr>
+                <tr class="r-spice"><td><span class="c-spice">스파이스</span></td><td><strong>제국 분지</strong></td><td>무료</td><td>⚔️🪱🚩(1스파) 1스파이스 + 보너스 전부</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열: 하갈 가문 1P/2P & 공식 FAQ -->
+      <div class="col-stack">
+        <!-- 하갈 가문 -->
+        <div class="sec-box">
+          <div class="sec-head water">
+            <h2>🏜️ 하갈 가문 (1인 &amp; 2인 라이벌 규칙)</h2>
+            <span class="sec-tag">공개 차례 없음</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>공통 에이전트:</strong> 하갈 덱 공개 → 빈 장소 나올 때까지 스킵(다시 섞기/소진 시 전체 셔플). 장소 비용·효과 무시, <strong>카드 지시만 적용</strong>(4칸 보너스 X, 동맹 O; 전투 장소면 소집분+주둔지 최대 2 배치).</li>
+              <li><strong>공통 전투:</strong> 병력 1+ 라이벌은 3단계 시작 시 하갈 1장 공개 → <strong>하단 검 수만큼 전투력 추가</strong> 후 플레이어 책략 진행.</li>
+              <li><strong>2인 게임 (장애물 1명):</strong> <code>1P</code> 아라킨 3장 제거, 주둔지 0, 에이전트 3. <strong>선 플레이어 에이전트 차례 직후마다</strong> 행동. 자원·보상 없음(단, 지배 교전 승리 시 타인 지배 마커 제거). 스파이스 채취 시 보너스 은행 반납.</li>
+              <li><strong>1인 게임 (경쟁자 2명):</strong> <code>2P</code> 4장(다시섞기1+아라킨3) 제거. 지도자 <strong>인장 반지 능력만</strong> 사용(폴·헬레나 불가). 좌측 라이벌이 선. 교전 1·2등 보상/지배/멘타트 정상 획득. <strong>라이벌 10VP 시 패배!</strong></li>
+            </ul>
+            <table class="mini-table" style="margin-top:4px;">
+              <thead>
+                <tr><th>1인 난이도</th><th>플레이어+</th><th>멘타트5솔</th><th>주둔지</th><th>소드위 교전</th><th>라이벌+</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>용병(초보)</strong></td><td>1솔 1스파</td><td>X (2솔)</td><td>0</td><td>5장</td><td>—</td></tr>
+                <tr><td><strong>사다우카(숙련)</strong></td><td>—</td><td><strong>O (5솔)</strong></td><td>3</td><td>4장</td><td>책략 1</td></tr>
+                <tr><td><strong>멘타트(전문)</strong></td><td>—</td><td><strong>O (5솔)</strong></td><td>3</td><td>3장</td><td>책략 1 (전문배치)</td></tr>
+                <tr><td><strong>퀴사츠(전문+)</strong></td><td colspan="5">멘타트 규칙 + <strong>플레이어 소드마스터 획득 불가!</strong></td></tr>
+              </tbody>
+            </table>
+            <div class="tip-strip">
+              <strong>1인 라이벌 자원 → 즉시 1VP:</strong> <code>책략 3장</code> / <code>물 3개</code> / <code>7 솔라리</code> / <code>7 스파이스</code><br>
+              <strong>전문가 배치:</strong> 교전 I·II에서 병력 2+ 우세 시 배치 중단(비축), 교전 III은 최대 배치. <strong>시장 독점:</strong> 각 라이벌은 <code>스파이스는 흘러야 한다</code> 2장 간주.
+            </div>
+          </div>
+        </div>
+
+        <!-- 공식 에라타 & FAQ 핵심 -->
+        <div class="sec-box">
+          <div class="sec-head red">
+            <h2>⚠️ 공식 에라타 &amp; 핵심 FAQ (룰북 13p + BGG)</h2>
+            <span class="sec-tag">Dire Wolf 공식</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>[에라타] 전도 보호단:</strong> 공식 <strong>베네 게세리트</strong> 팩션 카드(임페리움 덱 2장).</li>
+              <li><strong>하코넨 남작 (절묘한 수완):</strong> 세팅 완료 후 <strong>1R 시작 전</strong> 토큰 2개 비공개 선택 → 게임당 1회 공개.</li>
+              <li><strong>아리아나 (스파이스 중독):</strong> <strong>강제 적용</strong>. 메이커 장소 채취 시에만 발동(카드/교전 스파이스 무관).</li>
+              <li><strong>헬레나 (조종):</strong> 빼둔 카드는 타인 획득 불가, 다음 공개 차례 미획득 시 게임 제거.</li>
+              <li><strong>퀴사츠 해더락:</strong> 남은 에이전트 없어도 보드 위 에이전트 재이동(같은 장소 가능). 단, <strong>원로회·소드마스터 재방문 불가</strong>, <strong>"목소리" 차단 무시 불가</strong>.</li>
+              <li><strong>"목소리":</strong> 지배 마커로 장소 표시 → 다음 자기 차례 회수. 퀴사츠 해더락도 차단.</li>
+              <li><strong>빈두 중지:</strong> 자기 차례 시작 즉시 사용 → 1장 뽑고 원하면 즉시 차례 종료.</li>
+              <li><strong>멘타트:</strong> <code>계획적 고용</code>은 지정 장소에 있을 때만 가능. 교전 보상 멘타트는 어디서든 획득 후 <strong>다음 라운드까지 유지</strong>(소환 미복귀).</li>
+              <li><strong>폴 / 염탐자 독살:</strong> 덱이 비면 맨 윗장 확인 불가(뽑기 전 리셔플 금지).</li>
+              <li><strong>인간성 시험:</strong> 좌측부터 시계방향, 가능한 것 선택(카드 버리기는 핸드에서 직접 선택).</li>
+              <li><strong>1등 동점 &amp; 12VP 초과:</strong> 1등 동점은 승리 아님("교전 승리 시" 책략 불가). 승점 12점 초과 득점 가능.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!matches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function jump(n) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (n + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const t = (q || '').trim();
+        if (!t) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, t)); });
+        if (matches.length) jump(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); jump(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => jump(idx - 1));
+      nextBtn.addEventListener('click', () => jump(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

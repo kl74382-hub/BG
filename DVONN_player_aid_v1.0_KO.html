@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>드본 (DVONN) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.4px;
+    line-height: 1.44;
+    color: #18181b;
+    background-color: #f4f2f0;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #d6d3d1;
+    box-shadow: 0 4px 14px rgba(24, 24, 27, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #18181b;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #3f3f46;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #27272a;
+    color: #fca5a5;
+    border-color: #991b1b;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #7f1d1d;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #450a0a;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #991b1b;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #27272a;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #d6d3d1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #fef2f2;
+    border-color: #991b1b;
+    color: #7f1d1d;
+  }
+  .badge-game {
+    background: #fef2f2;
+    color: #7f1d1d;
+    border: 1px solid #fca5a5;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #fafaf9;
+    border: 1px solid #d6d3d1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 340px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #991b1b;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(153, 27, 27, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #71717a; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #18181b;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #7f1d1d; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #d6d3d1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #27272a;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #fef2f2; border-color: #991b1b; color: #7f1d1d; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #a1a1aa;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #b91c1c; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #78350f;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #7f1d1d;
+    color: #ffffff;
+    outline: 2px solid #18181b;
+  }
+
+  /* 페이지 카드 (A4 1장 압축 구성) */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 16px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(24, 24, 27, 0.06);
+    border: 1px solid #e7e5e4;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #7f1d1d;
+    padding-bottom: 7px;
+    margin-bottom: 9px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 18px;
+    font-weight: 900;
+    color: #7f1d1d;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.7px; color: #52525b; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.8px;
+    color: #7f1d1d;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #18181b 0%, #5c0b12 52%, #991b1b 100%);
+    color: #ffffff;
+    padding: 7px 11px;
+    border-radius: 8px;
+    margin-bottom: 9px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 6px; font-size: 10.6px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #18181b;
+    font-size: 10.2px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.5px; font-weight: 500; color: #f4f4f5; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 12px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 9px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #d6d3d1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #fafaf9;
+    border-bottom: 1.5px solid #e7e5e4;
+    padding: 5px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.red { background: #fef2f2; border-bottom-color: #fecaca; }
+  .sec-head.amber { background: #fffbeb; border-bottom-color: #fde68a; }
+  .sec-head.dark {
+    background: linear-gradient(135deg, #18181b 0%, #3f3f46 100%);
+    border-bottom-color: #09090b;
+    color: #ffffff;
+  }
+  .sec-head.crimson {
+    background: linear-gradient(135deg, #5c0b12 0%, #991b1b 100%);
+    border-bottom-color: #450a0a;
+    color: #ffffff;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.8px;
+    font-weight: 800;
+    color: #18181b;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-head.red h2     { color: #7f1d1d; }
+  .sec-head.amber h2   { color: #92400e; }
+  .sec-head.dark h2    { color: #ffffff; }
+  .sec-head.crimson h2 { color: #ffffff; }
+  .sec-tag {
+    font-size: 9.3px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #27272a;
+    border: 1px solid #d6d3d1;
+    white-space: nowrap;
+  }
+  .sec-head.dark .sec-tag,
+  .sec-head.crimson .sec-tag {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fef08a;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .sec-body { padding: 6.5px 9px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 15px; }
+  .sec-body li { margin-bottom: 3px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 4px 0; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.3px;
+    margin-top: 3px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #e7e5e4;
+    padding: 3px 5.5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table th {
+    background: #fef2f2;
+    color: #7f1d1d;
+    font-weight: 800;
+  }
+  table.mini-table tr:nth-child(even) td { background: #fafaf9; }
+  table.mini-table tr.r-red td   { background: #fef2f2; }
+  table.mini-table tr.r-amber td { background: #fffbeb; }
+  table.mini-table tr.r-dark td  { background: #f4f4f5; }
+
+  code {
+    background: #f4f4f5;
+    border: 1px solid #d4d4d8;
+    border-radius: 3px;
+    padding: 0 3.5px;
+    font-family: inherit;
+    font-size: 9.8px;
+    font-weight: 700;
+    color: #18181b;
+  }
+  .c-red   { color: #991b1b; font-weight: 800; }
+  .c-amber { color: #92400e; font-weight: 800; }
+
+  .alert-strip {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3.5px solid #991b1b;
+    border-radius: 6px;
+    padding: 4.5px 7.5px;
+    font-size: 10.1px;
+    margin-top: 5px;
+    color: #7f1d1d;
+  }
+  .tip-strip {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #b45309;
+    border-radius: 6px;
+    padding: 4.5px 7.5px;
+    font-size: 10.1px;
+    margin-top: 5px;
+    color: #78350f;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+    .page-card { padding: 14px; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 10px; line-height: 1.36; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .flow-banner, .sec-head, .sec-head.red, .sec-head.amber, .sec-head.dark, .sec-head.crimson,
+    table.mini-table th, table.mini-table tr.r-red td, table.mini-table tr.r-amber td,
+    table.mini-table tr.r-dark td, .alert-strip, .tip-strip, .credits-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="DVONN.html" class="btn-web">📖 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">🔴 DVONN v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== A4 1페이지 완전 압축 플레이어 에이드 ==================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🔴 드본 (DVONN) — A4 플레이어 에이드</h1>
+        <div class="aid-subtitle">2인 전용 · 13세+ · 약 30분 · Kris Burm (GIPF Project #4) · “끊어지면 안 돼요!”</div>
+      </div>
+      <div class="credits-tag">
+        <strong>공식 한국어판 규칙서 v1.0</strong><br>
+        HUCH! / DiceTree Games 보드피아 · BGG FAQ 반영
+      </div>
+    </div>
+
+    <div class="flow-banner">
+      <div class="flow-step"><span class="flow-num">0</span><div>준비 <span class="flow-sub">(흰 23+드본2 / 검 23+드본1 · 보드 가로 9칸)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">1</span><div>1단계 배치 <span class="flow-sub">(드본 3개 먼저 → 49칸 전원 채움)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">2</span><div>2단계 쌓기 <span class="flow-sub">(흰 선공! 높이=칸수 · 끊김 제거)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">3</span><div>종료·승패 <span class="flow-sub">(조종 더미 총 말 개수 비교)</span></div></div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <!-- 구성물 & 게임 준비 -->
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>⚙️ 구성물 &amp; 게임 준비 (Setup)</h2>
+            <span class="sec-tag">총 49칸 (9-10-11-10-9)</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>구성물:</strong> 49칸 육각 보드 1, 흰색 말 <code>23</code>, 검은색 말 <code>23</code>, 빨간 <strong>드본 말 <code>3</code></strong>, 주머니 1.</li>
+              <li><strong>보드 배치:</strong> 두 플레이어 사이에 <strong>가로로</strong> 배치(각 플레이어 앞 <code>9칸</code> 노출).</li>
+              <li><strong>말 분배:</strong> 무작위 선공 <strong>흰색</strong> = 흰 말 23 + <strong>드본 2</strong> / 후공 <strong>검은색</strong> = 검 말 23 + <strong>드본 1</strong>.</li>
+              <li><strong>취급 팁:</strong> 말의 <strong>움푹 패인 쪽이 위로</strong> 가도록 쌓아야 집어 올리기 쉽습니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 1단계: 말 배치하기 -->
+        <div class="sec-box">
+          <div class="sec-head red">
+            <h2>1️⃣ 첫 번째 단계: 말 배치하기</h2>
+            <span class="sec-tag">빈 칸 제약 없음 · 드본 먼저!</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table" style="margin-top:0;">
+              <thead>
+                <tr><th style="width:52px;">순번</th><th style="width:54px;">차례</th><th>배치 내용</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-red"><td><strong>1·2·3수</strong></td><td>흰→검→흰</td><td><strong>빨간 드본 말 3개</strong>를 반드시 먼저 1개씩 빈 칸에 배치</td></tr>
+                <tr class="r-dark"><td><strong>4수</strong></td><td><strong>검은색</strong></td><td><strong>첫 번째 검은색 말</strong> 배치 (자기 색깔 말은 검은색 선배치!)</td></tr>
+                <tr><td><strong>5~48수</strong></td><td>흰 ↔ 검</td><td>빈 칸 아무 곳에나 1개씩 번갈아 배치 (48수: 검은색 마지막 말)</td></tr>
+                <tr class="r-amber"><td><strong>49수</strong></td><td><strong>흰색</strong></td><td>마지막 흰색 말로 49칸 완료 → <strong>바로 흰색이 2단계 첫 이동!</strong></td></tr>
+              </tbody>
+            </table>
+            <div class="alert-strip">
+              <strong>★ 핵심 주의:</strong> 1단계 선공(흰색)이 <strong>2단계에서도 선공</strong>입니다. 49번째 말을 놓은 흰색이 차례를 넘기지 않고 <strong>연속으로 첫 이동</strong>을 수행합니다!
+            </div>
+          </div>
+        </div>
+
+        <!-- 2단계: 말 쌓기 & 이동 규칙 -->
+        <div class="sec-box">
+          <div class="sec-head crimson">
+            <h2>2️⃣ 두 번째 단계: 말 쌓기 &amp; 이동 7대 원칙</h2>
+            <span class="sec-tag">높이 = 정확한 이동 칸수</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table" style="margin-top:0;">
+              <thead>
+                <tr><th style="width:74px;">규칙</th><th>적용 기준</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>조종권</strong></td><td>단독 자기 말 또는 <strong>맨 위 말의 색깔이 자기 색인 더미</strong>만 이동 가능 (내부 말 색깔 무관).</td></tr>
+                <tr><td><strong>이동 거리</strong></td><td>단독 말=<code>1칸</code> / 더미=<strong>더미 전체가 함께</strong> 총 말 개수(<code>N</code>)만큼 <strong>정확히 N칸 직선 이동</strong>(6방향).</td></tr>
+                <tr class="r-amber"><td><strong>착지·점프</strong></td><td><strong>반드시 채워진 칸(다른 말/더미 위)에만 착지!</strong> 빈 칸 착지 불가. 단, 경로 중간의 <strong>빈 칸·채워진 칸 모두 뛰어넘기 가능</strong>(모두 칸수에 포함).</td></tr>
+                <tr class="r-red"><td><strong>6면 포위 불가</strong></td><td><strong>맞닿은 6면이 모두 채워진 말/더미는 이동 불가!</strong> 시작 시엔 가장자리 <code>24칸</code>만 이동 가능 (가장자리는 6면 차단 불가라 항상 자유).</td></tr>
+                <tr><td><strong>드본 말 이동</strong></td><td><strong>단독 드본 말은 이동 불가.</strong> 다른 말/더미가 덮으면 그 더미 조종자가 <strong>드본 말째로 이동</strong> 가능 (드본 말도 높이 1로 계산).</td></tr>
+                <tr class="r-dark"><td><strong>강제 이동</strong></td><td>합법적 이동이 하나라도 있으면 <strong>차례 패스 절대 불가</strong>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <!-- 드본 연결 & 말 제거 -->
+        <div class="sec-box">
+          <div class="sec-head crimson">
+            <h2>🔴 드본 연결성 &amp; 말 제거 규칙</h2>
+            <span class="sec-tag">매 이동 직후 즉시 적용</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>연결 유지:</strong> 모든 말·더미는 언제나 <strong>최소 1개의 빨간 드본 말</strong>과 직접 또는 다른 말들을 거쳐 끊김 없이 인접해 있어야 합니다. (빈 칸은 연결 차단)</li>
+              <li><strong>즉시 영구 제거:</strong> 이동 직후 드본 말과의 연결이 끊어진 모든 말·더미는 <strong>즉시 보드에서 제거</strong>되어 게임에서 영구 제외됩니다. (누가 어느 색을 제거했든 무관)</li>
+              <li><strong>드본 말 불멸:</strong> <strong>빨간 드본 말 3개</strong>는 고립되더라도 그 자체가 드본 말과 연결된 것으로 보아 <strong>게임 끝까지 절대 제거되지 않습니다.</strong> (드본 포함 더미도 동일)</li>
+              <li><strong>강제 자폭 주의:</strong> 패스 불가 규칙 때문에 종반에는 <strong>자기 더미 여러 개가 제거되는 이동을 강제로 수행</strong>해야 할 수도 있습니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 게임 종료 · 패스 · 점수 계산 -->
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>🏆 게임 종료, 패스 재개 &amp; 점수 계산</h2>
+            <span class="sec-tag">조종 더미 총 말 개수</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>단독 진행:</strong> 한 명이 합법적 이동이 없으면 패스하고, <strong>상대가 이동 불가할 때까지 혼자 계속 이동</strong>합니다.</li>
+              <li><strong>★ 재개 예외:</strong> 상대의 단독 진행 중 6면 포위가 풀리거나 착지 대상이 생겨 먼저 패스했던 플레이어가 <strong>다시 움직일 수 있게 되면, 돌아온 차례에 반드시 이동</strong>해야 합니다.</li>
+              <li><strong>점수 계산:</strong> 양측 모두 이동 불가 시 종료. 각자 <strong>자신이 조종하는 모든 더미</strong>를 하나로 합쳐, 내부 말 색깔(흰·검·빨) 무관하게 <strong>말 개수가 더 많은 쪽 승리</strong>!</li>
+              <li><strong>단독 드본 말 &amp; 무승부:</strong> 아무도 덮지 않은 단독 드본 말은 양측 점수 미포함. 동률은 <strong>무승부</strong>.</li>
+            </ul>
+            <div class="tip-strip">
+              <strong>🔍 제작 공차 검산:</strong> 최종 더미 높이가 같거나 말 1개 차이면 제작 공차가 있을 수 있으므로 <strong>반드시 말 개수를 하나씩 정확히 세어</strong> 확인하세요.
+            </div>
+          </div>
+        </div>
+
+        <!-- 핵심 FAQ & 공식 전략 팁 -->
+        <div class="sec-box">
+          <div class="sec-head amber">
+            <h2>💡 공식 전략 팁 5선 &amp; 자주 묻는 FAQ</h2>
+            <span class="sec-tag">룰북 H항 + BGG FAQ</span>
+          </div>
+          <div class="sec-body">
+            <ol>
+              <li><strong>배치:</strong> 가장자리(초기 기동성)나 드본 말 인근에 배치하고 한곳에 몰아두지 마세요.</li>
+              <li><strong>덮기(포획):</strong> 상대 말 위로 올라타면 상대의 수를 뺏고 내 점수로 흡수합니다.</li>
+              <li><strong>높이 경계:</strong> 움직일 수 있는 더미를 많이 유지하세요. <strong>높을수록</strong> 정확한 착지 칸을 찾기 어렵습니다.</li>
+              <li><strong>드본 더미 감시:</strong> 상대가 드본 말을 덮어 조종 중이면 이동 시 대량 제거 위험을 매 수 계산하세요.</li>
+              <li><strong>마지막 이동:</strong> 상대가 먼저 패스하도록 유도하면 종반에 내 더미를 자유롭게 정리해 승리합니다.</li>
+            </ol>
+            <div class="alert-strip" style="background:#fafaf9; border-color:#d6d3d1; border-left-color:#18181b; color:#18181b;">
+              <strong>FAQ 빠른 체크:</strong> 드본 말 2~3개가 한 더미에 겹치기 <strong>가능</strong> · 더미 속 상대/드본 말도 이동 거리 및 점수에 <strong>모두 포함</strong> · 가장자리 말은 인접 칸이 다 차도 6면 포위가 아니므로 <strong>이동 가능</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!matches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goTo(i) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (i + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const trimmed = (q || '').trim();
+        if (!trimmed) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, trimmed)); });
+        if (matches.length) goTo(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); goTo(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => goTo(idx - 1));
+      nextBtn.addEventListener('click', () => goTo(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

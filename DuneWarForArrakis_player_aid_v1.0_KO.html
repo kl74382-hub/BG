@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>듄: 아라키스 전쟁 (Dune: War for Arrakis) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.2px;
+    line-height: 1.41;
+    color: #1c1917;
+    background-color: #f5f0e6;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 253, 248, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #d6c5a9;
+    box-shadow: 0 4px 14px rgba(59, 29, 10, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #1c1917;
+    color: #fafaf9;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #44403c;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #292524;
+    color: #fde047;
+    border-color: #b45309;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #5c280c;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #3b1d0a;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #7c350e;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #44403c;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #d6c5a9;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #fef3c7;
+    border-color: #b45309;
+    color: #3b1d0a;
+  }
+  .badge-game {
+    background: #fef3c7;
+    color: #78350f;
+    border: 1px solid #f59e0b;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #faf7f2;
+    border: 1px solid #d6c5a9;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 360px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #b45309;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #78716c; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #1c1917;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #78350f; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #d6c5a9;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #44403c;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #fef3c7; border-color: #b45309; color: #3b1d0a; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #a8a29e;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #b91c1c; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #78350f;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #3b1d0a;
+    color: #ffffff;
+    outline: 2px solid #d97706;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 15px 19px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(59, 29, 10, 0.07);
+    border: 1px solid #e7dcc8;
+  }
+  .page-divider {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #5c280c;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: #3b1d0a;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.4px; color: #57534e; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.7px;
+    color: #3b1d0a;
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시적 색상) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    background: linear-gradient(135deg, #3b1d0a 0%, #5c280c 55%, #7f1d1d 100%);
+    color: #ffffff;
+    padding: 7px 10px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 5px; font-size: 10.3px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #3b1d0a;
+    font-size: 9.8px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.2px; font-weight: 500; color: #f5f5f4; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 11px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 8px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #d6c5a9;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #fef3c7;
+    border-bottom: 1.5px solid #fcd34d;
+    padding: 4.5px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.green { background: #f0fdf4; border-bottom-color: #86efac; }
+  .sec-head.blue  { background: #eff6ff; border-bottom-color: #93c5fd; }
+  .sec-head.red   { background: #fef2f2; border-bottom-color: #fca5a5; }
+  .sec-head.dark  {
+    background: linear-gradient(135deg, #3b1d0a 0%, #5c280c 100%);
+    border-bottom-color: #291306;
+    color: #ffffff;
+  }
+  .sec-head.crimson {
+    background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%);
+    border-bottom-color: #450a0a;
+    color: #ffffff;
+  }
+  .sec-head.guild {
+    background: linear-gradient(135deg, #0f2942 0%, #1d4ed8 100%);
+    border-bottom-color: #091a2b;
+    color: #ffffff;
+  }
+  .sec-head.atreides {
+    background: linear-gradient(135deg, #14532d 0%, #15803d 100%);
+    border-bottom-color: #052e16;
+    color: #ffffff;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.6px;
+    font-weight: 800;
+    color: #3b1d0a;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-head.green h2    { color: #14532d; }
+  .sec-head.blue h2     { color: #1e3a5f; }
+  .sec-head.red h2      { color: #7f1d1d; }
+  .sec-head.dark h2     { color: #ffffff; }
+  .sec-head.crimson h2  { color: #ffffff; }
+  .sec-head.guild h2    { color: #ffffff; }
+  .sec-head.atreides h2 { color: #ffffff; }
+  .sec-tag {
+    font-size: 9.2px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #44403c;
+    border: 1px solid #d6c5a9;
+    white-space: nowrap;
+  }
+  .sec-head.dark .sec-tag,
+  .sec-head.crimson .sec-tag,
+  .sec-head.guild .sec-tag,
+  .sec-head.atreides .sec-tag {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .sec-body { padding: 6px 8.5px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 15px; }
+  .sec-body li { margin-bottom: 2.3px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 4px 0; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+    margin-top: 3px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #e7dcc8;
+    padding: 2.7px 4.5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table th {
+    background: #fef3c7;
+    color: #3b1d0a;
+    font-weight: 800;
+  }
+  table.mini-table tr:nth-child(even) td { background: #faf7f2; }
+  table.mini-table tr.r-green td { background: #f0fdf4; }
+  table.mini-table tr.r-amber td { background: #fffbeb; }
+  table.mini-table tr.r-red td   { background: #fef2f2; }
+  table.mini-table tr.r-blue td  { background: #eff6ff; }
+
+  code {
+    background: #f5f0e6;
+    border: 1px solid #d6c5a9;
+    border-radius: 3px;
+    padding: 0 3.5px;
+    font-family: inherit;
+    font-size: 9.7px;
+    font-weight: 700;
+    color: #3b1d0a;
+  }
+  .c-green { color: #166534; font-weight: 800; }
+  .c-amber { color: #92400e; font-weight: 800; }
+  .c-red   { color: #991b1b; font-weight: 800; }
+  .c-blue  { color: #1e40af; font-weight: 800; }
+
+  .alert-strip {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3.5px solid #b91c1c;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 9.9px;
+    margin-top: 4px;
+    color: #7f1d1d;
+  }
+  .tip-strip {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #b45309;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 9.9px;
+    margin-top: 4px;
+    color: #78350f;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+    .page-card { padding: 14px; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 9.6px; line-height: 1.31; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .flow-banner, .sec-head, .sec-head.green, .sec-head.blue, .sec-head.red,
+    .sec-head.dark, .sec-head.crimson, .sec-head.guild, .sec-head.atreides,
+    table.mini-table th, table.mini-table tr.r-green td, table.mini-table tr.r-amber td,
+    table.mini-table tr.r-red td, table.mini-table tr.r-blue td,
+    .alert-strip, .tip-strip, .credits-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="DuneWarForArrakis.html" class="btn-web">📖 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">🏜️ Dune: War for Arrakis v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 1: 본판 핵심 흐름 · 스파이스 보드 · 행동 · 이동 · 전투 · 사막 ==================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🏜️ 듄: 아라키스 전쟁 (Dune: War for Arrakis) — 플레이어 에이드 (1/2)</h1>
+        <div class="aid-subtitle">1~4인 (최적 2인) · Francesco Nepitello &amp; Marco Maggi · CMON / 한국어판 보드엠 (FAQ 3.2 반영)</div>
+      </div>
+      <div class="credits-tag">
+        <strong>공식 FAQ 3.2 밸런스 패치 통합</strong><br>
+        본판 + 우주 조합 + 밀수업자
+      </div>
+    </div>
+
+    <div class="flow-banner">
+      <div class="flow-step"><span class="flow-num">S</span><div>라운드 시작 <span class="flow-sub">(계획 2장·예지 3장)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">1</span><div>이동수단 <span class="flow-sub">(하코넨 보드)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">2</span><div>행동 해결 <span class="flow-sub">(아트 선공·하코넨 끝)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">3</span><div>사막 위협 <span class="flow-sub">(벌레·폭풍)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">4</span><div>스파이스 수확 <span class="flow-sub">(마커·금지령)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">E</span><div>라운드 종료 <span class="flow-sub">(승리·정리)</span></div></div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <!-- 승리 조건 & 트랙 마일스톤 -->
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>🏆 승리 조건 &amp; 핵심 트랙 마일스톤</h2>
+            <span class="sec-tag">FAQ 3.2 반영</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><span class="c-red">하코넨 승리:</span> 패권 트랙 <strong>10점 도달 즉시 승리</strong> (시에치 파괴=+등급 / 패권 5↓ 시 스파이스 3→+1).</li>
+              <li><span class="c-green">아트레이데스 승리:</span> 라운드 종료에 3종 예지 마커 모두 <strong>비밀 목표</strong> 이상 달성 <em>(<strong>FAQ 3.2:</strong> 아라킨 파괴로 달성 시 <strong>즉시 승리!</strong>)</em>.</li>
+              <li><strong>패권 트랙:</strong> <code>1</code> 투피르 하와트 진입 / <code>4·7</code> 아트 베네 게세리트 +1 / <code>5</code> 비축 상한 / <code>6</code> 페이드 로타(라반 제거) / <code>10</code> 승리.</li>
+              <li><strong>예지 트랙:</strong> <code>3</code> 지하드→챠니 · 퀴사츠→폴 무앗딥 · 사막→대모 제시카 / <code>6</code> 알리아 / <code>8+</code> 자유 행동 <strong>가문의 핵무기 1회</strong>(스플린터드→하가 / 바위 구멍→제국 / 서쪽 벽→제국+아라킨 노출).</li>
+              <li><strong>정착지 파괴:</strong> 시에치(1~3)→하코넨 패권 / 파이온(1)·카르타그(2)·아라킨(3)→아트 <strong>전 예지 마커 +등급</strong>. 생태학 실험 기지 탈취→표시 마커 +1.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 스파이스 보드 & 4단계 수확 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>⏳ '스파이스는 흘러야 한다' 보드 &amp; 수확 (1·4단계)</h2>
+            <span class="sec-tag">가장 낮은 마커 기준</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table" style="margin-top:0;">
+              <thead>
+                <tr><th>활성 행</th><th>잠금</th><th>주사위</th><th>수확기</th><th>오니솝터</th><th>캐리올</th><th>비고</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-green"><td><strong>1행(시작)</strong></td><td>0</td><td><strong>8</strong></td><td>3</td><td>2</td><td>1</td><td>최대 주사위</td></tr>
+                <tr><td><strong>2행</strong></td><td>1</td><td><strong>7</strong></td><td>4</td><td>2</td><td>1</td><td>수확기 +1</td></tr>
+                <tr><td><strong>3행</strong></td><td>2</td><td><strong>6</strong></td><td>5</td><td>3</td><td>1</td><td>수확·솝터 +1</td></tr>
+                <tr class="r-amber"><td><strong>4행</strong></td><td>3</td><td><strong>5</strong></td><td>5</td><td>4</td><td>2</td><td>솝터·캐리올 +1</td></tr>
+                <tr class="r-red"><td><strong>5행(바닥)</strong></td><td>4</td><td><strong>4</strong></td><td>6</td><td>4</td><td>2</td><td><strong>자동 금지령!</strong></td></tr>
+              </tbody>
+            </table>
+            <ul style="margin-top:4px;">
+              <li><strong>수확량:</strong> 일반 사막 <code>1점</code> / 깊은 사막 <code>2점</code> (+ 보관 1점). <strong>유지 2점 / 상승 3점(최대 +1칸) / 0점=하락 1칸</strong>. 최대 1점 보관 가능(마커 유지 무관).</li>
+              <li><strong>제국 금지령 (<span class="c-red">FAQ 3.2</span>):</strong> 5행 마커 <strong>+ 이번 단계 내려간 모든 마커</strong>의 금지령 전부 활성화! (초암=누적 5제한 즉시 제거 / 랜드스라드=전투 카드 버리기 금지 / 우주 조합=금지령 카드).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 행동 주사위 7종 -->
+        <div class="sec-box">
+          <div class="sec-head green">
+            <h2>🎲 2단계: 행동 주사위 · 자유 행동 · 재생 탱크</h2>
+            <span class="sec-tag">아트 4개(칸2) / 하코넨 4~8개(칸3)</span>
+          </div>
+          <div class="sec-body">
+            <p style="font-size:9.6px; color:#57534e;">초과 주사위는 가장 빈 칸으로 변경(동시 시 하코넨부터 교대). 베네 게세리트(하코넨→아트 최대 1개, 최소 칸 배치, 사용 후 제거). <strong>하코넨 마지막 행동 시 단계 즉시 종료!</strong></p>
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:62px;">행동</th><th>효과 (아무 주사위 1개로 계획 카드 1장 플레이 가능)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>전략</strong></td><td>서로 다른 군단 2개 이동 <strong>또는</strong> 군단 1개 공격</td></tr>
+                <tr><td><strong>지도력</strong></td><td>지휘관 포함 군단 2개 이동 <strong>또는</strong> 1개 <strong>기습 공격</strong>(1R <code>✴️+1</code>)</td></tr>
+                <tr class="r-amber"><td><strong>배치</strong></td><td><span class="c-green">아트:</span> 시에치에 배치 토큰 1+지휘관 1 / <span class="c-red">하코넨:</span> 정착지(들)에 정규 3+지휘관 1</td></tr>
+                <tr><td><strong>멘타트</strong></td><td>자신 덱에서 계획 카드 <strong>총 2장</strong> 드로우(뽑기 전 덱 선택)</td></tr>
+                <tr class="r-blue"><td><strong>가문</strong></td><td><span class="c-green">아트:</span> 원하는 결과(조커) / <span class="c-red">하코넨:</span> 정규2→정예2 교체 <strong>또는</strong> 이동수단 2개 놓기</td></tr>
+                <tr class="r-green"><td><strong>사막 지배권</strong></td><td><em>(아트 남은 주사위 &lt; 하코넨일 때 무료)</em> 벌레 징조 2 놓기 / 모래벌레 2 이동 / 모래벌레 1 공격</td></tr>
+              </tbody>
+            </table>
+            <ul style="margin-top:4px;">
+              <li><strong>자유 행동(언제든):</strong> <span class="c-green">게릴라 훈련</span>(배치 토큰 공개) / <span class="c-red">정찰</span>(오니솝터 1 제거→연결 구역 시에치 1 및/또는 한 지역 배치 토큰 전부 공개).</li>
+              <li><strong>재생 탱크(아트 3칸/하코넨 5칸):</strong> 주사위·베네 토큰 사용한 <strong>차례 종료 시</strong> 오른쪽 1칸 전진(사막 지배권 제외).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <!-- 이동 & 특수 수송 -->
+        <div class="sec-box">
+          <div class="sec-head blue">
+            <h2>🧭 이동 · 누적 제한 · 특수 기동</h2>
+            <span class="sec-tag">지역당 최대 6유닛</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>기본 이동:</strong> 인접 <strong>자유 지역</strong>(적 정착지·적 유닛·모래벌레 없음). 지휘관은 최소 1유닛 동반 필수(홀로 남으면 제거). 한 행동 내 이동은 <strong>동시</strong> 처리(같은 피규어 2회 이동 불가; 다중 지역 이동 중 픽업/드롭·중간 기지 탈취 불가).</li>
+              <li><strong><span class="c-green">모래벌레 타기:</span></strong> 징조/벌레 인접 출발 → 연속된 징조/벌레 지역 무제한 통과 → 인접 도착(도착지 징조 가능, 벌레 불가; 적 군단 통과 불가; 공격 가능).</li>
+              <li><strong><span class="c-red">병사 수송:</span></strong> 출발 구역 연결 오니솝터 1 제거 → 최대 <strong>2지역 거리</strong> 이동/공격(도착 구역 무관, 장애물·경계선·적·벌레 무시; 군단당 차례 1회, 후퇴 불가).</li>
+              <li><strong>북극:</strong> 산악이며 <strong>중앙 4구역 모두</strong>의 일부(중앙 4비행장 모두 연결).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 전투 라운드 4단계 -->
+        <div class="sec-box">
+          <div class="sec-head crimson">
+            <h2>⚔️ 전투 4단계 &amp; 교전 주사위</h2>
+            <span class="sec-tag">최대 6주사위 상한</span>
+          </div>
+          <div class="sec-body">
+            <ol>
+              <li><strong>공개 &amp; 카드:</strong> 비공개 시에치·배치 토큰 전부 공개 → 공격자부터 계획 카드 버리기(장당 주사위 +1).</li>
+              <li><strong>주사위 굴림(최대 6개):</strong> <code>유닛 수 + 버린 카드 + (방어 정착지 등급)</code>. 기습 공격은 1R <code>✴️+1</code>.
+                <br>• <code>⚔️ 명중</code>(3면)=명중 1 / <code>🛡️ 방패</code>(2면)=상대 명중 1 상쇄 / <code>✴️ 특수</code>(1면)=지휘관 능력(일반: <code>✴️→⚔️1</code>, 주요: 카드 하단; 초과 <code>✴️</code> 미스).
+                <br>• <strong>특수 정예(사다우카·페다이킨):</strong> 유닛당 상대 <code>🛡️</code> 1개 무효화(<code>✴️</code> 생성 <code>🛡️</code>도 가능!).</li>
+              <li><strong>사상자(공격자부터):</strong> 명중 1마다 ① 정규 제거 ② 정예/특수 정예→정규 교체(정규 풀 없으면 제거) ③ 지휘관 제거.</li>
+              <li><strong>계속/후퇴:</strong> 방어 지역에 정착지 있으면 계속 시 공격자 <strong>추가 명중 1</strong>(남은 <code>🛡️</code> 불가). 방어자는 인접 빈/자유 지역 후퇴(하코넨은 징조 지역 불가).</li>
+            </ol>
+            <div class="alert-strip">
+              <strong>FAQ 3.2 전진 선택화:</strong> 공격 승리 시 공격 군단은 <strong>전진하거나 원래 지역에 잔류 선택 가능!</strong> (무방비 정착지=자동 승리 / 특수 공격으론 정착지 파괴 불가)
+            </div>
+          </div>
+        </div>
+
+        <!-- 3단계 사막의 위협 & 라운드 종료 -->
+        <div class="sec-box">
+          <div class="sec-head atreides">
+            <h2>🐛 3단계 사막의 위협 &amp; 라운드 종료</h2>
+            <span class="sec-tag">아트 군단 폭풍 면역</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>벌레의 징조:</strong> 아트 군단·벌레 지역 징조 제거 → 하코넨 군단/수확기 있는 사막마다 징조 1 뒷면 배치 → 전체 공개·원하는 순서 해결(모래=무효 / 모래벌레=배치 / 땅 속=<strong>깊은 사막만</strong> 배치; 4마리 한도, 창조자 5마리).</li>
+              <li><strong>등장 효과:</strong> 수확기 제거(<strong>3단계에만</strong> 연결 캐리올 1 제거로 구조) / 하코넨 군단 강제 후퇴(불가 시 벌레 공격).</li>
+              <li><strong>코리올리 폭풍 &amp; 벌레 공격:</strong> <em>(중앙 산 둘러싼 고원 5개 면역)</em>
+                <table class="mini-table">
+                  <thead><tr><th>공격</th><th>주사위</th><th><code>⚔️</code></th><th><code>✴️</code> 깊은사막</th><th><code>✴️</code> 사막</th><th><code>✴️</code> 에르그/고원</th></tr></thead>
+                  <tbody>
+                    <tr><td>폭풍</td><td>2</td><td>1</td><td><strong>2</strong></td><td>1</td><td>0</td></tr>
+                    <tr><td>일반 벌레</td><td>4</td><td>1</td><td><strong>2</strong></td><td>1</td><td>0</td></tr>
+                    <tr class="r-red"><td>창조자/노인</td><td><strong>6</strong></td><td>1</td><td><strong>2</strong></td><td>1</td><td>0</td></tr>
+                  </tbody>
+                </table>
+              </li>
+              <li><strong>라운드 종료:</strong> ① 라운드 종료 예지 달성(라운드 총 최대 2장) ② 아트 승리 확인 ③ 오니솝터·캐리올 제거 ④ 주요→일반 지휘관 1명 교체(하코넨→아트) ⑤ 지휘관 카드 복구 ⑥ 손패 6장 제한 · 미달성 예지 제거/재셔플 ⑦ 주사위 회수.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: 3~4인 · 1인 '마디' · 우주 조합 · 밀수업자 · 핵심 FAQ ==================== -->
+  <div class="page-card page-divider">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🚀 듄: 아라키스 전쟁 — 멀티 · 솔로 '마디' · 확장 2종 · FAQ 요약 (2/2)</h1>
+        <div class="aid-subtitle">3~4인 팀전 · 1인 게임 '마디' · 우주 조합 확장 · 밀수업자 확장 · 공식 FAQ 3.2 핵심</div>
+      </div>
+      <div class="credits-tag">
+        <strong>확장 &amp; 특수 모드 완전판</strong><br>
+        우주 조합 + 밀수업자 + 솔로 '마디'
+      </div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열: 우주 조합 + 밀수업자 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head guild">
+            <h2>🚀 우주 조합 확장 (The Spacing Guild)</h2>
+            <span class="sec-tag">솔로 '마디' 비호환</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>세팅:</strong> 하이라이너 시작 칸, 각 하이라이너 보드에 <strong>대가문 병사 2개</strong>(세력 받침대) 시작, 계획 카드 4덱 각 +3장.</li>
+              <li><strong>제국 행동 발동:</strong>
+                <br>• <span class="c-green">아트:</span> <strong>아군 군단</strong>으로 수확기(밀수업자 포함) 파괴 직후 <strong>1회</strong> 선택(벌레·폭격 제외).
+                <br>• <span class="c-red">하코넨:</span> 4단계 마커당 <strong>2점 유지=1회 / 3점 상승=2회</strong> 해당 제국 행동.</li>
+              <li><strong>3종 효과:</strong> <strong>우주 조합</strong>=하이라이너 +1칸 / <strong>초암</strong>=프리깃함 1 건조(최대 3) / <strong>랜드스라드</strong>=대가문 병사 2 모집(공용 12·받침대 8).</li>
+              <li><strong>하이라이너(4칸) &amp; 착륙:</strong> 매 라운드 종료(4단계 후) 자동 +1칸. 아라키스 도착 즉시 단계 정지→착륙(동시 시 <strong>하코넨 먼저</strong>)→시작 칸 복귀.
+                <br>• 대가문 병사: 적 군단/정착지 미인접 빈 1지역(7+면 인접 2지역 분할).
+                <br>• 프리깃함: 서로 다른 자유 비행장(부족 시 하코넨이 오니솝터/캐리올 제거!).</li>
+              <li><strong>대가문 병사:</strong> <strong>정규 유닛 + 이동/전투 시 일반 지휘관(<code>✴️→⚔️1</code>)</strong>. 아트는 모래벌레 타기 불가.</li>
+              <li><strong>우주 프리깃함:</strong> 행동 해결 종료 시 전부 복귀. 일반 "이동수단" 효과 불가.
+                <br>• <strong>고급 병사 수송:</strong> 제거→최대 <strong>3지역</strong> 이동/공격(장애물 무시; 모래벌레 타기 병행 불가).
+                <br>• <strong>공중 폭격(자유 행동):</strong> 제거→연결 구역 수확기 제거(제국 행동 없음) 또는 적 군단 <strong>주사위 3개</strong>(<code>⚔️·✴️</code>마다 명중 1, 전멸 시 수확기 제거, 정착지 파괴 불가).</li>
+              <li><strong>조합 항법사(하코넨):</strong> 코리노 카드로 자유 비행장 배치(라운드 종료 제거). <strong>하늘의 감시자</strong>=제거해 오니솝터처럼 사용, 또는 타 오니솝터 사용 시 대신 제거.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>🏜️ 밀수업자 확장 (Smugglers)</h2>
+            <span class="sec-tag">중립 → 아트 동맹 전환</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>세팅:</strong> 밀수업자 보드에 <strong>거니 할렉+정규 1</strong>, <strong>스타반 튜엑 예지 7칸</strong>. 아트 가문 '밀수업자' 3장→<strong>'무인 오니솝터' 3장</strong> 교체. 하코넨에 밀수 수확기 3·캐리올 1.</li>
+              <li><strong>중립 상태:</strong> 라운드 시작마다 보드에 밀수 정규 +1. 1단계에 하코넨이 밀수 수확기·캐리올 전부 필수 배치. 수확량은 <strong>항상 1점</strong>(깊은 사막도 1점!). 하코넨 이동수단 아님(가문 주사위·하코넨 캐리올 구조 불가). 아트 군단 포획 시 <strong>영구 제거 + 스타반 튜엑 -1칸</strong>.</li>
+              <li><strong>동맹 전환:</strong> 어느 예지 마커든 스타반 튜엑에 도달/통과 시(무인 오니솝터·포획마다 -1칸) → 밀수 수확기·캐리올 영구 제거 → 북극 아래 4구역 빈 사막에 <strong>밀수업자 기지(3등급)</strong> + 스타반·거니·밀수 정규 전원 배치(폭풍·징조 면역) → <strong>밀수업자 주사위</strong> 추가!</li>
+              <li><strong>밀수업자 주사위(사막 지배권 계산 포함 / 멘타트 외 카드 플레이 불가!):</strong>
+                지도력(지휘관 이동 / 밀수 포함 공격) · 전략(1이동 / 밀수 포함 2이동) · 배치(기지에 밀수 2) · 멘타트(카드 1플레이 / 아트 가문 2뽑고 1선택) · 가문(조커).</li>
+              <li><strong>밀수업자 오니솝터:</strong> 무인 오니솝터마다 +1 해금. 1단계 하코넨보다 먼저 비행장 점유. <strong>솝터 전투:</strong> 하코넨 오니솝터 배치 1포기=밀수 오니솝터 1제거. 아트 사용: 제거→2칸 이동/공격(모래벌레 타기 병행 불가).</li>
+              <li><strong>밀수업자 패배:</strong> 기지 파괴 시 하코넨 <strong>패권 0점</strong>, 대신 기지·주사위·밀수 유닛·오니솝터·스타반 영구 제거(거니 잔류).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열: 1인 게임 '마디' + 3~4인 + FAQ 핵심 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>👤 1인 게임 '마디' (솔로 AI 하코넨)</h2>
+            <span class="sec-tag">라운드 종료 패권 +1</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>라운드 시작:</strong> 예지 <strong>2장</strong>. 전술 카드 2장(수확 구역 / 목표 시에치). 코리노 1+하코넨 1 → <strong>증원 카드 더미</strong>(유지).</li>
+              <li><strong>이동수단 배치:</strong> 수확기(수확 구역 내 미인접 깊은사막→미인접 사막→남은 깊은사막→사막) → 캐리올(최다 수확기 보호) → 오니솝터(2칸 시에치 공격 군단 비행장→목표 시에치 빈 비행장; <strong>정찰 불가</strong>).</li>
+              <li><strong>행동 해결:</strong> 플레이어 매 차례 후 하코넨 주사위 1개씩 굴려 즉시 실행(동일 면 3개 이미 있으면 4번째 재굴림). <strong>주요 지휘관 특수 행동 항상 우선!</strong></li>
+              <li><strong>교전 위력:</strong> 유닛 1 / 배치 토큰 2 / 지휘관 1(시에치 등급 0). 동률/개별: 일반지휘관 1 / 정규·주요 2 / 정예 3 / 사다우카·페다이킨 4.</li>
+              <li><strong>지도력/전략 AI:</strong> ① 시에치 공격(위력 초과, 필요 시 오니솝터; 최고 등급→최대 차→무솝터→목표) ② 인접 군단 공격(위력 초과, 오니솝터 불가) ③ 목표 시에치 최단 이동(<strong>이동 불가 경계선 무시!</strong> 위력 부족 시 임시 목표; 정착지 이탈 시 하코넨 배치 토큰 2 배치).</li>
+              <li><strong>멘타트/가문:</strong> 멘타트=반대 덱부터 교대 즉시 플레이(불가 시 증원 더미). 가문=<strong>정예 교체 + 수확기1·오니솝터1 모두 실행</strong>.</li>
+              <li><strong>전투 &amp; 수확(에라타):</strong> 매 전투 라운드 주사위 6개까지 증원 카드 버림. 명중 순: 바샤르(지휘관 1 남김)→정예→사다우카→정규. <strong>전투 중 후퇴 없음</strong>(벌레 등장 시엔 후퇴!), 시에치 공격 계속 명중 1 면제. 수확=낮은 마커 하락 방지 우선→낮은 마커 상승→전원 최상단+7점이면 패권 +1(비축 없음).</li>
+              <li><strong>특수:</strong> 오니솝터 연결 구역의 시에치/배치 토큰은 <strong>게릴라 훈련 자발적 공개 불가</strong>(공격 시 가능). 자발적 공개마다 하코넨 증원 +1(우주 조합 금지령 시 면제).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head red">
+            <h2>👥 3~4인 팀전 &amp; ⚠️ 공식 FAQ 3.2 필수 암기</h2>
+            <span class="sec-tag">핵심 룰 오류 방지</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>3~4인:</strong> 3~4인 대시보드(하코넨 칸2/아트 칸1), 손패 <strong>각 4장</strong>, <strong>침묵의 원뿔 3개</strong>(비밀 상의용). <strong>FAQ 3.2:</strong> 아트 가문도 프레멘 카드 드로우 가능(확인 후 반드시 프레멘에게 전달). 이동수단=하코넨 가문 / 사막 위협=프레멘.</li>
+              <li><strong>4대 공식 패치 (v3.1/3.2):</strong> ① 내려간 <strong>모든</strong> 제국 마커 금지령 활성화 ② 아라킨 파괴로 달성 시 아트 <strong>즉시 승리</strong> ③ 전투 승리 후 <strong>전진 선택화</strong> ④ 3~4인 아트 가문 프레멘 카드 드로우 허용.</li>
+              <li><strong>자주 틀리는 FAQ:</strong>
+                <br>• 하코넨 마지막 주사위 사용 시 아트의 남은 주사위·사막 지배권 전부 소멸.
+                <br>• 자유 행동은 행동 중간에도 가능(오니솝터 1 배치→정찰→같은 자리에 2번째 배치 OK!).
+                <br>• 특수 정예는 <code>✴️</code>으로 만든 <code>🛡️</code>도 무효화 / 정착지 계속하기 명중 1은 남은 <code>🛡️</code>로 방어 불가.
+                <br>• 한 행동 내 2군단 동시 이동 시 <strong>둘 다 도착한 뒤</strong> 벌레의 징조 공개.
+                <br>• 특수 공격(대포 등)으로 시에치 포함 군단 공격 시 <strong>시에치 미공개</strong>.
+                <br>• 가능성 #7 이룰란 공주는 <strong>하와트 제거 시 진입 + 베네 토큰 지급</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (matches.length === 0) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goTo(i) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (i + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function search(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const trimmed = (q || '').trim();
+        if (!trimmed) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, trimmed)); });
+        if (matches.length) goTo(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => search(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); goTo(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; search(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => goTo(idx - 1));
+      nextBtn.addEventListener('click', () => goTo(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; search(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

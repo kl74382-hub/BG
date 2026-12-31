@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>디 마허 (Die Macher) – 통합 웹 매뉴얼 &amp; 재야내각·숙련자·FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1c1917;
+      background-color: #f5f5f4;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 실시간 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #d6d3d1;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #1c1917;
+      color: #fafaf9;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #44403c;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #292524;
+      color: #fde047;
+      border-color: #b45309;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #991b1b;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #7f1d1d;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #7f1d1d;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-diemacher {
+      background: #fef3c7;
+      color: #78350f;
+      border: 1px solid #f59e0b;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fafaf9;
+      border: 1px solid #d6d3d1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #991b1b;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(153, 27, 27, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #57534e;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #1c1917;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #991b1b;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #d6d3d1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #292524;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #fef2f2;
+      border-color: #991b1b;
+      color: #7f1d1d;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #78716c;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #b91c1c;
+    }
+
+    /* 2. 표준 탭 메뉴 바 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #d6d3d1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #292524;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #fafaf9;
+      color: #991b1b;
+      border-color: #fca5a5;
+    }
+    .tab-btn.active {
+      background: #1c1917;
+      color: #fde047;
+      border-color: #1c1917;
+      box-shadow: 0 2px 8px rgba(28, 25, 23, 0.3);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e7e5e4;
+      color: #292524;
+    }
+    .tab-btn.active .tab-count {
+      background: #b91c1c;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e7e5e4;
+    }
+
+    /* 히어로 헤더 (독일 삼색 악센트) */
+    .game-hero {
+      border-bottom: 3px solid #1c1917;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      position: relative;
+    }
+    .tricolor-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1c1917 0%, #1c1917 33.3%, #b91c1c 33.3%, #b91c1c 66.6%, #d97706 66.6%, #eab308 100%);
+      margin-bottom: 14px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #1c1917;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #44403c;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f5f5f4;
+      color: #292524;
+      border: 1px solid #d6d3d1;
+    }
+    .pill.charcoal { background: #292524; color: #ffffff; border-color: #1c1917; }
+    .pill.crimson  { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+    .pill.gold     { background: #fef3c7; color: #78350f; border-color: #f59e0b; }
+    .pill.green    { background: #f0fdf4; color: #166534; border-color: #86efac; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #fafaf9;
+      border: 1px solid #e7e5e4;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #57534e;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #d6d3d1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #292524;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #fef2f2;
+      border-color: #991b1b;
+      color: #7f1d1d;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1c1917;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2.5px solid #991b1b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.gold {
+      color: #78350f;
+      border-bottom-color: #d97706;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #1c1917;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f5f5f4;
+      border: 1px solid #d6d3d1;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1c1917;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #1c1917 0%, #44403c 48%, #991b1b 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 110px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fde047; }
+    .flow-node span { font-size: 11.2px; color: #fafaf9; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e7e5e4;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #292524;
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .rule-table.light-head th {
+      background: #fef3c7;
+      color: #78350f;
+      border-color: #fcd34d;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #fafaf9;
+    }
+    .row-green td { background: #f0fdf4 !important; }
+    .row-amber td { background: #fffbeb !important; }
+    .row-red td   { background: #fef2f2 !important; }
+    .row-stone td { background: #f5f5f4 !important; }
+
+    /* 공식 박스 (어두운 배경 고대비) */
+    .formula-box {
+      background: linear-gradient(135deg, #1c1917 0%, #292524 100%);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 12px 0 16px 0;
+      border-left: 5px solid #eab308;
+    }
+    .formula-box .formula-title {
+      margin: 0 0 6px 0;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fde047;
+    }
+    .formula-box .formula-eq {
+      font-size: 16px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.2px;
+      margin-bottom: 6px;
+    }
+    .formula-box .formula-note {
+      font-size: 12px;
+      color: #e7e5e4;
+      margin: 0;
+    }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #f5f5f4;
+      border: 1px solid #d6d3d1;
+      border-left: 4px solid #292524;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #1c1917;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #b91c1c;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 정당 뱃지 (고대비 준수) */
+    .party-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 8px 0 14px 0;
+    }
+    .party-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+    .party-cdu   { background: #1c1917; color: #ffffff; border: 1px solid #0c0a09; }
+    .party-spd   { background: #b91c1c; color: #ffffff; border: 1px solid #7f1d1d; }
+    .party-grune { background: #15803d; color: #ffffff; border: 1px solid #14532d; }
+    .party-fdp   { background: #fef08a; color: #713f12; border: 1px solid #ca8a04; }
+    .party-linke { background: #6b21a8; color: #ffffff; border: 1px solid #581c87; }
+
+    /* 시맨틱 뱃지 */
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-charcoal { background: #292524; color: #ffffff; border: 1px solid #1c1917; }
+    .bt-crimson  { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-gold     { background: #fef3c7; color: #78350f; border: 1px solid #fcd34d; }
+    .bt-green    { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .bt-purple   { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .bt-bang     { background: #b91c1c; color: #ffffff; border: 1px solid #7f1d1d; }
+
+    /* 2단 그리드 & 미니 카드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #fafaf9;
+      border: 1px solid #d6d3d1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #1c1917;
+      border-bottom: 1px solid #e7e5e4;
+      padding-bottom: 5px;
+    }
+
+    /* 재야내각 카드 (어두운 헤더 고대비 명시) */
+    .cabinet-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .cabinet-card {
+      border: 1px solid #d6d3d1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .cabinet-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+      background: linear-gradient(135deg, #1c1917 0%, #44403c 100%);
+    }
+    .cabinet-header.heavy {
+      background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%);
+    }
+    .cabinet-header .cabinet-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .cabinet-header .cabinet-cost {
+      font-size: 11px;
+      font-weight: 800;
+      color: #1c1917;
+      background: #fde047;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .cabinet-body {
+      padding: 10px 13px;
+      font-size: 12.6px;
+    }
+    .cabinet-body ul {
+      margin: 4px 0 0 0;
+      padding-left: 17px;
+    }
+
+    /* 배너 (어두운 배경 고대비 명시) */
+    .exp-banner {
+      background: linear-gradient(135deg, #1c1917 0%, #44403c 50%, #991b1b 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner.gold-dark {
+      background: linear-gradient(135deg, #1c1917 0%, #78350f 65%, #92400e 100%);
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f5f5f4;
+    }
+
+    /* 미디어 유력인사 트랙 시각화 */
+    .vip-track {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin: 10px 0 14px 0;
+    }
+    .vip-slot {
+      border-radius: 8px;
+      padding: 8px 4px;
+      text-align: center;
+      border: 1px solid #d6d3d1;
+    }
+    .vip-slot.long-only {
+      background: #f5f5f4;
+      color: #44403c;
+    }
+    .vip-slot.both-modes {
+      background: #292524;
+      color: #ffffff;
+      border-color: #1c1917;
+    }
+    .vip-slot .vip-pts {
+      font-size: 16px;
+      font-weight: 900;
+      display: block;
+    }
+    .vip-slot.both-modes .vip-pts {
+      color: #fde047;
+    }
+    .vip-slot .vip-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      display: block;
+      margin-top: 2px;
+    }
+    .vip-slot.both-modes .vip-lbl {
+      color: #e7e5e4;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #d6d3d1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #fafaf9;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #1c1917;
+      border-bottom: 1px solid #e7e5e4;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #292524;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #713f12;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #991b1b;
+      color: #ffffff;
+      outline: 2px solid #1c1917;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #fafaf9;
+      border: 1px solid #e7e5e4;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #1c1917;
+      background: #ffffff;
+      border: 1px solid #d6d3d1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #991b1b;
+      box-shadow: 0 0 0 2px rgba(153, 27, 27, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #1c1917;
+      color: #ffffff;
+      border: 1px solid #0c0a09;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #991b1b; border-color: #7f1d1d; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #292524;
+      border: 1px solid #d6d3d1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #fef2f2; border-color: #991b1b; color: #7f1d1d; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #d6d3d1;
+      border-left: 4px solid #991b1b;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #1c1917; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #57534e;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #292524;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .cabinet-grid { grid-template-columns: 1fr; }
+      .vip-track { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .tricolor-bar, .flow-bar, .exp-banner, .cabinet-header, .formula-box,
+      .rule-table th, .vip-slot, .party-badge, .info-box, .warn-box, .tip-box,
+      .badge-type, .pill, .row-green td, .row-amber td, .row-red td, .row-stone td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="DieMacher_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-diemacher">🗳️ Die Macher</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·재야내각·연정·숙련자·FAQ 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-cabinet">
+      <span>🏛️ 재야내각 도감 &amp; 7회 투표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 에라타 &amp; FAQ</span>
+      <span class="tab-count">10</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <div class="tricolor-bar"></div>
+      <h1 class="game-hero-title">
+        <span>🗳️ 디 마허 (Die Macher)</span>
+      </h1>
+      <p class="game-hero-subtitle">
+        독일 5대 정당의 당대표가 되어 강령 수정·미디어 장악·전당대회·재야내각·여론조사 경매로 연방 총선을 제패하는 클래식 정치 전략 게임 — 2019 개정판(Spielworxx · 별빛바다 한국어판) 기본 4회 투표 + 숙련자 7회 투표 통합 참조표
+      </p>
+      <div class="meta-pills">
+        <span class="pill charcoal">👥 3~5인</span>
+        <span class="pill crimson">🔄 짧은 게임 4R(투표 4회) / 긴 게임 5R(투표 7회)</span>
+        <span class="pill gold">⚖️ 정치 전략 · 경매 · 구역 영향력</span>
+        <span class="pill green">✍️ Karl-Heinz Schmiel (BGG #1)</span>
+        <span class="pill">📘 2019 개정 한국어판 v1.0 (별빛바다)</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (클릭 시 해당 탭 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-setup" class="chip-link">1. 세팅 &amp; 시작 옵션 5종</a>
+        <a href="#sec-prep" class="chip-link">2. 준비(경매·강령)</a>
+        <a href="#sec-placement" class="chip-link">3. 배치(미디어·전당대회·의원)</a>
+        <a href="#sec-changes" class="chip-link">4. 변화(의원행동·여론·조사경매)</a>
+        <a href="#sec-election" class="chip-link">5. 투표·연정·자금·최종승점</a>
+        <a href="#sec-cabinet" class="chip-link">🏛️ 재야내각 8인 도감</a>
+        <a href="#sec-longgame" class="chip-link">🔥 숙련자 규칙(투표 7회)</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 에라타 &amp; FAQ 10선</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 (기본 게임) ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+
+      <div class="flow-bar">
+        <div class="flow-node"><strong>준비 (1~2단계)</strong><span>1. 시작 플레이어 경매<br>2. 강령 수정</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>배치 (3~5단계)</strong><span>3. 미디어 · 4. 전당대회<br>5. 재야내각 의원 배치</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>변화 (6~8단계)</strong><span>6. 의원 행동 · 7. 여론 교체<br>8. 여론조사 경매</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>투표 &amp; 정산 (9단계)</strong><span>a.득표 변환 · b.투표 결과<br>c.자금 확보 · d.다음 준비</span></div>
+      </div>
+
+      <!-- 1. 게임 구성 & 초기 세팅 -->
+      <h2 id="sec-setup" class="section-header">1. 게임 구성 · 5대 정당 · 초기 세팅 (A~J단계)</h2>
+
+      <div class="party-row">
+        <span class="party-badge party-cdu">⚫ CDU/CSU (기독교민주/사회연합)</span>
+        <span class="party-badge party-spd">🔴 SPD (사회민주당)</span>
+        <span class="party-badge party-grune">🟢 Bündnis 90/Grüne (동맹90/녹색당)</span>
+        <span class="party-badge party-fdp">🟡 FDP (자유민주당)</span>
+        <span class="party-badge party-linke">🟣 Linke (좌파당)</span>
+      </div>
+
+      <p><strong>독일 7대 정치 쟁점:</strong> <code>교육</code> · <code>디지털화</code> · <code>유전공학</code> · <code>국가안보</code> · <code>복지국가(사회복지)</code> · <code>환경</code> · <code>교통</code> — 각 쟁점마다 긍정(<code>+</code>)과 부정(<code>-</code>) 입장이 존재합니다. (강령 카드 56장 = 쟁점별 <code>+</code>/<code>-</code> 각 4장, 여론 카드 42장 = 쟁점별 <code>+</code>/<code>-</code> 각 3장)</p>
+
+      <div class="warn-box">
+        <strong>📦 짧은 게임(기본 · 투표 4회) 시작 전 상자로 치울 구성물 3종 (단계 A):</strong><br>
+        ① <strong>투표함 마커 1개</strong> (1개만 사용) &nbsp;|&nbsp; ② <strong>시계 아이콘(🕒)이 없는 거물급 재야내각 카드</strong> (정당당 3장씩) &nbsp;|&nbsp; ③ <strong>미디어 마커 정당당 1개씩</strong> (각자 4개만 사용). <em>※ 미디어 유력인사 구역도 어두운 배경의 오른쪽 4칸(<code>10·9·8·7</code>)만 사용합니다.</em>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🗺️ 보드 &amp; 카드 세팅 (B~F단계)</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>연방주 보드 4개 (B):</strong> 서로 붙여 중앙 배치. 옆에 보조 보드 및 지폐 더미(비밀 정보: 뒷면 동일) 배치.</li>
+            <li><strong>연방주 카드 16장 (C):</strong> 대형 8장 / 소형(<code>*</code> 표시) 8장으로 분류 → 각각 <strong>2장씩</strong> 뽑아 4개 보드에 무작위 앞면 배치. <strong>최대 승점 숫자가 가장 작은 연방주</strong>에 <strong>투표함 마커</strong> 배치(1라운드 투표 주).</li>
+            <li><strong>여론 보드 &amp; 카드 (D):</strong> 7개 쟁점마다 <code>+</code>·<code>-</code> 각 1장씩 여론 진열대에 배치. 나머지를 섞어 여론 덱 구성 후 16장을 뽑아 각 연방주에 4장씩 뒷면 배치 → <strong>투표 주 4장 → 시계 방향 3장 → 2장 → 1장</strong> 앞면 공개.<br>
+              <em>※ 한 연방주에 동일 쟁점(<code>+</code>/<code>-</code> 무관) 2장 불가! 중복 시 버리고 덱에서 새로 뽑음.</em></li>
+            <li><strong>여론조사 덱 (E):</strong> 10장 셔플해 여론조사 보드에 뒷면 배치(뒷면에 <code>+2</code> 정당 표시).</li>
+            <li><strong>강령 보드 (F):</strong> 56장 셔플해 덱 구성 후 인원수만큼 진열대 공개: <strong>3인 = 5칸 / 4인 = 7칸 / 5인 = 8칸</strong>.</li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>👤 정당 세팅 · 강령 드래프트 · 시작 옵션 (G~J단계)</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>개인 구성물 (G):</strong> 재야내각 카드 5장(🕒) + 기부금 카드 3장(앞 공간 뒷면), 일반 마커 9개(<code>50</code> 표시 5개는 연방주 4곳 득표수 <code>0</code>칸 + 지지기반 <strong><code>10</code>칸</strong>에 <code>50</code>이 안 보이게 배치; 나머지 4개는 각 주 지지율 <strong><code>0</code>칸</strong>), 개인 공급처에 미디어 마커 <strong>4개</strong> + 전당대회 큐브 <strong>20개</strong>, 시작 자금 <strong><code>30,000 €</code></strong>.</li>
+            <li><strong>강령 5장 드래프트 (H):</strong> 각자 강령 덱에서 <strong>7장</strong> 드로우 → 동시 1장 선택(앞에 뒷면) 후 나머지 왼쪽 전달 × <strong>4회 반복</strong>(4장 확보 + 손에 남은 3장 합산 = 총 7장) → <strong>쟁점이 모두 다른 5장</strong>을 골라 동시 앞면 공개 → 남은 2장 중 <strong>1장 손패 유지</strong>, 1장 버림.<br>
+              <em>※ 예외: 7장의 쟁점이 5종류 미만이면 가능한 만큼만 고르고 나머지 공개 버림 → 버린 수만큼 덱에서 새로 뽑아 보충.</em></li>
+            <li><strong>마커 보드 (I):</strong> 더블 마커 4개 배치. 정당 마커 셔플해 쌓기(맨 위 = <strong>예비 시작 플레이어</strong>).</li>
+            <li><strong>시작 옵션 묶음 (J):</strong> 승점기록표 앞면 <strong>5개 묶음 중 1개</strong> 선택 → 각 옵션을 4개 연방주 중 원하는 곳에 비밀 배정(같은 주 중복 배정 가능) → 동시 공개 후 즉시 실행.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h3>📋 승점기록표 앞면: 시작 옵션 묶음 5종 전체 목록</h3>
+      <table class="rule-table light-head">
+        <thead>
+          <tr>
+            <th style="width:90px;">묶음</th>
+            <th>포함된 5개 옵션 슬롯 (각 슬롯에 원하는 연방주 기입)</th>
+            <th style="width:210px;">전술적 성향</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>묶음 1 (좌상)</strong></td>
+            <td>전당대회 <code>+3</code> × 3 &nbsp;|&nbsp; 지지율 <code>+1</code> × 1 &nbsp;|&nbsp; 미디어 <code>+1</code> × 1</td>
+            <td>전당대회 9큐브 집중 + 미디어 선점</td>
+          </tr>
+          <tr>
+            <td><strong>묶음 2 (우상)</strong></td>
+            <td>전당대회 <code>+3</code> × 3 &nbsp;|&nbsp; 득표수 <code>+6</code> × 1 &nbsp;|&nbsp; 미디어 <code>+1</code> × 1</td>
+            <td>전당대회 9큐브 + 초기 득표수 &amp; 미디어</td>
+          </tr>
+          <tr>
+            <td><strong>묶음 3 (좌중)</strong></td>
+            <td>전당대회 <code>+3</code> × 2 &nbsp;|&nbsp; 지지율 <code>+1</code> × 2 &nbsp;|&nbsp; 득표수 <code>+6</code> × 1</td>
+            <td>지지율 2곳 상승 + 초반 연방주 몰아치기</td>
+          </tr>
+          <tr>
+            <td><strong>묶음 4 (우중)</strong></td>
+            <td>전당대회 <code>+3</code> × 2 &nbsp;|&nbsp; 득표수 <code>+6</code> × 2 &nbsp;|&nbsp; 지지율 <code>+1</code> × 1</td>
+            <td>초반 득표수 +12 확보(경매인·득표 우위)</td>
+          </tr>
+          <tr>
+            <td><strong>묶음 5 (좌하)</strong></td>
+            <td>전당대회 <code>+3</code> × 2 &nbsp;|&nbsp; 지지율 <code>+1</code> × 1 &nbsp;|&nbsp; 득표수 <code>+6</code> × 1 &nbsp;|&nbsp; 미디어 <code>+1</code> × 1</td>
+            <td>4대 요소 균형 배분형</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:12px; color:#57534e;">※ 각 아이콘 효과: <strong>전당대회 +3</strong> = 개인 공급처 큐브 3개 배치 / <strong>지지율 +1</strong> = 해당 주 지지율 +1칸(범위 <code>-3</code>~<code>+4</code>) / <strong>미디어 +1</strong> = 해당 주 미디어 칸에 1개 배치 / <strong>득표수 +6</strong> = 해당 주 득표수 트랙 +6칸.</p>
+
+      <!-- 2. 준비 단계 -->
+      <h2 id="sec-prep" class="section-header">2. 준비 단계 (1. 시작 플레이어 경매 · 2. 강령 수정)</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>1️⃣ 시작 플레이어 결정하기 (비밀 경매)</h4>
+          <ul>
+            <li>승점기록표 앞면 우하단 라운드 칸(1~4, 긴 게임 5)에 <strong>입찰 금액을 비밀리에 기입</strong> 후 동시 공개.</li>
+            <li><code>0 €</code> 입찰 가능. <strong>보유 금액 초과 입찰 엄격 금지</strong>(위반 시 8단계와 동일한 징계 적용!).</li>
+            <li><strong>최고 입찰자만</strong> 입찰금을 은행에 지불하고 시작 플레이어가 됨(정당 마커를 더미 맨 위에 올림).</li>
+            <li><strong>최고 금액 동률 시:</strong> 동점자들끼리 <strong>공개 재입찰</strong> 진행. <strong>이전 라운드 시작 플레이어(1R는 예비 시작 플레이어)의 오른쪽 플레이어</strong>(또는 오른쪽으로 가장 가까운 동점자)부터 금액 상향 또는 패스. 전원 패스 시 <strong>마지막으로 패스한 플레이어</strong>가 시작 플레이어!</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>2️⃣ 강령 수정하기 (시작 플레이어부터 시계 방향 1회씩)</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>카드 수급 (택1):</strong><br>
+              a) 강령 덱에서 1장 + 강령 진열대에서 1장 손에 들기<br>
+              b) 강령 진열대 카드 <strong>전부 버리고</strong> 덱에서 새로 보충한 뒤, 진열대에서 <strong>1장</strong>만 손에 들기</li>
+            <li><strong>강령 교체:</strong> 자기 앞 강령 5장 중 <strong><code>0~2장</code></strong>을 손패 카드와 교체(기존 강령은 버림 더미로). <strong>쟁점 중복 절대 금지!</strong></li>
+            <li><strong>손패 정리:</strong> 손에 든 카드를 <strong>정확히 1장만 남기고</strong> 나머지 전부 버림.</li>
+            <li><strong>진열대 보충:</strong> 진열대 빈칸을 강령 덱에서 채움(덱 소진 시 버림 더미 재셔플).</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 3. 배치 단계 -->
+      <h2 id="sec-placement" class="section-header">3. 배치 단계 (3. 미디어 · 4. 전당대회 · 5. 재야내각 배치)</h2>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:155px;">단계</th><th>진행 절차 및 세부 규칙</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>3. 미디어 영향력 확보</strong></td>
+            <td>
+              • 시작 플레이어부터 시계 방향으로 <strong>계속 순환</strong>하며 <code>[미디어 마커 배치]</code> 또는 <code>[패스 선언]</code> 중 택1.<br>
+              • <strong>배치:</strong> 은행에 <strong><code>5,000 €</code></strong> 지불 → 개인 공급처 미디어 마커 1개를 원하는 연방주 빈 미디어 칸에 배치.<br>
+              • 연방주마다 미디어 칸은 <strong>총 5칸</strong>(누구든 배치 가능, 5칸 모두 차면 추가 배치 불가).<br>
+              • <strong>패스 후 재참여 가능:</strong> 패스해도 다음 차례가 돌아오면 다시 배치 가능. <strong>모든 플레이어가 연속 패스</strong>하면 단계 종료.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>4. 전당대회 개최</strong></td>
+            <td>
+              • 시작 플레이어부터 시계 방향으로 <strong>각자 1차례씩</strong>, 원하는 연방주들에 전당대회 큐브를 한꺼번에 구입·배치.<br>
+              • <strong>비용은 연방주마다 별도 계산</strong>(아래 비용표 참조).<br>
+              • <strong>상한선 &amp; 강제 변환:</strong> 연방주당 정당별 최대 <strong>8개</strong>. 어떤 연방주에 자기 큐브가 8개 모였다면 <strong>그 라운드 9a 단계에서 반드시 해당 주 큐브 전부를 득표수로 변환</strong>해야 함.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>5. 재야내각 의원 배치</strong></td>
+            <td>
+              • 시작 플레이어부터 시계 방향으로 <strong>각자 1차례씩</strong>, 원하는 연방주 <strong><code>0~4곳</code></strong>을 선택해 보드 옆에 의원 카드 <strong>주당 1장씩 뒷면</strong> 배치.<br>
+              • <strong>배치 무료</strong>(비용은 6단계 공개 시 지불). 연방주마다 <strong>놓인 순서대로 일렬</strong>로 배치(행동 순서가 됨!).<br>
+              • 의원 카드는 게임 전체에서 <strong>1회용</strong>(6단계 종료 후 게임에서 영구 제거).
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>💶 4단계 전당대회 큐브 구입 비용표 (연방주별 개별 계산)</h3>
+      <table class="rule-table light-head" style="text-align:center;">
+        <thead>
+          <tr>
+            <th style="text-align:center;">배치 큐브 수</th>
+            <th style="text-align:center;">1개</th>
+            <th style="text-align:center;">2개</th>
+            <th style="text-align:center;">3개</th>
+            <th style="text-align:center;">4개</th>
+            <th style="text-align:center;">5개</th>
+            <th style="text-align:center;">6개</th>
+            <th style="text-align:center;">7개</th>
+            <th style="text-align:center;">8개</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align:center;"><strong>비용 (€)</strong></td>
+            <td style="text-align:center;"><code>1,000</code></td>
+            <td style="text-align:center;"><code>2,000</code></td>
+            <td style="text-align:center;"><code>3,000</code></td>
+            <td style="text-align:center;"><code>5,000</code></td>
+            <td style="text-align:center;"><code>7,000</code></td>
+            <td style="text-align:center;"><code>10,000</code></td>
+            <td style="text-align:center;"><code>15,000</code></td>
+            <td style="text-align:center;"><code>20,000</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 4. 변화 단계 -->
+      <h2 id="sec-changes" class="section-header">4. 변화 단계 (6. 재야내각 행동 · 7. 여론 바꾸기 · 8. 여론조사 경매)</h2>
+
+      <p>6~8단계는 모두 <strong>“이번 라운드에 투표가 실시될 연방주”</strong>부터 시작해 <strong>시계 방향</strong>으로 한 연방주씩 순서대로 처리합니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:155px;">단계</th><th>핵심 해결 절차 &amp; 제한 규칙</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-amber">
+            <td><strong>6. 재야내각 의원 행동</strong></td>
+            <td>
+              ① 해당 연방주에 배치된 의원을 <strong>전부 앞면 공개</strong> → 각자 해당 의원 비용을 은행에 지불. <em>(돈이 부족하거나 지불 거부 시 행동 없이 즉시 게임에서 제거)</em><br>
+              ② <strong>배치된 순서대로</strong> 각 의원의 <strong>주요 행동(상단)</strong>을 수행할 수 있고, 이어서 <strong>부가 행동(하단) 중 1개</strong> 수행 가능.<br>
+              ③ <span class="badge-type bt-bang">! 주당 1회 제한</span> 느낌표(<code>!</code>) 행동(더블 마커 배치/제거, 미디어 제거, 타인 지지율 -1)은 <strong>모든 정당을 통틀어 해당 연방주에서 이번 라운드에 단 1회만</strong> 수행 가능!<br>
+              ④ 단계 종료 시 배치됐던 모든 의원 카드는 <strong>게임에서 영구 제거</strong>. <em>(8인 전체 스펙은 <code>🏛️ 재야내각 도감</code> 탭 참조)</em>
+            </td>
+          </tr>
+          <tr class="row-stone">
+            <td><strong>7. 여론 바꾸기</strong></td>
+            <td>
+              • 해당 연방주에 미디어 마커를 <strong>단독 최다</strong> 배치한 플레이어만 미디어 장악 인정(<strong>동률이면 장악 실패</strong>).<br>
+              • 장악자는 그 연방주에 공개된 여론 카드 1장을 버림 더미로 버리고, <strong>여론 진열대</strong>에서 원하는 카드 1장을 가져와 교체.<br>
+              • <strong>제한 3가지:</strong> ① 동일 쟁점(<code>+</code>/<code>-</code> 무관) 중복 불가 ② <strong>더블 마커(<code>2x</code>)가 놓인 여론 카드는 버릴 수 없음</strong> ③ 여론 진열대의 빈칸은 게임 중 <strong>다시 채우지 않음</strong> *(긴 게임 3R 종료 시에만 일괄 보충)*.
+            </td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>8. 여론조사 경매</strong></td>
+            <td>
+              • 연방주마다 여론조사 덱 맨 위 카드 1장을 경매(뒷면에 지지율 <code>+2</code> 오르는 정당 표시).<br>
+              • <strong>경매인:</strong> 해당 주 현재 <strong>최다 득표자</strong>(동률: 시작 플레이어 또는 시계 방향으로 가장 가까운 플레이어).<br>
+              • <strong>진행:</strong> 경매인 왼쪽부터 시계 방향으로 <strong>1바퀴</strong> 입찰(직전가보다 상향, 최저 <code>0 €</code>) 또는 패스 → <strong>경매인이 마지막</strong>으로 입찰/패스하고 즉시 종료.<br>
+              • <strong>낙찰자 선택 (비용 지불 후 확인):</strong><br>
+                &nbsp;&nbsp;ⓐ <strong>미발표:</strong> 카드를 버리고 자기 <strong>지지기반 <code>+3점</code></strong>.<br>
+                &nbsp;&nbsp;ⓑ <strong>발표 (자신의 지지율이 오르는 카드일 때만 가능!):</strong> 카드대로 <strong>자신 지지율 상승 + 타 2정당 지지율 하락</strong> 적용(타 정당 상승은 적용 안 함, 미참여 정당 무시). <strong>예외: 해당 주 미디어 단독 장악 정당은 여론조사 발표로 지지율이 내려가지 않음!</strong>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="warn-box">
+        <strong>🚨 보유금 초과 입찰 징계 규칙 (1단계 &amp; 8단계 공통):</strong><br>
+        자신의 보유 현금을 초과해 입찰한 경우 즉시 <strong>① 보유 현금 전액 은행 몰수 ② 정당 지지기반 <code>-10점</code> ③ (8단계) 이번 단계의 남은 여론조사 경매 참가 금지</strong> 징계를 받으며, 다른 플레이어들은 해당 경매를 처음부터 다시 시작합니다.
+      </div>
+
+      <!-- 5. 득표수 평가 & 연방주 투표 -->
+      <h2 id="sec-election" class="section-header">5. 득표수 평가 &amp; 연방주 투표 (9a~9d단계 &amp; 최종 승점)</h2>
+
+      <h3>9a. 전당대회-득표수 변환 (반시계 방향 · 투표 주 마지막!)</h3>
+      <ul>
+        <li><strong>진행 순서:</strong> 이번 라운드에 투표할 연방주가 <strong>마지막</strong>이 되도록, 그 <strong>반시계 방향 옆 연방주</strong>부터 시작해 한 주씩 반시계 방향으로 진행. 각 주 내 플레이어 순서는 시작 플레이어부터 시계 방향(편의상 보드 정당 순서도 가능).</li>
+        <li><strong>변환 조건:</strong>
+          <ul>
+            <li><strong>미투표 연방주:</strong> 자기 전당대회 큐브 <strong>최소 4개 이상</strong>을 한 번에 변환하거나 패스. <em>(단, 큐브가 8개면 강제 전부 변환!)</em></li>
+            <li><strong>이번 라운드 투표 연방주:</strong> 보유한 전당대회 큐브 <strong>전부를 반드시 변환</strong>.</li>
+            <li><strong>큐브 0개:</strong> 지지율·쟁점이 아무리 좋아도 변환 불가.</li>
+          </ul>
+        </li>
+        <li>변환에 사용한 전당대회 큐브는 모두 <strong>개인 공급처로 회수</strong>합니다.</li>
+      </ul>
+
+      <div class="formula-box">
+        <div class="formula-title">📐 전당대회-득표수 변환 공식</div>
+        <div class="formula-eq">(변환할 전당대회 큐브 수 + 해당 주 지지율) × 쟁점 계산값 = 획득 득표수</div>
+        <p class="formula-note">
+          • <strong>쟁점 계산값:</strong> 내 강령 5장과 해당 주 공개 여론 4장을 비교해 동일 쟁점마다 <strong>입장 일치 <code>+1</code></strong> / <strong>입장 반대 <code>-1</code></strong> / 나머지 <code>0</code>. <strong>더블 마커(<code>2x</code>)</strong> 카드는 2배(<code>+2</code> / <code>0</code> / <code>-2</code>).<br>
+          • <strong>최솟값 보정:</strong> 앞 괄호(<code>큐브+지지율</code>) 또는 뒷 괄호(<code>쟁점 계산값</code>)가 <strong><code>0</code> 이하이면 각각 <code>+1</code>로 취급</strong>합니다. (예: <code>(1 + -3) × -2 → 1 × 1 = 1표</code>)
+        </p>
+      </div>
+
+      <h3>9b. 연방주 투표 결과 적용 (득표수 승점 · 선거 승리 · 미디어 유력인사)</h3>
+      <ol>
+        <li><strong>득표수 승점:</strong> 연방주 카드 하단 구간표(<code>5-9</code> / <code>10-19</code> / <code>20-29</code> / <code>30-39</code> / <code>40-49</code> / <code>50+</code>)에 따라 승점 기록. <strong>최소 5표 이상</strong> 획득해야 승점 발생(0~4표 = 0점).</li>
+        <li><strong>선거 승리 &amp; 미디어 유력인사 구역 이동:</strong> 아래 4가지 상황 중 해당되는 1가지를 적용합니다.</li>
+      </ol>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:170px;">투표 결과 상황</th><th style="width:115px;">선거 승리 승점</th><th>미디어 유력인사 구역 이동 (현재 투표 차수 칸)</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td><strong>① 단독 50표 초과</strong><br>(1정당만 50+표)</td>
+            <td>단독 승리 정당<br><strong><code>+12점</code></strong></td>
+            <td>승리 정당의 미디어 마커가 해당 주에 <strong>1개 이상</strong> 있으면 그중 1개를 유력인사 구역으로 이동.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>② 복수 50표 초과</strong><br>(2정당 이상 50+표)</td>
+            <td>50+ 정당 <strong>각각<br><code>+10점</code></strong></td>
+            <td>그중 <strong>최다 득표 정당</strong>(동률이면 공동 승자 전원)이 해당 주에 미디어 마커 1+ 보유 시 1개 이동.</td>
+          </tr>
+          <tr class="row-stone">
+            <td><strong>③ 50+ 없음 → 연립정부</strong><br>(2정당 합 &gt; 50표)</td>
+            <td>연정 2정당 <strong>각각<br><code>+7점</code></strong></td>
+            <td>연정 구성 2정당 중 해당 주에 미디어 마커 1+ 보유한 정당은 각 1개씩 이동.<br>
+              <em>※ 연정 규칙: 최다 득표 정당(동률 시 시작 플레이어 시계 방향 우선)이 파트너 물색. <strong>정확히 2정당만</strong> 가능(3정당 불가), 두 정당 득표 합 <strong>50표 초과</strong> 필수, <strong>서로의 강령이 가장 많이 일치하는 정당</strong> 우선(동률 시 시작 플레이어 시계 방향 우선).</em></td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>④ 연립정부 구성 불가</strong></td>
+            <td>최다 득표 정당(들)<br><strong>각 <code>+5점</code></strong></td>
+            <td>승리 정당 자격 이동 없음 *(아래 '어느 경우든' 미디어 단독 장악자 조항은 별도 적용)*.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>📺 어느 경우든 추가 적용 (미디어 단독 장악자 특권):</strong> 위 ①~④와 무관하게, 해당 연방주의 <strong>미디어 단독 장악 정당</strong>이 승리 정당에 포함되지 않았다면, 그 정당도 자기 미디어 마커 1개를 해당 주에서 <strong>미디어 유력인사 구역</strong>으로 옮깁니다!
+      </div>
+
+      <h3>📺 미디어 유력인사 구역 승점 트랙 (게임 종료 시 득점)</h3>
+      <div class="vip-track">
+        <div class="vip-slot long-only"><span class="vip-pts">13</span><span class="vip-lbl">긴 1차</span></div>
+        <div class="vip-slot long-only"><span class="vip-pts">12</span><span class="vip-lbl">긴 2차</span></div>
+        <div class="vip-slot long-only"><span class="vip-pts">11</span><span class="vip-lbl">긴 3차</span></div>
+        <div class="vip-slot both-modes"><span class="vip-pts">10</span><span class="vip-lbl">짧 1R / 긴 4차</span></div>
+        <div class="vip-slot both-modes"><span class="vip-pts">9</span><span class="vip-lbl">짧 2R / 긴 5차</span></div>
+        <div class="vip-slot both-modes"><span class="vip-pts">8</span><span class="vip-lbl">짧 3R / 긴 6차</span></div>
+        <div class="vip-slot both-modes"><span class="vip-pts">7</span><span class="vip-lbl">짧 4R / 긴 7차</span></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>9c. 자금 확보 (4라운드 생략)</h4>
+          <p style="font-size:12px;">시작 플레이어부터 시계 방향으로 3가지 정산:</p>
+          <ul>
+            <li><strong>연방주 지원금:</strong> 방금 투표에서 <strong>득표수로 얻은 승점 1점당 <code>1,000 €</code></strong> <em>(선거 승리 승점 제외!)</em></li>
+            <li><strong>지지기반 수입:</strong> 현재 지지기반 규모 <strong>1점당 <code>1,000 €</code></strong>.</li>
+            <li><strong>기부금 카드 (1장 선택 후 영구 제거):</strong></li>
+          </ul>
+          <table class="rule-table light-head" style="margin:6px 0 0 0; font-size:12px;">
+            <thead>
+              <tr><th>기부금 카드</th><th>수락 시 (돈 / 기반)</th><th>거절 시 (기반)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>10,000 €</strong></td><td><code>+10,000 €</code> / 기반 <strong><code>-1</code></strong></td><td>기반 <strong><code>+1점</code></strong></td></tr>
+              <tr><td><strong>20,000 €</strong></td><td><code>+20,000 €</code> / 기반 <strong><code>-2</code></strong></td><td>기반 <strong><code>+3점</code></strong></td></tr>
+              <tr><td><strong>30,000 €</strong></td><td><code>+30,000 €</code> / 기반 <strong><code>-3</code></strong></td><td>기반 <strong><code>+5점</code></strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mini-card">
+          <h4>9d. 다음 라운드 준비 (4R 생략) &amp; 🏆 최종 승점</h4>
+          <p style="font-size:12px; font-weight:800; color:#991b1b; margin-bottom:4px;">▶ 9d. 다음 라운드 준비 (시작 플레이어 수행)</p>
+          <ol style="margin:0 0 10px 0; padding-left:18px; font-size:12.3px;">
+            <li>투표 끝난 연방주 보드 제거(모든 마커 개인 공급처 반환, 여론 카드 버림 더미).</li>
+            <li>남은 연방주 보드마다 뒷면 여론 카드 <strong>1장씩 공개</strong>(동일 쟁점 중복 시 버리고 새 카드 교체).</li>
+            <li><strong>강령 진열대 전량 교체</strong>(모두 버리고 새로 보충).</li>
+          </ol>
+          <p style="font-size:12px; font-weight:800; color:#1c1917; margin-bottom:4px;">▶ 🏆 최종 승점 계산 (4R 9b 완료 직후)</p>
+          <ul style="margin:0; padding-left:18px; font-size:12.3px;">
+            <li><strong>누적 승점:</strong> 4회 연방주 득표수 승점 + 선거 승리 승점</li>
+            <li><strong>미디어 승점:</strong> 미디어 유력인사 구역에 놓인 내 마커 칸 숫자 합</li>
+            <li><strong>지지기반 승점:</strong> 현재 지지기반 규모 <strong>1점당 <code>1점</code></strong></li>
+            <li><strong>남은 재정 승점:</strong> 현금 <strong>1위 <code>+6점</code> / 2위 <code>+3점</code></strong> <em>(공동 1·2위는 나누지 않고 해당 등수 점수 전원 동일 지급)</em></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: 재야내각 도감 & 숙련자 7회 투표 ==================== -->
+    <div id="tab-cabinet" class="tab-content" style="display:none;">
+      <div class="exp-banner">
+        <h2 class="exp-title">🏛️ 재야내각 의원 8인 도감 &amp; 숙련자 규칙 (투표 7회)</h2>
+        <p class="exp-sub">
+          짧은 게임(투표 4회)에서는 시계 아이콘(🕒)이 있는 <strong>중견급 5인</strong>만 사용하며, 긴 게임(투표 7회)에서는 <strong>거물급 3인</strong>을 추가해 8인 전원을 사용합니다. <span class="badge-type bt-bang">!</span> 표시는 모든 정당을 통틀어 해당 연방주에서 라운드당 1회만 수행 가능합니다.
+        </p>
+      </div>
+
+      <h2 id="sec-cabinet" class="section-header">1. 중견급 재야내각 5인 (기본 · 시계 아이콘 🕒)</h2>
+
+      <div class="cabinet-grid">
+        <div class="cabinet-card">
+          <div class="cabinet-header">
+            <h3 class="cabinet-title">1. 평의원 🕒</h3>
+            <span class="cabinet-cost">3,000 €</span>
+          </div>
+          <div class="cabinet-body">
+            <strong>주요 행동:</strong> <span class="badge-type bt-bang">!</span> <strong>더블 마커(<code>2x</code>) 1개 배치 또는 제거</strong> (한 주 최대 1개; 놓인 여론 카드는 미디어 교체 면역 &amp; 쟁점값 2배)<br>
+            <strong>부가 행동 (택1):</strong>
+            <ul>
+              <li>자신 지지율 <strong><code>+1칸</code></strong></li>
+              <li>자신 득표수 <strong><code>+3표</code></strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cabinet-card">
+          <div class="cabinet-header">
+            <h3 class="cabinet-title">2. 차관 🕒</h3>
+            <span class="cabinet-cost">5,000 €</span>
+          </div>
+          <div class="cabinet-body">
+            <strong>주요 행동:</strong> 자신 지지율 <strong><code>+1칸</code></strong><br>
+            <strong>부가 행동 (택1):</strong>
+            <ul>
+              <li><span class="badge-type bt-bang">!</span> <strong>더블 마커(<code>2x</code>) 1개 배치 또는 제거</strong></li>
+              <li><strong>강령 수정</strong> (2단계 규칙과 동일하게 즉시 수행)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cabinet-card">
+          <div class="cabinet-header">
+            <h3 class="cabinet-title">3. 대변인 🕒</h3>
+            <span class="cabinet-cost">5,000 €</span>
+          </div>
+          <div class="cabinet-body">
+            <strong>주요 행동:</strong> <span class="badge-type bt-bang">!</span> <strong>미디어 제거</strong> — 다른 플레이어 1명에게 <strong><code>5,000 €</code> 지불</strong> 후 그 플레이어의 미디어 마커 1개 제거 (+ 개인 공급처에 여유 있으면 그 빈칸에 자기 미디어 마커 1개 배치 가능)<br>
+            <strong>부가 행동 (택1):</strong>
+            <ul>
+              <li>자신 지지율 <strong><code>+1칸</code></strong></li>
+              <li>자신 득표수 <strong><code>+5표</code></strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cabinet-card">
+          <div class="cabinet-header">
+            <h3 class="cabinet-title">4. 장관 🕒</h3>
+            <span class="cabinet-cost">8,000 €</span>
+          </div>
+          <div class="cabinet-body">
+            <strong>주요 행동:</strong> 자신 득표수 <strong><code>+8표</code></strong><br>
+            <strong>부가 행동 (택1):</strong>
+            <ul>
+              <li><span class="badge-type bt-bang">!</span> <strong>미디어 제거</strong> (상대에게 <code>5,000 €</code> 지불, 제거 + 선택적 대체)</li>
+              <li><strong>여론조사 무료 획득:</strong> 여론조사 덱 맨 위 1장 공짜로 가져와 발표 여부 결정(8단계 규칙 동일)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cabinet-card">
+          <div class="cabinet-header">
+            <h3 class="cabinet-title">5. 국회의장 🕒</h3>
+            <span class="cabinet-cost">15,000 €</span>
+          </div>
+          <div class="cabinet-body">
+            <strong>주요 행동:</strong> <span class="badge-type bt-bang">!</span> <strong>다른 모든 플레이어 지지율 각 <code>-1칸</code></strong><br>
+            <strong>부가 행동 (택1):</strong>
+            <ul>
+              <li><strong>강령 수정</strong> (2단계 규칙 동일)</li>
+              <li><strong>여론조사 무료 획득</strong> (덱 맨 위 1장, 발표 여부 결정)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-header gold">2. 거물급 재야내각 3인 (긴 게임 · 투표 7회 전용 추가)</h2>
+
+      <div class="cabinet-grid">
+        <div class="cabinet-card">
+          <div class="cabinet-header heavy">
+            <h3 class="cabinet-title">6. 명예 의장</h3>
+            <span class="cabinet-cost">8,000 €</span>
+          </div>
+          <div class="cabinet-body">
+            <strong>주요 행동:</strong> 자신 득표수 <strong><code>+8표</code></strong><br>
+            <strong>부가 행동 (택1):</strong>
+            <ul>
+              <li><span class="badge-type bt-bang">!</span> <strong>미디어 제거</strong> (상대에게 <code>5,000 €</code> 지불, 제거 + 선택적 대체)</li>
+              <li><span class="badge-type bt-bang">!</span> <strong>더블 마커(<code>2x</code>) 1개 배치 또는 제거</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cabinet-card">
+          <div class="cabinet-header heavy">
+            <h3 class="cabinet-title">7. 원내대표</h3>
+            <span class="cabinet-cost">10,000 €</span>
+          </div>
+          <div class="cabinet-body">
+            <strong>주요 행동:</strong> 자신 득표수 <strong><code>+10표</code></strong><br>
+            <strong>부가 행동 (택1):</strong>
+            <ul>
+              <li>자신 지지기반 규모 <strong><code>+5점</code></strong></li>
+              <li>자신 지지율 <strong><code>+3칸</code></strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cabinet-card">
+          <div class="cabinet-header heavy">
+            <h3 class="cabinet-title">8. 차기 총리 후보</h3>
+            <span class="cabinet-cost">20,000 €</span>
+          </div>
+          <div class="cabinet-body">
+            <strong>주요 행동:</strong> 자신 지지율 <strong><code>+4칸</code></strong><br>
+            <strong>부가 행동 (택1):</strong>
+            <ul>
+              <li>자신 득표수 <strong><code>+12표</code></strong></li>
+              <li><strong>여론조사 무료 획득</strong> (덱 맨 위 1장, 발표 여부 결정)</li>
+              <li><strong>강령 수정</strong> (2단계 규칙 동일)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h2 id="sec-longgame" class="section-header">3. 숙련자 규칙: 긴 게임 (5라운드 · 투표 7회)</h2>
+      <p>긴 게임의 규칙은 기본 규칙보다 우선시됩니다. 총 <strong>5라운드</strong> 동안 <strong>7개 연방주</strong>에서 투표를 실시합니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:165px;">변경 항목</th><th>긴 게임 (투표 7회) 적용 규칙</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>구성물 확장</strong></td>
+            <td>• <strong>재야내각 8장 전원</strong> 사용(거물급 3인 포함).<br>• <strong>미디어 마커 각자 5개</strong> 준비(4개 → 5개).<br>• <strong>투표함 마커 2개</strong> 모두 준비.<br>• <strong>미디어 유력인사 구역 7칸 전부</strong> 사용(1차 투표 = 맨 왼쪽 <code>13점</code> 칸부터 시작).</td>
+          </tr>
+          <tr>
+            <td><strong>예비 연방주 3장 세팅</strong></td>
+            <td>초기 세팅 C에서 4개 연방주 카드를 공개한 뒤, 남은 12장 중 <strong>무작위 3장</strong>을 뒷면으로 따로 모아두고 나머지는 제거합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>신규 연방주 보충<br>(1~3라운드 종료 시)</strong></td>
+            <td>1·2·3라운드 <code>9d. 다음 라운드 준비</code>에서 투표 끝난 연방주 보드를 제거한 직후, 따로 모아둔 3장 중 1장을 공개해 새 연방주 보드를 정상 세팅합니다.<br>
+            • <strong>5~6번째 연방주(1R·2R 끝 등장):</strong> 여론 카드 <strong>2장</strong> 앞면 공개<br>
+            • <strong>7번째 연방주(3R 끝 등장):</strong> 여론 카드 <strong>3장</strong> 앞면 공개</td>
+          </tr>
+          <tr>
+            <td><strong>여론 진열대 리필<br>(3라운드 종료 시)</strong></td>
+            <td>3라운드가 끝나면 여론 진열대의 7개 쟁점 칸 모두에 <strong><code>+</code> 1장과 <code>-</code> 1장</strong>이 놓이도록 보충하고, 버려진 여론 카드를 전부 여론 덱에 넣고 재셔플합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>동시 2곳 투표<br>(4R &amp; 5R)</strong></td>
+            <td>• <strong>4라운드 끝:</strong> 투표함 마커 2개 배치 → <strong>4번째 &amp; 5번째 연방주</strong> 동시 투표.<br>• <strong>5라운드 끝:</strong> 투표함 마커 2개 배치 → <strong>6번째 &amp; 7번째 연방주</strong> 동시 투표.</td>
+          </tr>
+          <tr>
+            <td><strong>자금 확보 변형</strong></td>
+            <td>• <strong>기부금 카드:</strong> <strong>1~3라운드에만</strong> 사용 가능(각 1장씩 3장 소진).<br>• <strong>4라운드:</strong> 4·5번째 두 연방주의 득표수 지원금 + 지지기반 수입만 수령(기부금 불가).<br>• <strong>5라운드:</strong> 자금 확보 및 다음 라운드 준비 생략 후 최종 승점 계산.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== TAB 3: 공식 에라타 & FAQ ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+      <div class="exp-banner gold-dark">
+        <h2 class="exp-title">⚠️ 공식 규칙서 오기 정정 &amp; 핵심 Q&amp;A (10선)</h2>
+        <p class="exp-sub">
+          2019 개정판(Spielworxx · 별빛바다 한국어판) 규칙서 내 실제 오기 2건과 실전 플레이에서 가장 자주 혼동되는 공식 규칙 Q&amp;A 8건을 정리했습니다.
+        </p>
+      </div>
+
+      <h2 id="sec-faq" class="section-header">공식 에라타 &amp; 규칙 명쾌 해설</h2>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-bang">에라타 1</span> 14쪽 하단 예시: 20,000 € 기부금 수락 시 지지기반 감소치 오기</div>
+        <div class="faq-a">
+          14쪽 예시에는 "20,000 €짜리 기부금을 받고 지지기반을 3점 줄입니다"라고 인쇄되어 있으나 이는 오기입니다. <strong>14쪽 본문 규칙 및 기부금 카드 실물 표기대로</strong> 수락 시 <code>10,000 € → -1점</code>, <strong><code>20,000 € → -2점</code></strong>, <code>30,000 € → -3점</code>이 맞습니다(거절 시 <code>+1점 / +3점 / +5점</code>).
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-bang">에라타 2</span> 15쪽 숙련자 규칙: 신규 연방주 보충 시점 세부단계 표기 오기</div>
+        <div class="faq-a">
+          15쪽 우측 본문에는 "1~3라운드가 끝날 때(정확히는 9번 단계의 C 세부단계에서 연방주 보드 하나를 제거한 직후마다)"라고 적혀 있으나, 투표가 끝난 연방주 보드를 제거하는 단계는 <strong><code>9d. 다음 라운드 준비</code></strong>입니다. <code>9c 자금 확보</code>를 정상 처리한 뒤 <code>9d</code>에서 보드를 제거하고 새 연방주를 준비하세요.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-gold">Q&amp;A 3</span> 3단계 미디어 영향력 확보에서 패스한 뒤 다시 마커를 배치할 수 있나요?</div>
+        <div class="faq-a">
+          <strong>네, 가능합니다.</strong> 패스는 영구 탈락이 아니라 이번 차례만 넘기는 선언입니다. 다른 플레이어가 미디어 마커를 배치해 차례가 다시 돌아오면 그때 <code>5,000 €</code>를 내고 배치할 수 있습니다. 모든 플레이어가 <strong>연속으로 패스</strong>해야 단계가 종료됩니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-gold">Q&amp;A 4</span> 전당대회 큐브가 8개 모였거나 0개일 때 변환 규칙은?</div>
+        <div class="faq-a">
+          한 연방주의 정당당 전당대회 큐브 상한은 <strong>8개</strong>입니다. 미투표 연방주라도 자기 큐브가 <strong>8개에 도달했다면 그 라운드 <code>9a</code> 단계에서 반드시 8개 전부를 득표수로 변환</strong>해야 합니다. 반대로 미투표 주에 큐브가 1~3개뿐이면 변환 불가(최소 4개 필요), <strong>0개</strong>라면 투표 주라도 변환 자체가 불가능합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-gold">Q&amp;A 5</span> 재야내각 의원 공개 시 비용을 못 내거나 내기 싫으면 어떻게 되나요?</div>
+        <div class="faq-a">
+          6단계 공개 시 보유금이 부족하거나 비용을 지불하지 않기로 선택하면, 해당 의원 카드는 <strong>주요/부가 행동을 전혀 수행하지 못한 채 즉시 게임에서 영구 제거</strong>됩니다(손으로 돌아오지 않습니다).
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-gold">Q&amp;A 6</span> 재야내각 느낌표(<code>!</code>) 행동의 주당 1회 제한은 어떤 범위인가요?</div>
+        <div class="faq-a">
+          <strong>모든 정당을 통틀어 해당 연방주에서 이번 라운드에 단 1회</strong>만 수행 가능합니다. 예를 들어 앞 순서 의원이 니더작센에서 <code>2x!</code> 더블 마커 행동을 수행했다면, 같은 라운드 니더작센의 뒷 순서 의원은 <code>2x!</code>를 선택할 수 없습니다(다른 연방주에서는 여전히 수행 가능).
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-gold">Q&amp;A 7</span> 여론조사 카드를 낙찰받았는데 내 지지율이 안 오르는 카드라면 발표할 수 있나요?</div>
+        <div class="faq-a">
+          <strong>아니요, 발표할 수 없습니다.</strong> 발표는 <strong>그 여론조사 카드로 자신의 지지율이 오르는 경우에만</strong> 선택할 수 있습니다. 오르지 않는다면(또는 발표를 원치 않으면) 미발표를 선택해 카드를 버리고 <strong>지지기반 <code>+3점</code></strong>을 얻습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-gold">Q&amp;A 8</span> 여론조사 발표 시 미디어 장악 정당과 미참여 정당은 어떻게 처리하나요?</div>
+        <div class="faq-a">
+          발표 시 <strong>자신의 지지율 상승</strong>과 <strong>타 2정당의 지지율 하락</strong>만 적용합니다(카드에 다른 정당의 상승이 그려져 있어도 적용하지 않으며, 미참여 정당은 무시). 특히 <strong>해당 연방주의 미디어를 단독 장악한 정당은 여론조사 발표 때문에 지지율이 내려가지 않습니다.</strong>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-gold">Q&amp;A 9</span> 전당대회-득표수 변환 공식에서 합계가 0 이하일 때는 0표인가요?</div>
+        <div class="faq-a">
+          <strong>아니요, 각 항이 <code>+1</code>로 보정됩니다.</strong> <code>(전당대회 수 + 지지율)</code>이 0 이하이면 <code>+1</code>로, <code>쟁점 계산값</code>이 0 이하이면 역시 <code>+1</code>로 취급해 곱합니다. 따라서 큐브 1개 이상을 변환하면 어떤 상황에서도 <strong>최소 1표</strong> 이상을 획득합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-gold">Q&amp;A 10</span> 연방주 투표에서 1등과 미디어 장악 정당이 다를 때 미디어 유력인사 구역 이동은?</div>
+        <div class="faq-a">
+          <strong>둘 다 이동할 수 있습니다!</strong> ① 승리 정당(단독 50+ / 복수 50+ 최다·공동 승자 / 연정 2정당)은 해당 주에 자기 미디어 마커가 1개라도 있으면 1개를 유력인사 구역으로 옮기고, ② <strong>어느 경우든</strong> 미디어 단독 장악 정당이 승리 정당에 포함되지 않았다면 그 장악 정당도 자기 미디어 마커 1개를 같은 투표 차수 칸으로 옮깁니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <div class="exp-banner">
+        <h2 class="exp-title">📝 하우스 룰 &amp; 플레이 메모</h2>
+        <p class="exp-sub">
+          우리 모임만의 하우스 룰, 정당별 전략 메모, 세팅 팁을 브라우저(LocalStorage)에 영구 저장하고 JSON 파일로 백업·복원할 수 있습니다.
+        </p>
+      </div>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 4인 긴 게임 룰 적용 팁)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">📤 JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">📥 JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+
+  </div>
+
+  <script>
+    (function() {
+      // 1. 탭 전환 로직
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabButtons.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = content.id === tabId ? 'block' : 'none';
+        });
+      }
+
+      tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 링크 클릭 시 자동 탭 전환 + 스크롤
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', e => {
+          const href = link.getAttribute('href');
+          if (!href || !href.startsWith('#')) return;
+          const targetEl = document.getElementById(href.substring(1));
+          if (!targetEl) return;
+          e.preventDefault();
+          const parentTab = targetEl.closest('.tab-content');
+          if (parentTab && parentTab.style.display === 'none') {
+            switchTab(parentTab.id);
+          }
+          history.replaceState(null, '', href);
+          setTimeout(() => {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 60);
+        });
+      });
+
+      // 2. 실시간 크로스탭 검색 & 키보드 단축키
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'die_macher_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#fafaf9; border:1px dashed #d6d3d1; border-radius:8px; color:#57534e;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `die_macher_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

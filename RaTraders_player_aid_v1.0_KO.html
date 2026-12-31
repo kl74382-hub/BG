@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>라 트레이더스 (Ra: Traders) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.4px;
+    line-height: 1.44;
+    color: #1e293b;
+    background-color: #f5f2eb;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(15, 61, 76, 0.1);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #1e293b;
+    color: #fde68a;
+    border-color: #b45309;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0f3d4c;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #092630;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #155e75;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #f0fdfa;
+    border-color: #0e7490;
+    color: #0f3d4c;
+  }
+  .badge-game {
+    background: #fef3c7;
+    color: #78350f;
+    border: 1px solid #f59e0b;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 340px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #0e7490;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(14, 116, 144, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #64748b; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #0f3d4c; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #f0fdfa; border-color: #0e7490; color: #0f3d4c; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #dc2626; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #78350f;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #0f3d4c;
+    color: #ffffff;
+    outline: 2px solid #f59e0b;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 16px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(15, 61, 76, 0.08);
+    border: 1px solid #e2dccf;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #0f3d4c;
+    padding-bottom: 7px;
+    margin-bottom: 9px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 18px;
+    font-weight: 900;
+    color: #0f3d4c;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.6px; color: #475569; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.8px;
+    color: #78350f;
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #0f3d4c 0%, #155e75 58%, #9a3412 100%);
+    color: #ffffff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 6px; font-size: 10.8px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #0f3d4c;
+    font-size: 10.4px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.5px; font-weight: 500; color: #f1f5f9; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 12px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 9px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #f0fdfa;
+    border-bottom: 1.5px solid #99f6e4;
+    padding: 5px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.amber { background: #fffbeb; border-bottom-color: #fde68a; }
+  .sec-head.ochre {
+    background: linear-gradient(135deg, #9a3412 0%, #c2410c 100%);
+    border-bottom-color: #7c2d12;
+    color: #ffffff;
+  }
+  .sec-head.dark {
+    background: linear-gradient(135deg, #0f3d4c 0%, #155e75 100%);
+    border-bottom-color: #092630;
+    color: #ffffff;
+  }
+  .sec-head.red { background: #fef2f2; border-bottom-color: #fecaca; }
+
+  .sec-head h2 {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 800;
+    color: #0f3d4c;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-head.amber h2 { color: #78350f; }
+  .sec-head.red h2   { color: #991b1b; }
+  .sec-head.dark h2  { color: #ffffff; }
+  .sec-head.ochre h2 { color: #ffffff; }
+
+  .sec-tag {
+    font-size: 9.4px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    white-space: nowrap;
+  }
+  .sec-head.dark .sec-tag,
+  .sec-head.ochre .sec-tag {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fef08a;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .sec-body { padding: 7px 9px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 16px; }
+  .sec-body li { margin-bottom: 3px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 5px 0; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.4px;
+    margin-top: 3px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #cbd5e1;
+    padding: 3.5px 5.5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table th {
+    background: #0f3d4c;
+    color: #ffffff;
+    font-weight: 800;
+  }
+  table.mini-table.soft th {
+    background: #f0fdfa;
+    color: #0f3d4c;
+  }
+  table.mini-table tr:nth-child(even) td { background: #fafaf9; }
+  table.mini-table td.ctr, table.mini-table th.ctr { text-align: center; }
+  table.mini-table tr.r-teal td  { background: #f0fdfa; }
+  table.mini-table tr.r-amber td { background: #fffbeb; }
+  table.mini-table tr.r-ochre td { background: #fff7ed; }
+  table.mini-table tr.r-red td   { background: #fef2f2; }
+
+  code {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 3px;
+    padding: 0 4px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .c-teal  { color: #0f3d4c; font-weight: 800; }
+  .c-ochre { color: #9a3412; font-weight: 800; }
+  .c-red   { color: #b91c1c; font-weight: 800; }
+  .c-gold  { color: #92400e; font-weight: 800; }
+
+  .formula-strip {
+    background: #fffbeb;
+    border: 1.5px solid #d97706;
+    border-radius: 6px;
+    padding: 6px 8px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #78350f;
+    margin-bottom: 6px;
+  }
+  .alert-strip {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3.5px solid #b91c1c;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 10.3px;
+    margin-top: 5px;
+    color: #7f1d1d;
+  }
+  .tip-strip {
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-left: 3.5px solid #0e7490;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 10.3px;
+    margin-top: 5px;
+    color: #0f3d4c;
+  }
+
+  .aid-footer {
+    margin-top: 9px;
+    padding-top: 6px;
+    border-top: 1px dashed #cbd5e1;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9.6px;
+    color: #64748b;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+    .page-card { padding: 14px; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 10.2px; line-height: 1.38; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .flow-banner, .sec-head, .sec-head.amber, .sec-head.ochre, .sec-head.dark, .sec-head.red,
+    table.mini-table th, table.mini-table.soft th,
+    table.mini-table tr.r-teal td, table.mini-table tr.r-amber td,
+    table.mini-table tr.r-ochre td, table.mini-table tr.r-red td,
+    .formula-strip, .alert-strip, .tip-strip, .credits-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="RaTraders.html" class="btn-web">📖 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">⛵ Ra: Traders v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 1 (1장 완결 A4 에이드) ==================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">⛵ 라 트레이더스 (Ra: Traders) — 플레이어 에이드</h1>
+        <div class="aid-subtitle">2~5인 (태양신 라 본판 필요) · 30~60분 · Dr. Reiner Knizia / Ian O'Toole · 공식 한국어판 v1.0</div>
+      </div>
+      <div class="credits-tag">
+        <strong>공식 확장 규칙서 1장 요약</strong><br>
+        25th Century Games · DiceTree Games
+      </div>
+    </div>
+
+    <div class="flow-banner">
+      <div class="flow-step"><span class="flow-num">1</span><div>준비 <span class="flow-sub">(항구 보드 연결·배 20 주머니 투입·상품 40·10점 10)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">2</span><div>배 획득 <span class="flow-sub">(경매·신 타일 → 획득자 상품 0개)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">3</span><div>타인 수익 <span class="flow-sub">(내 배 × 상대 획득 배 = 작은 상품)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">4</span><div>시대 정산 <span class="flow-sub">(배 1점 제거 · 작은 1 / 큰 3점 반환)</span></div></div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <!-- 구성품 -->
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>📦 확장 구성품 (총 75개)</h2>
+            <span class="sec-tag">본판에 추가</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table soft">
+              <thead>
+                <tr>
+                  <th style="width:92px;">구성품</th>
+                  <th class="ctr" style="width:42px;">수량</th>
+                  <th>배치 및 역할</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="r-teal"><td><strong>항구 보드</strong></td><td class="ctr">5개</td><td>개인 보드 상단 연결 · 상품 적재(무제한)</td></tr>
+                <tr><td><strong>배 타일</strong></td><td class="ctr">20개</td><td>타일 주머니 투입 · 획득 시 항구 오른쪽 배치</td></tr>
+                <tr class="r-amber"><td><strong>작은 상품</strong></td><td class="ctr">30개</td><td>경매 보드 옆 · <code>1점</code> (3개 = 큰 상품 1개)</td></tr>
+                <tr class="r-ochre"><td><strong>큰 상품</strong></td><td class="ctr">10개</td><td>경매 보드 옆 · <code>3점</code> (작은 상품 3개 교환)</td></tr>
+                <tr><td><strong>10점 토큰</strong></td><td class="ctr">10개</td><td>기존 점수 토큰 공급처에 추가</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 게임 준비 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>⚙️ 게임 준비 (라 본판 준비에 이어서)</h2>
+            <span class="sec-tag">4단계</span>
+          </div>
+          <div class="sec-body">
+            <ol>
+              <li>각자 <strong>항구 보드</strong>를 자신의 <strong>개인 보드 위</strong>에 연결합니다.</li>
+              <li><strong>배 타일 20개</strong>를 모두 본판의 <strong>타일 주머니</strong>에 넣습니다.</li>
+              <li><strong>상품 40개</strong>(작은 30 + 큰 10)를 <strong>경매 보드 옆</strong>에 놓습니다.</li>
+              <li><strong>10점 토큰 10개</strong>를 다른 점수 토큰들과 함께 놓습니다.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 배 타일과 상품 규칙 -->
+        <div class="sec-box">
+          <div class="sec-head ochre">
+            <h2>🏺 배 타일과 상품 획득 규칙</h2>
+            <span class="sec-tag">경매 · 신 타일 발동</span>
+          </div>
+          <div class="sec-body">
+            <div class="formula-strip">
+              다른 모든 사람 획득 = (내 배 타일 수) × (상대가 이번에 얻은 배 타일 수)
+            </div>
+            <ul>
+              <li><strong>발동:</strong> 누군가 <strong>경매를 통해</strong> 또는 <strong>신 타일을 사용해</strong> 배 타일을 가져오면 즉시 발동합니다.</li>
+              <li><strong>다른 모든 사람:</strong> 자신이 가진 <strong>배 타일마다</strong>, 상대가 이번에 얻은 배 타일 수만큼 <strong>작은 상품</strong>을 받아 항구 보드에 놓습니다.</li>
+              <li><strong>배 타일 획득자 본인:</strong> 이번에는 <strong>상품을 얻지 못하며</strong>, 가져온 배 타일을 자신의 <strong>항구 보드 오른쪽</strong>에 놓습니다.</li>
+              <li><strong>보관 &amp; 교환:</strong> 항구 보드 적재 <strong>제한 없음</strong>. 언제든지 <code>작은 상품 3개 ↔ 큰 상품 1개</code> 교환 가능.</li>
+              <li><strong>공급처 고갈:</strong> 드물지만 상품이 다 떨어지면 적당한 <strong>대체품</strong> 사용.</li>
+            </ul>
+            <div class="alert-strip">
+              <strong>⚠️ 주의:</strong> 배 타일을 가져온 당사자는 기존에 배 타일을 몇 개 갖고 있었든 <strong>이번 차례에 상품을 절대 얻지 못합니다!</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <!-- 시대 종료 점수 계산 & 정리 -->
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>🏆 시대 종료 점수 계산 &amp; 정리</h2>
+            <span class="sec-tag">1·2·3시대 매번 정산</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th style="width:82px;">항목</th>
+                  <th class="ctr" style="width:52px;">점수</th>
+                  <th>시대 종료 후 처리</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="r-red"><td><strong>배 타일</strong></td><td class="ctr"><span class="c-teal">+1점</span></td><td><strong>게임에서 완전히 제거</strong> (주머니 복귀 ✕)</td></tr>
+                <tr class="r-amber"><td><strong>작은 상품</strong></td><td class="ctr"><span class="c-gold">+1점</span></td><td><strong>공급처로 전부 반환</strong> (다음 시대 재사용)</td></tr>
+                <tr class="r-ochre"><td><strong>큰 상품</strong></td><td class="ctr"><span class="c-ochre">+3점</span></td><td><strong>공급처로 전부 반환</strong> (다음 시대 재사용)</td></tr>
+              </tbody>
+            </table>
+            <div class="tip-strip">
+              <strong>💡 포인트:</strong> 배 타일·상품이 <code>0개</code>여도 감점 없음. 매 시대 종료 시 이월 없이 전원 초기화!
+            </div>
+          </div>
+        </div>
+
+        <!-- 빠른 곱셈 조견표 -->
+        <div class="sec-box">
+          <div class="sec-head amber">
+            <h2>🧮 상품 획득 빠른 곱셈 조견표</h2>
+            <span class="sec-tag">작은 상품 (큰 환산)</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table soft">
+              <thead>
+                <tr>
+                  <th>내 보유 배</th>
+                  <th class="ctr">상대 1개</th>
+                  <th class="ctr">상대 2개</th>
+                  <th class="ctr">상대 3개</th>
+                  <th class="ctr">상대 4개</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>배 1개</strong></td><td class="ctr">1</td><td class="ctr">2</td><td class="ctr"><strong>3 (큰1)</strong></td><td class="ctr">4 (큰1+1)</td></tr>
+                <tr><td><strong>배 2개</strong></td><td class="ctr">2</td><td class="ctr">4 (큰1+1)</td><td class="ctr"><strong>6 (큰2)</strong></td><td class="ctr">8 (큰2+2)</td></tr>
+                <tr class="r-teal"><td><strong>배 3개</strong></td><td class="ctr"><strong>3 (큰1)</strong></td><td class="ctr"><strong>6 (큰2)</strong></td><td class="ctr"><strong>9 (큰3)</strong></td><td class="ctr"><strong>12 (큰4)</strong></td></tr>
+                <tr><td><strong>배 4개</strong></td><td class="ctr">4 (큰1+1)</td><td class="ctr">8 (큰2+2)</td><td class="ctr"><strong>12 (큰4)</strong></td><td class="ctr">16 (큰5+1)</td></tr>
+                <tr><td><strong>배 5개</strong></td><td class="ctr">5 (큰1+2)</td><td class="ctr">10 (큰3+1)</td><td class="ctr"><strong>15 (큰5)</strong></td><td class="ctr">20 (큰6+2)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 공식 예시 & 실전 체크 -->
+        <div class="sec-box">
+          <div class="sec-head red">
+            <h2>🎯 공식 실전 예시 &amp; 핵심 체크</h2>
+            <span class="sec-tag">오류 방지</span>
+          </div>
+          <div class="sec-body">
+            <p><strong>[공식 예시]</strong> 이번 차례 플레이어가 경매에서 승리해 <strong>배 타일 2개</strong>를 획득:</p>
+            <ul>
+              <li><strong>획득자 본인:</strong> 상품 <code>0개</code> · 배 타일 2개를 항구 보드 오른쪽에 배치.</li>
+              <li><strong>배 타일 3개 보유 타인:</strong> 배마다 작은 상품 2개 → 총 <code>작은 상품 6개</code> (= <code>큰 상품 2개</code>) 획득!</li>
+            </ul>
+            <hr style="border:none; border-top:1px dashed #cbd5e1; margin:6px 0;">
+            <ul>
+              <li><strong>신 타일 발동:</strong> 신 타일로 배 타일을 가져가도 다른 모든 사람은 상품 획득!</li>
+              <li><strong>큰 상품 = 3점:</strong> 정식판은 5점이 아니라 <strong>작은 상품 3개 = 3점</strong>.</li>
+              <li><strong>제거 vs 반환:</strong> 시대 끝날 때 <strong>배 타일은 게임에서 제거</strong>, <strong>상품은 공급처 복귀</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aid-footer">
+      <span><strong>Ra: Traders (라 트레이더스)</strong> · BGG ID 426753 · 공식 한국어 리테일 규칙서 기준</span>
+      <span>© Dr. Reiner Knizia / 25th Century Games (2025) / DiceTree Games (2026)</span>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!matches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function jump(n) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (n + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const t = (q || '').trim();
+        if (!t) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, t)); });
+        if (matches.length) jump(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); jump(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => jump(idx - 1));
+      nextBtn.addEventListener('click', () => jump(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

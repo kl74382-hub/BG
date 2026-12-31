@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>듄: 아라키스 전쟁 (Dune: War for Arrakis) – 통합 웹 매뉴얼 &amp; 확장·솔로·FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1c1917;
+      background-color: #f5f0e6;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 253, 248, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #d6c5a9;
+      box-shadow: 0 4px 16px rgba(59, 29, 10, 0.1);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #1c1917;
+      color: #fafaf9;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #44403c;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #292524;
+      color: #fde047;
+      border-color: #b45309;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #5c280c;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #3b1d0a;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #7c350e;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-dune {
+      background: #fef3c7;
+      color: #78350f;
+      border: 1px solid #f59e0b;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #faf7f2;
+      border: 1px solid #d6c5a9;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #b45309;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.18);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #78716c;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #1c1917;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #78350f;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #d6c5a9;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #44403c;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #fef3c7;
+      border-color: #b45309;
+      color: #78350f;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #a8a29e;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #b91c1c;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 12px;
+      border: 1px solid #d6c5a9;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #44403c;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #fffbeb;
+      color: #5c280c;
+      border-color: #d97706;
+    }
+    .tab-btn.active {
+      background: #3b1d0a;
+      color: #fef08a;
+      border-color: #3b1d0a;
+      box-shadow: 0 2px 8px rgba(59, 29, 10, 0.3);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e7e5e4;
+      color: #292524;
+    }
+    .tab-btn.active .tab-count {
+      background: #b45309;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(59, 29, 10, 0.08);
+      border: 1px solid #e7dcc8;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #5c280c;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #3b1d0a;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #57534e;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f5f5f4;
+      color: #292524;
+      border: 1px solid #d6d3d1;
+    }
+    .pill.spice    { background: #fef3c7; color: #78350f; border-color: #f59e0b; }
+    .pill.atreides { background: #f0fdf4; color: #14532d; border-color: #86efac; }
+    .pill.harkonnen{ background: #fef2f2; color: #7f1d1d; border-color: #fca5a5; }
+    .pill.guild    { background: #eff6ff; color: #1e3a5f; border-color: #93c5fd; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #faf7f2;
+      border: 1px solid #e7dcc8;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #5c280c;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #d6c5a9;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #44403c;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #fef3c7;
+      border-color: #b45309;
+      color: #3b1d0a;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #3b1d0a;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #b45309;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.harkonnen {
+      color: #7f1d1d;
+      border-bottom-color: #b91c1c;
+    }
+    h2.section-header.atreides {
+      color: #14532d;
+      border-bottom-color: #15803d;
+    }
+    h2.section-header.guild {
+      color: #1e3a5f;
+      border-bottom-color: #1d4ed8;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #3b1d0a;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f5f0e6;
+      border: 1px solid #d6c5a9;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #3b1d0a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: linear-gradient(135deg, #3b1d0a 0%, #5c280c 55%, #7f1d1d 100%);
+      color: #ffffff;
+      padding: 13px 14px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 96px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 12.5px; color: #fef08a; }
+    .flow-node span { font-size: 10.8px; color: #f5f5f4; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 15px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e7dcc8;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #fef3c7;
+      color: #3b1d0a;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #faf7f2;
+    }
+    .row-green td { background: #f0fdf4 !important; }
+    .row-amber td { background: #fffbeb !important; }
+    .row-red td   { background: #fef2f2 !important; }
+    .row-blue td  { background: #eff6ff !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #1d4ed8;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #1e3a5f;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #b91c1c;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #b45309;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+    .green-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid #15803d;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #14532d;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-green { color: #166534; font-weight: 800; }
+    .c-amber { color: #92400e; font-weight: 800; }
+    .c-red   { color: #991b1b; font-weight: 800; }
+    .c-blue  { color: #1e40af; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-green { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+    .bt-amber { background: #fef3c7; color: #78350f; border: 1px solid #fcd34d; }
+    .bt-red   { background: #fee2e2; color: #7f1d1d; border: 1px solid #fca5a5; }
+    .bt-blue  { background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd; }
+    .bt-dark  { background: #292524; color: #fef08a; border: 1px solid #44403c; }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #faf7f2;
+      border: 1px solid #d6c5a9;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #3b1d0a;
+      border-bottom: 1px solid #e7dcc8;
+      padding-bottom: 5px;
+    }
+
+    /* 세력 카드 (어두운 헤더 고대비 명시) */
+    .faction-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .faction-card {
+      border: 1px solid #d6c5a9;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faction-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .faction-header.atreides  { background: linear-gradient(135deg, #14532d 0%, #15803d 100%); }
+    .faction-header.harkonnen { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
+    .faction-header.guild     { background: linear-gradient(135deg, #0f2942 0%, #1d4ed8 100%); }
+    .faction-header.smugglers { background: linear-gradient(135deg, #451a03 0%, #b45309 100%); }
+    .faction-header .faction-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .faction-header .faction-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+    }
+    .faction-body {
+      padding: 10px 13px;
+      font-size: 12.6px;
+    }
+
+    /* 확장/모드 배너 (어두운 배경 고대비 명시) */
+    .exp-banner {
+      background: linear-gradient(135deg, #3b1d0a 0%, #5c280c 55%, #92400e 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner.guild-theme {
+      background: linear-gradient(135deg, #0f2942 0%, #1e3a8a 60%, #1d4ed8 100%);
+    }
+    .exp-banner.smuggler-theme {
+      background: linear-gradient(135deg, #451a03 0%, #78350f 55%, #b45309 100%);
+    }
+    .exp-banner.solo-theme {
+      background: linear-gradient(135deg, #1c1917 0%, #44403c 55%, #7f1d1d 100%);
+    }
+    .exp-banner.faq-theme {
+      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 55%, #3b1d0a 100%);
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f5f5f4;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #d6c5a9;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #faf7f2;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #3b1d0a;
+      border-bottom: 1px solid #e7dcc8;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1c1917;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #78350f;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #3b1d0a;
+      color: #ffffff;
+      outline: 2px solid #d97706;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #faf7f2;
+      border: 1px solid #e7dcc8;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #1c1917;
+      background: #ffffff;
+      border: 1px solid #d6c5a9;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #b45309;
+      box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.16);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #3b1d0a;
+      color: #ffffff;
+      border: 1px solid #291306;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #5c280c; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #44403c;
+      border: 1px solid #d6c5a9;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #fef3c7; border-color: #b45309; color: #3b1d0a; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #d6c5a9;
+      border-left: 4px solid #5c280c;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #3b1d0a; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #991b1b;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #78716c;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1c1917;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .faction-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .exp-banner, .faction-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .green-box, .badge-type, .pill,
+      .row-green td, .row-amber td, .row-red td, .row-blue td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="DuneWarForArrakis_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-dune">🏜️ Dune: War for Arrakis</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·전투·솔로·확장·FAQ 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 본판 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-modes">
+      <span>👥 3~4인 · 솔로 · 시나리오</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-guild">
+      <span>🚀 우주 조합 확장</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-smugglers">
+      <span>🏜️ 밀수업자 확장</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 에라타 &amp; FAQ</span>
+      <span class="tab-count">48</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">
+        <span>🏜️ 듄: 아라키스 전쟁 (Dune: War for Arrakis)</span>
+      </h1>
+      <p class="game-hero-subtitle">
+        아라키스 행성의 스파이스와 고대 예언을 두고 격돌하는 아트레이데스 vs 하코넨 비대칭 대전쟁 — 스페셜 에디션 본판(2인·3~4인·1인 '마디'·가능성 있는 이야기) + 확장 2종(우주 조합·밀수업자) + 공식 FAQ &amp; 정오표 3.2 통합 참조표
+      </p>
+      <div class="meta-pills">
+        <span class="pill spice">👥 1~4인 (최적 2인 / 솔로 '마디')</span>
+        <span class="pill harkonnen">⚔️ 비대칭 워게임 · 주사위 액션</span>
+        <span class="pill atreides">🐛 예지 vs 패권 · 모래벌레</span>
+        <span class="pill guild">✍️ Francesco Nepitello &amp; Marco Maggi</span>
+        <span class="pill">📘 한국어판 보드엠 (FAQ 3.2 반영)</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (클릭 시 해당 탭 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-setup" class="chip-link">1. 승리 조건 &amp; 세팅</a>
+        <a href="#sec-round" class="chip-link">2. 라운드 &amp; 스파이스 보드</a>
+        <a href="#sec-actions" class="chip-link">3. 행동 주사위 · 지휘관 · 카드</a>
+        <a href="#sec-movement-combat" class="chip-link">4. 이동 · 전투 · 정착지</a>
+        <a href="#sec-desert-spice" class="chip-link">5. 사막의 위협 &amp; 스파이스 수확</a>
+        <a href="#sec-prescience-leaders" class="chip-link">6. 예지 · 패권 · 핵무기 · 지휘관</a>
+        <a href="#sec-multiplayer" class="chip-link">👥 3~4인 팀전</a>
+        <a href="#sec-solo" class="chip-link">👤 1인 게임 '마디'</a>
+        <a href="#sec-whatif" class="chip-link">📜 사막의 노인 &amp; 가능성 7종</a>
+        <a href="#sec-guild-overview" class="chip-link">🚀 우주 조합 &amp; 제국 행동</a>
+        <a href="#sec-guild-units" class="chip-link">🛸 하이라이너 · 프리깃함 · 항법사</a>
+        <a href="#sec-smugglers-neutral" class="chip-link">🏜️ 밀수업자 중립</a>
+        <a href="#sec-smugglers-ally" class="chip-link">🤝 밀수업자 동맹 &amp; 오니솝터</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 에라타 &amp; FAQ 3.2 (48선)</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 본판 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+
+      <!-- 1. 승리 조건 · 구성물 · 초기 세팅 -->
+      <h2 id="sec-setup" class="section-header">1. 승리 조건 · 보드 지형 · 2인 초기 세팅</h2>
+
+      <div class="faction-grid">
+        <div class="faction-card">
+          <div class="faction-header harkonnen">
+            <h3 class="faction-title">🦅 하코넨 세력 (하코넨 가문 + 코리노 동맹)</h3>
+            <span class="faction-badge">패권 10점 즉시 승리</span>
+          </div>
+          <div class="faction-body">
+            <ul>
+              <li><strong>승리 조건:</strong> 패권 트랙에서 <strong>패권 점수 10점</strong> 도달 시 <strong>즉시 승리</strong>.</li>
+              <li><strong>득점 수단:</strong> 아트레이데스 <strong>시에치 파괴</strong>(등급 1~3점) / <strong>비축</strong>(패권 5점 이하일 때 스파이스 3점 → 패권 +1점, 라운드당 1회).</li>
+              <li><strong>핵심 특징:</strong> 지에디 프라임 대시보드(재생 탱크 <strong>5칸</strong>), 행동 주사위 4~8개(스파이스 보드 연동), 오니솝터·수확기·캐리올 독점 운용, 특수 정예 <strong>사다우카</strong>.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="faction-card">
+          <div class="faction-header atreides">
+            <h3 class="faction-title">🐍 아트레이데스 세력 (아트레이데스 가문 + 프레멘 동맹)</h3>
+            <span class="faction-badge">비밀 목표 달성 승리</span>
+          </div>
+          <div class="faction-body">
+            <ul>
+              <li><strong>승리 조건:</strong> <strong>라운드 종료 단계</strong>에 3종 예지 마커(퀴사츠 해더락·사막 거주자·지하드)가 모두 <strong>비밀 목표 카드</strong> 점수 이상 도달 시 승리.<br><span class="badge-type bt-red">FAQ 3.1/3.2 변경</span> <strong>아라킨 파괴</strong>로 조건 달성 시에는 라운드 종료를 기다리지 않고 <strong>즉시 승리</strong>!</li>
+              <li><strong>득점 수단:</strong> 예지 카드 달성(라운드당 최대 2장) / 생태학 실험 기지 탈취(+1) / 하코넨 정착지 파괴(전 예지 마커 +등급).</li>
+              <li><strong>핵심 특징:</strong> 타브르 시에치 대시보드(재생 탱크 <strong>3칸</strong>), 고정 행동 주사위 4개 + 무료 <strong>사막 지배권 행동</strong>, 비밀 배치 토큰·모래벌레·핵무기, 특수 정예 <strong>페다이킨</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3>게임 보드 지형 및 구역 규칙</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:140px;">지형 / 용어</th><th>핵심 규칙</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>구역 &amp; 비행장</strong></td><td>북반구 8개 구역(중앙 4 + 외곽 4). 점선 위 원형 <strong>비행장</strong>은 맞닿은 두 구역 모두에 연결됨. <strong>북극</strong>은 산악 지역이며 <strong>중앙 4개 구역 모두</strong>의 일부(중앙 4개 비행장 모두 연결).</td></tr>
+          <tr><td><strong>4종 지형</strong></td><td><strong>산악</strong>(폭풍/벌레 면역) · <strong>고원</strong>(산으로 둘러싸인 중앙 고원 5개는 폭풍 면역) · <strong>작은 에르그</strong> · <strong>사막</strong>(외곽 경계 인접 사막 = <strong>깊은 사막</strong>).</td></tr>
+          <tr><td><strong>이동 불가 경계선</strong></td><td>굵은 빨강/하양 경계선. 지상 이동 및 일반 공격 불가(인접 미간주). <strong>병사 수송(오니솝터)</strong>·고급 병사 수송(프리깃함)·밀수업자 오니솝터로만 횡단 가능.</td></tr>
+          <tr><td><strong>자유 지역 vs 빈 지역</strong></td><td><strong>자유 지역:</strong> 적 정착지·적 유닛·모래벌레가 없는 지역(생태학 실험 기지·수확기만 있으면 자유 지역).<br><strong>비어 있는 지역:</strong> 어떤 피규어·토큰도 없는 완전 공백 지역.</td></tr>
+          <tr><td><strong>유닛 등급 &amp; 누적 제한</strong></td><td>정규(작은 원형) / 정예(사각) / 특수 정예(육각: 사다우카·페다이킨). 구성물 한도 내 하위 등급 대체 가능.<br><strong>누적 제한:</strong> 지역당 <strong>유닛 최대 6개</strong>(지휘관 미포함, 아트레이데스 배치 토큰=1유닛 취급). 초과 시 즉시 초과분 제거.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>2인 게임 초기 세팅 체크리스트</h3>
+      <ol>
+        <li><strong>보드 &amp; 트랙:</strong> 지도 보드 2장 배치. 예지 마커 3개와 패권 마커를 각 <code>0</code>칸에 배치.</li>
+        <li><strong>생태학 실험 기지 (6개):</strong> 뒷면으로 섞어 지정 6개 지역에 놓고 플라스틱 피규어로 가림(모두에게 비공개).</li>
+        <li><strong>정착지 &amp; 시작 병력:</strong>
+          <ul>
+            <li><strong>하코넨 정착지 6개</strong> 배치(등급 공개): <strong>아라킨(3)</strong>, <strong>카르타그(2)</strong>, <strong>파이온 마을 4개(각 1 — 아르슨트·하가 분지·제국 분지·북극)</strong>. 하코넨 시작 배치 토큰 2세트를 각각 섞어 정착지마다 종류별 1개씩(총 2개) 배치 → 공개 후 해당 피규어로 교체.</li>
+            <li><strong>시에치 토큰 8개</strong>를 뒷면으로 섞어 지정 지역에 배치 후 피규어로 가림(아트레이데스만 언제든 확인 가능). 각 시에치에 <strong>아트레이데스 시작 배치 토큰 1개(뒷면) + 나입 지휘관 1개</strong> 배치. 일반 배치 토큰 8개는 <strong>반란군 주머니</strong>에 넣음.</li>
+          </ul>
+        </li>
+        <li><strong>대시보드 &amp; 스파이스 보드:</strong> 각자 대시보드 배치 후 <code>게임을 시작할 때부터 사용합니다</code> 문구가 있는 주요 지휘관 카드(하코넨: 하코넨 남작·짐승 같은 라반·아람샴 대위 / 아트레이데스: 폴 아트레이데스·레이디 제시카·스틸가)를 해당 행동 칸에 앞면 배치(피규어는 옆 대기). 하코넨은 <strong>'스파이스는 흘러야 한다' 보드</strong> 맨 위(1행) 옆에 제국 마커 3개 배치.</li>
+        <li><strong>카드 &amp; 토큰:</strong> 계획 카드 4더미 분리 셔플(하코넨: 하코넨 가문 18 + 코리노 동맹 18 / 아트레이데스: 아트레이데스 가문 18 + 프레멘 동맹 18). 예지 카드 16장 셔플. 벌레의 징조 토큰 16개 뒷면 셔플.</li>
+        <li><strong>비밀 목표 &amp; 베네 게세리트:</strong> 아트레이데스는 <strong>비밀 목표 카드 6장 중 1장</strong> 비공개 뽑기 + <strong>베네 게세리트 토큰 1개</strong> 보유 시작(나머지 4개는 저장소).</li>
+      </ol>
+
+      <!-- 2. 게임 라운드 흐름 & 스파이스 보드 -->
+      <h2 id="sec-round" class="section-header">2. 게임 라운드 흐름 &amp; 1단계: 이동수단 놓기</h2>
+
+      <div class="flow-bar">
+        <div class="flow-node"><strong>라운드 시작</strong><span>계획 2장 · 예지 3장</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>1. 이동수단 놓기</strong><span>하코넨 전용</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>2. 행동 해결</strong><span>아트 선공 · 하코넨 종료</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>3. 사막의 위협</strong><span>벌레 · 폭풍 (아트)</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>4. 스파이스 수확</strong><span>마커 · 금지령 (하코넨)</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>라운드 종료</strong><span>승리 확인 · 정리</span></div>
+      </div>
+
+      <div class="tip-box">
+        <strong>라운드 시작:</strong> ① 양 플레이어는 자신의 2개 계획 카드 더미에서 <strong>각 1장씩(총 2장)</strong> 드로우. ② 예지 카드 더미에서 <strong>3장 공개</strong>(모두에게 앞면 노출).
+      </div>
+
+      <h3>1단계. 이동수단 놓기 (하코넨 전용) &amp; '스파이스는 흘러야 한다' 보드</h3>
+      <p><strong>활성화된 가로줄</strong> = 제국 마커 3개(초암·우주 조합·랜드스라드) 중 <strong>가장 아래쪽</strong>에 위치한 마커의 가로줄. 활성 줄의 첫 열 빈 칸과 그 위쪽 빈 칸마다 행동 주사위 1개씩을 잠그고(이번 라운드 미사용), 활성 줄에 표시된 수만큼 이동수단을 전부 배치합니다.</p>
+      <table class="rule-table">
+        <thead>
+          <tr><th>가로줄 (가장 낮은 제국 마커)</th><th>잠금 주사위</th><th>사용 주사위</th><th>수확기</th><th>오니솝터</th><th>캐리올</th><th>비고</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-green"><td><strong>1행 (최상단 · 게임 시작)</strong></td><td><code>0개</code></td><td><strong>8개</strong></td><td>3</td><td>2</td><td>1</td><td>최대 행동력 유지</td></tr>
+          <tr><td><strong>2행</strong></td><td><code>1개</code></td><td><strong>7개</strong></td><td>4</td><td>2</td><td>1</td><td>수확기 +1</td></tr>
+          <tr><td><strong>3행</strong></td><td><code>2개</code></td><td><strong>6개</strong></td><td>5</td><td>3</td><td>1</td><td>수확기 +1 · 오니솝터 +1</td></tr>
+          <tr class="row-amber"><td><strong>4행</strong></td><td><code>3개</code></td><td><strong>5개</strong></td><td>5</td><td>4</td><td>2</td><td>오니솝터 +1 · 캐리올 +1</td></tr>
+          <tr class="row-red"><td><strong>5행 (최하단 · 위험)</strong></td><td><code>4개</code></td><td><strong>4개</strong></td><td>6</td><td>4</td><td>2</td><td><strong>해당 마커 매 라운드 자동 제국 금지령!</strong></td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>수확기:</strong> <strong>자유 사막 지역</strong>에 지역당 1개 배치(배치 후 절대 이동 불가).</li>
+        <li><strong>오니솝터 &amp; 캐리올:</strong> <strong>비행장</strong>에 칸당 1개 배치. 이미 이동수단이 있는 비행장에 새 이동수단을 놓고 싶다면 기존 이동수단을 제거 가능.</li>
+      </ul>
+
+      <!-- 3. 행동 해결 · 행동 주사위 · 지휘관 · 카드 -->
+      <h2 id="sec-actions" class="section-header">3. 2단계: 행동 해결 · 주사위 · 지휘관 · 자유 행동</h2>
+
+      <ol>
+        <li><strong>주사위 굴림 및 칸 제한:</strong> 아트레이데스는 항상 <strong>4개</strong>(각 결과 칸 최대 <strong>2개</strong>), 하코넨은 <strong>4~8개</strong>(각 결과 칸 최대 <strong>3개</strong>) 굴려 대시보드 해당 칸에 배치. 허용치 초과 주사위는 <strong>빈 칸이 가장 많은 결과</strong>로 1개씩 변경(<span class="badge-type bt-blue">FAQ</span> 양측 동시 초과 시 <strong>하코넨부터 1개씩 번갈아</strong> 변경).</li>
+        <li><strong>베네 게세리트 토큰 할당:</strong> <strong>하코넨 → 아트레이데스</strong> 순으로 보유 토큰 중 <strong>최대 1개</strong>를 <strong>주사위가 가장 적은 행동 칸</strong>(동률 선택)에 임시 행동 주사위로 배치. 사용 후 <strong>즉시 게임에서 제거</strong>.</li>
+        <li><strong>번갈아 행동:</strong> <strong>아트레이데스 선공</strong>으로 1행동씩 교대. <strong>하코넨이 마지막 행동 주사위를 사용하면 단계 즉시 종료</strong>(아트레이데스의 남은 행동은 버려짐!).</li>
+        <li><strong>차례 선택지:</strong> ① 행동 주사위 1개로 해당 주사위 행동(또는 그 칸의 주요 지휘관 특수 행동) 실행 ② <strong>아무 행동 주사위 1개</strong>로 손의 계획 카드 1장 플레이 ③ <em>(아트레이데스 전용)</em> 남은 주사위가 하코넨보다 적을 때 <strong>사막 지배권 행동</strong>(주사위 미소모). <em>모든 행동 효과는 부분 수행·생략 가능!</em></li>
+      </ol>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:125px;">행동 종류</th><th>아트레이데스 효과</th><th>하코넨 효과</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>전략 행동</strong></td><td colspan="2">서로 다른 군단 <strong>2개 이동</strong> <strong>또는</strong> 군단 <strong>1개로 공격</strong></td></tr>
+          <tr><td><strong>지도력 행동</strong></td><td colspan="2"><strong>지휘관 포함</strong> 서로 다른 군단 <strong>2개 이동</strong> <strong>또는</strong> 지휘관 포함 군단 <strong>1개로 기습 공격</strong>(첫 전투 라운드 <code>✴️ 특수 +1</code>)</td></tr>
+          <tr class="row-amber"><td><strong>배치 행동</strong></td><td>시에치 1곳에 반란군 주머니에서 <strong>무작위 배치 토큰 1개(뒷면) + 지휘관(나입/주요) 1개</strong> 배치</td><td>하코넨 정착지 1곳 이상에 <strong>정규 유닛 3개 + 지휘관(바샤르/주요) 1개</strong> 자유 분배 배치</td></tr>
+          <tr><td><strong>멘타트 행동</strong></td><td colspan="2">자신의 계획 카드 더미에서 <strong>총 2장 드로우</strong> (같은 더미 2장 또는 각 1장, 뽑기 전 선언)</td></tr>
+          <tr class="row-blue"><td><strong>가문 행동</strong></td><td>원하는 <strong>다른 행동 주사위 결과(조커)</strong>로 사용</td><td>정규 유닛 <strong>2개 → 정예 유닛 2개 교체</strong> <strong>또는</strong> 원하는 <strong>이동수단 2개 놓기</strong></td></tr>
+          <tr class="row-green"><td><strong>사막 지배권</strong><br><em>(아트 전용)</em></td><td colspan="2"><strong>주사위 미소모</strong> (남은 주사위가 하코넨보다 적을 때 선택 가능):<br>① 벌레의 징조·모래벌레·시에치 없는 사막 2곳에 <strong>벌레의 징조 2개</strong> 놓기 ② 서로 다른 <strong>모래벌레 2개 이동</strong> ③ <strong>모래벌레 1개로 공격</strong></td></tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🎖️ 주요 지휘관 특수 행동 &amp; 재생 탱크</h4>
+          <ul>
+            <li><strong>특수 행동:</strong> 일치하는 주사위 사용 시 일반 행동 대신 선택 가능(아트: 초록 문구 / 하코넨: 빨강 문구). 사용 후 카드를 아래로 내려 <strong>뒷면(사용 상태)</strong> 처리 → 라운드 종료 시 앞면 복구.</li>
+            <li><strong>재생 탱크:</strong> 아트 <strong>3칸</strong> / 하코넨 <strong>5칸</strong>. 주요 지휘관 제거 시 맨 왼쪽 칸 배치(이미 있으면 오른쪽으로 밀어냄), 카드는 비활성.</li>
+            <li><strong>전진 시점:</strong> 자신의 <strong>행동 주사위 또는 베네 게세리트 토큰</strong>을 사용한 <strong>행동 차례가 끝날 때</strong>(사막 지배권 제외) 탱크 내 모든 지휘관 오른쪽 1칸 전진 → 맨 오른쪽 이탈 시 다음 차례부터 재배치 가능.</li>
+            <li><strong>'배치한다' vs '놓는다':</strong> 배치=보드 밖 피규어만 / 놓기=보드 위 기존 피규어 위치 변경도 가능(둘 다 재생 탱크 제외).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>⚡ 자유 행동 &amp; 계획 카드 4덱</h4>
+          <ul>
+            <li><strong>자유 행동:</strong> 자신의 차례 중 언제든(행동 중간 포함) 횟수 무제한 수행 가능.
+              <ul>
+                <li><span class="c-green">게릴라 훈련(아트):</span> 원하는 만큼 배치 토큰 앞면 공개 → 표시 유닛 교체(토큰 게임 제거).</li>
+                <li><span class="c-red">정찰(하코넨):</span> 오니솝터 1개 제거 → 연결 구역 내 <strong>시에치 1개 및/또는 한 지역의 모든 배치 토큰</strong> 공개.</li>
+              </ul>
+            </li>
+            <li><strong>계획 카드:</strong> 공개 버림, 덱 소진 시 <strong>재셔플 없음</strong>(솔로 하코넨 제외). 라운드 종료 시 손패 <strong>6장 제한</strong>.
+              <ul>
+                <li>하코넨 가문(지휘관·증원·스파이스) / 코리노 동맹(사다우카·이동/공격·상대 방해)</li>
+                <li>아트레이데스 가문(공격·예지·페다이킨·거니) / 프레멘 동맹(사막 이동·모래벌레·폭풍·야생의 창조자)</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4. 이동 & 전투 & 정착지 -->
+      <h2 id="sec-movement-combat" class="section-header harkonnen">4. 이동 · 특수 수송 · 전투 · 정착지 파괴</h2>
+
+      <h3>이동 및 특수 기동 규칙</h3>
+      <ul>
+        <li><strong>기본 이동:</strong> 인접한 <strong>자유 지역</strong>으로 이동. 군단 분할 가능(단, <strong>지휘관은 최소 1유닛 동반 필수</strong> — 홀로 남기면 즉시 제거! 지도력 행동 분할 이동 시에도 지휘관 동반 필수). 배치 토큰도 유닛처럼 이동 가능(단, 내부 유닛을 나누려면 먼저 공개 필수).</li>
+        <li><strong>다중 군단 / 다중 지역 이동:</strong> 한 행동 내 모든 이동은 <strong>동시 발생</strong>으로 간주(같은 피규어 2회 이동 불가). 2지역 이상 이동 중에는 도중 픽업/드롭 불가, 통과 지역 누적 제한 무시(최종 도착 시 확인), 통과만 한 생태학 실험 기지는 탈취 불가.</li>
+        <li><strong><span class="c-green">모래벌레 타기 (아트레이데스):</span></strong> 벌레의 징조 또는 모래벌레에 <strong>인접한 지역</strong>에서 출발 → 벌레의 징조/모래벌레가 있는 연속 지역을 원하는 만큼 횡단 → 벌레의 징조/모래벌레에 <strong>인접한 지역</strong>에 도착(도착지에 벌레의 징조는 가능, <strong>모래벌레는 불가</strong>). 적 군단 통과 불가(수확기는 통과 가능). <strong>공격에도 사용 가능!</strong></li>
+        <li><strong><span class="c-red">병사 수송 (하코넨):</span></strong> 출발 구역과 연결된 비행장의 <strong>오니솝터 1개 제거</strong> → 최대 <strong>2지역 거리</strong>까지 이동 또는 공격(도착 구역은 비행장 미연결이어도 무방). 이동 불가 경계선·적 군단·모래벌레 <strong>무시하고 횡단</strong>! <strong>군단당 차례별 최대 1회</strong>(전투 후퇴 불가).</li>
+      </ul>
+
+      <h3>전투 라운드 4단계</h3>
+      <div class="warn-box">
+        <strong>전투 개시 전:</strong> 방어 지역에 비공개 시에치 또는 양측 배치 토큰이 있으면 즉시 모두 공개(유닛 교체). 공격 군단은 전투 중 원래 지역에 머무르며, 해당 지역 모든 피규어가 참전합니다.
+      </div>
+      <ol>
+        <li><strong>계획 카드 버리기:</strong> <strong>공격자부터</strong> 손의 계획 카드를 원하는 만큼 버려 <strong>장당 교전 주사위 +1개</strong> 추가.</li>
+        <li><strong>교전 주사위 굴림 (최대 6개 상한!):</strong> <code>군단 유닛 수(지휘관 제외) + 버린 카드 수 + (방어자 정착지 등급)</code>.
+          <ul>
+            <li><strong>기습 공격(지도력 행동):</strong> <strong>첫 번째 전투 라운드에만</strong> 공격자 굴림에 <strong><code>✴️ 특수</code> 결과 1개</strong> 자동 추가.</li>
+            <li><strong>주사위 눈(6면):</strong> <code>⚔️ 명중</code>(3면: 명중 1) / <code>🛡️ 방패</code>(2면: 상대 명중 1 무효화) / <code>✴️ 특수</code>(1면: 지휘관 능력 발동).</li>
+            <li><strong>지휘관 교전 능력:</strong> 일반 지휘관(바샤르·나입)당 <code>✴️ 1개 → ⚔️ 1개</code> / 주요 지휘관당 카드 하단 표기대로 <code>⚔️·🛡️</code> 변환. 지휘관 수 초과 <code>✴️</code>은 빗나감. 지휘관이 더 많으면 공격자부터 적용 지휘관 선택.</li>
+            <li><strong>특수 정예 유닛 (사다우카 · 페다이킨):</strong> 사상자 제거 직전, 유닛 <strong>1개마다 상대 <code>🛡️ 방패</code> 1개 무효화</strong>(지휘관 <code>✴️</code>으로 생성한 방패도 무효화 가능!).</li>
+          </ul>
+        </li>
+        <li><strong>사상자 제거 (공격자부터):</strong> 상쇄 후 남은 명중 1개마다 ① 정규 유닛 1개 제거 ② 정예/특수 정예 1개 → 정규 1개 교체(정규 풀 소진 시 제거) ③ 지휘관 1개 제거. 유닛이 전멸하면 남은 지휘관도 제거(주요 지휘관은 재생 탱크).</li>
+        <li><strong>전투 계속 / 중단 / 후퇴:</strong>
+          <ul>
+            <li><strong>정착지 공성 페널티:</strong> 방어 지역에 정착지가 있을 때 공격자가 전투를 계속하려면 <strong>명중 1개를 추가 감수</strong>(즉시 제거, 이전 라운드 남은 <code>🛡️</code> 사용 불가). 원치 않으면 공격 중단.</li>
+            <li><strong>방어자 후퇴:</strong> 공격자가 계속하기로 하면 방어자는 인접한 빈/자유 지역으로 후퇴 가능(하코넨은 <strong>벌레의 징조 있는 지역으로 후퇴 불가</strong>; 갈 곳 없으면 후퇴 불가).</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="info-box">
+        <strong>전투 종료 &amp; 전진 (<span class="badge-type bt-red">FAQ 3.1/3.2 공식 변경</span>):</strong>
+        공격자 승리(방어자 후퇴/전멸, 공격자 생존) 시 공격 군단은 <strong>공격한 지역으로 전진하거나 원래 지역에 남을 수 있습니다(전진 선택화!)</strong>.
+        전진 시: 적 <strong>정착지 파괴</strong>(시에치 파괴 → 하코넨 패권 +등급 / 하코넨 정착지 파괴 → 아트레이데스 <strong>전 예지 마커 +등급</strong>, <strong>아라킨 파괴로 목표 달성 시 즉시 승리!</strong>), 아트레이데스 전진 시 수확기 파괴, 하코넨 전진 시 벌레의 징조 즉시 공개.<br>
+        <em>주의: 무방비 정착지 공격은 주사위 없이 자동 승리. 모래벌레·폭풍·특수 공격 카드·공중 폭격으로는 정착지 파괴 불가!</em>
+      </div>
+
+      <!-- 5. 사막의 위협 & 스파이스 수확 & 라운드 종료 -->
+      <h2 id="sec-desert-spice" class="section-header atreides">5. 3단계 사막의 위협 · 4단계 스파이스 수확 · 라운드 종료</h2>
+
+      <h3>3단계. 사막의 위협 (아트레이데스 전용)</h3>
+      <ol>
+        <li><strong>벌레의 징조 정리 및 배치:</strong> 아트레이데스 군단 또는 모래벌레가 있는 지역의 기존 벌레의 징조 토큰은 모두 제거해 더미에 섞음. 이후 하코넨 군단이나 수확기가 있는 <strong>모든 사막 지역</strong>(이미 징조/모래벌레가 없는 곳)에 벌레의 징조 토큰을 뒷면으로 1개씩 놓음.</li>
+        <li><strong>전체 공개 &amp; 원하는 순서대로 해결:</strong> 보드의 모든 벌레의 징조 토큰을 공개해 처리 후 더미에 섞음.
+          <ul>
+            <li><strong>모래:</strong> 거짓 경고(버림).</li>
+            <li><strong>모래벌레:</strong> 모래벌레 1개 놓기.</li>
+            <li><strong>땅 속에 숨은 모래벌레:</strong> <strong>깊은 사막</strong>이면 모래벌레 1개 놓기 / 일반 사막이면 버림.</li>
+            <li><em>모래벌레 수량 한도(4개, 야생의 창조자 진입 시 5개):</em> 부족하면 보드 위 기존 모래벌레를 이동 배치. 동시 5개+(6개+) 등장 시 아트가 배치 지역 선택.</li>
+          </ul>
+        </li>
+        <li><strong>모래벌레 등장 효과 &amp; 캐리올 구조:</strong>
+          <ul>
+            <li>수확기만 있으면 수확기 제거 — 단, <strong>사막의 위협 단계에 한해</strong> 연결 비행장의 <strong>캐리올 1개 제거</strong>로 수확기 구조 가능(모래벌레와 임시 공존).</li>
+            <li>하코넨 군단이 있으면 <strong>강제 후퇴</strong>(후퇴 불가 시 즉시 <strong>모래벌레 공격</strong> 해결). 하코넨 군단이 후퇴/전멸하면 함께 있던 수확기도 제거(캐리올 구조 가능).</li>
+          </ul>
+        </li>
+        <li><strong>모래벌레 이동 &amp; 공격(사막 지배권 행동):</strong>
+          <ul>
+            <li><strong>이동:</strong> 사막 지역 최대 2칸 이동(도착지는 완전 빈 지역 또는 생태학 실험 기지만 허용; 중간 지역은 무관). 군단은 모래벌레 지역 진입/공격 불가.</li>
+            <li><strong>공격:</strong> 모래벌레를 <strong>보드에서 제거</strong>하고 최대 2지역 거리 대상 공격(2칸 거리 시 첫 칸은 사막). 대상: 사막·고원·작은 에르그의 하코넨 군단 또는 수확기(산악 불가; 핵무기 폭발 지역/인접 고원은 가능). 수확기만 있으면 주사위 없이 즉시 파괴(캐리올 구조 불가!).</li>
+          </ul>
+        </li>
+        <li><strong>코리올리 폭풍 &amp; 모래벌레 공격 피해표:</strong> <em>(중앙 산악으로 둘러싸인 고원 5개는 폭풍 면역; 아트레이데스 군단 면역)</em>
+          <table class="rule-table">
+            <thead>
+              <tr><th>공격 유형</th><th>교전 주사위</th><th><code>⚔️ 명중</code> 결과</th><th><code>✴️ 특수</code> — 깊은 사막</th><th><code>✴️ 특수</code> — 사막</th><th><code>✴️ 특수</code> — 작은 에르그/고원</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>코리올리 폭풍</strong></td><td>2개</td><td>명중 1</td><td><strong>명중 2</strong></td><td>명중 1</td><td>명중 0</td></tr>
+              <tr><td><strong>일반 모래벌레</strong></td><td>4개</td><td>명중 1</td><td><strong>명중 2</strong></td><td>명중 1</td><td>명중 0</td></tr>
+              <tr class="row-red"><td><strong>야생의 창조자 / 사막의 노인</strong></td><td><strong>6개</strong></td><td>명중 1</td><td><strong>명중 2</strong></td><td>명중 1</td><td>명중 0</td></tr>
+            </tbody>
+          </table>
+        </li>
+      </ol>
+
+      <h3>4단계. 스파이스 수확 (하코넨 전용) &amp; 제국 금지령</h3>
+      <ul>
+        <li><strong>기존 금지령 해제:</strong> '스파이스는 흘러야 한다' 보드 최하단(5행)에 있지 않은 마커의 이전 금지령은 단계 시작 시 해제.</li>
+        <li><strong>스파이스 채취:</strong> 보드에 남은 모든 수확기를 제거해 스파이스 점수 획득 — <strong>일반 사막: 1점 / 깊은 사막: 2점</strong> (+ 보관 중인 스파이스 1점 합산).</li>
+        <li><strong>제국 마커 3개 유지/상승:</strong> 마커당 <code>3점</code>=1칸 위로(최대 1칸) / <code>2점</code>=현재 칸 유지 / <code>0점</code>=1칸 아래로(최상단·최하단 밖 불가).</li>
+        <li><strong>비축 &amp; 보관:</strong> 패권 점수 <strong>5점 이하</strong>일 때 라운드당 1회 <code>스파이스 3점 → 패권 +1점</code>. 남은 스파이스 중 <strong>최대 1점 보관</strong> 가능(마커 유지/상승 여부 무관!).</li>
+        <li><strong>제국 금지령 활성화 (<span class="badge-type bt-red">FAQ 3.1/3.2 공식 변경</span>):</strong> 최하단(5행)에 있는 모든 마커 <strong>+ 이번 단계에 아래로 내려간 모든 제국 마커</strong>의 제국 금지령을 전부 활성화합니다!(기존 1개 선택 제한 폐지!) 다음 라운드 스파이스 수확 시작 전까지 상시 적용.
+          <ul>
+            <li><strong>초암 금지령:</strong> 하코넨 군단 누적 제한 <strong>5유닛으로 감소</strong>(활성화 시 기존 6유닛 지역은 즉시 초과분 제거).</li>
+            <li><strong>랜드스라드 금지령:</strong> 하코넨은 전투 시 계획 카드(솔로: 증원 카드) 버리기로 교전 주사위 추가 불가.</li>
+            <li><strong>우주 조합 금지령:</strong> 우주 조합 금지령 참조 카드 효과 적용(솔로: 시에치/배치 토큰 자발적 공개 시 하코넨 증원 카드 미추가).</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3>라운드 종료 7단계</h3>
+      <ol>
+        <li><strong>'라운드 종료' 예지 카드 달성:</strong> 조건 충족 카드 중 선택 달성(라운드 전체 <strong>최대 2장</strong> — 행동 해결 단계 달성분 포함!).</li>
+        <li><strong>아트레이데스 승리 확인:</strong> 비밀 목표 카드의 3종 예지 점수 이상 달성 시 <strong>아트레이데스 승리!</strong></li>
+        <li><strong>비행 이동수단 제거:</strong> 보드에 남은 모든 오니솝터·캐리올 제거.</li>
+        <li><strong>주요 지휘관 교체:</strong> 하코넨 → 아트레이데스 순으로 보드의 주요 지휘관 1명을 일반 지휘관으로 교체 가능(일반 지휘관 풀이 없으면 제거만 가능).</li>
+        <li><strong>지휘관 카드 복구:</strong> 사용한 주요 지휘관 카드를 앞면 복구(재생 탱크에 있는 지휘관은 앞면만 뒤집고 대시보드 밖 유지).</li>
+        <li><strong>손패 제한 &amp; 예지 카드 정리:</strong> 양측 손패 <strong>6장</strong>까지 버림. 아트는 미달성 공개 예지 카드마다 게임 제거 또는 덱에 재셔플 선택.</li>
+        <li><strong>행동 주사위 회수</strong> 후 다음 라운드 시작.</li>
+      </ol>
+
+      <!-- 6. 예지 · 패권 · 핵무기 · 주요 지휘관 -->
+      <h2 id="sec-prescience-leaders" class="section-header">6. 예지 트랙 · 패권 트랙 · 가문의 핵무기 · 주요 지휘관</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🔮 예지 트랙 마일스톤 (0~10)</h4>
+          <ul>
+            <li><strong>3칸 (사막의 지휘관):</strong>
+              <br>• 지하드 3 → <strong>챠니</strong> 진입
+              <br>• 퀴사츠 해더락 3 → <strong>폴 무앗딥</strong> 진입(폴 아트레이데스 즉시 교체·제거)
+              <br>• 사막 거주자 3 → <strong>대모 제시카</strong> 진입(레이디 제시카 즉시 교체·제거)</li>
+            <li><strong>6칸 (미리 태어난 자):</strong> 아무 마커나 6 도달 → <strong>알리아</strong> 진입.</li>
+            <li><strong>8칸 (가문의 핵무기):</strong> 아무 마커나 8+ 도달 → 차례 중 자유 행동으로 <strong>핵무기 1회</strong> 폭발 가능(중복 불가).</li>
+            <li><em>카드에 '폴'/'제시카' 표기 시 진화 전·후 모두 지칭. 달성한 예지 카드는 게임에서 제거.</em></li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>👑 패권 트랙 마일스톤 (0~10)</h4>
+          <ul>
+            <li><strong>1칸:</strong> 하코넨 <strong>투피르 하와트</strong> 진입.</li>
+            <li><strong>4칸:</strong> 아트레이데스 <strong>베네 게세리트 토큰 +1</strong>.</li>
+            <li><strong>5칸:</strong> <strong>비축 가능 상한</strong>(6칸 이상 비축 불가).</li>
+            <li><strong>6칸:</strong> 하코넨 <strong>페이드 로타</strong> 진입(<strong>짐승 같은 라반</strong> 카드·피규어 즉시 게임 제거!).</li>
+            <li><strong>7칸:</strong> 아트레이데스 <strong>베네 게세리트 토큰 +1</strong>.</li>
+            <li><strong>10칸:</strong> <strong>하코넨 즉시 승리!</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>☢️ 가문의 핵무기 3종 &amp; 주요 지휘관 특수 진입</h3>
+      <ul>
+        <li><strong>가문의 핵무기 폭발:</strong> 3개 토큰 중 1개 선택 배치(나머지 2개 제거). 해당 지역 군단은 <strong>상대 플레이어</strong>가 인접 자유 지역 1곳으로 강제 이동(없으면 파괴). 대상 산악 지역이 <strong>영구 사막 지역</strong>으로 변환 → 벌레의 징조/모래벌레 배치 가능 + 인접 고원까지 폭풍·모래벌레 노출!
+          <ul>
+            <li><strong>스플린터드 바위:</strong> <strong>하가 분지</strong>가 폭풍·모래벌레에 노출.</li>
+            <li><strong>바위 속에 구멍:</strong> <strong>제국 분지</strong>가 폭풍·모래벌레에 노출.</li>
+            <li><strong>서쪽 가장자리 벽:</strong> <strong>제국 분지 + 아라킨</strong> 모두 폭풍·모래벌레에 노출.</li>
+          </ul>
+        </li>
+        <li><strong>투피르 하와트 ↔ 가이우스 헬렌 모히암:</strong> 하와트 참여 중 하코넨은 자유 행동으로 손의 '하와트의 음모' 2~3장을 버려 하와트 영구 제거 → 즉시 <strong>가이우스 헬렌 모히암</strong> 진입 + 하코넨 <strong>베네 게세리트 토큰 +1</strong>(다른 1개는 코리노 '유전자 교배 프로그램' 카드로 획득). <em>하와트 제거 후 남은 음모 카드는 버릴 수 없음.</em></li>
+        <li><strong>야생의 창조자:</strong> 프레멘 '샤이 훌루드' 3장 중 1장 플레이 시 비어 있는 사막에 배치 + 대시보드 사막 지배권 아래 뒷면 배치. 군단 합류 불가, 모든 규칙에서 <strong>모래벌레(총 5마리째)</strong>로 취급(공격 시 주사위 6개). 라운드 종료 시 일반 모래벌레로 교체 가능.</li>
+        <li><strong>거니 할렉:</strong> 아트레이데스 가문 계획 카드로 보드 직접 배치(지휘관 특수 행동 없음).</li>
+        <li><strong>수확기 파괴:</strong> ① 모래벌레 공격 ② 아트 군단이 수확기만 있는 지역에 이동 종료(공격 아님 → 배치 토큰 비공개 유지!) ③ 전투 승리 후 전진. 파괴/제거된 수확기는 공급처 복귀(재배치 가능).</li>
+      </ul>
+    </div>
+
+    <!-- ==================== TAB 2: 3~4인 · 1인 '마디' · 가능성 있는 이야기 ==================== -->
+    <div id="tab-modes" class="tab-content" style="display:none;">
+      <div class="exp-banner solo-theme">
+        <h2 class="exp-title">👥 3~4인 팀전 · 👤 1인 게임 '마디' · 📜 사막의 노인 &amp; 가능성 있는 이야기</h2>
+        <p class="exp-sub">본판 스페셜 에디션에 수록된 멀티플레이어 팀전, 솔로 오토마 '마디', 선택 규칙 및 7종 What-If 시나리오 완전 요약</p>
+      </div>
+
+      <!-- 3~4인 규칙 -->
+      <h2 id="sec-multiplayer" class="section-header">👥 3~4인 게임 규칙 (한 세력 함께 플레이하기)</h2>
+      <ul>
+        <li><strong>팀 구성:</strong> 3인은 한쪽 1명 vs 반대쪽 2명(<strong>하코넨 2인 팀 권장</strong>) / 4인은 2:2 팀전.
+          <br>• 하코넨 팀: <strong>하코넨 가문(빨강 — 남작·라반 시작)</strong> + <strong>코리노 동맹(회색 — 아람샴 대위 시작)</strong>
+          <br>• 아트레이데스 팀: <strong>아트레이데스 가문(초록 — 폴·제시카 시작)</strong> + <strong>프레멘 동맹(노랑 — 스틸가 시작)</strong></li>
+        <li><strong>대시보드 &amp; 침묵의 원뿔:</strong> 3~4인용 대시보드로 교체(하코넨 소속 칸당 최대 2개 / 아트 소속 칸당 최대 1개). 세력당 <strong>침묵의 원뿔 토큰 3개</strong> 보유. 평소 모든 대화·상의는 <strong>공개</strong>해야 하며, 비밀 상의/카드 공유 시 원뿔 1개 소모(권장 3분).</li>
+        <li><strong>계획 카드:</strong> 각자 자기 소속 덱에서만 드로우·플레이(손패 제한 <strong>각 4장</strong>). <span class="badge-type bt-red">FAQ 3.1/3.2 변경</span> <strong>아트레이데스 가문 플레이어도 프레멘 계획 카드를 뽑을 수 있으며</strong>, 뽑은 카드는 침묵의 원뿔 없이 확인한 뒤 반드시 프레멘 동맹에게 건네줌. 전투 시 양 팀원 모두 카드 버려 주사위 추가 가능.</li>
+        <li><strong>행동 주사위 배분 4단계:</strong> ① 한쪽 대시보드 전용 결과 먼저 배치(초과분은 옆 보관) ② 공통 결과는 총 주사위 수가 최대한 같도록 상의 배분 ③ 옆 보관 초과분도 최대한 균등 배분 ④ 배분받은 초과분은 자기 대시보드에서 가장 적은 결과로 변경(동률 우선권: 하코넨 가문 / 아트레이데스 가문).</li>
+        <li><strong>역할 및 공용 규칙:</strong> 자기 세력 차례 시 누가 행동할지 자유 선택(번갈아 할 필요 없음). 주요 지휘관 특수 행동은 소속 플레이어만 실행. 아트 가문 주사위로 프레멘 전용 행동 선택 시 프레멘이 실행. <strong>이동수단 놓기=하코넨 가문 / 사막의 위협=프레멘 동맹</strong> 담당. 재생 탱크 전진·사막 지배권 주사위 비교·제국 금지령·베네 게세리트 토큰(세력당 라운드 1개)은 모두 세력 단위 공용!</li>
+      </ul>
+
+      <!-- 1인 게임 '마디' -->
+      <h2 id="sec-solo" class="section-header harkonnen">👤 1인 게임 '마디' (솔로 / 2인 협력 아트레이데스)</h2>
+      <p>플레이어가 아트레이데스를 조종하며 AI 하코넨과 대결합니다(2인 협력 시 가문+프레멘 분담, 침묵의 원뿔 미사용). <strong>우주 조합 확장과는 호환 불가.</strong></p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🃏 라운드 흐름 변경점</h4>
+          <ul>
+            <li><strong>라운드 시작:</strong> 예지 카드 <strong>2장</strong> 공개(3장 대신). <strong>전술 카드(8장)</strong> 2장 공개: ① 왼쪽 = <strong>수확 구역</strong> ② 오른쪽 = <strong>목표 시에치</strong>(같은 구역이거나 이미 파괴된 시에치면 재드로우; 라운드 중 파괴 시 즉시 새로 뽑음). 코리노 1 + 하코넨 가문 1장을 뒷면으로 쌓아 <strong>하코넨 증원 카드 더미</strong> 구성.</li>
+            <li><strong>1. 이동수단 놓기:</strong>
+              <br>• <strong>수확기(수확 구역 우선):</strong> ① 아트 군단/시에치 미인접 빈 깊은 사막 ② 미인접 빈 사막 ③ 남은 깊은 사막 자유 ④ 남은 사막 자유(부족 시 목표 시에치 구역 제외한 인접 구역).
+              <br>• <strong>캐리올:</strong> 가장 많은 수확기를 보호하는 비행장 순.
+              <br>• <strong>오니솝터(정찰 불가!):</strong> ① 시에치 공격 가능하고 정확히 2칸 떨어진 하코넨 군단의 연결 비행장 ② 목표 시에치 연결 빈 비행장(캐리올 있는 곳 불가!) ③ 인접 구역(중앙-중앙 우선).</li>
+            <li><strong>2. 행동 해결:</strong> 플레이어 매 차례 후 하코넨 미사용 주사위 <strong>1개씩 굴려 즉시 실행</strong>(사용 칸에 나온 면 유지 — 동일 면 3개 쌓여 있으면 4번째 동일 면은 재굴림).</li>
+            <li><strong>4. 스파이스 수확 (<span class="badge-type bt-red">에라타 반영</span>):</strong> 캐리올은 깊은 사막 우선 구조. 비축 미사용. 스파이스(보관 포함)는 <strong>가장 낮은 제국 마커 하락 방지 우선 → 남은 것으로 가장 낮은 마커 상승</strong> → 전 마커 최상단이고 7점 이상이면 <strong>패권 +1점</strong>.</li>
+            <li><strong>라운드 종료:</strong> <strong>패권 마커 자동 +1칸!</strong> 전술 카드 8장 재셔플. 증원 더미 카드 유지, 하코넨 주요 지휘관 교체 불가.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🤖 하코넨 AI 행동 · 이동 · 교전 기준</h4>
+          <ul>
+            <li><strong>교전 위력:</strong> 유닛 1 / 배치 토큰 2 / 지휘관 1 <em>(시에치 등급 미포함!)</em>. 동률/개별 비교 시: 일반 지휘관 1 / 정규·주요 지휘관 2 / 정예 3 / 사다우카·페다이킨 4.</li>
+            <li><strong>지도력/전략(지휘관 조건 동일!):</strong> ① <strong>시에치 공격</strong>(교전 위력 초과 필수, 필요 시 오니솝터 사용; 우선: 최고 등급→최대 위력 차→오니솝터 미사용→목표 시에치) ② <strong>군단 공격</strong>(인접·위력 초과, 오니솝터 불가; 우선: 최대 위력→주요 지휘관 포함) ③ <strong>군단 이동</strong>(목표 시에치 최단 경로 — <strong>이동 불가 경계선 무시!</strong> 위력 부족 시 가장 가까운/최고 등급 임시 목표 시에치 지정; 차례당 오니솝터 최대 1개; 정착지 이탈 시 <strong>하코넨 배치 토큰 2개</strong>[검1·은1] 배치).</li>
+            <li><strong>배치 행동:</strong> 라반/페이드 로타 우선, 최대 교전 위력 정착지 → 목표 시에치 최근접 정착지.</li>
+            <li><strong>멘타트 행동:</strong> 버림 더미 맨 위 반대 덱부터 교대로 뽑아 즉시 플레이(해결 불가 시 증원 더미 추가).</li>
+            <li><strong>가문 행동:</strong> <strong>두 효과 모두 실행!</strong>(정규→정예 교체 + 수확기 1 &amp; 오니솝터 1 배치).</li>
+            <li><strong>전투 기준:</strong> 매 전투 라운드 주사위 <strong>6개 될 때까지 증원 카드 버림</strong>. 명중 적용 순: ① 바샤르부터 지휘관 1명 남을 때까지 ② 정예→정규 ③ 사다우카→정규 ④ 정규(전멸 직전이면 마지막 지휘관 먼저). <strong>전투 중 절대 후퇴 안 함</strong>(단, 벌레의 징조로 모래벌레 등장 시엔 후퇴!). 공격 중단은 라운드 시작 시 위력이 상대 절반 이하일 때만. <strong>시에치 공격 계속하기 명중 1 면제!</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <strong>1인 게임 '마디' 핵심 특수 규칙:</strong>
+        ① 하코넨 베네 게세리트 획득 시 → 스파이스 보드 주사위 1개 회복(없으면 패권 +1).
+        ② 하코넨 덱 소진 시 버림 더미 <strong>재셔플</strong>.
+        ③ <strong>오니솝터 특수 규칙 (<span class="badge-type bt-red">에라타 수정</span>):</strong> 오니솝터가 있는 비행장에 <strong>연결된 구역에 있는</strong> 시에치/배치 토큰은 <strong>게릴라 훈련으로 자발적 공개 불가</strong>(공격 시 공개는 가능!).
+        ④ 시에치/배치 토큰 자발적 공개 1개마다 하코넨 증원 카드 +1(우주 조합 금지령 시 면제).
+        ⑤ 랜드스라드 금지령 중 하코넨 증원 카드 버리기 불가.
+        ⑥ 투피르 하와트(하코넨 가문 3장 즉시 플레이) / 모히암(코리노 3장 즉시 플레이) / 진실의 무아지경(다음 하코넨 주사위 면 지정 + 2드로우 또는 1플레이) / 하와트의 음모(1번째 플레이는 대기, 2번째에 함께 버리고 효과 적용).
+      </div>
+
+      <!-- 사막의 노인 & 가능성 있는 이야기 -->
+      <h2 id="sec-whatif" class="section-header atreides">📜 선택 규칙 '사막의 노인' &amp; '가능성 있는 이야기' 7종</h2>
+
+      <div class="green-box">
+        <strong>🐛 사막의 노인 (선택 규칙):</strong> 사용 시 <strong>아트레이데스는 베네 게세리트 토큰 획득·사용 전면 불가</strong>. 보드에 모래벌레 1+ 있을 때 사막 지배권 행동으로 보드의 <strong>모든 모래벌레·벌레의 징조 제거</strong>(제거한 모래벌레는 자기 앞 보관) → 외곽 구역 1곳에 <strong>사막의 노인</strong> 배치.
+        <br>• 사막의 노인이 있는 구역은 <strong>모든 지역에 벌레의 징조가 있는 것으로 간주</strong>(모래벌레 타기용). 보드 위 모래벌레/징조 신규 배치 불가.
+        <br>• 사막 지배권 행동 + 보관 모래벌레 1개 버림으로: ① 인접 외곽 구역 이동 ② 해당 구역 무방비 수확기 공격 ③ 해당 구역 하코넨 군단 공격(야생의 창조자와 동일 6주사위, <strong>공격 후 제거되지 않음!</strong>).
+        <br>• <strong>사막의 위협 단계 시작 시</strong> 사막의 노인 및 보관 모래벌레 전부 제거(다음 라운드 재소환 가능).
+      </div>
+
+      <p><strong>가능성 있는 이야기 (What-If 시나리오 7종):</strong> 게임 시작 전 1종 선택(<code>#5, #6, #7</code>은 다른 이야기와 결합 가능). 행동 칸에 지휘관 2장이 겹치면 해당 주사위 사용 시 둘 중 1개 선택 사용.</p>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:160px;">시나리오</th><th>세팅 변경 &amp; 특수 규칙</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>#1 레토 공작 만세</strong></td><td>아트: <strong>레토 공작</strong> 시작. 하코넨: <strong>파이터 드 브리즈</strong> 시작, 투피르 하와트 제거, '하와트의 음모' 3장 → '뒤틀린 멘타트' 3장 교체. 1R 하코넨 가문 카드 +1장 드로우. 모히암은 <strong>패권 8칸</strong> 진입.</td></tr>
+          <tr><td><strong>#2 암살단 단장</strong></td><td>아트: <strong>투피르 하와트(아트)</strong> 시작, 레이디 제시카는 <strong>재생 탱크</strong> 시작. 하코넨: 투피르 하와트 제거, '하와트의 음모' → '경호대장' 3장 교체(이아킨 네푸드). 1R 하코넨 가문 +1장. 모히암 <strong>패권 8칸</strong> 진입.</td></tr>
+          <tr><td><strong>#3 변화의 판관</strong><br><em>(3~4인 불가)</em></td><td>아트: <strong>리에트 카인즈</strong>(재생 탱크 시작) + 보드 나입 1개 → <strong>야미스</strong> 교체. <strong>폴 무앗딥 진화 불가!</strong> 하코넨: 정착지 정예 +1 배치, 코리노 카드 +1장 시작.</td></tr>
+          <tr><td><strong>#4 남작의 사망</strong></td><td>하코넨: <strong>하코넨 남작·투피르 하와트 제거</strong>, <strong>펜링 백작</strong> 시작, '하와트의 음모' → '베네 게세리트 방법으로 훈련받다' 3장 교체(레이디 펜링). 모히암 <strong>패권 8칸</strong> 진입.</td></tr>
+          <tr><td><strong>#5 기나즈의 검술 대가</strong><br><em>(결합 가능)</em></td><td>아트: 보드 나입 1개 → <strong>던컨 아이다호</strong> 교체. 하코넨: 정착지 <strong>사다우카 +1</strong> 추가 배치.</td></tr>
+          <tr><td><strong>#6 유에 박사의 속죄</strong><br><em>(결합 가능)</em></td><td>아트: 시에치에 <strong>유에 박사</strong> 배치. 하코넨: 정착지 정예 +1 배치. <strong>유에 박사는 명중 할당 불가</strong>; 소속 군단 패배(파괴/후퇴) 시 <strong>상대 승리 군단으로 전향!</strong>(비전투 제거 시엔 현재 세력 재생 탱크).</td></tr>
+          <tr><td><strong>#7 공주의 개입</strong><br><em>(결합 가능)</em></td><td>가이우스 헬렌 모히암 제거 → 하와트 제거 시 대신 <strong>이룰란 공주</strong> 진입(<span class="badge-type bt-blue">FAQ</span> 진입 시 베네 게세리트 토큰 +1 지급!).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== TAB 3: 우주 조합 확장 ==================== -->
+    <div id="tab-guild" class="tab-content" style="display:none;">
+      <div class="exp-banner guild-theme">
+        <h2 class="exp-title">🚀 우주 조합 확장 (The Spacing Guild)</h2>
+        <p class="exp-sub">초암·랜드스라드·우주 조합의 제국 행동, 하이라이너 궤도 수송, 대가문 병사, 우주 프리깃함, 조합 항법사 규칙 완전 정리 (※ 1인 게임 '마디'와 비호환)</p>
+      </div>
+
+      <h2 id="sec-guild-overview" class="section-header guild">1. 추가 세팅 &amp; 제국 행동 3종</h2>
+      <ul>
+        <li><strong>세팅:</strong> 우주 보드와 양 세력 하이라이너 보드 배치 → 각 하이라이너 피규어를 시작 칸 배치 → 각자 <strong>대가문 병사 2개</strong>(세력 색 받침대 결합)를 하이라이너 보드 랜드스라드 칸에 배치 → 새 계획 카드 12장(4덱 각 3장)을 기존 덱에 섞음.</li>
+        <li><strong>제국 행동 발동 시점 (세력별 비대칭!):</strong>
+          <ul>
+            <li><span class="c-green">아트레이데스:</span> 라운드 중 언제든 <strong>자신의 군단으로 하코넨 수확기(밀수업자 확장 시 밀수업자 수확기 포함)를 파괴한 직후</strong> 제국 행동 <strong>1회</strong> 선택 수행! <em>(모래벌레 공격·공중 폭격 파괴 시 불가!)</em></li>
+            <li><span class="c-red">하코넨:</span> <strong>4단계 스파이스 수확</strong>에서 각 제국 마커에 사용한 스파이스에 따라 발동 — <strong>2점(유지) = 해당 제국 행동 1회 / 3점(상승) = 해당 제국 행동 2회</strong>.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:140px;">제국 행동</th><th>효과</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-blue"><td><strong>우주 조합 행동</strong></td><td>우주 보드에서 자신의 <strong>하이라이너를 1칸 전진</strong>시킵니다.</td></tr>
+          <tr class="row-amber"><td><strong>초암 행동</strong></td><td>자신의 하이라이너 보드(초암 칸)에 <strong>우주 프리깃함 1개</strong> 건조(저장소 세력당 최대 3개).</td></tr>
+          <tr class="row-green"><td><strong>랜드스라드 행동</strong></td><td><strong>대가문 병사 2개</strong>(세력 받침대 결합)를 하이라이너 보드(랜드스라드 칸)에 모집(총 12개 공용 / 받침대 세력당 8개 한도).</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="sec-guild-units" class="section-header guild">2. 하이라이너 착륙 · 대가문 병사 · 우주 프리깃함 · 조합 항법사</h2>
+
+      <div class="info-box">
+        <strong>하이라이너 항로 (4칸) &amp; 착륙 단계:</strong> 매 라운드 종료(4단계 이후) 시 <strong>자동 1칸 전진</strong> + 우주 조합 행동마다 1칸 전진. <strong>4번째 칸(아라키스)</strong> 도착 시 진행 중인 단계를 잠시 멈추고 즉시 <strong>착륙 단계</strong> 해결(동시 도착 시 <strong>하코넨 먼저</strong>) 후 시작 칸 복귀!
+        <ul>
+          <li><strong>대가문 병사 투하:</strong> 적 군단·적 정착지에 <strong>인접하지 않은 비어 있는 지역 1곳</strong>에 전원 배치(7개 이상이면 2그룹 분할해 인접한 비어 있는 2지역 배치).</li>
+          <li><strong>우주 프리깃함 투하:</strong> 서로 다른 <strong>자유 비행장</strong>에 1개씩 전부 배치(<span class="badge-type bt-blue">FAQ</span> 빈 비행장이 부족하면 <strong>하코넨이 오니솝터·캐리올을 필요한 만큼 제거</strong>!).</li>
+        </ul>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🛡️ 대가문 병사 (Houses Major)</h4>
+          <ul>
+            <li><strong>성격:</strong> <strong>정규 유닛</strong>이면서 동시에 이동·전투 목적으로는 <strong>일반 지휘관(<code>✴️ 1 → ⚔️ 1</code>)</strong>으로 간주!</li>
+            <li><strong>아트레이데스 제한:</strong> 아트 군단과 합류 가능하나 <strong>모래벌레 타기 사용 불가</strong>(타기 시 원래 지역 잔류).</li>
+            <li><strong>제거 시:</strong> 받침대는 플레이어 반환, 피규어는 공용 풀 복귀(양측 재모집 가능).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🛸 우주 프리깃함 (Space Frigates)</h4>
+          <ul>
+            <li>일반 "이동수단" 대상 카드/행동(예: 하코넨 가문 주사위)으로 배치·제거 불가. <strong>행동 해결 단계 종료 시</strong>(사막의 위협 직전) 보드 잔류분 전부 저장소 복귀.</li>
+            <li><strong>고급 병사 수송:</strong> 군단 이동/공격 시 연결 비행장의 프리깃함 1개 제거 → <strong>최대 3지역 거리</strong>까지 이동/공격(장애물 무시; 후퇴·모래벌레 타기 병행 불가).</li>
+            <li><strong>공중 폭격 (자유 행동):</strong> 프리깃함 1개 제거 → 연결 구역 내 수확기/적 군단 특수 공격. 수확기만 있으면 즉시 제거(아트 제국 행동 미발동). 적 군단엔 <strong>교전 주사위 3개</strong> 굴려 <strong><code>⚔️ 명중</code> 및 <code>✴️ 특수</code>마다 명중 1</strong>(전멸 시 수확기도 제거; 정착지 파괴 불가).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>👁️ 조합 항법사 (하코넨 특수 지휘관) &amp; 지속 효과 카드:</strong>
+        코리노 '조합 항법사' 계획 카드(3장) 플레이 시 <strong>자유 비행장</strong>에 배치, 라운드 종료 시 다른 이동수단과 함께 제거(지역 배치·교전 불가).
+        <br>• <strong>하늘의 감시자:</strong> 조합 항법사를 제거해 오니솝터처럼 사용하거나, 보드의 아무 오니솝터 1개를 사용하면서 <strong>그 오니솝터 대신 조합 항법사를 제거</strong>!
+        <br>• <strong>지속 효과 카드:</strong> 플레이 후 보드 옆에 앞면 유지, 남은 게임 내내 효과 지속.
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: 밀수업자 확장 ==================== -->
+    <div id="tab-smugglers" class="tab-content" style="display:none;">
+      <div class="exp-banner smuggler-theme">
+        <h2 class="exp-title">🏜️ 밀수업자 확장 (Smugglers)</h2>
+        <p class="exp-sub">초반엔 하코넨의 불법 스파이스 조공원(중립), 중후반엔 아트레이데스의 강력한 동맹군으로 전환되는 밀수업자 세력 규칙 완전 정리</p>
+      </div>
+
+      <h2 id="sec-smugglers-neutral" class="section-header">1. 추가 세팅 &amp; 중립 상태 밀수업자</h2>
+      <ul>
+        <li><strong>세팅:</strong> 밀수업자 보드에 <strong>거니 할렉 + 밀수업자 정규 유닛 1개</strong> 배치. <strong>스타반 튜엑</strong> 피규어를 <strong>예지 트랙 7번째 칸</strong> 배치. 아트레이데스 가문 덱의 기존 '밀수업자' 카드 3장을 확장 <strong>'무인 오니솝터' 3장</strong>으로 교체. 하코넨에 밀수업자 수확기 3개·캐리올 1개 제공, 아트에 거니/스타반 카드 및 밀수업자 오니솝터 3개 대기.</li>
+        <li><strong>중립 상태 라운드 규칙:</strong>
+          <ul>
+            <li><strong>라운드 시작:</strong> 밀수업자 보드에 밀수업자 정규 유닛 <strong>+1개</strong> 추가(최대 6개).</li>
+            <li><strong>1. 이동수단 놓기:</strong> 하코넨은 가용 <strong>밀수업자 수확기·밀수업자 캐리올 전부</strong>를 반드시 함께 배치.</li>
+            <li><strong>3. 사막의 위협:</strong> 밀수업자 수확기 있는 사막에도 벌레의 징조 배치·해결.</li>
+            <li><strong>4. 스파이스 수확:</strong> 남은 밀수업자 수확기마다 <strong>항상 스파이스 1점</strong>(깊은 사막이어도 1점!) 획득해 하코넨 스파이스에 합산.</li>
+          </ul>
+        </li>
+        <li><strong>중립 수확기 핵심 제한 &amp; 포획:</strong>
+          <ul>
+            <li>밀수업자 수확기는 하코넨 이동수단이 <strong>아님</strong> → 가문 주사위·계획 카드 등으로 추가 배치 불가, 하코넨 이동수단 대상 아트 카드(프레멘 로켓 등) 미적용. <strong>밀수업자 캐리올은 밀수업자 수확기만 구조</strong>(하코넨 캐리올 구조 불가!).</li>
+            <li><strong>포획:</strong> 아트 군단이 밀수업자 수확기 지역에서 이동/전진 종료 시 그 수확기를 <strong>게임에서 영구 제거</strong> + 예지 트랙의 <strong>스타반 튜엑을 아래로 1칸</strong> 이동! <em>(먼지 구렁 등 비군단 제거 시엔 영구 제거 아님, 다음 라운드 재사용)</em></li>
+          </ul>
+        </li>
+      </ul>
+
+      <h2 id="sec-smugglers-ally" class="section-header atreides">2. 아트레이데스 동맹 전환 · 밀수업자 주사위 · 오니솝터 · 패배</h2>
+
+      <div class="green-box">
+        <strong>🤝 동맹 성사 조건:</strong> 예지 트랙에서 <strong>어느 예지 마커든 스타반 튜엑 위치에 도달하거나 지나가면</strong> 즉시 동맹 성사! <em>(스타반 튜엑 하락 수단: '무인 오니솝터' 플레이마다 -1칸 / 아트 군단의 밀수업자 수확기 포획마다 -1칸)</em>
+        <ol style="margin-top:6px;">
+          <li>모든 밀수업자 수확기·캐리올 <strong>게임에서 영구 제거</strong>.</li>
+          <li>보드 <strong>아래 4개 구역(북극 아래)</strong> 중 비어 있는 사막 1곳에 <strong>밀수업자 기지(3등급)</strong> 배치.</li>
+          <li><strong>스타반 튜엑 + 거니 할렉 + 밀수업자 보드의 모든 밀수업자 정규 유닛</strong>을 밀수업자 기지 지역으로 이동(이후 아트 정규 유닛·지휘관으로 취급, 자유 합류, 코리올리 폭풍 및 벌레의 징조 면역!).</li>
+          <li>스타반 튜엑 카드를 아트 대시보드 <strong>사막 지배권 칸</strong> 배치(야생의 창조자와 공존 시 택1 사용). 다음 행동 해결 단계부터 <strong>밀수업자 행동 주사위 1개</strong> 추가!</li>
+        </ol>
+      </div>
+
+      <h3>🎲 밀수업자 행동 주사위 (대시보드 칸 미점유 / 사막 지배권 개수 계산 포함!)</h3>
+      <p>아트레이데스 행동 주사위 대신 사용 가능. <strong>주의: 멘타트 결과 외에는 밀수업자 주사위로 계획 카드 플레이 불가!</strong></p>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:120px;">주사위 면</th><th>효과</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>지도력 행동</strong></td><td>지휘관 포함 군단 1개 이동 <strong>또는</strong> 밀수업자 유닛 포함 군단 1개로 공격</td></tr>
+          <tr><td><strong>전략 행동</strong></td><td>군단 1개 이동 <strong>또는</strong> 밀수업자 유닛 포함 서로 다른 군단 2개 이동</td></tr>
+          <tr><td><strong>배치 행동</strong></td><td>밀수업자 기지 지역에 밀수업자 유닛 <strong>2개 배치</strong></td></tr>
+          <tr><td><strong>멘타트 행동</strong></td><td>계획 카드 1장 플레이 <strong>또는</strong> 아트레이데스 가문 덱 2장 드로우 후 1장 획득·1장 버림</td></tr>
+          <tr><td><strong>가문 행동</strong></td><td>원하는 다른 밀수업자 행동 주사위 결과로 사용</td></tr>
+        </tbody>
+      </table>
+
+      <h3>🚁 밀수업자 오니솝터 &amp; 세력 패배</h3>
+      <ul>
+        <li><strong>획득 &amp; 배치:</strong> '무인 오니솝터' 플레이마다 밀수업자 오니솝터 +1개 해금. 동맹 후 1단계에서 <strong>하코넨보다 먼저</strong> 원하는 비행장에 1개씩 전부 배치(해당 비행장 점유!).</li>
+        <li><strong>솝터 전투:</strong> 하코넨이 오니솝터를 놓을 때마다(1단계·가문 주사위·카드) 자기 오니솝터 1개 배치를 포기하는 대신 보드의 밀수업자 오니솝터 1개를 제거 가능(유일한 제거 수단!).</li>
+        <li><strong>밀수업자 오니솝터 수송:</strong> 아트 군단 이동/공격 시 연결 비행장의 밀수업자 오니솝터 1개 제거 → <strong>최대 2지역 거리</strong> 이동/공격(장애물 무시; 모래벌레 타기와 동시 사용 불가!).</li>
+        <li><strong>밀수업자 세력 패배:</strong> 하코넨이 <strong>밀수업자 기지(3등급)</strong>를 파괴하면 <strong>하코넨 패권 점수 없음</strong>, 대신 기지·밀수업자 주사위·모든 밀수업자 유닛·오니솝터·스타반 튜엑이 <strong>게임에서 영구 제거</strong>됩니다! <em>(거니 할렉은 잔류)</em></li>
+      </ul>
+    </div>
+
+    <!-- ==================== TAB 5: 공식 에라타 & FAQ 3.2 ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+      <div class="exp-banner faq-theme">
+        <h2 class="exp-title">⚠️ 공식 규칙 변경 · 정오표 · FAQ 3.2 (48선 완전판)</h2>
+        <p class="exp-sub">출처: CMON / 보드엠 공식 FAQ 및 정오표 v3.2 (2025년 8월 8일 업데이트) &amp; BoardGameGeek 공식 밸런스 패치 반영</p>
+      </div>
+
+      <h2 id="sec-faq" class="section-header harkonnen">1. 공식 규칙 변경 사항 (v3.1 / v3.2 필수 밸런스 패치 — 4건)</h2>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">규칙 변경 1</span> 제국 금지령의 활성화 개수 제한 폐지</div>
+        <div class="faq-a">4단계 스파이스 수확에서 아래로 이동한 제국 마커 중 1개만 고르는 것이 아니라, <strong>이번 단계 동안 아래로 이동한 모든 제국 마커의 제국 금지령을 전부 활성화</strong>합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">규칙 변경 2</span> 아라킨 파괴 시 아트레이데스 즉시 승리 가능</div>
+        <div class="faq-a">아라킨 파괴로 모든 예지 마커를 3칸씩 전진시킨 후 비밀 목표 카드의 점수를 모두 달성했다면, 라운드 종료 단계를 기다리지 않고 <strong>아트레이데스가 즉시 승리</strong>합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">규칙 변경 3</span> 전투 승리 이후 전진 선택화 (필수 아님)</div>
+        <div class="faq-a">공격 플레이어의 승리로 전투가 종료되었을 때, 공격 군단(모든 유닛 및 지휘관)은 공격한 지역으로 <strong>전진하거나, 원래 지역에 그대로 남을 수 있습니다</strong>.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">규칙 변경 4</span> 3~4인 게임: 아트레이데스 가문의 프레멘 계획 카드 드로우 허용</div>
+        <div class="faq-a">아트레이데스 가문 플레이어도 프레멘 계획 카드를 뽑을 수 있습니다. 뽑았다면 침묵의 원뿔을 쓰지 않고 카드 내용을 확인한 뒤, <strong>반드시 프레멘 동맹 플레이어에게 전달</strong>해야 합니다.</div>
+      </div>
+
+      <h3>2. 공식 에라타 &amp; 정오표 (4건)</h3>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">에라타 확인</span> 코리노 동맹 '반역자에 대한 보고' 카드</div>
+        <div class="faq-a">기존 에라타 항목에 있었던 코리노 동맹 계획 카드 '반역자에 대한 보고'는 제작사에서 <strong>에라타가 아님</strong>을 공식 확인했습니다(카드 인쇄 문구 그대로 사용).</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">에라타 p.26</span> 본판 규칙서 26페이지 '사상자 제거' 예시</div>
+        <div class="faq-a">"과연 <s>하코넨 플레이어</s>가 후퇴를 할까요?" → "과연 <strong>아트레이데스</strong>가 후퇴를 할까요?"로 수정.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">에라타 p.42</span> 본판 규칙서 42페이지 1인 게임 '4. 스파이스 수확' 2번째 항목</div>
+        <div class="faq-a">'스파이스 보관'을 포함해 수집한 스파이스는 항상 사용하며, <strong>제국 마커가 아래로 이동하는 것을 방지하기 위해 먼저 사용합니다. 이때 가장 낮은 위치에 있는 제국 마커(들)에 먼저 사용</strong>합니다. <em>(4번째 항목 "그 대신 하코넨 플레이어는 패권 점수 1점을 획득합니다."는 한국어판 정상 인쇄 확인)</em></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">에라타 p.46</span> 본판 규칙서 46페이지 1인 게임 '오니솝터 특수 규칙'</div>
+        <div class="faq-a">"오니솝터가 있는 비행장에 <s>연결된 구역에 있지 않은</s> 시에치나 아트레이데스 배치 토큰은 절대 자발적으로 공개할 수 없습니다." → "<strong>연결된 구역에 있는</strong>"으로 수정.</div>
+      </div>
+
+      <h3>3. 본판 공식 FAQ (24건)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:42%;"># 질문 (Q)</th><th>공식 답변 (A)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1.</strong> 아트레이데스 배치 토큰도 이동 가능한가요?</td><td><strong>예.</strong> 유닛처럼 이동 가능. 단, 토큰 내 유닛들을 나눠 이동하려면 먼저 공개해야 합니다.</td></tr>
+          <tr><td><strong>2.</strong> 베네 게세리트 토큰은 사용 후 어떻게 처리하나요?</td><td>사용 후 <strong>즉시 게임에서 제거</strong>됩니다.</td></tr>
+          <tr><td><strong>3.</strong> 하코넨이 주사위를 모두 쓴 뒤에도 아트레이데스가 행동할 수 있나요?</td><td><strong>아니요.</strong> 하코넨이 마지막 행동을 수행하면 행동 해결 단계는 즉시 종료되며 아트의 남은 행동은 버려집니다.</td></tr>
+          <tr><td><strong>4.</strong> 모든 일반 지휘관이 보드에 있을 때 라운드 종료 시 주요 지휘관 교체는?</td><td>주요 지휘관을 보드에서 <strong>제거할 수는 있지만</strong>, 일반 지휘관으로 교체할 수는 없습니다.</td></tr>
+          <tr><td><strong>5.</strong> 양 플레이어 모두 허용 최대치 초과 주사위를 변경할 때 순서는?</td><td><strong>하코넨 플레이어부터 1개씩 번갈아 가며</strong> 변경합니다.</td></tr>
+          <tr><td><strong>6.</strong> "군단을 이동해서 공격" 효과로 상대 군단을 선택해도 되나요?</td><td><strong>아니요.</strong> 자신의 군단만 선택 가능합니다.</td></tr>
+          <tr><td><strong>7.</strong> 지휘관만 남겨두고 군단을 이동할 수 있나요?</td><td><strong>안 됩니다.</strong> 지휘관은 최소 1개 이상의 유닛을 동반해야 하며 홀로 남으면 제거됩니다.</td></tr>
+          <tr><td><strong>8.</strong> 가문 주사위/'공중 장악'으로 오니솝터 1개 배치 → 정찰 사용 → 같은 자리에 2번째 오니솝터 배치가 가능한가요?</td><td><strong>네, 가능합니다.</strong> 자유 행동은 차례 중 행동 중간에도 수행 가능합니다.</td></tr>
+          <tr><td><strong>9.</strong> 제국 마커 유지/상승 여부와 무관하게 스파이스 보관이 가능한가요?</td><td><strong>네, 가능합니다.</strong></td></tr>
+          <tr><td><strong>10.</strong> "수확기 파괴"와 "수확기 제거"에 차이가 있나요?</td><td><strong>차이 없습니다.</strong> 파괴/제거된 수확기는 공급처로 복귀해 나중에 다시 배치 가능합니다.</td></tr>
+          <tr><td><strong>11.</strong> 특수 정예 유닛은 <code>✴️ 특수</code> 결과로 얻은 <code>🛡️ 방패</code>도 무효화하나요?</td><td><strong>네, 무효화합니다.</strong></td></tr>
+          <tr><td><strong>12.</strong> 병사 수송 시 오니솝터 비행장과 미연결 구역으로도 수송 가능한가요?</td><td><strong>네.</strong> 수송 <strong>시작 구역만</strong> 오니솝터 비행장과 연결되어 있으면 됩니다.</td></tr>
+          <tr><td><strong>13.</strong> 초암 금지령 활성화 시 기존 하코넨 6유닛 지역은?</td><td><strong>즉시 5개 이하가 되도록</strong> 초과 유닛을 제거합니다.</td></tr>
+          <tr><td><strong>14.</strong> 한 군단이 같은 차례에 병사 수송을 여러 번 쓸 수 있나요?</td><td><strong>아니요.</strong> 한 군단은 차례당 최대 한 번만 사용 가능합니다.</td></tr>
+          <tr><td><strong>15.</strong> 사상자 제거 시 정예/특수 정예를 정규로 바꾸려는데 정규 풀이 없다면?</td><td>정규 유닛으로 교체하는 대신 <strong>해당 유닛을 제거</strong>합니다.</td></tr>
+          <tr><td><strong>16.</strong> 재생 탱크의 주요 지휘관이 오른쪽으로 이동하는 정확한 시점은?</td><td><strong>행동 차례가 끝날 때</strong>입니다.</td></tr>
+          <tr><td><strong>17.</strong> 정착지 전투 계속하기 명중 1을 이전 라운드 미사용 <code>🛡️ 방패</code>로 막을 수 있나요?</td><td><strong>아니요.</strong> 사상자 제거 단계 종료 후 일어나므로 남은 <code>🛡️</code> 사용 불가.</td></tr>
+          <tr><td><strong>18.</strong> '가문이 남쪽의 야자 수목원으로 달아나다' 예지 카드 달성 시점은?</td><td>아트레이데스 차례 때 <strong>자유 행동</strong>으로 달성합니다.</td></tr>
+          <tr><td><strong>19.</strong> '이바드의 눈' 카드가 부착된 예지 카드는 4번째 예지 카드로 남나요?</td><td><strong>네.</strong> 달성되기 전까지 남아 있습니다.</td></tr>
+          <tr><td><strong>20.</strong> 달성한 예지 카드는 어떻게 되나요?</td><td><strong>게임에서 제거</strong>됩니다(대시보드 옆에 두어 여정을 기념 가능).</td></tr>
+          <tr><td><strong>21.</strong> 한 행동으로 하코넨 2군단이 벌레의 징조 있는 같은 지역으로 이동 시 공개 시점은?</td><td>한 행동 내 모든 이동은 <strong>동시</strong>로 간주하므로 <strong>두 군단이 모두 모인 뒤</strong> 공개합니다.</td></tr>
+          <tr><td><strong>22.</strong> '짐승 같은 라반' 특수 행동 시 모든 이동에 라반이 포함되어야 하나요?</td><td><strong>네.</strong> 라반은 모든 이동에 함께해야 합니다.</td></tr>
+          <tr><td><strong>23.</strong> '야생의 창조자' 진입 시 모래벌레 총 5마리 배치 및 사막의 위협 배치가 가능한가요?</td><td><strong>네, 맞습니다.</strong> 일반 모래벌레 대신 야생의 창조자를 놓을 수 있습니다.</td></tr>
+          <tr><td><strong>24.</strong> '폭발물 사용 구식 대포' 같은 특수 공격으로 시에치 포함 군단 공격 시 시에치를 공개하나요?</td><td><strong>아닙니다.</strong> 공개하지 않습니다.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>4. 1인 게임 '마디' · 확장 2종 · 가능성 있는 이야기 공식 FAQ (16건)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:95px;">분류</th><th style="width:42%;">질문 (Q)</th><th>공식 답변 (A)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="badge-type bt-dark">1인 '마디'</span></td><td>캐리올이 있는 비행장에 오니솝터를 놓을 수 있나요?</td><td><strong>아니요.</strong> 비어 있는 비행장에만 놓습니다.</td></tr>
+          <tr><td><span class="badge-type bt-dark">1인 '마디'</span></td><td>지도력 및 전략 행동은 지휘관 보유 여부와 무관한가요?</td><td><strong>아닙니다.</strong> 기본 게임과 동일하게 지휘관 보유 군단만 지도력 행동 대상입니다.</td></tr>
+          <tr><td><span class="badge-type bt-dark">1인 '마디'</span></td><td>벌레의 징조 지역 이동으로 모래벌레 등장 시 하코넨은 후퇴하나요?</td><td><strong>네.</strong> 전투 중엔 절대 후퇴하지 않지만, 모래벌레 등장은 전투가 아니므로 가능하면 후퇴합니다.</td></tr>
+          <tr><td><span class="badge-type bt-dark">1인 '마디'</span></td><td>오니솝터 연결 구역의 배치 토큰 공개 금지는 공격 시에도 적용되나요?</td><td><strong>아니요.</strong> 아트레이데스 자유 행동 <strong>'게릴라 훈련'에만</strong> 적용됩니다(공격 가능).</td></tr>
+          <tr class="row-blue"><td><span class="badge-type bt-blue">우주 조합</span></td><td>대가문 병사는 어떤 종류의 유닛인가요?</td><td>일반적으로 <strong>정규 유닛</strong>이며, 이동·전투 목적으로는 <strong>일반 지휘관</strong>으로도 간주합니다.</td></tr>
+          <tr class="row-blue"><td><span class="badge-type bt-blue">우주 조합</span></td><td>우주 프리깃함을 놓을 빈 비행장이 없다면?</td><td><strong>하코넨 플레이어가 비행장의 오니솝터/캐리올을 필요한 만큼 제거</strong>해야 합니다.</td></tr>
+          <tr class="row-blue"><td><span class="badge-type bt-blue">우주 조합</span></td><td>'고급 병사 수송'과 '모래벌레 타기'를 한 이동에 함께 쓸 수 있나요?</td><td><strong>아니요.</strong> 각 이동마다 하나의 이동 방식을 선택해야 합니다.</td></tr>
+          <tr class="row-amber"><td><span class="badge-type bt-amber">밀수업자</span></td><td>'밀수업자 오니솝터 수송'과 '모래벌레 타기'를 함께 쓸 수 있나요?</td><td><strong>아니요.</strong> 각 이동마다 하나의 이동 방식을 선택해야 합니다.</td></tr>
+          <tr class="row-amber"><td><span class="badge-type bt-amber">밀수업자</span></td><td>우주 조합과 함께 쓸 때 밀수업자 수확기 파괴로 제국 행동이 가능한가요?</td><td><strong>네, 가능합니다.</strong></td></tr>
+          <tr class="row-amber"><td><span class="badge-type bt-amber">밀수업자</span></td><td>'무인 오니솝터' 카드 윗부분은 밀수업자가 중립일 때만 적용되나요?</td><td><strong>네.</strong></td></tr>
+          <tr class="row-amber"><td><span class="badge-type bt-amber">밀수업자</span></td><td>'무인 오니솝터' 카드는 거니 할렉 구역 연결 비행장의 오니솝터·캐리올을 파괴할 수 있나요?</td><td><strong>네, 가능합니다.</strong></td></tr>
+          <tr class="row-green"><td><span class="badge-type bt-green">가능성</span></td><td>유에 박사가 비전투 효과(모래벌레·폭풍 등)로 제거되면 전향하나요?</td><td><strong>아니요.</strong> 현재 속한 세력의 <strong>재생 탱크</strong>에 놓입니다.</td></tr>
+          <tr class="row-green"><td><span class="badge-type bt-green">가능성</span></td><td>#3 변화의 판관을 3~4인으로 플레이할 수 있나요?</td><td><strong>아니요.</strong> #3은 3~4인 플레이 불가입니다.</td></tr>
+          <tr class="row-green"><td><span class="badge-type bt-green">가능성</span></td><td>#4 남작의 사망에서 '남작의 개인 경호대원' 카드 사용 시 처리는?</td><td>남작은 무시하고 <strong>정예 유닛만 배치</strong>(단, 양측 합의 시 남작 대신 <strong>펜링 백작</strong> 배치 가능).</td></tr>
+          <tr class="row-green"><td><span class="badge-type bt-green">가능성</span></td><td>이룰란 공주는 시작부터 쓰나요, 투피르 하와트 제거 시 들어오나요?</td><td><strong>투피르 하와트 제거 시 진입</strong>합니다(카드 "시작부터 사용" 텍스트 출시 후 업데이트됨).</td></tr>
+          <tr class="row-green"><td><span class="badge-type bt-green">가능성</span></td><td>이룰란 공주도 모히암처럼 베네 게세리트 토큰을 주나요?</td><td><strong>네.</strong> 진입 시 하코넨에게 베네 게세리트 토큰을 줍니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== TAB 6: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="color:#57534e; font-size:12.8px;">자주 헷갈리는 카드 해석, 시나리오 조합, 하우스 룰, 세팅 팁을 브라우저에 자동 저장합니다(JSON 백업/복원 지원).</p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 밀수업자 + 우주 조합 동시 적용 팁)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">📤 JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">📥 JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+
+  </div>
+
+  <!-- 4. 표준 JavaScript 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'dune_war_for_arrakis_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#faf7f2; border:1px dashed #d6c5a9; border-radius:8px; color:#78716c;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `dune_war_for_arrakis_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>
