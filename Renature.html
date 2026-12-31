@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>리네이처 (Renature) – 통합 웹 매뉴얼 &amp; 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f0f5f1;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #bbf7d0;
+      box-shadow: 0 4px 16px rgba(20, 83, 45, 0.09);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #86efac;
+      border-color: #15803d;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #14532d;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #052e16;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #166534;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-renature {
+      background: #f0fdf4;
+      color: #14532d;
+      border: 1px solid #86efac;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #15803d;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #14532d;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #f0fdf4;
+      border-color: #15803d;
+      color: #14532d;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f0fdf4;
+      color: #14532d;
+      border-color: #4ade80;
+    }
+    .tab-btn.active {
+      background: #14532d;
+      color: #fef08a;
+      border-color: #14532d;
+      box-shadow: 0 2px 8px rgba(20, 83, 45, 0.26);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #15803d;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(20, 83, 45, 0.06);
+      border: 1px solid #dcfce7;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #14532d;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #14532d;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.forest { background: #f0fdf4; color: #14532d; border-color: #86efac; }
+    .pill.amber  { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .pill.brook  { background: #f0f9ff; color: #075985; border-color: #7dd3fc; }
+    .pill.earth  { background: #fdf8f3; color: #573b26; border-color: #d6bfa9; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #f0fdf4;
+      border-color: #15803d;
+      color: #14532d;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #14532d;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #15803d;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.brook {
+      color: #0c4a6e;
+      border-bottom-color: #0284c7;
+    }
+    h2.section-header.amber {
+      color: #78350f;
+      border-bottom-color: #d97706;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #14532d;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #14532d 0%, #166534 55%, #0f4c5c 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 110px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #f1f5f9; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #f0fdf4;
+      color: #14532d;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .rule-table td.num, .rule-table th.num {
+      text-align: center;
+    }
+    .row-green td { background: #f0fdf4 !important; }
+    .row-amber td { background: #fffbeb !important; }
+    .row-red td   { background: #fef2f2 !important; }
+    .row-blue td  { background: #f0f9ff !important; }
+    .row-earth td { background: #fdf8f3 !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 4px solid #0284c7;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #0c4a6e;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+    .forest-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid #15803d;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #14532d;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-green { color: #166534; font-weight: 800; }
+    .c-amber { color: #92400e; font-weight: 800; }
+    .c-red   { color: #b91c1c; font-weight: 800; }
+    .c-blue  { color: #0369a1; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-green { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+    .bt-amber { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-red   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-blue  { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+    .bt-earth { background: #f3ece4; color: #573b26; border: 1px solid #d6bfa9; }
+
+    /* 2단 / 4단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #14532d;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 식물 & 구름 액션 카드 (어두운 헤더 고대비 명시) */
+    .accent-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .accent-header {
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .accent-header.forest { background: linear-gradient(135deg, #14532d 0%, #15803d 100%); }
+    .accent-header.brook  { background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%); }
+    .accent-header.amber  { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
+    .accent-header.earth  { background: linear-gradient(135deg, #432818 0%, #6f4518 100%); }
+    .accent-header .accent-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+    .accent-header .accent-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #fef08a;
+      background: rgba(15, 23, 42, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .accent-body {
+      padding: 10px 12px;
+      font-size: 12.6px;
+      color: #1e293b;
+    }
+
+    /* 탭 상단 배너 (어두운 배경 고대비 명시) */
+    .tab-banner {
+      background: linear-gradient(135deg, #14532d 0%, #166534 55%, #0f4c5c 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .tab-banner .banner-title {
+      margin: 0 0 6px 0;
+      font-size: 18.5px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .tab-banner .banner-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f1f5f9;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #f0fdf4;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #14532d;
+      border-bottom: 1px solid #dcfce7;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #14532d;
+      color: #ffffff;
+      outline: 2px solid #15803d;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #15803d;
+      box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #14532d;
+      color: #ffffff;
+      border: 1px solid #052e16;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #166534; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #f0fdf4; border-color: #15803d; color: #14532d; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #14532d;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #14532d; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card {
+        max-width: 100%;
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+      }
+      .flow-bar, .accent-header, .tab-banner, .rule-table th, .faq-q,
+      .info-box, .warn-box, .tip-box, .forest-box, .pill, .badge-type {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Renature_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-renature">🌿 Renature</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙 검색 (예: 동률, 구름, 중립, 조커, 단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" title="이전 결과 (Shift+Enter)" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" title="다음 결과 (Enter)" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 Q&amp;A &amp; 정오</span>
+      <span class="tab-count">6</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">🌿 리네이처 (Renature)</h1>
+      <p class="game-hero-subtitle">
+        오염된 골짜기의 개울을 따라 동물 도미노를 잇고, 인접한 영역에 잔디·덤불·소나무·오크나무를 심어 자연을 되살리는 치열한 영향력(영역 장악) 전략 게임
+      </p>
+      <div class="meta-pills">
+        <span class="pill forest">👥 2~4인</span>
+        <span class="pill brook">🧩 도미노 배치 · 영역 장악</span>
+        <span class="pill amber">⚖️ 웨이트 2.22</span>
+        <span class="pill earth">✍️ Wolfgang Kramer &amp; Michael Kiesling</span>
+        <span class="pill">📦 Deep Print Games / 별빛바다 · 팝콘에듀 v1.0</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">빠른 목차 바로가기</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-overview" class="chip-link">📦 구성물 &amp; 토큰</a>
+        <a href="#sec-setup" class="chip-link">⚙️ 게임 준비</a>
+        <a href="#sec-turn" class="chip-link">🔄 차례 &amp; 도미노</a>
+        <a href="#sec-plants" class="chip-link">🌱 식물 배치 &amp; 즉시 점수</a>
+        <a href="#sec-area" class="chip-link">🏆 영역 완성 &amp; 동률 소멸</a>
+        <a href="#sec-clouds" class="chip-link">☁️ 구름 액션 3종</a>
+        <a href="#sec-endgame" class="chip-link">🏁 종료 &amp; 최종 점수</a>
+        <a href="#sec-faq" class="chip-link">⚠️ Q&amp;A &amp; 정오</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content">
+
+      <div class="flow-bar">
+        <div class="flow-node">
+          <strong>A. 도미노 배치</strong>
+          <span>개울 2칸 배치 (또는 박스 폐기)</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>B. 식물 배치 (선택)</strong>
+          <span>방금 놓은 도미노 인접 빈 영역</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>C. 점수 계산</strong>
+          <span>① 식물 즉시 점수 → ② 영역 완성</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>D. 손 패 보충</strong>
+          <span>공급처에서 1개 뽑기</span>
+        </div>
+      </div>
+      <p style="font-size:12.2px; color:#475569; margin-top:-12px; margin-bottom:18px; text-align:center;">
+        ☁️ <strong>구름 액션</strong>은 A~D 단계에 더하여 자신의 차례 중 원하는 만큼 수행 가능 (<code>한 차례 더</code>는 차례 종료 시점).
+      </p>
+
+      <!-- 1. 게임 개요 및 구성물 -->
+      <h2 id="sec-overview" class="section-header">📦 1. 게임 목적 및 구성물</h2>
+      <p>
+        <strong>게임 목적:</strong> 개울을 따라 동물이 그려진 도미노를 배치하고, 그 옆 영역에 식물을 심어 즉시 점수와 영역 점수를 획득합니다. 모든 플레이어의 도미노가 바닥나면 최종 점수 계산을 진행하며, 가장 높은 점수를 얻은 플레이어가 승리합니다.
+      </p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>기본 구성물 요약</h4>
+          <ul>
+            <li><strong>게임보드 1개:</strong> 18개 영역, 개울 칸(시작 칸 4곳), 조커 트랙, 외곽 점수 트랙</li>
+            <li><strong>플레이어 보드 4개 (양면):</strong> 열기구 면(3~4인용 4색) / 패러글라이더 면(2인용 흰색 2개·검은색 2개)</li>
+            <li><strong>도미노 55개:</strong> 동물 2마리 조합(총 10종, 모든 조합 중복 없음)</li>
+            <li><strong>구름 토큰 30개</strong> / <strong>점수 마커 4개</strong>(색상당 1) / <strong>조커 마커 1개</strong>(초록)</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>식물 74개 (4종 × 5색상)</h4>
+          <table class="rule-table" style="margin:0; font-size:12px;">
+            <thead>
+              <tr>
+                <th>식물 (가치)</th>
+                <th class="num">하양</th>
+                <th class="num">검정</th>
+                <th class="num">주황</th>
+                <th class="num">파랑</th>
+                <th class="num">중립</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>잔디</strong> (<code>1</code>)</td><td class="num">9</td><td class="num">9</td><td class="num">5</td><td class="num">5</td><td class="num">6</td></tr>
+              <tr><td><strong>덤불</strong> (<code>2</code>)</td><td class="num">4</td><td class="num">4</td><td class="num">3</td><td class="num">3</td><td class="num">4</td></tr>
+              <tr><td><strong>소나무</strong> (<code>3</code>)</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">4</td></tr>
+              <tr><td><strong>오크나무</strong> (<code>4</code>)</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="num">4</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3>영역 토큰 21개 구성표 (앞면: 큰 점수/작은 점수 · 뒷면: 종료 보너스)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th class="num">영역 칸수</th>
+            <th class="num">토큰 수량</th>
+            <th class="num">앞면 (큰 점수 / 작은 점수)</th>
+            <th class="num">단독 생존 시 총점</th>
+            <th>뒷면 비밀 점수 분포</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="num"><strong>2칸</strong></td><td class="num">6개</td><td class="num"><code>2</code> / <code>1</code></td><td class="num">3점</td><td>1, 1, 1, 2, 2, 2</td></tr>
+          <tr><td class="num"><strong>3칸</strong></td><td class="num">2개</td><td class="num"><code>3</code> / <code>1</code></td><td class="num">4점</td><td>1, 3</td></tr>
+          <tr><td class="num"><strong>4칸</strong></td><td class="num">3개</td><td class="num"><code>4</code> / <code>2</code></td><td class="num">6점</td><td>2, 2, 3</td></tr>
+          <tr><td class="num"><strong>5칸</strong></td><td class="num">2개</td><td class="num"><code>5</code> / <code>2</code></td><td class="num">7점</td><td>2, 3</td></tr>
+          <tr><td class="num"><strong>6칸</strong></td><td class="num">2개</td><td class="num"><code>6</code> / <code>3</code></td><td class="num">9점</td><td>2, 3</td></tr>
+          <tr><td class="num"><strong>7칸</strong></td><td class="num">2개</td><td class="num"><code>7</code> / <code>3</code></td><td class="num">10점</td><td>2, 4</td></tr>
+          <tr><td class="num"><strong>8칸</strong></td><td class="num">2개</td><td class="num"><code>8</code> / <code>4</code></td><td class="num">12점</td><td>3, 4</td></tr>
+          <tr class="row-amber"><td class="num"><strong>13칸</strong></td><td class="num">2개</td><td class="num"><code>13</code> / <code>6</code></td><td class="num"><strong>19점</strong></td><td>3, 5</td></tr>
+        </tbody>
+      </table>
+
+      <!-- 2. 게임 준비 -->
+      <h2 id="sec-setup" class="section-header">⚙️ 2. 게임 준비 및 인원별 세팅</h2>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th>항목</th>
+            <th class="num">2인 게임</th>
+            <th class="num">3인 게임</th>
+            <th class="num">4인 게임</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>플레이어 보드</strong></td>
+            <td>패러글라이더 면 <strong>2개 합체</strong><br>(흰색 2개 / 검은색 2개)</td>
+            <td>열기구 면 <strong>1개</strong><br>(원하는 색상 선택)</td>
+            <td>열기구 면 <strong>1개</strong><br>(원하는 색상 선택)</td>
+          </tr>
+          <tr>
+            <td><strong>식물 배치 (개인)</strong></td>
+            <td>자기 색 17 + 중립 9<br>(<strong>총 26개</strong>, 모든 칸 채움)</td>
+            <td>자기 색 11 + 중립 5<br>(<strong>총 16개</strong>, 모든 칸 채움)</td>
+            <td>자기 색 7 + 중립 4<br>(<strong>총 11개</strong>, <code>3인 아이콘</code> 칸 비움)</td>
+          </tr>
+          <tr>
+            <td><strong>도미노 분배 (55개)</strong></td>
+            <td class="num">인당 <strong>26개</strong> (여분 3개 박스)</td>
+            <td class="num">인당 <strong>18개</strong> (여분 1개 박스)</td>
+            <td class="num">인당 <strong>13개</strong> (여분 3개 박스)</td>
+          </tr>
+          <tr>
+            <td><strong>개인 구름 토큰</strong></td>
+            <td class="num"><strong>6개</strong></td>
+            <td class="num"><strong>6개</strong></td>
+            <td class="num"><strong>6개</strong></td>
+          </tr>
+          <tr>
+            <td><strong>시작 점수 마커</strong></td>
+            <td class="num">선 <code>4점</code> · 후 <code>3점</code></td>
+            <td class="num"><code>4 · 3 · 2점</code></td>
+            <td class="num"><code>4 · 3 · 2 · 1점</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ol>
+        <li><strong>공용 보드 배치:</strong> 게임보드를 가운데에 놓고, 초록색 <strong>조커 마커</strong>를 조커 트랙 맨 왼쪽 <strong>나비</strong> 칸에 놓습니다.</li>
+        <li><strong>영역 토큰 18개 배치:</strong> 영역 토큰 21개를 섞어 각 영역의 <strong>총 칸수 = 토큰의 큰 숫자</strong>가 일치하도록 앞면으로 1개씩 놓습니다. 남는 3개는 <strong>뒷면을 보지 않고</strong> 박스에 넣습니다.</li>
+        <li><strong>보드 구름 토큰 배치:</strong> 게임보드 위 구름이 그려진 영역 칸 <strong>4곳</strong>에 그려진 수만큼(1·1·2·1, 총 5개) 구름 토큰을 놓습니다.</li>
+        <li><strong>개인 보드 준비:</strong> 인원수에 맞게 플레이어 보드를 세팅하고, 모양·색상에 맞는 식물로 칸을 채웁니다(4인 게임은 <code>3인 실루엣</code> 아이콘 칸 제외). 개인 구름 칸 6곳에도 구름 토큰을 1개씩 놓습니다.</li>
+        <li><strong>도미노 공급처 &amp; 손 패:</strong> 분배받은 도미노는 앞면을 보지 않고 뒷면으로 보드 옆에 둡니다(<strong>자신의 공급처</strong>). 여기서 <strong>3개</strong>를 뽑아 자신만 앞면을 볼 수 있게 수평으로 놓습니다(<strong>자신의 손 패</strong>). 여분 도미노는 앞면을 보지 않고 박스에 보관합니다.</li>
+        <li><strong>시작 플레이어:</strong> 가장 최근에 자연을 거닐어본 사람이 시작 플레이어가 됩니다. 시작 플레이어부터 시계 방향 순서로 점수 마커를 <strong>4점 → 3점 → 2점(3인+) → 1점(4인)</strong> 칸에 놓습니다.</li>
+      </ol>
+
+      <!-- 3. 차례 진행 및 도미노 배치 -->
+      <h2 id="sec-turn" class="section-header brook">🔄 3. 차례 진행 (A~D단계) &amp; 도미노 배치</h2>
+      <p>시작 플레이어부터 시계 방향으로 차례를 진행하며, 자신의 차례에 <strong>A → B → C → D</strong> 단계를 순서대로 수행합니다.</p>
+
+      <h3>A단계: 도미노 1개를 게임보드에 배치 (또는 박스에 폐기)</h3>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>✅ 올바른 배치 조건</h4>
+          <ul>
+            <li><strong>빈 개울 칸 2칸:</strong> 도미노 절반마다 빈 개울 칸 1칸씩 총 2칸을 차지하도록 앞면 배치 (영역 칸·격자 밖 불가).</li>
+            <li><strong>인접 정의:</strong> <strong>상하좌우(십자)</strong> 방향만 인접 (대각선 불가).</li>
+            <li><strong>연결 조건:</strong> 최소 1칸은 인접한 도미노의 동물과 일치하거나, <strong>시작 칸 4곳</strong> 중 한 곳에 걸쳐 놓아야 함.</li>
+            <li><strong>전면 일치:</strong> 맞닿는 <strong>모든</strong> 인접 동물이 서로 같은 종이어야 함 (하나라도 불일치하면 배치 불가).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🦋 조커 동물 &amp; 도미노 폐기</h4>
+          <ul>
+            <li><strong>현재 조커 동물:</strong> 조커 마커가 가리키는 동물(시작 시 <strong>나비</strong>)은 <strong>아무 동물 옆에나</strong> 놓을 수 있고, 조커 동물 옆에도 <strong>아무 동물이나</strong> 놓을 수 있습니다.</li>
+            <li><strong>조커 변경:</strong> 구름 토큰 2개를 써서 언제든 조커 동물을 바꿀 수 있습니다.</li>
+            <li><strong>도미노 버리기:</strong> 도미노를 놓을 수 없거나 놓기 싫다면, 손 패의 도미노 1개를 <strong>게임 박스에 버려야 합니다</strong>.</li>
+            <li><strong>중요:</strong> 도미노를 버린 차례에는 <strong>B단계(식물 배치)를 수행할 수 없습니다</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>D단계: 손 패 보충 및 조기 종료 처리</h3>
+      <ul>
+        <li>자신의 공급처에서 도미노 1개를 뽑아 손 패를 3개로 보충하고 차례를 마칩니다.</li>
+        <li><strong>공급처 고갈:</strong> 공급처가 비면 D단계를 건너뛰고 남은 손 패만으로 계속 진행합니다.</li>
+        <li><strong>손 패까지 바닥남:</strong> 손 패의 도미노가 모두 떨어지면 게임이 끝날 때까지 자신의 차례를 계속 건너뜁니다. 도미노가 남은 다른 플레이어들은 정상적으로 차례를 이어갑니다.</li>
+      </ul>
+
+      <!-- 4. 식물 배치 및 즉시 점수 -->
+      <h2 id="sec-plants" class="section-header">🌱 4. 식물 배치 (B단계) &amp; 즉시 점수 계산 (C-1단계)</h2>
+      <p>A단계에서 도미노를 보드에 배치했다면(버린 경우 제외), 방금 놓은 도미노 옆 빈 영역 칸에 식물 1개를 배치할 <strong>수</strong> 있습니다(선택).</p>
+
+      <div class="grid-4">
+        <div class="accent-card">
+          <div class="accent-header forest">
+            <h4 class="accent-title">잔디</h4>
+            <span class="accent-badge">가치 1</span>
+          </div>
+          <div class="accent-body">가장 낮은 식물.<br>종료 잔여 감점 <code>-1</code><br>회수 비용 <code>☁️1</code></div>
+        </div>
+        <div class="accent-card">
+          <div class="accent-header forest">
+            <h4 class="accent-title">덤불</h4>
+            <span class="accent-badge">가치 2</span>
+          </div>
+          <div class="accent-body">잔디·덤불까지 득점.<br>종료 잔여 감점 <code>-2</code><br>회수 비용 <code>☁️2</code></div>
+        </div>
+        <div class="accent-card">
+          <div class="accent-header forest">
+            <h4 class="accent-title">소나무</h4>
+            <span class="accent-badge">가치 3</span>
+          </div>
+          <div class="accent-body">소나무 이하 모두 득점.<br>종료 잔여 감점 <code>-3</code><br>회수 비용 <code>☁️3</code></div>
+        </div>
+        <div class="accent-card">
+          <div class="accent-header forest">
+            <h4 class="accent-title">오크나무</h4>
+            <span class="accent-badge">가치 4</span>
+          </div>
+          <div class="accent-body">영역 내 모든 식물 득점!<br>종료 잔여 감점 <code>-4</code><br>회수 비용 <code>☁️4</code></div>
+        </div>
+      </div>
+
+      <h3>B단계 세부 규칙</h3>
+      <ul>
+        <li><strong>식물 선택:</strong> 자기 플레이어 보드에서 원하는 식물 1개(<strong>자기 색상 또는 중립 색상</strong>)를 고릅니다.</li>
+        <li><strong>배치 위치:</strong> <strong>방금 배치한 도미노와 상하좌우로 인접한 빈 영역 칸</strong>(식물이 없는 칸)에만 배치할 수 있습니다. 인접한 빈 영역 칸이 하나도 없으면 배치할 수 없습니다. <em>(이미 내 식물이 있는 영역에도 빈 칸이 있으면 추가로 배치 가능!)</em></li>
+        <li><strong>영역 토큰 이동:</strong> 배치하려는 칸에 영역 토큰이 있다면, 같은 영역 내 다른 빈칸으로 밀어둡니다.</li>
+        <li><strong>구름 토큰 획득:</strong> 구름 토큰이 놓인 칸에 식물을 심으면 그 구름 토큰을 가져와 자기 보드의 빈 구름 칸에 둡니다. 빈 구름 칸이 없다면 <strong>구름 액션을 사용해 빈 칸을 만든 뒤 보관</strong>할 수 있으며, 그러지 않으면 넘치는 만큼 박스에 버립니다.</li>
+      </ul>
+
+      <h3>C-1단계: 자신이 배치한 식물로 즉시 점수 얻기</h3>
+      <div class="forest-box">
+        <strong>즉시 점수 공식 (자기 색상 · 중립 색상 무관):</strong><br>
+        <code>1점 (방금 배치한 식물)</code> + <code>같은 영역에 이미 있는, 배치한 식물과 같거나 낮은 가치의 다른 식물 1개당 1점 (색상 무관)</code>
+      </div>
+      <div class="tip-box">
+        <strong>📘 규칙서 계산 예시 (p.5):</strong><br>
+        ① 민주가 빈 영역에 <strong>주황 덤불(가치 2)</strong> 배치 → <strong>1점</strong>.<br>
+        ② 영호가 같은 영역에 <strong>검정 잔디(가치 1)</strong> 배치 → <strong>1점</strong> (주황 덤불이 더 높아 미포함).<br>
+        ③ 영호가 다시 같은 영역에 <strong>검정 덤불(가치 2)</strong> 배치 → <strong>3점</strong> (자기 덤불 1 + 주황 덤불 1 + 검정 잔디 1).<br>
+        ④ 민주가 다음 차례에 <strong>중립 소나무(가치 3)</strong> 배치 → <strong>4점</strong> (중립 소나무 1 + 덤불 2개 + 잔디 1개).
+      </div>
+
+      <!-- 5. 영역 완성 및 영역 점수 계산 -->
+      <h2 id="sec-area" class="section-header amber">🏆 5. 영역 완성 &amp; 영역 점수 계산 (C-2단계)</h2>
+      <p>C단계 마지막에, <strong>이번 차례에 배치한 도미노로 완성된 영역</strong>이 있는지 확인합니다. 여러 영역을 동시에 완성했다면 각 영역을 개별적으로 점수 계산합니다.</p>
+
+      <ul>
+        <li><strong>완성된 영역의 정의:</strong> 영역 옆(<strong>상하좌우만</strong>, 대각선 제외)의 모든 개울 칸이 동물 도미노로 덮이거나, <strong>고립된 개울 칸</strong>(물리적으로 2칸짜리 도미노를 더 이상 배치할 수 없는 칸)만 남은 상태.</li>
+      </ul>
+
+      <div class="warn-box">
+        <strong>⚡ 영역 점수 계산 황금 규칙 (규칙서 p.6 노란 박스):</strong>
+        <ol style="margin-top:6px; margin-bottom:0;">
+          <li>영역 안의 식물들을 <strong>색상별(플레이어 색상 + 중립 색상) 가치 총합</strong>으로 합산합니다.</li>
+          <li><strong>동률 소멸:</strong> 어떤 색상이든(중립 포함) 가치 총합이 서로 동률이면, <strong>동률인 모든 색상은 이 영역에 존재하지 않는 것으로 간주(완전 소멸)</strong>합니다!</li>
+          <li>남은 색상이 하나도 없으면 아무도 점수를 얻지 못합니다.</li>
+          <li><strong>1색상만 남음 (단독 생존):</strong> 남은 색상이 <strong>플레이어 색상</strong>이면(중립 제외) 그 플레이어가 <strong>큰 점수 + 작은 점수 모두</strong> 획득합니다. (중립만 남으면 아무도 점수 없음)</li>
+          <li><strong>2색상 이상 남음:</strong>
+            <ul>
+              <li><strong>1위(최고 총합):</strong> 플레이어 색상이면 <strong>큰 점수</strong> 획득 / 중립 색상이면 큰 점수는 <strong>아무도 못 얻음</strong>.</li>
+              <li><strong>2위(차순위 총합):</strong> 플레이어 색상이면 <strong>작은 점수</strong> 획득 / 중립 색상이면 작은 점수는 <strong>아무도 못 얻음</strong>.</li>
+              <li><strong>3위 이하:</strong> 점수 없음.</li>
+            </ul>
+          </li>
+          <li><strong>영역 토큰 획득:</strong> 점수 계산 후, <strong>그 영역을 완성한 현재 차례 플레이어</strong>가 영역 토큰을 가져와 자기 앞에 앞면으로 놓습니다. 뒷면 보너스 점수는 본인만 언제든 확인 가능하며 게임 종료 시까지 비공개로 유지합니다.</li>
+        </ol>
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th>규칙서 예시 (4칸 영역: 큰 점수 4 / 작은 점수 2)</th>
+            <th>색상별 가치 총합</th>
+            <th>판정 및 득점 결과</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td><strong>예시 1 (동률 소멸 → 단독 생존)</strong></td>
+            <td>주황(민주): 덤불1 = <code>2</code><br>검정(영호): 덤불1+잔디1 = <code>3</code><br>중립: 소나무1 = <code>3</code></td>
+            <td>검정(3)과 중립(3)이 동률로 <strong>둘 다 소멸!</strong><br>주황(2)만 단독 생존 → 민주가 <strong>6점 (4+2)</strong> 획득 + 영역 토큰 획득(완성자).</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>예시 2 (중립 1위)</strong></td>
+            <td>중립: <code>3</code> (1위)<br>검정(영호): <code>2</code> (2위)</td>
+            <td>1위가 중립이므로 큰 점수(4)는 무효.<br>2위 영호가 <strong>작은 점수 2점</strong>만 획득.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 6. 구름 액션 -->
+      <h2 id="sec-clouds" class="section-header brook">☁️ 6. 구름 액션 3종</h2>
+      <p>
+        자신의 차례 동안 A~D 단계에 더하여 <strong>원하는 만큼</strong> 구름 액션을 수행할 수 있습니다. 사용한 구름 토큰은 자기 플레이어 보드에서 제거해 게임 박스에 넣습니다.
+      </p>
+
+      <div class="grid-3">
+        <div class="accent-card">
+          <div class="accent-header brook">
+            <h4 class="accent-title">🦋 조커 동물 바꾸기</h4>
+            <span class="accent-badge">☁️ 2개</span>
+          </div>
+          <div class="accent-body">
+            <p><span class="badge-type bt-blue">차례 중 언제라도</span></p>
+            <p style="margin-bottom:0;">구름 토큰 <strong>2개</strong>를 사용해 초록색 조커 마커를 조커 트랙의 원하는 동물 칸으로 옮깁니다.</p>
+          </div>
+        </div>
+
+        <div class="accent-card">
+          <div class="accent-header amber">
+            <h4 class="accent-title">⚡ 한 차례 더 수행하기</h4>
+            <span class="accent-badge">☁️ 3개</span>
+          </div>
+          <div class="accent-body">
+            <p><span class="badge-type bt-amber">차례를 마칠 때</span></p>
+            <p style="margin-bottom:0;">구름 토큰 <strong>3개</strong>를 사용해 즉시 한 차례를 더 수행합니다. 구름이 충분하면 여러 차례를 연속 진행할 수도 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="accent-card">
+          <div class="accent-header earth">
+            <h4 class="accent-title">🌱 식물 되돌리기</h4>
+            <span class="accent-badge">☁️ 가치만큼</span>
+          </div>
+          <div class="accent-body">
+            <p><span class="badge-type bt-earth">차례 중 언제라도</span></p>
+            <p style="margin-bottom:0;">보드의 식물(<strong>완성된 영역 포함!</strong>)을 자기 보드로 되돌립니다. 비용은 식물 가치만큼(<code>잔디1/덤불2/소나무3/오크4</code>).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>🔍 식물 되돌리기 세부 제한 (p.7):</strong>
+        <ul style="margin-top:5px; margin-bottom:0;">
+          <li>되돌릴 수 있는 식물은 <strong>자기 색상</strong> 또는 <strong>중립 색상</strong>만 가능합니다. (상대 플레이어 색상 불가)</li>
+          <li><strong>중립 색상 식물</strong>은 <strong>누가 배치했든 상관없이</strong> 원하는 것을 되돌릴 수 있습니다.</li>
+          <li>단, 되돌리려는 식물의 <strong>색상과 가치가 일치하는 빈칸</strong>이 자기 플레이어 보드에 있어야 합니다. (<strong>4인 게임에서 <code>3인 아이콘</code>이 있는 식물 칸은 사용 불가!</strong>)</li>
+        </ul>
+      </div>
+
+      <!-- 7. 게임 종료 및 최종 점수 계산 -->
+      <h2 id="sec-endgame" class="section-header">🏁 7. 게임 종료 &amp; 최종 점수 계산</h2>
+      <p><strong>종료 조건:</strong> 모든 플레이어의 도미노(공급처 + 손 패)가 전부 바닥나면 게임이 끝납니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:52px;" class="num">순서</th>
+            <th>최종 점수 계산 항목</th>
+            <th>세부 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-amber">
+            <td class="num"><strong>1</strong></td>
+            <td><strong>미완성 영역 점수 계산</strong></td>
+            <td>아직 영역 토큰이 남아있는 모든 영역을 하나씩 <strong>영역 점수 계산 규칙(5절)</strong>대로 정산합니다. 영역을 완성한 것이 아니므로 <strong>영역 토큰은 아무도 가져가지 않습니다</strong>.</td>
+          </tr>
+          <tr class="row-blue">
+            <td class="num"><strong>2</strong></td>
+            <td><strong>남은 구름 토큰 (+점수)</strong></td>
+            <td>자신의 플레이어 보드에 남은 구름 토큰 <strong>1개당 +1점</strong>.</td>
+          </tr>
+          <tr class="row-red">
+            <td class="num"><strong>3</strong></td>
+            <td><strong>남은 식물 감점 (-점수)</strong></td>
+            <td>자신의 플레이어 보드에 남은 식물들의 <strong>가치 총합만큼 감점</strong> (잔디 <code>-1</code>, 덤불 <code>-2</code>, 소나무 <code>-3</code>, 오크나무 <code>-4</code>).</td>
+          </tr>
+          <tr class="row-green">
+            <td class="num"><strong>4</strong></td>
+            <td><strong>영역 토큰 뒷면 점수 (+점수)</strong></td>
+            <td>게임 중 영역을 완성해 수집한 영역 토큰을 모두 뒤집어 <strong>뒷면에 적힌 숫자 합계만큼 +점수</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="forest-box">
+        <strong>🏆 승리 조건 &amp; 동점 처리:</strong> 최종 점수가 가장 높은 플레이어가 승리합니다. 동률 시 <strong>수집한 영역 토큰 수가 더 많은 플레이어</strong>가 승리하며, 그래도 동률이면 <strong>공동 승리</strong>합니다.
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: 공식 Q&A & 정오 ==================== -->
+    <div id="tab-faq" class="tab-content" style="display: none;">
+      <div class="tab-banner">
+        <h2 class="banner-title">⚠️ 규칙 Q&amp;A · 엣지 케이스 &amp; 한국어판 규칙서 정오</h2>
+        <p class="banner-sub">Deep Print Games / 별빛바다 공식 규칙서(v1.0) 및 BoardGameGeek(BGG ID: 300001) 주요 규칙 확인 사항 정리</p>
+      </div>
+
+      <h2 id="sec-faq" class="section-header" style="margin-top:0;">❓ 자주 묻는 규칙 Q&amp;A (6선)</h2>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-green">Q1 · 영역 완성</span>
+          <span>일치하는 도미노가 이미 다 소진되어 더는 놓을 수 없는 개울 칸도 '고립된 칸'으로 보나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>아니요.</strong> 공식 규칙서(p.6) 및 BGG 규칙 확인에 따르면, <strong>'고립된 개울 칸'</strong>은 보드 지형과 기배치 도미노 때문에 <strong>2칸짜리 도미노가 물리적으로 들어갈 공간 자체가 없는 칸</strong>(예: 사방이 막힌 1칸짜리 고립 개울)만 뜻합니다. 공간이 2칸 이상 남아 있는데 해당 동물 조합 도미노가 소진되었거나 버려진 경우(전략적 배치 불가)는 완성으로 보지 않으며, 게임 종료 시 미완성 영역으로 정산합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-amber">Q2 · 식물 배치</span>
+          <span>이미 내 식물이 심어져 있는 영역에 또 내 식물을 심을 수 있나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>네, 가능합니다!</strong> 규칙서 p.5 예시 c)에서도 영호가 이미 자신의 잔디가 있는 영역에 덤불을 추가로 배치해 3점을 얻습니다. 방금 놓은 도미노와 상하좌우로 인접한 <strong>빈 영역 칸</strong>이라면 같은 영역에 몇 개든 심을 수 있습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-blue">Q3 · 영역 토큰</span>
+          <span>내가 영역을 완성했지만, 그 영역에서 점수를 1점도 못 얻어도 영역 토큰을 가져가나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>네, 가져갑니다!</strong> 규칙서 p.6에 따라 영역 점수 계산에서 누가 점수를 얻었는지(혹은 전원 동률 소멸로 아무도 못 얻었는지)와 무관하게, <strong>그 영역을 완성하는 도미노를 배치한 현재 차례 플레이어</strong>가 영역 토큰을 가져가 뒷면 보너스 점수(및 최종 동률 판정 개수)를 확보합니다. 단, 게임 종료 시 미완성 영역의 토큰은 아무도 가져가지 않습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-red">Q4 · 동률 소멸</span>
+          <span>중립 색상만 단독으로 남거나, 1위와 2위 외에 동률이 발생하면 어떻게 되나요?</span>
+        </div>
+        <div class="faq-a">
+          먼저 <strong>가치 총합이 같은 색상끼리는(중립 포함) 순위와 상관없이 전부 소멸</strong>합니다. 그 후 남은 색상 중 <strong>중립 색상만 단독으로 남았다면</strong> 플레이어 색상이 없으므로 아무도 점수를 얻지 못합니다. 2색상 이상이 남았는데 1위가 중립이면 큰 점수는 무효(2위 플레이어만 작은 점수 획득), 2위가 중립이면 작은 점수가 무효(1위 플레이어만 큰 점수 획득)입니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-earth">Q5 · 구름 액션</span>
+          <span>이미 완성되어 점수 계산이 끝난 영역의 식물도 구름 액션으로 되돌릴 수 있나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>네, 가능합니다!</strong> 규칙서 p.7에 명시된 대로 완성된 영역에 있는 자기 색상 또는 중립 색상 식물도 가치만큼 구름 토큰을 지불해 자기 플레이어 보드로 되돌릴 수 있습니다(되돌린 식물을 같은 차례나 다음 차례에 다른 곳에 다시 심어 점수를 내고 종료 감점을 피할 수 있음). 단, 자기 보드에 같은 색상·가치의 빈 칸이 있어야 하며 <strong>4인 게임의 <code>3인 아이콘</code> 칸은 절대 사용할 수 없습니다</strong>.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-blue">Q6 · 구름 한도</span>
+          <span>내 보드의 구름 칸 6곳이 이미 꽉 찼는데 보드의 구름 칸에 식물을 심으면 어떻게 되나요?</span>
+        </div>
+        <div class="faq-a">
+          규칙서 p.5에 따라, 빈 구름 칸이 없을 때는 <strong>구름 액션을 즉시 수행하여 빈 칸을 만든 뒤</strong> 새로 얻은 구름 토큰을 보관할 수 있습니다. 구름 액션을 수행하지 않으면 6칸을 초과하는 구름 토큰은 박스에 버립니다.
+        </div>
+      </div>
+
+      <h3>📌 공식 에라타 현황 &amp; 한국어판 규칙서(별빛바다) 경미한 오기 참고</h3>
+      <div class="info-box">
+        Deep Print Games / Capstone Games / 별빛바다에서 발표한 <strong>게임 규칙을 변경하는 공식 에라타는 없습니다.</strong> 다만 한국어판 게시용 규칙서 PDF에 아래의 경미한 편집 오기가 있어 참조 시 유의하세요:
+        <ul style="margin-top:6px; margin-bottom:0;">
+          <li><strong>p.7 하단 제목:</strong> 최종 점수 계산 섹션의 녹색 대제목이 <code>게임 플레이</code>로 인쇄되어 있으나 본문(p.5 참조 문구)대로 <strong>게임 종료</strong> 섹션입니다.</li>
+          <li><strong>p.7 마지막 문단 오타:</strong> <code>동룔 발생 시에는</code> → <strong>동률</strong> 발생 시에는.</li>
+          <li><strong>p.8 요약표 쪽수 오기:</strong> 구름 액션 안내 우측의 <code>&gt; 6쪽 참고</code> → 실제 구름 액션 상세 설명은 <strong>7쪽</strong>에 있습니다.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display: none;">
+      <div class="tab-banner">
+        <h2 class="banner-title">📝 하우스 룰 &amp; 개인 메모</h2>
+        <p class="banner-sub">우리 모임만의 하우스 룰, 자주 헷갈리는 규칙, 전략 메모를 브라우저(LocalStorage)에 안전하게 저장하고 JSON으로 백업/복원할 수 있습니다.</p>
+      </div>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 2인 게임 보드 세팅 팁)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">⬇️ JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">⬆️ JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = content.id === tabId ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.shortcut-nav .chip-link').forEach(link => {
+        link.addEventListener('click', e => {
+          const href = link.getAttribute('href');
+          if (href && href.startsWith('#')) {
+            const targetEl = document.getElementById(href.substring(1));
+            if (targetEl) {
+              const parentTab = targetEl.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 키보드 단축키
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'renature_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `renature_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

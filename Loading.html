@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>로오-딩 (Loading) – 통합 웹 매뉴얼 &amp; 에라타·FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f1f5f9;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #86efac;
+      border-color: #059669;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #064e3b;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #022c22;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #065f46;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-loading {
+      background: #ecfdf5;
+      color: #064e3b;
+      border: 1px solid #6ee7b7;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #059669;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #064e3b;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #ecfdf5;
+      border-color: #059669;
+      color: #064e3b;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f8fafc;
+      color: #064e3b;
+      border-color: #34d399;
+    }
+    .tab-btn.active {
+      background: #064e3b;
+      color: #fef08a;
+      border-color: #064e3b;
+      box-shadow: 0 2px 8px rgba(6, 78, 59, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #047857;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #064e3b;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .loading-meter {
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #dc2626 0%, #f97316 25%, #eab308 50%, #84cc16 75%, #15803d 100%);
+      margin-bottom: 12px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #064e3b;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.emerald { background: #ecfdf5; color: #064e3b; border-color: #6ee7b7; }
+    .pill.amber   { background: #fffbeb; color: #78350f; border-color: #fcd34d; }
+    .pill.blue    { background: #eff6ff; color: #1e3a8a; border-color: #93c5fd; }
+    .pill.red     { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #ecfdf5;
+      border-color: #059669;
+      color: #064e3b;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #064e3b;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #059669;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.amber {
+      color: #78350f;
+      border-bottom-color: #d97706;
+    }
+    h2.section-header.crimson {
+      color: #7f1d1d;
+      border-bottom-color: #b91c1c;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #064e3b;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 인라인 초록 진행 블록 아이콘 */
+    .p-block {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      background: #16a34a;
+      border: 1px solid #14532d;
+      border-radius: 2px;
+      vertical-align: -1px;
+      margin: 0 2px;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #022c22 0%, #064e3b 55%, #0f172a 100%);
+      color: #ffffff;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 120px;
+      flex: 1;
+    }
+    .flow-bar .flow-node strong {
+      font-size: 13.5px;
+      color: #fef08a;
+    }
+    .flow-bar .flow-node span {
+      font-size: 11.4px;
+      color: #f8fafc;
+    }
+    .flow-sep {
+      color: #86efac;
+      font-weight: 900;
+      font-size: 16px;
+    }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #ecfdf5;
+      color: #064e3b;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-green td { background: #f0fdf4 !important; }
+    .row-amber td { background: #fffbeb !important; }
+    .row-red td   { background: #fef2f2 !important; }
+    .row-blue td  { background: #eff6ff !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-left: 4px solid #059669;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #064e3b;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-green { color: #166534; font-weight: 800; }
+    .c-amber { color: #92400e; font-weight: 800; }
+    .c-red   { color: #b91c1c; font-weight: 800; }
+    .c-blue  { color: #1d4ed8; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-green { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .bt-amber { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-red   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-blue  { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .bt-dark  { background: #e2e8f0; color: #0f172a; border: 1px solid #94a3b8; }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mode-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .mode-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .mode-header.two-p  { background: linear-gradient(135deg, #064e3b 0%, #047857 100%); }
+    .mode-header.expert { background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%); }
+    .mode-header.own    { background: linear-gradient(135deg, #065f46 0%, #15803d 100%); }
+    .mode-header.steal  { background: linear-gradient(135deg, #9a3412 0%, #c2410c 100%); }
+    .mode-header .mode-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .mode-header .mode-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .mode-body {
+      padding: 11px 13px;
+      font-size: 12.8px;
+    }
+
+    /* 상단 배너 (FAQ 등 어두운 배경 고대비 명시) */
+    .exp-banner {
+      background: linear-gradient(135deg, #022c22 0%, #064e3b 55%, #7f1d1d 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f8fafc;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 11px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #f8fafc;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #064e3b;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #064e3b;
+      color: #ffffff;
+      outline: 2px solid #059669;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #059669;
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #064e3b;
+      color: #ffffff;
+      border: 1px solid #022c22;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #065f46; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #ecfdf5; border-color: #059669; color: #064e3b; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #064e3b;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #064e3b; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .loading-meter, .flow-bar, .exp-banner, .mode-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .badge-type, .pill, .p-block,
+      .row-green td, .row-amber td, .row-red td, .row-blue td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Loading_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-loading">🔋 Loading</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·2인·숙련자·에라타 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 에라타 &amp; FAQ</span>
+      <span class="tab-count">5</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <div class="loading-meter" aria-hidden="true"></div>
+      <h1 class="game-hero-title">🔋 로오-딩 (Loading)</h1>
+      <p class="game-hero-subtitle">
+        차례 없이 실시간으로 더미를 주고받으며 오름차순 스택을 빠르게 업데이트하고, 부스트 로봇과 종료 타이밍을 노려 진행 점수(<span class="p-block" title="진행 점수 블록"></span>)를 가장 많이 모으는 스피드 파티 카드 게임
+      </p>
+      <div class="meta-pills">
+        <span class="pill emerald">👥 2~7명 (2인 전용 규칙 포함)</span>
+        <span class="pill amber">⏱️ 약 5분</span>
+        <span class="pill blue">⚡ 실시간 핸드 패싱 · 오름차순 스택</span>
+        <span class="pill">🎂 7세 이상</span>
+        <span class="pill">🎨 Marc Paquien / Kevin De Castro</span>
+        <span class="pill">📦 MTS Games 한국어판 (v1.0)</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">빠른 목차 바로가기</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-overview" class="chip-link">🎯 개요·구성물</a>
+        <a href="#sec-setup" class="chip-link">⚙️ 게임 준비</a>
+        <a href="#sec-flow" class="chip-link">⚡ 실시간 흐름 (A→B→C)</a>
+        <a href="#sec-play-card" class="chip-link">🃏 카드 놓기·부스트 강탈</a>
+        <a href="#sec-modes" class="chip-link">✌️ 2인 &amp; 🎨 숙련자 모드</a>
+        <a href="#sec-scoring" class="chip-link">🏁 종료·점수·동점</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 에라타 &amp; FAQ</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content" style="display: block;">
+
+      <!-- 1. 개요 및 구성물 -->
+      <h2 id="sec-overview" class="section-header">🎯 1. 게임 개요 · 구성물 &amp; 핵심 용어</h2>
+      <p>
+        <strong>&lt;로오-딩&gt;</strong>은 차례를 번갈아가며 진행하지 않고, 모든 플레이어가 <strong>동시에 실시간으로</strong> 더미를 살펴보고 카드를 내려놓으며 진행 점수(<span class="p-block"></span> 초록 블록)를 경쟁하는 게임입니다. 빠르면서도 실수 없이 스택을 쌓고, 적절한 시점에 종료 카드를 선점하는 판단력이 승부를 가릅니다.
+      </p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 145px;">카드 종류</th>
+            <th style="width: 85px;">구성</th>
+            <th>역할 및 점수 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td><strong>진행 카드</strong><br><span class="badge-type bt-green">스택 구성</span></td>
+            <td>65장<br>(숫자 카드)</td>
+            <td>더미를 이루는 핵심 카드입니다. 숫자(오름차순)에 맞춰 자기 또는 타인의 스택에 놓으며, 카드마다 인쇄된 <span class="p-block"></span> 진행 점수 블록을 제공합니다. 흰색 카드와 색깔 카드(숙련자 모드용)가 섞여 있습니다.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>부스트 카드</strong><br><span class="badge-type bt-amber">로봇 보너스</span></td>
+            <td>7장<br>(1인 1장 시작)</td>
+            <td>게임 시작 시 각자 1장씩 자기 앞에 두고 시작합니다. 장당 <span class="p-block"></span> <strong>1점</strong>을 제공하며, 다른 플레이어 스택에 <code>+1</code> 카드(또는 숙련자 모드 같은 색깔 카드)를 놓으면 상대에게서 훔쳐올 수 있습니다.</td>
+          </tr>
+          <tr class="row-blue">
+            <td><strong>종료 카드</strong><br><span class="badge-type bt-blue">라운드 종료</span></td>
+            <td>5장<br>(<code>2+</code>~<code>6+</code>)</td>
+            <td>인원수에 맞춰 테이블 중앙에 배치합니다. 더미를 버리고 종료 카드 1장을 가져와 자기 스택 맨 위에 올리면 <strong>즉시 게임에서 제외(부스트 보호)</strong>되며, 카드에 표시된 <span class="p-block"></span> 보너스 점수를 얻습니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>📌 핵심 용어 — 스택 (Stack):</strong> <strong>오름차순으로 정렬된 진행 카드 모음</strong>입니다. 부스트 카드와 함께 자기 앞에 놓아두며, 부스트 카드 옆에 자신의 <strong>첫 번째 진행 카드를 놓는 순간</strong> 자신의 스택이 생성됩니다.
+      </div>
+
+      <!-- 2. 게임 준비 -->
+      <h2 id="sec-setup" class="section-header">⚙️ 2. 게임 준비 (3~7인 기본)</h2>
+      <p>2인으로 플레이할 때는 아래 1~2단계는 동일하게 진행하고, 3단계 대신 <a href="#sec-modes" class="c-green">2인 전용 규칙</a>을 따릅니다.</p>
+
+      <ol>
+        <li><strong>부스트 카드 준비:</strong> 각자 <strong>부스트 카드 1장</strong>을 가져와 자기 앞에 놓습니다. 남은 부스트 카드는 상자에 되돌려 놓습니다.</li>
+        <li><strong>종료 카드 배치:</strong> 플레이어 수에 해당하는 종료 카드를 모두 가져와 테이블 중앙에 놓습니다. 남은 종료 카드는 상자에 되돌려 놓습니다.
+          <ul>
+            <li><em>예시 (4인 플레이):</em> <code>2+</code>, <code>3+</code>, <code>4+</code> 종료 카드 3장을 모두 중앙에 놓습니다.</li>
+          </ul>
+        </li>
+        <li><strong>진행 카드 분배 ("더미"):</strong> 진행 카드를 잘 섞어 <strong>1명을 제외한 나머지 플레이어들</strong>에게 가급적 고르게 나누어 줍니다. 이렇게 나눠 받은 카드 뭉치를 <strong>"더미"</strong>라고 부릅니다.
+          <ul>
+            <li><strong>더미를 받지 않는 1명 선정:</strong> 현재 <strong>휴대전화 배터리의 충전 퍼센트가 가장 높은 플레이어</strong>만 더미를 받지 않습니다!</li>
+          </ul>
+        </li>
+      </ol>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th>인원</th>
+            <th>부스트 카드</th>
+            <th>중앙 종료 카드</th>
+            <th>시작 더미 구성</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-amber">
+            <td><strong>2명 (전용)</strong></td>
+            <td>각자 1장</td>
+            <td><code>2+</code> (1장)</td>
+            <td>무작위 진행 카드 <strong>10장 제거</strong> 후 <strong>더미 3개</strong> 생성 (중앙 1개 + 각자 1개)</td>
+          </tr>
+          <tr>
+            <td><strong>3명</strong></td>
+            <td>각자 1장</td>
+            <td><code>2+</code>, <code>3+</code> (2장)</td>
+            <td>배터리 최다 1명 제외 → <strong>2명에게 고르게 분배</strong></td>
+          </tr>
+          <tr>
+            <td><strong>4명</strong></td>
+            <td>각자 1장</td>
+            <td><code>2+</code>, <code>3+</code>, <code>4+</code> (3장)</td>
+            <td>배터리 최다 1명 제외 → <strong>3명에게 고르게 분배</strong></td>
+          </tr>
+          <tr>
+            <td><strong>5~7명</strong></td>
+            <td>각자 1장</td>
+            <td>플레이어 수 이하 <code>N+</code> 전부</td>
+            <td>배터리 최다 1명 제외 → <strong>(인원-1)명에게 고르게 분배</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 3. 실시간 진행 흐름 -->
+      <h2 id="sec-flow" class="section-header">⚡ 3. 실시간 게임 진행 (A → B → C 순환)</h2>
+      <p>
+        더미가 없는 플레이어가 테이블 한가운데로 <strong>손바닥을 위로 쫙 펴고서 "셋, 둘, 하나, 로딩!"</strong>을 외치면 게임이 시작됩니다. 그때부터 더미를 든 모든 플레이어는 동시에 자기 더미를 살펴보며, 손에 더미를 잡자마자 매번 <strong>A → B → C</strong> 순서로 행동합니다.
+      </p>
+
+      <div class="flow-bar">
+        <div class="flow-node">
+          <strong>A. 더미 살펴보기</strong>
+          <span>손에 든 더미 확인<br>(빠를수록 유리)</span>
+        </div>
+        <div class="flow-sep">➜</div>
+        <div class="flow-node">
+          <strong>B. 진행 카드 놓기</strong>
+          <span>진행 카드 1장 배치<br>(내 스택 / 남의 스택 / 생략)</span>
+        </div>
+        <div class="flow-sep">➜</div>
+        <div class="flow-node">
+          <strong>C. 더미 처리하기</strong>
+          <span>빈 손에 넘기고 대기<br>또는 버리고 종료 카드</span>
+        </div>
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 140px;">단계</th>
+            <th>상세 행동 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>A. 더미 살펴보기</strong></td>
+            <td>자신의 더미를 펼쳐 살펴봅니다. 원한다면 오래 살펴봐도 되지만, 가급적 빨리 판단하는 것이 유리합니다.</td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>B. 진행 카드 놓기</strong></td>
+            <td>더미에서 진행 카드 <strong>최대 1장</strong>을 골라 <strong>자신의 스택</strong> 또는 <strong>다른 플레이어의 스택</strong>에 놓습니다.<br>💡 <strong>전략적 조언:</strong> 카드를 놓지 않고 즉시 C단계로 넘어가 더미를 처리할 수도 있습니다.</td>
+          </tr>
+          <tr class="row-blue">
+            <td><strong>C. 더미 처리하기</strong></td>
+            <td>
+              아래 둘 중 하나를 반드시 선택합니다:
+              <br>1) <strong>더미 넘겨주기:</strong> 테이블 가운데에서 기다리는 다른 플레이어의 <strong>빈 손 위로 바로</strong> 더미를 넘겨줍니다. 넘겨준 뒤, 자신도 <strong>손바닥이 위로 가게 손을 쫙 펴고</strong> 다음 더미를 받을 때까지 기다립니다.
+              <br>2) <strong>종료 카드 가져가기 (게임 이탈):</strong> 자신의 더미를 <strong>누구도 건드릴 수 없게 버린 뒤</strong>, 테이블 중앙의 아무 <strong>종료 카드 1장</strong>을 가져와 <strong>자기 스택 맨 위에</strong> 놓습니다.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 4. 카드 놓기 · 부스트 훔치기 · 더미 전달 규칙 -->
+      <h2 id="sec-play-card" class="section-header">🃏 4. 진행 카드 놓기 · 부스트 강탈 &amp; 더미 전달 규칙</h2>
+
+      <div class="grid-2">
+        <div class="mode-card">
+          <div class="mode-header own">
+            <h4 class="mode-title">📈 자신의 스택에 놓기</h4>
+            <span class="mode-badge">오름차순</span>
+          </div>
+          <div class="mode-body">
+            <ul>
+              <li>자신의 스택 맨 위 카드보다 <strong>숫자가 높기만 하면</strong> 놓을 수 있습니다.</li>
+              <li>바로 다음 숫자(정확히 +1)일 필요는 없습니다.</li>
+              <li><strong>예시:</strong> 스택 맨 위가 <code>18</code>이면 <code>19</code>나 <code>47</code>은 놓을 수 있지만, <code>14</code>는 놓을 수 없습니다.</li>
+              <li>아직 스택이 없다면 아무 진행 카드나 부스트 카드 옆에 놓아 첫 스택을 만듭니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mode-card">
+          <div class="mode-header steal">
+            <h4 class="mode-title">🤖 다른 플레이어 스택에 놓기</h4>
+            <span class="mode-badge">정확히 +1 · 부스트 강탈</span>
+          </div>
+          <div class="mode-body">
+            <ul>
+              <li>상대 스택 맨 위 카드보다 <strong>정확히 1 높은 카드(<code>+1</code>)</strong>만 놓을 수 있습니다.</li>
+              <li><strong>예시:</strong> 유정의 스택 맨 위가 <code>40</code>이면, 다른 플레이어는 그 위에 <code>41</code>을 놓을 수 있습니다.</li>
+              <li><strong>부스트 강탈:</strong> 카드를 놓은 뒤, 해당 플레이어에게서 <strong>부스트 카드 1장을 가져올 수 있습니다</strong> (상대가 부스트 카드를 갖고 있을 때만).</li>
+              <li>이미 자기 앞에 부스트 카드가 있다면 그 위에 겹쳐 놓습니다.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <strong>✋ 더미 건네주기 필수 규칙 &amp; 금지 사항 (3인 이상):</strong>
+        <ul style="margin: 6px 0 0 0;">
+          <li><strong>손에서 손으로 직접 전달:</strong> 더미는 펼쳐진 빈 손 위로 바로 건네주어야 하며, <strong>테이블 위에 놓아서는 안 됩니다.</strong></li>
+          <li><strong>낙하 시 책임:</strong> 더미를 테이블에 떨어뜨렸다면, <strong>더미를 건네주려고 했던 사람</strong>이 다시 카드를 모아 더미로 만듭니다. 그 동안에도 다른 플레이어들은 멈추지 않고 게임을 계속 진행합니다!</li>
+          <li><strong>절대 금지:</strong> <strong>절대 손에 더미 2개를 동시에 갖고 있을 수 없습니다.</strong></li>
+          <li><strong>종료 카드 획득(제외) 효과:</strong> 종료 카드를 가져간 플레이어는 즉시 <strong>게임에서 제외</strong>됩니다. 제외된 플레이어의 <strong>부스트 카드는 누구도 손댈 수 없으며</strong>, 제외된 플레이어 역시 테이블 가운데로 손을 뻗거나 카드를 놓을 수 없습니다. 남은 플레이어들은 계속 진행합니다.</li>
+        </ul>
+      </div>
+
+      <!-- 5. 2인 전용 규칙 & 숙련자 모드 -->
+      <h2 id="sec-modes" class="section-header amber">✌️ 5. 2인 전용 규칙 &amp; 🎨 숙련자 모드</h2>
+
+      <div class="grid-2">
+        <div class="mode-card">
+          <div class="mode-header two-p">
+            <h4 class="mode-title">✌️ 두 명이 즐기기 (2인 전용)</h4>
+            <span class="mode-badge">중앙 더미 교대</span>
+          </div>
+          <div class="mode-body">
+            <ul>
+              <li><strong>준비:</strong> 부스트 카드·종료 카드는 기본과 동일. 무작위로 <strong>진행 카드 10장을 제거</strong>해 상자에 넣고, 나머지로 가급적 고르게 <strong>더미 3개</strong>를 만듭니다.</li>
+              <li><strong>배치:</strong> 더미 1개는 테이블 가운데에 두고, 각자 나머지 더미 1개씩을 가져옵니다.</li>
+              <li><strong>C과정 변경 (더미 내려놓기):</strong> A·B 과정은 동일하나, C 과정에서:
+                <ol style="margin-top: 4px;">
+                  <li>카드를 놓은(또는 생략한) 뒤, <strong>테이블에 놓여 있던 더미 옆에 자기 더미를 놓습니다.</strong></li>
+                  <li>그런 다음 <strong>기존에 테이블에 놓여 있던 더미를 집어 들어</strong> 계속 진행합니다.</li>
+                </ol>
+              </li>
+            </ul>
+            <div class="warn-box" style="margin: 8px 0 0 0; padding: 8px 10px; font-size: 12.2px;">
+              <strong>⚠️ 너무 서두르지는 마세요! (2인 페널티)</strong><br>
+              종료 카드를 가져간 플레이어가 자신의 스택에 <strong>진행 카드를 9장 이하</strong>로 갖고 있다면, 게임 종료 후 점수 계산 시 <strong>본인의 진행 카드 중 <span class="p-block"></span>가 가장 많은 카드 1장을 상대방에게 주어야 합니다!</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="mode-card">
+          <div class="mode-header expert">
+            <h4 class="mode-title">🎨 숙련자 모드 (색깔 규칙)</h4>
+            <span class="mode-badge">같은 색깔 무제한</span>
+          </div>
+          <div class="mode-body">
+            <ul>
+              <li><strong>색깔 일치 배치 (B과정 확장):</strong> <strong>색깔 진행 카드</strong>(파랑·초록·노랑 등 — <strong>흰색은 불가!</strong>)는 <strong>색깔이 일치하는 진행 카드 위에 숫자 제약 없이</strong> 놓을 수 있습니다.</li>
+              <li><strong>적용 범위:</strong> 자기 스택과 다른 플레이어의 스택 모두 가능합니다.</li>
+              <li><strong>부스트 강탈 유지:</strong> 다른 플레이어 스택에 색깔 일치로 카드를 놓아도 <strong>부스트 카드 1장을 훔쳐올 수 있습니다.</strong></li>
+              <li><strong>유일한 내림차순 예외:</strong> 기존보다 <strong>낮은 숫자의 진행 카드를 놓을 수 있는 유일한 방법</strong>입니다.<br>
+                <em>(예: 같은 색깔이라면 <code>35</code>번 진행 카드 위에 <code>26</code>번 진행 카드를 놓을 수 있음 — 한국어판 오식 정정은 FAQ 탭 참고!)</em></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. 게임 종료 및 점수 계산 -->
+      <h2 id="sec-scoring" class="section-header">🏁 6. 게임 종료 · 오름차순 검증 &amp; 점수 계산</h2>
+
+      <div class="info-box">
+        <strong>🔔 게임 종료 조건 (둘 중 하나 발생 즉시):</strong>
+        <ul style="margin: 5px 0 0 0;">
+          <li>테이블 중앙에 <strong>남은 종료 카드가 없을 때</strong></li>
+          <li>또는 <strong>카드가 다 떨어진 더미가 생길 때</strong></li>
+        </ul>
+        <p style="margin: 6px 0 0 0;">위 상황이 되면 아무나 <strong>"종료"</strong>를 외치고 <strong>그 즉시 게임이 끝납니다.</strong> 그때부터 카드를 놓을 수 없으며, 나머지 더미는 모두 버립니다.</p>
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 150px;">정산 순서</th>
+            <th>세부 처리 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-red">
+            <td><strong>1단계. 오름차순 검증</strong></td>
+            <td>점수를 세기 전에 먼저 각자 자신의 스택이 <strong>오름차순으로 정렬됐는지 확인</strong>합니다. <strong>오름차순으로 정렬되지 않은 카드는 즉시 버립니다!</strong> <em>(숙련자 모드에서 같은 색깔 규칙으로 적법하게 놓은 카드는 유지)</em></td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>2단계. 2인 페널티 확인</strong></td>
+            <td><em>(2인 모드 전용)</em> 종료 카드를 가져간 플레이어의 스택에 유효 진행 카드가 <strong>9장 이하</strong>라면, <span class="p-block"></span>가 가장 많은 본인의 진행 카드 1장을 상대방에게 넘깁니다.</td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>3단계. <span class="p-block"></span> 총합 계산</strong></td>
+            <td><strong>진행 카드</strong>의 <span class="p-block"></span> + <strong>부스트 카드</strong>의 <span class="p-block"></span> + <strong>종료 카드</strong>의 <span class="p-block"></span> 개수를 모두 더합니다.</td>
+          </tr>
+          <tr class="row-blue">
+            <td><strong>4단계. 승리 &amp; 동점</strong></td>
+            <td>
+              <strong><span class="p-block"></span> 개수가 가장 많은 플레이어가 승리</strong>합니다.<br>
+              • <strong>1차 동점 처리:</strong> 동점이면 그중 <strong>진행 카드 장수가 더 많은 플레이어</strong>가 승리합니다.<br>
+              • <strong>2차 동점 처리:</strong> 그래도 동점이면 <strong>함께 승리</strong>합니다.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tip-box">
+        <strong>🧮 공식 규칙서 점수 계산 예시 (진희):</strong>
+        <ul style="margin: 5px 0 0 0;">
+          <li>스택 검증: 오름차순 카드 <code>13(3) → 32(2) → 35(2) → 45(1) → 46(2) → 52(2) → 60(2)</code> 유지 = 진행 카드로 <span class="p-block"></span> <strong>14개</strong> <em>(순서에 어긋난 <code>25</code>, <code>09</code> 카드는 즉시 버려져 점수 제외!)</em></li>
+          <li>부스트 카드 3장 보유 = 부스트 카드로 <span class="p-block"></span> <strong>3개</strong></li>
+          <li>종료 카드 1장 보유 = 종료 카드로 <span class="p-block"></span> <strong>2개</strong></li>
+          <li><strong>최종 총합:</strong> <code>14 + 3 + 2 =</code> <span class="p-block"></span> <strong>19개</strong></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- ==================== TAB 2: 공식 에라타 & FAQ ==================== -->
+    <div id="tab-faq" class="tab-content" style="display: none;">
+      <div class="exp-banner" id="sec-faq">
+        <h2 class="exp-title">⚠️ 공식 에라타 &amp; 규칙서·원판 대조 FAQ</h2>
+        <p class="exp-sub">엠티에스 게임즈 한국어판 규칙서 및 Lumberjacks Studio 영문 원판 규칙서(BGG #329293)를 대조하여 검증한 오식 정정 및 자주 헷갈리는 규칙 안내입니다.</p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-red">공식 에라타 · 한국어판 오식</span>
+          <span>Q1. 숙련자 모드 예시의 "26번 진행 카드 위에 35번 진행 카드"는 오타인가요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>네, 한국어판 규칙서의 숫자 순서 오식입니다.</strong><br>
+          한국어판 2쪽 숙련자 모드에는 <em>"이 방법은 기존보다 낮은 숫자의 진행 카드를 놓을 수 있는 유일한 방법입니다 (예시: 같은 색깔이라면, 26번 진행 카드 위에 35번 진행 카드를 놓을 수 있습니다)."</em>라고 적혀 있으나, 26 위에 35를 놓는 것은 원래부터 가능한 오름차순입니다. Lumberjacks Studio 영문 원판 규칙서에는 <code>"for example, play the 26 on the 35"</code>(<strong>35번 진행 카드 위에 26번 진행 카드를 놓는다</strong>)로 명시되어 있으므로, <strong>같은 색깔이라면 35번 위에 26번(더 낮은 숫자)을 놓을 수 있다</strong>로 이해해야 정확합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-amber">공식 규칙 확인</span>
+          <span>Q2. "너무 서두르지는 마세요!"(9장 이하 페널티)는 2인 모드 전용인가요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>네, 2인 전용 규칙(<code># 두명이 즐기기</code>)의 일부입니다.</strong><br>
+          규칙서 2쪽의 <code># 두명이 즐기기</code> 하단 박스에 배치되어 있으며, 문구에도 <em>"본인의 진행 카드 중 <span class="p-block"></span>가 가장 많은 카드 1장을 <strong>상대방(단수)</strong>에게 주어야 합니다"</em>라고 명시되어 있습니다. 2인 게임에서는 종료 카드가 <code>2+</code> 1장뿐이라 일찍 가져가 게임을 강제 종료하는 꼼수를 막기 위한 전용 규칙입니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-green">공식 규칙 확인</span>
+          <span>Q3. 종료 카드를 가져간 플레이어에게서 부스트 카드를 훔치거나, 그 스택에 카드를 놓을 수 있나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>불가능합니다.</strong><br>
+          종료 카드를 가져와 자기 스택 맨 위에 올려놓은 플레이어는 그 즉시 <strong>게임에서 제외</strong>됩니다. 규칙서에 따라 게임에서 제외된 플레이어의 <strong>부스트 카드는 누구도 손댈 수 없으며</strong>, 해당 플레이어도 테이블 가운데로 손을 뻗거나 더 이상 카드를 놓을 수 없습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-blue">공식 규칙 확인</span>
+          <span>Q4. 숙련자 모드에서 흰색 카드도 색깔 일치로 낮은 숫자를 놓을 수 있나요? 또 종료 시 오름차순 검증은 어떻게 하나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>흰색 카드는 색깔 일치 규칙을 적용할 수 없습니다</strong> (규칙서 명시: <em>"색깔 진행 카드(흰색은 안돼요!)"</em>). 흰색 카드는 반드시 오름차순(내 스택) 또는 정확히 <code>+1</code>(상대 스택) 규칙만 따릅니다.<br>
+          게임 종료 시 스택 검증에서는 <strong>같은 색깔 일치로 합법적으로 내려놓은 색깔 카드</strong>를 제외하고, 규칙을 어겨 오름차순이 깨진 카드(예: 다른 색깔이거나 흰색인데 더 낮은 숫자를 잘못 올린 카드)를 즉시 버린 뒤 점수를 계산합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-dark">공식 규칙 확인</span>
+          <span>Q5. 마음에 드는 카드가 없을 때 카드를 안 놓고 바로 넘겨도 되나요? 또 더미를 떨어뜨리면 어떻게 되나요?</span>
+        </div>
+        <div class="faq-a">
+          <strong>① 패스 가능:</strong> B단계에서 진행 카드를 놓지 않고 즉시 C단계로 넘어가 더미를 넘겨주거나 버리고 종료 카드를 가져갈 수 있습니다.<br>
+          <strong>② 더미 낙하:</strong> 더미는 반드시 펼쳐진 빈 손 위로 직접 건네주어야 합니다(3인 이상). 테이블에 떨어뜨렸다면 <strong>건네주려던 사람</strong>이 직접 카드를 다시 모아 더미로 만들어야 하며, 그 사이에도 다른 플레이어들은 멈추지 않고 계속 진행합니다.<br>
+          <strong>③ 2더미 금지:</strong> 어떤 경우에도 한 사람이 손에 더미 2개를 동시에 들 수 없습니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display: none;">
+      <h2 class="section-header">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="font-size: 12.8px; color: #475569; margin-bottom: 14px;">
+        모임별 하우스 룰, 숙련자 모드 기록, 최다 점수 팁 등을 브라우저(LocalStorage)에 안전하게 저장하고 JSON으로 백업·복원할 수 있습니다.
+      </p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 우리 모임 3판 2선승 하우스 룰)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">📤 JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">📥 JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display: none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'loading_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `loading_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

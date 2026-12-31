@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>링코 (Linko!) – 공식 규칙 참조표 &amp; FAQ v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f0f5f1;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #bbf7d0;
+      box-shadow: 0 4px 16px rgba(20, 83, 45, 0.08);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #86efac;
+      border-color: #15803d;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #14532d;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #052e16;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #166534;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-linko {
+      background: #f0fdf4;
+      color: #14532d;
+      border: 1px solid #86efac;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #15803d;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #14532d;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #f0fdf4;
+      border-color: #15803d;
+      color: #14532d;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f0fdf4;
+      color: #14532d;
+      border-color: #4ade80;
+    }
+    .tab-btn.active {
+      background: #14532d;
+      color: #fef08a;
+      border-color: #14532d;
+      box-shadow: 0 2px 8px rgba(20, 83, 45, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #15803d;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(20, 83, 45, 0.06);
+      border: 1px solid #d1fae5;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #14532d;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 26px;
+      font-weight: 900;
+      color: #14532d;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.55;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.emerald { background: #ecfdf5; color: #065f46; border-color: #6ee7b7; }
+    .pill.amber   { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .pill.crimson { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+    .pill.teal    { background: #f0fdfa; color: #115e59; border-color: #5eead4; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #f0fdf4;
+      border-color: #15803d;
+      color: #14532d;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #14532d;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #16a34a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.amber {
+      color: #92400e;
+      border-bottom-color: #d97706;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #14532d;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #052e16 0%, #14532d 55%, #166534 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 115px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #f8fafc; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #ecfdf5;
+      color: #14532d;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-green td { background: #f0fdf4 !important; }
+    .row-amber td { background: #fffbeb !important; }
+    .row-red td   { background: #fef2f2 !important; }
+    .row-teal td  { background: #f0fdfa !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid #15803d;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #14532d;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-green { color: #166534; font-weight: 800; }
+    .c-amber { color: #92400e; font-weight: 800; }
+    .c-red   { color: #b91c1c; font-weight: 800; }
+    .c-teal  { color: #0f766e; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-green { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .bt-amber { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-red   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-teal  { background: #ccfbf1; color: #115e59; border: 1px solid #5eead4; }
+    .bt-dark  { background: #14532d; color: #ffffff; border: 1px solid #052e16; }
+
+    /* 2단 & 3단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #14532d;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 가로채기 분기 카드 (어두운 헤더 고대비 명시) */
+    .decision-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .decision-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .decision-header.take {
+      background: linear-gradient(135deg, #14532d 0%, #15803d 100%);
+    }
+    .decision-header.decline {
+      background: linear-gradient(135deg, #9a3412 0%, #c2410c 100%);
+    }
+    .decision-header .decision-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+    .decision-header .decision-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #fef08a;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .decision-body {
+      padding: 11px 14px;
+      font-size: 12.8px;
+    }
+
+    /* 전략 카드 */
+    .strat-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .strat-header {
+      padding: 8px 12px;
+      background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+      color: #ffffff;
+    }
+    .strat-header.amber {
+      background: linear-gradient(135deg, #78350f 0%, #b45309 100%);
+    }
+    .strat-header.crimson {
+      background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%);
+    }
+    .strat-header .strat-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .strat-body {
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #1e293b;
+    }
+
+    /* 배너 (어두운 배경 고대비 명시) */
+    .exp-banner {
+      background: linear-gradient(135deg, #052e16 0%, #14532d 55%, #92400e 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f8fafc;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #f0fdf4;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #14532d;
+      border-bottom: 1px solid #bbf7d0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #14532d;
+      color: #ffffff;
+      outline: 2px solid #16a34a;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #15803d;
+      box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #14532d;
+      color: #ffffff;
+      border: 1px solid #052e16;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #166534; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #f0fdf4; border-color: #15803d; color: #14532d; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #14532d;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #14532d; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .exp-banner, .decision-header, .strat-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .badge-type, .pill, .faq-q,
+      .row-green td, .row-amber td, .row-red td, .row-teal td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Linko_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-linko">🐾 Linko! (링코)</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="가로채기·조커·보충·종료·FAQ 검색 (/)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 FAQ &amp; 룰 체크</span>
+      <span class="tab-count">8</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">
+        <span>🐾 링코 (Linko! / Abluxxen)</span>
+      </h1>
+      <p class="game-hero-subtitle">
+        가능한 많은 카드를 자기 앞에 내려놓고 상대의 최상단 카드를 가로채는 전술 카드 게임 — 내려놓은 카드는 <strong>장당 +1점</strong>, 손에 남은 카드는 <strong>장당 -1점</strong>!
+      </p>
+      <div class="meta-pills">
+        <span class="pill emerald">👥 2~5인 (8세 이상)</span>
+        <span class="pill teal">⏱️ 약 20분</span>
+        <span class="pill amber">🃏 핸드 관리 · 세트 내려놓기 · 가로채기</span>
+        <span class="pill crimson">✍️ Wolfgang Kramer &amp; Michael Kiesling</span>
+        <span class="pill">📘 한국어판 규칙서 (게임올로지·보드엠)</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (클릭 시 해당 탭 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-overview" class="chip-link">1. 개요 &amp; 구성물</a>
+        <a href="#sec-setup" class="chip-link">2. 게임 준비</a>
+        <a href="#sec-turn" class="chip-link">3. 카드 내려놓기</a>
+        <a href="#sec-steal" class="chip-link">4. 가로채기! (핵심)</a>
+        <a href="#sec-joker" class="chip-link">5. 조커 'X' &amp; 7대 수칙</a>
+        <a href="#sec-scoring" class="chip-link">6. 종료 · 점수 · 전략</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 FAQ 8선</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+
+      <!-- 핵심 턴 흐름 배너 -->
+      <div class="flow-bar">
+        <div class="flow-node">
+          <strong>1. 카드 내려놓기</strong>
+          <span>손에서 1장 또는 같은 숫자<br>여러 장을 자기 앞에 겹쳐 배치</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>2. 종료 확인</strong>
+          <span>손패 0장 도달 시<br>가로채기 없이 즉시 종료!</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>3. 가로채기! (의무)</strong>
+          <span>왼쪽부터 시계방향 비교<br>같은 장수 &amp; 더 큰 숫자</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>4. 카드 보충 · 턴 종료</strong>
+          <span>전부 뽑은 뒤 펼친 카드<br>6장 보충 → 다음 플레이어</span>
+        </div>
+      </div>
+
+      <!-- 1. 개요 및 구성물 -->
+      <h2 id="sec-overview" class="section-header">1. 게임 개요 및 구성물</h2>
+      <p>
+        <strong>링코(Linko!)</strong>는 게임이 끝날 때까지 가능한 많은 카드를 자기 앞에 내려놓는 게임입니다.
+        게임 종료 시 <strong>내려놓은 카드는 장당 <code>+1점</code></strong>, <strong>손에 남아 있는 카드는 장당 <code>-1점</code></strong>입니다.
+        다른 사람이 내려놓은 카드를 <strong>‘가로채기!’</strong>로 빼앗아 상대의 점수를 깎고, 가져온 카드를 게임이 끝나기 전에 내 앞에 내려놓아 점수로 바꾸는 것이 핵심입니다.
+      </p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:170px;">구성물</th>
+            <th style="width:100px;">수량</th>
+            <th>세부 설명</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td><strong>숫자 카드 (1 ~ 13)</strong></td>
+            <td><strong>104장</strong></td>
+            <td><code>1</code>부터 <code>13</code>까지 각 숫자별 <strong>8장씩</strong> 구성. (점수 계산 시 숫자 크기는 무관, 장수만 계산)</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>조커 카드 ('X')</strong></td>
+            <td><strong>5장</strong></td>
+            <td>숫자 카드와 함께 내면 그 숫자로 취급, 단독으로 내면 <strong>게임에서 가장 큰 숫자(13 초과)</strong>로 취급.</td>
+          </tr>
+          <tr>
+            <td><strong>합계</strong></td>
+            <td><strong>총 109장</strong></td>
+            <td>별도의 보드·토큰 없이 카드 109장만으로 2~5인 진행 (일러스트: Ans Kim).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 2. 게임 준비 -->
+      <h2 id="sec-setup" class="section-header">2. 게임 준비 (초기 세팅)</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🃏 카드 배분 &amp; 테이블 배치</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>카드 109장</strong>을 모두 잘 섞은 뒤, 모든 플레이어에게 <strong><code>13장</code>씩</strong> 나누어 줍니다.</li>
+            <li>받은 카드는 다른 플레이어가 볼 수 없도록 손에 듭니다.</li>
+            <li>남은 카드는 테이블 중앙에 뒷면으로 쌓아 <strong>카드 더미</strong>를 만듭니다.</li>
+            <li>카드 더미 옆에 <strong>버린 카드 더미</strong>를 놓을 빈 공간을 확보합니다.</li>
+            <li>카드 더미 맨 위에서 <strong><code>6장</code></strong>을 앞면으로 열어 카드 더미 오른쪽에 나란히 놓아 <strong>펼친 카드</strong>를 구성합니다.</li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>▶️ 시작 플레이어 &amp; 진행 방향</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>시작 플레이어:</strong> <strong>가장 나이가 어린 플레이어</strong>부터 시작합니다.</li>
+            <li><strong>진행 방향:</strong> <strong>시계방향</strong>으로 차례를 진행합니다.</li>
+            <li><strong>첫 라운드 적용:</strong> <strong>첫 라운드부터 즉시 ‘가로채기!’가 가능</strong>합니다. (두 번째 플레이어가 시작 플레이어의 카드를 바로 가로채기 가능!)</li>
+            <li><strong>다회전 시:</strong> 여러 판을 연달아 플레이할 경우 한 사람씩 돌아가며 시작 플레이어를 맡습니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3. 차례 진행: 카드 내려놓기 -->
+      <h2 id="sec-turn" class="section-header">3. 차례 진행: 카드 내려놓기 &amp; 겹쳐 놓기</h2>
+      <p>자기 차례가 되면 손에 든 카드 중 <strong>1장</strong> 또는 <strong>같은 숫자의 카드 여러 장</strong>을 골라 앞면이 보이도록 자기 앞에 내려놓습니다. <strong>한 턴에 딱 한 번만</strong> 카드를 내려놓을 수 있습니다.</p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>✅ 내려놓기 규칙 (예시 1a)</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li>같은 숫자를 여러 장 들고 있더라도 <strong>원하는 장수만 골라서</strong> 낼 수 있습니다.</li>
+            <li><em>(규칙서 예시 1a)</em> 유진의 손에 <code>7</code> 두 장과 <code>6</code> 세 장이 있을 때, <code>7</code> 두 장을 다 내거나 <code>6</code> 세 장을 다 낼 수도 있지만, <strong><code>7</code> 한 장만</strong> 내려놓기로 선택할 수도 있습니다.</li>
+            <li>조커(<code>X</code>)는 숫자 카드에 섞어 장수를 늘리거나, 조커끼리(또는 1장) 단독으로 낼 수 있습니다.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>📚 겹쳐 놓기 규칙 (예시 1b)</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li>이미 자기 앞에 내려놓은 카드가 있으면, 새로 내려놓는 카드를 그 위에 <strong>겹쳐 놓습니다</strong>.</li>
+            <li>이전에 내려놓은 카드와 <strong>숫자나 장수가 일치할 필요는 전혀 없습니다</strong>.</li>
+            <li><em>(규칙서 예시 1b)</em> 유진은 1라운드에 <code>7</code> 1장 → 2라운드에 <code>6</code> 3장+조커 1장(<code>6</code> 4장 취급) → 3라운드에 <code>12</code> 2장을 순서대로 겹쳐 놓았습니다.</li>
+            <li><strong>보호 효과:</strong> 아래에 깔린 이전 무리들은 가로채기 대상에서 완전히 보호됩니다!</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>📌 내려놓은 직후 확인:</strong> 방금 카드를 내려놓아 <strong>손에 카드가 0장</strong>이 되었다면, 아래 ‘가로채기!’ 단계를 진행하지 않고 <strong>즉시 게임이 종료</strong>됩니다! 손에 카드가 남아 있다면 다른 플레이어들의 최상단 카드들과 비교하여 <strong>가로채기!</strong>를 확인합니다. 가로채기 대상이 없으면 그대로 차례를 종료합니다.
+      </div>
+
+      <!-- 4. 핵심 규칙: 가로채기! -->
+      <h2 id="sec-steal" class="section-header">4. 핵심 규칙: ‘가로채기!’ (Abluxxen / Linko!)</h2>
+      <p>
+        현재 플레이어가 방금 내려놓은 카드(무리) <strong><code>A</code></strong>를, 다른 플레이어들 앞의 <strong>가장 위에 놓인</strong> 카드(무리) <strong><code>B</code></strong>와 차례로 비교합니다.
+      </p>
+
+      <div class="warn-box">
+        <strong>🎯 가로채기! 성립 조건 (2가지 모두 필수 — 조건 성립 시 반드시 실행!)</strong><br>
+        ① <strong>카드 장수가 정확히 같다</strong> (<code>A의 장수 = B의 장수</code>) &nbsp;&amp;&nbsp;
+        ② <strong>내 숫자가 더 크다</strong> (<code>A의 숫자 &gt; B의 숫자</code>)<br>
+        <span style="font-size:12px;">※ 숫자가 같거나(<code>A = B</code>) 장수가 다르면 가로채기 불가! 가로채기는 선택이 아니라 <strong>의무</strong>입니다.</span>
+      </div>
+
+      <h3>🔄 진행 순서 및 대상 범위</h3>
+      <ul>
+        <li>현재 플레이어의 <strong>바로 왼쪽에 앉은 플레이어부터 시계방향</strong>으로 한 명씩 비교합니다.</li>
+        <li>한 턴에 <strong>여러 플레이어</strong>의 카드를 차례로 가로채기할 수 있습니다.</li>
+        <li>단, <strong>한 플레이어를 한 턴에 여러 번 가로채기할 수는 없습니다</strong> (각 플레이어의 가장 위 무리 1개만 비교).</li>
+        <li><strong>현재 플레이어만</strong> 가로채기를 실시할 수 있습니다.</li>
+      </ul>
+
+      <h3>⚖️ 가로채기! 처리 분기 (현재 플레이어 결정 → 피해자 대응)</h3>
+      <div class="grid-2">
+        <div class="decision-card">
+          <div class="decision-header take">
+            <h4 class="decision-title">1. 현재 플레이어가 가져갈 때 (YES)</h4>
+            <span class="decision-badge">내 손으로 획득</span>
+          </div>
+          <div class="decision-body">
+            <ol style="margin:0; padding-left:18px;">
+              <li>현재 플레이어는 가로챈 카드(무리 전체)를 <strong>자기 손</strong>에 더합니다. <em>(앞에 바로 내려놓는 것이 아님!)</em></li>
+              <li>가로채기를 당한 플레이어는 <strong>뺏긴 장수만큼 새 카드를 뽑아</strong> 자기 손에 더합니다.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="decision-card">
+          <div class="decision-header decline">
+            <h4 class="decision-title">2. 현재 플레이어가 안 가져갈 때 (NO)</h4>
+            <span class="decision-badge">피해자 양자택일</span>
+          </div>
+          <div class="decision-body">
+            <p style="margin-bottom:6px;">가로채기 당한 플레이어가 아래 <strong>둘 중 하나</strong>를 선택합니다:</p>
+            <ul style="margin:0; padding-left:18px;">
+              <li><strong>선택 A (회수):</strong> 해당 카드를 도로 가져와 <strong>자기 손</strong>에 더합니다.</li>
+              <li><strong>선택 B (교체):</strong> 해당 카드를 <strong>버린 카드 더미</strong>에 버리고, 같은 장수의 <strong>새 카드를 뽑아</strong> 손에 더합니다.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>🃏 새 카드 뽑기 &amp; 펼친 카드 6장 보충 타이밍 (매우 중요!):</strong>
+        <ul style="margin:6px 0 0 0; padding-left:18px;">
+          <li>카드를 뽑을 때는 <strong>카드 더미(뒷면)</strong> 또는 <strong>펼친 카드(앞면)</strong> 중 어느 곳에서나 자유롭게 가져올 수 있으며, <strong>양쪽에서 섞어</strong> 가져올 수도 있습니다.</li>
+          <li><strong>전부 뽑은 뒤 보충:</strong> 뺏긴(또는 버린) 수량만큼 카드를 <strong>모두 다 가져온 다음</strong>에 펼친 카드가 <strong><code>6장</code></strong>이 되도록 카드 더미에서 열어 보충합니다. (1장 뽑을 때마다 즉시 채우지 않습니다!)</li>
+          <li>카드 더미가 바닥나면 펼친 카드를 보충하지 않아도 되며, 남은 펼친 카드로 계속 진행합니다.</li>
+        </ul>
+      </div>
+
+      <h3>📋 공식 규칙서 실전 예시 (예시 2a &amp; 2b)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:130px;">예시 상황</th>
+            <th style="width:130px;">비교 대상 (시계방향)</th>
+            <th style="width:90px;">판정</th>
+            <th>상세 처리 결과</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="3"><strong>예시 2a</strong><br>유진이 <code>12</code> <strong>2장</strong>을 내려놓음</td>
+            <td>(1) 범준: <code>3</code> 1장</td>
+            <td><span class="badge-type bt-red">불가</span></td>
+            <td>숫자는 <code>12 &gt; 3</code>이지만 <strong>카드 장수가 다름</strong>(2장 vs 1장).</td>
+          </tr>
+          <tr class="row-green">
+            <td>(2) 안석: <code>9</code> 2장</td>
+            <td><span class="badge-type bt-green">가로채기!</span></td>
+            <td><code>12 &gt; 9</code> &amp; 2장 일치 → 유진이 <code>9</code> 두 장을 <strong>자기 손으로 가져감</strong> → 안석은 새 카드 2장 뽑음.</td>
+          </tr>
+          <tr class="row-amber">
+            <td>(3) 민주: <code>7</code> 2장</td>
+            <td><span class="badge-type bt-amber">가로채기!</span></td>
+            <td><code>12 &gt; 7</code> &amp; 2장 일치 → 유진이 <strong>가져가지 않음</strong> → 민주가 <code>7</code> 두 장을 손으로 회수할지, 버리고 새 카드 2장 뽑을지 선택.</td>
+          </tr>
+          <tr class="row-teal">
+            <td><strong>예시 2b</strong><br>범준이 <code>13</code> <strong>1장</strong>을 내려놓음</td>
+            <td>(1) 안석 (다수)<br>(2) 민주: <code>5</code> 1장<br>(3) 유진 (다수)</td>
+            <td><span class="badge-type bt-green">민주만!</span></td>
+            <td>범준의 <code>13</code> 1장은 안석·유진의 카드보다 숫자가 크더라도 <strong>장수가 달라 불가</strong>. 1장짜리인 <strong>민주의 <code>5</code>만 가로채기!</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 5. 조커 카드 & 7대 수칙 -->
+      <h2 id="sec-joker" class="section-header">5. 조커 카드 ('X') &amp; 반드시 기억할 7대 수칙</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🃏 조커 'X' 카드 사용법 (총 5장)</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>숫자 카드와 함께 사용:</strong> 같이 내려놓는 숫자 카드와 <strong>동일한 숫자</strong>로 취급합니다.<br>
+              <em>예)</em> <code>6</code> 3장 + 조커 1장 = <strong><code>6</code> 4장 무리</strong>.</li>
+            <li><strong>단독으로 사용:</strong> 숫자 카드 없이 조커만(1장 또는 여러 장) 내려놓으면 <strong>게임에서 가장 큰 숫자(13보다 큼)</strong>로 취급합니다.<br>
+              <em>예)</em> 조커 카드 <strong>2장</strong>으로 상대의 <code>13</code> 카드 <strong>2장</strong>을 가로채기할 수 있습니다!</li>
+            <li>점수 계산 시 조커도 동일하게 바닥에 놓이면 <code>+1점</code>, 손에 남으면 <code>-1점</code>입니다.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>📌 기억해두세요! (규칙서 7대 수칙)</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>선택 불가(의무):</strong> 조건이 성립하면 반드시 ‘가로채기!’ 해야 합니다.</li>
+            <li><strong>1장도 가능:</strong> 카드를 한 장만 내려놓아도 ‘가로채기!’ 할 수 있습니다.</li>
+            <li><strong>첫 라운드 적용:</strong> 두 번째 플레이어부터 시작 플레이어의 카드를 빼앗을 수 있습니다.</li>
+            <li><strong>턴당 1회:</strong> 각 플레이어는 한 턴에 한 번만 카드를 내려놓을 수 있습니다.</li>
+            <li><strong>현재 플레이어 전용:</strong> 현재 차례인 플레이어만 ‘가로채기!’ 할 수 있습니다.</li>
+            <li><strong>최상단 한정:</strong> 플레이어 앞에 내려놓은 카드 중 가장 위에 있는 카드들만 대상입니다.</li>
+            <li><strong>바닥 유지 금지:</strong> 가로채기 당한 카드는 현재 플레이어 손 / 피해자 손 / 버린 카드 더미 셋 중 하나로 가야 하며, <strong>내려놓은 채 둘 수 없습니다</strong>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 6. 게임 종료, 점수 계산 & 공식 전략 -->
+      <h2 id="sec-scoring" class="section-header">6. 게임 종료 · 점수 계산 · 다회전 &amp; 공식 전략 팁</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🏁 즉시 게임 종료 조건 (2가지 중 하나)</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>손패 소진:</strong> 누군가가 손의 카드를 <strong>모두 내려놓으면 그 순간 즉시 종료</strong>됩니다. <span class="c-red">※ 이 마지막 턴에는 ‘가로채기!’도 하지 않습니다!</span></li>
+            <li><strong>공급 카드 고갈:</strong> <strong>카드 더미와 펼친 카드가 모두 바닥나서</strong> 더 이상 새 카드를 뽑을 수 없을 때도 즉시 종료됩니다. <em>(누군가의 차례 중간에 갑자기 끝날 수 있음)</em></li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>🏆 점수 계산 &amp; 승리 조건</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>내려놓은 카드:</strong> 장당 <strong class="c-green"><code>+1점</code></strong></li>
+            <li><strong>손에 남은 카드:</strong> 장당 <strong class="c-red"><code>-1점</code></strong></li>
+            <li><strong>계산 공식:</strong> <code>내려놓은 카드 장수 − 손에 든 카드 장수</code><br>
+              <em>(주의: 카드에 적힌 숫자 크기는 무관, 장수만 계산!)</em></li>
+            <li><strong>동점:</strong> 최고 점수를 얻은 <strong>모든 플레이어가 공동 승리</strong>.</li>
+            <li><strong>다회전 경기:</strong> 한 사람씩 돌아가며 시작 플레이어를 맡아 인원수만큼(또는 정한 횟수만큼) 플레이하고 누적 점수를 합산해 최고 점수 승리.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>💡 공식 규칙서 전략 팁 3선</h3>
+      <div class="grid-3">
+        <div class="strat-card">
+          <div class="strat-header">
+            <h4 class="strat-title">🎣 1. 유인 전략</h4>
+          </div>
+          <div class="strat-body">
+            ‘가로채기!’ 당하기 쉬운 카드(예: 낮은 숫자 카드 1장)를 일부러 내려놓아 미끼로 활용하세요. 빼앗기게 되면 중앙의 <strong>펼친 카드 중 더 좋은 카드</strong>를 골라 뽑을 기회를 얻을 수 있습니다.
+          </div>
+        </div>
+        <div class="strat-card">
+          <div class="strat-header amber">
+            <h4 class="strat-title">🧱 2. 뭉치면 점수가 된다</h4>
+          </div>
+          <div class="strat-body">
+            낮은 숫자는 모으기가 상대적으로 쉽습니다. 여러 장(예: 6장)을 모아 한 번에 내려놓으면 낮은 숫자라도 쉽게 빼앗기지 않습니다. <strong>낮은 숫자 카드도 똑같이 장당 1점</strong>입니다!
+          </div>
+        </div>
+        <div class="strat-card">
+          <div class="strat-header crimson">
+            <h4 class="strat-title">⏳ 3. 막판 승부</h4>
+          </div>
+          <div class="strat-body">
+            다른 플레이어의 손에 카드가 몇 장 남았는지 계속 주시하세요. 생각보다 빨리 게임이 끝날 수 있습니다! 막판에는 ‘가로채기!’한 카드를 <strong>내 손으로 가져오는 것을 가급적 피해야</strong> 감점을 막을 수 있습니다.
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>💡 기본 팁:</strong> 일반적으로 게임 초·중반에는 다른 플레이어의 카드를 ‘가로채기!’하여 가져오는 것이 유리합니다. 상대 앞에 내려놓은 카드가 줄어들어 상대 점수가 낮아지고, 빼앗아 온 카드를 나중에 내 앞에 내려놓으면 내 점수로 전환할 수 있기 때문입니다.
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: 공식 FAQ & 룰 체크 ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+      <div class="exp-banner">
+        <h2 class="exp-title">⚠️ 공식 FAQ &amp; 자주 틀리는 룰 체크</h2>
+        <p class="exp-sub">링코(Linko! / Abluxxen) 한국어 공식 규칙서 및 BoardGameGeek(BGG ID: 153065) 공식 규칙 확인 사항 정리</p>
+      </div>
+
+      <h2 id="sec-faq" class="section-header amber">공식 규칙 확인 &amp; 자주 묻는 질문 (FAQ 8선)</h2>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-red">Q1 · 종료</span>
+          마지막 카드를 내려놓으면서 가로채기 조건이 성립하면 가로채기를 처리하나요?
+        </div>
+        <div class="faq-a">
+          <strong>하지 않습니다.</strong> 누군가 손에 든 카드를 모두 내려놓는 순간 <strong>즉시 게임이 종료</strong>되며, 이 마지막 턴에는 가로채기를 진행하지 않고 곧바로 점수 계산으로 넘어갑니다. <em>(공식 규칙서 p.2 / BGG 공식 확인)</em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-amber">Q2 · 보충</span>
+          새 카드를 여러 장 뽑아야 할 때, 펼친 카드 6장은 1장 가져갈 때마다 즉시 채우나요?
+        </div>
+        <div class="faq-a">
+          <strong>아닙니다.</strong> 뺏긴(또는 버린) 수량만큼 카드를 <strong>모두 다 가져온 다음</strong>, 펼친 카드가 6장이 되도록 카드 더미에서 열어 한꺼번에 보충합니다. 뽑는 도중에는 카드 더미와 펼친 카드를 자유롭게 섞어 가져올 수 있습니다. <em>(공식 규칙서 p.1 / BGG 공식 확인)</em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-green">Q3 · 가로채기</span>
+          가로채기한 상대의 카드 무리 중 일부만 골라서 내 손으로 가져갈 수 있나요?
+        </div>
+        <div class="faq-a">
+          <strong>불가능합니다 (전부 가져오거나, 전부 가져가지 않기).</strong> 예를 들어 상대의 <code>7</code> 세 장을 가로채기했다면 3장 전부 내 손으로 가져오거나, 3장 전부 포기하여 상대가 회수/교체를 결정하도록 해야 합니다. <em>(공식 규칙서 p.1 / BGG 공식 확인)</em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-green">Q4 · 숫자 비교</span>
+          장수도 같고 숫자도 똑같은 카드를 내려놓으면 가로채기할 수 있나요? (단독 조커 vs 단독 조커 포함)
+        </div>
+        <div class="faq-a">
+          <strong>불가능합니다.</strong> 가로채기는 장수가 같으면서 내 카드의 숫자가 상대보다 <strong>반드시 더 클 때(<code>A &gt; B</code>)</strong>만 성립합니다. 따라서 같은 숫자끼리는 아무 일도 일어나지 않으며, 단독 조커(최고 숫자) 역시 같은 장수의 단독 조커보다 더 크지 않으므로 가로채기할 수 없습니다. <em>(공식 규칙서 p.1~2 / BGG 공식 확인)</em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-red">Q5 · 덱 소진</span>
+          중앙 카드 더미가 바닥나면 버린 카드 더미를 다시 섞어서 새 더미를 만드나요?
+        </div>
+        <div class="faq-a">
+          <strong>다시 섞지 않습니다.</strong> 카드 더미가 바닥나면 펼친 카드를 보충하지 않고 남아 있는 펼친 카드로 계속 진행합니다. 그러다 카드 더미와 펼친 카드가 <strong>모두 바닥나서 더 이상 새 카드를 뽑을 수 없게 되는 순간</strong>(누군가의 차례 중간이라도) 게임이 즉시 종료됩니다. <em>(공식 규칙서 p.1~2 / BGG 공식 확인)</em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-teal">Q6 · 연쇄 불가</span>
+          상대의 최상단 무리를 가로채고 나니 그 아래에 깔려 있던 무리도 내 카드와 조건이 맞습니다. 한 번 더 가로채기하나요?
+        </div>
+        <div class="faq-a">
+          <strong>아니요, 불가합니다.</strong> 한 턴에 여러 플레이어를 시계방향으로 한 명씩 가로채기할 수는 있지만, <strong>한 플레이어를 여러 번 가로채기할 수는 없습니다</strong>. 각 플레이어당 가장 위에 있던 무리 1개만 비교 대상입니다. <em>(공식 규칙서 p.1~2)</em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-amber">Q7 · 카드 위치</span>
+          가로채기로 가져온 카드는 내 앞(점수 더미)에 바로 내려놓나요, 손에 드나요?
+        </div>
+        <div class="faq-a">
+          <strong>반드시 자기 손으로 가져옵니다.</strong> 가져온 카드는 게임이 끝나기 전에 추후 자기 차례에 다시 자기 앞에 내려놓아야 +1점이 되며, 끝날 때까지 손에 들고 있으면 장당 -1점 감점을 받습니다. <em>(공식 규칙서 p.1)</em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="badge-type bt-teal">Q8 · 덧대기 불가</span>
+          이미 내 앞에 내려놓은 카드와 같은 숫자를 나중에 손에서 뽑았습니다. 기존 카드 무리에 덧붙여 장수를 늘릴 수 있나요?
+        </div>
+        <div class="faq-a">
+          <strong>불가능합니다.</strong> 이미 내려놓은 카드 무리는 고정됩니다. 다음 차례에 같은 숫자를 내려놓더라도 기존 카드와 합치는 것이 아니라, <strong>새 무리로서 기존 카드 위에 겹쳐</strong> 내려놓아야 합니다. <em>(공식 규칙서 p.1)</em>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header">📝 나만의 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="color:#475569; margin-bottom:14px;">
+        모임에서 합의한 하우스 룰(예: 2인 변형 규칙, 다회전 목표 점수), 자주 헷갈리는 포인트, 전략 메모를 저장할 수 있습니다. 데이터는 현재 브라우저(<code>localStorage</code>)에 안전하게 보관되며 JSON으로 백업/복원할 수 있습니다.
+      </p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 4인 다회전 4판 합산 룰)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="상세 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'linko_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `linko_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

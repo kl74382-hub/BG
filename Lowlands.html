@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>로우랜드 (Lowlands) – 통합 웹 매뉴얼 &amp; 공식 FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f0f6f8;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(8, 51, 68, 0.09);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #bae6fd;
+      border-color: #0284c7;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0c4a6e;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #082f49;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #075985;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-lowlands {
+      background: #e0f2fe;
+      color: #0c4a6e;
+      border: 1px solid #7dd3fc;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #0369a1;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(3, 105, 161, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #0c4a6e;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #e0f2fe;
+      border-color: #0369a1;
+      color: #0c4a6e;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f0f9ff;
+      color: #0c4a6e;
+      border-color: #38bdf8;
+    }
+    .tab-btn.active {
+      background: #0c4a6e;
+      color: #fef08a;
+      border-color: #082f49;
+      box-shadow: 0 2px 8px rgba(12, 74, 110, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(8, 51, 68, 0.07);
+      border: 1px solid #e2e8f0;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #0c4a6e;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #0c4a6e;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.sea     { background: #e0f2fe; color: #0c4a6e; border-color: #7dd3fc; }
+    .pill.pasture { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .pill.earth   { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .pill.storm   { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #e0f2fe;
+      border-color: #0369a1;
+      color: #0c4a6e;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0c4a6e;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #0284c7;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.pasture {
+      color: #14532d;
+      border-bottom-color: #16a34a;
+    }
+    h2.section-header.storm {
+      color: #7f1d1d;
+      border-bottom-color: #dc2626;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0c4a6e;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: linear-gradient(135deg, #082f49 0%, #0c4a6e 55%, #14532d 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 96px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 12.8px; color: #fef08a; }
+    .flow-node span { font-size: 11px; color: #f1f5f9; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 15px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #e0f2fe;
+      color: #0c4a6e;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .rule-table.center th, .rule-table.center td {
+      text-align: center;
+    }
+    .row-green td { background: #f0fdf4 !important; }
+    .row-amber td { background: #fffbeb !important; }
+    .row-red td   { background: #fef2f2 !important; }
+    .row-blue td  { background: #f0f9ff !important; }
+    .cell-start   { background: #fef08a !important; color: #713f12 !important; font-weight: 900; border: 2px solid #b45309 !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 4px solid #0284c7;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #0c4a6e;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+    .pasture-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid #16a34a;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #14532d;
+    }
+
+    /* 뱃지 */
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-green { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .bt-amber { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-red   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-sea   { background: #e0f2fe; color: #0c4a6e; border: 1px solid #7dd3fc; }
+    .bt-slate { background: #e2e8f0; color: #0f172a; border: 1px solid #94a3b8; }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0c4a6e;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 행동 카드 (어두운 헤더 고대비 명시) */
+    .action-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+      margin-bottom: 12px;
+    }
+    .action-header {
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      color: #ffffff;
+    }
+    .action-header.build  { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
+    .action-header.dike   { background: linear-gradient(135deg, #082f49 0%, #0369a1 100%); }
+    .action-header.fence  { background: linear-gradient(135deg, #14532d 0%, #15803d 100%); }
+    .action-header.sheep  { background: linear-gradient(135deg, #3f6212 0%, #4d7c0f 100%); }
+    .action-header.cards  { background: linear-gradient(135deg, #1e293b 0%, #475569 100%); }
+    .action-header .action-title {
+      margin: 0;
+      font-size: 14.8px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .action-header .action-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fef08a;
+      background: rgba(15, 23, 42, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .action-body {
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+
+    /* 탭 상단 배너 (어두운 배경 고대비 명시) */
+    .tab-banner {
+      background: linear-gradient(135deg, #082f49 0%, #0c4a6e 55%, #14532d 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .tab-banner .banner-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .tab-banner .banner-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f1f5f9;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #f0f9ff;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #0c4a6e;
+      border-bottom: 1px solid #bae6fd;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #713f12;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #0c4a6e;
+      color: #ffffff;
+      outline: 2px solid #0284c7;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.16);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #0c4a6e;
+      color: #ffffff;
+      border: 1px solid #082f49;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #075985; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #e0f2fe; border-color: #0369a1; color: #0c4a6e; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0c4a6e;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #0c4a6e; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .tab-banner, .action-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .pasture-box, .badge-type, .pill,
+      .row-green td, .row-amber td, .row-red td, .row-blue td, .cell-start {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Lowlands_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-lowlands">🌊 Lowlands</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="제방·양·시세·만조·해일·FAQ 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 FAQ &amp; 개정 규칙</span>
+      <span class="tab-count">8</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">
+        <span>🌊 로우랜드 (Lowlands)</span>
+      </h1>
+      <p class="game-hero-subtitle">
+        폭풍우가 몰아치는 북해 연안에서 개인 농장의 양 목축과 마을을 지키는 공공 제방 건설 사이에서 균형을 잡는 반협력 유로 전략 게임
+      </p>
+      <div class="meta-pills">
+        <span class="pill sea">👥 2~4인 (12세+)</span>
+        <span class="pill earth">⏱️ 50~100분</span>
+        <span class="pill pasture">🐑 일꾼 놓기 · 반협력 제방 · 양 목축 · 타일 배치</span>
+        <span class="pill">✍️ Claudia &amp; Ralf Partenheimer (Uwe Rosenberg 개발 참여)</span>
+        <span class="pill storm">📘 한국어판 v1.0 (DiceTree Games / Feuerland)</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (클릭 시 해당 탭 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-setup" class="chip-link">1. 게임 구성 &amp; 세팅</a>
+        <a href="#sec-flow" class="chip-link">2. 진행 흐름 &amp; 밀물</a>
+        <a href="#sec-work" class="chip-link">3. 작업(I) &amp; 5가지 행동</a>
+        <a href="#sec-farm" class="chip-link">4. 확장 타일 · 수입 · 양 수용</a>
+        <a href="#sec-upkeep" class="chip-link">5. 유지(II) · 만조(III) · 시세</a>
+        <a href="#sec-scoring" class="chip-link">6. 해일 점수 &amp; 2인 변형</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 FAQ &amp; 개정 규칙 (8)</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+
+      <div class="flow-bar">
+        <div class="flow-node"><strong>🌊 밀물</strong><span>손패 8장 제한<br>홍수 3장 배치·1장 공개</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>🧑‍🌾 I 작업 (1차)</strong><span>농부 2·3·4 배치<br>5가지 행동 수행</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>🌾 II 유지 (1차)</strong><span>번식·수입·회수<br>시장·선·홍수 공개</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>🧑‍🌾 I 작업 · II 유지</strong><span>2차 작업 후<br>2차 유지 (3번째 홍수)</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>⚓ III 만조</strong><span>제방 vs 파도 판정<br>보상/손상 · 시세 이동</span></div>
+      </div>
+
+      <div class="info-box">
+        <strong>🎯 게임 구조 한눈에 보기:</strong> 위 6단계 구역을 <strong>총 3구역 반복</strong>(총 6회 작업 · 6회 유지 · 3회 만조 · 홍수 카드 9장 공개)한 뒤, 마지막 <strong>해일(최종 점수 계산)</strong> 단계를 진행하고 종료합니다. 양과 제방의 가치는 만조 결과에 따라 <strong>시세 트랙</strong>에서 변동합니다.
+      </div>
+
+      <!-- 1. 게임 구성 및 초기 세팅 -->
+      <h2 id="sec-setup" class="section-header">1. 게임 구성 및 초기 세팅</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🌊 공용 게임판 &amp; 시장 세팅 (1~12단계)</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li>중앙에 <strong>게임 보드</strong> 배치.</li>
+            <li><strong>홍수 카드(12장)</strong> 셔플 후 뒷면으로 홍수 카드 더미 칸 배치.<br>
+              • 구성: <code>1·2·3·5</code> 각 2장, <code>4</code> 3장, <code>6</code> 1장.<br>
+              • <em>초플 권장:</em> 섞기 전 숫자 <strong>6 카드 1장 제외</strong>.</li>
+            <li>각자 <strong>제방 점수 마커</strong>를 제방 트랙 첫 번째 <code>0점</code> 칸에 무작위 순서로 적층.</li>
+            <li><strong>진행 토큰 5개</strong>를 제방 트랙 큰 칸 5곳(<code>2·5·7·10·12점</code>)에 앞면 배치.</li>
+            <li><strong>시세 마커</strong>를 시세 트랙 <strong>정중앙 칸</strong>(<code>제방 1 / 양 3</code>)에 배치.</li>
+            <li><strong>단계 표시 마커</strong>를 진행 단계 트랙 첫 칸(밀물)에 배치.</li>
+            <li><strong>자원 카드(66장: 나무·흙·돌 각 22장)</strong> 셔플 후 덱 배치 → 맨 위 <strong>4장 공개</strong>.</li>
+            <li>인원수에 맞는 <strong>양 시장 보드</strong>(우상단 점 <code>2/3/4개</code>) 배치, <strong>자원 마커 3개</strong>를 건설 현장 트랙 옆에 두고, 양 아이콘 칸마다 <strong>양 1마리씩</strong> 배치.</li>
+            <li><strong>농장 확장 타일(46개)</strong>을 뒷면별 4더미로 분류·셔플:<br>
+              • <strong>설비(16) · 양 건물(12) · 행동 건물(12)</strong>: 각 <strong>3개씩</strong> 공개.<br>
+              • <strong>해일 건물(6)</strong>: <strong>인원수 + 1개</strong>만 공개, 나머지는 박스에 제거(게임 중 보충 안 함).</li>
+            <li>코인(53), 양(85), 양3마리 토큰(6), 파도 마커(36), 제방 조각(13), 제방 손상 타일(30), 농부 행동값 +2 토큰(4)을 공급처로 배치.</li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>🏡 개인 구성물 &amp; 농장 세팅</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>농장 개인 보드 1개</strong>(무작위 배정, 양면 맑음/흐림은 기능 동일; 5×4 격자 + 좌측 행동 칸 5개).</li>
+            <li><strong>수입 보드 1개</strong> + <strong>요약 카드 1장</strong>.</li>
+            <li><strong>농부 3개</strong>(행동값 <code>2</code>, <code>3</code>, <code>4</code> 스티커 부착) + <strong>건물 마커 4개</strong>(수입 보드 건물 칸 4곳에 배치).</li>
+            <li><strong>울타리 16개</strong>: 농장 정중앙 세로 2칸을 둘러싸는 데 <strong>6개</strong> 사용(시작 목장) + 나머지 <strong>10개</strong>는 수입 보드에 배치.</li>
+            <li><strong>양 2마리</strong>: 농장 중앙 시작 목장에 배치.</li>
+            <li><strong>농장 일꾼 토큰 2개</strong>: 1개는 농장 보드 맨 아래 <code>E) 자원 카드 가져오기</code> 칸에 배치, 2번째 1개는 수입 보드 하단에 대기.</li>
+            <li><strong>자원 카드 4장</strong>(비공개 손패) + <strong>코인 4개</strong>.</li>
+          </ul>
+          <div class="tip-box" style="margin-top:10px; margin-bottom:0; padding:8px 10px;">
+            <strong>🏁 시작 플레이어 결정:</strong> 제방 점수 마커가 <strong>가장 위에 있는 사람</strong>이 시작 플레이어(4코인)가 되며, <strong>시작 플레이어 외 전원 코인 +1개</strong>를 추가로 받습니다(총 5코인).
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 진행 흐름 & 밀물 단계 -->
+      <h2 id="sec-flow" class="section-header">2. 진행 단계 구조 &amp; 밀물 단계</h2>
+
+      <p>게임 보드 우측의 <strong>진행 단계 트랙</strong>은 동일한 6단계 구역 3개와 마지막 해일 단계로 구성됩니다. 각 단계가 끝나면 단계 표시 마커를 위로 1칸 올립니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:110px;">단계</th>
+            <th style="width:95px;">반복 횟수</th>
+            <th>핵심 처리 내용</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-blue">
+            <td><strong>🌊 밀물</strong></td>
+            <td>구역당 1회<br>(총 3회)</td>
+            <td>① 손패 <strong>최대 8장</strong> 제한 확인(초과분 선택 폐기) → ② 홍수 카드 <strong>3장</strong>을 바다 3칸에 뒷면 배치 → ③ 가장 왼쪽 <strong>1장 공개</strong>해 숫자만큼 파도 마커 배치.</td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>🧑‍🌾 I 작업</strong></td>
+            <td>구역당 2회<br>(총 6회)</td>
+            <td>시작 플레이어부터 시계방향으로 농부(2·3·4) 1개씩 배치 후 즉시 행동 수행(전원 3명 모두 배치할 때까지 반복).</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>🌾 II 유지</strong></td>
+            <td>구역당 2회<br>(총 6회)</td>
+            <td>① 번식(2마리당 +1) → ② 수입 → ③ 농부 회수* → ④ 양 시장 초기화* → ⑤ 선 변경* → ⑥ 새 홍수 카드 공개. <em>(*게임 마지막 유지 단계에서는 ③~⑤ 생략, ⑥은 필수!)</em></td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>⚓ III 만조</strong></td>
+            <td>구역당 1회<br>(총 3회)</td>
+            <td>제방 vs 파도 비교 → 버티면 <strong>코인 보상 + 시세 우측 1칸</strong> / 깨지면 <strong>제방 손상 타일 + 시세 좌측 1칸</strong> → 공개된 홍수 카드 3장 박스 제거.</td>
+          </tr>
+          <tr>
+            <td><strong>🌪️ 해일</strong></td>
+            <td>종료 1회</td>
+            <td>① <code>!</code> 타일 보너스 점수 → ② 최종 제방 확인(깨졌으면 손상 타일 정산) → ③ 6항목 최종 점수 합산.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>🌊 밀물 단계 파도 마커 배치 &amp; 홍수 카드 뒷면 힌트</h3>
+      <ul>
+        <li><strong>파도 마커 배치:</strong> 파도 구역 파란 파도 그림 옆 칸(가장 왼쪽)부터 오른쪽으로 1칸씩 배치합니다. 12칸이 모두 차면 <strong>13번째(2층)·25번째(3층)</strong> 마커부터 다시 왼쪽 첫 칸 기존 마커 위에 새로운 층을 쌓습니다(최대 3층 높이).</li>
+        <li><strong>홍수 카드 뒷면 예고:</strong> 바다 3칸에 뒷면으로 놓인 카드 그림으로 수치를 예상할 수 있습니다.
+          <span class="badge-type bt-sea">잔잔한 파도 뒷면 = 1 ~ 3</span>
+          <span class="badge-type bt-red">거친 파도 뒷면 = 4 ~ 6</span>
+        </li>
+      </ul>
+
+      <!-- 3. 작업 단계(I) 공통 규칙 & 5가지 행동 -->
+      <h2 id="sec-work" class="section-header pasture">3. 작업 단계(I) 공통 규칙 &amp; 5가지 행동</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>⚙️ 모든 행동 공통 규칙</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>중복 배치 추가 비용:</strong> 이미 자기 농부를 놓은 행동 칸에 2번째 농부를 놓으면 <strong>+1코인</strong>, 3번째 농부를 놓으면 <strong>+2코인</strong> 지불(낼 수 없으면 불가).</li>
+            <li><strong>2:1 자원 교환:</strong> 자기 차례 언제든지 <strong>같은 자원 2장 → 원하는 다른 자원 1장</strong>으로 교환 가능. <em>(단, 벽돌·목공·석공 장인 건물은 이 교환에 효과 없음)</em></li>
+            <li><strong>자원 지불:</strong> 손에서 해당 자원 카드를 버린 자원 카드 칸에 앞면으로 버림.</li>
+            <li><strong>구성품 무제한:</strong> 자원 카드 덱 소진 시 버린 카드 셔플. 양·코인·제방 손상 타일은 개수 제한 없음(양 3마리 ↔ <code>양 3마리</code> 토큰 언제든 교환).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🧑‍🌾 농장 일꾼 &amp; 남은 행동값 보전</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>농장 일꾼 배치/재배치:</strong> 수입 보드나 제방 트랙 진행 토큰에서 일꾼 아이콘이 열리면 즉시 2번째 일꾼을 배치하거나 기존 일꾼을 다른 행동 칸으로 이동 가능.</li>
+            <li><strong>행동 칸별 일꾼 한도:</strong> <code>D) 양 구입/판매</code>는 <strong>최대 1개</strong>, 나머지 4개 행동 칸은 <strong>최대 2개</strong>까지 배치 가능.</li>
+            <li><strong>남은 행동값 보전:</strong> 행동(일꾼 보너스 포함)을 마친 뒤 쓰지 않은 <strong>남은 행동값 1당 자원 카드 1장</strong>을 가져옴(<code>E) 자원 카드 가져오기</code> 규칙 동일 적용).</li>
+            <li><strong>포기 금지:</strong> 선택한 행동을 <strong>전부 포기하고 자원 카드만 받을 수는 없음</strong>(최소 행동값 1 이상 사용 필수).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 행동 A -->
+      <div class="action-card">
+        <div class="action-header build">
+          <h3 class="action-title">A) 건설 — 농장 확장 타일 1개 배치</h3>
+          <span class="action-badge">일꾼 효과: 일꾼당 건설 자원 -1개 (최대 2개)</span>
+        </div>
+        <div class="action-body">
+          <ul>
+            <li>공개된 농장 확장 타일 중 <strong>딱 1개</strong>(갈색 테두리 건물 1개 또는 녹색 테두리 설비 1개)를 건설합니다.</li>
+            <li><strong>조건:</strong> <code>농부 행동값 ≥ 타일 레벨</code> + 타일 우상단 자원(<code>갈색=나무</code>, <code>주황=흙</code>, <code>회색=돌</code>) 지불. 남는 행동값만큼 종료 시 자원 카드 수령.</li>
+            <li><strong>배치 규칙:</strong> 양과 다른 타일이 없는 빈칸에 배치. 좌상단에 지형(덤불·나무·호수)이 표시된 타일은 반드시 일치하는 지형 칸에만 배치(표시 없으면 지형 무관·목장 안팎 무관). 배치 후 이동·제거·덮어쓰기 불가.</li>
+            <li><strong>보충 &amp; 제한:</strong> 설비·양 건물·행동 건물은 빈칸을 같은 더미에서 즉시 보충. <strong>해일 건물은 보충하지 않으며 1인당 게임 중 단 1개만 건설 가능!</strong></li>
+            <li><strong>건물 전용 규칙(설비 제외):</strong> ① 수입 보드 맨 왼쪽 <strong>건물 마커</strong>를 타일 좌상단에 올려 놓음(총 <strong>4개 한도</strong>) → 드러난 수입/일꾼 아이콘 개방. ② 건물의 <strong>4면 테두리는 울타리</strong>로 간주. <em>(설비는 개수 제한 없고 테두리가 울타리가 아님)</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 행동 B -->
+      <div class="action-card">
+        <div class="action-header dike">
+          <h3 class="action-title">B) 제방 쌓기 + 필수 제방 지원 요청</h3>
+          <span class="action-badge">일꾼 효과: 일꾼당 행동값 +1 (직접 행동 시만, 최대 2개)</span>
+        </div>
+        <div class="action-body">
+          <ul>
+            <li><strong>자원 지불 &amp; 건설 현장 트랙:</strong> 최소 행동값 1 이상 사용, <strong>사용한 행동값과 정확히 같은 수</strong>의 한 가지 자원을 지불하고 건설 현장 트랙에서 해당 자원 마커를 자원당 1칸 우측 이동.</li>
+            <li><strong>진행 중 자원 우선 &amp; 연속 동일 자원 금지:</strong> 특정 자원으로 제방 조각 건설이 시작됐으면 완성 전까지 그 자원으로만 건설해야 합니다. 마지막 칸(수레)에 도달해 조각을 완성한 뒤에도, 다음 다른 자원으로 새 조각을 시작하기 전까지 이전 자원 마커를 마지막 칸에 유지하므로 <strong>직전과 같은 자원으로 새 조각을 시작할 수 없습니다.</strong></li>
+            <li><strong>한 차례 연속 건설:</strong> 조각을 완성하고 행동값이 남았다면 바로 이어서 <strong>다른 자원</strong>으로 새 조각 건설을 시작할 수 있습니다(이때 이전 자원 마커는 처음 자리로 복귀).</li>
+            <li><strong>제방 트랙 전진 &amp; 진행 토큰:</strong> 지불 자원 1개당 제방 트랙 <strong>1칸 전진</strong>(다른 마커와 겹치면 <strong>위</strong>에 배치). 트랙 끝(20점 마지막 칸)을 넘어가면 <strong>1점 앞 칸(트랙 3번째 칸)</strong>으로 순환하며 <strong>+20점</strong> 누적! 진행 토큰이 있는 칸에 도착하거나 지나치면 즉시 보너스 획득(2종 선택형은 택1, 토큰은 제거하지 않고 유지).</li>
+          </ul>
+          <table class="rule-table center" style="margin-bottom:10px;">
+            <thead>
+              <tr><th>제방 층</th><th>조각 색상</th><th>층당 필요 조각 수</th><th>조각 1개당 파도 길이</th><th>총 방어 길이</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1층 (최하층)</strong></td><td>갈색</td><td>3개</td><td>파도 4칸</td><td>12칸 (1층 전체)</td></tr>
+              <tr class="row-green"><td><strong>2층 (중간층)</strong></td><td>초록색</td><td>4개</td><td>파도 3칸</td><td>12칸 (2층 전체)</td></tr>
+              <tr class="row-green"><td><strong>3층 (최상층)</strong></td><td>연두색</td><td>6개</td><td>파도 2칸</td><td>12칸 (3층 전체)</td></tr>
+            </tbody>
+          </table>
+          <div class="warn-box" style="margin:6px 0 0 0; padding:9px 12px;">
+            <strong>🤝 제방 지원 요청 (필수 절차):</strong> 제방 쌓기(남은 행동값 카드 수령 포함) 종료 후 <strong>반드시 상대 1명을 지목</strong>해 지원을 요청해야 합니다.
+            <ul style="margin:4px 0 0 0; padding-left:18px;">
+              <li><strong>협상·질문 금지:</strong> 약속·토론·자원 보유 질문 금지(각자 손패 장수만 공개). 자원이 없는 상대를 지목할 수도 있음.</li>
+              <li><strong>지원 한도:</strong> 지목된 상대는 행동값 소모 없이 <strong>원래 차례 플레이어가 제방에 쓴 자원 개수 이하</strong>만큼 자원 지불 가능(2:1 교환 가능, <strong>농장 일꾼 효과 미적용</strong>).</li>
+              <li><strong>전진 순서:</strong> 상대가 1개라도 지원하면 <strong>원래 차례 플레이어가 먼저 제방 트랙 +1칸</strong> 전진 → 이후 지원자도 지불 자원당 1칸 전진. <em>(2인 게임은 1코인 공급처 지원 변형 가능 → 6번 섹션 참고)</em></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 행동 C -->
+      <div class="action-card">
+        <div class="action-header fence">
+          <h3 class="action-title">C) 울타리 — 목장 확장 및 개편</h3>
+          <span class="action-badge">일꾼 효과: 일꾼당 행동값 +1 (최대 2개)</span>
+        </div>
+        <div class="action-body">
+          <ul>
+            <li><strong>울타리 재배치:</strong> 이미 농장에 놓인 울타리 1개 이동 = <code>행동값 1</code> (<strong>자원 비용 없음</strong>).</li>
+            <li><strong>울타리 신설:</strong> 수입 보드 맨 왼쪽 울타리 1개 배치 = <code>행동값 1 + 자원 1개</code>. 한 차례에 여러 개를 새로 지을 경우 <strong>전부 같은 종류의 자원</strong>으로 지불해야 합니다.</li>
+            <li><strong>수입 개방:</strong> 수입 보드 울타리 구역이 완전히 열리면 다음 <code>II 유지</code> 단계부터 추가 수입을 얻고, 일꾼 아이콘 개방 시 즉시 일꾼 배치/재배치 가능.</li>
+            <li><strong>닫힌 목장 원칙:</strong> 울타리 행동 <strong>도중</strong>에는 목장이 열려 있어도 양이 유지되나, 행동을 <strong>마친 시점</strong>에 모든 면이 울타리나 건물 테두리로 닫혀 있지 않으면 양이 달아납니다. 울타리를 띄엄띄엄 놓거나 건물과 연결해 배치할 수 있습니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 행동 D -->
+      <div class="action-card">
+        <div class="action-header sheep">
+          <h3 class="action-title">D) 양 구입 또는 판매 — 양 시장 거래</h3>
+          <span class="action-badge">일꾼 효과: 구입 -1코인 / 판매 +1코인 (최대 1개!)</span>
+        </div>
+        <div class="action-body">
+          <ul>
+            <li>거래 가격은 시세 트랙 <strong>아래쪽 숫자</strong>(양 시세) 적용. <strong>한 번의 행동에 구입과 판매를 동시에 할 수 없습니다.</strong></li>
+            <li><strong>양 구입:</strong> 행동값 1당 양 1마리. 양 시장의 <strong>한 줄에서만</strong> 구입 가능(해당 줄 재고 &amp; 농장 수용 한도 내).</li>
+            <li><strong>양 판매:</strong> 행동값 1당 양 1마리. 양 시장의 <strong>한 줄 빈칸에만</strong> 판매 가능(빈칸 초과 불가, 판매한 양을 그 줄 빈칸에 배치).</li>
+            <li><strong>일꾼 제한:</strong> 이 행동 칸에는 농장 일꾼을 <strong>최대 1개만</strong> 배치할 수 있으며, 직접 양 구입/판매 행동을 할 때만 효과가 적용됩니다(타일 능력 등 기타 거래 미적용).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 행동 E -->
+      <div class="action-card">
+        <div class="action-header cards">
+          <h3 class="action-title">E) 자원 카드 가져오기</h3>
+          <span class="action-badge">일꾼 효과: 일꾼당 행동값 +1 = 카드 +1장 (최대 2개)</span>
+        </div>
+        <div class="action-body">
+          <ul>
+            <li>행동값 1당 자원 카드 1장을 손으로 가져옵니다(게임 시작 시 첫 농장 일꾼 1개가 이 칸에 배치되어 있음).</li>
+            <li><strong>순서 규칙:</strong> 공개된 4장과 카드 더미 양쪽에서 섞어 가져올 수 있으나, 반드시 <strong>공개된 카드를 먼저</strong> 가져온 다음 카드 더미에서 뽑아야 합니다.</li>
+            <li><strong>보충:</strong> 카드 가져오기 행동이 <strong>모두 끝난 뒤</strong> 더미 맨 위에서 펼쳐 공개 카드 빈칸을 채웁니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4. 농장 확장 타일 · 수입 보드 · 양 수용 규칙 -->
+      <h2 id="sec-farm" class="section-header">4. 농장 확장 타일 · 수입 보드 · 양 수용 규칙</h2>
+
+      <h3>🎨 농장 확장 타일 제목 배경색 &amp; 아이콘 구분</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:130px;">제목 배경색</th><th style="width:110px;">효과 유형</th><th>발동 시점 및 특징</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td><strong>초록색</strong></td>
+            <td>영구 수용</td>
+            <td>양을 수용하는 영구적인 기능이 있는 타일(타일 자체 또는 목장 수용력 확장).</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>빨간색</strong></td>
+            <td>조건부 지속</td>
+            <td>특정 조건이 갖춰질 때마다 기능이 발동(우하단 아이콘에 표시된 단계, 예: <code>I 작업</code> 등).</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>밝은색</strong></td>
+            <td>즉시 일회성</td>
+            <td>타일 건설 완료 즉시 1회성 보상을 획득.</td>
+          </tr>
+          <tr class="row-blue">
+            <td><strong>청회색</strong></td>
+            <td>해일 단계</td>
+            <td>게임 종료 시 해일 단계에 발동. 방패에 <code>!</code> 표시가 있으면 자체 0점, 해일 시작 시 보너스 점수 계산.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:12.5px; color:#475569;">※ 일부 타일은 두 가지 배경색(2가지 기능)을 함께 가집니다. 우하단 방패 숫자는 게임 종료 시 타일 자체 점수입니다.</p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>💰 수입 보드 해금 구조</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>기본 수입:</strong> 매 <code>II 유지</code> 단계마다 자원 카드 <strong>1장</strong> 기본 획득.</li>
+            <li><strong>건물 4칸 (좌→우):</strong>
+              <br>• 1번째: 없음 / <strong>2번째:</strong> 자원 카드 +1장
+              <br>• <strong>3번째:</strong> 즉시 농장 일꾼 배치·재배치
+              <br>• <strong>4번째:</strong> 코인 +1개</li>
+            <li><strong>울타리 10칸 (좌→우 구역):</strong> 구역의 울타리를 모두 지어 아이콘이 완전히 드러나면 다음 유지 단계부터 추가 수입(카드 1장 / 코인 1개 / 카드 또는 코인 택1) 또는 즉시 일꾼 배치·재배치 획득.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🐑 양 수용 &amp; 재배치 핵심 규칙</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>기본 수용력:</strong> 울타리·건물 테두리로 완전히 닫힌 목장 안의 <strong>빈 농장 칸당 양 1마리</strong>.</li>
+            <li><strong>타일 수용력:</strong> 양 수용 표시가 있는 타일에만 양을 올릴 수 있음(그 외 타일 위 불가).</li>
+            <li><strong>자유 이동:</strong> 수용 가능한 목장 칸과 타일 사이의 양은 <strong>언제든지 자유롭게 재배치</strong> 가능(양이 있던 칸에 타일을 짓기 위해 양을 옮기는 것도 가능).</li>
+            <li><strong>임의 방출 금지:</strong> 농장의 양을 임의로 공급처에 버릴 수 없음(판매·타일 효과 시만 가능). 수용 공간이 없으면 양을 받을 수 없음.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5. 유지 단계(II) · 만조 단계(III) · 시세 트랙 -->
+      <h2 id="sec-upkeep" class="section-header">5. 유지 단계(II) · 만조 단계(III) · 시세 트랙</h2>
+
+      <h3>🌾 II 유지 단계 (6단계 순서대로 진행)</h3>
+      <ol>
+        <li><strong>번식:</strong> 보유한 양 <strong>2마리당 1마리</strong> 증가(내림). 공급처에서 가져오되 농장 수용 한도를 초과할 수 없음.</li>
+        <li><strong>수입:</strong> 시작 플레이어부터 시계방향으로 수입 보드에 드러난 아이콘만큼 획득(기본 카드 1장 + 해금 수입).</li>
+        <li><strong>농부 회수:</strong> 농장에 배치한 농부 3명 전원 회수. <em>(게임 마지막 유지 단계 생략)</em></li>
+        <li><strong>양 시장 초기화:</strong> 시장의 양을 전부 치우고 양 아이콘 칸마다 1마리씩 재배치. <em>(게임 마지막 유지 단계 생략)</em></li>
+        <li><strong>시작 플레이어 변경:</strong> 제방 트랙 최선두(같은 칸이면 <strong>가장 위에 있는 마커</strong>)가 시작 플레이어 마커 수령. <em>(게임 마지막 유지 단계 생략)</em></li>
+        <li><strong>새로운 홍수 카드 공개:</strong> 비공개 홍수 카드 중 가장 왼쪽 1장 공개 → 숫자만큼 파도 마커를 기존 마커 바로 옆부터 우측으로 배치. <strong>(게임 마지막 유지 단계에서도 반드시 실행!)</strong></li>
+      </ol>
+
+      <h3>⚓ III 만조 단계 (제방 판정 및 결과)</h3>
+      <div class="grid-2">
+        <div class="pasture-box" style="margin:0;">
+          <strong>✅ 제방이 버틴 경우 (<code>제방층 &gt; 파도층</code> 또는 동층 <code>제방 길이 ≥ 파도 길이</code>)</strong>
+          <ul style="margin:6px 0 0 0; padding-left:18px;">
+            <li>각자 <strong>(자신의 제방 점수 − 가장 뒤처진 사람의 제방 점수)</strong>만큼 공급처에서 코인 획득(꼴찌는 0코인).</li>
+            <li>시세 마커를 <strong>오른쪽으로 1칸</strong> 이동(양 가치 ↑, 제방 가치 ↓).</li>
+          </ul>
+        </div>
+        <div class="warn-box" style="margin:0;">
+          <strong>❌ 제방이 깨진 경우 (<code>파도층 &gt; 제방층</code> 또는 동층 <code>파도 길이 &gt; 제방 길이</code>)</strong>
+          <ul style="margin:6px 0 0 0; padding-left:18px;">
+            <li>각자 <strong>(가장 앞선 사람의 제방 점수 − 자신의 제방 점수)</strong>만큼 <strong>제방 손상 타일</strong> 획득(1등은 0개).</li>
+            <li>시세 마커를 <strong>왼쪽으로 1칸</strong> 이동(양 가치 ↓, 제방 가치 ↑).</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top:8px;">만조 처리가 끝나면 바다 3칸에 공개된 <strong>홍수 카드 3장을 게임 박스로 제거</strong>합니다. <em>(제방 트랙 2칸마다 바로 아래에 제방 점수가 표시됩니다.)</em></p>
+
+      <h3>📊 시세 트랙 전체 수치표 (7칸)</h3>
+      <table class="rule-table center">
+        <thead>
+          <tr>
+            <th style="width:120px;">구분</th>
+            <th>← 깨짐 3회<br>(1칸)</th>
+            <th>깨짐 2회<br>(2칸)</th>
+            <th>깨짐 1회<br>(3칸)</th>
+            <th class="cell-start">★ 시작 위치<br>(중앙 4칸)</th>
+            <th>버팀 1회<br>(5칸)</th>
+            <th>버팀 2회<br>(6칸)</th>
+            <th>버팀 3회 →<br>(7칸)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-blue">
+            <td><strong>상단: 제방 시세</strong><br><span style="font-size:11px;">(최종 제방점수당 승점)</span></td>
+            <td><strong>3점</strong></td>
+            <td><strong>2점</strong></td>
+            <td><strong>2점</strong></td>
+            <td class="cell-start">1점</td>
+            <td><strong>1점</strong></td>
+            <td><strong>0점</strong></td>
+            <td><strong>0점</strong></td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>하단: 양 시세</strong><br><span style="font-size:11px;">(매매 코인 &amp; 최종 승점)</span></td>
+            <td><strong>2</strong></td>
+            <td><strong>2</strong></td>
+            <td><strong>3</strong></td>
+            <td class="cell-start">3</td>
+            <td><strong>4</strong></td>
+            <td><strong>4</strong></td>
+            <td><strong>5</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 6. 해일 단계(최종 점수 계산) & 2인 게임 변형 -->
+      <h2 id="sec-scoring" class="section-header storm">6. 해일 단계(최종 점수 계산) &amp; 2인 게임 변형</h2>
+
+      <ol>
+        <li><strong>농장 확장 타일 <code>!</code> 보너스 점수 계산:</strong> 방패에 <code>!</code>가 있는 타일의 해일 효과를 실행해 보너스 점수 칸에 기록.</li>
+        <li><strong>최종 제방 확인 (제방 손상 타일 정산):</strong>
+          <ul>
+            <li><strong>제방이 버틴 경우:</strong> 모든 플레이어가 제방 손상 타일 효과를 무시하고 전부 버림.</li>
+            <li><strong>제방이 깨진 경우:</strong> 보유한 제방 손상 타일 1개당 <strong>양 1마리</strong> 폐기 → 양이 부족하면 남은 손상 타일 1개당 <strong>현재 양 시세만큼 코인</strong> 지불 → 코인도 부족하면 <strong>지불 못한 코인 1당 -1점</strong>(점수 용지 코인 칸에 기록).</li>
+          </ul>
+        </li>
+        <li><strong>최종 점수 합산 (6개 항목):</strong></li>
+      </ol>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:160px;">점수 항목</th><th>계산 방식</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. 보너스 점수 (<code>!</code>)</strong></td><td><code>!</code> 아이콘 농장 확장 타일의 해일 단계 보너스 점수 합계.</td></tr>
+          <tr class="row-blue"><td><strong>2. 제방</strong></td><td><code>제방 트랙의 제방 점수 × 현재 제방 시세</code> (트랙 끝 순환 시 현재 위치에 <strong>+20점</strong> 가산).</td></tr>
+          <tr class="row-green"><td><strong>3. 양</strong></td><td><code>보유한 양 마릿수 × 현재 양 시세</code> (손상 타일 정산 후 남은 양 기준).</td></tr>
+          <tr><td><strong>4. 농장 확장 타일</strong></td><td>숫자가 적힌 방패 아이콘의 타일 점수 합계.</td></tr>
+          <tr class="row-amber"><td><strong>5. 코인</strong></td><td><code>보유한 코인 1개당 1점</code> (손상 타일 미지불 감점 반영).</td></tr>
+          <tr><td><strong>6. 자원 카드</strong></td><td><code>남은 자원 카드 2장당 1점</code> (내림).</td></tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>🏆 승리 및 동점 처리:</strong> 총점이 가장 높은 플레이어가 승리합니다. 동점 시 <strong>제방 트랙에서 더 앞선 사람</strong>이 승리하며, 여전히 동점이면 <strong>제방 점수 마커가 더 위에 있는 사람</strong>이 승리합니다.
+      </div>
+
+      <h3>👥 2인 게임 전용 변형 규칙 (제방 지원 요청)</h3>
+      <div class="tip-box">
+        2인 게임은 3~4인 규칙과 동일하지만 <strong>제방 지원 요청</strong>에 선택지가 1가지 추가됩니다.
+        <ul style="margin:6px 0 0 0; padding-left:18px;">
+          <li><strong>공급처 지원 요청:</strong> 상대방에게 요청하는 대신 <strong>1코인</strong>을 지불하고 공급처에 지원을 요청할 수 있습니다. (1코인이 없으면 반드시 상대방에게 요청)</li>
+          <li><strong>처리 방법:</strong> 본인이 제방 쌓기에 쓴 <strong>자원 개수만큼</strong> 자원 카드 더미에서 1장씩 공개합니다. 현재 건설 중인 자원과 일치할 때마다 건설 현장 트랙 자원 마커를 1칸 전진시킵니다.</li>
+          <li><strong>연속 완성 처리:</strong> 현재 제방 조각이 완성되고도 공개할 카드가 남았다면 계속 1장씩 공개하여, 직전 자원과 <strong>다른 자원</strong>이 나오면 해당 자원으로 새 제방 건설을 시작합니다. 공개한 카드는 모두 버립니다.</li>
+          <li><strong>주의:</strong> 공급처에 지원을 요청한 경우, 원래 차례 플레이어는 제방 트랙에서 <strong>추가 +1칸 보너스를 받지 못합니다!</strong></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- ==================== TAB 2: 공식 FAQ & 개정 규칙 ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+      <div class="tab-banner">
+        <h2 class="banner-title">⚠️ 로우랜드 공식 FAQ · 규칙 명확화 &amp; BGG 디자이너 개정 규칙</h2>
+        <p class="banner-sub">한국어판 공식 규칙서(DiceTree Games / Feuerland 2018) 및 BoardGameGeek(ID 242804) 디자이너 공식 자료 기반 핵심 엣지케이스 8선</p>
+      </div>
+
+      <h2 id="sec-faq" class="section-header">자주 헷갈리는 공식 규칙 Q&amp;A (8선)</h2>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-sea">규칙서 p.5</span> Q1. 행동 칸에 농부를 놓고 행동 전부를 포기한 채 자원 카드만 가져올 수 있나요?</div>
+        <div class="faq-a"><strong>불가합니다.</strong> 반드시 선택한 행동을 최소 행동값 1 이상 수행해야 하며, 수행 후 사용하지 못한 남은 행동값당 자원 카드 1장씩을 <code>E) 자원 카드 가져오기</code> 규칙(공개 카드 먼저 → 더미 드로우)대로 받습니다. 자원 카드만 받고 싶다면 <code>E) 자원 카드 가져오기</code> 칸을 선택해야 합니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-sea">규칙서 p.7</span> Q2. 제방 조각을 완성한 뒤 같은 자원으로 바로 다음 제방 조각을 시작할 수 있나요?</div>
+        <div class="faq-a"><strong>불가합니다.</strong> 제방 조각을 완성한 자원 마커는 다른 자원으로 다음 조각 건설을 시작하기 전까지 건설 현장 트랙의 마지막 칸에 남아 있습니다. 따라서 새 제방 조각은 반드시 <strong>직전 조각과 다른 자원</strong>으로만 시작할 수 있습니다. 단, 한 차례에 조각을 완성하고 행동값이 남았다면 즉시 다른 자원으로 새 조각을 시작할 수 있습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-sea">규칙서 p.8</span> Q3. 제방 지원 요청 시 상대방에게 자원이 있는지 묻거나 협상할 수 있나요?</div>
+        <div class="faq-a"><strong>절대 금지입니다.</strong> 지원 요청 과정에서 어떠한 약속·협상·토론·질문도 할 수 없습니다(각자 손에 든 카드 장수만 공개 정보). 필요한 자원이 없어 지원하지 못할 상대를 전략적으로 지목하는 것도 가능합니다. 지목된 상대가 1개라도 지원하면 지원자보다 <strong>원래 차례 플레이어가 먼저 제방 트랙 +1칸</strong>을 전진합니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-sea">규칙서 p.5·8·9</span> Q4. 농장 일꾼과 장인 건물 효과가 간접 행동(지원·교환·타일 효과)에도 적용되나요?</div>
+        <div class="faq-a"><strong>아니요, 모두 직접 행동에만 적용됩니다.</strong>
+          <ul style="margin:5px 0 0 0; padding-left:18px;">
+            <li><strong>제방 쌓기 일꾼(+1):</strong> 자신이 직접 제방 쌓기 행동을 할 때만 적용(타인 제방 지원 시 미적용).</li>
+            <li><strong>양 구입/판매 일꾼(-1/+1):</strong> 직접 양 구입/판매 행동을 할 때만 적용(건물/설비 타일 효과로 양을 사고팔 때는 미적용).</li>
+            <li><strong>벽돌·목공·석공 장인 건물:</strong> 언제든 가능한 2:1 일반 자원 교환에는 아무런 효과를 발휘하지 않습니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-sea">규칙서 p.9·10</span> Q5. 울타리 행동 중 목장이 잠시 열리면 양이 도망가나요? 양을 스스로 버릴 수 있나요?</div>
+        <div class="faq-a">울타리 행동을 수행하는 <strong>도중</strong>에는 목장이 잠시 열려도 양이 그대로 유지되지만, 행동을 <strong>마친 시점</strong>에 모든 면이 울타리나 건물 테두리로 닫혀 있지 않으면 양이 달아납니다. 또한 농장의 양은 <strong>임의로 공급처에 되돌릴 수 없으며</strong>(판매·타일 효과로 버리는 경우만 가능), 타일을 지을 때 양이 있던 칸의 양은 다른 수용 가능한 목장/타일로 자유롭게 옮길 수 있습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-sea">규칙서 p.7·11</span> Q6. 제방 트랙이 20점 끝 칸을 넘어가면 어떻게 처리하나요?</div>
+        <div class="faq-a">제방 점수 마커가 20점 마지막 칸을 지나 전진하면 다음 칸은 <strong>제방 점수 1점의 앞 칸(제방 트랙의 세 번째 칸)</strong>입니다. 제방 점수는 20점을 초과할 수 있으며, 최종 점수 계산과 만조 점수 차이 계산 시 현재 위치에 <strong>+20점</strong>을 더해 계산합니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-sea">규칙서 p.3·10</span> Q7. 게임 마지막 유지 단계에서 생략되는 절차와 첫 게임(초플) 세팅 팁은 무엇인가요?</div>
+        <div class="faq-a"><strong>마지막 유지 단계(3구역 2차 II 유지)</strong>에서는 <code>3. 농부 회수</code>, <code>4. 양 시장 초기화</code>, <code>5. 시작 플레이어 변경</code>을 건너뛰지만, <strong><code>6. 마지막 홍수 카드 공개</code>는 반드시 실행</strong>해야 마지막 3차 만조와 해일을 정확히 판정할 수 있습니다. 또한 <strong>첫 게임</strong>에서는 홍수 카드 덱을 섞기 전에 <strong>숫자 6 카드 1장을 박스에 제거</strong>하고 플레이하는 것이 공식 권장 사항입니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">BGG 디자이너 공식 변형</span> Q8. BGG에 공개된 디자이너 공식 개정 규칙("Lowlands Improved Rules")은 무엇인가요?</div>
+        <div class="faq-a">디자이너 <strong>Ralf &amp; Claudia Partenheimer</strong>가 BGG(<code>boardgamegeek.com/boardgame/242804/lowlands</code>)에 공식 공유한 선택 변형 규칙으로, 자원 카드 뽑기 운과 타일 등장 편차를 줄이기 위해 마련되었습니다. 핵심 변경점 중 하나는 자원 덱을 종류별 12장씩(총 36장) 섞어 구성하고 나머지 카드는 종류별 3개 앞면 더미로 공개 배치하는 방식이며, 농장 확장 타일도 스택 I/II 구성으로 재편해 진행합니다. <em>(기본 규칙서를 대체하는 강제 에라타가 아니라 숙련자용 선택 규칙입니다.)</em></div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <div class="tab-banner">
+        <h2 class="banner-title">📝 하우스 룰 &amp; 개인 메모</h2>
+        <p class="banner-sub">그룹 하우스 룰, 디자이너 개정 규칙 적용 여부, 자주 쓰는 농장 확장 타일 콤보 메모를 브라우저에 저장하고 JSON으로 백업/복원하세요.</p>
+      </div>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 초플 시 홍수 카드 6 제외 규칙)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'lowlands_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `lowlands_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

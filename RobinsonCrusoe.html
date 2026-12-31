@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>로빈슨 크루소 (Robinson Crusoe) – 통합 웹 매뉴얼 &amp; 확장·시나리오·FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f0f4f1;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #86efac;
+      border-color: #15803d;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #14532d;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #052e16;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #166534;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-robinson {
+      background: #f0fdf4;
+      color: #14532d;
+      border: 1px solid #86efac;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #15803d;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #14532d;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #f0fdf4;
+      border-color: #15803d;
+      color: #14532d;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f0fdf4;
+      color: #14532d;
+      border-color: #4ade80;
+    }
+    .tab-btn.active {
+      background: #14532d;
+      color: #fef08a;
+      border-color: #14532d;
+      box-shadow: 0 2px 8px rgba(20, 83, 45, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #15803d;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      border: 1px solid #dce5de;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #14532d;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: #14532d;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.jungle  { background: #f0fdf4; color: #14532d; border-color: #86efac; }
+    .pill.amber   { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .pill.crimson { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+    .pill.teal    { background: #f0fdfa; color: #115e59; border-color: #5eead4; }
+    .pill.purple  { background: #faf5ff; color: #581c87; border-color: #d8b4fe; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8faf8;
+      border: 1px solid #d5e2d8;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #334155;
+      letter-spacing: 0.4px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #f0fdf4;
+      border-color: #15803d;
+      color: #14532d;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #14532d;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #15803d;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.amber {
+      color: #78350f;
+      border-bottom-color: #b45309;
+    }
+    h2.section-header.teal {
+      color: #134e4a;
+      border-bottom-color: #0f766e;
+    }
+    h2.section-header.purple {
+      color: #3b0764;
+      border-bottom-color: #7e22ce;
+    }
+    h2.section-header.crimson {
+      color: #7f1d1d;
+      border-bottom-color: #b91c1c;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #14532d;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: linear-gradient(135deg, #14532d 0%, #166534 55%, #78350f 100%);
+      color: #ffffff;
+      padding: 13px 14px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 96px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 12.8px; color: #fef08a; }
+    .flow-node span { font-size: 11px; color: #f8fafc; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 15px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.7px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #dce5de;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #f0fdf4;
+      color: #14532d;
+      font-weight: 800;
+    }
+    .rule-table.teal th {
+      background: #f0fdfa;
+      color: #134e4a;
+    }
+    .rule-table.purple th {
+      background: #faf5ff;
+      color: #3b0764;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-green td  { background: #f0fdf4 !important; }
+    .row-amber td  { background: #fffbeb !important; }
+    .row-red td    { background: #fef2f2 !important; }
+    .row-blue td   { background: #eff6ff !important; }
+    .row-purple td { background: #faf5ff !important; }
+    .row-teal td   { background: #f0fdfa !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid #15803d;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #14532d;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+    .purple-box {
+      background: #faf5ff;
+      border: 1px solid #e9d5ff;
+      border-left: 4px solid #7e22ce;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #3b0764;
+    }
+    .teal-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 4px solid #0f766e;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #134e4a;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-green  { color: #166534; font-weight: 800; }
+    .c-amber  { color: #92400e; font-weight: 800; }
+    .c-red    { color: #b91c1c; font-weight: 800; }
+    .c-blue   { color: #1d4ed8; font-weight: 800; }
+    .c-purple { color: #6b21a8; font-weight: 800; }
+    .c-teal   { color: #0f766e; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-green  { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .bt-amber  { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-red    { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-blue   { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .bt-purple { background: #f3e8ff; color: #581c87; border: 1px solid #d8b4fe; }
+    .bt-teal   { background: #ccfbf1; color: #115e59; border: 1px solid #5eead4; }
+    .bt-slate  { background: #e2e8f0; color: #0f172a; border: 1px solid #94a3b8; }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #14532d;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 캐릭터/시나리오 카드 (어두운 헤더 고대비 명시) */
+    .char-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .char-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .char-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .char-header.carpenter { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
+    .char-header.cook      { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); }
+    .char-header.explorer  { background: linear-gradient(135deg, #14532d 0%, #15803d 100%); }
+    .char-header.soldier   { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
+    .char-header.darwin    { background: linear-gradient(135deg, #134e4a 0%, #0f766e 100%); }
+    .char-header.missionary{ background: linear-gradient(135deg, #3b0764 0%, #6b21a8 100%); }
+    .char-header .char-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .char-header .char-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .char-body {
+      padding: 10px 13px;
+      font-size: 12.6px;
+    }
+
+    /* 확장 배너 (어두운 배경 고대비 명시) */
+    .exp-banner {
+      background: linear-gradient(135deg, #14532d 0%, #166534 55%, #78350f 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner.beagle {
+      background: linear-gradient(135deg, #0f172a 0%, #134e4a 55%, #0f766e 100%);
+    }
+    .exp-banner.mystery {
+      background: linear-gradient(135deg, #1e1b4b 0%, #3b0764 55%, #7f1d1d 100%);
+    }
+    .exp-banner.faq {
+      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 55%, #78350f 100%);
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f1f5f9;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #f8fafc;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #0f172a;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #14532d;
+      color: #ffffff;
+      outline: 2px solid #15803d;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #15803d;
+      box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #14532d;
+      color: #ffffff;
+      border: 1px solid #052e16;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #166534; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-secondary:hover {
+      background: #f0fdf4;
+      border-color: #15803d;
+      color: #14532d;
+    }
+    .note-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .note-item-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .btn-delete-note {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      color: #1e293b;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 680px) {
+      .card { padding: 18px 16px; }
+      .grid-2, .char-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11.5px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card {
+        max-width: 100%;
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+      }
+      .flow-bar, .exp-banner, .char-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .purple-box, .teal-box,
+      .pill, .badge-type, .row-green td, .row-amber td, .row-red td,
+      .row-blue td, .row-purple td, .row-teal td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="RobinsonCrusoe_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-robinson">🏝️ Robinson Crusoe</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·시나리오·확장·FAQ 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 시나리오</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-beagle">
+      <span>⛵ 비글호 항해기</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-mystery">
+      <span>🕯️ 미스터리 테일즈</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 FAQ &amp; 에라타</span>
+      <span class="tab-count">14</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">🏝️ 로빈슨 크루소: 저주받은 섬의 모험 (Robinson Crusoe)</h1>
+      <p class="game-hero-subtitle">
+        무인도에 조난당한 생존자들이 협력하여 오두막을 짓고, 도구를 발명하며, 혹독한 날씨와 맹수를 견뎌내며 시나리오 목표를 달성하는 극한 협력 생존 게임
+      </p>
+      <div class="meta-pills">
+        <span class="pill jungle">👥 1~4인 협력</span>
+        <span class="pill amber">⏱️ 60~120분</span>
+        <span class="pill crimson">🎯 시나리오 생존 · 일꾼 배치</span>
+        <span class="pill">✍️ Ignacy Trzewiczek (Portal Games / DiceTree)</span>
+        <span class="pill teal">📦 컬렉터즈 에디션 + 비글호 항해기 + 미스터리 테일즈 통합 v1.0</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (클릭 시 해당 탭으로 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-setup" class="chip-link">⚙️ 게임 준비 &amp; 변형</a>
+        <a href="#sec-phases" class="chip-link">🔄 라운드 6단계</a>
+        <a href="#sec-actions" class="chip-link">🎯 7가지 행동·주사위·격투</a>
+        <a href="#sec-weather-night" class="chip-link">⛈️ 날씨·밤·야영지 이동</a>
+        <a href="#sec-characters" class="chip-link">🧭 캐릭터·프라이데이·개</a>
+        <a href="#sec-scenarios" class="chip-link">🗺️ 시나리오 7종+번외</a>
+        <a href="#sec-discovery-items" class="chip-link">💎 발견 토큰 &amp; 카드 부록</a>
+        <a href="#sec-beagle-core" class="chip-link">⛵ 비글호 핵심·다윈·선교사</a>
+        <a href="#sec-beagle-scenarios" class="chip-link">⚓ 비글호 5부작 캠페인</a>
+        <a href="#sec-mystery-core" class="chip-link">🕯️ 미스터리 정신력·광신도</a>
+        <a href="#sec-mystery-modes" class="chip-link">📖 잃어버린 도시 Z &amp; 호러</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 FAQ &amp; 에라타 (14)</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 기본 규칙 및 시나리오 ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+
+      <!-- 라운드 6단계 배너 -->
+      <div class="flow-bar">
+        <div class="flow-node"><strong>1. 이벤트</strong><span>1R 생략 · 밀어내기</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>2. 사기</strong><span>시작 플레이어 투지</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>3. 생산</strong><span>야영지 타일 즉시 획득</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>4. 행동</strong><span>계획 배치 → 좌→우 실행</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>5. 날씨</strong><span>눈 → 구름 → 짐승 → 폭풍</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>6. 밤</strong><span>식사·이동·야외·부패</span></div>
+      </div>
+
+      <!-- SECTION 1: 게임 준비 -->
+      <h2 id="sec-setup" class="section-header">⚙️ 1. 게임 준비 &amp; 인원/난이도 변형 규칙</h2>
+      <p>아래 준비는 <strong>3~4인 게임</strong> 기준입니다. <strong>1~2인 게임</strong>은 프라이데이/개 추가 규칙을 함께 적용하며, 시나리오별 준비 변경 사항은 항상 기본 준비보다 우선합니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:155px;">준비 항목</th><th>세팅 방법 (컬렉터즈 에디션 공식 규칙)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>시나리오 &amp; 라운드</strong></td>
+            <td>시나리오 카드를 보드 옆에 놓고(첫 게임은 <code>1. 조난자들</code> 추천), 라운드 마커를 <code>1라운드</code>에 놓습니다.</td>
+          </tr>
+          <tr>
+            <td><strong>캐릭터 세팅</strong></td>
+            <td>무작위 캐릭터 카드 1장(남/여 양면, 성별은 효과 없음) + 같은 색 <strong>행동 말 2개</strong>(또는 컬렉터즈 에디션 <strong>미니어처 2개</strong>) + 체력 트랙 맨 왼쪽 칸에 <strong>상처 마커 1개</strong> + 캐릭터 고유 발명 카드 1장(발명 쪽 위로)을 자기 앞에 놓습니다.</td>
+          </tr>
+          <tr>
+            <td><strong>발명 카드 준비</strong></td>
+            <td>① 제목에 기본 표시가 있는 <strong>기본 발명 9장</strong>을 보드 발명 칸에 배치(발명 쪽 위).<br>② 나머지 발명 카드를 섞어 더미로 두고 맨 위 <strong>5장</strong>을 공개 배치.<br>③ <strong>삽</strong> 카드의 해변 지형 아이콘에 검은색 마커를 올립니다(4번 시나리오 등 시작 지형이 해변이 아니면 생략).</td>
+          </tr>
+          <tr>
+            <td><strong>트랙 초기값</strong></td>
+            <td><strong>사기 트랙 0칸</strong>에 흰색 마커, <strong>무기 레벨 0칸</strong>에 검은색 마커 배치. 오두막·지붕·울타리 마커는 제작 시 올립니다.</td>
+          </tr>
+          <tr>
+            <td><strong>모험·짐승·미스터리</strong></td>
+            <td>모험 카드 90장을 제작(갈색)/채집(회색)/탐험(녹색) 각 30장씩 섞어 보드 칸에 두고 해당 색 행동 주사위 3개씩 배치. 짐승 카드 16장·미스터리 카드 52장은 각각 섞어 보드 옆에 둡니다(사냥 카드 더미는 탐험/능력으로 짐승이 옮겨지며 따로 생성).</td>
+          </tr>
+          <tr>
+            <td><strong>섬 타일 &amp; 야영지</strong></td>
+            <td><strong>8번 섬 타일(해변)</strong>을 시작 칸에 앞면 배치 → <strong>야영지 토큰</strong>(야영지 쪽 위) 올림 → 나머지 10개 타일은 뒷면으로 섞어 더미 구성.</td>
+          </tr>
+          <tr>
+            <td><strong>시작 설비 &amp; 발견 토큰</strong></td>
+            <td>시작 설비 8장 중 <strong>2장</strong> 공개(모두 공유, 각 카드 상자 2칸에 흰색 마커 = 설비당 2회 사용). 발견 토큰 22장은 뒷면으로 섞어 더미 구성.</td>
+          </tr>
+          <tr>
+            <td><strong>난파선 잔해 &amp; 이벤트 덱</strong></td>
+            <td>난파선 잔해 중 <strong>식량 상자</strong>를 위협 대비 오른쪽 칸에 배치(숙련 시 3장 중 무작위).<br>이벤트 카드 73장을 <code>책 아이콘</code> 더미와 <code>모험 아이콘(갈/회/녹)</code> 더미로 분리 → 각 더미에서 <strong>시나리오 총 라운드 수 ÷ 2 (올림)</strong>장씩 추출(예: 12R → 각 6장 = 12장) → 합쳐서 섞어 이벤트 더미 칸에 배치.</td>
+          </tr>
+          <tr>
+            <td><strong>4인 전용 &amp; 선 플레이어</strong></td>
+            <td><strong>4인 게임</strong>이면 보드의 야영지 정비 칸에 <strong>야영지 정비 카드</strong>를 덮습니다(투지 2개 <em>또는</em> 사기 +1 중 택1). 가장 어린 플레이어가 시작 플레이어 토큰을 받습니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🎭 컬렉터즈 에디션 미니어처 규칙</h4>
+          <ul>
+            <li>플레이어 행동 말 대신 선택한 성별의 <strong>캐릭터 미니어처 2개</strong>를 사용합니다.</li>
+            <li>하나의 행동에 서로 다른 캐릭터 미니어처를 함께 배치할 때, 행동을 <strong>실행(주도)하는 캐릭터</strong> 아래에 <strong>리더 받침대</strong>를 끼워 표시합니다(보조 캐릭터는 받침대 없음).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🎚️ 공식 난이도 조절 변형</h4>
+          <ul>
+            <li><strong class="c-green">더 쉽게:</strong> 개 추가(3인 추천) / 프라이데이 추가 / 시작 설비 추가 뽑기 / 책 이벤트 줄이고 모험 이벤트 늘리기(예: 4:8, 단 <strong>1번 시나리오는 오히려 어려워짐</strong>).</li>
+            <li><strong class="c-red">더 어렵게:</strong> 시작 설비 0~1장 / 2인에서 프라이데이 제외 / 1인에서 개 제외 / 책 이벤트 늘리고 모험 이벤트 줄이기(8:4, 1번 시나리오는 오히려 쉬워짐).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SECTION 2: 라운드 6단계 -->
+      <h2 id="sec-phases" class="section-header">🔄 2. 라운드 6단계 진행 &amp; 게임 종료</h2>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:130px;">단계</th><th>핵심 진행 절차 및 주의사항</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-red">
+            <td><strong>1. 이벤트 단계</strong><br><span class="badge-type bt-red">1R 생략</span></td>
+            <td>
+              ① 시작 플레이어가 이벤트 더미 맨 윗장을 펼칩니다.<br>
+              ② <strong>모험/미스터리 카드</strong>가 나오면 <strong>아래쪽 절반(이벤트 효과)</strong>만 실행 후 버리고, <strong>이벤트 카드가 나올 때까지 계속</strong> 추가로 펼칩니다.<br>
+              ③ <strong>이벤트 카드</strong>가 나오면: (a) 상단 아이콘 확인 — <code>모험 아이콘</code>이면 해당 색 모험 더미에 모험 토큰 배치(중복 불가), <code>책 아이콘</code>이면 시나리오 책 효과 적용 → (b) 카드 이벤트 효과 즉시 적용 → (c) <strong>위협 대비 오른쪽 칸</strong>에 배치(기존 오른쪽→왼쪽 이동, 왼쪽 카드가 보드 밖으로 밀려나면 <strong>최하단 위협 효과 즉시 발동</strong> 후 버림).<br>
+              • 이벤트 단계에서 벌어지는 <strong>격투는 시작 플레이어 혼자</strong> 감당하며, 얻은 자원은 <strong>지금 쓸 수 있는 자원 칸</strong>에 놓습니다.
+            </td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>2. 사기 단계</strong></td>
+            <td>
+              • <strong>1인 게임:</strong> 사기 효과를 받기 전에 먼저 <strong>사기를 +1</strong> 올립니다.<br>
+              • <strong>시작 플레이어</strong>만 사기 트랙 위치 효과를 받습니다: <code>0보다 왼쪽</code>=투지 1~3개 버림 / <code>0</code>=변화 없음 / <code>0보다 오른쪽</code>=투지 1~2개 획득 / <code>맨 오른쪽 칸</code>=<strong>투지 2개 또는 상처 1 치료</strong> 중 택1.<br>
+              • 버릴 투지가 모자라면 가진 것을 모두 버리고 <strong>부족한 투지당 상처 1</strong>(일부러 안 버릴 수 없음). 투지는 타인과 교환 불가. 사기 트랙은 양 끝을 넘지 않으며 초과 감소해도 상처 없음.
+            </td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>3. 생산 단계</strong></td>
+            <td>
+              • <strong>야영지가 있는 섬 타일</strong>의 고갈되지 않은 근원지마다 자원 1개 생산(식량 근원지→식량 1, 나무 근원지→나무 1).<br>
+              • <code>+1 식량/+1 나무</code> 토큰이나 지름길·구덩이 효과가 반영됩니다. 생산된 자원은 모두 <strong>지금 쓸 수 있는 자원 칸</strong>에 놓아 즉시 사용 가능합니다.
+            </td>
+          </tr>
+          <tr class="row-blue">
+            <td><strong>4. 행동 단계</strong></td>
+            <td>
+              <strong>① 계획 단계(말 배치):</strong> 모든 플레이어가 상의해 자신의 행동 말 2개를 모두 배치(프라이데이·개·보조 말은 미배치 가능). 자원·아이템·무기 레벨 조건은 <strong>계획 시점에 이미 충족</strong>되어야 하며, 필요 자원은 말과 함께 배치합니다.<br>
+              <strong>② 실행 단계(좌→우):</strong> <code>위협 대비 → 사냥 → 제작 → 채집 → 탐험 → 야영지 정비 → 휴식</code> 순서로 실행(같은 종류 행동 내 순서는 자유). 실행 시 말 회수.<br>
+              <strong>③ 행동 단계 마무리:</strong> 나중에 쓸 수 있는 칸의 자원 → 지금 쓸 수 있는 칸 이동 / 발견 토큰 중 <code>쓰러진 나무(나무1)</code>·<code>영양 만점 애벌레(식량2)</code> 즉시 전환 / 발명 카드 효과 적용 후 아이템 쪽으로 뒤집어 보드 배치 / 보물 효과 적용.
+            </td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>5. 날씨 단계</strong><br><span class="badge-type bt-amber">주사위·토큰 없으면 생략</span></td>
+            <td>시나리오 라운드 칸의 날씨 주사위 굴림 + 날씨 칸 토큰 합산 → <strong>① 눈구름 → ② 전체 구름 vs 지붕 → ③ 굶주린 동물 → ④ 폭풍 토큰 → ⑤ 날씨 토큰 제거</strong> 순서 엄수.</td>
+          </tr>
+          <tr>
+            <td><strong>6. 밤 단계</strong></td>
+            <td><strong>① 식사</strong>(인당 식량 1, 미식사 시 상처 2) → <strong>② 야영지 이동</strong>(인접 타일 선택) → <strong>③ 야외 취침</strong>(오두막·자연 오두막 없으면 전원 상처 1) → <strong>④ 식량 부패</strong>(보관 불가 일반 식량 폐기) → <strong>⑤ 특수 능력 마커 제거</strong> → <strong>⑥ 라운드 전진 &amp; 시작 플레이어 토큰 전달</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="warn-box">
+        <strong>🏁 게임 종료 조건 (즉시 발생):</strong><br>
+        • <strong class="c-green">승리:</strong> 시나리오 카드에 별도 조건(라운드 끝까지 생존 등)이 없으면, 지정 라운드 내에 시나리오 목표를 달성한 <strong>즉시 승리</strong>.<br>
+        • <strong class="c-red">패배:</strong> ① <strong>캐릭터 중 누구라도 1명 사망</strong>(상처 마커가 해골 칸 도달) / ② 목표 미달성 상태로 마지막 라운드 종료 / ③ <strong>야영지/오두막이 있는 섬 타일이 뒤집혀 접근 불가</strong>가 된 경우.
+      </div>
+
+      <!-- SECTION 3: 7가지 행동, 주사위, 격투, 미스터리 -->
+      <h2 id="sec-actions" class="section-header">🎯 3. 7가지 행동 · 행동 주사위 · 격투 · 미스터리 카드</h2>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:105px;">실행 순서</th><th style="width:95px;">필요 말</th><th>규칙 및 핵심 세부사항</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 위협 대비</strong></td>
+            <td>1개 또는 2개<br><span class="badge-type bt-green">자동 성공</span></td>
+            <td>카드에 표시된 말·자원·아이템·무기 조건 충족 시 실행. 주사위 없이 자동 성공 → <strong>실행(맨 위 말) 캐릭터만</strong> 보상 획득, 카드와 자원 버림(위협 효과 차단). <strong>난파선 잔해 카드</strong>는 말 1개/2개 보상 중 배치 시 택1하며, 밀려나도 피해 없음.</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>2. 사냥</strong></td>
+            <td>항상 2개<br><span class="badge-type bt-red">격투</span></td>
+            <td><strong>사냥 카드 더미</strong>에 카드가 있어야 가능(카드당 1회, 여러 장이면 여러 번 가능). 무기 레벨 0이어도 가능하며 상처를 입어도 행동은 성공 처리. 맨 위 짐승을 펼쳐 <strong>격투</strong> 진행 → 식량/모피는 나중에 쓸 수 있는 칸으로.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>3. 제작</strong></td>
+            <td>1개(갈색 주사위)<br>2개(자동 성공)</td>
+            <td>
+              • <strong>오두막/지붕/울타리:</strong> 나무 또는 모피(혼합 불가, 인원수별 비용). 오두막은 한 번 지으면 영구 유지(이동해도 안 사라짐, 야영지 토큰을 오두막 쪽으로 뒤집고 오두막 칸에 마커). <strong>지붕·울타리는 오두막(또는 자연 오두막)이 있는 다음 라운드부터</strong> 제작 가능(라운드당 여러 번 가능).<br>
+              • <strong>무기:</strong> 나무 1개(라운드당 여러 번 가능).<br>
+              • <strong>발명 카드:</strong> 지형(검은 마커로 발견 표시)·선행 아이템·자원 조건 충족 필요. 발명당 라운드 1회 시도. <strong>캐릭터 고유 발명</strong>은 해당 캐릭터만 실행(타인 보조 가능), 성공 즉시 <strong>투지 2개</strong> 획득.<br>
+              • <strong>제작 실패 시:</strong> 배치했던 자원/투지는 <strong>버리지 않고 지금 쓸 수 있는 칸(캐릭터)으로 반환</strong>.
+            </td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>4. 채집</strong></td>
+            <td>1개(회색 주사위)<br>2개(자동 성공)<br>+거리 추가 말</td>
+            <td>탐험된 타일의 고갈되지 않은 근원지에서 식량/나무 1개 획득(나중에 쓸 수 있는 칸). 근원지당 라운드 1회. <strong>야영지 타일 및 지름길로 생산한 근원지에서는 채집 불가</strong>(생산 단계를 건너뛰었더라도 야영지 타일은 불가).</td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>5. 탐험</strong></td>
+            <td>1개(녹색 주사위)<br>2개(자동 성공)<br>+거리 추가 말</td>
+            <td>이미 탐험된 타일에 인접한 미탐험 완전 육각형 칸(또는 시나리오 특수 장소)에 라운드당 1회 시도. 성공 시 섬 타일 공개 후 순서대로 처리: <strong>① 지형 발견</strong>(해당 지형 발명 카드들에 검은 마커) → <strong>② 짐승 아이콘</strong>(짐승 더미 맨 윗장을 사냥 더미에 섞음) → <strong>③ 토템</strong>(시나리오 효과) → <strong>④ 발견 토큰</strong>(나중에 쓸 수 있는 칸).</td>
+          </tr>
+          <tr class="row-blue">
+            <td><strong>6. 야영지 정비</strong></td>
+            <td>1개<br><span class="badge-type bt-blue">자동 성공</span></td>
+            <td><strong>1~3인:</strong> 말당 <strong>투지 2개 획득 + 사기 1 상승</strong>.<br><strong>4인(야영지 정비 카드 사용):</strong> 말당 <strong>투지 2개 또는 사기 1 상승 중 택1</strong>. 여러 번 가능.</td>
+          </tr>
+          <tr class="row-blue">
+            <td><strong>7. 휴식</strong></td>
+            <td>1개<br><span class="badge-type bt-blue">자동 성공</span></td>
+            <td>말당 상처 1 치료(특수 상처 불가). <strong>침대</strong>=상처 2 치료 + 투지 1 / <strong>그물 침대</strong>=상처 1 치료 + 투지 1 (침대와 그물 침대 동시 사용 불가, 프라이데이·제니 사용 불가).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🎲 행동 주사위 3종 (1개 배치 시 모두 굴림)</h4>
+          <ul>
+            <li><strong>상처 주사위:</strong> <code>상처</code>(실행자 상처 1) / <code>빈 면</code>(무사).</li>
+            <li><strong>성공 주사위:</strong> <code>성공</code>(행동 실행) / <code>실패</code>(행동 실패 + <strong>투지 토큰 2개 획득</strong>).</li>
+            <li><strong>모험 주사위:</strong> <code>?</code>(해당 색 모험 카드 1장 펼쳐 위쪽 실행) / <code>빈 면</code>(무사).</li>
+            <li><strong>독립 적용:</strong> 실패해도 상처·모험은 각각 따로 적용! 모험 더미에 <strong>모험 토큰</strong>이 있으면 모험 주사위를 굴리지 않고 반드시 모험 카드 1장을 펼친 뒤 토큰 제거.</li>
+            <li><strong>다시 굴리기 주의:</strong> 실패로 얻은 투지 2개는 <strong>방금 굴린 주사위를 다시 굴리는 데 쓸 수 없습니다</strong>.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>⚔️ 격투 6단계 순서 (좌 → 우)</h4>
+          <ol>
+            <li><strong>힘 비교:</strong> 대상 힘 − 현재 무기 레벨(일시적 보너스 합산 가능)만큼 <strong>실행자 상처</strong>.</li>
+            <li><strong>무기 레벨 감소:</strong> 실제 무기 트랙 마커 감소(일시적 보너스로 대체 불가, 부족분당 상처 1).</li>
+            <li><strong>식량 획득:</strong> 표시 수만큼 나중에 쓸 수 있는 칸으로.</li>
+            <li><strong>모피 획득:</strong> 표시 수만큼 나중에 쓸 수 있는 칸으로.</li>
+            <li><strong>울타리 레벨 감소:</strong> 표시 시 감소(부족분당 상처 1).</li>
+            <li><strong>추가 효과:</strong> 카드 하단 효과 적용 후 카드 버림.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h3>🗺️ 거리 규칙 · 보조 행동 말 · 행동 칸/타일 토큰</h3>
+      <ul>
+        <li><strong>거리 규칙 (채집·탐험·특수 장소):</strong> 야영지 타일 및 인접 타일은 기본 말 <code>1개(주사위)</code> 또는 <code>2개(자동)</code>. 인접하지 않은 곳은 <strong>사이에 지나는 탐험된 섬 타일 1개당 행동 말 +1개</strong> 추가 필요(탐험된 타일로 연결되어야 함). 예: 야영지에서 1칸 건너뛴 곳 = 2개(주사위) / 3개(자동).</li>
+        <li><strong>행동 실행자 &amp; 보조 말:</strong> 말을 여러 개 쌓을 때 <strong>맨 위 말의 캐릭터가 실행자</strong>이며 모든 보상과 피해를 혼자 받습니다(만신창이 캐릭터도 보조 가능). 색깔 보조 말(빨강=사냥, 갈색=제작, 회색=채집, 녹색=탐험)은 <strong>캐릭터 말 최소 1개와 함께</strong>만 사용 가능(보조 말끼리 불가).</li>
+        <li><strong>행동 칸 토큰 (1회성):</strong> 행동 칸/더미에 놓인 토큰은 <strong>그 종류의 첫 행동 1회</strong>에만 적용 후 버립니다. 행동 단계 중에 새로 놓인 토큰은 <strong>다음 라운드부터</strong> 적용!
+          <br>— <code>다시 굴리기</code>: 성공 주사위가 성공이면 반드시 재굴림(성공이 안 나오면 다음 행동까지 유지).
+          <br>— <code>-1 말</code>: 필요 말 +1개(섬 타일에 있으면 영구 적용; 야영지 타일이면 제작/정비/휴식에 적용).
+          <br>— <code>짐승 힘 +1</code>: 사냥 칸이면 다음 사냥 힘 +1 / 섬 타일이면 무기 레벨 1+ 필요(미달 시 배치할 때 실행자 상처 1, 야영지 타일이면 제작/정비/휴식 실행자 전원 상처 1).
+          <br>— <code>+1 나무</code>: 제작 칸이면 나무 사용 제작 시 나무 +1개 추가(성공 시 제거, 실패 시 같은 라운드 다른 나무 제작 성공 시 제거, 아니면 잔류) / 오두막·지붕·울타리·무기 칸이면 나무 제작마다 영구 +1(모피 제외) / 섬 타일이면 생산·채집 시 +1(고갈 시 무효).
+          <br>— <code>+1 식량</code>: 밤 칸이면 밤에 전원 식량 +1 소모(또는 상처 1) 후 제거 / 섬 타일이면 생산·채집 시 +1.
+        </li>
+      </ul>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🔮 미스터리 카드 (보물 26 / 괴수 13 / 함정 13)</h4>
+          <ul>
+            <li>지정된 종류가 나올 때까지 1장씩 펼치고, 다른 종류는 옆에 따로 둡니다(카운트 안 함).</li>
+            <li><strong>보물</strong>은 별도 언급이 없으면 나중에 쓸 수 있는 칸으로, <strong>괴수·함정</strong>은 즉시 실행(실행 전 특수 능력·보물 사용 가능).</li>
+            <li>복수 장수 뽑기 시 1장 실행 후 <strong>멈출지 계속 뽑을지 선택 가능</strong>(단, 4번 시나리오 토템 등 강제 예외 있음). 종료 후 따로 둔 카드는 더미에 섞어 반환.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🏕️ 야영지 밖에서의 밤 단계</h4>
+          <ul>
+            <li>그 행동으로 얻은 자원·보물·발견 토큰은 <strong>자신의 캐릭터 카드 위</strong>에 놓습니다(라운드 끝까지 본인만 사용).</li>
+            <li><strong>날씨 단계 면역:</strong> 야영지 밖 캐릭터는 <strong>날씨의 영향을 받지 않습니다</strong>.</li>
+            <li><strong>밤 단계:</strong> 머무는 타일에 자연 오두막이 없으면 야외 취침 상처 1. 자신의 캐릭터 카드 위에 식량이 없으면 굶주림 상처 2. 다음 라운드 시작 시 야영지 복귀(남은 자원은 지금 쓸 수 있는 칸으로).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SECTION 4: 날씨, 밤, 공통 핵심 규칙 -->
+      <h2 id="sec-weather-night" class="section-header amber">⛈️ 4. 날씨 단계 · 밤 단계 · 공통 핵심 규칙</h2>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:140px;">단계 / 항목</th><th>정확한 처리 순서 및 계산 공식</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-blue">
+            <td><strong>날씨 ① 눈구름</strong></td>
+            <td>주사위 + 날씨 칸 토큰의 <strong>눈구름 1개당 나무 1개</strong> 버림(지붕 레벨 무관). 부족한 나무당 야영지 전원 상처 1.</td>
+          </tr>
+          <tr class="row-blue">
+            <td><strong>날씨 ② 구름 vs 지붕</strong></td>
+            <td><code>(비구름 + 눈구름 총합) − 지붕 레벨</code>만큼 초과 구름마다 <strong>나무 1개 + 식량 1개</strong> 버림. 부족한 자원 1개당 전원 상처 1.</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>날씨 ③ 굶주린 동물</strong></td>
+            <td>• <code>식량 -1</code>: 식량 1 버림(없으면 전원 상처 1).<br>• <code>울타리 -1</code>: 울타리 1 내림(0이면 전원 상처 1).<br>• <code>힘 3 짐승 격투</code>: <code>3 − 무기 레벨</code>(일시적 무기 보너스 사용 가능)만큼 <strong>전원</strong> 상처.<br>※ 시나리오와 카드가 동시에 굶주린 동물 주사위를 요구해도 <strong>1번만</strong> 굴립니다.</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>날씨 ④ 폭풍 &amp; 정리</strong></td>
+            <td>폭풍 토큰이 있으면 <strong>울타리 레벨 -1</strong>(0이면 전원 상처 1). 마지막에 <strong>모든 날씨 토큰 제거</strong>.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>밤 단계 &amp; 야영지 이동</strong></td>
+            <td>
+              <strong>치료 타이밍:</strong> 휴식·즉시 효과를 제외한 모든 치료(아이템·보물·발견 토큰)는 <strong>밤 단계에만</strong> 가능.<br>
+              <strong>① 식사:</strong> 캐릭터당 식량(또는 썩지 않는 식량) 1개(있으면 반드시 섭취, 단 시작 설비 <code>빵</code>은 선택). 못 먹은 캐릭터는 <strong>상처 2</strong>.<br>
+              <strong>② 야영지 이동 (선택, 인접 타일):</strong><br>
+              — <strong>오두막 건설 완료 시:</strong> 오두막 유지, <strong>지붕·울타리 레벨을 반으로 감소(빼는 값 내림</strong> → 예: 3→2, 1→1).<br>
+              — <strong>자연 오두막만 있을 시:</strong> 다른 자연 오두막으로 옮겨도 <strong>지붕·울타리 레벨 전부 0</strong>!<br>
+              — <strong>지름길:</strong> 토큰 제거 &amp; 카드 발명 쪽 뒤집기. 야영지 <code>+1 나무/+1 식량</code> 토큰은 함께 이동(목적지에 동일 토큰이 이미 있으면 이동해 온 토큰과 출처 카드/아이템 상실).<br>
+              <strong>③ 야외 취침:</strong> 건설 오두막도 자연 오두막도 없으면 전원 상처 1.<br>
+              <strong>④ 식량 부패:</strong> 저장고·상자·술통으로 보관 불가한 일반 식량 전부 폐기.<br>
+              <strong>⑤ 능력 마커 제거 → ⑥ 라운드 전진 &amp; 시작 플레이어 전달.</strong>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>📌 반드시 기억할 5대 공통 규칙 (룰북 p.24~26):</strong><br>
+        1. <strong>필요한 조건을 완수하지 못한 상황:</strong> 버릴 자원·토큰·레벨이 부족하면 부족한 1당 상처 1(행동 단계=실행자만 / 이벤트 격투=시작 플레이어만 / 그 외=전원). 버릴 수 있으면 반드시 버려야 합니다(발견 토큰·시작 설비는 미사용 선택 가능). 단, <code>가능하다면</code> 문구와 <code>사기 최저치</code>는 상처 없음!<br>
+        2. <strong>토큰과 마커 중복 금지:</strong> 한 구역에 동일 토큰/마커는 최대 1개(특수 상처 제외). 중복 때문에 <strong>토큰</strong>을 못 놓으면 무피해, <strong>마커</strong>를 못 놓으면 완수 불가로 전원 상처 1.<br>
+        3. <strong>지금 vs 나중에 쓸 수 있는 자원:</strong> 행동 단계 외 획득=지금 칸(즉시 사용) / 행동 단계 획득=나중에 칸(행동 단계 종료 시 이동, 버림 대상 불가).<br>
+        4. <strong>아이템 상실(발명 쪽 뒤집기):</strong> 다음 라운드부터 사용 불가(이번 라운드에 이미 계획된 행동과 보조 말은 그대로 유지). 추가 효과(벽돌 울타리 +1, 투석구 무기 +2 등)는 가능한 만큼만 반납(부족해도 상처 없음). 시나리오 인쇄 발명은 뒤집히지 않음.<br>
+        5. <strong>탐험하지 않은 지형:</strong> 지형 아이콘이 마커로 덮여 유일한 해당 지형이 사라지면 발명 카드의 해당 지형 마커도 제거되어 제작 불가. 최우선 순위: <strong>카드 &gt; 시나리오 &gt; 기본 규칙서</strong>.
+      </div>
+
+      <!-- SECTION 5: 캐릭터, 프라이데이, 개 -->
+      <h2 id="sec-characters" class="section-header">🧭 5. 캐릭터 4인 &amp; 1~2인 동료(프라이데이 · 개)</h2>
+      <p>각 특수 능력은 라운드당 1회 사용 가능하며, 사용 시 검은 마커로 가립니다(밤 단계 종료 시 제거). 주사위 재굴림 능력은 <strong>본인 행동</strong>에만, 결과 적용 직전에 사용합니다.</p>
+
+      <div class="char-grid">
+        <div class="char-card">
+          <div class="char-header carpenter">
+            <h4 class="char-title">🔨 목수 (Carpenter)</h4>
+            <span class="char-badge">고유 발명: 올가미</span>
+          </div>
+          <div class="char-body">
+            <ul>
+              <li><strong>경제적인 시공 (투지 2):</strong> 본인 아무 행동에서 나무 1개 덜 소비(0개 가능, 계획 시 투지 배치 필요).</li>
+              <li><strong>장인의 솜씨 (투지 2):</strong> 본인 제작 갈색 주사위 1개 재굴림.</li>
+              <li><strong>새 아이디어 (투지 3):</strong> 발명 더미 5장 중 1장 보드 추가(4장은 버리는 더미로).</li>
+              <li><strong>잡역부 (투지 3):</strong> 본인 제작 전용 일회용 갈색 보조 말 1개 획득.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="char-card">
+          <div class="char-header cook">
+            <h4 class="char-title">🍲 요리사 (Cook)</h4>
+            <span class="char-badge">고유 발명: 화덕</span>
+          </div>
+          <div class="char-body">
+            <ul>
+              <li><strong>할머니의 요리 비법 (투지 2 + 식량 1):</strong> 상처 2 치료(2명 각 1씩 분배 가능, <strong>밤 단계 외에도 아무 때나</strong> 사용 가능).</li>
+              <li><strong>매의 눈 (투지 2):</strong> 본인 채집 회색 주사위 1개 재굴림.</li>
+              <li><strong>꿀꿀이죽 (투지 3):</strong> 식량 1개 획득(행동 단계=나중에 칸, 그 외=즉시 사용).</li>
+              <li><strong>독한 술 (투지 3):</strong> 날씨 단계에 비구름 1 무시 <em>또는</em> 눈구름 1→비구름 1 변환(주사위 굴린 후 사용).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="char-card">
+          <div class="char-header explorer">
+            <h4 class="char-title">🧭 탐험가 (Explorer)</h4>
+            <span class="char-badge">고유 발명: 지름길</span>
+          </div>
+          <div class="char-body">
+            <ul>
+              <li><strong>행운아 (투지 2):</strong> 본인 탐험 녹색 주사위 1개 재굴림.</li>
+              <li><strong>정찰 (투지 2):</strong> 탐험 <strong>실행 전</strong> 섬 타일 3장 중 1장 선택해 맨 위에 배치(2장 섞음).</li>
+              <li><strong>용기를 북돋는 말 (투지 3):</strong> 즉시 사기 +1.</li>
+              <li><strong>탐색 (투지 3):</strong> 발견 토큰 2개 중 1개 선택(다른 1개 제거, 행동 단계=나중에 칸 / 그 외=즉시).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="char-card">
+          <div class="char-header soldier">
+            <h4 class="char-title">⚔️ 군인 (Soldier)</h4>
+            <span class="char-badge">고유 발명: 창</span>
+          </div>
+          <div class="char-body">
+            <ul>
+              <li><strong>추적 (투지 2):</strong> 사냥 더미 맨 윗장 확인 후 맨 위 유지 또는 맨 아래로.</li>
+              <li><strong>방어 계획 (투지 3):</strong> 울타리(오두막 필요) 또는 무기 레벨 +1(카드를 펼친 후 효과 적용 전에는 사용 불가).</li>
+              <li><strong>광분 (투지 3):</strong> 본인 행동에서 일시적 무기 +3(사냥 짐승 공개 후 사용 가능, 날씨 단계 불가).</li>
+              <li><strong>사냥 (투지 4):</strong> 짐승 더미 맨 윗장을 안 보고 사냥 더미 맨 위에 추가(더미가 없어도 가능).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>🐾 1~2인 변형: 프라이데이 &amp; 개 (2인=프라이데이 / 1인=프라이데이+개, 비용은 2인 기준, 2인은 군인 비추천)</strong><br>
+        • <strong>프라이데이 (흰색 말 1개):</strong> 시작 플레이어·인원수(건설 비용) 제외, 이벤트·날씨·식사·야외 취침·바람총 면역(단, <code>말다툼</code> 이벤트는 적용). 단독 행동 또는 보조 가능(플레이어와 함께 배치 시 <strong>항상 보조</strong>). 행동 주사위 <code>?</code> 또는 모험 토큰 시 <strong>모험 카드를 뽑지 않고 상처 1</strong>! 투지 2개로 본인 행동 주사위 1개 재굴림 가능. 침대·그물 침대 불가. <strong>사망해도 패배하지 않음</strong>(성공 후 사망해도 보상은 획득).<br>
+        • <strong>개 (자주색 말 1개, 1인 전용):</strong> <strong>사냥·탐험 보조 전용</strong>(미배치 가능). <strong>절대 죽지 않음</strong>.
+      </div>
+
+      <!-- SECTION 6: 기본판 시나리오 7종 + 번외 -->
+      <h2 id="sec-scenarios" class="section-header">🗺️ 6. 기본판 시나리오 7종 (+번외) 총정리</h2>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:130px;">시나리오</th><th style="width:160px;">승리 목표</th><th>세팅 변경 · 특수 규칙 · 토템/책/특수 발명</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 조난자들</strong><br><span class="badge-type bt-green">입문 추천 · 12R</span></td>
+            <td><strong>불</strong> 아이템 제작 + <strong>나무 더미 5단계(총 나무 15개)</strong> 완성 후 <strong>10~12R</strong>에 즉시 승리</td>
+            <td>
+              • 나무 더미는 <strong>행동 단계 시작 전</strong>에만, 라운드당 1단계(좌→우: 1/2/3/4/5개, 최소 5R)만 투입(회수 불가).<br>
+              • <strong>기름(발견)·장대(발명):</strong> 예외적으로 즉시 나무 더미 투입(현재 단계 빈 칸 초과분 버림).<br>
+              • <strong>손도끼(발명):</strong> 야영지 타일에 <code>+1 나무</code> 배치. 책·토템 아이콘 효과 없음.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>2. 저주받은 섬</strong><br><span class="badge-type bt-amber">퇴마</span></td>
+            <td>서로 다른 섬 타일 5곳에 <strong>십자가 5개</strong> 제작 후 해당 라운드 끝까지 생존·유지</td>
+            <td>
+              • <strong>책 아이콘(수수께끼의 안개):</strong> 서로 다른 타일/칸 2곳에 안개(흰 마커) 배치(못 놓아도 무피해). 안개 칸은 행동 말 +1, 지형 미탐험 취급, 야영지면 생산 불가(지름길·구덩이 정상; 지름길 타일 안개 시 지름길 무효).<br>
+              • <strong>토템:</strong> 1=암흑의 사원(특수 탐험 보물3·괴수1) / 2=죽음의 제단(탐험자 상처 2) / 3+=광신도 은신처(안개 배치).<br>
+              • <strong>신성한 종(발명):</strong> 복수 제작 가능, 안개 최대 3개 제거. <strong>십자가(발명):</strong> 원거리·안개 타일 제작 가능(거리·안개 추가 말 적용).
+            </td>
+          </tr>
+          <tr>
+            <td><strong>3. 제니를 구해라!</strong><br><span class="badge-type bt-blue">구출·허리케인</span></td>
+            <td>① <strong>작은 뗏목</strong> 제작 후 탐험으로 <strong>제니 구출</strong> → ② <strong>구명 보트</strong> 제작 시 즉시 승리</td>
+            <td>
+              • <strong>세팅:</strong> 시작 설비 <code>폭풍우 예보기</code> 제외.<br>
+              • <strong>제니:</strong> 구출 전까지 매 밤 <strong>상처 2</strong>(치료 불가), 사망 시 패배. 구출 후엔 행동 말 1개(<strong>휴식 1회만 가능</strong>, 침대·그물침대 불가), 식사·야외 취침·날씨·이벤트 영향 받음(건설 인원수·선 플레이어 제외).<br>
+              • <strong>책 아이콘:</strong> 울타리 -1(0이면 프라이데이 제외 전원 상처 1). <strong>작은 뗏목 탐험</strong>에서 <code>?</code> 나오면 모험 카드 대신 시작 플레이어 상처 1.
+            </td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>4. 분화하는 화산섬</strong><br><span class="badge-type bt-red">고난도·용암</span></td>
+            <td>인원수별 목표(섬 타일 탐험 + 토템 특수 탐험) 달성 후 <strong>작은 배</strong> 제작 시 즉시 승리</td>
+            <td>
+              • <strong>세팅:</strong> 시작 타일 <strong>10번</strong>(토템·발견 무시), <strong>8번 타일 화산 면</strong> 배치(진입·배치 불가). <strong>칼·삽</strong> 완성 상태로 시작. 탐험 칸에 <strong>영구 <code>-1 말</code> 토큰</strong> 배치!<br>
+              • <strong>용암:</strong> <strong>4R부터</strong> 라운드 시작 시(이벤트 전) 해당 숫자 타일 뒤집기(야영지 뒤집히면 즉시 패배). 오두막·지붕·울타리 제작 시 <strong>모피를 나무처럼 혼합 가능</strong>.<br>
+              • <strong>책 아이콘(화산재):</strong> 2곳에 흰 마커(=<code>-1 말</code>, 탐험 토큰과 누적).<br>
+              • <strong>토템 탐험:</strong> 숫자 1~4 순서대로 미스터리 3/4/4/5장 강제 실행(3·4번째는 말 +1 추가, <code>줄 사다리</code>로 보조).
+            </td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>5. 식인종들의 섬</strong><br><span class="badge-type bt-red">전투 특화</span></td>
+            <td><strong>4번 타일(식인종 본거지)</strong> 사냥 공격으로 파괴 후 해당 라운드 끝까지 생존</td>
+            <td>
+              • <strong>세팅:</strong> 시작 설비 <code>럼주 주머니</code>+<code>파이프와 담배</code> 고정. 4번 타일 뒷면 배치(<strong>4R 시작 시 자동 공개</strong>, 지형·발견 없음).<br>
+              • <strong>마을(최대 4개):</strong> 불태우지 않은 마을/본거지 타일은 야영지 불가, 채집 시 말 +1. 사냥 행동(항상 말 2개, 야영지와 연결 필요)으로 공격(짐승 카드 안 뽑음). <strong>마을 힘 = 공개된 토템 수 + 4</strong>(불태우면 검은 마커로 가림). <strong>본거지 힘 = 21 − (불태운 마을 × 3)</strong>. 프라이데이 단독 공격 불가.<br>
+              • <strong>책 아이콘:</strong> 전원 상처 <code>3 − 불태운 마을 수</code> 후 <strong>강제 야영지 이동</strong>(불가 시 오두막·지붕·울타리 상실, 오두막 없으면 전원 상처 2).
+            </td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>6. 로빈슨 가족</strong><br><span class="badge-type bt-green">정착·육아</span></td>
+            <td>오두막 + 지붕·울타리·무기 각 1+ + 시작 시 뽑은 <strong>무작위 발명 9장 전부 제작</strong> &amp; 전원 생존</td>
+            <td>
+              • <strong>세팅:</strong> 무작위 발명 카드를 5장이 아닌 <strong>9장</strong> 공개.<br>
+              • <strong>아이들:</strong> <strong>7·9·11R</strong>에 아이 탄생(밤마다 각 식량 1 소모, <strong>아이 식량 부족 시 즉시 패배</strong>).<br>
+              • <strong>특수 규칙:</strong> 야영지 타일에 <code>+1 식량</code> 토큰 중복 배치 가능! <strong>개간 작업(말 2개):</strong> 타일 위 검은 마커 1개 제거. <strong>책 아이콘:</strong> 생산량 총합 절반(내림). <strong>토템:</strong> 첫 등장 지형이면 검은 마커로 가려 미탐험 취급.
+            </td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>7. 킹콩섬</strong><br><span class="badge-type bt-amber">영화팀·포획</span></td>
+            <td>토템 타일 3곳에 <strong>함정 3개</strong> 설치 → 특수 사냥(말 2개, 무기 -5)으로 <strong>킹콩 포획</strong> (여주인공·감독 생존)</td>
+            <td>
+              • <strong>세팅:</strong> <strong>오두막 완성 상태</strong>로 시작(지붕·울타리 0).<br>
+              • <strong>은신처 &amp; 굶주린 동물:</strong> 토템마다 숫자 토큰 배치 → <strong>놓인 숫자 토큰 개수만큼 굶주린 동물 주사위 굴림</strong>! 울타리가 0 미만으로 내려가면 전원 상처 1 + 사기 -1 + 최저 번호 제작진 사망(<strong>6번 여주인공은 납치</strong> → 4번째 토템 타일 특수 탐험[괴수 1]으로 구출 필수, <strong>9번 감독 사망 시 패배</strong>).<br>
+              • <strong>생산:</strong> 야영지가 토템 타일이면 전원 상처 1. <strong>진정제(발명):</strong> 킹콩 포획 시 무기 감소 5→1.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>번외. 생존자들</strong><br><span class="badge-type bt-slate">8R · 입문 헌정</span></td>
+            <td>8라운드 안에 <strong>기술자·수리도구(숫자 1~4)</strong> 확보 후 <strong>통신 장비</strong> 제작</td>
+            <td>토템 탐험 시 숫자 토큰 배치 → 즉시 미스터리 2장 실행 후 숫자 토큰을 나중에 쓸 수 있는 칸으로 회수. 7라운드까지 최소 토템 4개 탐험 필요.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- SECTION 7: 발견 토큰 & 주요 카드 세부 규칙 -->
+      <h2 id="sec-discovery-items" class="section-header">💎 7. 발견 토큰 18종 도감 &amp; 주요 카드 세부 규칙</h2>
+      <p>발견 토큰은 행동 단계 종료 시 <code>지금 쓸 수 있는 자원 칸</code>으로 이동합니다. <code>쓰러진 나무</code>·<code>영양 만점 애벌레</code> 2종만 즉시 자원으로 강제 전환하며, 나머지는 원할 때 버리고 사용합니다(강제 사용 의무 없음).</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:125px;">발견 토큰</th><th>효과 및 사용 조건 (부록 p.37)</th><th style="width:125px;">발견 토큰</th><th>효과 및 사용 조건 (부록 p.37)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>쓰러진 나무</strong></td>
+            <td>행동 단계 종료 시 <strong>즉시 나무 1개</strong>로 강제 전환.</td>
+            <td><strong>영양 만점 애벌레</strong></td>
+            <td>행동 단계 종료 시 <strong>즉시 식량 2개</strong>로 강제 전환.</td>
+          </tr>
+          <tr>
+            <td><strong>양초</strong></td>
+            <td>계획 단계에 배치하여 <strong>일회용 갈색 보조 말 1개</strong>(제작 전용).</td>
+            <td><strong>염소</strong></td>
+            <td><strong>무기 레벨 1+</strong>(일시적 보너스 가능) 시 <strong>모피 1 + 식량 1</strong>(행동 실행 도중 사용 불가, 토큰 상태일 땐 안 썩음).</td>
+          </tr>
+          <tr>
+            <td><strong>약초</strong></td>
+            <td><strong>항아리</strong> 보유 시 즉시 <strong>치료제</strong> 제작(행동 중=나중에 칸, 외=즉시).</td>
+            <td><strong>허브</strong></td>
+            <td><strong>항아리</strong> 보유 시 <strong>사기 +1</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>맹독</strong></td>
+            <td><strong>항아리</strong> 보유 시 <strong>무기 레벨 +2</strong>.</td>
+            <td><strong>야채</strong></td>
+            <td><strong>바구니</strong> 보유 시 <strong>밤 단계에만</strong> 상처 2 치료(2명 각 1 가능).</td>
+          </tr>
+          <tr>
+            <td><strong>큰 잎사귀</strong></td>
+            <td>날씨 단계에 <strong>비구름 1개 무시</strong>.</td>
+            <td><strong>오래된 마체테</strong></td>
+            <td><strong>무기 레벨 +1</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>가시 덩굴</strong></td>
+            <td><strong>오두막</strong> 보유 시 <strong>울타리 레벨 +1</strong>.</td>
+            <td><strong>담뱃잎</strong></td>
+            <td><strong>사기 +1</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>보물 상자</strong></td>
+            <td>시작 플레이어가 미스터리에서 <strong>보물 1장</strong> 공개(행동 중=나중에 칸, 외=즉시).</td>
+            <td><strong>특수 토큰 4종</strong></td>
+            <td>시나리오 카드 하단 참조(기름, 메달, 광신도의 촛불, 낡은 지도, 폭죽 등).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>📜 헷갈리기 쉬운 핵심 발명 · 보물 · 이벤트 부록 요약 (p.34~36)</h3>
+      <ul>
+        <li><strong>바구니 / 자루 (발명):</strong> <strong>행동 계획 단계에 토큰을 말과 함께 배치</strong>해야 효과 발동(동시 사용 가능). 채집 행동에 <strong>실패하면 아무것도 얻지 못합니다</strong>.</li>
+        <li><strong>항아리 / 모닥불 (발명):</strong> 둘 다 <strong>밤 단계당 1회</strong>, 식량 1 소모 → 항아리는 상처 1 치료, 모닥불은 상처 2 치료(2명 각 1 가능).</li>
+        <li><strong>저장고 (발명):</strong> 일반 식량이 썩지 않게 보관하지만 <code>썩지 않는 식량</code>으로 바꾸지는 않음(저장고 상실 시 밤에 썩음).</li>
+        <li><strong>지름길 (발명):</strong> 생산 단계에 지름길 타일 근원지 1곳(+해당 추가 자원 토큰 포함) 생산 → 생산한 근원지 위에 지름길 토큰을 올려 당해 라운드 채집 불가 표시. 야영지 이동 시 파기.</li>
+        <li><strong>구덩이 (발명):</strong> 생산 단계에 갈색 상처 주사위 굴림 → 상처 면이면 식량 2 획득(생산 절반 효과 적용 전 계산, 식량 생산 불가 상태면 무효).</li>
+        <li><strong>우리 (발명):</strong> 인접 타일 식량 근원지 1곳에 검은 마커 배치(야영지 불가) → 야영지 타일에 <code>+1 식량</code> 토큰 배치(야영지 이동 시 함께 이동).</li>
+        <li><strong>아궁이(발명) / 담요(보물):</strong> 눈구름 1개 무시(무시한 눈구름은 비구름 개수에도 포함 안 됨). <strong>낡은 옷가지(보물):</strong> 매 라운드 눈구름 1→비구름 1 변환(나무 추가 소모 면제).</li>
+        <li><strong>보조 말 제공 발명:</strong> 멜빵(채집), 지도(탐험), 등불(제작), 방패(사냥), <strong>뗏목(채집 또는 탐험)</strong> — 매 라운드 사용 가능. <strong>일지 &amp; 북:</strong> 사기 단계 보너스 동시 적용 가능.</li>
+        <li><strong>라운드당 1명 전용 보물:</strong> <code>채찍</code>(무기+1, 라운드당 함정 1 무시), <code>사브르</code>(격투마다 사용 시 상처 1), <code>배낭</code>(그 라운드 모든 탐험 적용), <code>헬멧</code>(모든 사냥 및 굶주린 동물 주사위 적용) — 사용 선언 시 자기 캐릭터 옆에 두고 라운드 종료 시 반환.</li>
+        <li><strong>혼란 (미스터리 함정):</strong> 다음 라운드 본인 모든 행동에서 성공 주사위 강제 재굴림(말 2개를 놓았어도 성공 주사위 굴림!).</li>
+      </ul>
+    </div>
+
+    <!-- ==================== TAB 2: 비글호 항해기 ==================== -->
+    <div id="tab-beagle" class="tab-content" style="display:none;">
+      <div class="exp-banner beagle">
+        <h2 class="exp-title">⛵ 확장 ①: 비글호 항해기 (Voyage of the Beagle)</h2>
+        <p class="exp-sub">1831~1836년 HMS 비글호의 역사적 항해를 따라 찰스 다윈과 함께 표본을 채취하고, 배를 수리하며, 대양 항해와 원주민 외교·선상 질병을 헤쳐나가는 5부작 캠페인</p>
+      </div>
+
+      <h2 id="sec-beagle-core" class="section-header teal">🔬 1. 캠페인 핵심 규칙 · 다윈 · 선교사 · 범용 구성물</h2>
+      <ul>
+        <li><strong>캠페인 진행:</strong> 동일 인원수·동일 캐릭터로 <strong>시나리오 1 → 5 순서대로</strong> 진행하며, <strong>1~2인에서도 군인 선택 가능</strong>. 패배 시 해당 시나리오만 재도전(캠페인 전체를 <strong>한 번도 실패·반복 없이 완주하면 최종 지식 점수 +10점</strong>).</li>
+        <li><strong>다윈의 선실 보드:</strong> 6종 트랙(<code>식충 식물</code>, <code>희귀 동물</code>, <code>고유 자원 세트</code>, <code>화석</code>, <code>해양 연구</code>, <code>부족의 비밀</code>)을 전 캠페인에 걸쳐 이월 추적. 시나리오 1에서 지식 점수를 모으고 시나리오 5에서 표본을 복원·보존해 최종 점수를 환산합니다.</li>
+        <li><strong>선원 카드 (난이도 조절 &amp; 기본판 호환):</strong> 매 시나리오 시작 시 5장 중 <strong>쉬움 2장 / 보통 1장 / 어려움 0장</strong> 무작위 선택(건설 비용 인원수 제외, 플레이어 아님).
+          <br>— <code>견습 선원</code>: 모든 행동 보조 말(날씨 영향 O, 식사 X) / <code>말</code>: 모든 행동 보조 말 + <strong>원거리 추가 말 무시</strong>(영향 X) / <code>외과의</code>: 독립 말로 약초 채집→치료(영향 X) / <code>앵무새</code>: 사기 단계 시작 플레이어 투지 +2(사기 음수 시 먼저 적용) / <code>보초</code>: 섬 타일 더미를 <strong>앞면 공개</strong>로 쌓음.
+        </li>
+        <li><strong>범용 구성물 (기본판 호환):</strong> 추가 이벤트 카드 14장(다윈 전용 6장은 비글호 캠페인 전용), <strong>미스터리 토큰 6개</strong>(보물2/괴수2/함정2 — 행동 칸이나 섬 타일에 놓여 해당 행동 종료 후 성공 여부·말 수 무관하게 해당 미스터리 1장 해결 후 제거), 바구니/배낭 토큰.</li>
+      </ul>
+
+      <div class="char-grid">
+        <div class="char-card">
+          <div class="char-header darwin">
+            <h4 class="char-title">🧬 찰스 다윈 (캠페인 필수 NPC/공용)</h4>
+            <span class="char-badge">고유 발명 없음 · 1말</span>
+          </div>
+          <div class="char-body">
+            <p style="margin-bottom:6px;">인원수 무관 항상 참여(예: 3인 = 3명+다윈). 이벤트·모험·날씨·식사·야외 취침·선 플레이어 대상이지만 <strong>건설 비용 등 인원수 계산에서는 제외</strong>. 양면 카드(체력 긴 <code>+2</code> 면은 시나리오 2 보상 전용).</p>
+            <ul>
+              <li><strong>성공에 대한 확신 (투지 3):</strong> 캐릭터 1명의 사기 감소 아이콘 1개를 검은 마커로 가림(시나리오 종료 시 제거).</li>
+              <li><strong>맹수 달래기 (투지 2):</strong> 다윈이 참여한 사냥에서 짐승 공개 후 <strong>짐승 힘 -1</strong>(시나리오 3 불가).</li>
+              <li><strong>천재의 손길 (투지 2):</strong> 행동 단계에 인접(보조 시 원거리) 타일에 다윈 말 배치해 <strong>검은 마커 1개 제거</strong>(행동 단계 후 사용 가능, 야영지 불가).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="char-card">
+          <div class="char-header missionary">
+            <h4 class="char-title">✝️ 선교사 (범용 신규 캐릭터)</h4>
+            <span class="char-badge">기본판·비글호 공용 (1인 비추천)</span>
+          </div>
+          <div class="char-body">
+            <p style="margin-bottom:6px;"><strong>특이사항:</strong> 체력 트랙의 <strong>첫 번째 사기 화살표가 반대 방향</strong>(상처가 일정 단계를 넘으면 오히려 사기 상승 효과 등 트랙 표시 준수).</p>
+            <ul>
+              <li><strong>축복 (투지 2):</strong> 이번 라운드 밤 단계에 <strong>모든 식량 부패 방지</strong>.</li>
+              <li><strong>우리는 하나 (투지 1):</strong> 캐릭터 1명의 투지를 다른 캐릭터에게 원하는 만큼 분배.</li>
+              <li><strong>성서 이야기 (투지 3):</strong> 위협 대비 칸 카드 1장을 효과 없이 즉시 버림.</li>
+              <li><strong>기도하는 사람 (투지 2):</strong> 누군가 <code>?</code> 굴렸을 때 <strong>모험 카드 펼치기 전</strong> 취소.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h2 id="sec-beagle-scenarios" class="section-header teal">⚓ 2. 비글호 캠페인 5개 시나리오 전체 가이드</h2>
+      <table class="rule-table teal">
+        <thead>
+          <tr><th style="width:125px;">시나리오</th><th>핵심 메커닉 · 특수 행동 · 이월 규칙</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>시나리오 1</strong><br>발견의 섬<br>(표본 채취)</td>
+            <td>
+              • <strong>희귀 동물 포획:</strong> 인접+거리 말 2개 + <code>우리 토큰</code>(최대 4개) → 사냥 더미 아닌 <strong>짐승 더미 맨 윗장</strong>과 격투(식량/모피 없음) → 성공 시 선실 트랙 전진.<br>
+              • <strong>화석 채취:</strong> 산악 지형 채집(생산 품목 아니므로 야영지 타일에서도 가능).<br>
+              • <strong>식충 식물 찾기:</strong> <code>항아리</code> 보유 필수 → 탐험 성공 시 식충 식물 카드 펼쳐 모험 효과 적용 후 <strong>위협 대비 오른쪽 칸</strong> 배치 + 선실 전진.<br>
+              • <strong>수집 상자 배치:</strong> 말 1개로 최대 2개 배치(주사위 없음), 덮인 근원지는 자원 획득 불가. <strong>모든 보드 상태가 시나리오 2로 직결!</strong>
+            </td>
+          </tr>
+          <tr class="row-teal">
+            <td><strong>시나리오 2</strong><br>비글호 수리<br>(1R=11R 연속)</td>
+            <td>
+              • <strong>폭풍 이월 처리:</strong> 섬 타일·고갈·무기·사기 유지 / 일반 식량·시작 설비·보물·대부분 토큰 폐기 / 지붕 -1·울타리 -1 / 생산 토큰 아이템 발명 쪽 복귀 / 남은 아이템은 섞어 <strong>절반(올림)만 유지</strong> / 의사 치료 <strong>전원 +6</strong> + 인원수(다윈 포함) 썩지 않는 식량 지급 / 토템+나무 타일에 <code>큰 나무 토큰</code> 배치.<br>
+              • <strong>배 수리:</strong> 배 보드 손상 구역 6곳을 <strong>최소 수준(→3시나리오 II칸)</strong> 또는 <strong>최대 수준(→I칸 + 보너스)</strong>으로 수리.<br>
+              • <strong>특수 행동:</strong> <code>큰 나무 수확</code>(일반 나무 대체 불가), <code>짐승 탐색</code>(은신처→사냥 더미), <code>나무통 채우기</code>(강 타일 주사위 없이 물 채움). <strong>1R부터 이벤트 실행</strong>.
+            </td>
+          </tr>
+          <tr class="row-blue">
+            <td><strong>시나리오 3</strong><br>거친 대양 항해<br>(비글호 조종)</td>
+            <td>
+              • <strong>보드 교체:</strong> 12개 바다 칸(작은 섬 3 + 접촉 14 + 해양 연구 6) 항해. 이전 섬 시설물 미사용, 무기 레벨=대포 화력. <strong>선체 자원</strong>(나무 10, 밧줄 5=소비성 흰 마커) 해체 가능.<br>
+              • <strong>배 손상 트랙 (I~V):</strong> 매 날씨 단계 <strong>6면체 주사위 2회</strong> 굴려 해당 구역 손상(<code>다시 굴리기 토큰</code> 있으면 무효 후 재굴림). 손상 시 해당 번호 <code>발명/위협 카드</code>를 위협 쪽 뒤집기(매 이벤트 단계 발동). <strong>V칸 도달 시 치명 효과, V칸 초과 시 난파 패배!</strong><br>
+              • <strong>행동 &amp; 항해:</strong> 야영지 정비·휴식 외 전부 전용 행동(배 보수·작은 섬 채집·배 해체·접촉 해결·선회하기·다윈 해양 연구·전투[상처 주사위 3개]). <code>보호 토큰 3종</code>은 계획 시 배치해 <code>?</code> 취소. 밤에 식량 <strong>안 썩음</strong>, 식사 후 뱃머리 방향으로 1칸 전진(<code>노 토큰</code>으로 무작위 선회 방지).<br>
+              • <strong>제한된 기술:</strong> 새 아이디어, 독한 술, 정찰, 탐색, 추적, 방어 계획, 맹수 달래기, 천재의 손길, 축복, 성서 이야기, 기도하는 사람.
+            </td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>시나리오 4</strong><br>원주민 부족의 섬<br>(10R 외교)</td>
+            <td>
+              • <strong>부족 이동 &amp; 호감도:</strong> 이벤트 후 등장 부족마다 6면체 주사위로 이동(보드 이탈 시 반대편 등장). 날씨 단계 굶주린 동물 주사위는 피해 대신 <strong>특정 부족 호감도 -1</strong>.<br>
+              • <strong>아침 회의:</strong> 행동 계획 전 투지 4개 공동 지불 → 발명 2장 중 1장 보드 추가.<br>
+              • <strong>특수 행동:</strong> <code>부족의 비밀 수집</code>(탐험), <code>유혹</code>(원하는 물건으로 인접 타일 유도).<br>
+              • <strong>밤 단계 순서:</strong> 식사 → <strong>부족 쪽으로 야영지 이동</strong> → 같은 타일 시 <strong>교환</strong>(발견 3개 vs 아이템 3개 중 1개 거래) → <strong>선물</strong>(원하는 자원 지불해 호감도 상승) → <strong>부족 반응</strong>(나쁨: 울타리 -1·투지 -1 / 좋음: <strong>문화 점수 +1</strong> 및 부족의 비밀 획득).
+            </td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>시나리오 5</strong><br>선상 질병과 표본 보존</td>
+            <td>
+              • <strong>세팅:</strong> 3×3 <strong>해변 카드 9장</strong>(4쌍+1장), 칼·밧줄·항아리 시작(무기 1), 1R부터 이벤트(<strong>질병 카드</strong> 인원수만큼 섞음), 전원 완전 회복 후 <strong>질병 상처 4</strong>(사기 화살표 무시), 사기 <code>-1/-2/-3/-3(+전원 상처1)</code>. 이전 <strong>문화 점수</strong>→<code>다윈 토큰</code>(1~5점=1 / 6~11점=2 / 12+점=3, 일회용 다윈 말). 고유 자원 세트마다 주사위로 손상 표시.<br>
+              • <strong>특수 행동:</strong> <code>다윈 표본 복원</code>(표본당 지식 점수 상승), <code>허브 채집</code>(초원, 야영지 가능), <code>해변 탐색</code>(말 1개 주사위 없이 카드 2장 짝 맞추기), <code>고유 자원 복구</code>(토템 타일 생산 시 선택). 종료 후 표본+해변 쌍으로 최종 지식 점수 정산!
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="teal-box">
+        <strong>📌 단일 시나리오 단독 플레이 보정 (룰북 p.20~21):</strong> 시나리오 3·4·5 단독 플레이 시 난이도별 표본 세팅 — <strong>쉬움</strong>(동물2·식물2·자원3·화석3 / 3시나 무기3 / 5시나 다윈토큰3), <strong>보통</strong>(동물3·식물4·자원3·화석3 / 무기2 / 토큰2), <strong>어려움</strong>(동물5·식물5·자원3·화석3 / 무기1 / 토큰1). 시나리오 2 단독 세팅은 해변+5/6/7타일, 고갈 3/4/5, 아이템 5/4/3, 상처 0/1/2, 지붕+울타리 5/3/2, 사기 +1/0/-1 기준.
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: 미스터리 테일즈 ==================== -->
+    <div id="tab-mystery" class="tab-content" style="display:none;">
+      <div class="exp-banner mystery">
+        <h2 class="exp-title">🕯️ 확장 ②: 미스터리 테일즈 (Mystery Tales)</h2>
+        <p class="exp-sub">실종된 퍼시 포셋 중령과 "잃어버린 도시 Z"를 추적하는 5부작 호러 캠페인, 기존 시나리오를 공포로 재탄생시키는 호러 모드, 그리고 정신력·광신도·초자연적 전투 시스템</p>
+      </div>
+
+      <h2 id="sec-mystery-core" class="section-header purple">🧠 1. 신규 핵심 메커닉 · 정신력 · 초자연 격투 · NPC</h2>
+
+      <div class="purple-box">
+        <strong>🎲 첫 플레이 전 필수 준비 — 주사위 스티커:</strong> 기본 게임 <strong>상처 주사위</strong>의 빈 면에 <code>정신력 상실</code> 스티커 부착(갈색·회색 각 1면, <strong>녹색은 2면</strong>). <code>초자연 존재(힘 3)</code> 스티커는 보관했다가 캠페인 지시 시 <strong>빨간 굶주린 동물 주사위</strong> 빈 면에 부착합니다(기본판 단독 플레이 시 스티커 면은 빈 면 취급).
+      </div>
+
+      <table class="rule-table purple">
+        <thead>
+          <tr><th style="width:140px;">신규 시스템</th><th>규칙 상세 (캠페인 모드 &amp; 호러 모드 공통)</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-purple">
+            <td><strong>정신력 &amp; 트라우마</strong></td>
+            <td>
+              • 캐릭터 보드(2개 능력)와 NPC 카드(1개 능력) 모두 <strong>정신력 트랙</strong> 보유. 트라우마 입을 때마다 오른쪽 이동(신경 쇠약 아이콘 통과 시 <strong>밤 단계 칸에 신경 쇠약 토큰</strong> 배치, 치료 시 되돌아가도 토큰 유지).<br>
+              • <strong>상처 주사위 정신력 면 / 트라우마 토큰:</strong> 실행자 트라우마 1(모험 더미에 트라우마 토큰이 있으면 주사위 면은 무시). <strong>지금 쓸 수 있는 칸의 <code>흰색 페인트</code> 1개를 버리면 트라우마 1 또는 트라우마 토큰 효과를 취소</strong>할 수 있습니다!<br>
+              • <strong>신경 쇠약 (밤 단계 식사 전):</strong> 지금 쓸 수 있는 칸의 <strong>자원/토큰 2개 폐기</strong>(부족 1당 전원 트라우마 1) 후 토큰 제거.<br>
+              • <strong>망상 토큰:</strong> 캐릭터 보드 상태 칸에 배치(중복 무시). 초자연 격투 시 추가 페널티 발동, 특정 효과로만 제거 가능.
+            </td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>캐릭터 사망 · 광기 &amp; NPC 교체</strong></td>
+            <td>
+              • 캐릭터가 사망하거나 정신력 끝에 도달(정신 이상)해도 <strong>즉시 패배하지 않습니다!</strong> (단, <strong>교체할 NPC가 없으면 패배</strong>).<br>
+              • <strong>행동 단계 중 발생 시:</strong> 일단 살아있는 것처럼 <strong>행동 단계를 끝까지 마무리</strong>(추가 상처·트라우마·치료 전부 무시)한 뒤 교체 절차 실행.<br>
+              • <strong>사망 시:</strong> ① 카드+정신 이상 카드 3장 박스 반환 → ② 상태 카드 덱 섞음, 토큰 폐기 → ③ 남은 NPC 1명 선택해 보드 배치(체력·정신력 0 리셋, 정신 이상 카드 3장 옆에 비공개 배치) → ④ <strong>사기 -2</strong>.<br>
+              • <strong>정신 이상 시:</strong> 사망과 동일하지만 <strong>① 정신 이상 카드 3장을 각 색깔 모험 카드 더미에 영구 섞음</strong>, <strong>④ 사기 감소 없음</strong>.<br>
+              • <strong>NPC 능력:</strong> 누구나 라운드당 1회 사용(투지 대신 <strong>해당 NPC 트라우마 +1</strong>). NPC가 미치면 카드 제거 + 정신 이상 카드 3장 모험 덱 섞음. <code>토착민 카드</code>는 NPC처럼 쓰되 플레이어 교체 불가.
+            </td>
+          </tr>
+          <tr class="row-purple">
+            <td><strong>초자연적인 무기 &amp; 초자연 격투</strong></td>
+            <td>
+              • 무기 트랙에 <strong>녹색 마커(초자연 무기)</strong> 추가. 광신도·초자연 존재와 격투 시 사용(단, <code>전사 광신도</code>는 일반 무기 사용·체력 상처).<br>
+              • <strong>순서:</strong> ① 힘 비교(부족분당 <strong>트라우마</strong>) → ② 초자연 무기 감소(부족분당 트라우마) → ③ 실행자에게 <strong>망상 토큰</strong>이 있으면 망상 효과 적용 → ④ 보상(나중에 칸).<br>
+              • <strong>초자연 힘 +1 토큰:</strong> 사냥 칸이면 초자연 격투 힘 +1 / 섬 타일이면 초자연 무기 1+ 필요(미달 시 배치 때 트라우마 1, 야영지면 제작·정비·휴식 전원 트라우마 1). 일반 <code>짐승 힘 +1</code>과 각각 해당 격투에만 반응.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>정찰 사냥 &amp; 함정 준비</strong></td>
+            <td>
+              • <strong>정찰 사냥 (사냥 타일, 말 3개):</strong> 사냥 더미 맨 위 <strong>2장을 펼쳐 1장 선택 격투</strong>(남은 1장은 덱에 섞거나 버림 선택). 광신도와 짐승의 뒷면이 같아 필수적.<br>
+              • <strong>함정 준비 (캠페인 전용, 함정 타일):</strong> 시작 시 두 식량 근원지가 흰 마커로 봉인(생산 불가). <strong>무기 레벨 1+</strong>로 해당 식량 근원지(야영지 타일 포함)에서 채집 성공 → <strong>굶주린 동물 주사위</strong> 굴림(<code>투지 1</code> 지불 시 여러 번 재굴림·원하는 결과 선택): <strong>성공(식량 면)</strong>=식량 1 + 해당 종류 식량 봉인 <strong>영구 해제</strong> / 짐승 면=상처 1 / 울타리 면=무기 -1 / 빈 면=무변화.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>신규 자원·카드 &amp; 1~3인 가이드</strong></td>
+            <td>
+              • <strong>돌 자원:</strong> 캠페인(돌 근원지) / 호러 모드(<strong>산악 지형 아이콘</strong>에서 채집·생산; 고갈 시 지형도 미탐험 취급). <code>+1 돌 토큰</code>은 +1 나무와 동일 작동.<br>
+              • <strong>신규 카드:</strong> <code>상태 카드</code>(인당 최대 1장, 중복 무시), <code>설비 카드</code>(1시나리오 획득, 사용 트랙 관리), <code>미스터리 4종 추가</code>(초자연 존재·저주·주문·단서).<br>
+              • <strong>2~3인(현지 가이드):</strong> 프라이데이와 동일하나 상처 주사위 정신력 면 시 <strong>트라우마 대신 상처 1</strong>. 2인=흰 말 2개 / 3인=1개.<br>
+              • <strong>1인(현지 가이드 + 개):</strong> 사기 단계 시작 시 사기 +1. 1인에서 현지 가이드가 죽으면 <strong>밤 칸에 신경 쇠약 토큰 + 체력 리셋 + 가이드 말 1개를 <code>현재 라운드 +2</code> 칸에 배치</strong>(2R 뒤 복귀, 영구 사망 없음).
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="sec-mystery-modes" class="section-header purple">📖 2. 잃어버린 도시 Z 캠페인 · 호러 모드 · 단독 시나리오</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🔄 캠페인 시나리오 간 초기화 vs 이월 (중령의 수첩)</h4>
+          <ul>
+            <li><strong class="c-red">초기화:</strong> 사냥 더미 분리(짐승/광신도), 사기 0, 보드 위 토큰·마커 제거, 섬 타일 전체 재셔플, 특수 발견 토큰 반환, 특수 상처 폐기, 이벤트/모험 더미 정리(<strong>섞인 정신 이상 카드는 영구 잔류!</strong>).</li>
+            <li><strong class="c-green">이월 (게임 기록 용지에 저장):</strong> 지금 칸 자원·토큰, 플레이어 보유 망상/상태/투지, 캐릭터 상처·정신력 마커, NPC 정신력 마커, 시작 설비·설비·보물(+마커), 무기·초자연 무기 레벨, 오두막·지붕·울타리 레벨, 사망/광기 캐릭터 명단.</li>
+          </ul>
+          <p style="font-size:11.8px; color:#581c87; margin-top:6px;"><strong>※ 중요:</strong> 1번 시나리오를 제외한 <strong>2~5번 시나리오는 1라운드에도 이벤트 단계를 생략하지 않습니다!</strong></p>
+        </div>
+        <div class="mini-card">
+          <h4>🌑 호러 모드 핵심 세팅 (기존 시나리오 호러화)</h4>
+          <ul>
+            <li>미스터리 테일즈 캐릭터 보드·카드 사용 + 남은 캐릭터 중 <strong>NPC 2명</strong> 배치(<strong>상속녀는 NPC 불가</strong>).</li>
+            <li>발명: 기본 9장 + <strong>확장 3장(돌 부적, 나선형 창, 흰색 페인트)</strong> + 무작위 5장.</li>
+            <li>모험 덱: 확장 모험 카드만 사용(기본판 제외). 짐승 덱: 기본 짐승 + <strong>광신도 6장</strong> 혼합.</li>
+            <li>이벤트 덱: 호러 마크 카드로 <code>책</code> vs <code>기타</code> 반반 구성. 사냥 타일·채집 타일 배치. 산악 타일에서 <strong>돌 생산/채집</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <table class="rule-table purple">
+        <thead>
+          <tr><th style="width:145px;">시나리오</th><th>목표 및 핵심 특수 규칙 (부록 p.17~19)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>캠페인 1</strong><br>목적지 도착</td>
+            <td>토템(마을) 타일 3곳 발견 후 <strong>발견 순서대로</strong> 각각 탐험. 배 타일 <code>짐 풀기</code>로 설비 획득(거리 규칙 적용). <code>알이 있는 새 둥지</code>는 행동 단계 종료 시 식량 1 강제 전환.</td>
+          </tr>
+          <tr>
+            <td><strong>캠페인 2</strong><br>기이한 신전을 찾아서</td>
+            <td>① <strong>횃불 5번 제작</strong>(토큰 5개 보유) + ② <strong>산악-산악-언덕-초원</strong> 순서로 인접 연결된 지형 구성 후 라운드 종료 시 승리.</td>
+          </tr>
+          <tr>
+            <td><strong>캠페인 3</strong><br>신전의 영역</td>
+            <td>신전 타일(앞면) 탐험 후 <code>폐허 조사</code>로 신전 더미에서 <strong>단서(지도 조각) 3장</strong> 수집 후 라운드 종료 시 승리. <code>암흑</code> 비용 아이콘은 채집·폐허 조사 시에만 적용(야영지 행동 제외).</td>
+          </tr>
+          <tr>
+            <td><strong>캠페인 4</strong><br>잃어버린 도시의 문</td>
+            <td>① <strong>24번 타일</strong>까지 길 연결 후 탐험 성공 + ② 시나리오 특수 발명 &amp; 주문 미스터리 중 <strong>서로 다른 4개 제작</strong>(이전 시나리오 <code>비밀 지령</code> 포함) + <strong>6라운드 완주</strong>.</td>
+          </tr>
+          <tr class="row-purple">
+            <td><strong>캠페인 5</strong><br>의식의 날</td>
+            <td>도시 타일(붉은 면)에서 <code>은신처 찾기</code>·<code>토착민 대화</code>로 3상징 일치 은신처 발견(불일치 상징당 사냥 칸에 초자연 힘 +1) → 은신처에 <strong>성스러운 원</strong> 제작(거리 규칙 적용) → <strong>58번 문단</strong> 생존 시 캠페인 승리!</td>
+          </tr>
+          <tr>
+            <td><strong>단독 시나리오 12</strong><br>범죄자 사냥 (11R)</td>
+            <td>기본판/호러 호환. 특수 탐험으로 범죄자 체포·처치해 범죄자 트랙 완성 + <strong>11R 밤 단계 생존</strong>. 범죄자 굶어 죽으면 상태 전환. <code>오래 타는 불</code>로 숫자 토큰 실행 시 괴수/함정 1장 무시.</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>단독 시나리오 13</strong><br>공포의 섬 (호러 전용)</td>
+            <td><strong>호러 모드 전용.</strong> 일반·초자연 무기 각 1, 전원 망상 토큰 1개 시작. 숫자 토큰 타일에서 <code>광신도 격퇴</code>(은신처 칸 이동) → 은신처 칸에서 <code>은신처 파괴</code>(초자연 존재 1장 실행)로 <strong>은신처 5곳 파괴</strong> 시 승리(같은 라운드 동일 토큰 연속 불가). <code>마녀의 망치</code>로 주사위 면 1개 지정 재굴림.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== TAB 4: 공식 FAQ & 에라타 ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+      <div class="exp-banner faq">
+        <h2 class="exp-title">⚠️ 공식 FAQ &amp; 에라타 (컬렉터즈 에디션 · BGG 공식 Q&amp;A)</h2>
+        <p class="exp-sub">Portal Games 2판/컬렉터즈 에디션 공식 규칙서 정정 사항과 BoardGameGeek 공식 규칙 판정 중 가장 빈번히 에러플이 발생하는 14개 핵심 쟁점을 정리했습니다.</p>
+      </div>
+
+      <h2 id="sec-faq" class="section-header crimson">❓ 핵심 공식 FAQ &amp; 에러플 방지 체크리스트 (14선)</h2>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">Q01</span> [에라타/판본 차이] 바구니(Basket)와 자루(Sack) 사용 시 채집 행동이 실패하면 자원을 얻나요?</div>
+        <div class="faq-a"><strong>아니요, 얻지 못합니다.</strong> 구 1판 영문판과 달리 <strong>2판 및 컬렉터즈 에디션 공식 규칙(부록 p.35~36)</strong>에서는 반드시 <strong>행동 계획 단계에 바구니/자루 토큰을 행동 말과 함께 배치</strong>해야 하며, 채집 행동에 <strong>실패하면 아무것도 얻지 못합니다</strong>. 단, 바구니와 자루를 하나의 채집 행동에 함께 배치할 수는 있습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">Q02</span> [완수 불가 조건] 자원이 부족하거나 "가능하다면(If possible)"이 적혀 있을 때 상처 처리 기준은?</div>
+        <div class="faq-a">
+          • <strong>일반 요구:</strong> 버려야 할 자원·투지·레벨(무기/지붕/울타리)이 부족하면 <strong>부족한 1당 상처 1</strong>을 입습니다. 버릴 수 있는 자원은 반드시 버려야 하며(일부러 안 버리고 상처 선택 불가), 예외적으로 <strong>발견 토큰과 시작 설비</strong>는 강제로 전환·사용하지 않아도 됩니다.<br>
+          • <strong>"가능하다면":</strong> 조건을 충족할 수 있는 만큼만 처리하고, 부족하더라도 <strong>추가 상처가 전혀 발생하지 않습니다</strong>.<br>
+          • <strong>사기 최저치:</strong> 사기 마커가 맨 왼쪽 칸일 때 사기가 더 내려가도 상처를 입지 않습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">Q03</span> [날씨 단계] 눈구름 1개 + 비구름 2개이고 지붕 레벨이 1이라면 자원을 얼마나 버리나요?</div>
+        <div class="faq-a">
+          ① 먼저 <strong>눈구름 1개</strong> 때문에 <strong>나무 1개</strong>를 지붕과 무관하게 버립니다.<br>
+          ② 다음으로 <strong>모든 구름(눈 1 + 비 2 = 3개)</strong>에서 지붕 레벨(1)을 뺀 <strong>초과분 2</strong>만큼 <strong>나무 2개와 식량 2개</strong>를 추가로 버립니다.<br>
+          → 총 <strong>나무 3개 + 식량 2개</strong> 필요! (단, <code>아궁이</code>나 <code>담요</code>로 눈구름을 무시하면 ②의 총 구름 개수에서도 제외됩니다.)
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">Q04</span> [야영지 이동] 자연적인 오두막에서 다른 자연적인 오두막으로 옮길 때 지붕과 울타리가 절반 남나요?</div>
+        <div class="faq-a"><strong>아니요, 전부 0이 됩니다!</strong> 플레이어가 직접 <strong>오두막을 제작</strong>한 상태에서만 이동 시 지붕·울타리 레벨이 절반(빼는 값 내림: 3→2, 1→1) 유지됩니다. 오두막을 짓지 않고 자연 오두막만 쓰던 상태라면 목적지에 자연 오두막이 있더라도 지붕·울타리가 <strong>즉시 0</strong>으로 초기화됩니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-green">Q05</span> [치료 타이밍] 항아리·모닥불·보물·발견 토큰으로 행동 단계나 이벤트 단계에 치료할 수 있나요?</div>
+        <div class="faq-a"><strong>불가능합니다.</strong> 휴식 행동, 요리사의 <code>할머니의 요리 비법</code>, 그리고 카드에 "즉시"로 명시된 효과를 제외하면, 아이템·보물·발견 토큰을 이용한 모든 치료는 <strong>밤 단계에만</strong> 수행할 수 있습니다. 또한 <strong>항아리</strong>와 <strong>모닥불</strong>은 각각 <strong>밤 단계당 1회</strong>만 사용 가능합니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">Q06</span> [프라이데이] 프라이데이가 모험 주사위 "?"를 굴리거나 모험 토큰이 있는 행동을 하면 어떻게 되나요?</div>
+        <div class="faq-a">프라이데이는 <strong>절대 모험 카드를 뽑지 않으며 대신 상처 1</strong>을 입습니다(모험 토큰이 있었다면 상처 1을 입고 토큰 제거). 또한 프라이데이는 인원수(오두막·지붕·울타리 건설 비용)에 포함되지 않고, 식사·날씨·야외 취침·이벤트 카드(<code>말다툼</code> 제외)의 영향을 받지 않으며, <strong>사망해도 게임에서 패배하지 않습니다</strong>.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">Q07</span> [1인 모드] 1인 게임에서 사기 트랙과 건설 비용은 어떻게 적용하나요?</div>
+        <div class="faq-a"><strong>매 라운드 사기 단계에 효과를 적용하기 전 사기를 자동으로 +1</strong> 올립니다. 오두막·지붕·울타리 건설 비용은 <strong>2인 게임 기준</strong>을 따르며, 프라이데이와 개를 모두 사용합니다(개는 사냥·탐험 보조 전용이며 불사). 플레이어가 항상 시작 플레이어입니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">Q08</span> [격투 &amp; 일시적 무기 보너스] 권총이나 군인의 광분으로 올린 임시 무기 레벨로 "무기 레벨 감소"를 대신 깎을 수 있나요?</div>
+        <div class="faq-a"><strong>아니요.</strong> 일시적으로 올린 무기 레벨은 <strong>1단계(짐승의 힘 비교)</strong>에만 합산되며, <strong>2단계(무기 레벨 감소)</strong>는 반드시 보드의 <strong>실제 무기 트랙 마커</strong>를 내려야 합니다. 실제 무기 레벨이 모자라면 부족한 수치당 상처 1을 추가로 입습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-green">Q09</span> [아이템 상실] 행동 단계 도중에 아이템이 발명 쪽으로 뒤집히면 이미 계획해 둔 행동과 보조 말은 취소되나요?</div>
+        <div class="faq-a"><strong>취소되지 않습니다.</strong> 행동을 계획할 시점에 해당 아이템이 있었으므로 <strong>그 라운드에 이미 계획된 행동과 배치된 보조 말은 정상 실행</strong>되며, 다음 라운드부터 사용할 수 없습니다. 단, 벽돌(울타리 +1)·투석구(무기 +2) 같은 부가 효과는 가능한 만큼 즉시 반납합니다(부족해도 상처 없음).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-green">Q10</span> [행동 칸 토큰] 행동 단계 중에 새로 행동 칸에 놓인 토큰(예: -1 말, 모험 토큰)이 같은 라운드의 남은 행동에도 적용되나요?</div>
+        <div class="faq-a"><strong>아니요, 다음 라운드부터 적용됩니다.</strong> 라운드 시작 전부터 놓여 있던 행동 칸 토큰은 그 종류의 <strong>첫 번째 행동 1회</strong>에만 적용되고 제거됩니다(단, <code>다시 굴리기</code> 토큰은 성공이 나오지 않으면 같은 라운드의 다음 주사위 행동까지 유지).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">Q11</span> [야영지 밖 밤 단계] 모험/미스터리 카드로 야영지 밖에서 밤을 보내는 캐릭터는 날씨 피해를 받나요?</div>
+        <div class="faq-a"><strong>날씨의 영향을 전혀 받지 않습니다.</strong> 다만 해당 행동으로 얻은 자원은 자기 캐릭터 카드 위에 두고 본인만 쓸 수 있으며, 밤 단계에 머무는 타일에 자연 오두막이 없으면 야외 취침 상처 1, 캐릭터 카드 위에 식량이 없으면 굶주림 상처 2를 입습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-green">Q12</span> [지름길 &amp; 야영지 채집] 생산 단계를 건너뛴 라운드에 야영지 타일이나 지름길 타일에서 채집할 수 있나요?</div>
+        <div class="faq-a">
+          • <strong>야영지 타일:</strong> 생산 단계를 건너뛰었더라도 기본 자원(식량·나무)은 <strong>채집할 수 없습니다</strong>(단, 비글호의 화석·허브나 미스터리 테일즈의 봉인 식량 함정 설치처럼 생산되지 않는 특수 대상은 예외적으로 가능).<br>
+          • <strong>지름길 타일:</strong> 생산 단계를 건너뛰었거나 2번 시나리오 안개 마커로 지름길이 무효화되어 <strong>생산하지 않은 근원지라면 채집 가능</strong>합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">Q13</span> [미스터리 테일즈] 행동 단계 도중에 캐릭터가 사망하거나 정신 이상에 걸리면 아직 남은 그 캐릭터의 행동은 어떻게 되나요?</div>
+        <div class="faq-a"><strong>행동 단계가 끝날 때까지 살아있는 것처럼 남은 행동을 그대로 마무리합니다!</strong> 단, 그 동안 해당 캐릭터가 추가로 받는 상처·트라우마 및 모든 치료 효과는 무시하며, 행동 단계가 모두 끝난 뒤에 NPC 교체 및 정신 이상 카드 3장 덱 투입(광기 시) 또는 사기 -2(사망 시)를 처리합니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-teal">Q14</span> [비글호 항해기] 다윈은 건설 비용 인원수에 포함되나요? 또 선교사의 첫 사기 화살표는 왜 반대인가요?</div>
+        <div class="faq-a">
+          • <strong>다윈:</strong> 이벤트·날씨·식사·야외 취침·시작 플레이어에는 포함되지만, <strong>오두막·지붕·울타리 건설 비용 및 게임 인원수를 참조하는 모든 계산에서는 제외</strong>됩니다(예: 3인 게임 + 다윈 = 3인 비용).<br>
+          • <strong>선교사:</strong> 룰북 p.22 공식 기재대로 의도된 특수 규칙입니다. 선교사의 첫 번째 사기 화살표는 타 캐릭터와 <strong>반대 방향</strong>이므로 체력 트랙 표시 그대로 적용합니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 5: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="color:#475569; margin-bottom:14px;">
+        브라우저 로컬 스토리지(<code>robinson_crusoe_user_notes</code>)에 자동 저장됩니다. 캠페인 진행 기록(비글호·잃어버린 도시 Z), 시나리오별 공략 팁, 하우스 룰을 기록하고 JSON으로 백업/복원하세요.
+      </p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목을 입력하세요 (예: 잃어버린 도시 Z 2장 이월 상태)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 자세히 적어두세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">📤 JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">📥 JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'robinson_crusoe_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `robinson_crusoe_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

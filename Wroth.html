@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>뤄스 (Wroth) – 통합 웹 매뉴얼 &amp; 1인·협력 AI·공식 FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f3f1f7;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #d8cde8;
+      box-shadow: 0 4px 16px rgba(46, 16, 101, 0.08);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #18181b;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #3f3f46;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #27272a;
+      color: #e9d5ff;
+      border-color: #7c3aed;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #2e1065;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #1e0a45;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #4c1d95;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-wroth {
+      background: #f5f3ff;
+      color: #3b0764;
+      border: 1px solid #c4b5fd;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #6d28d9;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(109, 40, 217, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #4c1d95;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #f5f3ff;
+      border-color: #6d28d9;
+      color: #3b0764;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #faf5ff;
+      color: #2e1065;
+      border-color: #a78bfa;
+    }
+    .tab-btn.active {
+      background: #2e1065;
+      color: #fef08a;
+      border-color: #2e1065;
+      box-shadow: 0 2px 8px rgba(46, 16, 101, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #7c3aed;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(46, 16, 101, 0.06);
+      border: 1px solid #e2dcf0;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #2e1065;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #2e1065;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.violet  { background: #f5f3ff; color: #3b0764; border-color: #c4b5fd; }
+    .pill.crimson { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+    .pill.amber   { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .pill.emerald { background: #ecfdf5; color: #065f46; border-color: #6ee7b7; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #faf8ff;
+      border: 1px solid #e2dcf0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #4c1d95;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #f5f3ff;
+      border-color: #6d28d9;
+      color: #2e1065;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #2e1065;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #6d28d9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.crimson {
+      color: #7f1d1d;
+      border-bottom-color: #b91c1c;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #2e1065;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: linear-gradient(135deg, #2e1065 0%, #4c1d95 55%, #881337 100%);
+      color: #ffffff;
+      padding: 13px 15px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 92px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 12.5px; color: #fef08a; }
+    .flow-node span { font-size: 10.8px; color: #f8fafc; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 15px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #f5f3ff;
+      color: #2e1065;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #faf9fc;
+    }
+    .row-violet td  { background: #f5f3ff !important; }
+    .row-emerald td { background: #ecfdf5 !important; }
+    .row-amber td   { background: #fffbeb !important; }
+    .row-crimson td { background: #fef2f2 !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-left: 4px solid #6d28d9;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #2e1065;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-violet  { color: #5b21b6; font-weight: 800; }
+    .c-emerald { color: #065f46; font-weight: 800; }
+    .c-amber   { color: #92400e; font-weight: 800; }
+    .c-crimson { color: #991b1b; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-violet  { background: #ede9fe; color: #4c1d95; border: 1px solid #c4b5fd; }
+    .bt-emerald { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+    .bt-amber   { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-crimson { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-slate   { background: #e2e8f0; color: #1e293b; border: 1px solid #94a3b8; }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #2e1065;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 진영 카드 (어두운 헤더 고대비 명시) */
+    .faction-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .faction-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faction-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .faction-header.aldan   { background: linear-gradient(135deg, #7c2d12 0%, #c2410c 100%); }
+    .faction-header.guild   { background: linear-gradient(135deg, #701a75 0%, #a21caf 100%); }
+    .faction-header.koda    { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
+    .faction-header.uglan   { background: linear-gradient(135deg, #1e293b 0%, #475569 100%); }
+    .faction-header.runen   { background: linear-gradient(135deg, #064e3b 0%, #047857 100%); }
+    .faction-header.paldane { background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%); }
+    .faction-header.vena    { background: linear-gradient(135deg, #3b0764 0%, #6d28d9 100%); }
+    .faction-header .faction-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .faction-header .faction-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .faction-body {
+      padding: 10px 13px;
+      font-size: 12.6px;
+    }
+
+    /* 모드/FAQ 배너 (어두운 배경 고대비 명시) */
+    .exp-banner {
+      background: linear-gradient(135deg, #2e1065 0%, #4c1d95 55%, #881337 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner.faq-banner {
+      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 55%, #2e1065 100%);
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f8fafc;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #faf8ff;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #2e1065;
+      border-bottom: 1px solid #e2dcf0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #2e1065;
+      color: #ffffff;
+      outline: 2px solid #7c3aed;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #faf8ff;
+      border: 1px solid #e2dcf0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #6d28d9;
+      box-shadow: 0 0 0 2px rgba(109, 40, 217, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #2e1065;
+      color: #ffffff;
+      border: 1px solid #1e0a45;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #4c1d95; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #f5f3ff; border-color: #6d28d9; color: #2e1065; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #2e1065;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #2e1065; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .faction-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11.5px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav { display: none !important; }
+      .card { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+      .flow-bar, .faction-header, .exp-banner, .info-box, .warn-box, .tip-box, .rule-table th, .pill, .badge-type {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Wroth_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-wroth">⚔️ Wroth v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·AI·FAQ 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-solo">
+      <span>🤖 1인/협력 모드 (AI)</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 에라타 &amp; FAQ</span>
+      <span class="tab-count">11</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">⚔️ 뤄스 (Wroth)</h1>
+      <p class="game-hero-subtitle">드러전 반도의 패권을 둘러싼 비대칭 진영들의 주사위 드래프트 &amp; 영역 점령 전쟁 — 경쟁(2~4인) 및 1인/협력 AI 시나리오 완전 참조표</p>
+      <div class="meta-pills">
+        <span class="pill violet">👥 1~4인 (경쟁 2~4 / 협력 1~4)</span>
+        <span class="pill crimson">⏱️ 약 60분</span>
+        <span class="pill amber">🎲 주사위 드래프트 · 영역 점령 · 비대칭</span>
+        <span class="pill emerald">🎨 Manny Trembley · Adam Carlson</span>
+        <span class="pill">📘 Chip Theory Games / 히트 게임즈 규칙서 v1.0</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">빠른 목차 바로가기</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-overview" class="chip-link">📦 개요·구성물</a>
+        <a href="#sec-setup" class="chip-link">⚙️ 기본 모드 준비</a>
+        <a href="#sec-concepts" class="chip-link">🗺️ 부대·해안·이동/배치</a>
+        <a href="#sec-round" class="chip-link">🔄 라운드 1~4단계</a>
+        <a href="#sec-actions" class="chip-link">🎲 5단계 행동·대이동·천리안</a>
+        <a href="#sec-combat" class="chip-link">⚔️ 피해·6단계 승점·종료</a>
+        <a href="#sec-factions" class="chip-link">🛡️ 5+2 진영 개요</a>
+        <a href="#sec-solo-setup" class="chip-link">🤖 1인/협력 세팅</a>
+        <a href="#sec-solo-threat" class="chip-link">🌋 위협·혼돈 주사위</a>
+        <a href="#sec-solo-ai" class="chip-link">⚙️ AI 행동·산개·우선순위</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 에라타 &amp; FAQ</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 기본 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content">
+
+      <!-- 라운드 흐름 배너 -->
+      <div class="flow-bar">
+        <div class="flow-node"><strong>1. 정리</strong><span>라운드 주사위·선 전달</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>2. 보너스 행동</strong><span>지역 순서·최다 부대</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>3. 전투 대비</strong><span>+2명·정찰·코라+1</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>4. 주사위 선택</strong><span>드래프트·최하위 보너스</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>5. 행동</strong><span>행동·대이동·고용·천리안</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>6. 승점</strong><span>점령·지배+1·30점 종료</span></div>
+      </div>
+
+      <!-- 섹션 1: 개요 및 구성물 -->
+      <h2 id="sec-overview" class="section-header">📦 1. 게임 개요 · 구성물 · 코라 제한</h2>
+      <p><strong>뤄스(Wroth)</strong>에서 각 플레이어는 고유한 전투 방식과 정예 부대를 지닌 문화를 대표해 드러전 반도의 고지를 점령합니다. 주사위 드래프트로 행동을 수행하며, 경쟁 모드에서는 <strong>승점 30점 이상</strong>에 도달한 진영이 나오면 해당 라운드 종료 후 게임이 끝납니다.</p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>게임 모드 2종</h4>
+          <ul>
+            <li><strong>기본 모드 (경쟁 2~4인):</strong> 각자 진영 1개를 선택해 승점 30점 이상을 목표로 경쟁합니다.</li>
+            <li><strong>1인/협력 모드 (1~4인):</strong> 플레이어들이 힘을 모아 AI 진영 1개를 상대로 시나리오 임무를 달성합니다.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>핵심 구성물 수량</h4>
+          <ul>
+            <li>지도 매트 1 · 승점 표시 매트 1 · 진영 매트 5(앞: 플레이어 / 뒤: AI)</li>
+            <li>일반 부대 마커 <strong>130개</strong> (5진영 × 26개) · 정예 부대 주사위 <strong>36개</strong></li>
+            <li>행동 주사위 <strong>9개</strong> · 천리안 주사위 <strong>5개</strong> · 코라 보석 <strong>20개</strong></li>
+            <li>특수 능력 카드 15 · 시나리오 카드 15 · 승점 토큰 11 · 참조 카드 4</li>
+            <li>선 플레이어 토큰 1 · 목표 토큰 2 · AI 배치 거점 토큰 1 · 라운드 주사위(6면) 1 · 혼돈 주사위(8면) 1</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <strong>💎 코라 보석 20개 엄격 제한 (더미가 다 떨어졌을 때):</strong> 코라는 20개로 철저히 제한되며 사용한 코라는 중앙 더미로 반환합니다.
+        <ul>
+          <li><strong>여러 플레이어가 동시에 가져갈 때(예: 3단계):</strong> 더미가 바닥날 때까지 <strong>선 플레이어부터 순서대로 1개씩</strong> 가져갑니다(1인/협력 모드에서는 <strong>AI가 가장 마지막</strong>).</li>
+          <li><strong>한 플레이어가 가져갈 때 부족한 경우:</strong> 더미에 남은 만큼만 가져가고 나머지는 포기합니다.</li>
+        </ul>
+      </div>
+
+      <!-- 섹션 2: 게임 준비 -->
+      <h2 id="sec-setup" class="section-header">⚙️ 2. 기본 모드(경쟁 2~4인) 게임 준비</h2>
+      <ol>
+        <li><strong>게임판 준비:</strong> 테이블 중앙에 지도 매트와 승점 표시 매트를 놓습니다.
+          <ul>
+            <li>각 플레이어는 지도의 <strong>상·하·좌·우 4개 배치 구역</strong> 중 하나를 선택합니다.</li>
+            <li>인원수에 맞는 <strong>행동 주사위</strong>만 준비하고 나머지는 상자로 돌려놓습니다: <code>2~3인 = 7개</code> / <code>4인 = 9개</code>.</li>
+            <li>지도에서 번호(1~8번)가 표시된 각 지역에 <strong>승점 토큰을 무작위로 1개씩</strong> 놓습니다(남는 토큰은 상자로).</li>
+          </ul>
+        </li>
+        <li><strong>진영 결정 &amp; 매트 세팅:</strong> 진영을 선택하고 매트를 <strong>플레이어 면</strong>이 앞면으로 오도록 놓습니다.
+          <ul>
+            <li><em>구분법:</em> AI 면에는 정예 부대 영역에 <code>A / B / C</code>칸이, 천리안 주사위 영역 위에 <code>AI</code>가 표기되어 있습니다.</li>
+            <li>해당 진영의 일반 부대 마커 <strong>25개</strong>, 정예 부대 주사위, 천리안 주사위를 매트에 놓습니다.</li>
+            <li>남은 일반 부대 마커 <strong>1개(26번째)</strong>는 승점 표시 매트 옆에 두어 현재 승점을 표시합니다.</li>
+            <li>해당 진영의 <strong>특수 능력 카드 3장 중 1장</strong>을 선택해 능력 면이 앞면이 되도록 매트 옆에 놓습니다(나머지 2장은 상자로). <em>초심자 배려 규칙: 숙련자와 함께할 경우 초심자는 2장을 선택해도 좋습니다.</em></li>
+          </ul>
+        </li>
+        <li><strong>시작 부대 배치:</strong> 각 플레이어는 일반 부대원 <strong>3명</strong>을 자신의 배치 구역에 놓습니다.</li>
+        <li><strong>선 플레이어 결정:</strong> 무작위로 선 플레이어를 정해 선 플레이어 토큰을 받고 시계 방향으로 진행합니다.</li>
+      </ol>
+
+      <!-- 섹션 3: 핵심 개념 -->
+      <h2 id="sec-concepts" class="section-header">🗺️ 3. 부대 · 지도 · 해안 지역 · 이동/배치/집합</h2>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:140px;">구분</th>
+            <th>세부 규칙 및 주의사항</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>일반 부대원</strong><br>(25명 시작)</td>
+            <td>진영마다 명칭은 다르지만 규칙은 동일합니다. <strong>생명력(HP) = 1</strong>이며 제한된 자원입니다. 피해 1을 받아 쓰러지면 지도에서 제거되어 매트 옆 <strong>버림 영역</strong>에 놓입니다.</td>
+          </tr>
+          <tr class="row-violet">
+            <td><strong>정예 부대원</strong><br>(주사위 표시)</td>
+            <td><strong>정예 부대 주사위는 어떠한 경우에도 굴리지 않습니다!</strong> 눈금은 남은 <strong>생명력(HP)</strong>을 나타냅니다. 처음 배치 시 <strong>가장 높은 값</strong>으로 놓고, 피해 1마다 눈금을 1씩 줄입니다. 눈금이 0이 되면 지도에서 제거되어 <strong>진영 매트로 복귀</strong>하며 코라로 다시 고용할 수 있습니다.</td>
+          </tr>
+          <tr>
+            <td><strong>지도 &amp; 인접</strong></td>
+            <td>굵은 흰색 경계선을 서로 맞댄 지역 또는 <strong>양방향 화살표 다리</strong>로 연결된 지역은 인접합니다. 1~8번 <strong>지역 순서 번호</strong>는 지도에 인쇄되어 불변이며(승점 가치와 무관), 보너스 행동·승점 처리·동률 기준 순서로 사용합니다.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>해안 지역 &amp;<br>4개 배치 구역</strong></td>
+            <td>
+              중앙 고원을 둘러싼 하나의 거대한 지역이며, 4개 배치 구역(남·서 뱃나루 / 북·동 천막)은 독립 지역이 아닌 <strong>해안 지역의 일부</strong>입니다.<br>
+              • <strong>공격/피해 불가:</strong> 해안 지역(배치 구역 포함) 부대는 공격할 수 없으며, 공격 대상이 되거나 피해를 입지도 않습니다. 단, 능력/시나리오 판정 시 <strong>"전장에 있는 상태"</strong>로 간주합니다.<br>
+              • <strong>인접 및 일방통행:</strong> 해안 지역은 <strong>1~6번 지역과 인접</strong>하므로 배치 구역에서 1~6번 어느 지역으로든 바로 이동할 수 있습니다. 단, <strong>한 번 이탈한 부대는 해안 지역으로 돌아올 수 없습니다.</strong>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>다지역 이동</strong></td>
+            <td>특수 능력으로 한 번에 2개 이상 지역을 이동하면, 1회의 확장 이동이 아니라 <strong>여러 번의 단일 이동</strong>이 연속 발생한 것으로 간주합니다(이동에 반응하는 능력 처리 시 중요).</td>
+          </tr>
+          <tr>
+            <td><strong>이동 vs 배치</strong></td>
+            <td>
+              • <strong>이동:</strong> 지도에서 인접한 지역으로 위치를 옮기는 것.<br>
+              • <strong>배치:</strong> 진영 매트 등 다른 곳에서 지도에 놓는 것. <em>주의: 지도 위 부대원을 집합시킨 뒤 원래 지역과 인접한 지역에 놓더라도 이동이 아니라 <strong>배치</strong>로 간주합니다.</em>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>부대 "집합"</strong></td>
+            <td>집합 지시가 있을 때는 ① 자신의 진영 매트, ② 지도 위 지역(들), ③ 버림 영역에 있는 자신의 부대원을 <strong>원하는 조합</strong>으로 데려올 수 있습니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>🛡️ 플레이어 탈락 없음:</strong> 게임 종료 전까지 모든 플레이어는 계속 참여합니다. 지도에 부대원이 1명도 남지 않더라도 행동 주사위를 선택하고 차례를 진행하거나 코라로 새 부대원을 배치할 수 있습니다.
+      </div>
+
+      <!-- 섹션 4: 라운드 1~4단계 -->
+      <h2 id="sec-round" class="section-header">🔄 4. 라운드 진행 (1~4단계: 정리 · 보너스 · 대비 · 드래프트)</h2>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:130px;">단계</th>
+            <th>진행 절차</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge-type bt-slate">1단계</span><br><strong>정리</strong></td>
+            <td>
+              ① 라운드 표시 주사위를 현재 라운드 값으로 바꿉니다(<strong>6라운드 이후에는 6 유지</strong>).<br>
+              ② 선 플레이어 토큰을 시계 방향 다음 플레이어에게 전달합니다(<strong>1라운드는 예외</strong>).
+            </td>
+          </tr>
+          <tr class="row-emerald">
+            <td><span class="badge-type bt-emerald">2단계</span><br><strong>보너스 행동</strong></td>
+            <td>
+              지도의 각 지역을 <strong>지역 순서 번호(1→8)</strong>대로 확인합니다. 승점 토큰에 4가지 행동 기호(채굴·확장·전개·전투) 중 하나가 표시된 지역에서 <strong>부대원이 가장 많은 플레이어</strong>가 해당 보너스 행동을 수행합니다.<br>
+              • 최다 부대원 플레이어가 <strong>2명 이상 동률이면 아무도 수행하지 않습니다.</strong><br>
+              • 승점 토큰의 숫자는 무시합니다(승점 단계 전용).
+            </td>
+          </tr>
+          <tr>
+            <td><span class="badge-type bt-violet">3단계</span><br><strong>전투 대비</strong><br><em>(동시 진행 가능)</em></td>
+            <td>
+              각 플레이어는 다음 3가지를 처리합니다:<br>
+              • <strong>증원:</strong> 일반 부대원 <strong>2명</strong>을 자신의 배치 구역에 배치.<br>
+              • <strong>정찰:</strong> 자신의 <strong>천리안 주사위</strong>를 굴려 새 눈금이 보이도록 진영 매트에 배치(지난 라운드 미사용 주사위도 반드시 다시 굴림).<br>
+              • <strong>보급:</strong> 중앙 더미에서 <strong>코라 1개</strong> 획득.
+            </td>
+          </tr>
+          <tr class="row-amber">
+            <td><span class="badge-type bt-amber">4단계</span><br><strong>주사위 선택</strong><br><em>(드래프트)</em></td>
+            <td>
+              행동 주사위 전체(2~3인 7개 / 4인 9개)를 굴려 중앙 선택 공간에 놓습니다. 선 플레이어부터 시계 방향으로 1개씩 골라 눈금 그대로 진영 매트에 가져갑니다.<br>
+              • <strong>3~4인:</strong> 모든 플레이어가 <strong>2개씩</strong> 가져갈 때까지 진행 → 마지막 남은 <strong>3번째 주사위</strong>는 현재 <strong>승점이 가장 낮은 플레이어</strong>가 가져갑니다.<br>
+              • <strong>2인 전용 규칙:</strong> 각 플레이어가 <strong>3개씩</strong> 선택 → 마지막 남은 <strong>4번째 주사위</strong>는 <strong>승점이 가장 낮은 플레이어</strong>가 가져갑니다.<br>
+              • <strong>최하위 동률 시:</strong> 승점이 가장 낮은 플레이어가 2명 이상이면 <strong>아무도 마지막 주사위를 가져가지 않습니다.</strong>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 섹션 5: 5단계 행동 -->
+      <h2 id="sec-actions" class="section-header">🎲 5. 5단계: 행동 (행동 주사위 · 대이동 · 고용 · 천리안)</h2>
+      <p>선 플레이어부터 시계 방향으로 차례를 진행합니다. 자신의 차례에는 아래 항목을 <strong>원하는 순서</strong>로 처리합니다:</p>
+      <ul>
+        <li><strong>행동 주사위 1개 발동 또는 대이동 행동 (필수):</strong> 선택한 행동 주사위 1개의 효과를 수행하거나(원치 않으면 그냥 버리기 가능), 미사용 주사위 2개로 대이동 행동을 수행합니다. 사용한 주사위는 중앙으로 반환합니다.</li>
+        <li><strong>코라 사용 (선택 · 횟수 무제한):</strong> 자기 차례 중 언제든 보유 코라로 정예 부대원 고용 및 진영 능력 구입 가능.</li>
+        <li><strong>천리안 주사위 발동 (선택 · 1회):</strong> 자기 차례 중 진영 매트에서 천리안 주사위를 제거해 효과 발동.</li>
+        <li><strong>진영 특수 능력 카드 발동 (선택):</strong> 별도 지시가 없는 한 자기 차례에만 사용 가능.</li>
+      </ul>
+
+      <div class="warn-box">
+        <strong>⏭️ 차례 건너뛰기 주의:</strong> 남은 행동 주사위가 없는 플레이어는 차례를 건너뜁니다. <strong>차례를 건너뛸 때는 정예 부대원 고용이나 천리안 주사위 사용을 할 수 없습니다!</strong> 모든 플레이어의 행동 주사위가 소진되면 즉시 행동 단계가 끝납니다.
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🎲 행동 주사위 4종 효과</h4>
+          <table class="rule-table" style="margin:0;">
+            <tbody>
+              <tr><td style="width:62px;"><span class="c-violet">채굴</span></td><td>코라 더미에서 <strong>코라 1개</strong> 획득.</td></tr>
+              <tr><td><span class="c-emerald">확장</span></td><td>진영 매트의 일반 부대원 <strong>최대 2명</strong>을 현재 <strong>자신의 부대원이 1명 이상 있는 지역</strong>에 배치.</td></tr>
+              <tr><td><span class="c-amber">전개</span></td><td>자신의 부대원 <strong>최대 2명</strong>을 한 지역에서 인접 지역 한 곳으로 이동 <strong>또는</strong> 매트의 일반 부대원 <strong>2명</strong>을 배치 구역에 배치.</td></tr>
+              <tr><td><span class="c-crimson">전투</span></td><td>자신이 점유한 지역 또는 그에 인접한 지역 한 곳을 공격해 <strong>피해 1</strong>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mini-card">
+          <h4>👁️ 천리안 주사위 4종 효과 (행동 외 별개)</h4>
+          <table class="rule-table" style="margin:0;">
+            <tbody>
+              <tr><td style="width:62px;"><span class="c-violet">채굴</span></td><td>코라 더미에서 <strong>코라 1개</strong> 획득.</td></tr>
+              <tr><td><span class="c-crimson">타격</span></td><td><strong>아무 지역이나</strong>(해안 제외) 공격해 <strong>피해 1</strong>.</td></tr>
+              <tr><td><span class="c-crimson">맹공</span></td><td>자신이 점유한 지역 또는 인접 지역 한 곳을 공격해 <strong>피해 2</strong>.</td></tr>
+              <tr><td><span class="c-amber">반복</span></td><td><strong>방금 수행한 행동</strong>을 즉시 한 번 더 수행 (대이동도 다른 지역에서 다시 수행 가능).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="tip-box" style="margin:0;">
+          <strong>🏃 대이동 행동 (Exodus):</strong> 일반 행동 대신 <strong>미사용 주사위 2개</strong>(천리안 주사위 포함 가능)를 면에 상관없이 포기합니다. <strong>한 지역</strong>을 선택해 그곳에 있는 자신의 부대원을 <strong>원하는 수만큼</strong> 인접한 지역 <strong>한 곳 또는 여러 곳</strong>으로 이동합니다. <em>(능력 판정 시 "행동"으로 간주)</em>
+        </div>
+        <div class="info-box" style="margin:0;">
+          <strong>💎 정예 고용 &amp; 진영 능력 구입:</strong> 코라를 지불해 진영 매트에 있는 정예 부대원을 고용해 <strong>즉시 배치</strong>(고유 배치 위치가 없으면 배치 구역에 배치)하거나 진영 능력을 구입합니다. 지도에 놓을 수 있고 매트에 있는 정예만 고용 가능합니다. <em>("행동"으로 간주되지 않음)</em>
+        </div>
+      </div>
+
+      <!-- 섹션 6: 공격·피해·승점 -->
+      <h2 id="sec-combat" class="section-header crimson">⚔️ 6. 공격과 피해 · 6단계 승점 및 게임 종료</h2>
+
+      <h3>공격과 피해 처리 규칙</h3>
+      <ul>
+        <li><strong>피해 단위와 분배:</strong> 어떤 방식으로든 피해는 항상 <strong>1 단위</strong>로 계산합니다. 공격은 특정 지역의 <strong>특정 진영 1곳</strong>을 대상으로 하며, 공격자가 피해를 1 단위로 나누어 그 진영 부대원 일부 또는 전부에게 원하는 대로 분배합니다.</li>
+        <li><strong>공격 vs 기타 피해:</strong> 공격은 항상 피해를 입히지만, 별도 설명이 없는 한 기타 능력으로 입히는 피해는 "공격"으로 간주되지 않습니다.</li>
+        <li><strong>자해 및 임의 제거 금지:</strong> 자신의 진영을 공격하거나 피해를 입힐 수 없으며, 자신의 부대원을 마음대로 버릴 수 없습니다.</li>
+      </ul>
+
+      <h3>6단계: 승점 계산 및 승리 조건</h3>
+      <p>지도의 각 지역을 <strong>지역 순서 번호(1→8)</strong>대로 확인하며 승점을 계산합니다(승점 토큰의 보너스 기호는 무시):</p>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:130px;">항목</th>
+            <th>득점 조건 및 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-violet">
+            <td><strong>점령 (Control)</strong></td>
+            <td>해당 지역 내 부대원이 <strong>가장 많은 플레이어</strong>가 그 지역 승점 토큰에 표시된 승점 획득. <em>(최다 동률 2명 이상이면 아무도 미획득)</em></td>
+          </tr>
+          <tr class="row-emerald">
+            <td><strong>지배 (Dominate)</strong></td>
+            <td>점령한 플레이어의 부대 외에 해당 지역에 <strong>다른 부대가 전혀 없다면 +1점 추가</strong>.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>정예 추가 승점</strong></td>
+            <td>점령하거나 지배한 지역에서 승점 기호(<code>#</code>)가 있는 정예 부대원마다 <code>#</code>점 추가 획득. <strong>단, 각 지역에서 정예 부대 종류별로 1회만 적용</strong>됩니다(예: 한 지역에 스토익이 2명 있어도 보너스는 1회만).</td>
+          </tr>
+          <tr class="row-crimson">
+            <td><strong>게임 종료 &amp;<br>동점 처리</strong></td>
+            <td>승점 <strong>30점 이상</strong>인 플레이어가 나오면 해당 라운드 종료 후 게임 끝!<br>
+            ① 최고 승점 → ② 가장 많은 지역(<strong>해안 지역 제외</strong>)을 점령한 플레이어 → ③ 가위바위보 또는 공동 승리.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 섹션 7: 진영 개요 -->
+      <h2 id="sec-factions" class="section-header">🛡️ 7. 진영 개요 (기본 5진영 + 확장 2진영)</h2>
+      <p>모든 기본 진영은 일반 부대 마커 <strong>26개</strong>(병력 25 + 승점 추적 1)와 <strong>특수 능력 카드 3장</strong>(게임 시작 시 1장 선택, 일회성 또는 지속 효과)을 가집니다.</p>
+
+      <div class="faction-grid">
+        <div class="faction-card">
+          <div class="faction-header aldan">
+            <h3 class="faction-title">앨던 (Aldan)</h3>
+            <span class="faction-badge">정예 6 · 주황(규칙서:갈색)</span>
+          </div>
+          <div class="faction-body">
+            <strong>테마:</strong> 질서와 의식을 중시하는 불멸의 고대 부족.<br>
+            <strong>정예 주사위 (6):</strong> 엘러긴트 (3), 윈덴 (3)<br>
+            <strong>특수 능력 예시:</strong> <em>은신술</em>(게임 중 1회, 라운드 끝까지 피해 면역 — 언제든 사용 가능)
+          </div>
+        </div>
+
+        <div class="faction-card">
+          <div class="faction-header guild">
+            <h3 class="faction-title">길드 (Guild)</h3>
+            <span class="faction-badge">정예 6 · 분홍(규칙서:암청)</span>
+          </div>
+          <div class="faction-body">
+            <strong>테마:</strong> 용병·비밀 정보·코라 강탈에 능한 그림자 조직.<br>
+            <strong>정예 주사위 (6):</strong> 스텔렌 (3, 공격 시 코라 강탈), 크라이센 (3, 지도의 크라이센 수만큼 피해)<br>
+            <strong>특수 능력 예시:</strong> <em>금고를 열어라</em>(2R+ 1회, 코라 10개 획득), <em>위험한 고용</em>
+          </div>
+        </div>
+
+        <div class="faction-card">
+          <div class="faction-header koda">
+            <h3 class="faction-title">코다 (Koda)</h3>
+            <span class="faction-badge">정예 9 · 빨간색</span>
+          </div>
+          <div class="faction-body">
+            <strong>테마:</strong> 곰 영혼(코다콘)의 분노와 함정을 쓰는 섬 전사들.<br>
+            <strong>정예 주사위 (9):</strong> 그리즐드 (3, 이동 전 공격·공격 보너스), 함정꾼 (6, 뒷면 배치 후 적 침입 시 발동)<br>
+            <strong>주의:</strong> 함정꾼 발동 후에는 진영 매트로 복귀(공식 에라타).
+          </div>
+        </div>
+
+        <div class="faction-card">
+          <div class="faction-header uglan">
+            <h3 class="faction-title">우글란 (Ooglan)</h3>
+            <span class="faction-badge">정예 6 · 흰색</span>
+          </div>
+          <div class="faction-body">
+            <strong>테마:</strong> 혼돈과 악의의 화신, 호드(일반)와 기생충 활용.<br>
+            <strong>정예 주사위 (6):</strong> 카른 (3), 이름 없는 자 (3, 공격 시 남은 생명력만큼 피해 · 호드 1 버려 HP +1 회복)<br>
+            <strong>특수 능력 예시:</strong> <em>눈에는 눈</em>(1회, 점유 지역 모든 부대원 쓰러뜨림), <em>기생충</em>
+          </div>
+        </div>
+
+        <div class="faction-card">
+          <div class="faction-header runen">
+            <h3 class="faction-title">루넨 (Runen)</h3>
+            <span class="faction-badge">정예 9 · 초록색</span>
+          </div>
+          <div class="faction-body">
+            <strong>테마:</strong> 불굴의 거점 방어와 원한으로 밀어붙이는 정복자.<br>
+            <strong>정예 주사위 (9):</strong> 스토익 (3, 방어/승점), 광부 (3, 보너스 단계 코라 획득), 램 (3, 이동 후 적/아군 밀어내기)
+          </div>
+        </div>
+
+        <div class="faction-card">
+          <div class="faction-header paldane">
+            <h3 class="faction-title">팔데인 (Paldane) · 확장</h3>
+            <span class="faction-badge">확장 진영</span>
+          </div>
+          <div class="faction-body">
+            <strong>테마:</strong> 빛나는 갑옷과 강력한 방패, 무너지지 않는 막사를 세워 명예를 지키는 기사단.
+          </div>
+        </div>
+
+        <div class="faction-card" style="grid-column: 1 / -1;">
+          <div class="faction-header vena">
+            <h3 class="faction-title">베나 (Vena) · 확장</h3>
+            <span class="faction-badge">확장 진영</span>
+          </div>
+          <div class="faction-body">
+            <strong>테마:</strong> 하이퍼보리아 숲과 지하 세계의 어둠의 힘으로 주문·저주와 능력 강탈을 구사하는 북부 망명자들.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: 1인/협력 모드 (AI) ==================== -->
+    <div id="tab-solo" class="tab-content" style="display: none;">
+      <div class="exp-banner">
+        <h2 class="exp-title">🤖 1인/협력 모드 (1~4인 vs AI 진영)</h2>
+        <p class="exp-sub">플레이어 1~4인이 하나의 공동 승점과 시나리오 임무를 공유하며 AI 진영 1개를 상대로 싸웁니다. 별도 언급이 없는 규칙은 기본 모드를 따릅니다.</p>
+      </div>
+
+      <h2 id="sec-solo-setup" class="section-header">⚙️ 1. 1인/협력 모드 준비 · 일반 부대 배치표 · 시나리오 카드</h2>
+      <ol>
+        <li><strong>행동 주사위 &amp; 라운드/혼돈 주사위 세팅:</strong> 인원수에 맞게 행동 주사위를 준비합니다(아래 표 참조). 라운드 표시 주사위는 <code>1</code>로 둡니다.</li>
+        <li><strong>AI 배치 거점 결정:</strong> 8면체 <strong>혼돈 주사위</strong>를 굴려 나온 지역에 <strong>AI 배치 거점 토큰</strong>을 놓습니다. 그다음 혼돈 주사위를 <strong>다시 굴려</strong> 모두가 볼 수 있게 둡니다(1라운드 시작 값).</li>
+        <li><strong>진영 &amp; 시나리오 선택:</strong> AI 진영(AI 면 사용, 일반 부대 25명 + 승점 마커 1개, <strong>특수 능력 카드 미사용</strong>)과 해당 AI의 시나리오 카드 1장을 선택합니다. 플레이어들은 각자 진영을 고르고 <strong>공동 승점 마커 1개</strong>만 승점 표시 매트에 둡니다.</li>
+        <li><strong>승점 토큰 &amp; 시나리오 준비:</strong> 시나리오 카드의 <em>준비</em> 지시대로 승점 토큰과 특수 요소를 배치한 뒤, 토큰이 없는 지역에 남은 승점 토큰을 무작위로 놓습니다.</li>
+        <li><strong>시작 부대 배치:</strong> 플레이어는 아래 배치표만큼 자신의 배치 구역에 배치합니다. <strong>AI 진영은 인원수와 무관하게 배치 거점에 일반 부대원 4명을 배치</strong>합니다. 선 플레이어는 플레이어 중에서 무작위 결정합니다.</li>
+      </ol>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th>플레이어 인원수</th>
+            <th>행동 주사위 수</th>
+            <th>준비 시 가져가는 부대원</th>
+            <th>준비 시 시작 배치</th>
+            <th>3단계 라운드당 증원</th>
+            <th>AI 총 차례 수 (5단계)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-violet"><td><strong>1인 (솔로)</strong></td><td><code>4개</code> (플레이어 3 / AI 1)</td><td><strong>20명</strong></td><td><strong>4명</strong></td><td>1명</td><td><strong>총 3차례</strong> (1+1+1)</td></tr>
+          <tr><td><strong>2인 협력</strong></td><td><code>5개</code> (각 2 / AI 1)</td><td><strong>15명</strong></td><td><strong>3명</strong></td><td>1명</td><td><strong>2세트 (총 4차례)</strong></td></tr>
+          <tr><td><strong>3인 협력</strong></td><td><code>7개</code> (각 2 / AI 1)</td><td><strong>12명</strong></td><td><strong>2명</strong></td><td>1명</td><td><strong>2세트 (총 6차례)</strong></td></tr>
+          <tr><td><strong>4인 협력</strong></td><td><code>9개</code> (각 2 / AI 1)</td><td><strong>10명</strong></td><td><strong>1명</strong></td><td>1명</td><td><strong>2세트 (총 8차례)</strong></td></tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>📜 시나리오 카드 6요소:</strong> <strong>개요</strong>(카드 뒷면 배경) · <strong>제목</strong> · <strong>이벤트</strong>(기본 규칙을 대체하는 특별 규칙) · <strong>임무</strong>(승리 조건 — 한쪽에 임무가 2개+이면 1개만 달성해도 승리) · <strong>준비</strong>(승점 토큰·특수 배치) · <strong>혼돈 주사위 일람표</strong>(1~8번 효과).
+      </div>
+
+      <h2 id="sec-solo-threat" class="section-header">🌋 2. 위협 수치 &amp; AI 라운드 진행 (1~4단계)</h2>
+
+      <div class="tip-box">
+        <strong>🔥 위협(Threat) 계산 공식:</strong> 지역별로 존재하는 <strong>모든 플레이어 진영 부대원 합산</strong> = <code>일반 부대원 × 1</code> + <code>정예 부대원 × 3</code> (플레이어 부대가 없으면 <code>0</code>).<br>
+        <strong>동률 우선순위:</strong> 위협이 가장 높은 지역이 2곳 이상이면 별도 지시가 없는 한 <strong>지역 번호가 가장 낮은 지역</strong>을 선택합니다.
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:130px;">단계</th>
+            <th>1인/협력 모드 변경 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-crimson">
+            <td><span class="badge-type bt-crimson">1단계</span><br><strong>AI 정리</strong></td>
+            <td>
+              ① 2라운드부터 라운드 표시 주사위 +1(최대 6 유지), 선 플레이어 토큰 시계 방향 전달.<br>
+              ② 별도 지시가 없으면 <strong>배치 거점 토큰을 오름차순 다음 지역으로 이동</strong>(<code>8 → 1</code>).<br>
+              ③ <strong>라운드 표시 주사위 값만큼 반복</strong>: [<strong>혼돈 주사위 현재 숫자 효과 처리</strong> → <strong>혼돈 주사위 값 +1</strong>(<code>8 → 1</code>)].<br>
+              <em>예: 1R=1회(4번→5), 2R=2회(5,6번→7), 3R=3회(7,8,1번→2) … 6R 이상=6회!</em>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="badge-type bt-emerald">2단계</span><br><strong>보너스 행동</strong></td>
+            <td><strong>1라운드에는 건너뜁니다</strong>(AI는 1라운드에 승점 토큰 보너스 불가). AI가 보너스 행동을 획득하면 AI 행동 주사위 규칙대로 처리합니다.</td>
+          </tr>
+          <tr>
+            <td><span class="badge-type bt-violet">3단계</span><br><strong>전투 대비</strong></td>
+            <td>
+              플레이어 전원(증원 <strong>1명</strong>·정찰·코라 1) 완료 후 <strong>AI가 마지막 순서로</strong> 처리:<br>
+              • <strong>증원:</strong> 배치 거점에 <strong>플레이어 수만큼</strong> 일반 부대원 배치.<br>
+              • <strong>정찰:</strong> AI 천리안 주사위를 굴려 AI 매트에 배치. &nbsp;• <strong>보급:</strong> 코라 1개 획득.
+            </td>
+          </tr>
+          <tr>
+            <td><span class="badge-type bt-amber">4단계</span><br><strong>주사위 선택</strong></td>
+            <td>1인 게임은 플레이어가 <strong>3개</strong> 선택(2~4인은 각 2개). 승점 최하위 규칙을 쓰지 않고, <strong>선택되지 않은 마지막 주사위 1개를 AI가 첫 번째 행동 주사위로 획득</strong>합니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="sec-solo-ai" class="section-header crimson">⚙️ 3. 5단계 AI 차례 · 주사위 · 산개 · 우선순위 · 협력 승점</h2>
+
+      <h3>AI 차례 순서 &amp; 진행 흐름</h3>
+      <ul>
+        <li>모든 플레이어가 1차례씩 마친 뒤 <strong>AI가 항상 마지막 순서</strong>로 <strong>플레이어 수만큼 연속 차례(1세트)</strong>를 진행합니다(차례를 건너뛴 인원도 포함). <strong>1인 모드=총 3차례</strong> / <strong>협력 모드=총 2세트</strong> (대이동 사용 시에도 AI 총 차례 수는 불변!).</li>
+        <li><strong>AI 행동 순서:</strong>
+          <ol>
+            <li><strong>정예 고용 (첫 번째 AI 차례 시작 시 &amp; 코라 획득 시):</strong> 보유 코라로 고용 가능한 정예 부대원을 배치 거점에 즉시 모두 고용합니다.</li>
+            <li><strong>행동 주사위 발동 &amp; 재굴림:</strong> 보유 중인 AI 행동 주사위 효과를 수행한 뒤, <strong>중앙에 반환하지 않고 다시 굴려</strong> 다음 차례 행동을 결정합니다(행동 단계 종료 시 반환).</li>
+            <li><strong>AI 천리안 주사위 (라운드 1번째 행동 직후):</strong> 라운드의 첫 번째 행동을 수행하자마자 가능하면 즉시 발동하고 옆으로 치웁니다. <strong>첫 번째 차례 직후 사용할 수 없다면 이번 라운드 천리안 기회는 사라집니다.</strong></li>
+          </ol>
+        </li>
+      </ul>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🤖 AI 행동 주사위 4종</h4>
+          <table class="rule-table" style="margin:0;">
+            <tbody>
+              <tr><td style="width:54px;"><span class="c-violet">채굴</span></td><td>코라 <strong>2개</strong> 획득 → 사용 가능 시 즉시 고용.</td></tr>
+              <tr><td><span class="c-emerald">확장</span></td><td>AI 부대원이 1명+ 있는 지역 중 <strong>위협 최고 지역</strong>(동률: 최저 번호)에 일반 부대원 <strong>4명</strong> 배치(부족 시 가능한 만큼).</td></tr>
+              <tr><td><span class="c-amber">전개</span></td><td>AI 부대원이 <strong>가장 많은 지역</strong>을 <strong>산개</strong>.</td></tr>
+              <tr><td><span class="c-crimson">전투</span></td><td>AI 점유 또는 인접 지역 중 <strong>위협 최고 지역</strong> 공격 피해 1 → <strong>1회 더 반복</strong>(2차 공격 전 위협 재계산).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mini-card">
+          <h4>👁️ AI 천리안 주사위 4종</h4>
+          <table class="rule-table" style="margin:0;">
+            <tbody>
+              <tr><td style="width:54px;"><span class="c-violet">채굴</span></td><td>코라 <strong>2개</strong> 획득 → 사용 가능 시 즉시 고용.</td></tr>
+              <tr><td><span class="c-crimson">타격</span></td><td>전체 <strong>위협 최고 지역</strong> 공격 피해 1 → <strong>1회 더 반복</strong>(위협 재계산).</td></tr>
+              <tr><td><span class="c-crimson">맹공</span></td><td>점유/인접 지역 중 <strong>위협 최고 지역</strong> 공격 <strong>피해 2</strong> → <strong>1회 더 반복</strong>(위협 재계산).</td></tr>
+              <tr><td><span class="c-amber">반복</span></td><td>방금 1번째 차례에 발동한 행동 주사위 효과 반복(위협/조건 재확인).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3>AI 핵심 4대 알고리즘 (산개 · 코라 · 피해 · 집합)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:130px;">알고리즘</th>
+            <th>세부 우선순위 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-amber">
+            <td><strong>산개 (Dispersal)</strong></td>
+            <td>
+              ① <strong>정예 이동:</strong> 원래 지역의 정예 부대원 <strong>전부</strong>를 위협이 가장 높은 인접 지역(동률: 최저 번호)으로 이동.<br>
+              ② <strong>일반 분산:</strong> 인접 지역 중 <strong>지역 번호가 가장 낮은 곳부터 오름차순</strong>으로 일반 부대원 1명씩 순환 이동(원래 지역에 <strong>일반 부대원 1명만 남을 때까지</strong> 반복).<br>
+              ③ <strong>잔류:</strong> 마지막 일반 부대원 1명은 원래 지역에 그대로 남김.
+            </td>
+          </tr>
+          <tr class="row-violet">
+            <td><strong>AI 코라 처리</strong></td>
+            <td>
+              AI 진영 매트 정예 칸의 우선순위 알파벳(<code>A → B → C</code>) 및 <strong>좌측 → 우측</strong> 순서로 고용 가능한 정예를 배치 거점에 배치합니다(남은 코라로 더 이상 고용 불가할 때까지 반복).<br>
+              • 알파벳이 없는 진영 매트 <strong>특수 능력</strong>은 코라로 구입하지 않으며 <strong>혼돈 주사위로만</strong> 발동합니다.
+            </td>
+          </tr>
+          <tr class="row-crimson">
+            <td><strong>AI 피해 처리</strong></td>
+            <td>
+              • 일반 부대원보다 <strong>정예 부대원에게 우선</strong> 피해를 입힙니다(정예 2명+이면 플레이어가 대상 선택).<br>
+              • 기본 모드와 달리 한 지역에서 <strong>서로 다른 플레이어 진영에 나누어</strong> 피해를 입힐 수 있습니다.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>AI 부대 집합</strong></td>
+            <td>① <strong>버림 영역</strong>(쓰러진 부대원) → ② <strong>미배치 부대원</strong>(진영 매트) → ③ <strong>지도 지역</strong>(가장 낮은 지역 번호부터 오름차순).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="warn-box">
+        <strong>🏆 6단계 협력 승점 주의 (점령 vs 지배):</strong>
+        <ul>
+          <li><strong>점령:</strong> 해당 지역에 있는 <strong>모든 플레이어의 부대원 합산</strong> vs AI 부대원 수를 비교합니다.</li>
+          <li><strong>지배 (+1점):</strong> <strong>각 플레이어 진영을 따로 취급</strong>합니다! 지역에 AI가 없더라도 서로 다른 플레이어 진영의 부대원이 섞여 있으면 <strong>지배 보너스를 받지 못합니다.</strong></li>
+          <li><strong>승리 판정:</strong> 승점 단계가 끝나기 전 시나리오 임무를 확인해 달성한 쪽이 승리합니다(승점 임무 동점 시 기본 모드 동점 규칙 적용).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: 공식 에라타 & FAQ ==================== -->
+    <div id="tab-faq" class="tab-content" style="display: none;">
+      <div class="exp-banner faq-banner">
+        <h2 class="exp-title">⚠️ 공식 에라타 &amp; FAQ (Chip Theory Games 공식 지원 문서 기준)</h2>
+        <p class="exp-sub">원 퍼블리셔 Chip Theory Games 공식 지원 포털(support.chiptheorygames.com) 및 BGG 공식 답변으로 검증된 정오표 4건과 규칙 Q&amp;A 7건(총 11건)입니다.</p>
+      </div>
+
+      <h2 id="sec-faq" class="section-header crimson">📋 공식 정오표 (Errata) &amp; 핵심 규칙 Q&amp;A</h2>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-crimson">공식 에라타 #1</span> 규칙서 6쪽 일반 부대 마커 색상 표기 오류</div>
+        <div class="faq-a">
+          공식 CTG 정오표에 따르면 규칙서 6쪽 구성물 목록의 일부 진영 색상 표기가 실제 구성물과 다릅니다. 실제 구성물 색상은 <strong>앨던(Aldan) = 주황색(Orange)</strong>(규칙서 표기: 갈색), <strong>길드(Guild) = 분홍색(Pink)</strong>(규칙서 표기: 암청색)입니다.<br>
+          <em>※ 참고: 영문 초판에 있던 정예 부대 주사위 수량 오기 및 11쪽 정예 부대 승점 조건 오기는 한국어판 규칙서 v1.0에 이미 <code>36개</code> 및 <code>점령하거나 지배한 지역</code>으로 수정 반영되어 있습니다.</em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-crimson">공식 에라타 #2</span> 코다 — 함정꾼(Trapper) 발동 후 처리 및 복수 함정</div>
+        <div class="faq-a">
+          함정꾼이 공개되어 효과가 발동된 후에는 지도에 남지 않고 <strong>지도에서 제거하여 코다 진영 매트로 되돌려 놓습니다.</strong> 또한 같은 지역에 함정꾼이 여러 명 있는 상태에서 상대 부대가 이동해 오면, 코다 플레이어가 원하는 순서대로 <strong>모든 함정꾼을 하나씩 차례로 발동</strong>합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-crimson">공식 에라타 #3</span> 1인/협력 시나리오 — 「약자 도태 (Cull the Weak)」 이동 대상 누락</div>
+        <div class="faq-a">
+          시나리오 텍스트의 <em>"5·6번 지역을 제외하고 AI 부대원이 2명 이상인 각 지역에서 5·6번 지역 방향으로 1지역 이동"</em>에서 이동 주체가 누락되었습니다. 공식 정정 내용은 <strong>"해당 지역에 있는 모든 AI 부대원(all AI troops in that region)"</strong>을 5·6번 지역 방향으로 1지역 이동하는 것입니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-crimson">공식 에라타 #4</span> 1인/협력 시나리오 — 「비를 내려라 (Bring the Rain)」 승리 라운드 수 누락</div>
+        <div class="faq-a">
+          시나리오 임무 텍스트 <em>"매 라운드 종료 시 3가지 조건 중 최소 2개 충족"</em>에 승리 기준 라운드 수가 누락되었습니다. 공식 정정 내용은 <strong>"6라운드 동안(for 6 rounds)"</strong> 매 라운드 종료 시 최소 2개 조건을 충족해야 승리하는 것입니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-violet">공식 FAQ #5</span> 앨던 — 「지형 우위 (Field Advantage)」가 2단계 보너스 행동에도 적용되나요?</div>
+        <div class="faq-a">
+          <strong>아니요.</strong> 지형 우위는 앨던이 동률인 지역을 <em>점령(Control)</em>한 것으로 간주하게 해주지만, 2단계 보너스 행동은 점령 여부가 아니라 순수하게 <strong>부대원이 가장 많은</strong> 플레이어를 따집니다. 따라서 부대원 수가 동률인 지역에서는 앨던도 보너스 행동을 받지 못합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-violet">공식 FAQ #6</span> 앨던 — 「은신술 (Camouflage)」이 켜진 상태에서 '쓰러뜨린다(Defeat)' 효과도 막아주나요?</div>
+        <div class="faq-a">
+          <strong>아니요, 막지 못합니다.</strong> 은신술은 <em>피해(Damage)</em>를 입지 않도록 보호할 뿐입니다. 우글란의 기생충이나 <em>눈에는 눈</em>처럼 피해를 주지 않고 부대원을 즉시 <strong>쓰러뜨리는(Defeat)</strong> 능력은 피해를 입히는 것이 아니므로 은신술 중에도 앨던 부대원을 제거할 수 있습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-violet">공식 FAQ #7</span> 길드 — 크라이센(Crysen) &amp; 스텔렌(Stellen) 피해 합산 및 중복 적용</div>
+        <div class="faq-a">
+          • <strong>크라이센:</strong> 전투 행동으로 크라이센이 있는 지역을 공격할 때, 지도에 놓인 크라이센 수와 동일한 피해는 기본 전투 피해 1에 <strong>더하는 것이 아니라 대체</strong>합니다(예: 지도에 크라이센 2명이면 총 피해 2). 또한 공격 대상 지역에 크라이센이 여러 명 있어도 피해가 배로 늘어나지 않습니다.<br>
+          • <strong>스텔렌:</strong> 공격 대상 지역에 스텔렌이 2명 이상 있더라도 공격 1회당 상대 코라는 <strong>1개만</strong> 훔칩니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-violet">공식 FAQ #8</span> 우글란 — 이름 없는 자(Nameless) &amp; 기생충 영향력(Parasitic Influence)</div>
+        <div class="faq-a">
+          • <strong>이름 없는 자:</strong> 공격 시 입히는 피해(해당 지역 이름 없는 자 1명의 생명력과 동일)는 기본 전투 피해 1을 <strong>대체</strong>하며, 같은 지역에 여러 명이 있어도 1명만 골라 적용합니다(합산 불가). 또한 이는 선택이 아니라 <strong>필수 발동</strong> 효과입니다.<br>
+          • <strong>기생충 영향력:</strong> 우글란이 점유한 첫 번째 지역과 그에 인접한 두 번째 지역에 각각 기생충을 적용하며, <strong>두 번째 지역에는 우글란 부대원이 없어도 됩니다.</strong>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-violet">공식 FAQ #9</span> 코다 — 그리즐드(Grizzled) 중복 보너스 &amp; 돌연변이(Mutation) 제거 처리</div>
+        <div class="faq-a">
+          • <strong>그리즐드:</strong> 공격 대상 지역에 그리즐드가 여러 명 있더라도 공격 보너스는 총 <code>+1 피해</code>만 적용됩니다.<br>
+          • <strong>돌연변이:</strong> 능력으로 제거되는 일반 부대원은 쓰러진 것으로 취급되어 코다의 <strong>버림 영역</strong>으로 이동합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-violet">공식 FAQ #10</span> 루넨 — 램(Ram) 다중 이동 및 아군 이동 시 피해 여부</div>
+        <div class="faq-a">
+          • 램이 한 차례에 두 번 이동하면(예: 전개 후 천리안 '반복' 사용) 이동할 때마다 밀어내기 능력이 <strong>매번 발동</strong>합니다.<br>
+          • 램 능력으로 자신의 다른 부대원을 이동시킬 수는 있으나(<strong>램 자신은 이동 불가</strong>), 코라 1개를 지불하더라도 규칙상 자해가 금지되므로 <strong>자신의 부대원에게는 피해를 입힐 수 없습니다.</strong>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">공식 FAQ #11</span> 1인/협력 모드 AI 엣지 케이스 (공격 대상 · 대이동 · 산개)</div>
+        <div class="faq-a">
+          • <strong>AI 공격 대상과 방어 능력:</strong> AI는 순수하게 위협 수치(동률: 최저 지역 번호)로만 공격 대상을 결정하며, 상대 정예의 피해 방지 능력(예: 루넨 스토익 등)을 피해 다른 지역을 노리지 않습니다.<br>
+          • <strong>1인 모드 대이동(Exodus)과 AI 차례 수:</strong> 플레이어가 주사위 2개로 대이동 행동을 해 총 2차례만 진행하더라도, AI는 변함없이 <strong>총 3차례</strong>를 수행합니다(플레이어 3번째 차례가 건너뛰어지므로 AI 2·3번째 차례 연속 진행).<br>
+          • <strong>정예만 남은 지역 산개:</strong> 일반 부대원 없이 정예 부대원만 있는 지역을 산개할 때는(이동 불가 제한이 없는 한) 정예 전원을 이동시켜 <strong>그 지역이 비게 됩니다.</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display: none;">
+      <h2 class="section-header">📝 하우스 룰 &amp; 개인 메모</h2>
+      <p style="font-size:12.8px; color:#475569; margin-bottom:14px;">모임에서 쓰는 하우스 룰, 시나리오 클리어 기록, 진영별 팁을 저장하세요. 모든 메모는 브라우저 <code>localStorage</code>에 안전하게 보관되며 JSON 백업/복원이 가능합니다.</p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 초심자 특수 능력 2장 하우스 룰)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">⬇️ JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">⬆️ JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 전환
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'wroth_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#faf8ff; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `wroth_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

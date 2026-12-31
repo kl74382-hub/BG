@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>로보트릭 (Robotrick) – 통합 웹 매뉴얼 &amp; 드로코 AI 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #eef4f7;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(15, 43, 54, 0.09);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #67e8f9;
+      border-color: #0e7490;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f2b36;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #081c24;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #155e75;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-robotrick {
+      background: #ecfeff;
+      color: #0f2b36;
+      border: 1px solid #67e8f9;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #0e7490;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(14, 116, 144, 0.18);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #0e7490;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #ecfeff;
+      border-color: #0e7490;
+      color: #0f2b36;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f8fafc;
+      color: #0f2b36;
+      border-color: #0e7490;
+    }
+    .tab-btn.active {
+      background: #0f2b36;
+      color: #fef08a;
+      border-color: #0f2b36;
+      box-shadow: 0 2px 8px rgba(15, 43, 54, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #0e7490;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(15, 43, 54, 0.07);
+      border: 1px solid #d5e3ea;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #0f2b36;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #0f2b36;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.55;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.teal    { background: #ecfeff; color: #0f2b36; border-color: #67e8f9; }
+    .pill.crimson { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+    .pill.amber   { background: #fef3c7; color: #78350f; border-color: #fcd34d; }
+    .pill.green   { background: #f0fdf4; color: #166534; border-color: #86efac; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f4f9fb;
+      border: 1px solid #cfe2ea;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #334155;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #ecfeff;
+      border-color: #0e7490;
+      color: #0f2b36;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f2b36;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #0e7490;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.crimson {
+      color: #7f1d1d;
+      border-bottom-color: #b91c1c;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f2b36;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #0f2b36 0%, #155e75 60%, #7c2d12 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 120px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13.5px; color: #fef08a; }
+    .flow-node span { font-size: 11.4px; color: #f8fafc; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #0f2b36;
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-green td { background: #f0fdf4 !important; }
+    .row-amber td { background: #fffbeb !important; }
+    .row-red td   { background: #fef2f2 !important; }
+    .row-teal td  { background: #ecfeff !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #ecfeff;
+      border: 1px solid #a5f3fc;
+      border-left: 4px solid #0e7490;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #0f2b36;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 유형(A~D) 전용 고대비 뱃지 */
+    .suit-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 1px 7px;
+      border-radius: 5px;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .suit-a { background: #fef3c7; color: #78350f; border: 1.5px solid #d97706; }
+    .suit-b { background: #dbeafe; color: #1e3a8a; border: 1.5px solid #2563eb; }
+    .suit-c { background: #ffedd5; color: #9a3412; border: 1.5px solid #ea580c; }
+    .suit-d { background: #dcfce7; color: #14532d; border: 1.5px solid #16a34a; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-green { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+    .bt-amber { background: #fef3c7; color: #78350f; border: 1px solid #fcd34d; }
+    .bt-red   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-teal  { background: #cffafe; color: #0f2b36; border: 1px solid #67e8f9; }
+
+    .c-green { color: #166534; font-weight: 800; }
+    .c-amber { color: #92400e; font-weight: 800; }
+    .c-red   { color: #b91c1c; font-weight: 800; }
+    .c-teal  { color: #0e7490; font-weight: 800; }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f2b36;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 승패 비교 카드 (어두운 헤더 고대비 명시) */
+    .outcome-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .outcome-header {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .outcome-header.droco-win  { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
+    .outcome-header.player-win { background: linear-gradient(135deg, #0f2b36 0%, #0e7490 100%); }
+    .outcome-header .outcome-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .outcome-header .outcome-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 1.5px 8px;
+      border-radius: 999px;
+    }
+    .outcome-body {
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+
+    /* AI 탭 배너 (어두운 배경 고대비 명시) */
+    .ai-banner {
+      background: linear-gradient(135deg, #0f2b36 0%, #155e75 55%, #0c4a6e 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .ai-banner .ai-banner-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .ai-banner .ai-banner-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f1f5f9;
+    }
+
+    /* AI 기호 카드 그리드 */
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 12px 0 16px 0;
+    }
+    .icon-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+    .icon-glyph {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: #0f2b36;
+      color: #fef08a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+      line-height: 1.05;
+      flex-shrink: 0;
+      border: 2px solid #0e7490;
+    }
+    .icon-glyph small {
+      font-size: 9px;
+      color: #e0f2fe;
+      font-weight: 700;
+    }
+
+    /* 체크포인트 항목 */
+    .check-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .check-q {
+      background: #f4f9fb;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #0f2b36;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .check-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 인터랙티브 도구 박스 */
+    .tool-box {
+      background: #f8fafc;
+      border: 1.5px solid #94a3b8;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 14px 0 18px 0;
+    }
+    .tool-box h3 {
+      margin-top: 0;
+      color: #0f2b36;
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .player-score-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .player-score-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 13.5px;
+      color: #0f2b36;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .score-total-badge {
+      background: #0f2b36;
+      color: #fef08a;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .score-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+    .score-row label {
+      width: 34px;
+      font-weight: 700;
+      color: #334155;
+    }
+    .score-input {
+      width: 100%;
+      padding: 4px 7px;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 12.5px;
+      color: #0f172a;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #0f2b36;
+      color: #ffffff;
+      outline: 2px solid #0e7490;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #0e7490;
+      box-shadow: 0 0 0 2px rgba(14, 116, 144, 0.16);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #0f2b36;
+      color: #ffffff;
+      border: 1px solid #081c24;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #155e75; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #ecfeff; border-color: #0e7490; color: #0f2b36; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0f2b36;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #0f2b36; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .icon-grid, .score-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes, .no-print { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .ai-banner, .outcome-header, .rule-table th, .icon-glyph,
+      .info-box, .warn-box, .tip-box, .badge-type, .suit-badge, .pill,
+      .row-green td, .row-amber td, .row-red td, .row-teal td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Robotrick_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-robotrick">🤖 Robotrick</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·드로코 AI·트릭·격납고 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-ai">
+      <span>🤖 드로코 AI &amp; 점수 계산기</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">
+        <span>🤖 로보트릭 (Robotrick)</span>
+      </h1>
+      <p class="game-hero-subtitle">
+        이웃 나라 인공지능 로봇 <strong>'드로코 우로코'</strong>의 침공에 맞서 3명의 사령관이 적 로봇을 격납고(3칸)에 포획하며 정보를 수집하는 3인 전용 머스트 팔로우 트릭테이킹
+      </p>
+      <div class="meta-pills">
+        <span class="pill teal">👥 3인 전용 (+AI 드로코)</span>
+        <span class="pill amber">⏱️ 약 30분 · 14세 이상</span>
+        <span class="pill crimson">🔄 총 3라운드 (라운드당 12트릭)</span>
+        <span class="pill green">🃏 트릭테이킹 · 머스트 팔로우 · 공개 AI</span>
+        <span class="pill">✍️ Domi (개발 hal_99)</span>
+        <span class="pill">📘 한국어판 v1.0 (엠티에스게임즈)</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (클릭 시 해당 탭 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-overview" class="chip-link">1. 개요 &amp; 구성물</a>
+        <a href="#sec-setup" class="chip-link">2. 라운드 준비 (5단계)</a>
+        <a href="#sec-trick" class="chip-link">3. 트릭 진행 &amp; 승자 결정</a>
+        <a href="#sec-resolution" class="chip-link">4. 트릭 후 카드 처리 &amp; 격납고</a>
+        <a href="#sec-scoring" class="chip-link">5. 점수 계산 &amp; 게임 종료</a>
+        <a href="#sec-ai-rules" class="chip-link">🤖 드로코 AI 카드 해독</a>
+        <a href="#sec-variants" class="chip-link">6. 선택 규칙 &amp; 체크포인트</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+
+      <div class="flow-bar">
+        <div class="flow-node"><strong>① 라운드 준비</strong><span>AI 카드 순환 배치 · 트럼프 공개<br>12장 배분 · 2장 왼쪽 전달</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>② 트릭 12번 진행</strong><span>첫 리더 드로코 · 머스트 팔로우<br>승자 판정 · 포획(앞면) / 폭주(뒷면)</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>③ 점수 계산</strong><span>앞면(+승점) · 뒷면(-승점)<br>3라운드 합산 최고점 승리</span></div>
+      </div>
+
+      <!-- 1. 게임 개요 및 구성물 -->
+      <h2 id="sec-overview" class="section-header">1. 게임 개요 및 구성물</h2>
+      <p>
+        이웃 나라의 인공지능 로봇 <strong>'드로코 우로코'</strong>가 12대의 로봇과 함께 침공했습니다. 3명의 플레이어는 사령관이 되어 드로코와 함께 총 4인 구도로 트릭테이킹을 진행합니다.
+        각 사령관은 포획한 적 로봇을 수용할 <strong>격납고 3개</strong>를 보유하고 있으며, 격납고를 초과하거나 드로코에게 트릭을 내주면 통제 불능 상태가 되어 <strong>감점</strong>을 받습니다.
+      </p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📦 구성물 목록</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>로봇 카드 52장:</strong> 4가지 유형(<span class="suit-badge suit-a">A</span> <span class="suit-badge suit-b">B</span> <span class="suit-badge suit-c">C</span> <span class="suit-badge suit-d">D</span>), 유형마다 13장씩(강함 <code>1~13</code>)</li>
+            <li><strong>AI 카드 10장:</strong> 드로코의 의사결정 알고리즘을 규정(카드 번호 <code>01~10</code>)</li>
+            <li><strong>규칙서 1부</strong></li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🃏 로봇 카드 읽는 법</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>강함 (좌·우 상단 검은 숫자):</strong> <code>1~13</code> — 숫자가 클수록 강한 로봇이며 트릭 승부 기준이 됩니다.</li>
+            <li><strong>유형 (숫자 아래 문자):</strong> <span class="suit-badge suit-a">A</span> <span class="suit-badge suit-b">B</span> <span class="suit-badge suit-c">C</span> <span class="suit-badge suit-d">D</span> — 머스트 팔로우 및 트럼프 판정 기준입니다.</li>
+            <li><strong>승점 (유형 아래 삼각형 안 흰색 숫자):</strong> 포획(앞면) 시 <strong>+승점</strong>, 통제 불능(뒷면) 시 <strong>-승점</strong>으로 계산합니다. <em>강력한 로봇일수록 승점이 높습니다.</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2. ① 라운드 준비 -->
+      <h2 id="sec-setup" class="section-header">2. ① 라운드 준비 (5단계)</h2>
+      <p>총 <strong>3라운드</strong>를 진행하며, 매 라운드 시작 시 아래 5단계를 순서대로 수행합니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:130px;">단계</th><th>세부 절차 및 주의사항</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>❶ AI 카드 배치<br>(드로코 좌석 이동)</strong></td>
+            <td>
+              모든 AI 카드를 뒷면으로 섞습니다. 게임의 소유자(또는 가위바위보로 결정한 플레이어)가 라운드마다 <strong>AI 카드 1장</strong>을 뽑아 아래 위치에 <strong>앞면</strong>으로 놓습니다. 남은 AI 카드는 다음 라운드까지 치워 놓습니다.<br>
+              • <strong>1라운드:</strong> 자신과 <strong>왼쪽 플레이어</strong> 사이<br>
+              • <strong>2라운드:</strong> <strong>자신을 제외한 두 플레이어</strong> 사이<br>
+              • <strong>3라운드:</strong> 자신과 <strong>오른쪽 플레이어</strong> 사이<br>
+              <em>※ 게임 진행 중 드로코는 이 AI 카드를 놓은 자리에서 플레이하는 것으로 간주합니다(매 라운드 시계 방향으로 자리 순환).</em>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>❷ 트럼프 카드 공개 &amp; 3장 제외</strong></td>
+            <td>
+              모든 로봇 카드(52장)를 뒷면으로 섞어 더미를 만든 뒤, <strong>1장을 뽑아 앞면으로 테이블 중앙</strong>에 놓습니다. 이 카드가 이번 라운드의 <strong>트럼프 카드</strong>입니다.<br>
+              이어서 카드 <strong>3장을 추가로 뽑아 앞면을 보지 않은 채</strong> 잠시 치워 놓습니다. 이 3장은 다음 라운드까지 아무도 확인할 수 없습니다.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>❸ 로봇 카드 배분</strong></td>
+            <td>
+              남은 <strong>48장</strong>의 로봇 카드를 각 플레이어(<strong>드로코 포함 4명</strong>)에게 <strong>12장씩 뒷면</strong>으로 나눠줍니다.
+              드로코를 제외한 3명의 플레이어는 자기 손패를 다른 사람에게 공개하지 않습니다.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>❹ 드로코 카드 공개 정렬</strong></td>
+            <td>
+              드로코가 받은 로봇 카드 12장을 <strong>모두 앞면으로 공개</strong>하여 AI 카드 근처에 <span class="suit-badge suit-a">A</span> ~ <span class="suit-badge suit-d">D</span> 유형별로 세로줄(열)을 만들어 정리합니다.<br>
+              각 열은 <strong>카드의 숫자(강함)가 높은 순서대로 위에서 아래로</strong> 정렬합니다.
+            </td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>❺ 손패 2장 전달</strong></td>
+            <td>
+              각 플레이어는 자기 카드를 확인한 뒤, 그중 <strong>2장을 선택하여 왼쪽 플레이어에게</strong> 넘겨줍니다.<br>
+              • <strong>드로코의 카드는 이 과정에 포함되지 않습니다.</strong><br>
+              • 오른쪽 플레이어에게서 받은 카드 2장을 자기 손에 추가합니다.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 3. ② 트릭 12번 진행 & 승자 결정 -->
+      <h2 id="sec-trick" class="section-header">3. ② 트릭 12번 진행 &amp; 승자 결정</h2>
+      <p>카드를 사용해 '트릭'이라고 부르는 미니 게임을 손패가 모두 소진될 때까지 총 <strong>12번</strong> 진행합니다.</p>
+
+      <ul>
+        <li><strong>트릭 리더:</strong> <strong>드로코가 첫 번째 트릭의 리더</strong>입니다. 두 번째 트릭부터는 <strong>이전 트릭에서 승리한 플레이어</strong>가 리더가 됩니다.</li>
+        <li><strong>진행 순서:</strong> 리더부터 시작하여 <strong>시계 방향 순서</strong>로 모든 플레이어(드로코 포함)가 로봇 카드 1장을 앞면으로 테이블 중앙의 <strong>플레이 영역</strong>에 놓습니다. 누가 어떤 카드를 냈는지 명확히 알 수 있도록 겹치지 않게 놓습니다.</li>
+        <li><strong>드로코의 플레이 대행:</strong> 드로코의 차례에는 <strong>드로코의 오른쪽 플레이어</strong>가 AI 카드의 기준에 따라 드로코의 공개 카드 중 1장을 플레이 영역에 놓습니다. (<a href="#sec-ai-rules" class="chip-link" style="padding:1px 6px;">🤖 AI 카드 해독 바로가기</a>)</li>
+        <li><strong>머스트 팔로우 (Must Follow):</strong> 리더는 원하는 카드 1장을 낼 수 있습니다(드로코는 AI 카드 지시 적용). 다른 플레이어는 <strong>반드시 리더가 사용한 카드와 동일한 유형</strong>의 카드를 내야 합니다. 해당 유형의 카드가 손에 없다면, 원하는 유형의 카드를 낼 수 있습니다.</li>
+      </ul>
+
+      <h3>🏆 트릭의 승자 결정</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:200px;">상황</th><th>승자 판정 규칙</th><th style="width:220px;">규칙서 예시</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-teal">
+            <td><strong>A. 트럼프 유형 카드를<br>아무도 사용하지 않았다면</strong></td>
+            <td>
+              <strong>리더가 사용한 카드와 같은 유형</strong>의 카드를 사용한 플레이어 중, <strong>가장 강한 카드(높은 숫자)</strong>를 낸 플레이어가 승리합니다.<br>
+              <em>리더와 다른 유형의 카드를 사용했다면 숫자가 아무리 높아도 승리할 수 없습니다.</em>
+            </td>
+            <td>
+              트럼프: <span class="suit-badge suit-d">D</span> · 리더: <code>4B</code><br>
+              사용 카드: <code>4B</code>, <code>8B</code>, <code>7B</code>, <code>2B</code><br>
+              → <strong class="c-teal">8B 승리!</strong>
+            </td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>B. 트럼프 유형 카드를<br>누군가 사용했다면</strong></td>
+            <td>
+              <strong>트럼프 카드와 같은 유형</strong>의 카드를 사용한 플레이어 중, <strong>가장 강한 카드(높은 숫자)</strong>를 낸 플레이어가 트릭에서 승리합니다.
+            </td>
+            <td>
+              트럼프: <span class="suit-badge suit-a">A</span> · 리더: <code>8D</code><br>
+              사용 카드: <code>8D</code>, <code>7D</code>, <code>4A</code>, <code>2A</code><br>
+              → <strong class="c-amber">4A 승리!</strong>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 4. 트릭 종료 후 카드 처리 & 격납고 -->
+      <h2 id="sec-resolution" class="section-header crimson">4. 트릭 종료 후 카드 처리 &amp; 격납고 규칙</h2>
+      <p>트릭의 승자가 결정되면, 승자가 <strong>드로코인지 / 인간 플레이어인지</strong>에 따라 플레이 영역의 카드를 완전히 다르게 처리합니다.</p>
+
+      <div class="grid-2">
+        <div class="outcome-card">
+          <div class="outcome-header droco-win">
+            <h4 class="outcome-title">⚠️ 드로코가 승리했다면</h4>
+            <span class="outcome-tag">전원 감점 위기!</span>
+          </div>
+          <div class="outcome-body">
+            <ol style="margin:0 0 8px 0; padding-left:18px;">
+              <li>드로코를 제외한 <strong>모든 플레이어(3명 전원)</strong>는 이번 트릭에서 <strong>자신이 사용한 로봇 카드</strong>를 가져와 자기 앞에 <strong>뒷면</strong>으로 놓습니다.</li>
+              <li>드로코가 사용한 로봇 카드는 <strong>뒷면이 보이도록</strong> 테이블 한쪽에 치워 놓습니다.</li>
+            </ol>
+            <div class="warn-box" style="margin:6px 0 0 0; padding:8px 10px; font-size:12px;">
+              <strong>규칙서 예시:</strong> 플레이어들이 <code>2A</code>, <code>5A</code>, <code>7A</code>를 내고 드로코가 <code>10A</code>로 승리 → 3명 모두 자기 카드(<code>2A</code>·<code>5A</code>·<code>7A</code>)를 자기 앞에 <strong>뒷면(감점)</strong>으로 놓음 / 드로코의 <code>10A</code>는 치움.
+            </div>
+          </div>
+        </div>
+
+        <div class="outcome-card">
+          <div class="outcome-header player-win">
+            <h4 class="outcome-title">✅ 드로코 이외의 플레이어가 승리했다면</h4>
+            <span class="outcome-tag">격납고 포획 (최대 3장)</span>
+          </div>
+          <div class="outcome-body">
+            <ol style="margin:0 0 8px 0; padding-left:18px;">
+              <li>트릭에서 승리한 플레이어는 <strong>드로코가 사용한 로봇 카드</strong>를 가져와 자기 앞에 <strong>앞면</strong>으로 놓습니다(격납고에 포획).</li>
+              <li><strong>격납고 한도 초과:</strong> 자기 앞에 앞면으로 놓은 로봇 카드가 <strong>이미 3장</strong>이라면, 새로 받은 드로코 카드는 반드시 <strong>뒷면</strong>으로 놓아야 합니다. <em>(격납고는 3개뿐이며 포획한 로봇을 교체할 수 없습니다!)</em></li>
+              <li>플레이 영역에 남은 <strong>모든 카드(승자 본인 카드 포함)</strong>는 뒷면이 보이도록 테이블 한쪽에 치워 놓습니다.</li>
+            </ol>
+            <div class="info-box" style="margin:6px 0 0 0; padding:8px 10px; font-size:12px;">
+              <strong>규칙서 예시:</strong> 플레이어 <code>10A</code> 승리, 드로코 <code>2A</code>, 타 플레이어 <code>5A</code>·<code>7A</code> → 승자가 드로코의 <code>2A</code> 획득(격납고 여유 있으면 앞면, 3장 찼으면 뒷면) / <code>10A</code>·<code>5A</code>·<code>7A</code>는 치움.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. ③ 점수 계산 & 게임 종료 -->
+      <h2 id="sec-scoring" class="section-header">5. ③ 점수 계산 &amp; 게임 종료</h2>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:165px;">구분</th><th>점수 계산 및 진행 규칙</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td><strong>앞면으로 놓은 카드<br>(격납고 포획)</strong></td>
+            <td>카드에 표시된 삼각형 승점 숫자를 모두 <strong class="c-green">+ 점수</strong>로 합산합니다. (기본 규칙 기준 최대 3장)</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>뒷면으로 놓은 카드<br>(폭주 / 격납고 초과)</strong></td>
+            <td>카드에 표시된 삼각형 승점 숫자를 모두 <strong class="c-red">- 점수</strong>로 감점합니다. (드로코 승리 시 돌려받은 내 카드 + 격납고 3칸 초과로 받은 드로코 카드)</td>
+          </tr>
+          <tr>
+            <td><strong>점수 기록 &amp; 음수</strong></td>
+            <td>라운드별 점수를 별도로 기록합니다. <strong>플레이어의 점수는 0 미만(음수)이 될 수 있습니다.</strong> 드로코는 경쟁에 포함되지 않으므로 점수를 계산하지 않습니다.</td>
+          </tr>
+          <tr>
+            <td><strong>다음 라운드 준비</strong></td>
+            <td>이번 라운드에서 사용한 카드와 사용하지 않은 카드를 모두 모아 로봇 카드와 AI 카드로 분류한 뒤, <strong>① 라운드 준비</strong>부터 새로운 라운드를 시작합니다.</td>
+          </tr>
+          <tr class="row-teal">
+            <td><strong>게임 종료 &amp; 승리</strong></td>
+            <td><strong>세 번째 라운드</strong>가 끝나면 게임이 종료됩니다. 3라운드 점수를 합산한 <strong>총점수가 가장 높은 플레이어</strong>가 승리합니다. <strong>동점이라면 해당 플레이어들이 함께 승리</strong>합니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 6. 선택 규칙 & 체크포인트 -->
+      <h2 id="sec-variants" class="section-header">6. 선택 규칙 &amp; 자주 헷갈리는 핵심 체크포인트</h2>
+      <p>아래 선택 규칙을 적용해 난이도와 전략성을 조절할 수 있습니다. <strong>①과 ②를 동시에 적용</strong>할 수도 있습니다.</p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>① 격납고 크기 증가 (첫 플레이 추천)</h4>
+          <p style="margin:0;">각 플레이어가 앞면으로 놓을 수 있는 로봇 카드 수를 <strong>3장에서 4장</strong>으로 늘립니다. 제약이 완화되어 게임을 처음 플레이할 때 추천합니다.</p>
+        </div>
+        <div class="mini-card">
+          <h4>② AI 카드 변경하지 않기</h4>
+          <p style="margin:0;">라운드마다 새로운 AI 카드를 뽑는 대신, <strong>1라운드에 뽑은 AI 카드를 3라운드까지 계속 사용</strong>합니다. 드로코가 매 라운드 같은 기준으로 움직여 전략 수립이 쉬워집니다.</p>
+        </div>
+      </div>
+
+      <h3>📌 룰북 기반 핵심 체크포인트 (오플 방지)</h3>
+      <div class="check-item">
+        <div class="check-q"><span class="badge-type bt-red">주의</span> 트릭에 이기면 내 카드가 아니라 '드로코의 카드'를 가져옵니다!</div>
+        <div class="check-a">인간 플레이어가 승리하면 <strong>드로코가 낸 카드만</strong> 가져옵니다. 승자가 낸 카드와 나머지 패자들이 낸 카드는 모두 치워집니다. 따라서 드로코가 약한(낮은 승점) 카드를 냈을 때 이기면 격납고 1칸을 낭비하게 됩니다.</div>
+      </div>
+      <div class="check-item">
+        <div class="check-q"><span class="badge-type bt-red">주의</span> 격납고 3장이 꽉 찼을 때 기존 카드와 교체할 수 있나요?</div>
+        <div class="check-a"><strong>불가합니다.</strong> 규칙서 명시대로 각 플레이어의 격납고는 3개뿐이며 포획한 로봇을 교체할 수 없습니다. 4번째 승리부터는 드로코 카드를 반드시 <strong>뒷면(-점수)</strong>으로 놓아야 합니다.</div>
+      </div>
+      <div class="check-item">
+        <div class="check-q"><span class="badge-type bt-amber">확인</span> 2장 패스(핸드 전달)에 드로코도 참여하나요?</div>
+        <div class="check-a"><strong>아니요.</strong> 라운드 준비 ❺단계의 2장 왼쪽 전달은 <strong>인간 플레이어 3명끼리만</strong> 진행하며, 드로코의 공개 카드 12장은 변경되지 않습니다.</div>
+      </div>
+      <div class="check-item">
+        <div class="check-q"><span class="badge-type bt-teal">확인</span> 매 라운드 1번째 트릭의 리더와 드로코 조작 담당은 누구인가요?</div>
+        <div class="check-a">매 라운드 <strong>첫 번째 트릭의 리더는 항상 드로코</strong>입니다(2번째 트릭부터는 이전 트릭 승자가 리더). 드로코 차례에는 <strong>드로코의 오른쪽 플레이어</strong>가 AI 카드 기준에 맞춰 드로코 카드를 골라 플레이 영역에 놓습니다.</div>
+      </div>
+
+      <div class="tip-box">
+        <strong>ℹ️ 공식 에라타/FAQ 안내:</strong> 출판사(Korokorodou LLC / 엠티에스게임즈) 및 BoardGameGeek(BGG ID 374866) 기준 공식 에라타나 별도 공식 FAQ 문서는 발표된 바 없습니다. 본 참조표는 엠티에스게임즈 한국어판 공식 규칙서를 100% 반영했습니다.
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: 드로코 AI & 점수 계산기 ==================== -->
+    <div id="tab-ai" class="tab-content" style="display:none;">
+
+      <div class="ai-banner">
+        <h2 class="ai-banner-title">🤖 드로코 AI 카드 해독 &amp; 결정 알고리즘</h2>
+        <p class="ai-banner-sub">
+          드로코의 손패는 전부 공개되어 있으며, AI 카드의 3열(상황) × 2행(기준) + 유형 우선순위(A &gt; B &gt; C &gt; D)에 따라 100% 결정론적으로 움직입니다.
+        </p>
+      </div>
+
+      <h2 id="sec-ai-rules" class="section-header">드로코 AI 카드 구조 및 3단계 결정 순서</h2>
+
+      <h3>1) 드로코의 현재 상황 (3개의 세로 열)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:120px;">열 (위치)</th><th style="width:260px;">해당 조건</th><th>적용 범위</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-teal">
+            <td><strong>팔로우</strong><br>(왼쪽 열)</td>
+            <td>드로코가 리더가 아니며, <strong>리더가 플레이한 카드와 동일한 유형</strong>의 카드를 가지고 있는 경우</td>
+            <td>드로코가 가진 <strong>리더와 동일한 유형의 카드 중에서만</strong> 기준 적용</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>언팔로우</strong><br>(중앙 열)</td>
+            <td>드로코가 리더가 아니며, <strong>리더가 플레이한 카드와 동일한 유형</strong>의 카드가 <strong>없는</strong> 경우</td>
+            <td>드로코가 가진 <strong>모든 남은 카드</strong>를 대상으로 기준 적용</td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>리드</strong><br>(오른쪽 열)</td>
+            <td><strong>드로코가 현재 트릭의 리더</strong>인 경우 (매 라운드 1트릭 또는 직전 트릭 드로코 승리 시)</td>
+            <td>드로코가 가진 <strong>모든 남은 카드</strong>를 대상으로 기준 적용</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>2) 결정 우선순위 (위에서 아래로 순차 적용)</h3>
+      <ol>
+        <li><strong>1차 기준 (위쪽 행):</strong> 현재 상황에 맞는 열의 <strong>1차 기준</strong>을 먼저 적용해 후보 카드를 좁힙니다. 1장으로 결정되면 즉시 그 카드를 냅니다.</li>
+        <li><strong>2차 기준 (아래쪽 행):</strong> 1차 기준만으로 1장을 결정할 수 없다면(동률 후보가 2장 이상이면), 같은 열의 <strong>2차 기준</strong>을 추가로 적용합니다. <em>(팔로우 열처럼 단일 유형 안에서 숫자만 비교할 때는 2차 기준이 비어 있습니다.)</em></li>
+        <li><strong>유형 우선순위 (최종 동률 처리):</strong> 2차 기준까지 적용해도 결정할 수 없다면 AI 카드 하단의 <strong>유형 우선순위</strong>에 따라 결정합니다:<br>
+          <span class="suit-badge suit-a">A (노랑)</span> <strong>&gt;</strong> <span class="suit-badge suit-b">B (파랑)</span> <strong>&gt;</strong> <span class="suit-badge suit-c">C (주황)</span> <strong>&gt;</strong> <span class="suit-badge suit-d">D (초록)</span>
+        </li>
+      </ol>
+
+      <h3>3) 4가지 기준 기호 해설</h3>
+      <div class="icon-grid">
+        <div class="icon-card">
+          <div class="icon-glyph">1<small>약한</small></div>
+          <div>
+            <strong>가장 약한 카드</strong><br>
+            <span style="font-size:12.2px; color:#475569;">후보 중 숫자(강함)가 <strong>가장 낮은</strong> 카드 선택</span>
+          </div>
+        </div>
+        <div class="icon-card">
+          <div class="icon-glyph">13<small>강한</small></div>
+          <div>
+            <strong>가장 강한 카드</strong><br>
+            <span style="font-size:12.2px; color:#475569;">후보 중 숫자(강함)가 <strong>가장 높은</strong> 카드 선택</span>
+          </div>
+        </div>
+        <div class="icon-card">
+          <div class="icon-glyph">▤<small>많은</small></div>
+          <div>
+            <strong>가장 많은 유형 (A~D)</strong><br>
+            <span style="font-size:12.2px; color:#475569;">드로코가 현재 보유한 <strong>장수가 가장 많은</strong> 유형 선택</span>
+          </div>
+        </div>
+        <div class="icon-card">
+          <div class="icon-glyph">▯<small>적은</small></div>
+          <div>
+            <strong>가장 적은 유형 (A~D)</strong><br>
+            <span style="font-size:12.2px; color:#475569;">드로코가 현재 보유한 <strong>장수가 가장 적은</strong> 유형 선택 (0장인 유형 제외)</span>
+          </div>
+        </div>
+      </div>
+
+      <h3>4) 공식 규칙서 예시 따라하기</h3>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📘 예시 1: 팔로우 가능 상황</h4>
+          <p style="font-size:12.6px; margin:0;">
+            드로코가 리더가 아니고, 리더가 낸 유형의 카드를 보유 중입니다. 가장 왼쪽 <strong>'팔로우' 열</strong>을 확인하니 1차 기준이 <code>가장 약한 카드(1)</code>이고 2차 기준은 없습니다.<br>
+            → 드로코의 오른쪽 플레이어는 <strong>리더와 동일한 유형의 드로코 카드 중 가장 낮은 숫자</strong>를 플레이 영역에 놓습니다.
+          </p>
+        </div>
+        <div class="mini-card">
+          <h4>📘 예시 2: 리드 상황 (1차→2차→우선순위)</h4>
+          <p style="font-size:12.6px; margin:0;">
+            드로코가 리더이며 <strong>'리드' 열</strong>이 1차 <code>가장 강한 카드(13)</code>, 2차 <code>가장 적은 유형</code>입니다. 보유 카드 중 최고 숫자가 <code>A10</code>과 <code>D10</code>으로 동률입니다.<br>
+            → 2차 기준 적용: 드로코가 <span class="suit-badge suit-a">A</span> 4장, <span class="suit-badge suit-d">D</span> 3장을 보유 중이므로 더 적은 <strong><code>D10</code></strong>을 냅니다.<br>
+            <em>※ 만약 A와 D의 보유 장수도 같았다면 유형 우선순위(A&gt;B&gt;C&gt;D)에 따라 <strong><code>A10</code></strong>을 냅니다.</em>
+          </p>
+        </div>
+      </div>
+
+      <!-- 인터랙티브 3라운드 점수 계산기 -->
+      <div class="tool-box no-print">
+        <h3>🧮 로보트릭 3라운드 점수 기록 &amp; 합산기</h3>
+        <p style="font-size:12.4px; color:#475569; margin-bottom:10px;">
+          각 라운드의 순점수(앞면 승점 합 - 뒷면 승점 합, 음수 입력 가능)를 입력하면 총점과 현재 순위가 자동 계산됩니다.
+        </p>
+        <div class="score-grid">
+          <div class="player-score-card">
+            <h4>
+              <input type="text" class="score-input p-name" value="사령관 1" style="width:110px; font-weight:800;">
+              <span class="score-total-badge" id="totalP1">0점</span>
+            </h4>
+            <div class="score-row"><label>1R</label><input type="number" class="score-input p1-r" placeholder="예: 8 또는 -3"></div>
+            <div class="score-row"><label>2R</label><input type="number" class="score-input p1-r" placeholder="0"></div>
+            <div class="score-row"><label>3R</label><input type="number" class="score-input p1-r" placeholder="0"></div>
+          </div>
+          <div class="player-score-card">
+            <h4>
+              <input type="text" class="score-input p-name" value="사령관 2" style="width:110px; font-weight:800;">
+              <span class="score-total-badge" id="totalP2">0점</span>
+            </h4>
+            <div class="score-row"><label>1R</label><input type="number" class="score-input p2-r" placeholder="0"></div>
+            <div class="score-row"><label>2R</label><input type="number" class="score-input p2-r" placeholder="0"></div>
+            <div class="score-row"><label>3R</label><input type="number" class="score-input p2-r" placeholder="0"></div>
+          </div>
+          <div class="player-score-card">
+            <h4>
+              <input type="text" class="score-input p-name" value="사령관 3" style="width:110px; font-weight:800;">
+              <span class="score-total-badge" id="totalP3">0점</span>
+            </h4>
+            <div class="score-row"><label>1R</label><input type="number" class="score-input p3-r" placeholder="0"></div>
+            <div class="score-row"><label>2R</label><input type="number" class="score-input p3-r" placeholder="0"></div>
+            <div class="score-row"><label>3R</label><input type="number" class="score-input p3-r" placeholder="0"></div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:10px; flex-wrap:wrap; gap:8px;">
+          <div id="scoreSummary" style="font-size:13px; font-weight:800; color:#0f2b36;">점수를 입력하면 현재 선두가 표시됩니다.</div>
+          <button type="button" id="btnResetScores" class="btn-secondary">🔄 점수 초기화</button>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>📄 크레딧:</strong> 게임 디자인 Domi · 개발 hal_99 · 아트웍 decoctdesign · 규칙 교정 Yoshihiko Koriyama · 출판 Korokorodou LLC · 한국어판 엠티에스게임즈 (번역 정우진 · 편집 팀 지음)
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="font-size:13px; color:#475569; margin-bottom:14px;">
+        모임만의 하우스 룰, 선택 규칙 조합(격납고 4칸 / AI 고정), 자주 쓰는 전략 메모를 저장해 두세요. 데이터는 현재 브라우저의 <code>LocalStorage</code>에 안전하게 보관되며 JSON으로 백업·복원할 수 있습니다.
+      </p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목을 입력하세요 (예: 초보자 1라운드 격납고 4칸 룰)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 자세히 적어두세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">📤 JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">📥 JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. 인터랙티브 3라운드 점수 계산기
+      const pNameInputs = document.querySelectorAll('.p-name');
+      const scoreSummary = document.getElementById('scoreSummary');
+      const btnResetScores = document.getElementById('btnResetScores');
+
+      function updateScores() {
+        const totals = [1, 2, 3].map(idx => {
+          const inputs = document.querySelectorAll(`.p${idx}-r`);
+          let sum = 0;
+          let hasAny = false;
+          inputs.forEach(inp => {
+            if (inp.value !== '') {
+              sum += parseInt(inp.value, 10) || 0;
+              hasAny = true;
+            }
+          });
+          document.getElementById(`totalP${idx}`).textContent = `${sum}점`;
+          return { name: (pNameInputs[idx - 1].value || `사령관 ${idx}`).trim(), sum, hasAny };
+        });
+
+        if (!totals.some(t => t.hasAny)) {
+          scoreSummary.textContent = '점수를 입력하면 현재 선두가 표시됩니다.';
+          return;
+        }
+        const maxScore = Math.max(...totals.map(t => t.sum));
+        const winners = totals.filter(t => t.sum === maxScore).map(t => t.name);
+        scoreSummary.textContent = winners.length > 1
+          ? `🏆 공동 선두 (${maxScore}점): ${winners.join(', ')}`
+          : `🏆 현재 1위 (${maxScore}점): ${winners[0]}`;
+      }
+
+      document.querySelectorAll('.p1-r, .p2-r, .p3-r, .p-name').forEach(el => {
+        el.addEventListener('input', updateScores);
+      });
+      if (btnResetScores) {
+        btnResetScores.addEventListener('click', () => {
+          document.querySelectorAll('.p1-r, .p2-r, .p3-r').forEach(el => { el.value = ''; });
+          updateScores();
+        });
+      }
+
+      // 4. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'robotrick_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `robotrick_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 5. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

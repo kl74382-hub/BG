@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>로우랜드 (Lowlands) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.2px;
+    line-height: 1.42;
+    color: #1e293b;
+    background-color: #f0f6f8;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(8, 51, 68, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    white-space: nowrap;
+  }
+  .btn-home:hover { background-color: #1e293b; color: #bae6fd; border-color: #0284c7; }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0c4a6e;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #082f49;
+    white-space: nowrap;
+  }
+  .btn-web:hover { background-color: #075985; color: #fef08a; }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-print:hover { background-color: #e0f2fe; border-color: #0369a1; color: #0c4a6e; }
+  .badge-game {
+    background: #e0f2fe;
+    color: #0c4a6e;
+    border: 1px solid #7dd3fc;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 340px;
+  }
+  .search-box:focus-within { border-color: #0369a1; background: #ffffff; }
+  .search-icon { font-size: 13px; color: #64748b; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    width: 100%;
+  }
+  .search-count { font-size: 11px; color: #0c4a6e; font-weight: 700; white-space: nowrap; }
+  .search-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #334155;
+    height: 22px;
+  }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+    display: none;
+  }
+  mark.search-highlight { background: #fef08a; color: #713f12; padding: 0 2px; border-radius: 2px; }
+  mark.search-highlight.active-match { background: #0c4a6e; color: #ffffff; outline: 2px solid #0284c7; }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 14px 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(8, 51, 68, 0.06);
+    border: 1px solid #e2e8f0;
+  }
+  .page-divider {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #0c4a6e;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: #0c4a6e;
+    margin: 0;
+  }
+  .aid-subtitle { font-size: 10.4px; color: #475569; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.8px;
+    color: #0c4a6e;
+    background: #e0f2fe;
+    border: 1px solid #7dd3fc;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.35;
+  }
+
+  /* 흐름 배너 */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    background: linear-gradient(135deg, #082f49 0%, #0c4a6e 55%, #14532d 100%);
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 7px 10px;
+    margin-bottom: 9px;
+    flex-wrap: wrap;
+  }
+  .flow-step { text-align: center; flex: 1; min-width: 85px; }
+  .flow-step strong { display: block; font-size: 11px; color: #fef08a; }
+  .flow-step span { font-size: 9.6px; color: #f1f5f9; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 13px; }
+
+  /* 2단 레이아웃 */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+  .col-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  /* 섹션 박스 (고대비 헤더 명시) */
+  .sec-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    color: #ffffff;
+  }
+  .sec-head.sea     { background: #0c4a6e; }
+  .sec-head.pasture { background: #14532d; }
+  .sec-head.earth   { background: #78350f; }
+  .sec-head.storm   { background: #7f1d1d; }
+  .sec-head.dark    { background: #1e293b; }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .sec-tag {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #fef08a;
+    background: rgba(15, 23, 42, 0.35);
+    padding: 1px 6px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .sec-body {
+    padding: 7px 9px;
+  }
+  .sec-body ul, .sec-body ol {
+    margin: 0;
+    padding-left: 16px;
+  }
+  .sec-body li {
+    margin-bottom: 3.5px;
+  }
+  .sec-body li:last-child { margin-bottom: 0; }
+
+  code {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 3px;
+    padding: 0 4px;
+    font-family: inherit;
+    font-size: 10.3px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.3px;
+    margin-top: 4px;
+  }
+  .mini-table th, .mini-table td {
+    border: 1px solid #cbd5e1;
+    padding: 3.5px 5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .mini-table th {
+    background: #e0f2fe;
+    color: #0c4a6e;
+    font-weight: 800;
+  }
+  .mini-table.center th, .mini-table.center td { text-align: center; }
+  .r-green td { background: #f0fdf4; }
+  .r-amber td { background: #fffbeb; }
+  .r-blue td  { background: #f0f9ff; }
+  .r-red td   { background: #fef2f2; }
+  .c-start    { background: #fef08a !important; color: #713f12 !important; font-weight: 900; border: 1.5px solid #b45309 !important; }
+
+  .note-strip {
+    margin-top: 5px;
+    padding: 4.5px 7px;
+    border-radius: 5px;
+    font-size: 10.3px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #78350f;
+  }
+  .warn-strip {
+    margin-top: 5px;
+    padding: 4.5px 7px;
+    border-radius: 5px;
+    font-size: 10.3px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #7f1d1d;
+  }
+
+  @media (max-width: 760px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 10.2px; line-height: 1.35; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      box-shadow: none;
+      border: none;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+    }
+    .flow-banner, .sec-head, .mini-table th, .r-green td, .r-amber td,
+    .r-blue td, .r-red td, .c-start, .credits-tag, .note-strip, .warn-strip {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Lowlands.html" class="btn-web">📖 통합 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">🌊 Lowlands 에이드 v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="빠른 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 1: 세팅 · 흐름 · 5가지 행동 ==================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🌊 로우랜드 (Lowlands) — 플레이어 에이드 (1/2)</h1>
+        <span class="aid-subtitle">세팅 · 라운드 흐름 · 밀물 · 작업 공통 규칙 · 5가지 행동 &amp; 제방 지원</span>
+      </div>
+      <div class="credits-tag">
+        <strong>2~4인 · 50~100분 · 12세+</strong><br>
+        Claudia &amp; Ralf Partenheimer (DiceTree/Feuerland)
+      </div>
+    </div>
+
+    <div class="flow-banner">
+      <div class="flow-step"><strong>🌊 밀물</strong><span>손패 8장 · 홍수 3장 배치<br>맨 왼쪽 1장 공개</span></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><strong>🧑‍🌾 I 작업 (1차)</strong><span>농부 2·3·4 배치<br>5행동 즉시 실행</span></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><strong>🌾 II 유지 (1차)</strong><span>번식·수입·회수<br>시장·선·홍수 2장째</span></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><strong>🧑‍🌾 I 작업 · II 유지</strong><span>2차 작업 후<br>2차 유지(홍수 3장째)</span></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><strong>⚓ III 만조 (×3구역)</strong><span>제방 판정 · 시세 이동<br>3구역 끝 → 🌪️ 해일</span></div>
+    </div>
+
+    <div class="grid-2">
+      <!-- 왼쪽 열: 세팅 + 밀물 + 작업 공통 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head sea">
+            <h2>📦 초기 세팅 체크리스트</h2>
+            <span class="sec-tag">2~4인</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>홍수 카드(12장):</strong> <code>1·2·3·5</code> 각2장, <code>4</code> 3장, <code>6</code> 1장 셔플. <em>(초플 권장: 6 제외)</em></li>
+              <li><strong>보드 초기값:</strong> 제방 점수 마커 <code>0점</code> 첫 칸 무작위 적층 · 진행 토큰 5개(<code>2·5·7·10·12점</code>) 앞면 · 시세 마커 정중앙(<code>제방1/양3</code>) · 단계 마커 첫 밀물 칸.</li>
+              <li><strong>자원 카드(66장):</strong> 나무·흙·돌 각 22장 셔플 후 <strong>4장 공개</strong>.</li>
+              <li><strong>양 시장 보드:</strong> 인원수 점(<code>2/3/4</code>) 맞는 보드 선택, 자원 마커 3개 준비, 양 아이콘 칸마다 양 1마리씩 배치.</li>
+              <li><strong>확장 타일(46개):</strong> 설비(16)·양 건물(12)·행동 건물(12) 각 <strong>3개 공개</strong> / 해일 건물(6)은 <strong>인원수+1개</strong>만 공개 후 나머지 제거(미보충).</li>
+              <li><strong>개인 세팅:</strong> 농장(양면 동일), 수입 보드, 농부 <code>2·3·4</code>, 건물 마커 4(수입 보드), 울타리 16(중앙 2칸 목장에 6 + 수입 보드 10), 중앙 목장 양 2마리, 일꾼 2(<code>E) 자원 카드</code>에 1개 + 수입 보드 1개), 자원 카드 4장, 코인 4개.</li>
+              <li><strong>시작 플레이어:</strong> 0점 칸 최상단 마커 = 선(4코인). <strong>나머지 전원 +1코인(총 5코인).</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>🌊 밀물 단계 &amp; I 작업 공통 규칙</h2>
+            <span class="sec-tag">매 구역 시작</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>밀물 3절차:</strong> ① 손패 <strong>최대 8장</strong> 초과분 선택 폐기 → ② 홍수 카드 <strong>3장</strong> 바다에 뒷면 배치(<code>잔잔=1~3</code> / <code>거침=4~6</code>) → ③ 맨 왼쪽 <strong>1장 공개</strong>해 파도 마커 좌→우 배치(12칸 만석 시 13·25번째부터 위층, 최대 3층).</li>
+              <li><strong>중복 배치 비용:</strong> 같은 행동 칸 2번째 농부 <code>+1코인</code>, 3번째 <code>+2코인</code>.</li>
+              <li><strong>2:1 자원 교환:</strong> 언제든 같은 자원 2장 → 다른 자원 1장 <em>(장인 건물 효과 미적용)</em>.</li>
+              <li><strong>남은 행동값 보전:</strong> 행동 후 미사용 행동값 1당 자원 카드 1장(공개 먼저 → 덱). <strong>행동 전부 포기 불가(최소 1 사용).</strong></li>
+              <li><strong>농장 일꾼:</strong> 수입/진행 토큰 일꾼 아이콘 개방 시 즉시 2번째 배치 또는 기존 재배치. 한도: <code>D) 양 매매</code> <strong>최대 1개</strong> / 나머지 4행동 <strong>최대 2개</strong>.</li>
+              <li><strong>구성품:</strong> 자원 덱 소진 시 버림 더미 셔플. 양·코인·손상 타일 무제한.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열: 5가지 행동 상세 표 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head pasture">
+            <h2>🧑‍🌾 5가지 행동 칸 &amp; 일꾼 효과</h2>
+            <span class="sec-tag">농부 2·3·4</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:72px;">행동</th><th>수행 규칙 &amp; 핵심 제한</th><th style="width:72px;">일꾼 1개당</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-amber">
+                  <td><strong>A) 건설</strong></td>
+                  <td>공개 타일 <strong>1개</strong>(<code>행동값 ≥ 레벨</code> + 자원: 갈=나무·주황=흙·회=돌). 빈칸(지형 표시 시 일치 필수), 이동/제거 불가.<br>• <strong>건물(최대 4):</strong> 수입 보드 좌측 건물 마커 이동(수입/일꾼 해금), 4면 테두리=울타리. <strong>해일 건물 1인 1개(미보충).</strong><br>• <strong>설비(무제한):</strong> 테두리≠울타리.</td>
+                  <td>건설 자원 <strong>-1개</strong><br>(최대 2)</td>
+                </tr>
+                <tr class="r-blue">
+                  <td><strong>B) 제방 쌓기</strong></td>
+                  <td>최소 1 이상, <strong>행동값 = 같은 자원 수</strong> 지불 → 건설 현장 트랙 1칸씩 전진 → 끝칸(수레) 도달 시 제방 조각 배치.<br>• 진행 중 자원 완성 전 타자원 불가 / <strong>직전 완성 자원과 같은 자원 연속 불가.</strong><br>• 한 차례에 완성 후 남은 값으로 <strong>다른 자원</strong> 새 조각 시작 가능.<br>• 지불 자원당 제방 트랙 <strong>+1칸</strong>(겹치면 위, 끝 순환 시 <code>1점 앞칸</code> +20점). 진행 토큰 도착/통과 시 즉시 보너스(토큰 유지).</td>
+                  <td>행동값 <strong>+1</strong><br>(직접 시만,<br>최대 2)</td>
+                </tr>
+                <tr class="r-green">
+                  <td><strong>C) 울타리</strong></td>
+                  <td>행동값 1당: <strong>재배치(무료)</strong> 또는 수입 보드 맨 왼쪽 <strong>신설(자원 1개)</strong>. 여러 개 신설 시 <strong>전부 같은 자원</strong>. 구역 개방 시 수입/일꾼 해금. 행동 종료 시 닫힌 목장만 양 유지.</td>
+                  <td>행동값 <strong>+1</strong><br>(최대 2)</td>
+                </tr>
+                <tr class="r-green">
+                  <td><strong>D) 양 매매</strong></td>
+                  <td>시세 트랙 <strong>아래쪽 가격</strong>. 매수/매도 혼용 불가.<br>• <strong>구입:</strong> 한 줄에서만(재고·수용력 내).<br>• <strong>판매:</strong> 한 줄 빈칸에만(양 배치).</td>
+                  <td>매수 <strong>-1코인</strong><br>매도 <strong>+1코인</strong><br><strong>(최대 1!)</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>E) 자원 카드</strong></td>
+                  <td>행동값 1당 카드 1장. 공개+덱 혼용 시 <strong>공개 카드 먼저</strong> → 덱. 종료 후 공개 칸 보충.</td>
+                  <td>행동값 <strong>+1</strong><br>(최대 2)</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="warn-strip">
+              <strong>🤝 제방 지원 요청 (B 행동 후 필수):</strong> 남은 행동값 카드 수령 뒤 상대 1명 지목(<strong>협상·질문 절대 금지</strong>, 손패 장수만 공개). 상대가 본인이 쓴 자원 수 이하로 지원 시(일꾼 미적용, 2:1 가능) → <strong>본인 먼저 제방 트랙 +1칸</strong> → 지원자도 자원당 +1칸!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: 타일 · 유지 · 만조 · 시세 · 해일 · 2인 ==================== -->
+  <div class="page-card page-divider">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🌊 로우랜드 (Lowlands) — 플레이어 에이드 (2/2)</h1>
+        <span class="aid-subtitle">확장 타일 · 양 수용 · 유지(II) · 만조(III) · 시세 트랙 · 해일 점수 · 2인 변형</span>
+      </div>
+      <div class="credits-tag">
+        <strong>최종 승리: 총점 최고</strong><br>
+        동점: 제방 트랙 선두 → 위쪽 마커
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- 왼쪽 열: 타일·수입·양수용 + 유지 + 만조·시세 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head earth">
+            <h2>🏡 확장 타일 · 수입 보드 · 양 수용 규칙</h2>
+            <span class="sec-tag">농장 관리</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead><tr><th style="width:70px;">제목 배경</th><th>기능 유형</th><th style="width:92px;">비고</th></tr></thead>
+              <tbody>
+                <tr class="r-green"><td><strong>초록색</strong></td><td>양 수용 영구 기능</td><td>타일/목장 수용</td></tr>
+                <tr class="r-red"><td><strong>빨간색</strong></td><td>조건 충족 시마다 발동</td><td>표시 단계 적용</td></tr>
+                <tr class="r-amber"><td><strong>밝은색</strong></td><td>건설 즉시 일회성 보상</td><td>1회 발동</td></tr>
+                <tr class="r-blue"><td><strong>청회색</strong></td><td>해일 단계(종료) 효과</td><td><code>!</code> 방패=보너스</td></tr>
+              </tbody>
+            </table>
+            <ul style="margin-top:5px;">
+              <li><strong>수입 보드:</strong> 기본 카드 1장 + 건물(2번째 카드+1 / 3번째 일꾼 / 4번째 코인+1) + 울타리 구역 개방(카드·일꾼·코인).</li>
+              <li><strong>양 수용:</strong> 닫힌 목장 빈칸당 1마리 + 수용 표시 타일. 수용 가능 칸 사이 <strong>언제든 자유 이동</strong>. 임의 방출 불가(판매·타일 효과만). 공간 없으면 수령 불가.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head sea">
+            <h2>🌾 II 유지 단계 (6단계) &amp; ⚓ III 만조 단계</h2>
+            <span class="sec-tag">순서 엄수</span>
+          </div>
+          <div class="sec-body">
+            <ol>
+              <li><strong>번식:</strong> 보유 양 <strong>2마리당 +1마리</strong> (수용 한도 내).</li>
+              <li><strong>수입:</strong> 선부터 시계방향으로 수입 보드 드러난 아이콘 수령.</li>
+              <li><strong>농부 회수</strong> / <strong>4. 양 시장 초기화</strong> / <strong>5. 선 변경</strong>(제방 트랙 최선두·위쪽 마커). <em>※ 마지막 유지 단계에서 3~5 생략!</em></li>
+              <li><strong>새 홍수 카드 공개:</strong> 비공개 중 맨 왼쪽 1장 공개 → 파도 마커 배치 <strong>(마지막 유지에서도 필수!)</strong>.</li>
+            </ol>
+            <div class="note-strip">
+              <strong>⚓ III 만조 판정 (① 층 비교 → ② 동층이면 최상층 길이 비교):</strong><br>
+              • <strong>버팀 (제방 ≥ 파도):</strong> <code>(본인 − 꼴찌)</code> 제방 점수차만큼 코인 획득 + 시세 <strong>우측 1칸</strong>.<br>
+              • <strong>깨짐 (파도 &gt; 제방):</strong> <code>(1등 − 본인)</code> 제방 점수차만큼 <strong>손상 타일</strong> + 시세 <strong>좌측 1칸</strong>.<br>
+              • 완료 후 바다의 공개된 홍수 카드 3장 박스 제거.
+            </div>
+            <table class="mini-table center" style="margin-top:5px;">
+              <thead>
+                <tr><th>시세 트랙</th><th>←깨3</th><th>깨2</th><th>깨1</th><th class="c-start">시작</th><th>버1</th><th>버2</th><th>버3→</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-blue"><td><strong>제방 (상)</strong></td><td>3</td><td>2</td><td>2</td><td class="c-start">1</td><td>1</td><td>0</td><td>0</td></tr>
+                <tr class="r-green"><td><strong>양 (하)</strong></td><td>2</td><td>2</td><td>3</td><td class="c-start">3</td><td>4</td><td>4</td><td>5</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열: 해일 점수 + 제방 층 + 2인 변형 + FAQ 핵심 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head storm">
+            <h2>🌪️ 해일 단계 — 최종 점수 계산</h2>
+            <span class="sec-tag">3구역 종료 후</span>
+          </div>
+          <div class="sec-body">
+            <ol>
+              <li><strong><code>!</code> 보너스 점수:</strong> <code>!</code> 아이콘 타일 해일 효과 계산.</li>
+              <li><strong>최종 제방 확인:</strong>
+                <br>• <strong>버팀:</strong> 모든 제방 손상 타일 무시·전부 폐기.
+                <br>• <strong>깨짐:</strong> 손상 타일 1개당 <strong>양 1마리 폐기</strong> → 부족 시 남은 타일 1개당 <strong>현재 양 시세만큼 코인</strong> → 코인 부족 시 미지불 코인당 <strong>-1점</strong>.</li>
+              <li><strong>6항목 합산:</strong></li>
+            </ol>
+            <table class="mini-table">
+              <thead><tr><th style="width:95px;">항목</th><th>점수 계산식</th></tr></thead>
+              <tbody>
+                <tr><td><strong>보너스 (<code>!</code>)</strong></td><td>해일 단계 보너스 타일 점수 합계</td></tr>
+                <tr class="r-blue"><td><strong>제방</strong></td><td><code>제방 점수 × 현재 제방 시세</code> (순환 시 +20)</td></tr>
+                <tr class="r-green"><td><strong>양</strong></td><td><code>남은 양 마릿수 × 현재 양 시세</code></td></tr>
+                <tr><td><strong>확장 타일</strong></td><td>숫자 방패 아이콘 점수 합계</td></tr>
+                <tr class="r-amber"><td><strong>코인 / 자원</strong></td><td><code>코인 1 = 1점</code>(감점 반영) / <code>자원 카드 2장 = 1점</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>🧱 제방 층별 제원 &amp; 👥 2인 변형 규칙</h2>
+            <span class="sec-tag">핵심 수치</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table center">
+              <thead><tr><th>제방 층</th><th>색상</th><th>조각 수</th><th>조각 길이</th><th>총 길이</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1층</strong></td><td>갈색</td><td>3개</td><td>파도 4칸</td><td>12칸</td></tr>
+                <tr class="r-green"><td><strong>2층</strong></td><td>초록색</td><td>4개</td><td>파도 3칸</td><td>12칸</td></tr>
+                <tr class="r-green"><td><strong>3층</strong></td><td>연두색</td><td>6개</td><td>파도 2칸</td><td>12칸</td></tr>
+              </tbody>
+            </table>
+            <ul style="margin-top:5px;">
+              <li><strong>2인 제방 지원 변형:</strong> 상대 지목 대신 <strong>1코인</strong>을 내고 <strong>공급처 지원</strong> 요청 가능(코인 없으면 상대 필수 지목).</li>
+              <li>본인이 제방에 쓴 자원 수만큼 자원 덱에서 1장씩 공개 → 건설 중 자원과 일치마다 건설 현장 +1칸(완성 후 남은 카드로 타자원 나오면 새 제방 시작, 공개 카드 전부 버림).</li>
+              <li><strong>주의:</strong> 공급처 지원 요청 시 본인은 제방 트랙 <strong>+1칸 보너스 없음!</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head pasture">
+            <h2>⚠️ 실수 방지 체크 (공식 FAQ 핵심)</h2>
+            <span class="sec-tag">필독</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>직전 동일 자원 연속 불가:</strong> 완성 마커가 끝칸에 남으므로 새 제방은 반드시 다른 자원으로 시작.</li>
+              <li><strong>일꾼·장인 한계:</strong> 제방 일꾼=지원 미적용 / 양 일꾼=타일 매매 미적용 / 장인 건물=2:1 교환 미적용.</li>
+              <li><strong>행동 전부 포기 불가:</strong> 최소 1 이상 수행 후 남은 값만 카드로 수령.</li>
+              <li><strong>제방 트랙 순환:</strong> 20점 끝 통과 시 <code>1점 앞칸(3번째 칸)</code>으로 이동(+20점 가산).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!matches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function jump(n) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (n + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const t = (q || '').trim();
+        if (!t) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, t)); });
+        if (matches.length) jump(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); jump(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => jump(idx - 1));
+      nextBtn.addEventListener('click', () => jump(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

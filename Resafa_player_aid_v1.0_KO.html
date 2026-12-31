@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>르사파 (Resafa) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.2px;
+    line-height: 1.42;
+    color: #1e293b;
+    background-color: #f5f0e8;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 253, 249, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #d6c5b3;
+    box-shadow: 0 4px 14px rgba(67, 29, 13, 0.10);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #1c1917;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #44403c;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #292524;
+    color: #fde68a;
+    border-color: #b45309;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #5c2d16;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #3b1d12;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #7c3a1d;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #44403c;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #d6c5b3;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #fffbeb;
+    border-color: #b45309;
+    color: #5c2d16;
+  }
+  .badge-game {
+    background: #fef3c7;
+    color: #5c2d16;
+    border: 1px solid #d97706;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #faf6f0;
+    border: 1px solid #d6c5b3;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 360px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #0f4c5c;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(15, 76, 92, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #78716c; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #1c1917;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #0f4c5c; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #d6c5b3;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #44403c;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #ecfeff; border-color: #0f4c5c; color: #0f4c5c; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #a8a29e;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #dc2626; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #78350f;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #3b1d12;
+    color: #ffffff;
+    outline: 2px solid #d97706;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 15px 19px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(67, 29, 13, 0.07);
+    border: 1px solid #e7dfd5;
+  }
+  .page-divider {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #5c2d16;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 17.5px;
+    font-weight: 900;
+    color: #3b1d12;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.6px; color: #57534e; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.8px;
+    color: #3b1d12;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시적 색상) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #3b1d12 0%, #6b3419 52%, #0f4c5c 100%);
+    color: #ffffff;
+    padding: 7px 11px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #3b1d12;
+    font-size: 10.2px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.4px; font-weight: 500; color: #f1f5f9; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 12px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 8px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #d6c5b3;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #fef3c7;
+    border-bottom: 1.5px solid #fcd34d;
+    padding: 4.5px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.green { background: #f0fdf4; border-bottom-color: #bbf7d0; }
+  .sec-head.oasis { background: #ecfeff; border-bottom-color: #a5f3fc; }
+  .sec-head.pink  { background: #fdf2f8; border-bottom-color: #fbcfe8; }
+  .sec-head.dark  {
+    background: linear-gradient(135deg, #3b1d12 0%, #6b3419 100%);
+    border-bottom-color: #29140c;
+    color: #ffffff;
+  }
+  .sec-head.teal {
+    background: linear-gradient(135deg, #0f4c5c 0%, #0e7490 100%);
+    border-bottom-color: #083344;
+    color: #ffffff;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.7px;
+    font-weight: 800;
+    color: #3b1d12;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-head.green h2 { color: #166534; }
+  .sec-head.oasis h2 { color: #155e75; }
+  .sec-head.pink h2  { color: #9d174d; }
+  .sec-head.dark h2  { color: #ffffff; }
+  .sec-head.teal h2  { color: #ffffff; }
+  .sec-tag {
+    font-size: 9.2px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #44403c;
+    border: 1px solid #d6c5b3;
+    white-space: nowrap;
+  }
+  .sec-head.dark .sec-tag,
+  .sec-head.teal .sec-tag {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .sec-body { padding: 6px 8.5px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 15px; }
+  .sec-body li { margin-bottom: 2.3px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 4px 0; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.1px;
+    margin-top: 3px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #e7dfd5;
+    padding: 2.8px 5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table th {
+    background: #fef3c7;
+    color: #3b1d12;
+    font-weight: 800;
+  }
+  table.mini-table tr:nth-child(even) td { background: #fafaf9; }
+  table.mini-table tr.r-green td { background: #f0fdf4; }
+  table.mini-table tr.r-amber td { background: #fffbeb; }
+  table.mini-table tr.r-oasis td { background: #ecfeff; }
+  table.mini-table tr.r-pink td  { background: #fdf2f8; }
+
+  code {
+    background: #f5f0e8;
+    border: 1px solid #e7dfd5;
+    border-radius: 3px;
+    padding: 0 3.5px;
+    font-family: inherit;
+    font-size: 9.7px;
+    font-weight: 700;
+    color: #3b1d12;
+  }
+  .c-green { color: #166534; font-weight: 800; }
+  .c-amber { color: #92400e; font-weight: 800; }
+  .c-red   { color: #b91c1c; font-weight: 800; }
+  .c-oasis { color: #0e7490; font-weight: 800; }
+  .c-pink  { color: #9d174d; font-weight: 800; }
+
+  .alert-strip {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3.5px solid #b91c1c;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 9.9px;
+    margin-top: 4px;
+    color: #7f1d1d;
+  }
+  .tip-strip {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #b45309;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 9.9px;
+    margin-top: 4px;
+    color: #78350f;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+    .page-card { padding: 14px; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 9.6px; line-height: 1.32; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .flow-banner, .sec-head, .sec-head.green, .sec-head.oasis, .sec-head.pink, .sec-head.dark, .sec-head.teal,
+    table.mini-table th, table.mini-table tr.r-green td, table.mini-table tr.r-amber td,
+    table.mini-table tr.r-oasis td, table.mini-table tr.r-pink td,
+    .alert-strip, .tip-strip, .credits-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Resafa.html" class="btn-web">📖 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">🐪 Resafa v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 1: 게임 준비 · 라운드 · 색깔 행동 · 6대 주요 행동 ==================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🐪 르사파 (Resafa) — 플레이어 에이드 (1/2)</h1>
+        <div class="aid-subtitle">1~4인 · 총 6라운드 (18행동) · Vladimír Suchý / Delicious Games · 한국어판 엠티에스 게임즈 v1.0</div>
+      </div>
+      <div class="credits-tag">
+        <strong>공식 한국어판 규칙서 v1.0 요약</strong><br>
+        세팅 · 행동 순환 · 6대 주요 행동
+      </div>
+    </div>
+
+    <div class="flow-banner">
+      <div class="flow-step"><span class="flow-num">1</span><div>홀수 라운드 (1·3·5R) <span class="flow-sub">(1장 플레이→1장 드로우, 3차례)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">2</span><div>짝수 라운드 (2·4·6R) <span class="flow-sub">(남은 3장 플레이, 미드로우)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">🌧️</span><div>비 승점 계산 <span class="flow-sub">(2·4·6R 종료 시)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">3</span><div>리셔플 / 종료 <span class="flow-sub">(2·4R 노랑 우선 / 6R 최종)</span></div></div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <!-- 초기 세팅 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>⚙️ 게임 준비 핵심 체크리스트</h2>
+            <span class="sec-tag">4인 4번: 석재+1 · 승점+2</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>보드 &amp; 물 큐브:</strong> <code>1~2인 면</code>(물 큐브 <strong>8개</strong>) / <code>3~4인 면</code>(물 큐브 <strong>9개</strong>). 수로 준비 카드 1장으로 수로 보너스 타일 9개 앞면 배치.</li>
+              <li><strong>거래 타일 (9개):</strong> 파란 칸 4곳 중 <code>3곳 위 파랑 / 1곳 아래 파랑</code>, 빨간 칸 5곳 중 <code>4곳 위 빨강 / 1곳 아래 빨강</code> 무작위 배치.</li>
+              <li><strong>공방 &amp; 카드:</strong> I 등급 공방 <strong>3개 공개</strong>(II 등급은 <strong>3R 시작 시</strong> 공개). 특수 카드 12더미 각 <strong>4장씩</strong> 배치 후 I 등급 맨 위 공개. 보너스 카드 4색(II 아래+I 위) 각 <strong>3장씩 12장</strong> 공개.</li>
+              <li><strong>개인 세팅:</strong> 시작 공방 2개 <strong>대각선 꼭짓점</strong> 맞닿게 배치. 큐브: 낙타 <code>1</code>칸(1)·색깔 트랙(4)·상업 기지(8). 낙타 피규어 <strong>르사파</strong>. 시작 자원 <code>동전 2 + 석재 1(저장고)</code>. 시작 행동 카드 1세트(6장) 섞어 <strong>3장 드로우</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 색깔 행동 & 특수 카드 -->
+        <div class="sec-box">
+          <div class="sec-head pink">
+            <h2>🎨 색깔 행동 &amp; 특수 카드 트랙</h2>
+            <span class="sec-tag">손패 제한: 종료 시 5장</span>
+          </div>
+          <div class="sec-body">
+            <p>차례마다 행동 카드 1장 플레이 → <strong>주요 행동 + 색깔 행동(순서 자유)</strong> 수행. 색깔 행동 3택1:</p>
+            <ol>
+              <li>일치하는 색깔 <strong>보너스 카드 1장</strong> 획득 (라운드 끝에만 보충).</li>
+              <li>일치하는 <strong>색깔 트랙 1칸 전진</strong> (등급 기호 도달/통과 시 특수 카드 획득).</li>
+              <li><strong>포대 카드 1장</strong> 획득 (자원/변환 또는 <strong>버리고 즉시 승점 1점</strong>).</li>
+            </ol>
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:62px;">특수 카드</th><th>특성 및 획득/교체 규칙</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-amber"><td><strong>🟨 노랑</strong></td><td>원하는 색깔 행동 + 중앙 보너스. <strong>I</strong>=같은 행동 시작 카드와 교체(차례 끝, 뽑는 더미 대상이면 홀수R 즉시 손으로) / <strong>II·III</strong>=<code>?</code> 원하는 행동, 아무 시작 카드와 교체. <strong>2·4R 끝 리셔플 시 우선 드로우!</strong></td></tr>
+                <tr><td><strong>⬜ 하양</strong></td><td>정원·공방 관련 즉시 행동/할인 (앞면 보관 후 원할 때 사용 → 뒷면 뒤집음).</td></tr>
+                <tr class="r-oasis"><td><strong>🟦 파랑</strong></td><td><strong>I</strong>=수로·교역 지속/즉시 / <strong>II·III</strong>=즉시 행동.</td></tr>
+                <tr class="r-pink"><td><strong>🟪 분홍</strong></td><td>종료 승점. <strong>등급 제한 없음!</strong> 획득 보너스: <code>1~2R: 동전2+승점3</code> / <code>3~4R: 동전1+승점1</code> / <code>5~6R: 없음</code>.</td></tr>
+              </tbody>
+            </table>
+            <div class="tip-strip">
+              <strong>트랙 획득 &amp; 등급 제한:</strong> 앞면 맨 위 선택=<code>+1점 +1동전</code> / 비공개 탐색=보너스 없음(어느 쪽이든 다음 등급 맨 위 공개). <strong>노랑·하양·파랑 제한:</strong> I=<code>3색</code>, II=<code>2색</code>, III=<code>1색</code>만 도달 가능!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <!-- 6대 주요 행동 -->
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>🏛️ 6대 주요 행동 완전 요약</h2>
+            <span class="sec-tag">보너스/포대 카드: 차례 중 자유</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table" style="margin-top:0;">
+              <thead>
+                <tr><th style="width:66px;">행동</th><th>비용 · 배치 · 핵심 규칙</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-amber">
+                  <td><span class="c-amber">① 공방 건설</span></td>
+                  <td>비용 <code>동전 1 + 석재 1</code>. 기존 공방과 <strong>대각선 꼭짓점</strong> 인접 배치(회전 자유).<br>
+                    • <strong>I 등급:</strong> 앞(제작실 2) / 뒤(승점 2 + 추가 생산).<br>
+                    • <strong>II 등급 (3R+ &amp; 상인 토큰 2+):</strong> 앞(제작실 1 + <strong>건설 즉시 활성화</strong>) / 뒤(승점 3 + 추가 생산). <em>즉시 보너스 받은 뒤 뒷면 배치 가능!</em></td>
+                </tr>
+                <tr>
+                  <td><strong>② 보급품</strong></td>
+                  <td>색깔 행동과 동일하게 3택1(아무 색 보너스 카드 / 아무 색 트랙 +1 / 포대 카드 1).</td>
+                </tr>
+                <tr class="r-green">
+                  <td><span class="c-green">③ 생산</span></td>
+                  <td><strong>서로 다른 공방 2곳</strong> 제작실 각 1개 활성화 + 뒷면 공방의 <strong>추가 생산 기호</strong>당 다른 공방 +1 활성화. 각 공방 최대 1회.<br>
+                    <em>예외: 보너스·특수·포대 카드 및 수로 보너스 타일의 활성화는 이미 쓴 제작실 재사용 가능!</em></td>
+                </tr>
+                <tr class="r-green">
+                  <td><span class="c-green">④ 정원 건설</span></td>
+                  <td><strong>소형</strong>=<code>석재 1</code> / <strong>대형</strong>=<code>동전 1 + 석재 1</code>. 공방/정원 인접 배치(<code>대형1+소형1</code> 또는 <code>소형3</code> 완성). 배치 시 연결된 <strong>모든 초록 보너스</strong> 즉시 발동(나중에 공방 붙여도 미발동).<br>
+                    <strong>완성 보상:</strong> ①트랙+1 / ②트랙+1 &amp; <code>2점</code> / ③트랙+2 &amp; <code>3점</code> / ④트랙+2 &amp; <code>4점</code> / ⑤+ <code>5점</code>.</td>
+                </tr>
+                <tr class="r-oasis">
+                  <td><span class="c-oasis">⑤ 수로 건설</span></td>
+                  <td>좌상단 비용 지불 후 수로망 빈 칸 배치(회전 불가). <strong>세로 연결 필수 / 가로 연결 무관</strong>. 물 큐브 옆 가장자리 배치 시 물 큐브를 타일 위로 이동.<br>
+                    <strong>저수조(2개):</strong> <strong>정원 2+ 완성 AND 상업 기지 1+</strong> 조건 충족 시 하단 칸(<code>6~8점</code>) 배치 가능.</td>
+                </tr>
+                <tr class="r-pink">
+                  <td><span class="c-pink">⑥ 교역</span></td>
+                  <td><strong>A) 이동(필수):</strong> 도로 동전 지불. 르사파 경유해 저장고 물품 무료 적재(아래쪽 도로는 <strong>1회 지불로 왕복</strong>). <strong>한 번에 1종류</strong>만 적재량까지.<br>
+                    <strong>B) 거래(선택):</strong> 1종류 구입(낙타 적재) 또는 판매(둘 다 불가) → <strong>금색 보너스 1회</strong> → <strong>거래 타일 뒤집기</strong>.<br>
+                    <strong>C) 상업 기지(선택):</strong> <code>석재 1 + 동전 1</code>(교역소당 1개) → 칸 보너스 + <strong>상인 토큰 1개</strong>(처음 2개=왼쪽 II 공방 해금, 3번째~=정원/공방/수로 줄 왼쪽부터).</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="alert-strip">
+              <strong>손패 제한 (5장):</strong> 차례 종료 시 <strong>행동 + 보너스 + 포대 카드</strong> 합계 5장 이하 유지 (특수 카드는 제외). 보너스 카드는 사용 후 상자로 제거.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: 비 승점 · 최종 점수 · 수로 보너스 · 1인 르사파봇 · 공식 FAQ ==================== -->
+  <div class="page-card page-divider">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🌧️ 르사파 (Resafa) — 점수 계산 · 1인 르사파봇 · 공식 FAQ (2/2)</h1>
+        <div class="aid-subtitle">비 승점 계산 (2·4·6R) · 7단계 최종 승점 · 수로 보너스 7종 · 르사파봇(솔로) · BGG 디자이너 공식 Q&amp;A 5선</div>
+      </div>
+      <div class="credits-tag">
+        <strong>점수 · 솔로 · FAQ 완전 요약</strong><br>
+        BGG ID: 418858 공식 답변 반영
+      </div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <!-- 비 승점 계산 -->
+        <div class="sec-box">
+          <div class="sec-head teal">
+            <h2>🌧️ 비 승점 계산 단계 (2 · 4 · 6라운드 종료 시)</h2>
+            <span class="sec-tag">2단계 순차 진행</span>
+          </div>
+          <div class="sec-body">
+            <ol>
+              <li><strong>보유 수로 타일 점수:</strong> 수로망에 놓은 내 모든 수로 타일(저수조 포함)마다 <strong>1점 + 타일 중앙 파란 승점</strong> 획득.</li>
+              <li><strong>활성화된 물 큐브 흐름 점수:</strong>
+                <ul>
+                  <li>가장자리 수로 타일 위에 놓인 물 큐브가 <strong>아래쪽</strong>으로 이동 (역류 불가, 연결된 옆 방향 가능; 빈 칸은 인쇄 경로).</li>
+                  <li>갈래길은 <strong>물 큐브가 처음 놓인 타일 소유자</strong>가 경로 선택.</li>
+                  <li>지나간 모든 수로 타일 소유자가 타일당 <strong>1점 + 파란 승점</strong> 획득.</li>
+                  <li>계산 후 경로 결정 플레이어가 <strong>물 큐브를 자기 앞에 보관</strong>(<code>p9</code>용).</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 최종 승점 계산 -->
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>🏆 최종 승점 계산 (6R 비 승점 직후)</h2>
+            <span class="sec-tag">동률: 수로 타일 최다</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table" style="margin-top:0;">
+              <thead>
+                <tr><th style="width:22px;">#</th><th style="width:105px;">항목</th><th>점수 공식</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-oasis"><td><strong>1</strong></td><td><strong>스카라베 토큰</strong></td><td>개인판 스카라베(최대 5): <code>1→2 / 2→4 / 3→7 / 4→11 / 5→16점</code></td></tr>
+                <tr class="r-amber"><td><strong>2</strong></td><td><strong>상인 가로줄 배수</strong></td><td>정원 수×배수 + 공방(시작 포함)×배수 + 수로 수×배수 (<code>1/2/3점</code>)</td></tr>
+                <tr class="r-pink"><td><strong>3</strong></td><td><strong>분홍 특수 카드</strong></td><td>보유한 분홍색 특수 카드 조건 점수 합산</td></tr>
+                <tr><td><strong>4</strong></td><td><strong>카드 하단 승점</strong></td><td>모든 특수 카드(뒤집은 카드·분홍 포함) 하단 금색 승점</td></tr>
+                <tr><td><strong>5</strong></td><td><strong>남은 희귀 상품</strong></td><td>낙타 + 저장고의 <strong>암포라·향신료 1개당 1점</strong></td></tr>
+                <tr><td><strong>6</strong></td><td><strong>남은 자원·동전</strong></td><td><strong>동전 + 석재 + 대리석</strong> 총합 <strong>5개당 1점</strong></td></tr>
+                <tr class="r-oasis"><td><strong>7</strong></td><td><strong>건설 수로 총수</strong></td><td><strong>3~4개: <code>5점</code></strong> / <strong>5~6개: <code>8점</code></strong> / <strong>7개: <code>15점</code></strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 수로 보너스 타일 7종 -->
+        <div class="sec-box">
+          <div class="sec-head oasis">
+            <h2>💧 수로 보너스 타일 7종 (총 9개)</h2>
+            <span class="sec-tag">즉시 사용 또는 보관</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>제작실 1개 활성화</strong>(1×, 재사용 가능) · <strong>광장 상인 토큰 1개</strong>(1×)</li>
+              <li><strong>암포라/향신료 1개</strong>(2×) · <strong>원하는 색깔 트랙 +1칸</strong>(1×)</li>
+              <li><strong>낙타 적재량 +1</strong>(1×) · <strong>즉시 승점 3점</strong>(2×)</li>
+              <li><strong>석재 1 지불 → 소형 정원 1개 건설</strong>(1×, 연결 보너스 획득)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <!-- 1인 모드 (르사파봇) -->
+        <div class="sec-box">
+          <div class="sec-head green">
+            <h2>👤 1인 모드 — 르사파봇 (ResafaBot)</h2>
+            <span class="sec-tag">150 / 180 / 200 / 220+</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>준비:</strong> <code>1~2인 면</code>. 봇 수로 7개 무작위 더미(저수조 면 아래로). 4트랙 시작 칸에 봇 큐브. <em>수로 준비 카드 + 무작위 1장</em> 화살표로 야자나무 4칸 중 1곳에 첫 수로 &amp; 큐브 배치. 6장 섞어(노란 줄 왼쪽) 위에 준비 카드 올림. 라운드마다 선공 교대.</li>
+              <li><strong>차례:</strong> 맨 위 카드 왼쪽에 뒤집음 → 화살표가 가리키는 오른쪽 카드의 <strong>① 색깔 행동 → ② 주요 행동</strong> 수행. 6장 다 쓰면 6장 리셔플 + 준비 카드 맨 위.</li>
+            </ul>
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:74px;">봇 행동</th><th>처리 규칙 (봇은 점수·자원·트랙 제한 없음)</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-pink"><td><strong>색깔 행동</strong></td><td>보너스 카드 빨간 위치 제거(비면 왼쪽 탐색→우측 순환) OR 해당 색 트랙 <strong>+2칸</strong>(기호 통과 시 앞면 특수 카드 제거+보충).</td></tr>
+                <tr><td><strong>생산 / 정원</strong></td><td>무시하고 카드의 <strong>빨간색 외곽선 행동</strong>으로 대체 수행.</td></tr>
+                <tr><td><strong>공방 건설</strong></td><td>지정 위치 공방 제거 후 보충 (플레이어 II 해금 상태면 II, 아니면 I).</td></tr>
+                <tr><td><strong>보급품</strong></td><td>트랙 <strong>+2칸</strong>: <code>=</code>=화살표 색 / <code>1./=</code>=최선두 트랙(동률 시 화살표 색).</td></tr>
+                <tr class="r-oasis"><td><strong>수로 건설</strong></td><td>마지막 수로(큐브 위치) 기준 화살표 방향 칸에 배치(불가 시 반대 방향 첫 빈칸, 보너스 타일 제거, 큐브 이동). 저수조 화살표=맨 위 저수조 배치.</td></tr>
+                <tr class="r-amber"><td><strong>교역</strong></td><td>1순위 교역소 맨 왼쪽 상업 기지(이미 있으면 2순위)에 큐브 배치 + <strong>거래 타일 뒤집기</strong>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 공식 BGG FAQ 5선 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>⚠️ 공식 BGG 디자이너 FAQ 5선 (Vladimír Suchý)</h2>
+            <span class="sec-tag">에러플 방지</span>
+          </div>
+          <div class="sec-body">
+            <ol>
+              <li><strong>연결 보너스 제외 정원 카드(<code>c9</code>):</strong> 초록 연결 보너스만 생략되며, 정원 완성 시 <strong>정원 완성 보상(트랙+승점)은 정상 획득</strong>.</li>
+              <li><strong>물 큐브 옆 이동:</strong> <strong>직접 수로 통로가 연결되지 않은 인접 수로 타일로는 옆으로 진입 불가</strong> (연결된 통로 또는 빈 칸 인쇄 경로만 가능).</li>
+              <li><strong>교역 시 출발 도시 복귀:</strong> 도로 이동 비용을 지불하면 르사파 경유 후 원래 도시로 돌아와 거래 가능 (1곳에서만 거래/기지 설립).</li>
+              <li><strong>거래 없이 상업 기지만 설립:</strong> 필수 이동(A) 후 거래(B)를 하지 않고 <strong>상업 기지 설립(C)만 단독 수행 가능</strong> (거래 타일 미뒤집기).</li>
+              <li><strong>슈필(Spiel) 프로모 카드:</strong> 기본 카드 교체 없이 해당 더미에 합쳐 일반 무작위 세팅 적용.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!matches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goTo(i) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (i + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const trimmed = (q || '').trim();
+        if (!trimmed) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, trimmed)); });
+        if (matches.length) goTo(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); goTo(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => goTo(idx - 1));
+      nextBtn.addEventListener('click', () => goTo(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
