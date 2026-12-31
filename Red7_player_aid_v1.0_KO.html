@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>레드7 (Red7) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.2px;
+    line-height: 1.42;
+    color: #1e293b;
+    background-color: #f1f5f9;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #1e293b;
+    color: #fecaca;
+    border-color: #b91c1c;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #991b1b;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #7f1d1d;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #7f1d1d;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #fef2f2;
+    border-color: #b91c1c;
+    color: #7f1d1d;
+  }
+  .badge-game {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 340px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #b91c1c;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #64748b; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #991b1b; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #fef2f2; border-color: #b91c1c; color: #7f1d1d; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #dc2626; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #854d0e;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #7f1d1d;
+    color: #ffffff;
+    outline: 2px solid #dc2626;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 14px 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+  }
+  .rainbow-strip {
+    height: 5px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    background: linear-gradient(90deg, #dc2626 0%, #ea580c 16.6%, #eab308 33.3%, #16a34a 50%, #0284c7 66.6%, #4338ca 83.3%, #7e22ce 100%);
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #991b1b;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 17.5px;
+    font-weight: 900;
+    color: #7f1d1d;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.5px; color: #475569; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.8px;
+    color: #7f1d1d;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 50%, #312e81 100%);
+    color: #ffffff;
+    padding: 7px 11px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 6px; font-size: 10.4px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #7f1d1d;
+    font-size: 10.2px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.3px; font-weight: 500; color: #f8fafc; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 12px; }
+
+  /* 색깔 서열 바 */
+  .spectrum-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    flex-wrap: wrap;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 5px 9px;
+    margin-bottom: 8px;
+    font-size: 10.5px;
+  }
+  .sp {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: 800;
+    font-size: 10.3px;
+  }
+  .sp-red    { background: #b91c1c; color: #ffffff; }
+  .sp-orange { background: #c2410c; color: #ffffff; }
+  .sp-yellow { background: #fde047; color: #422006; border: 1px solid #a16207; }
+  .sp-green  { background: #15803d; color: #ffffff; }
+  .sp-blue   { background: #0369a1; color: #ffffff; }
+  .sp-indigo { background: #3730a3; color: #ffffff; }
+  .sp-violet { background: #6b21a8; color: #ffffff; }
+
+  /* 카드 칩 */
+  .rc {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 17px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 3px;
+    font-size: 10.2px;
+    font-weight: 900;
+    margin: 0 1px;
+    vertical-align: middle;
+  }
+  .rc-red    { background: #b91c1c; color: #ffffff; }
+  .rc-orange { background: #c2410c; color: #ffffff; }
+  .rc-yellow { background: #fde047; color: #422006; border: 1px solid #a16207; }
+  .rc-green  { background: #15803d; color: #ffffff; }
+  .rc-blue   { background: #0369a1; color: #ffffff; }
+  .rc-indigo { background: #3730a3; color: #ffffff; }
+  .rc-violet { background: #6b21a8; color: #ffffff; }
+  .vs { font-weight: 900; color: #7f1d1d; margin: 0 3px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 8px;
+  }
+  .sec-box:last-child { margin-bottom: 0; }
+  .sec-head {
+    background: #fef2f2;
+    border-bottom: 1.5px solid #fecaca;
+    padding: 4px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.indigo { background: #eef2ff; border-bottom-color: #c7d2fe; }
+  .sec-head.violet { background: #faf5ff; border-bottom-color: #e9d5ff; }
+  .sec-head.green  { background: #f0fdf4; border-bottom-color: #bbf7d0; }
+  .sec-head.dark {
+    background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
+    border-bottom-color: #450a0a;
+    color: #ffffff;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.6px;
+    font-weight: 800;
+    color: #7f1d1d;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-head.indigo h2 { color: #312e81; }
+  .sec-head.violet h2 { color: #581c87; }
+  .sec-head.green h2  { color: #166534; }
+  .sec-head.dark h2   { color: #ffffff; }
+  .sec-tag {
+    font-size: 9.2px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    white-space: nowrap;
+  }
+  .sec-head.dark .sec-tag {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .sec-body { padding: 6px 8.5px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 15px; }
+  .sec-body li { margin-bottom: 2.5px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 4px 0; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 8px; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.6px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #e2e8f0;
+    padding: 3.5px 6px;
+    text-align: left;
+    vertical-align: middle;
+  }
+  table.mini-table th {
+    background: #f8fafc;
+    color: #0f172a;
+    font-weight: 800;
+  }
+  .r-red td    { background: #fef2f2; }
+  .r-orange td { background: #fff7ed; }
+  .r-yellow td { background: #fefce8; }
+  .r-green td  { background: #f0fdf4; }
+  .r-blue td   { background: #f0f9ff; }
+  .r-indigo td { background: #eef2ff; }
+  .r-violet td { background: #faf5ff; }
+
+  code {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 3px;
+    padding: 0 4px;
+    font-family: inherit;
+    font-size: 10.2px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .score-pills {
+    display: flex;
+    gap: 5px;
+    margin: 5px 0;
+  }
+  .score-pill {
+    flex: 1;
+    background: #991b1b;
+    color: #ffffff;
+    border-radius: 5px;
+    padding: 4px 6px;
+    text-align: center;
+    font-size: 10.5px;
+    font-weight: 800;
+  }
+  .score-pill span { color: #fef08a; }
+
+  .warn-note {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3px solid #dc2626;
+    border-radius: 5px;
+    padding: 4px 7px;
+    margin-top: 5px;
+    color: #7f1d1d;
+    font-size: 10.3px;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 10.2px; line-height: 1.35; }
+    .top-nav-bar { display: none !important; }
+    .page-card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+    .rainbow-strip, .flow-banner, .flow-num, .sec-head, .sp, .rc, .score-pill,
+    .warn-note, .credits-tag,
+    .r-red td, .r-orange td, .r-yellow td, .r-green td, .r-blue td, .r-indigo td, .r-violet td {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Red7.html" class="btn-web">📖 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">🌈 Red7 에이드 v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 빠른 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- A4 1페이지 완결 플레이어 에이드 -->
+  <div class="page-card">
+    <div class="rainbow-strip"></div>
+
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🌈 레드7 (Red7) – 플레이어 에이드 v1.0</h1>
+        <div class="aid-subtitle">2~4인 · 5~10분 · 7색×1~7 (총 49장) · 기본 규칙 + 승점제 + 홀수 카드 행동(선택) + 공식 FAQ 요약</div>
+      </div>
+      <div class="credits-tag">
+        <strong>Carl Chudyk &amp; Chris Cieslik</strong><br>
+        Asmadi Games / 엠티에스 게임즈 한국어판
+      </div>
+    </div>
+
+    <div class="flow-banner">
+      <div class="flow-step"><span class="flow-num">1</span><span>준비<br><span class="flow-sub">손패 7장 + 팔레트 1장</span></span></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">2</span><span>선 결정<br><span class="flow-sub">빨강 1등의 다음 사람</span></span></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">3</span><span>차례 행동<br><span class="flow-sub">팔레트 / 캔버스 / 둘 다 / 포기</span></span></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">4</span><span>승패 확인<br><span class="flow-sub">차례 끝 1등 필수(실패 시 탈락)</span></span></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">5</span><span>승리<br><span class="flow-sub">최후 1인 (+승점제 득점)</span></span></div>
+    </div>
+
+    <div class="spectrum-row">
+      <strong>색깔 서열 (숫자 동률 시):</strong>
+      <span class="sp sp-red">빨강(최고)</span> &gt;
+      <span class="sp sp-orange">주황</span> &gt;
+      <span class="sp sp-yellow">노랑</span> &gt;
+      <span class="sp sp-green">초록</span> &gt;
+      <span class="sp sp-blue">파랑</span> &gt;
+      <span class="sp sp-indigo">남색</span> &gt;
+      <span class="sp sp-violet">보라(최저)</span>
+      <span>| <strong>비교순:</strong> <code>장수 → 최고 숫자 → 색깔</code></span>
+    </div>
+
+    <!-- 7색 캔버스 규칙 전체표 -->
+    <div class="sec-box">
+      <div class="sec-head dark">
+        <h2>🎨 7가지 무지개 캔버스 규칙 &amp; 공식 예시 비교</h2>
+        <span class="sec-tag">캔버스 맨 위 카드 색깔 = 현재 규칙</span>
+      </div>
+      <div class="sec-body" style="padding:0;">
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th style="width:54px;">색깔</th>
+              <th style="width:155px;">승리 조건 (캔버스 규칙)</th>
+              <th style="width:240px;">공식 예시 (승 &gt; 패)</th>
+              <th>동률 판정 및 주의사항</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="r-red">
+              <td><span class="sp sp-red">빨강</span></td>
+              <td><strong>숫자가 가장 높은</strong></td>
+              <td><span class="rc rc-yellow">5</span><span class="rc rc-blue">1</span><span class="rc rc-green">6</span><span class="rc rc-green">4</span><span class="vs">&gt;</span><span class="rc rc-indigo">3</span><span class="rc rc-violet">6</span><span class="rc rc-red">1</span><span class="rc rc-orange">1</span></td>
+              <td>최고 카드 1장만 비교 (<code>초록 6 &gt; 보라 6</code>).</td>
+            </tr>
+            <tr class="r-orange">
+              <td><span class="sp sp-orange">주황</span></td>
+              <td><strong>한 숫자가 가장 많은</strong></td>
+              <td><span class="rc rc-violet">2</span><span class="rc rc-indigo">2</span><span class="rc rc-yellow">2</span><span class="rc rc-red">1</span><span class="vs">&gt;</span><span class="rc rc-orange">7</span><span class="rc rc-violet">7</span><span class="rc rc-indigo">1</span><span class="rc rc-blue">2</span></td>
+              <td>숫자 2(3장) &gt; 숫자 7(2장). 장수 우선, 1장도 인정.</td>
+            </tr>
+            <tr class="r-yellow">
+              <td><span class="sp sp-yellow">노랑</span></td>
+              <td><strong>한 색깔이 가장 많은</strong></td>
+              <td><span class="rc rc-yellow">2</span><span class="rc rc-yellow">6</span><span class="rc rc-blue">1</span><span class="rc rc-green">5</span><span class="vs">&gt;</span><span class="rc rc-orange">6</span><span class="rc rc-green">4</span><span class="rc rc-green">1</span><span class="rc rc-yellow">4</span></td>
+              <td>노랑 2 = 초록 2 동률 → 조건 카드 최고 <code>노랑 6 &gt; 초록 4</code>.</td>
+            </tr>
+            <tr class="r-green">
+              <td><span class="sp sp-green">초록</span></td>
+              <td><strong>짝수가 가장 많은</strong> (2·4·6)</td>
+              <td><span class="rc rc-yellow">4</span><span class="rc rc-violet">2</span><span class="rc rc-yellow">6</span><span class="rc rc-green">3</span><span class="vs">&gt;</span><span class="rc rc-indigo">3</span><span class="rc rc-indigo">1</span><span class="rc rc-blue">6</span><span class="rc rc-red">1</span></td>
+              <td>짝수 3장 &gt; 1장. <strong>짝수 0장이면 승리 불가!</strong></td>
+            </tr>
+            <tr class="r-blue">
+              <td><span class="sp sp-blue">파랑</span></td>
+              <td><strong>다른 색깔이 가장 많은</strong></td>
+              <td><span class="rc rc-orange">6</span><span class="rc rc-orange">7</span><span class="rc rc-yellow">5</span><span class="rc rc-blue">4</span><span class="vs">&gt;</span><span class="rc rc-green">5</span><span class="rc rc-blue">6</span><span class="rc rc-indigo">4</span><span class="rc rc-green">1</span></td>
+              <td>3색 동률 → 조건 카드 최고 <code>주황 7 &gt; 파랑 6</code>.</td>
+            </tr>
+            <tr class="r-indigo">
+              <td><span class="sp sp-indigo">남색</span></td>
+              <td><strong>연속된 숫자가 가장 많은</strong></td>
+              <td><span class="rc rc-orange">4</span><span class="rc rc-yellow">5</span><span class="rc rc-red">7</span><span class="rc rc-green">6</span><span class="vs">&gt;</span><span class="rc rc-blue">2</span><span class="rc rc-indigo">3</span><span class="rc rc-indigo">4</span><span class="rc rc-violet">5</span></td>
+              <td>4장(4-5-6-7) = 4장(2-3-4-5) → <code>빨강 7 &gt; 보라 5</code>.</td>
+            </tr>
+            <tr class="r-violet">
+              <td><span class="sp sp-violet">보라</span></td>
+              <td><strong>4보다 작은 숫자가 가장 많은</strong> (1·2·3)</td>
+              <td><span class="rc rc-green">1</span><span class="rc rc-yellow">2</span><span class="rc rc-indigo">4</span><span class="rc rc-red">3</span><span class="vs">&gt;</span><span class="rc rc-yellow">5</span><span class="rc rc-yellow">1</span><span class="rc rc-indigo">1</span><span class="rc rc-violet">7</span></td>
+              <td>4 미만 3장 &gt; 2장. <strong>4 미만 0장이면 승리 불가!</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 하단 2단 핵심 규칙 -->
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>🃏 게임 준비 &amp; 차례 4대 행동</h2>
+            <span class="sec-tag">기본 규칙</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>세팅:</strong> 49장 셔플 → 각자 <strong>손패 7장(뒷면) + 팔레트 1장(앞면)</strong> 배분. 중앙에 <strong>‘빨강 규칙’</strong> 시작 카드 배치. 팔레트 최고 카드 보유자(빨강 1등)의 <strong>다음 플레이어</strong>부터 시작.</li>
+              <li><strong>차례에 4가지 중 1가지 필수 선택:</strong>
+                <ol style="margin-top:2px;">
+                  <li><strong>팔레트 1장:</strong> 손패 1장을 내 팔레트에 앞면 플레이.</li>
+                  <li><strong>캔버스 1장:</strong> 손패 1장을 캔버스 맨 위에 버려 규칙 변경(새 규칙 승리 필수).</li>
+                  <li><strong>팔레트 1장 → 캔버스 1장:</strong> 팔레트에 먼저 1장 내고, 다른 1장을 캔버스에 버림(새 규칙 승리 필수).</li>
+                  <li><strong>아무것도 안 하고 패배:</strong> 즉시 탈락. 손패 0장이면 필수 선택(승점제에서 상대 점수 견제용 자진 포기 가능).</li>
+                </ol>
+              </li>
+              <li><strong>탈락 &amp; 동률:</strong> 차례 종료 시 현재 캔버스 1등이 아니면 손패·팔레트를 뒷면으로 뒤집고 탈락. <strong>규칙 만족 카드 장수 → 만족 카드 중 최고 1장(숫자→색깔)</strong>으로 판정. (※ 2번째 높은 카드는 비교 안 함)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head indigo">
+            <h2>🏆 승점제 규칙 (다라운드 게임)</h2>
+            <span class="sec-tag">추가 규칙 2종</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>① 추가 드로우:</strong> 손패에서 캔버스에 버린 카드의 숫자가 <strong>내 팔레트 카드 장수보다 크면(초과)</strong> 덱에서 <strong>1장 뽑기</strong>(덱 소진 시 불가; 행동 3은 팔레트 추가 후 장수 기준).</li>
+              <li><strong>② 승점 획득 &amp; 제외:</strong> 라운드 우승자는 팔레트에서 <strong>최종 캔버스 규칙을 만족하는 카드만 모두</strong> 가져와 색깔 참조표 아래(승점 더미)에 둠(파랑: 각 색깔별 최고 숫자 1장씩). 카드 숫자 = 승점이며 <strong>다음 라운드부터 사용 안 함</strong>.</li>
+              <li><strong>덱 부족 종료:</strong> 새 라운드 준비 시 1인당 8장씩 나눠 줄 카드가 모자라면 <strong>즉시 종료</strong> → 누적 최고 승점자 승리.</li>
+            </ul>
+            <div class="score-pills">
+              <div class="score-pill">2인: <span>40점</span></div>
+              <div class="score-pill">3인: <span>35점</span></div>
+              <div class="score-pill">4인: <span>30점</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head violet">
+            <h2>⚡ 카드 행동 규칙 (선택 · 숙련자용)</h2>
+            <span class="sec-tag">팔레트 플레이 시 필수 발동</span>
+          </div>
+          <div class="sec-body">
+            <p style="margin-bottom:4px;">기본·승점제 모두 조합 가능. <strong>1·3·5·7</strong>을 팔레트에 낼 때 가능하면 <strong>반드시</strong> 수행(캔버스 버리기엔 미발동).</p>
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:42px;">숫자</th><th>구석 아이콘 및 강제 효과</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-red">
+                  <td><strong>☒ 7</strong></td>
+                  <td>내 팔레트 카드 <strong>1장</strong>을 <strong>캔버스에 버리거나</strong>(바뀐 규칙 승리 필수, <em>승점제 추가 드로우 없음</em>) <strong>덱 맨 위</strong>에 놓음.</td>
+                </tr>
+                <tr class="r-green">
+                  <td><strong>☝ 5</strong></td>
+                  <td>손패에서 <strong>다른 카드 1장</strong>을 내 팔레트에 추가 플레이(연쇄 발동 가능). 이후 <strong>캔버스 버리기 가능</strong>.</td>
+                </tr>
+                <tr class="r-blue">
+                  <td><strong>＋ 3</strong></td>
+                  <td>카드 더미에서 <strong>1장 뽑기</strong>. 탈락 방지용 규칙 변경 카드를 노리는 <strong>선 플레이 허용</strong>.</td>
+                </tr>
+                <tr class="r-violet">
+                  <td><strong>→ 1</strong></td>
+                  <td>상대 팔레트 카드 <strong>1장</strong>을 뒷면으로 <strong>덱 맨 위</strong>에 둠. <strong>내 팔레트보다 적은 상대 선택 불가</strong>(v1.2 에라타).</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="warn-note">
+              <strong>⚠️ 핵심 주의 (v1.2 에라타 &amp; FAQ):</strong><br>
+              • <strong>1 카드 탈락 금지:</strong> 상대를 방해해도 자신이 탈락하게 되는 경우엔 1 카드 사용 불가.<br>
+              • <strong>단일 카드:</strong> 주황·노랑·남색은 1장으로도 승리 가능 / 초록·보라는 0장 시 승리 불가.<br>
+              • <strong>패스 불가:</strong> 이미 1등이어도 행동 1~3 중 필수 수행(손패 0장이면 탈락).
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!matches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function jump(n) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (n + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const t = (q || '').trim();
+        if (!t) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, t)); });
+        if (matches.length) jump(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); jump(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => jump(idx - 1));
+      nextBtn.addEventListener('click', () => jump(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

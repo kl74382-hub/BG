@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>레오나르도 다빈치의 코덱스 레스터 (Codex Leicester) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11px;
+    line-height: 1.4;
+    color: #1f2421;
+    background-color: #f3efe6;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 253, 248, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #d6c7b2;
+    box-shadow: 0 4px 14px rgba(59, 31, 20, 0.1);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #1c1917;
+    color: #fafaf9;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #44403c;
+    white-space: nowrap;
+  }
+  .btn-home:hover { background-color: #292524; color: #fde68a; }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #3b1f14;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #24110a;
+    white-space: nowrap;
+  }
+  .btn-web:hover { background-color: #5c2d1b; color: #fef08a; }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #3b1f14;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #c9ab8c;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-print:hover { background-color: #fef3c7; border-color: #8b1e1e; }
+  .badge-game {
+    background: #fef3c7;
+    color: #5c2d0c;
+    border: 1px solid #d97706;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #faf7f0;
+    border: 1px solid #d6c7b2;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 340px;
+  }
+  .search-box:focus-within {
+    border-color: #8b1e1e;
+    background: #ffffff;
+  }
+  .search-icon { font-size: 13px; color: #78716c; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #1c1917;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #8b1e1e; font-weight: 700; white-space: nowrap; }
+  .search-nav-btn {
+    border: 1px solid #d6c7b2;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #44403c;
+    height: 22px;
+  }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #78716c;
+    cursor: pointer;
+    font-size: 14px;
+    display: none;
+  }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #713f12;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #8b1e1e;
+    color: #ffffff;
+    outline: 2px solid #f59e0b;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 14px 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(59, 31, 20, 0.08);
+    border: 1px solid #e5dccb;
+  }
+  .page-divider {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #3b1f14;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: #3b1f14;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.4px; color: #57534e; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.6px;
+    color: #3b1f14;
+    background: #faf6ee;
+    border: 1px solid #d6c7b2;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (고대비 명시) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #2b150d 0%, #4d2415 55%, #8b1e1e 100%);
+    color: #ffffff;
+    padding: 7px 11px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 6px; font-size: 10.4px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #3b1f14;
+    font-size: 10px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.2px; font-weight: 500; color: #f8fafc; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 12px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 8px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #d6c7b2;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #f5ebe0;
+    border-bottom: 1.5px solid #d6c7b2;
+    padding: 4.5px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.amber { background: #fffbeb; border-bottom-color: #fde68a; }
+  .sec-head.red   { background: #fef2f2; border-bottom-color: #fecaca; }
+  .sec-head.green { background: #f0fdf4; border-bottom-color: #bbf7d0; }
+  .sec-head.dark  {
+    background: linear-gradient(135deg, #2b150d 0%, #4d2415 100%);
+    border-bottom-color: #1f0e08;
+    color: #ffffff;
+  }
+  .sec-head.crimson {
+    background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
+    border-bottom-color: #450a0a;
+    color: #ffffff;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.6px;
+    font-weight: 800;
+    color: #3b1f14;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-head.amber h2   { color: #78350f; }
+  .sec-head.red h2     { color: #991b1b; }
+  .sec-head.green h2   { color: #166534; }
+  .sec-head.dark h2    { color: #ffffff; }
+  .sec-head.crimson h2 { color: #ffffff; }
+  .sec-tag {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #3b1f14;
+    border: 1px solid #d6c7b2;
+    white-space: nowrap;
+  }
+  .sec-head.dark .sec-tag,
+  .sec-head.crimson .sec-tag {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .sec-body { padding: 6px 8.5px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 15px; }
+  .sec-body li { margin-bottom: 2.2px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 4px 0; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.8px;
+    margin-top: 3px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #e2d5c0;
+    padding: 2.6px 4.8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table th {
+    background: #f5ebe0;
+    color: #3b1f14;
+    font-weight: 800;
+  }
+  table.mini-table tr:nth-child(even) td { background: #faf8f4; }
+
+  code {
+    background: #f5efe6;
+    border: 1px solid #e2d5c0;
+    border-radius: 3px;
+    padding: 0 3.5px;
+    font-family: inherit;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #3b1f14;
+  }
+  .alert-strip {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3.5px solid #b91c1c;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 9.7px;
+    margin-top: 4px;
+    color: #450a0a;
+  }
+  .tip-strip {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #b45309;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 9.7px;
+    margin-top: 4px;
+    color: #451a03;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body {
+      background: #ffffff !important;
+      padding: 0 !important;
+      font-size: 9.9px;
+      line-height: 1.35;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      box-shadow: none !important;
+      border: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      max-width: 100% !important;
+    }
+    .flow-banner, .sec-head, table.mini-table th, .alert-strip, .tip-strip {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+  <!-- 상단 고정 내비게이션 -->
+  <nav class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="CodexLeicester.html" class="btn-web">📖 웹 매뉴얼 보기</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">⚙️ 코덱스 레스터 에이드 v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색 (/)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== PAGE 1: 핵심 규칙 & 라운드 진행 ==================== -->
+  <div class="page-card">
+    <header class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">⚙️ 레오나르도 다빈치의 코덱스 레스터 — 플레이어 에이드 (1/2)</h1>
+        <div class="aid-subtitle">Leonardo da Vinci's Codex Leicester · 핵심 진행, 세팅, 작업장, 지역 실행 및 점수 계산 요약</div>
+      </div>
+      <div class="credits-tag">
+        <strong>1~5인</strong> · 총 7라운드<br>공식 한국어 룰북 v1.0
+      </div>
+    </header>
+
+    <div class="flow-banner">
+      <div class="flow-step"><span class="flow-num">I</span> <span>발명품 선언 <span class="flow-sub">(역순·오토마타/취소/선언)</span></span></div>
+      <span class="flow-arrow">➜</span>
+      <div class="flow-step"><span class="flow-num">II</span> <span>일꾼 배치 <span class="flow-sub">(정순·작업장 즉시/지역)</span></span></div>
+      <span class="flow-arrow">➜</span>
+      <div class="flow-step"><span class="flow-num">III</span> <span>지역 실행 <span class="flow-sub">(A→I 영향력 순)</span></span></div>
+      <span class="flow-arrow">➜</span>
+      <div class="flow-step"><span class="flow-num">E</span> <span>종료/월급 <span class="flow-sub">(3/5/7R 월급·4/6R 교체)</span></span></div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>🎲 인원별 세팅 &amp; 시작 보상</h2>
+            <span class="sec-tag">세팅 체크</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th>항목</th><th>1~2인</th><th>3인</th><th>4~5인</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>보드 / 은행(I)</strong></td><td colspan="2">1~3인 면 (은행 X)</td><td>4~5인 면 (<strong>은행 O</strong>)</td></tr>
+                <tr><td><strong>현재/미래 열</strong></td><td colspan="2">각 3장 (미래 11작업 ≤1)</td><td>각 4장 (미래 11작업 ≤2)</td></tr>
+                <tr><td><strong>에픽 / 의회 타일</strong></td><td>에픽 4 / 타일 3</td><td>에픽 6 / 타일 4</td><td>에픽 8 / 타일 4</td></tr>
+                <tr><td><strong>의회 타일 / 기호</strong></td><td>1인:2위 / 2인:1위<br>기호 카드 <strong>X</strong></td><td>2위까지<br>기호 카드 <strong>O</strong></td><td>3위까지<br>기호 카드 <strong>O</strong></td></tr>
+                <tr><td><strong>시작 플로린</strong></td><td colspan="2">기본 <code>2플로린</code> + (1:X / 2:+1 / 3:+2)</td><td>기본 <code>3플로린</code> + (1·2:X / 3:+1 / 4:재료1 / 5:1+재료1)</td></tr>
+              </tbody>
+            </table>
+            <ul style="margin-top:4px;">
+              <li><strong>개인 시작:</strong> 마스터 1 + 조수 3(무급) + 다용도 카드 4장 중 <strong>2장 선택</strong> → 전원 공개 후 플로린·재료 가림판 숨김. 개인 보드 우상단에 조수 1·오토마타 1 눕혀 배치(지식 전용).</li>
+              <li><strong>공용:</strong> 연구소(확장 인원수·오토마타 각 2), 아카데미(조수 각 5), 후원자 보상 타일 5장(현재 열엔 11작업 제외 후 덱에 재혼합).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>I. 발명품 선언 (턴 순서 역순)</h2>
+            <span class="sec-tag">카드·토큰 사용 불가</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>① 오토마타 이동:</strong> 자유롭게 화로 공방(망치 확장 1칸 / 집게 2칸 확장 2칸)으로 이동(작업 중 작업장도 가능).</li>
+              <li><strong>② 기존 취소:</strong> 지하실 재료 회수, 진행 내역 전소(보상 없음). 곧바로 재선언 가능.</li>
+              <li><strong>③ 새 선언:</strong> 빈 작업장(집게는 공방 확장 필수) + 재료 전량 지하실 배치 + 검은색 마커로 목표 주 표시(단축 적용). 현재/미래/에픽 모두 선언 가능(자기 중복·타인 완성 카드 불가).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head crimson">
+            <h2>II. 일꾼 배치 &amp; 작업장 · 발명 완성</h2>
+            <span class="sec-tag">턴 순서 정순</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>배치 규칙:</strong> 전원 소진까지 교대 배치(새 조수도 이번 R 사용). <strong>다수 조수 동시 O / 마스터+조수 분리 추가 O</strong> · <strong>마스터+조수 동시 X / 자기 조수 있는 곳에 조수 추가 X</strong>.</li>
+              <li><strong>작업량 (즉시 실행):</strong> 마스터 <code>2</code> / 조수 <code>1</code> / 오토마타 <code>1</code>(강화 시 <code>2</code>).</li>
+              <li><strong>오토마타:</strong> 그 작업장에 <strong>첫 일꾼 배치 시 1회만 전부 발동</strong>(일꾼 없으면 미발동, 토큰/효과 작업 미발동).</li>
+              <li><strong>완성 보상:</strong> <strong>1등</strong>=금화 왼쪽(4/8/12/15)+카드 획득(일반이면 열 밀고 보충) / <strong>2등</strong>=오른쪽(3/7/10/13)+기호 카드(3~5인) / <strong>3등+</strong>=오른쪽 플로린만.</li>
+            </ul>
+            <div class="alert-strip"><strong>⚠️ 자동 완성 불가:</strong> 기간 단축이나 미래→현재 이동으로 목표치에 닿아도 반드시 <strong>마지막 1작업 이상 직접 수행</strong>해야 완성!</div>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head amber">
+            <h2>⏳ 라운드별 변화 · 월급 · 7R 판매</h2>
+            <span class="sec-tag">3·5·7R 월급</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>라운드 종료:</strong> 미사용 라운드 효과 최종 기회 → 일꾼 회수 → 남은 의회 타일 <code>+1플로린</code>(이미 2플로린이면 타일·돈 함께 폐기) 후 보충.</li>
+              <li><strong>월급 (3·5·7R 끝):</strong> 4번째 조수부터 <code>1플로린/명</code>(특수 조수 면제). <strong>강제 순서:</strong> 플로린 → 부족 시 재료 1개/명 → 없으면 아카데미 반납.</li>
+              <li><strong>4R 시작:</strong> 연구소 작업 <code>1→1</code> ⇒ <code>2플로린→2작업</code>.</li>
+              <li><strong>6R 시작:</strong> 연구소 작업 &amp; 아카데미 재료 구입 ⇒ 모두 <code>3플로린→2작업</code>.</li>
+              <li><strong>7R 시장 판매 (무료):</strong> 해당 시장 재료만 턴당 1회 판매(지하실 불가).
+                <br>• 기본: <code>1개→2</code> / <code>1개→1</code> / <code>2개→1</code> / <code>3개→1</code>
+                <br>• D~H 의회 타일: <code>1개→3</code> / <code>1개→2</code> / <code>1개→1</code> / <code>2개→1</code></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>III. 지역 실행 (A → I) &amp; 시세 트랙</h2>
+            <span class="sec-tag">영향력: 마스터2 / 조수1</span>
+          </div>
+          <div class="sec-body">
+            <p>동점 시 <strong>먼저(왼쪽에) 놓은 플레이어 우선</strong>. B~H는 시세 <code>0 → 2 → 3 → 4</code>로 최대 4회 행동(패스 시 자기 일꾼 전부 회수, 시세 정지).</p>
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:20%;">지역</th><th>실행 내용</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>A 의회</strong> (무료)</td><td>영향력 순으로 다음 R 턴 순서 선택(미참여자는 남은 칸에 기존 순) + 순위권 의회 타일 &amp; 쌓인 플로린 획득.</td></tr>
+                <tr><td><strong>B 연구소</strong></td><td>공방 확장 1개(종류당 1) / 자기 오토마타 1개 / 작업(1~3R <code>1→1</code>, 4~5R <code>2→2</code>, 6~7R <code>3→2</code>).</td></tr>
+                <tr><td><strong>C 아카데미</strong></td><td>자기 조수 1명 고용 / 1~5R <code>1플로린→재료 1</code> (6~7R: <code>3플로린→2작업</code>).</td></tr>
+                <tr><td><strong>D~H 시장</strong></td><td><strong>D</strong> 철광석 · <strong>E</strong> 나무 · <strong>F</strong> 유리 · <strong>G</strong> 벽돌 · <strong>H</strong> 밧줄 (턴당 1개 구입 / 7R 무료 판매).</td></tr>
+                <tr><td><strong>I 은행</strong> (4~5인)</td><td>무료. 영향력 <strong>1위 2플로린 / 2위 1플로린</strong>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head green">
+            <h2>🏛️ 후원자 의뢰 (6종) &amp; 지식 트랙</h2>
+            <span class="sec-tag">즉시 보상 적용</span>
+          </div>
+          <div class="sec-body">
+            <p>의뢰 달성 즉시 <strong>① 지식 1칸 하강(보상 수령) → ② 달성 마커를 보드 후원자 보상 7칸 중 미획득 1곳에 올려 즉시 적용</strong>.</p>
+            <ul>
+              <li><strong>6대 의뢰:</strong> ① 의회(A) 영향력 1등 2회 ② 연구소(B) 확장 3+오토마타 2 전부 ③ 아카데미(C) 조수 5 전부 ④ 발명품 1 완성 ⑤ 같은 기호 2개 ⑥ 에픽 1 완성.</li>
+              <li><strong>지식 트랙:</strong> <code>1: 1플로린</code> → <code>2: 개인판 조수/오토마타 택1</code> → <code>3: 2플로린</code> → <code>4: 남은 조수/오토마타(포기 가능)</code> → <code>5: 원하는 재료 1</code> → <code>6: 3플로린</code>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head crimson">
+            <h2>🏆 최종 점수 계산 &amp; 동점 처리</h2>
+            <span class="sec-tag">7R 월급 직후</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:32%;">항목</th><th>보너스 플로린 (발명품+기호 카드 합산)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>다른 기호 (1세트만)</strong></td><td>2종 <code>+3</code> / 3종 <code>+6</code> / 4종 <code>+10</code> / 5종 <code>+15</code></td></tr>
+                <tr><td><strong>같은 기호 (중복 O)</strong></td><td>같은 기호 4개 <code>+6</code> / 5개 이상 <code>+10</code></td></tr>
+                <tr><td><strong>에픽 발명품 (15)</strong></td><td>1등 획득 에픽 카드별 종료 보너스(자기 카드 포함)</td></tr>
+              </tbody>
+            </table>
+            <p style="margin-top:4px;"><strong>동점 처리:</strong> 총 기호 수 → 에픽(15) → 11작업 → 7작업 → 4작업 → 기호 카드 수 → 공동 승리. <em>(미사용 토큰·미완성 발명·잔여 재료 버림)</em></p>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>📌 아이콘 &amp; 필수 체크</h2>
+            <span class="sec-tag">에러플 방지</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>⚡ 일회성</strong>(획득 즉시) · <strong>1× 라운드</strong>(선언 단계 제외, 90도 회전) · <strong>∞ 지속</strong>.</li>
+              <li><strong>작업 실행 토큰:</strong> 자기 턴(배치/지역 실행)에만 사용, 오토마타 미작동.</li>
+              <li><strong>특수 공방:</strong> 망치 작업장 우상단 전용(집게 X). <strong>특수 조수:</strong> 월급 면제.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: 도감 & 1·2인 규칙 ==================== -->
+  <div class="page-card page-divider">
+    <header class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🃏 코덱스 레스터 — 타일·발명품 도감 &amp; 1·2인 규칙 (2/2)</h1>
+        <div class="aid-subtitle">의회 타일 8종 · 후원자 보상 10종 · 일반/에픽 발명품 전체 · 1인/2인 전용 규칙</div>
+      </div>
+      <div class="credits-tag">
+        Codex Leicester<br>Player Aid v1.0 (KO)
+      </div>
+    </header>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>📜 의회 타일 8종 &amp; 🏛️ 후원자 보상 10종</h2>
+            <span class="sec-tag">전체 목록</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead><tr><th style="width:32%;">의회 타일 (8종)</th><th>효과 (할인 2종=이번 R / 외 6종=즉시)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>재료 매매</strong></td><td>원하는 재료 1개 3플로린 판매 OR 1플로린→재료 1 구입</td></tr>
+                <tr><td><strong>1플로린 / 재료 1</strong></td><td>각각 즉시 1플로린 획득 / 즉시 원하는 재료 1개 획득</td></tr>
+                <tr><td><strong>작업 2 / 일꾼 이동</strong></td><td>즉시 작업 2개(분배 O) / B~I 한 지역 일꾼 전부·일부 타 지역 이동</td></tr>
+                <tr><td><strong>작업 1 + 미래 완성</strong></td><td>즉시 작업 1개 + 이번 R 동안 미래 발명품 1개 완성 허용</td></tr>
+                <tr><td><strong>B·C / D~H 시세</strong></td><td>B·C <code>0/1/2/3</code> / D~H 구매 <code>0/1/2/3</code>·7R 판매 <code>3/2/1/1(2개)</code></td></tr>
+              </tbody>
+            </table>
+            <table class="mini-table" style="margin-top:5px;">
+              <thead><tr><th style="width:34%;">후원자 보상 (고정2+가변8)</th><th>효과</th></tr></thead>
+              <tbody>
+                <tr><td><strong>[고정] 오토마타 강화</strong></td><td><code>∞</code> 모든 오토마타 1작업 → 2작업</td></tr>
+                <tr><td><strong>[고정] 동종 기호 단축</strong></td><td><code>∞</code> 보유 동종 기호 수만큼 해당 기호 발명품 -1주</td></tr>
+                <tr><td><strong>새 기호당 +2 / 월급-2</strong></td><td><code>∞</code> 획득 후 새 기호마다 +2플로린 / 조수 2명 월급 면제</td></tr>
+                <tr><td><strong>즉시 5돈 / 작업2 / 재료2</strong></td><td><code>⚡</code> 즉시 5플로린 / 작업 2개 / 원하는 재료 2개</td></tr>
+                <tr><td><strong>월급-1+재료1 / 토큰1+2돈</strong></td><td><code>∞+⚡</code> 1명 면제+재료 1 / <code>⚡</code> 작업 실행 토큰 1+2플로린</td></tr>
+                <tr><td><strong>시세 3·4단계 할인</strong></td><td><code>∞</code> 3단계 2플로린 고정, 4단계 -1(타일 중첩 시 2; 7R 제외)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head amber">
+            <h2>👑 에픽 발명품 15종 (15작업, 종료 시 점수)</h2>
+            <span class="sec-tag">1등 15 / 2등+ 13</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead><tr><th style="width:42%;">에픽 카드 조건</th><th>종료 보너스 (자기 카드 포함)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>특정 기호 5종 (각 1장)</strong></td><td>지정 기호(빨/노/주/파/회)당 <strong>+2플로린</strong></td></tr>
+                <tr><td><strong>지속(∞) / 라운드(1×) / 일회(⚡)</strong></td><td>지속 장당 <strong>+3</strong> / 라운드 장당 <strong>+2</strong> / 일회 장당 <strong>+2</strong></td></tr>
+                <tr><td><strong>후원자 마커 / 공방+오토마타</strong></td><td>보드 달성 마커당 <strong>+1</strong> / 확장·특수공방·오토마타당 <strong>+1</strong>(최대 7)</td></tr>
+                <tr><td><strong>추가 조수 / 남은 재료</strong></td><td>고용+특수 조수당 <strong>+1</strong>(최대 7) / 가림판 남은 재료당 <strong>+2</strong></td></tr>
+                <tr><td><strong>4·7·11 세트 / 작업주별 / 전체</strong></td><td>세트당 <strong>+4</strong> / 4·7당 <strong>+1</strong>·11당 <strong>+2</strong> / 발명+기호 카드당 <strong>+1</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>🔧 일반 발명품 도감 (4·7·11 작업)</h2>
+            <span class="sec-tag">1등만 효과 사용</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead><tr><th style="width:16%;">구분</th><th>카드별 효과 요약</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>4작업</strong><br>(5종)<br>4/3돈</td>
+                  <td><code>1×</code> 지정 재료 1개(철/나무/유리/벽돌/밧줄) → 원하는 다른 재료 1개 교환.</td>
+                </tr>
+                <tr>
+                  <td><strong>7작업</strong><br>(10종)<br>8/7돈</td>
+                  <td>
+                    • <code>⚡</code> 작업 실행 토큰 1 / 원하는 재료 1 / 무료 연구소(확장·오토마타, 불가 시 1돈) / 무료 아카데미 조수(불가 시 1돈) / 특수 공방(망치 우상단) / 해당 작업장 조수 1 재사용(불가 시 1돈)<br>
+                    • <code>1×</code> 재료 1→2플로린 판매 / 배치 시 1플로린 내고 패스<br>
+                    • <code>∞</code> 의회 타일 받을 때 +1플로린 / 늦게 완성해도 1등 플로린 수령
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>11작업</strong><br>(10종)<br>12/10돈</td>
+                  <td>
+                    • <code>⚡</code> 원하는 재료 2 / 4기호 중 택1(기호 카드) / 작업 실행 토큰 2 / 회색 특수 조수(월급 면제)<br>
+                    • <code>1×</code> 배치 끝 1플로린→조수 1 타 지역 이동(마스터·작업장 X, 최후 배치 취급) / 1플로린→미래 발명품 1 완성 / 의회 타일 효과 복제(쌓인 돈은 원래 타일 것)<br>
+                    • <code>∞</code> 모든 발명 기간 -1주(진행 중 즉시, 자동완성 X) / 마스터 작업 2→3 / 조수 2명 월급 면제(후원자 보상과 중첩)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>👥 2인 &amp; 👤 1인 (방해꾼) 전용 규칙</h2>
+            <span class="sec-tag">기호 카드 미사용</span>
+          </div>
+          <div class="sec-body">
+            <p><strong>👥 2인 규칙:</strong> 의회 타일 3 / 에픽 4 / 의회 1위만 타일 획득. 매 R 시작 시 중립 조수를 A~H 각 1개 배치 → <strong>2번째 플레이어가 1지역 제거</strong>. 중립 조수는 최우선 배치(영향력 1) 및 시세 지불 행동으로 간주.</p>
+            <p><strong>👤 1인 규칙 (방해꾼 2명 vs 플레이어):</strong> 의회 타일 3 / 에픽 4 / 다용도 카드 44장을 방해꾼 카드로 사용.</p>
+            <ul>
+              <li><strong>1R 순서:</strong> 카드 1장 선택 칸(1/2/3)에 플레이어 배치, 나머지 두 칸에 방해꾼 배치.</li>
+              <li><strong>I. 선언 (역순):</strong> 방해꾼은 카드 선택 칸 위치의 <strong>현재 발명품</strong>에 달성 마커 누적 배치.</li>
+              <li><strong>II. 배치 (정순 일괄):</strong> 각자 자기 차례에 <strong>전원 일괄 배치</strong>. 방해꾼은 카드 현재 라운드 줄의 지역에 조수 배치(마스터 X).</li>
+              <li><strong>III. 지역 실행:</strong> 의회 <strong>2등까지</strong> 타일 획득. 방해꾼은 최다 플로린 타일 선택·폐기(동률 시 카드) 후 카드로 다음 턴 순서 결정. B~H는 시세 지불 간주. 플레이어 완성 시 해당 카드 방해꾼 마커 회수.</li>
+              <li><strong>종료 시 방해꾼 완성:</strong> 같은 색 마커 <code>4·7작업 2개 / 11작업 3개</code> 누적 시 완성. 플레이어 마커 없으면 카드 제거, 있으면 플레이어 계속 진행 가능(후순위 플로린만 획득).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!matches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function jump(n) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (n + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const t = (q || '').trim();
+        if (!t) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, t)); });
+        if (matches.length) jump(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); jump(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => jump(idx - 1));
+      nextBtn.addEventListener('click', () => jump(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

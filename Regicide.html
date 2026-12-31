@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>레지사이드 (Regicide) – 통합 웹 매뉴얼 &amp; 1인 모드·공식 FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f4f1ee;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #d6d3d1;
+      box-shadow: 0 4px 16px rgba(24, 24, 27, 0.08);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #18181b;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #3f3f46;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #27272a;
+      color: #fde68a;
+      border-color: #b45309;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #7f1d1d;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #450a0a;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #991b1b;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-regicide {
+      background: #fef2f2;
+      color: #7f1d1d;
+      border: 1px solid #fca5a5;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fafaf9;
+      border: 1px solid #d6d3d1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #991b1b;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(153, 27, 27, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #57534e;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #18181b;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #7f1d1d;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #d6d3d1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #27272a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #fef2f2;
+      border-color: #991b1b;
+      color: #7f1d1d;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #78716c;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #b91c1c;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #d6d3d1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #27272a;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #fafaf9;
+      color: #7f1d1d;
+      border-color: #f87171;
+    }
+    .tab-btn.active {
+      background: #4c0519;
+      color: #fef08a;
+      border-color: #4c0519;
+      box-shadow: 0 2px 8px rgba(76, 5, 25, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e7e5e4;
+      color: #292524;
+    }
+    .tab-btn.active .tab-count {
+      background: #b91c1c;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(24, 24, 27, 0.07);
+      border: 1px solid #e7e5e4;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #4c0519;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #4c0519;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #44403c;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f5f5f4;
+      color: #292524;
+      border: 1px solid #d6d3d1;
+    }
+    .pill.crimson { background: #fef2f2; color: #7f1d1d; border-color: #fca5a5; }
+    .pill.obsidian { background: #f4f4f5; color: #18181b; border-color: #a1a1aa; }
+    .pill.gold    { background: #fef3c7; color: #78350f; border-color: #fcd34d; }
+    .pill.emerald { background: #f0fdf4; color: #166534; border-color: #86efac; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #fafaf9;
+      border: 1px solid #e7e5e4;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #57534e;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #d6d3d1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #292524;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #fef2f2;
+      border-color: #991b1b;
+      color: #7f1d1d;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #4c0519;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #991b1b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.obsidian {
+      color: #18181b;
+      border-bottom-color: #3f3f46;
+    }
+    h2.section-header.gold {
+      color: #78350f;
+      border-bottom-color: #b45309;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #4c0519;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f5f5f4;
+      border: 1px solid #d6d3d1;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #18181b;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #18181b 0%, #4c0519 55%, #7f1d1d 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 110px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #f8fafc; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #d6d3d1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #4c0519;
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .rule-table.light-head th {
+      background: #fef2f2;
+      color: #4c0519;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #fafaf9;
+    }
+    .row-heart td   { background: #fff1f2 !important; }
+    .row-diamond td { background: #fff7ed !important; }
+    .row-club td    { background: #f0fdf4 !important; }
+    .row-spade td   { background: #f1f5f9 !important; }
+    .row-gold td    { background: #fffbeb !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #18181b;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #18181b;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #b91c1c;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #b45309;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 슈트 & 시맨틱 컬러 */
+    .suit-red   { color: #b91c1c; font-weight: 900; }
+    .suit-black { color: #18181b; font-weight: 900; }
+    .c-gold     { color: #92400e; font-weight: 800; }
+    .c-green    { color: #166534; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-red    { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-amber  { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-green  { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .bt-dark   { background: #e4e4e7; color: #18181b; border: 1px solid #a1a1aa; }
+    .bt-purple { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+
+    /* 2단 그리드 & 미니 카드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #fafaf9;
+      border: 1px solid #d6d3d1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #4c0519;
+      border-bottom: 1px solid #e7e5e4;
+      padding-bottom: 5px;
+    }
+
+    /* 슈트 능력 카드 (어두운 헤더 고대비 명시) */
+    .suit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .suit-card {
+      border: 1px solid #d6d3d1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .suit-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .suit-header.heart   { background: linear-gradient(135deg, #881337 0%, #be123c 100%); }
+    .suit-header.diamond { background: linear-gradient(135deg, #9a3412 0%, #c2410c 100%); }
+    .suit-header.club    { background: linear-gradient(135deg, #14532d 0%, #166534 100%); }
+    .suit-header.spade   { background: linear-gradient(135deg, #0f172a 0%, #334155 100%); }
+    .suit-header .suit-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .suit-header .suit-timing {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+    }
+    .suit-body {
+      padding: 10px 13px;
+      font-size: 12.8px;
+    }
+
+    /* 테마 배너 (어두운 배경 고대비 명시) */
+    .mode-banner {
+      background: linear-gradient(135deg, #18181b 0%, #4c0519 60%, #7f1d1d 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .mode-banner.solo {
+      background: linear-gradient(135deg, #18181b 0%, #3f3f46 55%, #78350f 100%);
+    }
+    .mode-banner .banner-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .mode-banner .banner-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f8fafc;
+    }
+
+    /* 메달 그리드 */
+    .medal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0 16px 0;
+    }
+    .medal-card {
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      border: 1px solid #d6d3d1;
+    }
+    .medal-card.gold   { background: #fffbeb; border-color: #f59e0b; color: #78350f; }
+    .medal-card.silver { background: #f8fafc; border-color: #94a3b8; color: #1e293b; }
+    .medal-card.bronze { background: #fff7ed; border-color: #ea580c; color: #7c2d12; }
+    .medal-card .medal-icon { font-size: 24px; margin-bottom: 4px; }
+    .medal-card .medal-rank { font-size: 14.5px; font-weight: 900; margin-bottom: 2px; }
+    .medal-card .medal-cond { font-size: 12px; font-weight: 600; }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #d6d3d1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #fafaf9;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #4c0519;
+      border-bottom: 1px solid #e7e5e4;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #78350f;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #4c0519;
+      color: #ffffff;
+      outline: 2px solid #b91c1c;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #fafaf9;
+      border: 1px solid #e7e5e4;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #18181b;
+      background: #ffffff;
+      border: 1px solid #d6d3d1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #991b1b;
+      box-shadow: 0 0 0 2px rgba(153, 27, 27, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #4c0519;
+      color: #ffffff;
+      border: 1px solid #2e0210;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #7f1d1d; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #27272a;
+      border: 1px solid #d6d3d1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #fef2f2; border-color: #991b1b; color: #7f1d1d; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #d6d3d1;
+      border-left: 4px solid #4c0519;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #4c0519; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #57534e;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .suit-grid, .medal-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .mode-banner, .suit-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .badge-type, .pill, .medal-card,
+      .row-heart td, .row-diamond td, .row-club td, .row-spade td, .row-gold td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Regicide_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-regicide">👑 Regicide</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="슈트·콤보·광대·1인플·FAQ 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-solo">
+      <span>👤 1인용 모드</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 FAQ</span>
+      <span class="tab-count">12</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">
+        <span>👑 레지사이드 (Regicide)</span>
+      </h1>
+      <p class="game-hero-subtitle">
+        타락한 12명의 왕족(잭 4 · 퀸 4 · 킹 4)에 맞서 4대 슈트 능력과 콤보·호위 동물·광대를 조합해 반란을 완수하는 고난도 협력 카드 게임 — 공식 규칙서 + 1인용 모드 + BGG 공식 FAQ 통합 참조표
+      </p>
+      <div class="meta-pills">
+        <span class="pill crimson">👥 1~4인 협력</span>
+        <span class="pill obsidian">⏱️ 약 15~30분</span>
+        <span class="pill gold">🃏 핸드 관리 · 제한 소통 · 보스 공략</span>
+        <span class="pill emerald">✍️ P. Abrahams · L. Badger · A. Richdale</span>
+        <span class="pill">📘 한국어판 v1.0 (보드엠 팩토리)</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (클릭 시 해당 탭 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-setup" class="chip-link">1. 세팅 &amp; 인원별 표</a>
+        <a href="#sec-turn" class="chip-link">2. 차례 진행 4단계</a>
+        <a href="#sec-suits" class="chip-link">3. 4대 슈트 능력 (♥♦♣♠)</a>
+        <a href="#sec-enemies" class="chip-link">4. 적 능력치 &amp; 정확한 처치</a>
+        <a href="#sec-combos" class="chip-link">5. 호위 동물 · 콤보 · 무적 · 광대</a>
+        <a href="#sec-comm-end" class="chip-link">6. 패스 · 대화 제한 · 승패</a>
+        <a href="#sec-solo" class="chip-link">👤 1인용 모드 &amp; 메달</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 FAQ 12선</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+
+      <div class="flow-bar">
+        <div class="flow-node"><strong>1단계 · 카드 사용 / 패스</strong><span>단독 · 호위 동물 결합<br>콤보(합≤10) · 광대 · 패스</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>2단계 · 슈트 능력 발동</strong><span>빨강(♥♦) 즉시 발동<br>검정(♣♠) 다음 단계 적용</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>3단계 · 피해 &amp; 처치 확인</strong><span>누적 피해 ≥ 체력 시 처치<br>(정확히 같으면 여관 덱 맨 위!)</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>4단계 · 적의 역공 방어</strong><span>현재 공격력 이상 버리기<br>(처치 시 생략 &amp; 연속 차례!)</span></div>
+      </div>
+
+      <!-- 1. 게임 목표 및 세팅 -->
+      <h2 id="sec-setup" class="section-header">1. 게임 목표 · 구성물 &amp; 인원별 초기 세팅</h2>
+      <p>참가자들은 협력하여 <strong>12명의 강력한 적(잭 4명 → 퀸 4명 → 킹 4명)</strong>을 모두 물리쳐야 합니다. 마지막 킹(K)을 쓰러뜨리면 전원 <strong>승리</strong>하지만, 차례마다 적의 역공을 누구라도 막지 못하거나 카드를 낼 수도 패스할 수도 없는 상태가 되면 전원 <strong>패배</strong>합니다.</p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🏰 궁전 덱 (Castle Deck, 12장) 세팅</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>킹(K) 4장</strong>을 섞어 테이블 위에 뒷면으로 놓음.</li>
+            <li><strong>퀸(Q) 4장</strong>을 섞어 킹 더미 위에 뒷면으로 쌓음.</li>
+            <li><strong>잭(J) 4장</strong>을 섞어 퀸 더미 위에 뒷면으로 쌓음.</li>
+            <li>완성된 12장 궁전 덱을 중앙에 놓고, 맨 위 1장(잭)을 공개해 옆에 배치 → <strong>현재의 적</strong>.</li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>🍺 여관 덱 (Tavern Deck) &amp; 시작 세팅</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li>모든 슈트의 <strong>2~10번 카드(36장)</strong> + <strong>호위 동물(A, 4장)</strong> + <strong>인원수에 맞는 광대(Joker)</strong>를 섞어 <strong>여관 덱</strong> 구성.</li>
+            <li>여관 덱 바로 옆에 <strong>버리는 더미</strong>(앞면) 공간을 마련.</li>
+            <li>인원별 <strong>최대 손패 장수</strong>만큼 카드를 분배.</li>
+            <li><strong>시작 플레이어:</strong> 최근에 반란을 일으킨(!) 적이 있는 사람부터 시작.</li>
+          </ol>
+        </div>
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:16%;">참가자 수</th>
+            <th style="width:24%;">여관 덱 포함 광대 장수</th>
+            <th style="width:24%;">최대 손패 장수 (시작 손패)</th>
+            <th>비고</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-gold">
+            <td><strong>1인 (솔로)</strong></td>
+            <td><strong>0장</strong> *(2장은 옆에 앞면 배치)*</td>
+            <td><strong>8장</strong></td>
+            <td>전용 1인용 광대 규칙 적용 (<code>👤 1인용 모드</code> 탭 참조)</td>
+          </tr>
+          <tr>
+            <td><strong>2인</strong></td>
+            <td><strong>0장</strong></td>
+            <td><strong>7장</strong></td>
+            <td>광대 카드 미사용</td>
+          </tr>
+          <tr>
+            <td><strong>3인</strong></td>
+            <td><strong>1장</strong></td>
+            <td><strong>6장</strong></td>
+            <td>여관 덱에 광대 1장 혼합</td>
+          </tr>
+          <tr>
+            <td><strong>4인</strong></td>
+            <td><strong>2장</strong></td>
+            <td><strong>5장</strong></td>
+            <td>여관 덱에 광대 2장 혼합</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>📱 공식 보조 앱 &amp; 프로모 주의:</strong> 무료 공식 앱 <code>REGICIDE COMPANION</code>으로 적의 남은 체력·감소된 공격력·무적 상태를 편리하게 추적할 수 있습니다. 슈트별 기본 카드 장수는 각 4장이며, 별도 프로모 카드는 공식 웹사이트 안내에 따라 대체·추가합니다.
+      </div>
+
+      <!-- 2. 차례 진행 4단계 -->
+      <h2 id="sec-turn" class="section-header">2. 차례 진행 4단계 (Turn Structure)</h2>
+      <p>자기 차례에는 아래 4단계를 순서대로 진행합니다. 카드를 내려놓으면 숫자만큼 피해를 주고, 문양(슈트)의 특수 능력을 발동합니다.</p>
+
+      <table class="rule-table light-head">
+        <thead>
+          <tr>
+            <th style="width:18%;">단계</th>
+            <th>상세 처리 절차</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1단계</strong><br>카드 내려놓기<br>또는 패스</td>
+            <td>
+              손에서 아래 방식 중 하나를 선택해 자기 앞에 앞면으로 내려놓습니다.<br>
+              • <strong>단독 카드 1장</strong> (숫자 2~10, 호위 동물 A, 영입한 J/Q/K)<br>
+              • <strong>호위 동물(A) 결합 2장</strong> (A + 광대 제외 카드 1장, 또는 A + A)<br>
+              • <strong>같은 숫자 콤보 2~4장</strong> (숫자 총합 <strong>10 이하</strong>, A 포함 불가)<br>
+              • <strong>광대(Joker) 단독 1장</strong> (3·4단계 생략 &amp; 다음 플레이어 지목)<br>
+              • <strong>패스(Yield) 선언</strong> (2·3단계 생략 → 즉시 4단계. 단, 다른 전원 연속 패스 시 불가)
+            </td>
+          </tr>
+          <tr>
+            <td><strong>2단계</strong><br>슈트 능력 발동</td>
+            <td>
+              • 내려놓은 카드의 슈트 능력을 발동합니다 (<strong>필수 발동</strong> — 원치 않는다고 건너뛸 수 없음).<br>
+              • <span class="suit-red">빨간색 슈트(♥ 하트 · ♦ 다이아몬드)</span>: <strong>2단계에서 즉시</strong> 발동. (둘 다 발동 시 반드시 <strong>♥ 하트 먼저 → ♦ 다이아몬드 나중</strong>)<br>
+              • <span class="suit-black">검은색 슈트(♣ 클로버 · ♠ 스페이드)</span>: <strong>다음 단계(3단계/4단계)</strong>에 발동.<br>
+              • 현재 적과 <strong>같은 슈트</strong>라면 적의 <strong>무적 상태</strong>로 인해 해당 슈트 능력은 발동하지 않습니다 (피해는 정상 적용).
+            </td>
+          </tr>
+          <tr>
+            <td><strong>3단계</strong><br>적에게 피해 주고<br>처치 확인</td>
+            <td>
+              • 이번에 낸 카드의 숫자 합(♣ 능력 적용 시 <strong>2배</strong>)만큼 현재 적에게 피해를 누적합니다.<br>
+              • <strong>누적 피해 총합 ≥ 적의 체력</strong>이라면 적을 물리칩니다! (아래 <strong>4장 처치 절차 (i)~(iv)</strong> 진행 후 <strong>4단계 생략 &amp; 연속 차례</strong>).<br>
+              • 누적 피해가 적의 체력 미만이면 <strong>4단계</strong>로 넘어갑니다.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>4단계</strong><br>적으로부터<br>피해 받기</td>
+            <td>
+              • 적은 현재 참가자에게 <strong>현재 공격력(기본 공격력 − 누적 ♠ 스페이드 합)</strong>만큼 역공합니다.<br>
+              • 현재 참가자는 손에서 <strong>1장 이상의 카드</strong>를 공개해 버리는 더미에 놓아, <strong>숫자 합 ≥ 적의 현재 공격력</strong>을 채워야 합니다.<br>
+              • <strong>방어 시 카드 가치:</strong> <code>2~10</code>=숫자, <code>호위 동물(A)=1</code>, <code>광대=0</code>, <code>J=10</code>, <code>Q=15</code>, <code>K=20</code>.<br>
+              • 피해를 막고 손패가 <strong>0장</strong>이 되어도 괜찮습니다. 단, 피해만큼 낼 수 없다면 즉시 <strong>사망 → 전원 패배</strong>.<br>
+              • 무사히 막으면 <strong>시계 방향 다음 참가자</strong>가 1단계부터 시작합니다.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 3. 4대 슈트 능력 -->
+      <h2 id="sec-suits" class="section-header">3. 4대 슈트 능력 &amp; 발동 타이밍 (♥ · ♦ · ♣ · ♠)</h2>
+      <p>슈트 능력은 카드 숫자(호위 동물 결합·콤보 시 <strong>총합 X</strong>)를 기준으로 적용되며, <strong>반드시 사용</strong>해야 합니다.</p>
+
+      <div class="suit-grid">
+        <div class="suit-card">
+          <div class="suit-header heart">
+            <h3 class="suit-title">♥ 하트 — 버리는 더미 회복</h3>
+            <span class="suit-timing">2단계 즉시 (1순위)</span>
+          </div>
+          <div class="suit-body">
+            <ul>
+              <li><strong>버리는 더미 전체를 섞은 뒤</strong>, 이번에 사용한 카드 숫자(<code>X</code>)만큼 카드를 <strong>보지 않고</strong> 여관 덱 <strong>맨 아래</strong>로 옮깁니다.</li>
+              <li>남은 카드는 앞면이 보이도록 버리는 더미 자리에 다시 놓습니다.</li>
+              <li>버리는 더미에 <code>X</code>장 미만이면 있는 카드 전부 이동.</li>
+              <li>♦ 다이아몬드와 동시 발동 시 <strong>♥ 하트를 먼저 처리</strong>합니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="suit-card">
+          <div class="suit-header diamond">
+            <h3 class="suit-title">♦ 다이아몬드 — 카드 뽑기</h3>
+            <span class="suit-timing">2단계 즉시 (2순위)</span>
+          </div>
+          <div class="suit-body">
+            <ul>
+              <li><strong>현재 차례 참가자부터</strong> 시계 방향으로 1장씩 번갈아 총 <code>X</code>장을 여관 덱에서 뽑습니다.</li>
+              <li><strong>최대 손패 장수</strong>에 도달한 참가자는 건너뜁니다 (최대 손패 초과 불가).</li>
+              <li>모든 참가자가 최대 손패가 되면 뽑기를 즉시 멈춥니다.</li>
+              <li>여관 덱이 떨어져 더 못 뽑아도 <strong>특별한 불이익 없음</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="suit-card">
+          <div class="suit-header club">
+            <h3 class="suit-title">♣ 클로버 — 이중 공격</h3>
+            <span class="suit-timing">3단계 적용</span>
+          </div>
+          <div class="suit-body">
+            <ul>
+              <li>3단계에서 적에게 입히는 피해가 <strong>2배(<code>2 × X</code>)</strong>가 됩니다.</li>
+              <li>예: ♣8 단독 → 피해 <code>16</code> / ♣A + ♦8 → 총합 9 → 9장 뽑기 + 피해 <code>18</code>.</li>
+              <li><strong>주의:</strong> ♣ 적에게 광대를 써서 무적을 풀더라도, 광대 <strong>이전에 냈던 ♣ 카드의 피해는 소급 2배 불가</strong>!</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="suit-card">
+          <div class="suit-header spade">
+            <h3 class="suit-title">♠ 스페이드 — 적 공격력 감소</h3>
+            <span class="suit-timing">4단계 적용 (영구 누적)</span>
+          </div>
+          <div class="suit-body">
+            <ul>
+              <li>4단계 때 적의 공격력을 <code>X</code>만큼 감소시킵니다.</li>
+              <li><strong>영구 누적:</strong> 감소된 공격력은 이후 <strong>모든 참가자의 차례에도 유지</strong>되며, 추가 ♠ 카드가 계속 누적되어 <strong>그 적을 물리칠 때까지 지속</strong>됩니다.</li>
+              <li><strong>광대 소급:</strong> ♠ 적에게 광대를 쓰면, 이전에 냈던 ♠ 카드들도 <strong>소급 적용</strong>되어 공격력이 즉시 감소합니다!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 궁전 적 능력치 & 정확한 처치 -->
+      <h2 id="sec-enemies" class="section-header">4. 궁전 적 능력치 (J · Q · K) · 정확한 처치 · 적 카드 합류</h2>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:18%;">적 계급</th>
+            <th style="width:18%;">등장 순서</th>
+            <th style="width:18%;">기본 공격력</th>
+            <th style="width:18%;">체력 (HP)</th>
+            <th>손패로 합류 시 가치 (공격 · 방어)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>잭 (J)</strong></td>
+            <td>1~4번째 적</td>
+            <td><strong>10</strong></td>
+            <td><strong>20</strong></td>
+            <td><strong>10</strong> (슈트 능력 정상 발동)</td>
+          </tr>
+          <tr>
+            <td><strong>퀸 (Q)</strong></td>
+            <td>5~8번째 적</td>
+            <td><strong>15</strong></td>
+            <td><strong>30</strong></td>
+            <td><strong>15</strong> (슈트 능력 정상 발동)</td>
+          </tr>
+          <tr class="row-heart">
+            <td><strong>킹 (K)</strong></td>
+            <td>9~12번째 적</td>
+            <td><strong>20</strong></td>
+            <td><strong>40</strong></td>
+            <td><strong>20</strong> (슈트 능력 정상 발동 / 12번째 처치 시 승리!)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>⚔️ 적을 물리쳤을 때 처리 순서 (i → iv)</h3>
+      <ol>
+        <li><strong>(i) 적 카드 배치 — 정확한 처치 보상:</strong>
+          <ul>
+            <li><strong>초과 피해 (누적 피해 &gt; 적 체력):</strong> 물리친 적을 <strong>버리는 더미</strong>에 앞면으로 놓습니다.</li>
+            <li><strong>정확한 처치 (누적 피해 = 적 체력):</strong> 물리친 적을 버리는 더미가 아니라 <strong>여관 덱의 맨 위에 뒷면</strong>으로 놓습니다! (다음에 ♦ 뽑기 시 강력한 10·15·20 아군 카드로 즉시 합류!)</li>
+          </ul>
+        </li>
+        <li><strong>(ii) 공격 카드 정리:</strong> 지금까지 참가자들이 그 적을 공격하는 데 사용한 <strong>모든 카드</strong>를 버리는 더미에 놓습니다.</li>
+        <li><strong>(iii) 새 적 공개:</strong> 궁전 덱 맨 위 카드 1장을 공개해 새 현재의 적으로 놓습니다.</li>
+        <li><strong>(iv) 4단계 생략 &amp; 연속 차례:</strong> 방금 적을 물리친 참가자는 <strong>4단계(역공)를 진행하지 않고</strong>, 새 적을 상대로 <strong>다시 1단계부터 자기 차례를 진행</strong>합니다!</li>
+      </ol>
+
+      <div class="tip-box">
+        <strong>👑 적 카드(J · Q · K)가 손에 들어왔다면:</strong> 잭은 <code>10</code>, 퀸은 <code>15</code>, 킹은 <code>20</code>의 숫자로 간주합니다. 공격할 때나 4단계 피해를 막기 위해 버릴 때 모두 이 수치를 사용하며, <strong>슈트 능력도 일반 카드와 동일하게 발동</strong>합니다 (호위 동물 A와 결합 시 J+A=11, Q+A=16, K+A=21 가능!).
+      </div>
+
+      <!-- 5. 호위 동물 · 콤보 · 무적 · 광대 -->
+      <h2 id="sec-combos" class="section-header">5. 호위 동물(A) · 콤보(합 ≤ 10) · 무적 상태 · 광대(Joker)</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🐾 호위 동물 (Animal Companion, A)</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li>공격/방어 가치: <strong>1</strong>.</li>
+            <li><strong>단독 1장</strong> 사용 또는 <strong>광대를 제외한 다른 카드 딱 1장</strong>과 결합 가능 (숫자 카드, J/Q/K, 다른 호위 동물 1장 포함).</li>
+            <li>결합 시 <strong>숫자 합산</strong> + <strong>양쪽 슈트 능력 모두 발동</strong> (예: ♣A + ♦8 → 총합 9 → 9장 뽑기 + 피해 18).</li>
+            <li><strong>같은 슈트 결합:</strong> 해당 슈트 능력은 <strong>한 번만 적용</strong> (2배 중첩 불가).</li>
+            <li><strong>금지:</strong> 콤보(2~4장)에 추가 불가 / 호위 동물 3~4장 콤보 불가 (최대 2장만 결합).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>⚡ 콤보 (Combo — 같은 숫자 2~4장)</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li>같은 숫자의 카드 <strong>2장 · 3장 · 4장</strong>을 함께 내려놓을 수 있음.</li>
+            <li><strong>필수 조건:</strong> 카드들의 <strong>숫자 총합 ≤ 10</strong> (호위 동물 A 포함 불가).</li>
+            <li><strong>가능한 모든 콤보 조합 (7종):</strong>
+              <br>• 2장: <code>2+2(4)</code> · <code>3+3(6)</code> · <code>4+4(8)</code> · <code>5+5(10)</code>
+              <br>• 3장: <code>2+2+2(6)</code> · <code>3+3+3(9)</code>
+              <br>• 4장: <code>2+2+2+2(8)</code>
+            </li>
+            <li>총합 <code>X</code> 기준으로 <strong>모든 슈트 능력 적용</strong> (예: ♦3+♠3+♣3 → 9장 뽑기, 공격력 -9, 피해 18). ♥+♦ 동시 시 ♥ 먼저!</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🛡️ 적의 무적 상태 &amp; 🃏 광대 (Joker) 사용하기 (다인플)</h3>
+      <table class="rule-table light-head">
+        <thead>
+          <tr>
+            <th style="width:22%;">규칙 항목</th>
+            <th>세부 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>무적 상태<br>(Immunity)</strong></td>
+            <td>현재 적과 <strong>같은 슈트의 능력은 발동 불가</strong>합니다. (예: ♦ 잭에게 ♦ 카드를 내면 숫자만큼 피해는 주지만, 카드 뽑기 능력은 발동하지 않음).</td>
+          </tr>
+          <tr>
+            <td><strong>광대 사용 조건<br>&amp; 기본 효과</strong></td>
+            <td>
+              • 1단계에서 <strong>단독으로만</strong> 플레이 가능 (호위 동물·콤보 결합 불가). 공격력/방어 가치 = <strong>0</strong>.<br>
+              • <strong>무적 무효화:</strong> 현재 적의 무적 상태를 해제합니다 (적이 슈트가 없는 것으로 간주 → 이후 같은 슈트 능력 정상 발동).<br>
+              • <strong>3·4단계 생략 &amp; 차례 지목:</strong> 3·4단계를 건너뛰고, <strong>광대를 낸 참가자가 선택한 참가자</strong>의 차례로 넘어갑니다.
+            </td>
+          </tr>
+          <tr class="row-heart">
+            <td><strong>광대 소급 적용<br>핵심 차이 ⚠️</strong></td>
+            <td>
+              • <strong>♠ 스페이드 적에게 사용 시:</strong> 광대 이전에 이미 냈던 ♠ 카드들의 숫자만큼 <strong>소급 적용되어 적의 공격력이 즉시 감소</strong>합니다!<br>
+              • <strong>♣ 클로버 적에게 사용 시:</strong> 광대 이전에 냈던 ♣ 카드들의 2배 피해는 <strong>뒤늦게 소급 적용할 수 없습니다</strong>.
+            </td>
+          </tr>
+          <tr class="row-gold">
+            <td><strong>광대 대화 예외</strong></td>
+            <td>광대 사용 직후 다음 차례가 시작되기 전까지, 참가자들은 다음 차례가 되고 싶은지/피하고 싶은지 <strong>추상적 의견</strong>을 말할 수 있습니다 (예: <em>"내가 좋은 패가 있어"</em>, <em>"다음 차례는 내가 하는 게 좋을 거 같아"</em>). 여전히 구체적 카드 내용 공개는 금지!</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 6. 패스 · 대화 제한 · 게임 종료 -->
+      <h2 id="sec-comm-end" class="section-header">6. 패스(Yield) · 대화 제한 · 게임 종료 (승리/패배)</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>⏭️ 패스 (Yield)</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li>1단계에서 카드를 내는 대신 <strong>'패스'</strong> 선언 가능.</li>
+            <li>2~3단계를 건너뛰고 <strong>곧장 4단계(적의 역공 방어)</strong>로 진입.</li>
+            <li><strong>연속 패스 금지:</strong> <strong>다른 모든 참가자가 직전에 연속으로 패스한 상태</strong>라면 더 이상 패스할 수 없음! (예: 3인플에서 2명이 연속 패스했다면 3번째 참가자는 반드시 카드 사용).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🏆 게임 종료 (승리 vs 패배)</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong class="c-green">전원 승리:</strong> 12번째 적(마지막 <strong>킹 K</strong>)을 물리치는 즉시 승리!</li>
+            <li><strong class="suit-red">전원 패배 ①:</strong> 4단계에서 적의 역공 피해를 막을 만큼 카드를 버리지 못해 사망한 경우.</li>
+            <li><strong class="suit-red">전원 패배 ②:</strong> 어떤 참가자가 1단계에서 카드를 낼 수 없고 패스조차 할 수 없는 상황이 된 경우.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <strong>🤐 대화 규칙 (제한적 소통):</strong> 손패의 내용을 알려주거나 특정 카드 플레이를 유도하는 대화는 금지됩니다.<br>
+        • <strong>허용되는 대화 (공개 정보 취합):</strong> <em>"난 손에 카드가 2장 있어"</em>, <em>"여관 덱에 카드가 3장뿐이야"</em>.<br>
+        • <strong>금지되는 대화 (비공개 정보·지시):</strong> <em>"나한테 ♣10이 있어"</em>, <em>"누가 ♦ 좀 빨리 내줘!"</em>, <em>"혹시 ♥ 있으면 써줘, 내가 다음에 도울게"</em>, <em>"적을 지금 죽이지 마, 내가 처리하게 해줘"</em>.
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: 1인용 모드 ==================== -->
+    <div id="tab-solo" class="tab-content" style="display:none;">
+      <div class="mode-banner solo">
+        <h2 class="banner-title">👤 1인용 게임 (Solo Mode) — 고독한 왕 시해자</h2>
+        <p class="banner-sub">혼자서 8장 손패와 2장의 비상 리필 광대로 12명의 타락한 왕족을 격파하고 금메달에 도전하세요.</p>
+      </div>
+
+      <h2 id="sec-solo" class="section-header gold">1인용 게임 규칙 · 광대 리필 능력 &amp; 메달 등급</h2>
+
+      <table class="rule-table light-head">
+        <thead>
+          <tr>
+            <th style="width:24%;">구분</th>
+            <th>1인용 전용 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>준비 (세팅)</strong></td>
+            <td>일반 규칙과 동일하게 궁전 덱(12장)과 여관 덱을 준비하되, <strong>광대 카드 2장은 여관 덱에 섞지 않고 옆에 앞면 공개로 별도 배치</strong>합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>최대 손패 장수</strong></td>
+            <td><strong>8장</strong> (시작 시 여관 덱에서 8장 뽑음).</td>
+          </tr>
+          <tr>
+            <td><strong>진행 방식</strong></td>
+            <td>일반 4단계 차례를 그대로 진행하며, 한 차례가 끝나면 다시 새 차례를 이어갑니다.</td>
+          </tr>
+          <tr class="row-gold">
+            <td><strong>광대 새 능력<br>(총 2회 한정)</strong></td>
+            <td>
+              공개된 광대 1장을 <strong>뒷면으로 뒤집어</strong> 사용:<br>
+              <strong>"손에 있는 카드 모두를 버리는 더미에 버리고, 여관 덱에서 다시 8장을 뽑습니다."</strong>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>사용 가능 타이밍<br>(2곳)</strong></td>
+            <td>
+              ① <strong>1단계 시작 시</strong> — 카드를 사용하기 전<br>
+              ② <strong>4단계 시작 시</strong> — 적으로부터 피해를 받기 바로 전
+            </td>
+          </tr>
+          <tr class="row-heart">
+            <td><strong>무적 상호작용 ⚠️</strong></td>
+            <td>
+              • <strong>♦ 다이아몬드 무적 무시:</strong> ♦에 무적인 적과 상대 중이라 해도 광대 능력으로 정상적으로 8장을 뽑을 수 있습니다!<br>
+              • <strong>적 무적 해제 불가:</strong> 다른 용도로 사용하는 능력이므로, 광대를 뒤집어도 적의 슈트 무적 상태는 무효화되지 않습니다.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>🏅 1인용 승리 등급 (사용한 광대 수 기준)</h3>
+      <div class="medal-grid">
+        <div class="medal-card gold">
+          <div class="medal-icon">🥇</div>
+          <div class="medal-rank">금메달 (Gold)</div>
+          <div class="medal-cond">광대 <strong>0장</strong> 사용하고 승리</div>
+        </div>
+        <div class="medal-card silver">
+          <div class="medal-icon">🥈</div>
+          <div class="medal-rank">은메달 (Silver)</div>
+          <div class="medal-cond">광대 <strong>1장</strong> 사용하고 승리</div>
+        </div>
+        <div class="medal-card bronze">
+          <div class="medal-icon">🥉</div>
+          <div class="medal-rank">동메달 (Bronze)</div>
+          <div class="medal-cond">광대 <strong>2장</strong> 사용하고 승리</div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>💡 1인플 생존 팁:</strong> 4단계 시작 시 적의 역공을 도저히 막을 수 없을 때도 광대를 뒤집어 새 8장으로 방어할 수 있습니다! 단, 여관 덱 잔량이 8장 미만이면 남은 만큼만 뽑게 되므로 ♥ 하트로 여관 덱을 미리 채워둔 뒤 광대를 쓰는 것이 안전합니다.
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: 공식 FAQ ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+      <div class="mode-banner">
+        <h2 class="banner-title">⚠️ 공식 규칙서 &amp; BGG 공식 FAQ 12선</h2>
+        <p class="banner-sub">보드엠 팩토리 한국어 공식 규칙서 및 BoardGameGeek (ID: 307002 / Badgers from Mars) 검증 Q&amp;A 정리</p>
+      </div>
+
+      <h2 id="sec-faq" class="section-header">자주 헷갈리는 규칙 &amp; 공식 Q&amp;A (12선)</h2>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">광대</span> Q1. 다인플에서 광대(Joker)를 사용한 뒤 자기 자신을 다음 차례로 지목할 수 있나요?</div>
+        <div class="faq-a"><strong>네, 가능합니다.</strong> (BGG 공식 확인) 광대를 사용한 참가자는 자신을 포함해 원하는 참가자 누구든 다음 차례로 선택할 수 있습니다. 다음 차례가 시작되는 순간부터 다시 일반 대화 제한 규칙이 적용됩니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">광대·무적</span> Q2. ♠ 스페이드 적 vs ♣ 클로버 적에게 광대를 썼을 때 이전에 낸 카드 효과는 어떻게 되나요?</div>
+        <div class="faq-a"><strong>♠ 스페이드 적</strong>에게 광대를 쓰면 광대 이전에 이미 사용했던 ♠ 카드들의 숫자만큼 <strong>소급 적용</strong>되어 적의 공격력이 즉시 감소합니다. 반면 <strong>♣ 클로버 적</strong>에게 광대를 쓰더라도 이전에 사용했던 ♣ 카드의 2배 피해는 <strong>소급 적용할 수 없습니다</strong> (공식 규칙서 p.9). ♥ 하트와 ♦ 다이아몬드 역시 지나간 2단계 즉시 효과이므로 소급 발동하지 않습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">호위 동물</span> Q3. 호위 동물(A)을 콤보(예: 3+3)에 더하거나 호위 동물 3장 콤보를 낼 수 있나요?</div>
+        <div class="faq-a"><strong>아니요, 불가합니다.</strong> 호위 동물(A)은 단독 1장, 또는 광대를 제외한 다른 카드 <strong>딱 1장</strong>(숫자 카드, 적 카드 J/Q/K, 다른 호위 동물 1장)과만 함께 사용할 수 있습니다. 2~4장 숫자 콤보에 추가하거나 호위 동물 3~4장 콤보는 금지됩니다 (공식 규칙서 p.7).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">호위 동물</span> Q4. 호위 동물(A)과 같은 슈트 카드(예: ♣A + ♣8)를 함께 내면 슈트 능력이 2번 발동하나요?</div>
+        <div class="faq-a"><strong>아니요, 한 번만 적용됩니다.</strong> 예를 들어 ♣A + ♣8을 내면 숫자 합은 9이고 ♣ 이중 공격은 1회만 적용되어 총 <strong>18 피해</strong>를 줍니다 (36 피해가 아님). 호위 동물 A 두 장의 슈트가 같다면(프로모 등 예외가 없는 한 일반 덱에는 불가) 역시 1회만 적용됩니다 (공식 규칙서 p.7).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">슈트 순서</span> Q5. 콤보나 호위 동물 결합으로 ♥ 하트와 ♦ 다이아몬드가 동시에 발동되면 순서는?</div>
+        <div class="faq-a">반드시 <strong>♥ 하트(버리는 더미 섞어 여관 덱 아래로 회복)를 먼저 적용</strong>한 뒤, <strong>♦ 다이아몬드(여관 덱에서 카드 뽑기)</strong>를 적용합니다 (공식 규칙서 p.7~8). 여관 덱이 비어 있었더라도 방금 하트로 회복된 카드를 다이아몬드로 바로 뽑을 수 있습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-dark">덱 고갈</span> Q6. 버리는 더미에 카드가 부족할 때 ♥ 하트를 쓰거나, 여관 덱이 비었을 때 ♦ 다이아몬드를 쓰면?</div>
+        <div class="faq-a">버리는 더미에 X장 미만이면 <strong>있는 카드만 전부</strong> 섞어 여관 덱 아래로 옮깁니다. 여관 덱이 바닥나 카드를 더 못 뽑더라도 <strong>특별한 불이익이나 패배는 없으며</strong>, 뽑을 수 있는 만큼만 뽑고 멈춥니다 (공식 규칙서 p.4).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-dark">스페이드</span> Q7. ♠ 스페이드 누적으로 적의 공격력이 0 이하가 되면 4단계는 어떻게 되나요?</div>
+        <div class="faq-a">적의 현재 공격력이 <strong>0</strong>이 되므로(음수로 내려가지 않음), 4단계에서 손패를 <strong>1장도 버리지 않고</strong> 피해를 무사히 넘깁니다. 적이 쓰러진 것은 아니므로 시계 방향 다음 참가자에게 차례가 넘어갑니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">손패 0장</span> Q8. 4단계에서 피해를 막느라 손에 카드가 0장이 되면 즉시 패배인가요?</div>
+        <div class="faq-a"><strong>아니요, 패배하지 않습니다!</strong> 공식 규칙서 p.6에 <em>"피해 이상의 카드를 낸 뒤 손에 카드가 1장도 없어도 상관없습니다"</em>라고 명시되어 있습니다. 이후 자기 차례가 돌아오기 전 동료가 ♦로 카드를 뽑아주면 계속 싸울 수 있으며, 손패 0장으로 차례가 돌아와도 패스가 가능하고 적 공격력이 0이라면 생존합니다. (단, 낼 카드가 없고 패스도 불가능하면 패배).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-green">정확한 처치</span> Q9. 정확한 피해로 적을 처치했을 때, 공격에 썼던 플레이어 카드들도 여관 덱 위로 가나요?</div>
+        <div class="faq-a"><strong>아니요.</strong> <strong>물리친 적 카드 1장만</strong> 여관 덱 맨 위에 뒷면으로 올라가며, 그 적을 공격하는 데 썼던 모든 플레이어 카드는 그대로 <strong>버리는 더미</strong>로 갑니다 (공식 규칙서 p.6). 처치한 플레이어는 4단계를 건너뛰고 새 적을 상대로 다시 1단계부터 시작합니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">1인용 모드</span> Q10. 1인용 모드에서 광대를 뒤집어 8장을 뽑을 때, 적이 ♦ 무적이어도 뽑을 수 있나요? 무적도 풀리나요?</div>
+        <div class="faq-a"><strong>♦ 무적이어도 정상적으로 8장을 뽑을 수 있습니다!</strong> 반면, 1인용 광대는 손패 교체 전용 능력이므로 <strong>광대를 뒤집어도 적의 슈트 무적 상태는 해제되지 않습니다</strong> (공식 규칙서 p.11). 사용 타이밍은 1단계 카드 사용 전 또는 4단계 피해 받기 직전입니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-green">적 카드</span> Q11. 손에 들어온 적 카드(J·Q·K)로 호위 동물 결합이나 콤보를 할 수 있나요?</div>
+        <div class="faq-a"><strong>호위 동물(A) 1장과 결합은 가능합니다!</strong> (예: ♥A + ♣J → 기본값 11 → ♥11 회복 &amp; ♣ 22 피해). 반면 <strong>콤보(같은 숫자 2~4장)</strong>는 숫자 합이 10 이하이어야 하므로 J(10)·Q(15)·K(20)는 2장 합만으로도 20 이상이 되어 콤보 불가입니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-dark">필수 발동</span> Q12. 여관 덱 맨 위에 올린 적 카드가 다른 사람에게 갈까 봐 ♦ 능력을 일부러 안 쓸 수 있나요?</div>
+        <div class="faq-a"><strong>아니요, 생략할 수 없습니다.</strong> 공식 규칙서 p.5에 <em>"슈트 능력은 반드시 사용해야 합니다. 사용하기 싫다고 능력 사용을 그냥 넘길 수 없습니다"</em>라고 명시되어 있습니다. (단, 현재 적이 해당 슈트에 무적 상태라면 발동하지 않음).</div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header obsidian">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="font-size:12.5px; color:#57534e; margin-bottom:14px;">
+        우리 모임만의 하우스 룰, 프로모 카드 규칙, 1인플 메달 기록, 공략 팁을 브라우저 로컬 저장소(<code>regicide_user_notes</code>)에 안전하게 저장하세요. JSON 백업·복원을 지원합니다.
+      </p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 3인플 클리어 팁 / 프로모 카드 규칙)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">📤 JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">📥 JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'regicide_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#fafaf9; border:1px dashed #d6d3d1; border-radius:8px; color:#57534e;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `regicide_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

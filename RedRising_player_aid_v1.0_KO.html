@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>레드 라이징 (Red Rising) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.2px;
+    line-height: 1.42;
+    color: #1e293b;
+    background-color: #f4f1f0;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #d6d3d1;
+    box-shadow: 0 4px 14px rgba(69, 10, 10, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #18181b;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #3f3f46;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #27272a;
+    color: #fef08a;
+    border-color: #b91c1c;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #7f1d1d;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #450a0a;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #991b1b;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #292524;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #d6d3d1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #fef2f2;
+    border-color: #b91c1c;
+    color: #7f1d1d;
+  }
+  .badge-game {
+    background: #fef2f2;
+    color: #7f1d1d;
+    border: 1px solid #fca5a5;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #fafaf9;
+    border: 1px solid #d6d3d1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 360px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #b91c1c;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #57534e; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #7f1d1d; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #d6d3d1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #fef2f2; border-color: #b91c1c; color: #7f1d1d; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #78716c;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #b91c1c; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #78350f;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #7f1d1d;
+    color: #ffffff;
+    outline: 2px solid #b45309;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 15px 19px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e7e5e4;
+  }
+  .page-divider {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #7f1d1d;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 17.5px;
+    font-weight: 900;
+    color: #7f1d1d;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.5px; color: #57534e; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.8px;
+    color: #7f1d1d;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시적 색상) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #18181b 0%, #450a0a 55%, #7f1d1d 100%);
+    color: #ffffff;
+    padding: 7px 11px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #450a0a;
+    font-size: 10.2px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.4px; font-weight: 500; color: #f8fafc; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 12px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 8px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #d6d3d1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #fef2f2;
+    border-bottom: 1.5px solid #fecaca;
+    padding: 4.5px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.blue   { background: #eff6ff; border-bottom-color: #bfdbfe; }
+  .sec-head.green  { background: #f0fdf4; border-bottom-color: #bbf7d0; }
+  .sec-head.amber  { background: #fffbeb; border-bottom-color: #fde68a; }
+  .sec-head.purple { background: #faf5ff; border-bottom-color: #e9d5ff; }
+  .sec-head.dark {
+    background: linear-gradient(135deg, #18181b 0%, #3f3f46 100%);
+    border-bottom-color: #09090b;
+    color: #ffffff;
+  }
+  .sec-head.crimson {
+    background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%);
+    border-bottom-color: #450a0a;
+    color: #ffffff;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.7px;
+    font-weight: 800;
+    color: #7f1d1d;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-head.blue h2    { color: #1e3a8a; }
+  .sec-head.green h2   { color: #166534; }
+  .sec-head.amber h2   { color: #78350f; }
+  .sec-head.purple h2  { color: #581c87; }
+  .sec-head.dark h2    { color: #ffffff; }
+  .sec-head.crimson h2 { color: #ffffff; }
+  .sec-tag {
+    font-size: 9.2px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #292524;
+    border: 1px solid #d6d3d1;
+    white-space: nowrap;
+  }
+  .sec-head.dark .sec-tag,
+  .sec-head.crimson .sec-tag {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .sec-body { padding: 6px 8.5px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 15px; }
+  .sec-body li { margin-bottom: 2.3px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 4px 0; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.1px;
+    margin-top: 3px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #e7e5e4;
+    padding: 2.8px 5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table.center th, table.mini-table.center td { text-align: center; }
+  table.mini-table th {
+    background: #fef2f2;
+    color: #7f1d1d;
+    font-weight: 800;
+  }
+  table.mini-table tr:nth-child(even) td { background: #fafaf9; }
+  table.mini-table tr.r-green td  { background: #f0fdf4; }
+  table.mini-table tr.r-amber td  { background: #fffbeb; }
+  table.mini-table tr.r-red td    { background: #fef2f2; }
+  table.mini-table tr.r-blue td   { background: #eff6ff; }
+  table.mini-table tr.r-purple td { background: #faf5ff; }
+
+  code {
+    background: #f5f5f4;
+    border: 1px solid #d6d3d1;
+    border-radius: 3px;
+    padding: 0 3.5px;
+    font-family: inherit;
+    font-size: 9.7px;
+    font-weight: 700;
+    color: #1c1917;
+  }
+  .c-green  { color: #166534; font-weight: 800; }
+  .c-amber  { color: #78350f; font-weight: 800; }
+  .c-red    { color: #991b1b; font-weight: 800; }
+  .c-blue   { color: #1e3a8a; font-weight: 800; }
+  .c-purple { color: #581c87; font-weight: 800; }
+
+  .alert-strip {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3.5px solid #b91c1c;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 9.9px;
+    margin-top: 4px;
+    color: #7f1d1d;
+  }
+  .tip-strip {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #b45309;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 9.9px;
+    margin-top: 4px;
+    color: #78350f;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+    .page-card { padding: 14px; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 9.7px; line-height: 1.33; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .flow-banner, .sec-head, .sec-head.blue, .sec-head.green, .sec-head.amber, .sec-head.purple, .sec-head.dark, .sec-head.crimson,
+    table.mini-table th, table.mini-table tr.r-green td, table.mini-table tr.r-amber td,
+    table.mini-table tr.r-red td, table.mini-table tr.r-blue td, table.mini-table tr.r-purple td,
+    .alert-strip, .tip-strip, .credits-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="RedRising.html" class="btn-web">📖 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">🔴 Red Rising v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 1: 본판 세팅 · 턴 액션 · 4장소 · 6가문 · 점수 계산 ==================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🔴 레드 라이징 (Red Rising) — 플레이어 에이드 (1/2)</h1>
+        <div class="aid-subtitle">1~6인 · 45~60분 · Jamey Stegmaier &amp; Alexander Schmidt · 한국어판 별빛바다 v1.0</div>
+      </div>
+      <div class="credits-tag">
+        <strong>공식 한국어 규칙서 v1.0 기준</strong><br>
+        본판 + 툴 오 토마(솔로) + 공식 FAQ
+      </div>
+    </div>
+
+    <div class="flow-banner">
+      <div class="flow-step"><span class="flow-num">1</span><div>세팅 <span class="flow-sub">(손패 5장·세레스 6장 / 4장소 각 2장 / 2인: 중립 3개)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">2</span><div>내 턴 <span class="flow-sub">(리드 또는 스카우트 택1)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">3</span><div>종료 발동 <span class="flow-sub">(통합 3조건 또는 개인 2조건 · 7+)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">4</span><div>점수 계산 <span class="flow-sub">(⏭ → 카드·함대·헬륨·군주·영향력 → &gt;7장 -10)</span></div></div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <!-- 초기 세팅 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>⚙️ 게임 준비 &amp; 2인 규칙</h2>
+            <span class="sec-tag">14계급 112장</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>보드:</strong> 112장(골드 21장 + 나머지 13색 각 7장) 셔플 → <strong>목성·화성·달·기관</strong> 4곳에 각 <strong>2장씩</strong> 앞면 겹쳐 공개(승점·이름·색상 노출). 봉기 주사위·헬륨 60개·군주 토큰 배치.</li>
+              <li><strong>개인:</strong> 손패 <strong>5장</strong>(세레스 <strong>6장</strong>), 무작위 가문 타일 1개, 함대 토큰 <code>0</code>칸, 영향력 토큰 10개 개인 공급처.</li>
+              <li><strong>2인 전용:</strong> 미사용 색 <strong>영향력 3개</strong>를 기관에 배치(제3 중립 가문으로 최종 순위 계산).</li>
+              <li><strong>선 플레이어:</strong> <strong>아폴로(노랑)</strong>가 자동 선(없으면 무작위). 게임 내내 불변.</li>
+              <li><strong>기본 표기:</strong> <code>/</code> = 혹은(OR). 장소 카드는 언제든 열람 가능(순서 변경 불가). <code>0</code>은 짝수.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 턴 진행: 리드 vs 스카우트 -->
+        <div class="sec-box">
+          <div class="sec-head crimson">
+            <h2>⚔️ 내 턴 액션 (리드 vs 스카우트)</h2>
+            <span class="sec-tag">매 턴 택1</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:68px;">액션</th><th>처리 절차</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-red">
+                  <td><span class="c-red">리드</span><br>(Lead)</td>
+                  <td>
+                    <strong>① 배치:</strong> 손패 1장을 원하는 장소 맨 위에 덮어 배치.<br>
+                    <strong>② 배치 능력 (<code>⬆</code>):</strong> 선택 문구(<code>~할 수 있다</code>)가 아니면 <strong>가능한 한 강제</strong>. 능력 없거나 불가능하면 무시.<br>
+                    <strong>③ 획득 + 보너스 (택1):</strong><br>
+                    • <strong>a.</strong> <strong>배치하지 않은</strong> 다른 장소 맨 위 1장 획득 + <strong>그 장소 보너스</strong>.<br>
+                    • <strong>b.</strong> <strong>카드 더미</strong> 맨 위 1장 획득 + <strong>봉기 주사위</strong> 강제 보너스.
+                  </td>
+                </tr>
+                <tr class="r-blue">
+                  <td><span class="c-blue">스카우트</span><br>(Scout)</td>
+                  <td>
+                    <strong>①</strong> 카드 더미 맨 위 1장을 공개해 원하는 장소에 놓기 <strong>(배치 아님!)</strong>.<br>
+                    <strong>②</strong> 카드를 놓은 <strong>그 장소의 보너스</strong> 획득.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="alert-strip">
+              <strong>핵심 예외:</strong> <code>턴 종료</code> 발동 시 ③ 획득/보너스 생략 · 카드 능력 획득은 장소 보너스 없음 · 이동/놓기≠배치 · 배치 후 이동해도 원래 장소에 배치한 것으로 간주 · 추가 배치해도 ③은 1회만 · 자원 거래 턴당 1회 · 손패 0장 리드 시 ①② 생략하고 ③ 진행.
+            </div>
+          </div>
+        </div>
+
+        <!-- 4대 장소 & 봉기 주사위 -->
+        <div class="sec-box">
+          <div class="sec-head blue">
+            <h2>🪐 4대 장소 보너스 &amp; 🎲 봉기 주사위</h2>
+            <span class="sec-tag">강제 적용</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:62px;">장소</th><th>보너스 (상한)</th><th style="width:68px;">주사위 면</th><th>주사위 보너스</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-blue"><td><strong>목성</strong></td><td>함대 +1칸 (최대 10)</td><td><code>[함대]</code></td><td>함대 트랙 1칸 전진</td></tr>
+                <tr class="r-red"><td><strong>화성</strong></td><td>헬륨 +1개 (무제한)</td><td><code>[헬륨]</code></td><td>헬륨 토큰 1개 획득</td></tr>
+                <tr class="r-amber"><td><strong>달</strong></td><td>군주 토큰 → <strong>가문 능력</strong></td><td><code>[군주]</code></td><td>군주 획득(유지) → 가문 능력</td></tr>
+                <tr class="r-green"><td><strong>기관</strong></td><td>영향력 +1 (최대 10)</td><td><code>[영향력]</code></td><td>기관에 영향력 1개 배치</td></tr>
+                <tr><td colspan="2" rowspan="2" style="background:#fafaf9; color:#57534e; font-size:9.6px;"><em>※ 카드 더미는 장소가 아님.<br>더미 소진 시 뽑기·참조 능력 불가.</em></td><td><code>[X]</code></td><td>원하는 장소 맨 위 1장 추방</td></tr>
+                <tr><td><code>[눈]</code></td><td>더미 맨 위 1장 공개→장소 놓기</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <!-- 6대 가문 타일 -->
+        <div class="sec-box">
+          <div class="sec-head amber">
+            <h2>👑 6대 가문 타일 (군주 토큰 획득·유지 시 강제 발동)</h2>
+            <span class="sec-tag">6색 가문</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:76px;">가문 (색)</th><th>군주 토큰 획득 시 (유지 포함) &amp; 고유 특권</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-amber"><td><strong>아폴로</strong><br>(노랑)</td><td><strong>[특권]</strong> 처음 턴(자동 선) &amp; 마지막 <strong>추가 1턴</strong> 수행.<br><strong>[군주]</strong> 더미 맨 위 1장 공개해 원하는 장소에 놓기(배치 아님).</td></tr>
+                <tr class="r-amber"><td><strong>세레스</strong><br>(갈색)</td><td><strong>[특권]</strong> <strong>6장</strong> 시작. 게임 종료(<code>⏭</code> 후, 점수 전) <strong>손패 1장 추방</strong>.<br><strong>[군주]</strong> 원하는 장소의 <strong>원하는 카드</strong> 1장 추방.</td></tr>
+                <tr class="r-green"><td><strong>디아나</strong> (초록)</td><td><strong>[군주]</strong> 기관에 영향력 1개 배치.</td></tr>
+                <tr class="r-blue"><td><strong>주피터</strong> (파랑)</td><td><strong>[군주]</strong> 함대 트랙 1칸 전진.</td></tr>
+                <tr class="r-red"><td><strong>마르스</strong> (빨강)</td><td><strong>[군주]</strong> 헬륨 1개 획득.</td></tr>
+                <tr class="r-purple"><td><strong>미네르바</strong> (보라)</td><td><strong>[군주]</strong> 봉기 주사위 굴려 보너스 획득(군주 눈 → 다른 눈 자유 선택).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 카드 키워드 & 종료 능력 -->
+        <div class="sec-box">
+          <div class="sec-head purple">
+            <h2>🃏 카드 아이콘 &amp; 핵심 키워드 판정</h2>
+            <span class="sec-tag">⏭ 종료 능력</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>아이콘:</strong> <code>⬆</code> 배치 능력 · <code>🛡️</code> 방어 능력(공개로 저지) · <code>⏭</code> 게임 종료 시 능력(선부터 시계 방향 해결).</li>
+              <li><strong>추방 / 공개:</strong> 추방은 보드 옆 앞면 보관(순서 무관, 복귀 가능). 공개는 보여준 뒤 별도 조건 없으면 손패 복귀.</li>
+              <li><strong>오렌지 (<code>⏭</code>):</strong> 원하는 캐릭터 1명의 <strong>이름</strong>으로 간주(기본 수치·능력 복제 불가, 동명 중복 득점 불가).</li>
+              <li><strong>그레이 (<code>⏭</code>):</strong> 그레이 + <strong>추가 색상 1개</strong> 부여(단일 캐릭터가 두 색 조건 모두 충족 시 중복 득점 가능).</li>
+              <li><strong>문구:</strong> <code>~마다</code>=손패 해당 카드당 반복 / <code>~와 있을 때·없을 때</code>=유무만 1회 / <code>모든 장소의 [색상]마다</code>=보드 4장소 기준 / <code>추방당한 카드</code>=누가 추방했든 전체 합산.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 종료 조건 & 최종 점수 계산 -->
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>🏁 종료 조건 &amp; 최종 점수 계산</h2>
+            <span class="sec-tag">7+ 트리거</span>
+          </div>
+          <div class="sec-body">
+            <p><strong>종료 발동:</strong> <code>헬륨 7+</code> · <code>기관 영향력 7+</code> · <code>함대 7+</code> 중 <strong>전원 합쳐 3개 모두 달성</strong> 또는 <strong>1인이 2개 달성</strong> → 전원 동일 턴 수까지 진행(<strong>아폴로는 마지막 추가 1턴</strong>).</p>
+            <table class="mini-table center" style="margin-bottom:5px;">
+              <thead>
+                <tr><th>함대</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7★</th><th>8</th><th>9</th><th>10</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-blue"><td><strong>점수</strong></td><td>0</td><td>1</td><td>3</td><td>6</td><td>10</td><td>15</td><td>21</td><td><strong>28</strong></td><td>34</td><td>39</td><td><strong>43</strong></td></tr>
+              </tbody>
+            </table>
+            <ol style="font-size:10.3px;">
+              <li><strong><code>⏭</code> 종료 능력</strong>(선→시계) → 직후 <strong>세레스 손패 1장 추방</strong>.</li>
+              <li><strong>캐릭터 카드:</strong> 손패 기본 수치 합 + 하단 게임 종료 보너스/감점.</li>
+              <li><strong>함대 트랙:</strong> 0~43점 / <strong>헬륨:</strong> 각 <strong>3점</strong> / <strong>군주 토큰:</strong> <strong>10점</strong>.</li>
+              <li><strong>기관 영향력:</strong> 1등(동률) 각 <strong>4점</strong> / 2등(동률) 각 <strong>2점</strong> / 나머지 각 <strong>1점</strong>. <em>(1등 공동 2명이어도 다음 순위는 2등! 2인은 중립 3개 포함)</em></li>
+              <li><strong>7장 초과 페널티 (<code>&gt;7</code>):</strong> 7장 초과 카드마다 <strong><code>-10점</code></strong> (카드 자체 점수는 유지).</li>
+            </ol>
+            <div class="tip-strip">
+              <strong>동점 승부:</strong> 동률자 중 <strong>군주 토큰 보유자 승리</strong> → 없으면 공동 승리. (300점+ 고득점 기준)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: 솔로(툴 오 토마) & 공식 에라타·FAQ ==================== -->
+  <div class="page-card page-divider">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🤖 레드 라이징 — 툴 오 토마(솔로) &amp; 공식 FAQ (2/2)</h1>
+        <div class="aid-subtitle">1인 솔로 규칙(Tull Au Toma) 전체 요약 + Stonemaier Games 공식 에라타·변형·Q&amp;A</div>
+      </div>
+      <div class="credits-tag">
+        <strong>BGG ID: 329465</strong><br>
+        Stonemaier 공식 FAQ 반영
+      </div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열: 툴 오 토마 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>🤖 1. 툴 오 토마 세팅 (2인 준비 기반)</h2>
+            <span class="sec-tag">세레스 초플 비추천</span>
+          </div>
+          <div class="sec-body">
+            <ol>
+              <li><strong>오 토마 덱(22장):</strong> 셔플 후 맨 위 <strong>4장 따로 제외</strong> (18장 사용).</li>
+              <li><strong>우선순위 카드(A~D):</strong> 4개 장소에 무작위 1장씩 앞면 배치(<code>A</code> 최다 ~ <code>D</code> 최소).</li>
+              <li><strong>달 보너스 카드:</strong> 달의 우선순위 카드 밑에 끼워 <strong>짝 장소 아이콘</strong>만 노출 (<code>A↔D</code>, <code>B↔C</code>). 오 토마가 달 보너스 획득 시 표시 장소 보너스도 함께 획득!</li>
+              <li><strong>제거 카드 5장:</strong> 경매인(코퍼) · 이오(레드) · 론 샤크(실버) · 심리학자(옐로우) · 로크(골드).</li>
+              <li><strong>초기 패 &amp; 중립:</strong> 오 토마는 <strong>2장 뒷면 더미</strong>로 시작(가문 타일 없음). 2인 규칙대로 <strong>중립 영향력 3개</strong> 기관 배치.</li>
+              <li><strong>홀짝 카드:</strong> 초기 공개 8장의 기본 수치 중 더 많은 쪽(<strong>동률=짝수</strong>, <code>0</code>=짝수) 면을 보드 밑에 고정(게임 내내 불변).</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head crimson">
+            <h2>🔄 2. 오 토마 턴 &amp; 장소·보너스 선택</h2>
+            <span class="sec-tag">턴당 카드 2장</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>덱 소진 시:</strong> 제외했던 4장 포함 22장 재셔플 → 다시 맨 위 4장 제외.</li>
+              <li><strong>카드 2장 순서대로 완전 처리 (리드 2회, 스카우트 없음):</strong>
+                <ol style="margin:2px 0; padding-left:16px;">
+                  <li><strong>배치 (<code>⬆</code>):</strong> 지시 장소에 <strong>캐릭터 카드 더미</strong> 맨 위 1장 놓기(능력 무시).</li>
+                  <li><strong>획득 (<code>⬇</code>):</strong> 지시 장소 맨 위 1장 획득 → 오 토마 손패 <strong>맨 위 뒷면</strong>.</li>
+                  <li><strong>엑스트라:</strong> <code>★</code>=획득 장소 보너스 획득 / <code>[X]</code>=캐릭터 더미 맨 위 1장 추방.</li>
+                </ol>
+              </li>
+              <li><strong>특례:</strong> 같은 장소 배치·획득 허용. 1번째 카드로 종료 발동돼도 2번째 카드까지 처리.</li>
+              <li><strong>장소 선택:</strong> 아이콘 또는 A~D 우선순위. 획득 장소가 비어 있으면 <strong>타이브레이커 화살표</strong> 따라 첫 비어있지 않은 장소 선택(<strong>기관 ↔ 목성 순환</strong>).</li>
+              <li><strong>10 달성 대체 보너스:</strong> 헬륨·함대·영향력이 이미 10이면 획득 카드는 유지하고 화살표 따라 <strong>10 미만 첫 장소 보너스</strong> 획득(달이면 군주+달 보너스 카드 함께 획득).</li>
+              <li><strong>상호작용:</strong> 강탈/추방=오 토마 손패 <strong>맨 밑 카드</strong> / 추가·복귀=<strong>맨 위 뒷면</strong> / 공짜 보상=<strong>항상 획득</strong> / 플레이어 카드 공개=손패 보유만으로 인정.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head blue">
+            <h2>🧮 3. 오 토마 변형규칙 · 점수 · 난이도표</h2>
+            <span class="sec-tag">기본 70점 + 20장 상한</span>
+          </div>
+          <div class="sec-body">
+            <p><strong>점수 계산:</strong> <strong>기본 70점</strong> + 보드/자원 점수(인간과 동일) + 손패(<strong>20장 초과 시 불일치 우선 제거</strong> 후 홀짝 일치/불일치 점수 합산; 7장 페널티 없음).</p>
+            <table class="mini-table center" style="margin-bottom:5px;">
+              <thead>
+                <tr><th>Lv</th><th>등급</th><th>일치</th><th>불일치</th><th>Lv</th><th>등급</th><th>일치</th><th>불일치</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>아이언(쉬움)</td><td>5</td><td>2</td><td>4</td><td>골드(어려움)</td><td>10</td><td>5</td></tr>
+                <tr class="r-amber"><td><strong>2★</strong></td><td><strong>브론즈(일반)</strong></td><td><strong>6</strong></td><td><strong>3</strong></td><td>5</td><td>플래티넘</td><td>12</td><td>6</td></tr>
+                <tr><td>3</td><td>실버</td><td>8</td><td>4</td><td class="c-red">6</td><td class="c-red">다이아몬드</td><td class="c-red">14</td><td class="c-red">7</td></tr>
+              </tbody>
+            </table>
+            <p style="font-size:9.8px; margin:0;"><strong>변형규칙(제거 4종 사용; 론 샤크 제외):</strong> <strong>경매인</strong>=유효 보너스 나올 때까지 주사위 / <strong>이오</strong>=맨 위 6장 확인(순서 유지) / <strong>심리학자</strong>=20장 축소 전 손패÷3(버림) / <strong>로크</strong>=맨 위 6장 확인 후 섞어 맨 위로.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열: 공식 에라타 & FAQ -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head amber">
+            <h2>⚠️ 공식 에라타 &amp; 멀티플레이어 변형</h2>
+            <span class="sec-tag">Stonemaier 공식</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><span class="c-red">[카드 에라타]</span> <strong>방화벽 전문가(그린):</strong> “각 장소(each location)” → <strong>“다른 각 장소(each other location)”</strong>로 정정.</li>
+              <li><span class="c-red">[규칙서 6p 정정]</span> <code>⏭</code> 게임 종료 시 능력은 오렌지·그레이뿐 아니라 <strong>화이트(순교자 등) 등 다른 계급 카드</strong>에도 존재합니다(오렌지·그레이만 이름/색상 모방 독점).</li>
+              <li><span class="c-amber">[공식 다인전 공격 변형]</span> 즉시 보충 없이 상대 손패를 빼앗거나 추방(가능성 포함)하는 능력(아자·안토니아·아루스·카르누스·로크·타크투스 등)은 <strong>시작 손패 초과 보유자(일반 6+, 세레스 7+)만 대상 지정 가능</strong>. 대상이 없어도 배치는 가능하며 해당 부분만 미발동.</li>
+              <li><span class="c-amber">[한국어판 참고]</span> 별빛바다 초판 일부 카드 오탈자로 오류 수정 카드가 배포되었으므로 교체본 적용 여부 확인 권장.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head green">
+            <h2>❓ 핵심 규칙 Q&amp;A 요약 (BGG / 공식 FAQ)</h2>
+            <span class="sec-tag">자주 헷갈리는 룰</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>세레스 종료 추방 타이밍:</strong> 모든 플레이어의 <code>⏭</code> 종료 능력 해결 <strong>후</strong>, 최종 점수 계산 <strong>직전</strong>에 손패 1장 추방.</li>
+              <li><strong>그레이 추가 색상 중복 득점:</strong> 그레이가 추가 색을 얻어 두 색 속성을 모두 가질 때, 단일 캐릭터의 점수 조건 여러 개에 해당하면 <strong>중복 득점 가능</strong>(예: 취사병, 머스탱).</li>
+              <li><strong>암호 해독가(Codebreaker) ‘The’:</strong> 영문명 첫 글자 판정 시 관사 <code>The</code>를 포함해 <strong>T</strong>로 판정.</li>
+              <li><strong>동일 기능 문구 차이:</strong> 순교자(Martyr)↔정의(Justice), 아자(Aja)↔머스탱(Mustang)의 미세한 문구 차이는 동일 메커니즘으로 처리.</li>
+              <li><strong>‘장소’의 범위:</strong> 보드 4구역(목성·화성·달·기관)만 해당. <strong>손패·카드 더미·추방 구역은 장소 아님</strong>.</li>
+              <li><strong>배치 강제성:</strong> 선택 표현 없으면 가능한 한 반드시 수행. 스카우트·가문 능력·이동으로 놓는 카드는 배치가 아니며 별도 기재 없으면 장소 보너스 없음.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>🌈 14개 계급 카드 수 한눈에 보기 (총 112장)</h2>
+            <span class="sec-tag">골드 21 + 13색×7</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table center">
+              <thead>
+                <tr><th>계급</th><th>장수</th><th>계급</th><th>장수</th><th>계급</th><th>장수</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-amber"><td><strong>골드</strong> (엘리트)</td><td><strong>21</strong></td><td><strong>실버</strong> (자본가)</td><td>7</td><td><strong>화이트</strong> (중재자)</td><td>7</td></tr>
+                <tr><td><strong>코퍼</strong> (관료)</td><td>7</td><td><strong>블루</strong> (조종사)</td><td>7</td><td><strong>옐로우</strong> (의사)</td><td>7</td></tr>
+                <tr><td><strong>그린</strong> (개발자)</td><td>7</td><td><strong>바이올렛</strong> (예술가)</td><td>7</td><td><strong>오렌지</strong> (기술자)</td><td>7</td></tr>
+                <tr><td><strong>그레이</strong> (경비)</td><td>7</td><td><strong>브라운</strong> (조수)</td><td>7</td><td><strong>옵시디언</strong> (암살자)</td><td>7</td></tr>
+                <tr class="r-red"><td><strong>핑크</strong> (도우미)</td><td>7</td><td><strong>레드</strong> (노동자)</td><td>7</td><td colspan="2"><strong>합계 112장</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!matches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function jump(n) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (n + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const t = (q || '').trim();
+        if (!t) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, t)); });
+        if (matches.length) jump(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); jump(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => jump(idx - 1));
+      nextBtn.addEventListener('click', () => jump(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

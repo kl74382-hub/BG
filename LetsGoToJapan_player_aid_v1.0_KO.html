@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>레츠 고! 투 재팬 (Let's Go! To Japan) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.3px;
+    line-height: 1.42;
+    color: #1e293b;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(30, 58, 95, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #1e293b;
+    color: #fecdd3;
+    border-color: #9f1239;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #1e3a5f;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #0f2942;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #9f1239;
+    border-color: #881337;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #fff1f2;
+    border-color: #9f1239;
+    color: #881337;
+  }
+  .badge-game {
+    background: #fff1f2;
+    color: #881337;
+    border: 1px solid #fda4af;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 360px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #1e3a5f;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(30, 58, 95, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #64748b; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #1e3a5f; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #eff6ff; border-color: #1e3a5f; color: #1e3a5f; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #be123c; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #854d0e;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #9f1239;
+    color: #ffffff;
+    outline: 2px solid #1e3a5f;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 15px 19px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(30, 58, 95, 0.06);
+    border: 1px solid #e2e8f0;
+  }
+  .page-divider {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #9f1239;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 17.5px;
+    font-weight: 900;
+    color: #1e3a5f;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.6px; color: #475569; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.8px;
+    color: #881337;
+    background: #fff1f2;
+    border: 1px solid #fda4af;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시적 색상) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #1e3a5f 0%, #312e81 55%, #9f1239 100%);
+    color: #ffffff;
+    padding: 7px 11px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 6px; font-size: 10.6px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #1e3a5f;
+    font-size: 10.2px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.4px; font-weight: 500; color: #f1f5f9; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 12px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 8px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #eff6ff;
+    border-bottom: 1.5px solid #bfdbfe;
+    padding: 4.5px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.matcha { background: #f0fdf4; border-bottom-color: #bbf7d0; }
+  .sec-head.gold   { background: #fffbeb; border-bottom-color: #fde68a; }
+  .sec-head.kyoto  { background: #fff1f2; border-bottom-color: #fecdd3; }
+  .sec-head.dark {
+    background: linear-gradient(135deg, #1e3a5f 0%, #274c77 100%);
+    border-bottom-color: #0f2942;
+    color: #ffffff;
+  }
+  .sec-head.crimson {
+    background: linear-gradient(135deg, #881337 0%, #be123c 100%);
+    border-bottom-color: #4c0519;
+    color: #ffffff;
+  }
+  .sec-head.teal {
+    background: linear-gradient(135deg, #134e4a 0%, #0f766e 100%);
+    border-bottom-color: #042f2e;
+    color: #ffffff;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.8px;
+    font-weight: 800;
+    color: #1e3a5f;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-head.matcha h2  { color: #166534; }
+  .sec-head.gold h2    { color: #92400e; }
+  .sec-head.kyoto h2   { color: #881337; }
+  .sec-head.dark h2    { color: #ffffff; }
+  .sec-head.crimson h2 { color: #ffffff; }
+  .sec-head.teal h2    { color: #ffffff; }
+  .sec-tag {
+    font-size: 9.3px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    white-space: nowrap;
+  }
+  .sec-head.dark .sec-tag,
+  .sec-head.crimson .sec-tag,
+  .sec-head.teal .sec-tag {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .sec-body { padding: 6px 8.5px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 15px; }
+  .sec-body li { margin-bottom: 2.3px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 4px 0; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.1px;
+    margin-top: 3px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #e2e8f0;
+    padding: 2.6px 5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table th {
+    background: #eff6ff;
+    color: #1e3a5f;
+    font-weight: 800;
+  }
+  table.mini-table tr:nth-child(even) td { background: #f8fafc; }
+  table.mini-table tr.r-matcha td { background: #f0fdf4; }
+  table.mini-table tr.r-gold td   { background: #fffbeb; }
+  table.mini-table tr.r-kyoto td  { background: #fff1f2; }
+  table.mini-table tr.r-tokyo td  { background: #eff6ff; }
+  table.mini-table tr.r-purple td { background: #f5f3ff; }
+
+  code {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 3px;
+    padding: 0 3.5px;
+    font-family: inherit;
+    font-size: 9.8px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .c-matcha { color: #166534; font-weight: 800; }
+  .c-gold   { color: #92400e; font-weight: 800; }
+  .c-kyoto  { color: #be123c; font-weight: 800; }
+  .c-tokyo  { color: #1d4ed8; font-weight: 800; }
+
+  .alert-strip {
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    border-left: 3.5px solid #be123c;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 10px;
+    margin-top: 4px;
+    color: #881337;
+  }
+  .tip-strip {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #d97706;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 10px;
+    margin-top: 4px;
+    color: #78350f;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+    .page-card { padding: 14px; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 9.6px; line-height: 1.32; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .flow-banner, .sec-head, .sec-head.matcha, .sec-head.gold, .sec-head.kyoto, .sec-head.dark, .sec-head.crimson, .sec-head.teal,
+    table.mini-table th, table.mini-table tr.r-matcha td, table.mini-table tr.r-gold td,
+    table.mini-table tr.r-kyoto td, table.mini-table tr.r-tokyo td, table.mini-table tr.r-purple td,
+    .alert-strip, .tip-strip, .credits-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="LetsGoToJapan.html" class="btn-web">📖 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">⛩️ Let's Go! To Japan v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 1: 본판 핵심 규칙 · 13라운드표 · 일일 보너스 · 열차 · 점수 ==================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">⛩️ 레츠 고! 투 재팬 (Let's Go! To Japan) — 플레이어 에이드 (1/2)</h1>
+        <div class="aid-subtitle">1~4인 (당일 여행 확장 시 5인 호환) · 45분 · 총 13라운드 + 최종 라운드 · Josh Wood / AEG · 엠티에스게임즈</div>
+      </div>
+      <div class="credits-tag">
+        <strong>공식 한국어판 규칙서 v1.0 통합</strong><br>
+        본판 + 1인 모드 + 최고의 당일 여행 + 여권을 챙기세요
+      </div>
+    </div>
+
+    <div class="flow-banner">
+      <div class="flow-step"><span class="flow-num">1</span><div>카드 뽑기 <span class="flow-sub">(덱 또는 우측 상단 더미)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">2</span><div>카드 사용 <span class="flow-sub">(일정표 배치 / 산책 / 2A 일일 보너스)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">3</span><div>카드 넘김 <span class="flow-sub">(1~7R ← 왼쪽 / 8~13R → 오른쪽)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">🏁</span><div>최종 라운드 <span class="flow-sub">(열차 배치 → 월~토 여행 &amp; 득점)</span></div></div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <!-- 초기 세팅 & 13라운드 진행표 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>⚙️ 초기 세팅 핵심</h2>
+            <span class="sec-tag">공급처 수량 무제한</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>개인판:</strong> 기분 토큰 → 중앙 육각형 / 스트레스·행복 토큰 → 맨 왼쪽 / 경험 토큰 5종 → <code>0</code>번 칸 / <strong>시작 열차 토큰 1개</strong> 수령.</li>
+              <li><strong>호재 토큰 6종:</strong> 1명이 월~토에 무작위 배치 → <strong>전원 정확히 동일 순서</strong>로 배치 (사찰·음식·자연·쇼핑·이색 + 초록 행복).</li>
+              <li><strong>덱:</strong> 도쿄 80장 · 교토 80장 각각 셔플. 라운드 토큰 → 1R 배치.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>📅 13라운드 진행표 (총 18장 배치)</h2>
+            <span class="sec-tag">라운드 끝 손패 0장!</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table" style="margin-top:0;">
+              <thead>
+                <tr><th style="width:44px;">R</th><th>1. 뽑기 / 가져오기</th><th style="width:94px;">사용 / 넘김</th><th style="width:52px;">방향</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-purple"><td><strong>1~4R</strong></td><td>매 라운드 도쿄 1 + 교토 1 뽑기</td><td>1장 사용, 1장 넘김</td><td><strong>← 왼쪽</strong></td></tr>
+                <tr class="r-gold"><td><strong>5R</strong></td><td>우측 상단 쌓인 <strong>4장</strong> 가져오기</td><td>2장 사용, 2장 넘김</td><td><strong>← 왼쪽</strong></td></tr>
+                <tr class="r-gold"><td><strong>6R</strong></td><td>도쿄 2 + 교토 2 뽑기</td><td>2장 사용, 2장 넘김</td><td><strong>← 왼쪽</strong></td></tr>
+                <tr class="r-gold"><td><strong>7R</strong></td><td>우측 상단 쌓인 <strong>4장</strong> 가져오기</td><td>2장 사용, 2장 넘김</td><td><strong>← 왼쪽</strong></td></tr>
+                <tr class="r-kyoto"><td><strong>8R 🔄</strong></td><td>도쿄 2 + 교토 2 뽑기 <strong>★방향 전환</strong></td><td>2장 사용, 2장 넘김</td><td><span class="c-kyoto">→ 오른</span></td></tr>
+                <tr class="r-gold"><td><strong>9R</strong></td><td>우측 상단 쌓인 <strong>4장</strong> 가져오기</td><td>2장 사용, 2장 넘김</td><td><span class="c-kyoto">→ 오른</span></td></tr>
+                <tr class="r-matcha"><td><strong>10R</strong></td><td>우측 상단 쌓인 <strong>2장</strong> 가져오기</td><td>1장 사용, 1장 넘김</td><td><span class="c-kyoto">→ 오른</span></td></tr>
+                <tr class="r-matcha"><td><strong>11R</strong></td><td>도쿄 1 + 교토 1 뽑기</td><td>1장 사용, 1장 넘김</td><td><span class="c-kyoto">→ 오른</span></td></tr>
+                <tr class="r-matcha"><td><strong>12R</strong></td><td>우측 상단 쌓인 <strong>2장</strong> 가져오기</td><td>1장 사용, 1장 넘김</td><td><span class="c-kyoto">→ 오른</span></td></tr>
+                <tr class="r-tokyo"><td><strong>13R 🏁</strong></td><td><strong>도쿄/교토 택1해 1장 뽑기 → 남은 1장 가져오기</strong></td><td>1장 사용, 1장 넘김</td><td><span class="c-tokyo">여행!</span></td></tr>
+              </tbody>
+            </table>
+            <div class="alert-strip">
+              <strong>주의:</strong> 넘겨받은 카드는 해당 라운드 중 확인 금지! 13R도 덱 선택 전에 남은 1장 확인 불가.
+            </div>
+          </div>
+        </div>
+
+        <!-- 카드 배치 · 일일 보너스 · 토큰 -->
+        <div class="sec-box">
+          <div class="sec-head matcha">
+            <h2>✨ 카드 배치 · 일일 보너스 (2A) &amp; 핵심 토큰</h2>
+            <span class="sec-tag">요일당 3장 (추가 산책 시 4장)</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>배치:</strong> 위/사이/맨 아래(하이라이트 교체) 자유 끼워 넣기 가능. 상단 노출 필수. 한 번 놓으면 이동·교체 불가.</li>
+              <li><strong>일일 보너스 (3번째 카드 배치 시 호재 토큰 일치 수):</strong>
+                <br>• <strong>1개:</strong> 기분 토큰 <strong>오른쪽 1칸 즉시 이동</strong> *(배치 즉시 적용 유일 예외!)*
+                <br>• <strong>2개:</strong> <strong>탐구 토큰 2개</strong> 또는 <strong>만능 토큰 1개</strong> (하위 1개 선택 가능)
+                <br>• <strong>3개+:</strong> <strong>호화 열차 1개</strong>(<code>+2점</code>+평화 <code>⚡</code>) 또는 <strong>추가 산책</strong>(해당 요일 뒷면 4번째 카드, <strong>탐구 미획득!</strong>) (4+ 추가 없음, 하위 선택 가능)
+              </li>
+              <li><strong>일반 산책:</strong> 손패 1장 앞면 버림 → 덱 택1 맨 위 1장 보지 않고 뒷면 배치 + <strong>탐구 토큰 1개</strong>. 여행 시 ① 앞면 공개(+산책 토큰 올림) 또는 ② 뒷면 유지(평화 <code>⚡</code>+<code>1점</code>+산책 아이콘; 하이라이트 자리는 조건 없이 <code>+2점</code>).</li>
+              <li><strong>탐구 토큰:</strong> 카드 뽑기 후~넘기기 전 1개 반납 → 도쿄/교토 조합 <strong>3장 뽑고 즉시 3장 버림</strong>(연속·당턴 획득분 가능). 미사용 개당 <strong>+1점</strong>.</li>
+              <li><strong>만능 토큰:</strong> 최종 라운드 여행 중 언제든 1개 버려 원하는 <strong>경험 토큰 1칸 전진</strong>(기분/탐구/열차/산책 불가).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <!-- 열차 토큰 & 최종 여행 -->
+        <div class="sec-box">
+          <div class="sec-head kyoto">
+            <h2>🚅 열차 토큰 배치 &amp; 최종 라운드 여행</h2>
+            <span class="sec-tag">활성화 시작 전 전부 배치!</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table" style="margin-top:0;">
+              <thead>
+                <tr><th style="width:82px;">열차 종류</th><th style="width:74px;">점수/효과</th><th>세부 규칙</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>시작 열차</strong></td><td><code>0점</code></td><td>기본 1개. 첫 이동에 꼭 놓을 필요 없음.</td></tr>
+                <tr class="r-matcha"><td><strong>호화 열차</strong></td><td><span class="c-matcha">+2점 + ⚡</span></td><td>위 카드 직후·아래 카드 직전 평화 <code>⚡</code> 적용. 미사용 <code>0점</code>.</td></tr>
+                <tr class="r-kyoto"><td><strong>일반 열차</strong></td><td><span class="c-kyoto">-2점</span></td><td>공급처 무제한.</td></tr>
+              </tbody>
+            </table>
+            <ul style="margin-top:4px;">
+              <li>전날 끝과 다음 날 시작이 다른 도시면 <strong>다음 날 열 맨 위</strong>에 열차 배치.</li>
+              <li><strong>노란색 공용 카드:</strong> 카드별 도쿄/교토 자유 선택. <strong>단, 뒷면 산책 카드가 뒤집혀 노란색이 나와도 뒷면 도시 고정!</strong></li>
+              <li><strong>활성화 순서:</strong> 월요일 위→아래→하이라이트 보너스 → 화~토 반복.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 하이라이트 특수 기호 -->
+        <div class="sec-box">
+          <div class="sec-head gold">
+            <h2>🌟 "그날의 하이라이트" 특수 기호 7종</h2>
+            <span class="sec-tag">해당 시점까지만 카운트!</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>공통:</strong> 해당 요일 끝까지 활성화된 아이콘/토큰만 인정(이후 소급 불가). 단, 하이라이트로 얻은 아이콘은 이후 요일에 누적!</li>
+              <li><strong>괄호 <code>( )</code>:</strong> 지정 아이콘 세트 완성 횟수마다 득점.</li>
+              <li><strong>산책 아이콘:</strong> 뒷면 산책 카드 + 앞면 공개 시 올린 산책 토큰(현재 하이라이트 카드가 앞면 산책이면 자신 위 토큰 포함!).</li>
+              <li><strong>열차 아이콘:</strong> 현재까지 지나온 모든 열차(시작/호화/일반). <em>다음 날 맨 위 열차는 전날 하이라이트 미포함!</em></li>
+              <li><strong><code>X</code> 아이콘:</strong> 현재까지 해당 아이콘이 0개일 때만 획득.</li>
+              <li><strong>도시 요일:</strong> 현재까지 하루 전체가 지정 도시인 요일마다 득점(요일 시작 맨 위 열차 무관).</li>
+              <li><strong>기분 아이콘:</strong> 트랙 위치가 아니라 <strong>카드·호화 열차의 정확한 아이콘 개수</strong> 계산! 4종(<code>🔴¥</code>·<code>🟠⚡</code>·<code>🟢¥</code>·<code>💚⚡</code>) 엄격 구분!</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 기분/경험 트랙 & 최종 점수 -->
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>🏆 기분·경험 트랙 &amp; 최종 점수표</h2>
+            <span class="sec-tag">동점: 경험 총 이동 칸 수</span>
+          </div>
+          <div class="sec-body">
+            <p style="font-size:9.9px;"><strong>기분 트랙(7칸):</strong> 중앙에서 <code>←3칸</code> 스트레스 / <code>→3칸</code> 행복 도달 시 해당 트랙 +1칸 후 중앙 복귀 (최대 칸 도달 후 추가 트리거 시 중앙 복귀만).</p>
+            <table class="mini-table">
+              <thead><tr><th>트랙</th><th>0회</th><th>1회</th><th>2회</th><th>3회(최대)</th></tr></thead>
+              <tbody>
+                <tr class="r-kyoto"><td><strong>😣 스트레스</strong></td><td>0점</td><td><strong>-3점</strong></td><td><strong>-8점</strong></td><td><span class="c-kyoto">-15점</span></td></tr>
+                <tr class="r-matcha"><td><strong>😊 행복</strong></td><td>0점</td><td><strong>+5점</strong></td><td><strong>+12점</strong></td><td><span class="c-matcha">+20점</span></td></tr>
+              </tbody>
+            </table>
+            <table class="mini-table" style="margin-top:4px;">
+              <thead><tr><th>경험 트랙 (5종 각자)</th><th>0~3</th><th>4~6</th><th>7~9</th><th>10~11</th><th>12+</th></tr></thead>
+              <tbody>
+                <tr class="r-gold"><td><strong>승점 (+12 토큰도 최대 15점)</strong></td><td>0점</td><td><strong>4점</strong></td><td><strong>8점</strong></td><td><strong>12점</strong></td><td><span class="c-gold">15점</span></td></tr>
+              </tbody>
+            </table>
+            <div class="tip-strip">
+              <strong>최종 합산:</strong> 월~토 점수 + 스트레스/행복 + 경험 5종 + 열차 + 미사용 탐구(개당 +1) [+ 확장]. 동점은 공동 승리(승부 시 경험 5종 총 이동 칸 수 합계 비교).
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: 1인 모드 + 확장 2종 (당일 여행 · 여권) + 핵심 룰 체크 ==================== -->
+  <div class="page-card page-divider">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🗾 레츠 고! 투 재팬 — 1인 모드 &amp; 확장 2종 가이드 (2/2)</h1>
+        <div class="aid-subtitle">여행사 직원(솔로) · 최고의 당일 여행 (일요일/도시 카드 12장) · 여권을 챙기세요 (여권 카드 18장)</div>
+      </div>
+      <div class="credits-tag">
+        <strong>확장 동시 세팅 순서</strong><br>
+        기본 준비 → ① 여권 선택 → ② 당일 여행 선택
+      </div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열: 최고의 당일 여행 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head crimson">
+            <h2>🗾 확장 1: 최고의 당일 여행 (Day Trip)</h2>
+            <span class="sec-tag">1~5인 호환 · 일요일 추가</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>세팅:</strong> 일요일 확장판(월요일 왼쪽 부착) + 당일 여행 호재 토큰 포함 <strong>7종</strong>을 일~토에 동일 배치. 모든 준비(여권 포함) 후 도시 카드 10장 섞어 각자 2장 배분 → <strong>호재 토큰 2개 위치 교환 가능</strong> → 동시 1장 선택해 당일 여행 호재 칸 배치(나머지 제거).</li>
+              <li><strong>일요일 이동:</strong> 최종 점수 계산 전 언제든 <strong>월요일 왼쪽 ↔ 토요일 오른쪽</strong>으로 호재·카드 통째로 이동 가능!</li>
+              <li><strong>카드 배치:</strong> 도시 카드 칸에는 활동 카드 추가 금지 (6요일×3장 유지).</li>
+              <li><strong>근방 태그 (<code>도쿄 근방</code> / <code>교토 근방</code>):</strong> 같은 권역 이동 시 <strong>열차 토큰 면제!</strong> 단, <code>교토 고쇼</code>·<code>메이지 진구</code> 도시 요일 보너스에는 미포함.</li>
+              <li><strong>해결:</strong> 도착 시 위치 토큰으로 2선택지 중 택1. 아이콘/토큰은 <strong>즉시 해결</strong>, 그 외 점수는 <strong>다른 모든 요일 계산 후</strong> 계산!</li>
+              <li><strong>신규 아이콘:</strong> <code>◀◀ [카드]</code>=지난 2일간 / <code>[카드] ▶▶</code>=다음 2일간 / <code>◀ [카드] ▶</code>=전날과 다음 날 *(주변 요일 활동 카드 상단만 참조 — 만능·하이라이트 제외!)*.</li>
+            </ul>
+            <table class="mini-table">
+              <thead><tr><th style="width:118px;">도시 | 선택지</th><th>공식 카드 상세 설명</th></tr></thead>
+              <tbody>
+                <tr><td><strong>가나자와 | 겐로쿠엔</strong></td><td>지난 2일 활동 카드 상단 <code>🌸</code>당 <code>3점</code> (만능·하이라이트 제외)</td></tr>
+                <tr><td><strong>가나자와 | 히가시차야</strong></td><td>즉시 <code>🍣</code>·<code>✨</code> 경험 트랙 각 <strong>2칸</strong> 전진</td></tr>
+                <tr class="r-gold"><td><strong>오사카 | 남바</strong></td><td>점수 계산 시 <code>🛍️</code>와 <code>🍣</code> 둘 다 셈</td></tr>
+                <tr class="r-tokyo"><td><strong>오사카 | 오사카 성</strong></td><td>전체 게임 <code>✨</code>마다 <code>+1점</code> (만능·하이라이트 포함)</td></tr>
+                <tr class="r-kyoto"><td><strong>히로시마 | 이츠쿠시마</strong></td><td>점수 계산 시 <code>⛩️</code>와 <code>✨</code> 둘 다 셈</td></tr>
+                <tr class="r-matcha"><td><strong>히로시마 | 평화 공원</strong></td><td>전체 게임 <code>💚⚡</code>·<code>🟢¥</code>마다 <code>+2점</code>, <code>🔴¥</code>마다 <code>-2점</code> (전부 포함)</td></tr>
+                <tr class="r-kyoto"><td><strong>나라 | 사슴 먹이 주기</strong></td><td><code>🌸</code> 자연/정원 경험 트랙 점수 <strong>2배</strong></td></tr>
+                <tr class="r-kyoto"><td><strong>가마쿠라 | 대불 구경</strong></td><td><code>⛩️</code> 사찰/신사 경험 트랙 점수 <strong>2배</strong></td></tr>
+                <tr class="r-tokyo"><td><strong>삿포로 | 유키마츠리</strong></td><td>공급처에서 <strong>만능 토큰 2개</strong> 즉시 획득</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열: 여권을 챙기세요 + 1인 모드 + 필수 룰 체크 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head teal">
+            <h2>🛂 확장 2: 여권을 챙기세요 (Grab Your Passport)</h2>
+            <span class="sec-tag">여권 카드 18장 · 비대칭 능력</span>
+          </div>
+          <div class="sec-body">
+            <p style="font-size:9.9px;">기본 세팅 후 2장씩 배분(초보자: 후지산 아이콘 제외 권장) → <strong>1장 선택 동시 공개</strong> (본인만 적용). 즉시/상시/종료 효과 제공.</p>
+            <table class="mini-table" style="margin-top:2px;">
+              <thead><tr><th style="width:94px;">여권 카드명</th><th>공식 카드 상세 설명</th></tr></thead>
+              <tbody>
+                <tr><td><strong>야심만만한</strong></td><td>기분 트랙 아이콘 4종(<code>🟠⚡</code>·<code>🔴¥</code>·<code>🟢¥</code>·<code>💚⚡</code>)은 세지 않음</td></tr>
+                <tr class="r-tokyo"><td><strong>균형을 중시하는</strong></td><td>파랑 도쿄·분홍 교토 태그 카드 + 뒷면 산책만 셈 (앞면 노랑 공용 제외)</td></tr>
+                <tr><td><strong>안목 있는</strong></td><td>최다 경험 토큰이 동률이면 플레이어가 원하는 토큰 선택</td></tr>
+                <tr class="r-kyoto"><td><strong>낭비벽</strong></td><td>각 <code>🔴¥</code> 고가 스트레스는 여전히 하이라이트 요건·점수에 사용</td></tr>
+                <tr class="r-gold"><td><strong>진취적인</strong></td><td><strong>점수(마네키네코)만 2배</strong> (아이콘·만능 미적용). 시작 <code>🟠⚡×2</code> 하이라이트 포함</td></tr>
+                <tr class="r-matcha"><td><strong>배우는 게 취미</strong></td><td><strong>8장만 득점:</strong> 교토 국립/철도/만화 박물관, 요리/와다이코/이케바나 클래스, 도쿄 국립/애니메이션 박물관</td></tr>
+                <tr class="r-matcha"><td><strong>계획이 철저한</strong></td><td>시작 <code>🟢¥×1</code> 저렴 행복은 하이라이트 요건·점수에 사용</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>👤 1인 모드 (여행사 직원) &amp; 확장 연동</h2>
+            <span class="sec-tag">경험 2칸 시작 (여권: 3칸)</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>세팅:</strong> 2인 준비 + 여행사 직원 경험 토큰 5종 모두 <strong><code>2</code>번 칸</strong> 시작 *(여권 확장 시 <strong><code>3</code>번 칸</strong>)*.</li>
+              <li><strong>넘기기:</strong> 넘긴 카드를 직원 일정표에 <strong>앞면으로 순서대로 즉시 배치</strong>(월 상→중→하...; 2장 넘길 때 순서 선택). 넘긴 카드와 같은 도시 덱에서 <strong>뒷면 1장</strong> 뽑아 내 우측 상단에 보충(노란 카드는 덱 자유 선택).</li>
+              <li><strong>직원 규칙:</strong> 일일 보너스 없음 · 열차 미사용 · 하이라이트 보너스 <strong>요건 무관 전부 득점!</strong> 만능 토큰 획득 시 <strong>최다 이동 경험 토큰</strong> 전진(동률 시 플레이어 선택).</li>
+              <li><strong>난이도:</strong> <span class="c-matcha">쉬움</span>=하이라이트 요건 충족 필수 / <span class="c-kyoto">어려움</span>=도쿄↔교토 이동마다 <strong>호화 열차(+2점+⚡)</strong> 배치!</li>
+              <li><strong>당일 여행 솔로:</strong> 미선택 도시 카드를 직원 <strong>수요일 칸</strong> 배치 → 수요일에 최다 이동 경험 토큰의 칸 숫자만큼 득점.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head kyoto">
+            <h2>⚠️ 실수하기 쉬운 핵심 룰 체크 5선</h2>
+            <span class="sec-tag">공식 규칙서 · BGG 확인</span>
+          </div>
+          <div class="sec-body">
+            <ol>
+              <li><strong>산책→노란 카드:</strong> 뒤집어 노란색이 나와도 <strong>뒷면 도시로 고정</strong>(열차 변경 불가).</li>
+              <li><strong>기분 아이콘 4종 구분:</strong> <code>🔴¥</code>≠<code>🟠⚡</code>, <code>🟢¥</code>≠<code>💚⚡</code>. 하이라이트는 카드/호화열차 개수로 판정.</li>
+              <li><strong>1개 일치 보너스만 즉시 이동:</strong> 나머지 카드 기분/경험 이동은 전부 최종 라운드에!</li>
+              <li><strong>추가 산책 ≠ 일반 산책:</strong> 3+ 보너스 추가 산책은 <strong>탐구 토큰 미획득</strong>.</li>
+              <li><strong>다음 날 맨 위 열차:</strong> 전날 하이라이트 열차 개수에 <strong>미포함</strong>!</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!matches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function jump(n) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (n + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const t = (q || '').trim();
+        if (!t) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, t)); });
+        if (matches.length) jump(0);
+        else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); jump(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => jump(idx - 1));
+      nextBtn.addEventListener('click', () => jump(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

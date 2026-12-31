@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>레비아탄 와일즈 (Leviathan Wilds) – 통합 웹 매뉴얼 &amp; 확장·돌연변이·FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #eef5f6;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(15, 61, 68, 0.1);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #5eead4;
+      border-color: #0f766e;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f4c5c;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #09323d;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #136175;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-leviathan {
+      background: #f0fdfa;
+      color: #0f4c5c;
+      border: 1px solid #5eead4;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #0f766e;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #0f4c5c;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #f0fdfa;
+      border-color: #0f766e;
+      color: #0f4c5c;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f0fdfa;
+      color: #0f4c5c;
+      border-color: #14b8a6;
+    }
+    .tab-btn.active {
+      background: #0f4c5c;
+      color: #fef08a;
+      border-color: #0f4c5c;
+      box-shadow: 0 2px 8px rgba(15, 76, 92, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #4c1d95;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(15, 61, 68, 0.07);
+      border: 1px solid #d5e3e5;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #0f4c5c;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #0f4c5c;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+    .pill.teal   { background: #f0fdfa; color: #115e59; border-color: #5eead4; }
+    .pill.violet { background: #f5f3ff; color: #4c1d95; border-color: #c4b5fd; }
+    .pill.amber  { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .pill.crimson{ background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #d5e3e5;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #0f4c5c;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1e293b;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #f0fdfa;
+      border-color: #0f766e;
+      color: #0f4c5c;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f4c5c;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #0f766e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.violet {
+      color: #4c1d95;
+      border-bottom-color: #6d28d9;
+    }
+    h2.section-header.crimson {
+      color: #7f1d1d;
+      border-bottom-color: #b91c1c;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f4c5c;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #0f3d44 0%, #115e59 52%, #3b0764 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 100px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 12.8px; color: #fef08a; }
+    .flow-node span { font-size: 11px; color: #f8fafc; }
+    .flow-sep { color: #5eead4; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #0f4c5c;
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .rule-table.violet-head th {
+      background: #4c1d95;
+      color: #ffffff;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-teal td   { background: #f0fdfa !important; }
+    .row-violet td { background: #f5f3ff !important; }
+    .row-amber td  { background: #fffbeb !important; }
+    .row-red td    { background: #fef2f2 !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 4px solid #0f766e;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #134e4a;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+    .violet-box {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-left: 4px solid #6d28d9;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #3b0764;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-teal   { color: #0f766e; font-weight: 800; }
+    .c-violet { color: #5b21b6; font-weight: 800; }
+    .c-amber  { color: #92400e; font-weight: 800; }
+    .c-red    { color: #b91c1c; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-teal   { background: #ccfbf1; color: #115e59; border: 1px solid #5eead4; }
+    .bt-violet { background: #ede9fe; color: #4c1d95; border: 1px solid #c4b5fd; }
+    .bt-amber  { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-red    { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-slate  { background: #e2e8f0; color: #0f172a; border: 1px solid #94a3b8; }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f4c5c;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 캐릭터/레비아탄 카드 (어두운 헤더 고대비 명시) */
+    .entity-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .entity-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .entity-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .entity-header.teal   { background: linear-gradient(135deg, #0f3d44 0%, #0f766e 100%); }
+    .entity-header.violet { background: linear-gradient(135deg, #3b0764 0%, #6d28d9 100%); }
+    .entity-header.crimson{ background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
+    .entity-header.slate  { background: linear-gradient(135deg, #1e293b 0%, #475569 100%); }
+    .entity-header .entity-title {
+      margin: 0;
+      font-size: 14.2px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .entity-header .entity-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+    }
+    .entity-body {
+      padding: 10px 13px;
+      font-size: 12.6px;
+    }
+
+    /* 확장 배너 (어두운 배경 고대비 명시) */
+    .exp-banner {
+      background: linear-gradient(135deg, #0f3d44 0%, #115e59 55%, #3b0764 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner.mutation {
+      background: linear-gradient(135deg, #3b0764 0%, #5b21b6 55%, #7f1d1d 100%);
+    }
+    .exp-banner.faq-banner {
+      background: linear-gradient(135deg, #1e293b 0%, #0f4c5c 60%, #7f1d1d 100%);
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f1f5f9;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #f8fafc;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #0f4c5c;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #0f4c5c;
+      color: #ffffff;
+      outline: 2px solid #14b8a6;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #0f766e;
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #0f4c5c;
+      color: #ffffff;
+      border: 1px solid #09323d;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #136175; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #f0fdfa; border-color: #0f766e; color: #0f4c5c; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0f4c5c;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #0f4c5c; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .entity-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .exp-banner, .entity-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .violet-box, .badge-type, .pill,
+      .row-teal td, .row-violet td, .row-amber td, .row-red td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="LeviathanWilds_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-leviathan">🧗 Leviathan Wilds</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·버섯·키워드·확장·FAQ 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-expansions">
+      <span>🏔️ 깊은 골짜기 · 돌연변이 · 딜럭스</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 에라타 &amp; FAQ</span>
+      <span class="tab-count">15</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">
+        <span>🧗 레비아탄 와일즈 (Leviathan Wilds)</span>
+      </h1>
+      <p class="game-hero-subtitle">
+        광기에 빠진 거대 생물(레비아탄) 위를 등반·도약·활강하며 속박의 수정을 부수고 구원하는 협력 보스 배틀러 — 기본 규칙서(v1.1/KO v1.0) + 깊은 골짜기 + 돌연변이팩 + 딜럭스 구성품팩 + 공식 FAQ 통합 참조표
+      </p>
+      <div class="meta-pills">
+        <span class="pill teal">👥 1~4인 (솔로 모드 지원)</span>
+        <span class="pill violet">⏱️ 45~90분 · 협력 보스 배틀러</span>
+        <span class="pill amber">🗺️ 등반 퍼즐 · 핸드 관리 · 덱 순환</span>
+        <span class="pill crimson">✍️ Justin Kemppainen (Moon Crab Games)</span>
+        <span class="pill">📘 한국어판 v1.0 (히트 게임즈)</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (클릭 시 해당 탭 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-setup" class="chip-link">1. 게임 준비 &amp; 난이도</a>
+        <a href="#sec-turn" class="chip-link">2. 차례 4단계 &amp; 라운드 종료</a>
+        <a href="#sec-actions" class="chip-link">3. 행동(AP) · 자유 행동 · 버섯</a>
+        <a href="#sec-status" class="chip-link">4. 체력·감염·악력·지형·추락</a>
+        <a href="#sec-keywords" class="chip-link">5. 키워드 · 타이밍 · 솔로</a>
+        <a href="#sec-clarifications" class="chip-link">6. 본판 캐릭터·레비아탄 보충</a>
+        <a href="#sec-deepvale" class="chip-link">🏔️ 깊은 골짜기 (7종·엣지·수확자)</a>
+        <a href="#sec-mutations" class="chip-link">🧬 돌연변이팩 &amp; 딜럭스팩</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 에라타 &amp; FAQ 15선</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 (본판) ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+
+      <div class="flow-bar">
+        <div class="flow-node"><strong>1. 위협 공개</strong><span>가장 왼쪽 뒷면 공개<br>(공격 마커 배치)</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>2. 등반가 활성화</strong><span>카드 1장→AP 생성<br>(행동·자유 행동 수행)</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>3. 위협 처리</strong><span>공개한 위협 해결<br>(위→아래, 좌→우)</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>4. 3장 뽑기·종료</strong><span>임의 버림→3장 보충<br>(간신히 버티기 가능)</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>라운드 종료</strong><span>5장 완료 시 재셔플<br>트랙 전진·격노화</span></div>
+      </div>
+
+      <!-- 1. 구성물 및 게임 준비 -->
+      <h2 id="sec-setup" class="section-header">1. 구성물 및 게임 준비 (레비아탄 · 난이도 · 등반가)</h2>
+
+      <div class="info-box">
+        <strong>📦 본판 핵심 구성물:</strong> 등반가 말 8개, 스프링 제본 레비아탄 도감 1권(<strong>17종</strong>), 주사위 12개(보라색 일반 수정 6 / 청록색 감염 수정 6), 플레이어 보드 4개, 공격 마커 2개, 위협 보드 1개, 등반가 카드 22장 &amp; 클래스 카드 72장, 부상 카드 12장, 위협 카드 107장 &amp; 이야기 카드 17장, 표시 큐브 9개(빨강 4·청록 4·보라 1), 등반가/클래스 토큰 11개, 집중 토큰 4개, 버섯 토큰 16개, 시나리오 토큰 16개.
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🐉 레비아탄 준비 (1~4단계)</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>레비아탄 선택:</strong> 도감에서 1마리 선택 후 우측 하단 정보로 해당 위협 카드·이야기 카드 세트를 모두 가져옴. <em>(<code>#1 현자</code>는 기본 규칙 연습 시나리오)</em></li>
+            <li><strong>지도 준비:</strong> 도감을 탁자 중앙에 펼침.
+              <br>• 표시된 색상·숫자에 맞춰 <strong>보라/청록 주사위(속박의 수정)</strong> 배치.
+              <br>• <strong>버섯 토큰 6개</strong>를 무작위로 뽑아 해당 칸에 <strong>뒷면</strong>으로 1개씩 배치(나머지는 상자로).
+              <br>• 공격 마커들과 잘 섞은 <strong>부상 덱</strong>(뒷면)을 지도 근처 배치.</li>
+            <li><strong>위협 준비:</strong> 위협 보드를 지도 아래 배치. 이야기 카드와 시나리오 카드(양면 규칙 카드)를 근처에 두고 <strong>“게임 준비” 지시</strong>를 먼저 처리. 위협 카드 <strong>5장</strong>을 섞어 보라색 <strong>일반 부분</strong>이 위로 오도록(뒷면) 한 줄로 배치.</li>
+            <li><strong>난이도 선택:</strong> 위협 마커(보라색 큐브)를 해당 칸에 배치.
+              <br>• <strong>쉬움 / 일반:</strong> 기본 상태 <em>(첫 게임 일반 추천)</em>.
+              <br>• <strong>어려움:</strong> 가장 왼쪽 위협 카드 <strong>1장</strong>을 180도 회전(청록색 격노 위로).
+              <br>• <strong>전문가:</strong> 왼쪽 <strong>2장</strong>을 180도 회전(격노화).</li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>🧗 등반가 준비 (1~4단계)</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>등반가 덱 구축:</strong> 각자 <strong>캐릭터 세트 1개 + 클래스 세트 1개</strong> 선택. 정보 카드 2장을 제외한 행동 카드들을 모두 확인해 함께 섞어 <strong>자신의 덱</strong> 구성.</li>
+            <li><strong>플레이어 보드 준비:</strong> 보드 1개 수령 후 캐릭터/클래스 정보 카드의 <strong>“게임 준비” 규칙</strong> 처리(예: 새비 망원경 토큰 앞면, 마법사 비술 토큰 3개 앞면).
+              <br>• 체력 마커(빨강)·감염 마커(청록)·집중 토큰(뒷면) 배치.
+              <br>• 덱을 보드 왼쪽에 놓고 <strong>3장 뽑아 시작 패</strong> 구성.</li>
+            <li><strong>등반가 배치:</strong> 첫 차례 등반가를 무작위로 선정 → 시계 방향으로 돌아가며 지도 <strong>시작 줄</strong> 아무 칸에 말 배치. <em>(별도 언급 없으면 발판이 있는 가장 아래 줄이 시작 줄)</em></li>
+            <li><strong>서막 읽기 &amp; 시작:</strong> 이야기 카드의 <strong>서막</strong>을 읽고 첫 번째 차례 시작!</li>
+          </ol>
+        </div>
+      </div>
+
+      <p><strong>💡 속성과 복잡도:</strong> 캐릭터·클래스 정보 카드 상단의 <strong>기동성</strong>(이동), <strong>힘</strong>(공격/방어), <strong>지원</strong>(동료 돕기) 수치와 <strong>기어 모양 복잡도</strong>를 참고해 조합을 고릅니다.</p>
+
+      <!-- 2. 차례 진행 & 라운드 종료 -->
+      <h2 id="sec-turn" class="section-header">2. 차례 진행 (4단계) &amp; 라운드 종료 (격노화)</h2>
+      <p>시계 방향으로 돌아가며 자신의 차례마다 아래 4단계를 순서대로 진행합니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:145px;">단계</th><th>세부 진행 규칙</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-violet">
+            <td><strong>1. 위협 공개</strong></td>
+            <td>
+              • 위협 열 <strong>가장 왼쪽의 뒷면 카드</strong>를 <strong>좌우 방향</strong>으로 앞면 뒤집기.<br>
+              • 항상 <strong>위쪽에 정방향으로 보이는 부분</strong>만 처리(일반=보라색 / 격노=청록색). 아래쪽 역방향은 무시.<br>
+              • <strong>사건 카드:</strong> 대상 등반가와 효과가 표시됨. <strong>공개와 처리 사이에 대상이 바뀔 수 있음</strong>(예: 시작 시 가장 높았으나 활성화 후 달라짐).<br>
+              • <strong>공격 카드:</strong> 범위 그림이 있음. 공개 즉시 지정 대상 칸을 둘러싸도록 <strong>공격 마커</strong> 배치 → 마커는 <strong>위치가 고정</strong>되므로 활성화 중 피할 수 있음! <em>(수정·지형물 등 비등반가 대상은 마커 미사용 / 동시 공격 범위가 겹쳐도 효과는 1번만 적용)</em>
+            </td>
+          </tr>
+          <tr class="row-teal">
+            <td><strong>2. 등반가 활성화</strong></td>
+            <td>
+              • 패에서 카드 <strong>1장</strong>을 선택해 보드 우측 상단 AP 칸에 끼워 좌상단 숫자만큼 <strong>행동 수치(AP)</strong> 생성.<br>
+              • AP 카드의 <strong>하단 기술 효과는 무시</strong>됨. 대신 AP 값 아래 <strong>보호 기호(감염·위험·험난)</strong>가 있다면 <strong>이번 활성화가 끝날 때까지</strong> 해당 지형/감염 수정 효과를 계속 무시함.<br>
+              • AP가 다 떨어지거나 끝내기로 할 때까지 기본 행동을 자유롭게 선택·반복(잔여 AP는 저장 불가·소멸). 활성화 종료 후 끼웠던 AP 카드는 버린 카드 더미에 앞면 배치.<br>
+              • <strong>손이 비었을 경우:</strong> 활성화 시작 시 패가 0장이면 카드 없이 <strong>보호 기호 없는 <code>2 AP</code></strong>를 자동 획득.
+            </td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>3. 위협 처리</strong></td>
+            <td>
+              • 1단계에 공개한 위협 카드의 효과를 처리(이미 <strong>신속</strong>으로 처리된 카드는 생략).<br>
+              • 위협 카드에 여러 효과가 있다면 항상 <strong>위에서 아래로, 왼쪽에서 오른쪽으로</strong> 순서대로 처리.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>4. 카드 3장까지 뽑기 &amp; 차례 종료</strong></td>
+            <td>
+              • <strong>현재 활성화 중인 플레이어만</strong> 패에서 원하는 만큼 카드를 버리고, 패가 <strong>3장</strong>이 될 때까지 덱에서 뽑음.<br>
+              • 뽑는 도중 덱이 다 떨어져도 <strong>버린 카드 더미를 다시 섞지 않음!</strong> 덱이 비면 즉시 <strong>추락</strong>함.<br>
+              • <strong>간신히 버티기:</strong> 덱의 <strong>마지막 남은 카드 1장</strong>은 뽑지 않기로 선택 가능(패 3장 미만이 되지만 추락 방지).
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="warn-box">
+        <strong>🔥 라운드 종료 (위협 열 5장 전부 공개·처리 후):</strong> 모든 위협 카드가 공개되고 처리된 뒤 해당 플레이어의 차례가 끝나면 라운드가 종료됩니다.<br>
+        <strong>① 새로운 위협 열 섞고 배치:</strong> 공개된 모든 위협 카드를 섞어 위협 보드 아래에 <strong>일반(보라색) 부분이 위</strong>로 오도록(뒷면) 한 줄로 놓음.<br>
+        <strong>② 마커 전진 및 카드 격노화:</strong> 위협 마커를 트랙 오른쪽으로 1칸 전진(마지막 칸이면 그대로 유지) → 왼쪽부터 트랙에 표시된 격노 카드 수(<code>0 · 0 · 1 · 2 · 3 · 4 · 5</code>)만큼 카드를 <strong>180도 회전</strong>해 청록색 격노 부분이 위를 향하도록 함.
+      </div>
+
+      <!-- 3. 행동(AP) · 자유 행동 · 채집 & 버섯 참조표 -->
+      <h2 id="sec-actions" class="section-header">3. 기본 행동 (AP) · 자유 행동 · 채집 &amp; 버섯 참조표</h2>
+
+      <h3>3-1. 기본 행동 (활성화 중 AP 소모)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:125px;">비용 / 행동</th><th>상세 규칙</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-teal">
+            <td><strong><code>1 AP</code> 등반 1</strong></td>
+            <td>실선으로 이어진 인접 칸(상·하·좌·우)으로 1칸 이동. <strong>대각선 불가</strong>. 도착 칸에 진입한 것으로 간주.</td>
+          </tr>
+          <tr class="row-teal">
+            <td><strong><code>3 AP</code> 도약 2</strong></td>
+            <td>실선 인접 거리를 계산해 <strong>직각으로 2칸 이내</strong> 칸으로 바로 이동. <strong>지나간 중간 칸은 무시</strong>하고 도착 칸에만 진입(허공 틈 건너기·위험 회피 가능).</td>
+          </tr>
+          <tr class="row-teal">
+            <td><strong><code>X AP</code> 활강 X</strong></td>
+            <td>소모한 AP만큼 <strong>아래 또는 대각선 아래 방향</strong>으로 X칸 바로 이동(예: 1칸 아래/대각선 아래=1 AP, 2칸=2 AP). 중간 칸 무시, 도착 칸만 진입.</td>
+          </tr>
+          <tr class="row-violet">
+            <td><strong><code>X AP</code> 타격 X</strong></td>
+            <td>현재 칸의 속박의 수정 주사위 수치를 X만큼 감소. 눈금이 <code>0</code>이 되면 수정 파괴·제거.<br>
+            • <strong>감염된 수정(청록 주사위):</strong> 타격량·거리와 무관하게 타격할 때마다 정확히 <strong>감염 1</strong> 획득(보호 기호 없을 시).</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong><code>2 AP</code> 휴식</strong></td>
+            <td><strong>발판 칸에서만</strong> 가능! 버린 카드 더미를 섞어 <strong>자신의 덱 아래</strong>에 놓음.<br>
+            • <em>주의:</em> 현재 AP를 얻기 위해 끼워 넣은 카드는 버린 카드 더미와 섞이지 않고 활성화 종료까지 AP 칸에 남음(단, 휴식 직전에 사용한 기술 카드는 버린 더미에 있으므로 함께 회수 가능!).</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong><code>1 AP</code> 회복 1</strong></td>
+            <td><strong>체력 1</strong>을 얻음. 발판에 있지 않아도 어디서든 가능.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>3-2. 자유 행동 (AP 불필요 · 언제든 가능)</h3>
+      <p>등반가(자신·동료 모두)의 행동 중간, 위협 처리 전, 카드 3장 뽑기 전, <strong>추락 중</strong> 등 언제든 사용 가능합니다. 여러 자유 행동/효과가 동시에 발생하면 원하는 순서대로 한 번씩 처리합니다.</p>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>⚡ 기술 사용 · 캐릭터 기술 · 도약 기술 · 손 놓기</h4>
+          <ul>
+            <li><strong>기술 사용:</strong> 패의 카드 하단 기술 발동(AP 값·보호 기호 무시) 후 버린 카드 더미에 앞면 배치. 보통 자신 전용이나, <strong>“아무 등반가”</strong>가 명시되면 동료에게도 적용 가능.</li>
+            <li><strong>캐릭터 기술:</strong> 캐릭터 정보 카드의 고유 능력(비용·조건 충족 시 언제든 사용).</li>
+            <li><strong>도약 기술:</strong> 범위 그림에서 강조된 칸 중 하나로 바로 이동(중간 칸 무시).</li>
+            <li><strong>손 놓기:</strong> 의도적으로 손을 놓아 즉시 <strong>추락</strong> 시작(공격 회피·빠른 하강·발판 휴식에 유용).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🍄 채집 (버섯 토큰 상호작용)</h4>
+          <ul>
+            <li><strong>줍기:</strong> 현재 칸의 버섯 토큰을 가져와 보드 근처에 앞면으로 배치(<strong>소지 개수 제한 없음</strong>).</li>
+            <li><strong>사용:</strong> 보유 버섯 1개를 버리고 해당 일회용 기술 효과 발동(집중 <code>+1</code> 적용 가능!).</li>
+            <li><strong>건네기:</strong> <strong>직각 방향으로 3칸 이내</strong>의 다른 등반가에게 버섯 전달.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>3-3. 버섯 참조표 (12종 전체)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:125px;">버섯 기호/이름</th><th>효과</th><th style="width:125px;">버섯 기호/이름</th><th>효과</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong><code>+2 체력</code></strong></td><td>체력 2를 얻습니다.</td><td><strong><code>위험 보호</code></strong></td><td>위험 지형 1회 무시, 또는 활성화 중 AP 카드에 위험 보호 부여.</td></tr>
+          <tr><td><strong><code>+2 악력</code></strong></td><td>악력 2를 얻습니다.</td><td><strong><code>험난 보호</code></strong></td><td>험난 지형 1회 무시, 또는 활성화 중 AP 카드에 험난 보호 부여.</td></tr>
+          <tr><td><strong><code>-1 감염</code></strong></td><td>감염을 1 감소시킵니다.</td><td><strong><code>감염 보호</code></strong></td><td>타격 시 감염 1회 무시, 또는 활성화 중 AP 카드에 감염 보호 부여.</td></tr>
+          <tr><td><strong><code>타격 X</code></strong></td><td>타격 X를 수행합니다.</td><td><strong><code>고정</code></strong></td><td>추락을 멈춥니다(허공·빈 덱 불가).</td></tr>
+          <tr><td><strong><code>등반 X</code></strong></td><td>등반 X를 수행합니다.</td><td><strong><code>집중</code></strong></td><td>집중 상태가 됩니다(집중 토큰 앞면).</td></tr>
+          <tr><td><strong><code>활강 2</code></strong></td><td>최대 2까지 활강합니다.</td><td><strong><code>+1 AP</code></strong></td><td>활성화 중에 +1 AP를 얻습니다.</td></tr>
+          <tr><td><strong><code>방어 1</code></strong></td><td>체력 손실·악력 손실·밀기 중 하나를 1 막음.</td><td><strong><code>1장 뽑기</code></strong></td><td>덱에서 카드 1장을 뽑습니다.</td></tr>
+        </tbody>
+      </table>
+
+      <!-- 4. 체력·감염·악력·지형·추락·집중·부상·승패 -->
+      <h2 id="sec-status" class="section-header">4. 체력 · 감염 · 악력 · 지형 · 추락 · 집중 · 부상 &amp; 승패</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>❤️ 체력 &amp; 💎 감염 트랙 / 낙오 · 마지막 기회</h4>
+          <ul>
+            <li><strong>체력 손실:</strong> 빨간 마커 오른쪽 이동 / <strong>감염 획득:</strong> 청록 마커 왼쪽 이동. <em>(감염 감소 수단은 매우 드묾!)</em></li>
+            <li><strong>낙오:</strong> 두 마커가 <strong>같은 칸에 있거나 교차</strong>하면 즉시 낙오! 활성화 즉시 종료, 행동 카드 전부 버림, 말·구성물 회수 후 시나리오에서 제외.</li>
+            <li><strong>마지막 기회 (Last Chance):</strong> 등반가 중 <strong>1명이라도 낙오</strong>되면 발동! 현재 차례의 남은 단계를 마친 뒤, 시계 방향으로 <strong>남은 각 등반가가 딱 1차례씩만</strong> 진행(낙오자 건너뜀). 이때까지 승리 조건을 달성하지 못하면 <strong>전원 패배</strong>!</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>✊ 악력 &amp; 🎯 집중 토큰 &amp; 🩹 부상</h4>
+          <ul>
+            <li><strong>악력(덱 장수):</strong> 패를 제외한 덱의 카드 수. 악력을 잃으면 덱 맨 위에서 버린 카드 더미로 앞면 버림. <strong>덱이 비면 즉시·항상 추락!</strong></li>
+            <li><strong>악력 획득:</strong> 버린 카드 더미에서 해당 수만큼 <strong>무작위</strong>로 뽑아 확인 후, 다시 섞어 <strong>덱 아래</strong>에 놓음.</li>
+            <li><strong>집중 토큰:</strong> 집중 상태(앞면)에서 기술(패·캐릭터 정보·버섯 포함) 사용 시 <strong>숫자 값 하나에 <code>+1</code></strong> 적용 후 뒷면 소진. <em>(악력·감염 등 기술 비용은 보정 불가!)</em></li>
+            <li><strong>부상 카드:</strong> <code>+1 부상</code> 시 부상 덱에서 1장 뽑아 보드 근처 배치. 카드 지시대로 효과 적용 및 제거(제거 시 부상 덱에 다시 섞어 넣음).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>4-1. 지형 · 지도 효과 &amp; 추락 규칙</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:125px;">지형 / 요소</th><th>효과 및 주의사항</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>일반 지형 (○)</strong></td><td>추가 효과 없음.</td></tr>
+          <tr class="row-red"><td><strong>위험 지형 (붉은 가시)</strong></td><td>진입 시 <strong>체력 1 손실</strong>. <em>(AP 카드 위험 보호로 무시 가능)</em></td></tr>
+          <tr class="row-amber"><td><strong>험난 지형 (노란 바위)</strong></td><td>진입 시 <strong>악력 1 손실</strong>(덱 맨 위 1장 버림). <em>(AP 카드 험난 보호로 무시 가능)</em></td></tr>
+          <tr class="row-teal"><td><strong>발판 (바닥 받침)</strong></td><td>추락을 멈출 수 있음. <strong>휴식(2 AP) 행동 필수 조건</strong>.</td></tr>
+          <tr><td><strong>허공 지형 (점선)</strong></td><td>진입 시 <strong>즉시 추락 시작</strong>. 허공에서는 '고정' 불가.</td></tr>
+          <tr class="row-violet"><td><strong>감염된 수정 (청록 주사위)</strong></td><td>타격 시 타격량·거리 무관 <strong>감염 1 획득</strong>. <em>(AP 카드 감염 보호로 무시 가능)</em></td></tr>
+          <tr><td><strong>특별 지형 (확장 등)</strong></td><td>레비아탄마다 효과 상이(각 레비아탄 “특별 규칙” 카드 참조).</td></tr>
+        </tbody>
+      </table>
+
+      <div class="tip-box">
+        <strong>⬇️ 추락(Falling) 5대 핵심 규칙:</strong><br>
+        1. <strong>발동 조건:</strong> ① 허공 칸 진입 ② 악력 소진(덱이 0장이 됨 — 즉시·항상 적용) ③ “손 놓기” 자유 행동.<br>
+        2. <strong>진행 방식:</strong> 발판에 도달할 때까지 <strong>한 칸씩 아래로</strong> 이동(연속 1개 효과가 아니라 “1칸 아래 이동”을 순차 적용).<br>
+        3. <strong>지형 효과:</strong> 추락 자체 불이익은 없으나, <strong>지나가는 모든 칸에 진입한 것으로 간주</strong>되어 위험·험난 지형 효과를 받음(AP 보호 기호 유지 시 방어 가능).<br>
+        4. <strong>자유 행동 가능 / AP 불가:</strong> 시작 칸을 포함한 모든 추락 칸에서 기술 사용·채집 등 <strong>자유 행동 가능</strong>! 단, 추락 중 AP 소모 불가.<br>
+        5. <strong>발판 무시:</strong> 중간 발판이 있어도 무시하고 계속 추락 가능(<strong>시작 줄 통과 제외</strong>).
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🧩 시나리오 고유 요소</h4>
+          <ul>
+            <li><strong>시나리오 토큰:</strong> 각 시나리오가 의미 정의(예: 서리 토큰, 유물, 레버 등; 앞/뒷면 및 색상 조합 활용).</li>
+            <li><strong>지도 겹침 카드:</strong> 지정 위치에 겹쳐 놓으며, <strong>아래 가려진 지형은 무시</strong>. 이동 시 별도 언급이 없으면 위 구성물(등반가·공격 마커·토큰)도 함께 이동.</li>
+            <li><strong>수정 덩어리:</strong> 여러 칸에서 타격 가능한 대형 수정(주사위 여러 개). 지도의 모든 수정과 함께 <strong>수정 덩어리 주사위도 전부 제거해야 승리</strong>! 청록 주사위면 타격마다 감염 1.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🏆 승리 &amp; 패배 조건</h4>
+          <ul>
+            <li><strong>즉시 승리:</strong> 지도의 마지막 속박의 수정(수정 덩어리 포함)을 제거하고 시나리오 카드의 승리 조건(있는 경우)을 달성하면 <strong>즉시 승리</strong>! 이야기 카드를 뒤집어 결말 읽기.</li>
+            <li><strong>패배:</strong> 등반가 낙오로 발동한 <strong>마지막 기회</strong> 종료 후에도 남은 수정이 있거나 승리 조건을 달성하지 못하면 전원 패배.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5. 키워드 사전 · 규칙 보충 · 솔로 플레이 -->
+      <h2 id="sec-keywords" class="section-header">5. 키워드 사전 · 규칙 보충(상충/타이밍) &amp; 솔로 플레이</h2>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:135px;">키워드</th><th>정확한 규칙 정의 (규칙서 p.17)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>활성화 중인 등반가</strong></td><td>현재 차례를 진행 중인 등반가.</td></tr>
+          <tr><td><strong>다음 등반가</strong></td><td>시계 방향으로 다음에 활성화될 등반가.</td></tr>
+          <tr><td><strong>아무 등반가</strong></td><td>지도상의 아무 등반가(자신 포함) 1명 선택 → <strong>선택된 등반가</strong>가 효과 사용 방법 결정.</td></tr>
+          <tr><td><strong>가장 높은/낮은/왼쪽/오른쪽 등반가</strong></td><td>지도의 상단·하단 줄 또는 왼쪽·오른쪽 열에 가장 가까운 등반가/구성물. 동률 시 플레이어들이 선택.</td></tr>
+          <tr class="row-teal"><td><strong>고정 (Anchor)</strong></td><td>발판이 아니어도 추락을 멈춤. <strong>단, 덱이 비어 있으면 불가, 허공 칸에서도 불가!</strong></td></tr>
+          <tr class="row-teal"><td><strong>방어 X (Brace X)</strong></td><td>체력 손실·악력 손실·밀기를 합쳐 X만큼 감소(최소 0). 복합 효과·지형 피해 사이에 자유 분배 가능.<br><strong>방어 불가:</strong> 감염, 부상 획득, “서리” 같은 시나리오 키워드 효과.</td></tr>
+          <tr class="row-violet"><td><strong>지연 (Delayed)</strong></td><td>위협 공개 시 공격 마커를 즉시 놓지 않고, <strong>3단계 위협 처리 시작 시</strong> 마커 배치 후 즉시 처리(마커 배치~처리 직전 사이 자유 행동 가능).</td></tr>
+          <tr class="row-violet"><td><strong>신속 (Swift)</strong></td><td>위협 카드를 <strong>공개 즉시(1단계)</strong> 처리! 공개(및 마커 배치) 직후~처리 전 사이 자유 행동 가능. 처리 완료 표시로 해당 카드 위에 공격 마커 올려둠.</td></tr>
+          <tr><td><strong>격노화 (Enrage)</strong></td><td>위협 열에서 가장 왼쪽에 있는 <strong>일반(뒷면) 카드</strong>를 180도 회전해 격노 위로. 모두 이미 격노 상태면 효과 없음.</td></tr>
+          <tr><td><strong>빗나감 (Miss)</strong></td><td>공격이 1명 이상의 등반가에게 영향을 주지 못할 때 발동하는 추가 효과. <strong>방어로 피해를 전부 막았더라도 공격은 “적중” 판정</strong>(빗나감 미발동!).</td></tr>
+          <tr><td><strong>밀기 X (Push X)</strong></td><td>지정 방향으로 X칸 이동. 밀기 처리 후 <strong>진입한 모든 칸의 지형 효과</strong> 적용(지도 가장자리 너머 불가).</td></tr>
+          <tr><td><strong>범위 (Range)</strong></td><td>수직·수평 칸 수 거리(일직선일 필요 없음). 특정 효과는 <code>+X 범위</code>에서 타격 허용.</td></tr>
+          <tr class="row-amber"><td><strong>확보 (Retain)</strong></td><td>악력 손실로 덱에서 카드를 버릴 때, 버린 카드 더미 대신 <strong>자신의 패로 가져옴</strong>.</td></tr>
+          <tr><td><strong>소진 / 준비</strong></td><td>사용 시 구성물(토큰/카드)을 뒷면으로 뒤집어 <strong>소진</strong>. 명시된 조건으로 앞면 <strong>준비</strong>될 때까지 재사용 불가.</td></tr>
+          <tr><td><strong>타격 +X</strong></td><td>단일 타격에 +X 보정. 기본 타격 없이 단독 효과 없으며, 여러 타격에 나누어 적용 불가.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>5-1. 규칙 보충 설명 (상충 · 타이밍 충돌 · 범위 · 기타)</h3>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>⚖️ 규칙 상충 &amp; 타이밍 충돌</h4>
+          <ul>
+            <li><strong>상충 우선순위:</strong> ① 레비아탄/시나리오 규칙 &gt; ② 플레이어 효과(기술 등) &gt; ③ 기본 규칙서.</li>
+            <li><strong>동률 처리:</strong> 여러 선택지가 동률이면 플레이어들이 결정.</li>
+            <li><strong>복합 효과 섞기 금지:</strong> 여러 부분으로 이뤄진 효과(예: “양손 발톱” 타격 1·타격 1·고정 / “측면 강타” -2체력·밀기 1)는 각 효과를 <strong>완전히 처리</strong>해야 하며 중간에 다른 행동/추락을 섞을 수 없음! <em>(단, 타격 +1이나 체력 피해 감소 같은 <strong>보정</strong>은 적용 가능)</em></li>
+            <li><strong>게임 철학:</strong> 애매한 복잡한 상호작용은 플레이어들에게 가장 재미있고 유리한 방식으로 처리!</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🎯 기술 · 범위 그림 · “또는” · 보드 규칙</h4>
+          <ul>
+            <li><strong>기술 부분 사용:</strong> 순서 미지정 시 원하는 순서로 처리. 전체 값 미사용 허용(예: 등반 2로 1만 이동), 단 <strong>잔여값 저장 불가</strong>. 비용(악력 등)은 반드시 선지불.</li>
+            <li><strong>범위 그림:</strong> 색상별 효과 상이, 화살표는 해당 방향 끝까지 모든 칸 적용. 도약 범위의 특수 색상 칸은 추가 비용/조건 요구.</li>
+            <li><strong>“또는”:</strong> 가능하다면 반드시 <strong>실행할 수 있는 효과</strong> 선택(예: 덱이 0장일 때 <code>-1 악력 또는 -1 체력</code>이면 반드시 <code>-1 체력</code> 선택).</li>
+            <li><strong>공개 정보 &amp; 보드:</strong> 패와 버린 더미는 완전 공개 정보. 지도 가장자리 초과 이동/밀기 불가. 등반가 간 <strong>같은 칸 공유 가능</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="violet-box">
+        <strong>👤 솔로 플레이 (1인 모드 — 규칙서 p.11) 핵심 변경점:</strong><br>
+        • <strong>준비:</strong> 2인용으로 시나리오를 준비하되, <strong>캐릭터 2개 + 클래스 1개</strong>를 합쳐 <strong>하나의 덱</strong>으로 구성.<br>
+        • <strong>진행:</strong> 하나의 덱과 패를 공유하는 두 등반가의 차례를 번갈아 진행. 플레이어 보드 2개로 각자의 체력·감염·집중·부상·버섯을 별도 표시.<br>
+        • <strong>카드 적용:</strong> 패에 있는 모든 카드는 해당 캐릭터 고유 카드가 아니더라도 <strong>어느 캐릭터에게나 적용 가능</strong>! 단, 캐릭터 정보 카드·집중 토큰·획득 버섯·부상은 <strong>해당 캐릭터 전용</strong>.<br>
+        • <strong>휴식 변경:</strong> 버린 카드 더미 전체를 섞는 대신 <strong><code>악력 7</code>을 획득</strong>!<br>
+        • <strong>덱 소진 &amp; 부상 예외:</strong> 덱이 비면 <strong>두 등반가 모두 추락</strong>(원하는 순서로 처리). <strong>“편집증” 부상 카드</strong>는 무효 → 뽑으면 버리고 다른 부상 카드 뽑기!
+      </div>
+
+      <!-- 6. 본판 구성물 보충 설명 -->
+      <h2 id="sec-clarifications" class="section-header">6. 본판 캐릭터 · 클래스 · 레비아탄별 보충 설명 (p.18~19)</h2>
+
+      <div class="entity-grid">
+        <div class="entity-card">
+          <div class="entity-header teal">
+            <h4 class="entity-title">🧗 등반가 (캐릭터) 보충</h4>
+            <span class="entity-badge">본판 4종</span>
+          </div>
+          <div class="entity-body">
+            <ul>
+              <li><strong>치어:</strong> 준비 시 추가 버섯 심기는 이미 버섯이 놓인 칸 중 서로 다른 2칸 선택. 버섯 공급처가 비면 버려진 버섯을 뒷면으로 섞어 새 공급처 생성(없으면 건너뜀).</li>
+              <li><strong>해저드:</strong> “유물 방패”는 다른 등반가의 위협 효과를 대신 받으며, 자신이 이미 받는 효과에 <strong>추가</strong>됨(“모든 등반가” 효과에 쓰면 두 번 받음).</li>
+              <li><strong>호넷:</strong> “쏘기”나 “독침”으로 감염된 수정 타격 시에도 <strong>감염 1</strong> 획득.</li>
+              <li><strong>새비:</strong> “상황 파악”으로 감염된 수정 효과는 무시 불가. “숨겨진 길”로 망원경 토큰이 있는 허공 칸에 있으면 추락하지 않기로 선택 가능(토큰이 이동했는데 그 칸에 남으면 추락).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="entity-card">
+          <div class="entity-header violet">
+            <h4 class="entity-title">⚔️ 클래스 보충</h4>
+            <span class="entity-badge">본판 5종</span>
+          </div>
+          <div class="entity-body">
+            <ul>
+              <li><strong>파괴자:</strong> 수정 덩어리에서 주사위 1개를 제거하는 것도 플레이어 효과상 <strong>수정을 파괴한 것</strong>으로 간주.</li>
+              <li><strong>도박사:</strong> “운수 좋은 날”과 “모 아니면 도”는 앞면/뒷면 효과가 있는 기술에 사용 가능(동전 결과·처리 효과 변경).</li>
+              <li><strong>전령:</strong> “팀워크”에서 두 등반가가 같은 효과 선택 가능(집중 시 <code>+1</code>은 한 번만 적용). “앞으로!”는 비활성화 중 사용 시 효과 없음.</li>
+              <li><strong>마법사:</strong> 기술당 <strong>1개의 비술 효과만</strong> 선택 가능. “비술 폭발”로 감염 수정 타격 시에도 <strong>감염 1</strong> 획득.</li>
+              <li><strong>투사:</strong> “반격”과 “무모함”은 방어한 효과(위협·지형 등)가 완전히 끝날 때까지 게임에 유지 후 남은 효과 처리 및 버림.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:120px;">레비아탄</th><th>공식 규칙서 보충 설명 (p.19)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>공통</strong></td><td>시나리오 카드의 특별 타격 효과는 AP나 기술로 발동 가능하며 <code>+X 범위</code> 적용 가능. 타격으로 발동하는 특별 규칙/보정은 해당 타격의 일부로 즉시 처리.</td></tr>
+          <tr><td><strong>수집가</strong></td><td>유물 소지 개수 제한 없음. <strong>낙오되어도 유물 유지</strong>(효과 사용 불가, 승리 조건 계산에는 포함!).</td></tr>
+          <tr><td><strong>심연</strong></td><td>“수영”은 활강·추락 방향에만 영향(도약·공격 범위 그림은 뒤집히지 않음). “수영”으로 공기 토큰 사용 후 허공에서 활성화를 마치면 추락.</td></tr>
+          <tr><td><strong>버림받은 것</strong></td><td>지형 효과 있는 앞면 부패 토큰은 게임 끝까지 유지(감염 주사위 대체 제외). 보호 기호는 일치하는 부패 토큰 지형 불이익 방지. “잠식하는 부패” 공격은 제거된 수정에서는 미발동.</td></tr>
+          <tr><td><strong>분노</strong></td><td>분노 토큰이 없다면 “분출”은 효과 없음.</td></tr>
+          <tr><td><strong>소굴</strong></td><td>타격 효과를 벌레 떼 사이에 나눌 수 없음(타격 2로 같은 칸 벌레 떼 2개 제거 불가). 타이밍 충돌 규칙상 “벌레 떼” 키워드에 끼어들 수 없음(진입 벌레 떼가 체력 감소시키기 전 타격 제거 불가).</td></tr>
+          <tr><td><strong>굶주린 것</strong></td><td>“가시 돋움”은 위장 안 등반가 대상 가능. 전원 위장 안이면 “게걸스럽게 먹기” 공격 마커 미배치·미처리(“위장 안의 모든 등반가...”는 그대로 처리). “신진대사”는 위장·지도 중 최저값 수정 증가(동률 시 위장 우선 → 그다음 선택).</td></tr>
+          <tr><td><strong>굴착수</strong></td><td>승강기가 이동할 때 승강기 위 공격 마커도 함께 유지.</td></tr>
+          <tr><td><strong>쌍둥이</strong></td><td>격노화 “뿔 들이받기”는 도망 효과도 신속. “뿔 맞대기” 선택 등반가는 처음부터 그 칸이 아니었다면 진입한 H/I 칸 효과 적용. 도망 시 남겨진 등반가는 쌍둥이 자리(허공)로 들어가 추락 시작. 감염 쌍둥이=<code>D-E-F</code> 반복 / 일반 쌍둥이=<code>A-B-C</code> 반복. 도망 시 공격 마커는 제자리에 남음.</td></tr>
+          <tr><td><strong>폭군</strong></td><td>격노화 “꿰뚫기”는 <strong>두 번 처리</strong>(1단계 신속 1회 + 3단계 지연 1회).</td></tr>
+          <tr><td><strong>소용돌이</strong></td><td>“바람” 처리 시 현재 중력 방향 표시 위해 등반가 말 회전. 밀기(하강 화살표)는 현재 중력 방향 기준. 지도 한쪽 끝→반대쪽 끝 순환 이동은 <strong>오직 추락만 가능</strong>(일반 이동·기술 불가).</td></tr>
+          <tr><td><strong>감시자</strong></td><td>수정 덩어리가 비어 있어도 “뜬 눈” 위협 효과는 계속 적용되며, 눈을 감기기 위해 타격 가능(이때 감염 미획득).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== TAB 2: 깊은 골짜기 · 돌연변이 · 딜럭스 ==================== -->
+    <div id="tab-expansions" class="tab-content" style="display:none;">
+
+      <div class="exp-banner">
+        <h2 class="exp-title">🏔️ 확장 1: 깊은 골짜기 (Deepvale)</h2>
+        <p class="exp-sub">고대 왕국의 지하 묘지를 배경으로 <strong>신규 레비아탄 7종 · 신규 등반가 엣지 · 신규 클래스 수확자 · 특별 지형</strong>이 추가됩니다. 본판 및 다른 확장의 모든 등반가·클래스와 자유롭게 조합 가능합니다.</p>
+      </div>
+
+      <h2 id="sec-deepvale" class="section-header">1. 깊은 골짜기 신규 등반가 · 클래스 &amp; 레비아탄 7종</h2>
+      <p><strong>📦 구성물:</strong> 등반가 말 1개, 레비아탄 도감 1권(7마리), 수확자 주사위 1개, 등반가 카드 3장 &amp; 클래스 카드 10장, 위협 카드 49장 &amp; 이야기 카드 7장. <em>(특정 레비아탄 “유동체”, “건축가”는 레비아탄 특별 규칙 카드에 명시된 <strong>특별 지형</strong> 사용)</em></p>
+
+      <div class="entity-grid">
+        <div class="entity-card">
+          <div class="entity-header violet">
+            <h4 class="entity-title">✨ 신규 등반가: 엣지 (Edge)</h4>
+            <span class="entity-badge">집중 특화</span>
+          </div>
+          <div class="entity-body">
+            <ul>
+              <li><strong>핵심 메커니즘:</strong> “공허 받아들이기”로 엣지를 지속적으로 집중 상태로 만들어 자신 기술과 선택한 클래스 능력을 강화.</li>
+              <li><strong>보충 설명 (“한계 그 너머로”):</strong> 카드 3장을 뽑아 1장 갖고 나머지를 덱 맨 위에 원하는 순서로 배치(AP 3). 이 기술에 <strong>집중</strong>을 사용하면 뽑거나 소지하는 카드의 수를 늘릴 수 있음!</li>
+            </ul>
+          </div>
+        </div>
+        <div class="entity-card">
+          <div class="entity-header teal">
+            <h4 class="entity-title">🔮 신규 클래스: 수확자 (Harvester)</h4>
+            <span class="entity-badge">수확 주사위</span>
+          </div>
+          <div class="entity-body">
+            <ul>
+              <li><strong>전용 카드 &amp; 주사위:</strong> 양면 강력 기술 카드 <strong>“방출” / “현실 균열”</strong>을 덱과 별개로 놓고 시작. “수확” 키워드 기술·능력으로 수확자 주사위 눈금을 높임.</li>
+              <li><strong>획득 조건:</strong> 주사위 눈금이 <strong><code>6</code>에 도달</strong>하면 눈금을 <code>1</code>로 낮추고 “방출” / “현실 균열” 중 <strong>원하는 면</strong>으로 패에 획득(<code>AP 6</code> 또는 강력 기술로 사용!).</li>
+              <li><strong>보충 설명 3가지:</strong>
+                <br>① 패에 있으면 일반 기술 카드와 동일 취급(패 제한 영향, AP·기술 모두 가능).
+                <br>② <strong>일단 패에 추가된 후에는 다른 면으로 뒤집어 사용 불가!</strong>
+                <br>③ 이미 패에 있더라도 수확 주사위가 <code>6</code>에 도달하면 눈금을 <code>1</code>로 낮춤.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3>깊은 골짜기 신규 레비아탄 7종 &amp; 보충 설명</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:110px;">레비아탄</th><th>특징 및 공식 보충 설명</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>수호자</strong></td><td>마법으로 봉인된 전초기지 입구 수호. 등반가들은 <strong>지도의 꼭대기에서 시작</strong>해 아래 은신처로 내려가며 탐험.</td></tr>
+          <tr><td><strong>파괴자</strong></td><td><strong>우선목표 토큰</strong>을 가진 등반가 1명에게 가차 없는 집중 공격을 퍼붓는 난폭한 생명체.</td></tr>
+          <tr class="row-teal"><td><strong>유동체</strong></td><td><em>[특별 지형]</em> 비늘이 라운드마다 변화해 지형 효과를 바꿈.<br>• <strong>보충:</strong> 추락 시 “불안정” <code>밀기 1</code> 효과는 <strong>한 번만 처리</strong>. 여러 등반가가 반동 영향을 받으면 토큰은 <strong>한 번만 공개</strong>해 전원에게 공통 적용.</td></tr>
+          <tr><td><strong>거주자</strong></td><td>기이한 성장체 <strong>겹침 카드</strong>가 앞뒤로 뒤집히며 지도의 형태가 시시각각 변화하는 무너져가는 구조물.</td></tr>
+          <tr class="row-violet"><td><strong>침습체</strong></td><td>쓰러진 동상 머리의 커다란 수정 덩어리와 연결된 <strong>해충 무리</strong>가 지도 곳곳(등반가 칸 포함)에 생성.<br>• <strong>보충:</strong> “분쇄!”를 사용한 <strong>한 번의 타격으로 여러 해충을 동시 제거 불가</strong>. 수정 덩어리가 비어 있어도 해충 위협 및 특별 규칙 효과 계속 적용.</td></tr>
+          <tr class="row-teal"><td><strong>건축가</strong></td><td><em>[특별 지형]</em> 지도를 돌아다니며 긴 혀로 등반가를 끌어당기는 소형·민첩 레비아탄.<br>• <strong>보충:</strong> 건축가가 도망칠 때 남겨진 등반가는 건축가가 있던 <strong>바로 그 자리에 들어가 해당 지형 효과를 적용</strong>받음.</td></tr>
+          <tr class="row-amber"><td><strong>변칙체</strong></td><td><strong>무중력</strong> 공간의 순수 에너지체.<br>• <strong>보충:</strong> ① 바라보는 방향 전환 시 <strong>등반가 말도 회전</strong>. ② <strong>도약 범위 그림은 말이 바라보는 방향 기준</strong>(카드의 ‘위’=말 기준 ‘위’), 도약 후 말 방향 유지. ③ <strong>밀기 효과는 지도 일반 직교 방향 기준</strong>(말 방향 무관)이며, 밀기 적용 후 <strong>해당 방향으로 말을 회전</strong>.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="exp-banner mutation" style="margin-top:26px;">
+        <h2 class="exp-title">🧬 확장 2: 돌연변이 팩 (Mutation Pack) &amp; 💎 딜럭스 구성품 팩</h2>
+        <p class="exp-sub">본판·확장의 모든 레비아탄에 결합해 난이도와 변주를 극대화하는 <strong>17가지 돌연변이 변형 모듈</strong>과 프리미엄 업그레이드 구성품 안내</p>
+      </div>
+
+      <h2 id="sec-mutations" class="section-header violet">2. 돌연변이 팩 (17종) &amp; 딜럭스 구성품 팩 규칙</h2>
+      <p><strong>📦 돌연변이 팩 구성물:</strong> 돌연변이 카드 26장, 돌연변이 토큰 4개. <strong>준비 시점:</strong> <strong>레비아탄 준비 후, 등반가 준비 전</strong>에 상대 레비아탄과 <strong>일치하지 않는</strong> 돌연변이 세트 1개를 선택해 ‘게임 준비’ 단락 지시를 따릅니다.</p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📍 돌연변이 토큰 배치 6대 규칙</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>최소 3칸 간격:</strong> 준비 중 배치 시 토큰 사이에 <strong>최소 3칸 간격</strong> 필수(예: 가장 낮은 발판 배치 후 두 번째로 낮은 발판이 3칸 이내면 무시).</li>
+            <li><strong>조건 순서 준수:</strong> 항상 나열된 배치 조건 순서대로 배치(한 칸이 두 조건을 동시에 만족할 때 중요).</li>
+            <li><strong>제외 구역:</strong> 시작 줄, 수정 덩어리, 겹침 카드, 지도 밖 요소(예: 굶주린 것의 위장)는 배치/이동 대상 제외.</li>
+            <li><strong>동률:</strong> 조건 동률 시 플레이어가 위치 선택.</li>
+            <li><strong>“가장 중앙”:</strong> 지도의 수직·수평 중앙 칸 의미.</li>
+            <li><strong>심연 반전:</strong> 기본 게임 레비아탄 <strong>‘심연’</strong>에서는 “가장 높은”과 “가장 낮은” 배치가 반전됨!</li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>🃏 위협 열 아래 배치 규칙 &amp; 예시 (눈사태)</h4>
+          <ul>
+            <li><strong>공개·처리 순서:</strong> 위협 열 카드 아래(대개 뒷면)에 놓인 돌연변이 카드는 <strong>위쪽 위협 카드가 공개(1단계)된 다음 공개</strong>되고, <strong>위쪽 위협 카드를 처리한 후</strong> 처리!</li>
+            <li><strong>라운드 종료 재설정:</strong> 매 라운드 종료 시 이 돌연변이 카드들을 섞어 해당 돌연변이 준비 규칙에 따라 다시 배치(예: 2번째·4번째 위협 카드 아래 뒷면).</li>
+            <li><strong>예시 — 눈사태(결빙·저체온증):</strong> 서리 획득 시 토큰 없음→보드 뒷면 배치 / 뒷면 있음→앞면 뒤집기 / 앞면 있음→<strong>감염 1</strong>. <strong>휴식 시 서리 토큰 버림</strong>. 라운드 종료 시 뒷면=체력 -1 / 앞면=감염 +1.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>💎 딜럭스 구성품 팩 (Deluxe Component Pack) 구성 &amp; 활용 팁:</strong><br>
+        • <strong>구성물:</strong> 듀얼 레이어 위협 보드 1개, 아크릴 버섯 토큰 16개, 메탈 도박사 동전 1개, 반투명 공격 마커 2개, 아크릴 시나리오 토큰 16개, 목재 현재 플레이어 마커 1개, 색약 고려 주사위 12개.<br>
+        • <strong>현재 플레이어 마커:</strong> 현재 차례를 진행 중인 플레이어 표시.<br>
+        • <strong>추가 주사위 = 남은 AP 표시기:</strong> 교체 후 남는 주사위를 플레이어 보드 위에 두고 <strong>남은 행동 수치(AP)</strong>를 추적하는 용도로 활용 가능!
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: 공식 에라타 & FAQ ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+
+      <div class="exp-banner faq-banner">
+        <h2 class="exp-title">⚠️ 공식 에라타 &amp; 자주 묻는 질문 (Official Errata &amp; FAQ)</h2>
+        <p class="exp-sub">퍼블리셔 <strong>Moon Crab Games 공식 Errata/FAQ</strong> (<code>leviathanwilds.com/errata-faq</code>) 및 <strong>BoardGameGeek(BGG #358737)</strong> 디자이너 공식 답변을 한국어판 용어로 정리한 15건입니다.</p>
+      </div>
+
+      <h2 id="sec-faq" class="section-header crimson">공식 에라타 (2건) &amp; 공식 Q&amp;A (13건)</h2>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">공식 에라타 1</span> 굴착수(Tunneller) 준비 위협 카드(2/8) — 레버 토큰 배치 문구 정정</div>
+        <div class="faq-a">
+          초판 영문 카드의 ‘Lever Tokens(레버 토큰)’ 항목이 누락·오표기되어 공식 정정되었습니다.<br>
+          <strong>정정 문구:</strong> <em>“A, B, C, D 칸에 시나리오 토큰을 각각 1개씩 <strong>뒷면</strong>으로 놓습니다. 이것들은 레버입니다.”</em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">공식 에라타 2</span> 돌연변이 팩 규칙서 — ‘위협 열 아래’ 라운드 종료 재설정 공통 규칙</div>
+        <div class="faq-a">
+          초판 영문 돌연변이 규칙서에는 누락되었으나 공식 에라타로 추가된 공통 규칙입니다: <em>“각 라운드가 끝날 때, 이 돌연변이 카드들을 섞고 해당 돌연변이의 준비 규칙에 따라 다시 준비합니다(예: 2번째와 4번째 위협 카드 아래 뒷면 배치).”</em> (눈사태·수집가·소굴·폭풍 돌연변이 공통 적용). <strong>※ 히트 게임즈 한국어판 돌연변이팩 규칙서 v1.0에는 이미 반영되어 있습니다.</strong>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-teal">일반 / 추락</span> Q3. 추락하는 도중에도 기술 카드나 자유 행동을 사용할 수 있나요?</div>
+        <div class="faq-a">
+          <strong>A. 예, 가능합니다.</strong> 추락은 ‘1칸 아래로 이동’을 순차적으로 처리하는 과정이므로, 시작 칸을 포함한 어느 추락 칸에서든 기술(도약·타격·고정 등)이나 버섯 채집/사용 같은 자유 행동을 원하는 만큼 사용할 수 있습니다. 단, 추락 중에는 AP를 소모할 수 없습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-teal">일반 / 타이밍</span> Q4. 자유 행동은 언제 쓸 수 있으며, 진행 중인 다른 효과에 끼어들 수(Interrupt) 있나요?</div>
+        <div class="faq-a">
+          <strong>A.</strong> 자신의 활성화 행동 전후나 동료 차례 중에도 자유롭게 쓸 수 있습니다. <strong>그러나 현재 해결 중인 다른 효과(진행 중인 기술 카드나 위협 카드)의 중간에 끼어들 수는 없습니다.</strong> 발동 조건이 충족되더라도 현재 진행 중인 효과가 완전히 끝날 때까지 ‘대기’한 뒤 해결됩니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-teal">일반 / 대상</span> Q5. 내 기술 카드를 다른 동료 등반가에게 대신 써줄 수 있나요?</div>
+        <div class="faq-a">
+          <strong>A. “아무 등반가(Any climber)”라고 명시된 기술만 가능합니다.</strong> 기본적으로 모든 기술은 자신 전용이며, 카드 텍스트에 “아무 등반가”가 적혀 있을 때만(예: 자유등반가 “도약!”, 파괴자 “버티기”, 치유사 “치유”) 자신 또는 동료 중 1명을 지정해 혜택을 줄 수 있습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-teal">일반 / 위협 트랙</span> Q6. 위협 마커가 격노 트랙 마지막 칸에 도달해 더 이상 전진할 수 없으면 게임에서 패배하나요?</div>
+        <div class="faq-a">
+          <strong>A. 아니요, 게임은 끝나지 않습니다.</strong> 위협 마커는 트랙의 마지막 칸에 그대로 머무르며, 이후 라운드 종료 시에도 나머지 절차(위협 카드 재셔플·재배치 및 트랙 수치만큼 격노화)를 평소대로 계속 진행합니다. 승리 또는 마지막 기회 패배 조건이 충족될 때까지 게임은 계속됩니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-teal">일반 / 원거리</span> Q7. 원거리 타격 효과(예: 호넷의 “쏘기”)로 감시자의 눈이나 직조자의 거미줄 같은 시나리오 요소도 타격할 수 있나요?</div>
+        <div class="faq-a">
+          <strong>A. 예, 가능합니다.</strong> 시나리오 카드에 정의된 특별 타격 대상에도 AP·기술 및 <code>+X 범위</code> 원거리 타격 효과를 적용할 수 있습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-teal">일반 / 공격 기점</span> Q8. 수정이나 시나리오 토큰 등 비등반가 요소를 공격 시작점으로 삼는 위협 카드가 있는데, 해당 요소가 지도에서 이미 제거됐다면 어떻게 되나요?</div>
+        <div class="faq-a">
+          <strong>A. 제거된 수정이나 토큰은 더 이상 유효한 공격 시작점이 아닙니다.</strong> 공격이 처리되는 시점에 지도에 남아 있는 요소만 시작점으로 취급합니다(예: 소굴의 “유독 페로몬”은 현재 지도에 남아 있는 벌레 떼에만 적용).
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-teal">일반 / 이동</span> Q9. 일부러 허공 칸(Open Space)을 향해 ‘등반’ 이동할 수 있나요?</div>
+        <div class="faq-a">
+          <strong>A. 예, 가능합니다.</strong> 실선으로 이어진 인접 허공 칸으로 등반해 들어갈 수 있으며, 진입하는 즉시 추락이 시작됩니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-violet">등반가 / 새비</span> Q10. 새비의 망원경(Farseer) 토큰이 이미 지도에 놓여 있는데 다시 “놓기”를 할 수 있나요?</div>
+        <div class="faq-a">
+          <strong>A. 예, 가능합니다.</strong> 기존 칸에 놓여 있던 망원경 토큰을 새 위치로 옮겨 놓습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-violet">등반가 / 새비</span> Q11. 등반가가 이동 기술 도중 새비의 망원경 토큰 칸을 지나거나 들어가면, 기술 중간에 토큰 효과를 끼워 넣어 발동할 수 있나요?</div>
+        <div class="faq-a">
+          <strong>A. 아니요, 끼어들 수 없습니다.</strong> 해당 칸 진입으로 망원경 토큰 효과가 트리거되더라도, 현재 진행 중인 기술이나 위협 카드의 모든 효과가 끝난 뒤에 해결됩니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-violet">클래스 / 파괴자</span> Q12. 파괴자의 “전진(Advance)” 능력으로 수정 덩어리(Crystal Pool)에 도약할 수 있나요?</div>
+        <div class="faq-a">
+          <strong>A. 예, 가능합니다.</strong> 해당 수정 덩어리를 구성하는 모든 개별 칸이 유효한 착지 지점으로 인정됩니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">레비아탄 / 감시자</span> Q13. 감시자의 수정 덩어리 범위와 “훑는 눈빛(Sweeping Glare, 7/8)” 공격 범위는 어떻게 되나요?</div>
+        <div class="faq-a">
+          <strong>A.</strong> ① 감시자 눈 카드 위에 그려진 <strong>12칸 전부</strong>가 수정 덩어리의 일부로 취급됩니다.<br>
+          ② “훑는 눈빛(7/8)”은 <strong>눈이 감겨 있을 때</strong> 시작점과 주변 8칸(3×3)을 공격하고, <strong>눈이 떠 있을 때</strong>는 시작점이 속한 <strong>가로줄 전체와 바로 위·아래 가로줄 전체</strong>(총 3개 가로줄 전역)를 공격합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">레비아탄 / 쌍둥이</span> Q14. 쌍둥이 한쪽의 수정 덩어리가 완전히 비었는데도 계속 “도망(Flee)”을 하나요?</div>
+        <div class="faq-a">
+          <strong>A. 예, 계속 도망합니다.</strong> 수정 덩어리가 비어 있더라도 쌍둥이의 도망 효과는 평소 규칙대로 정상 처리됩니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">레비아탄 / 소용돌이</span> Q15. 소용돌이(Vortex) 시나리오에서 “우아함 상실(Graceless)” 부상을 제거할 수 있나요?</div>
+        <div class="faq-a">
+          <strong>A. 예, 가능합니다.</strong> 현재 지도(현재 중력 방향 기준)의 <strong>맨 아래 줄</strong>에 있는 아무 칸에 진입하면 해당 부상을 제거할 수 있습니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="font-size:12.8px; color:#475569;">시나리오별 추천 조합(등반가+클래스), 돌연변이 난이도 조합 기록, 모임 하우스 룰을 브라우저(LocalStorage)에 안전하게 저장합니다.</p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: #7 쌍둥이 전문가 클리어 조합)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+
+  </div>
+
+  <script>
+    (function() {
+      // 1. 탭 전환
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'leviathan_wilds_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `leviathan_wilds_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

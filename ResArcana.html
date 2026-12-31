@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>레즈 아르카나 (Res Arcana) – 통합 웹 매뉴얼 &amp; 빛과 어둠 확장·공식 FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f4f3f8;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(30, 27, 75, 0.08);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #fef08a;
+      border-color: #6d28d9;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #1e1b4b;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #131135;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #312e81;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-resarcana {
+      background: #f5f3ff;
+      color: #3b0764;
+      border: 1px solid #c4b5fd;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #5b21b6;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(91, 33, 182, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #3b0764;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #f5f3ff;
+      border-color: #5b21b6;
+      color: #3b0764;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f5f3ff;
+      color: #1e1b4b;
+      border-color: #8b5cf6;
+    }
+    .tab-btn.active {
+      background: #1e1b4b;
+      color: #fef08a;
+      border-color: #1e1b4b;
+      box-shadow: 0 2px 8px rgba(30, 27, 75, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #6d28d9;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(30, 27, 75, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #1e1b4b;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #1e1b4b;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.indigo  { background: #eef2ff; color: #1e1b4b; border-color: #a5b4fc; }
+    .pill.violet  { background: #f5f3ff; color: #4c1d95; border-color: #c4b5fd; }
+    .pill.gold    { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .pill.crimson { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+    .pill.green   { background: #f0fdf4; color: #166534; border-color: #86efac; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #f5f3ff;
+      border-color: #6d28d9;
+      color: #1e1b4b;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1e1b4b;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #5b21b6;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.crimson {
+      color: #7f1d1d;
+      border-bottom-color: #b91c1c;
+    }
+    h2.section-header.amber {
+      color: #78350f;
+      border-bottom-color: #d97706;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #1e1b4b;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #1e1b4b 0%, #3b0764 55%, #78350f 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 115px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #f8fafc; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #eef2ff;
+      color: #1e1b4b;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-red td    { background: #fef2f2 !important; }
+    .row-green td  { background: #f0fdf4 !important; }
+    .row-blue td   { background: #eff6ff !important; }
+    .row-slate td  { background: #f1f5f9 !important; }
+    .row-amber td  { background: #fffbeb !important; }
+    .row-violet td { background: #f5f3ff !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-left: 4px solid #4338ca;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #1e1b4b;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 정수 및 유형 뱃지 (WCAG AA >= 4.5:1) */
+    .ess-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1.5px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .ess-elan  { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .ess-life  { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .ess-calm  { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .ess-death { background: #e2e8f0; color: #0f172a; border: 1px solid #64748b; }
+    .ess-gold  { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+    .ess-demon { background: #fae8ff; color: #701a75; border: 1px solid #d946ef; }
+    .ess-indigo { background: #e0e7ff; color: #1e1b4b; border: 1px solid #818cf8; }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #1e1b4b;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 구성품 상세 카드 (어두운 헤더 고대비 명시) */
+    .comp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .comp-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .comp-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .comp-header.indigo  { background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 100%); }
+    .comp-header.crimson { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
+    .comp-header.violet  { background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%); }
+    .comp-header.amber   { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
+    .comp-header.slate   { background: linear-gradient(135deg, #0f172a 0%, #334155 100%); }
+    .comp-header .comp-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .comp-header .comp-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fef08a;
+      background: rgba(15, 23, 42, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .comp-body {
+      padding: 11px 13px;
+      font-size: 12.7px;
+    }
+    .comp-body ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    /* 확장 배너 (어두운 배경 고대비 명시) */
+    .exp-banner {
+      background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 52%, #78350f 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f8fafc;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #f8fafc;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #1e1b4b;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #1e1b4b;
+      color: #ffffff;
+      outline: 2px solid #6d28d9;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #5b21b6;
+      box-shadow: 0 0 0 2px rgba(91, 33, 182, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #1e1b4b;
+      color: #ffffff;
+      border: 1px solid #131135;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #312e81; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #f5f3ff; border-color: #5b21b6; color: #1e1b4b; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #1e1b4b;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #1e1b4b; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .comp-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .exp-banner, .comp-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .ess-badge, .pill,
+      .row-red td, .row-green td, .row-blue td, .row-slate td, .row-amber td, .row-violet td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="ResArcana_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-resarcana">✨ Res Arcana</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·주문서·악마·환상·FAQ 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-expansion">
+      <span>🌒 확장: 빛과 어둠</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 에라타 &amp; FAQ</span>
+      <span class="tab-count">10</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">
+        <span>✨ 레즈 아르카나 (Res Arcana)</span>
+      </h1>
+      <p class="game-hero-subtitle">
+        단 8장의 유물 덱으로 극한의 연금술 엔진을 구축하여 10승점을 선점하는 마법사들의 대결 — 기본판 핵심 규칙 + 확장 1 〈빛과 어둠 (Lux et Tenebrae)〉 + 공식 F.A.Q. 통합 참조표
+      </p>
+      <div class="meta-pills">
+        <span class="pill indigo">👥 2~4인 (빛과 어둠 확장 시 2~5인)</span>
+        <span class="pill gold">⏱️ 30~60분</span>
+        <span class="pill violet">⚗️ 엔진 빌딩 · 핸드 관리 · 자원 변환</span>
+        <span class="pill crimson">🏆 목표: 승점 확인 시 10점 이상</span>
+        <span class="pill">✍️ Tom Lehmann</span>
+        <span class="pill green">📘 한국어판 v1.0 (별빛바다 / Sand Castle Games)</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (클릭 시 해당 탭 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-setup" class="chip-link">1. 세팅 &amp; 2~5인 표</a>
+        <a href="#sec-essences" class="chip-link">2. 5종 정수 &amp; 기호</a>
+        <a href="#sec-round" class="chip-link">3. 라운드 &amp; 5대 액션</a>
+        <a href="#sec-combat-end" class="chip-link">4. 생명 손실 · 승점 확인</a>
+        <a href="#sec-lux-overview" class="chip-link">🌒 빛과 어둠 구성</a>
+        <a href="#sec-lux-mechanics" class="chip-link">📜 주문서 · 악마 · 회수</a>
+        <a href="#sec-lux-cards" class="chip-link">🃏 구성품 부연 설명</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 FAQ 10선</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+
+      <div class="flow-bar">
+        <div class="flow-node"><strong>1. 정수 수집</strong><span>전원 동시 진행<br>(수집 마력·구성품 정수)</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>2. 액션 수행</strong><span>시계 방향 1액션씩 교대<br>(전원 패스할 때까지)</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>3. 승점 확인</strong><span>10점 이상 달성 시 종료<br>(미달 시 전부 바로 세우기)</span></div>
+      </div>
+
+      <!-- 1. 게임 구성 및 초기 세팅 -->
+      <h2 id="sec-setup" class="section-header">1. 게임 구성 및 초기 세팅 (2~5인 통합 준비 표 &amp; 드래프트)</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🏛️ 중앙 공용 구역 세팅</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>정수 공급처:</strong> 5종 정수(활력·생명·평온·죽음·금)를 중앙에 배치합니다.</li>
+            <li><strong>기념물:</strong> 기념물 카드를 모두 섞어 아래 표의 인원수만큼 뽑아 시작 더미를 만들고, 남은 카드는 보지 않고 박스에 넣습니다. 시작 더미에서 <strong>2장을 앞면 공개</strong>합니다.</li>
+            <li><strong>마력의 장소:</strong> 양면 타일을 내용이 보이지 않게 탁자 밑에서 섞은 뒤, 인원수만큼 뽑아 <strong>어느 면을 사용할지 무작위 선택</strong>해 공개합니다. 남은 타일은 박스에 넣습니다.</li>
+            <li><strong>마법 아이템:</strong> 인원수에 관계없이 <strong>언제나 모두</strong> 앞면 공개합니다 (기본판 8개 + 확장 2개 = 총 10개).</li>
+            <li><strong>[확장] 주문서 8개:</strong> 모두 앞면으로 공개해 둡니다.</li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>🧙 개인 세팅 &amp; 시작 순서</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>선 플레이어 결정:</strong> 무작위로 선 플레이어를 정해 <strong>선 플레이어 토큰(1승점)</strong>을 줍니다.</li>
+            <li><strong>마법사 선택:</strong> 각자 마법사 2장을 받아 확인하고, 유물 덱 확인 후 1장을 선택해 앞면 배치(나머지 1장 반납).</li>
+            <li><strong>개인 유물 덱 (8장):</strong> 각자 무작위 8장을 받거나(또는 드래프트), 섞어서 상대에게 컷을 맡긴 뒤 <strong>시작 손패 3장</strong>을 뽑습니다.</li>
+            <li><strong>시작 정수:</strong> 5종 정수를 <strong>각 1개씩(총 5개)</strong> 개인 공급처에 받습니다.</li>
+            <li><strong>시작 마법 아이템:</strong> 선 플레이어의 <strong>오른쪽(반시계 역순)</strong>부터 원하는 마법 아이템을 1개씩 선택합니다.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h3>📊 인원수별 기념물 &amp; 마력의 장소 준비 표 (빛과 어둠 확장 통합 권장 규칙)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:90px;">인원수</th>
+            <th style="width:130px;">기념물 시작 더미</th>
+            <th style="width:150px;">마력의 장소 타일</th>
+            <th>마법 아이템 &amp; 주문서</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>2인</strong></td>
+            <td><strong>7장</strong> (2장 공개)</td>
+            <td><strong>4개</strong> (무작위 면)</td>
+            <td rowspan="4" style="vertical-align:middle;">
+              • <strong>마법 아이템:</strong> 인원수 무관 <strong>전부 사용</strong> (기본 8 + 확장 2 = 10개)<br>
+              • <strong>[확장] 주문서:</strong> <strong>8개 전부</strong> 앞면 공개<br>
+              • <strong>개인 덱:</strong> 각자 유물 8장 (시작 손패 3장)<br>
+              • <strong>시작 정수:</strong> 5종 각 1개씩
+            </td>
+          </tr>
+          <tr>
+            <td><strong>3인</strong></td>
+            <td><strong>10장</strong> (2장 공개)</td>
+            <td><strong>5개</strong> (무작위 면)</td>
+          </tr>
+          <tr>
+            <td><strong>4인</strong></td>
+            <td><strong>12장</strong> (2장 공개)</td>
+            <td><strong>6개</strong> (무작위 면)</td>
+          </tr>
+          <tr class="row-violet">
+            <td><strong>5인 (확장)</strong></td>
+            <td><strong>14장</strong> (2장 공개)</td>
+            <td><strong>7개</strong> (무작위 면)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>📌 기본판 단독 vs 확장 통합 준비 차이:</strong> 기본판 단독(2~4인)은 기념물 10장 전부와 마력의 장소 5개 전부를 사용합니다. <strong>〈빛과 어둠〉 공식 규칙서 알림</strong>에 따르면 위 표를 적용하면 2인 게임은 더욱 빠듯해지고 4인 게임은 보다 여유로워지므로, 최상의 플레이 환경을 위해 위 인원수별 표를 사용하는 것을 강력히 추천합니다.
+      </div>
+
+      <div class="tip-box">
+        <strong>🃏 공식 드래프트 변형 규칙 (숙련자 추천):</strong> 무작위 8장 배분 대신, ① 각자 유물 <strong>4장</strong>을 받아 1장을 고르고 나머지를 <strong>왼쪽(시계 방향)</strong>으로 넘겨 4장을 완성 → ② 다시 새 유물 <strong>4장</strong>을 받아 1장을 고르고 나머지를 <strong>오른쪽(반시계 방향)</strong>으로 넘겨 총 8장 덱을 완성합니다. 마법사(2장 중 택1)와 시작 마법 아이템(역순 선택)은 드래프트 완료 후 확정합니다.
+      </div>
+
+      <!-- 2. 5종 정수 & 핵심 기호 -->
+      <h2 id="sec-essences" class="section-header">2. 5종 정수(Essences) &amp; 핵심 기호 정리</h2>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:120px;">정수</th>
+            <th style="width:95px;">영문 / 색상</th>
+            <th>역할 및 규칙 주의사항</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-red">
+            <td><span class="ess-badge ess-elan">🔥 활력</span></td>
+            <td>Elan (빨강)</td>
+            <td>불꽃·용족·공격/변환 유물 및 마력의 장소 비용에 핵심적으로 사용됩니다.</td>
+          </tr>
+          <tr class="row-green">
+            <td><span class="ess-badge ess-life">🌿 생명</span></td>
+            <td>Life (초록)</td>
+            <td>생물·치유·성장 계열 비용 및 <strong>생명 손실(공격) 방어 지불</strong>의 기준 자원입니다.</td>
+          </tr>
+          <tr class="row-blue">
+            <td><span class="ess-badge ess-calm">💧 평온</span></td>
+            <td>Calm (파랑)</td>
+            <td>카드 뽑기·마법 변환·신전/주문서 관련 비용에 자주 사용됩니다.</td>
+          </tr>
+          <tr class="row-slate">
+            <td><span class="ess-badge ess-death">💀 죽음</span></td>
+            <td>Death (검정)</td>
+            <td>언데드·악마·파괴 계열 유물 및 어두운 대성당·심연의 신전 비용에 사용됩니다.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><span class="ess-badge ess-gold">🪙 금</span></td>
+            <td>Gold (노랑)</td>
+            <td><strong>기념물 구입(금 4개)</strong>과 고급 유물/마력의 장소에 필수. <strong>※ 와일드(만능) 자원이 아닙니다!</strong> 단, "아무 정수" 비용에는 사용 가능하며 <strong>동점 처리 시 1개당 2개로 계산</strong>합니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>🔣 주요 아이콘 &amp; 확장 신규 기호</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:175px;">기호 / 용어</th>
+            <th>정확한 의미 및 적용 범위</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>돌리기 (Turn)</strong></td>
+            <td>구성품을 90° 회전(탭)시켜 마력 비용을 지불합니다. 이미 돌려진 구성품은 다시 돌릴 수 없으며, 다음 라운드 시작(또는 바로 세우기 마력) 시 복구됩니다.</td>
+          </tr>
+          <tr>
+            <td><strong>바로 세우기 (Straighten)</strong></td>
+            <td>돌려져 있는 구성품을 수직 상태로 되돌려 다시 돌릴 수 있게 합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>반응 마력 (React)</strong></td>
+            <td>정규 액션 대신 특정 사건(생명 손실, 유물 파괴, 승점 확인, 자신의 마력 사용 등)이 발생할 때 즉시 조건과 비용을 지불해 발동합니다.</td>
+          </tr>
+          <tr class="row-violet">
+            <td><span class="ess-badge ess-demon">👿 악마</span> <em>(확장)</em></td>
+            <td>〈빛과 어둠〉에서 도입된 신규 유물 유형(우측 상단 뿔 달린 방패 문양). <code>심연의 신전</code>·<code>악령 깃든 데몬 슬레이어</code> 등과 상호작용합니다.</td>
+          </tr>
+          <tr class="row-violet">
+            <td><strong>카드 1장 회수</strong> <em>(확장)</em></td>
+            <td>자신의 버린 카드 더미에서 원하는 카드 1장을 골라 손패로 가져옵니다. 버린 더미가 비어 있으면 아무 효과도 발생하지 않습니다.</td>
+          </tr>
+          <tr class="row-violet">
+            <td><strong>카드 2장 뽑은 후 손패 1장 버리기</strong> <em>(확장)</em></td>
+            <td>개인 덱에서 카드 2장을 뽑아 손에 넣은 뒤, 손패 중 1장을 선택해 버린 카드 더미에 놓습니다 (<code>징조</code> 주문서 등).</td>
+          </tr>
+          <tr class="row-violet">
+            <td><strong>승점 확인에 반응</strong> / <strong>이번만 적용</strong> <em>(확장)</em></td>
+            <td>액션 단계 중간(<code>산호 성</code> 등)이나 라운드 끝의 승점 확인 시 발동할 수 있으며, <code>이번만 적용</code> 표시 보너스 승점은 해당 승점 확인 1회에만 적용됩니다 (<code>어두운 대성당</code> 등).</td>
+          </tr>
+          <tr class="row-violet">
+            <td><strong>누군가의 유물 파괴에 반응</strong> <em>(확장)</em></td>
+            <td>자신 또는 경쟁자의 유물이 파괴될 때마다 반응 마력을 발동할 수 있습니다 (<code>빛나는 유리병</code>: 돌려져 있어도 적용).</td>
+          </tr>
+          <tr class="row-violet">
+            <td><strong>모든 경쟁자</strong> <em>(확장)</em></td>
+            <td>자신을 제외한 다른 모든 플레이어를 대상으로 합니다 (단, 이미 패스한 플레이어는 생명 손실 무시).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 3. 라운드 진행 & 5대 액션 -->
+      <h2 id="sec-round" class="section-header">3. 라운드 진행: 정수 수집 · 5대 액션 · 패스</h2>
+
+      <h3>① 1단계: 정수 수집 (Collect Essences — 전원 동시 진행)</h3>
+      <ul>
+        <li>자신의 배치된 모든 구성품(마법사, 마법 아이템, 유물, 기념물, 마력의 장소)의 <strong>수집 마력(상단 손/원 아이콘)</strong>을 원하는 순서대로 해결해 정수를 개인 공급처로 가져옵니다.</li>
+        <li><strong>구성품 위에 올려진 정수:</strong> 수집 단계에 자신의 구성품 위에 놓여 있는 정수를 개인 공급처로 가져올 수 있습니다. 단, 특정 구성품에서 정수를 가져올 때는 <strong>그 위에 있는 모든 정수를 전부 가져오거나, 전부 그대로 남겨두어야</strong> 합니다(일부만 덜어내기 불가).</li>
+        <li>액션 단계 중에 구성품 위 정수를 가져오는 것은 원칙적으로 불가하며, <code>지옥 엔진</code>의 두 번째 마력 등 명시된 마력이 있어야 합니다.</li>
+      </ul>
+
+      <h3>② 2단계: 액션 수행 (Perform Actions — 시계 방향 교대, 1차례 1액션)</h3>
+      <p>선 플레이어부터 시계 방향으로 돌아가며 <strong>자신의 차례에 아래 5가지 액션 중 정확히 1개</strong>를 수행합니다. 모든 플레이어가 패스할 때까지 계속 순환합니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:155px;">액션 종류</th>
+            <th>세부 실행 절차 및 주의사항</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-blue">
+            <td><strong>1. 유물 배치</strong><br><em>(Place an Artifact)</em></td>
+            <td>손패에서 유물 카드 1장을 선택해 좌측 상단의 <strong>정수 비용을 개인 공급처에서 지불</strong>하고 자기 앞에 앞면으로 배치합니다. (비용이 <code>0</code>인 유물도 1액션 소비)</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>2. 기념물 또는<br>마력의 장소 차지</strong></td>
+            <td>
+              • <strong>기념물:</strong> 개인 공급처에서 <span class="ess-badge ess-gold">금 4개</span>를 지불하고, 중앙에 <strong>공개된 2장 중 1장</strong> 또는 <strong>기념물 더미 맨 위 비공개 1장</strong>을 가져와 앞면 배치합니다. 공개 칸이 비면 즉시 더미에서 보충합니다.<br>
+              • <strong>마력의 장소:</strong> 타일 좌측 상단 정수 비용을 지불하고 중앙에서 가져와 자기 앞에 배치합니다. (한번 차지한 기념물·마력의 장소는 타인이 빼앗을 수 없음)
+            </td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>3. 손패 유물 버리기</strong><br><em>(Discard an Artifact)</em></td>
+            <td>손패의 유물 카드 1장을 자신의 버린 카드 더미에 앞면으로 버리고, 공급처에서 <strong><span class="ess-badge ess-gold">금 1개</span></strong> 또는 <strong>금을 제외한 아무 정수 2개</strong>(같은 종류 2개 가능)를 받습니다.<br>
+            <em>※ 마력 비용으로 유물을 버릴 때는 이 정수를 받지 않습니다 (공식 FAQ).</em></td>
+          </tr>
+          <tr class="row-violet">
+            <td><strong>4. 마력 사용</strong><br><em>(Use a Power)</em></td>
+            <td>자신이 보유한 마법사·마법 아이템·유물·기념물·마력의 장소·<strong>주문서</strong>의 마력 1개를 선택해 화살표(<code>▶</code>) 왼쪽의 <strong>비용(돌리기, 정수 지불, 카드 버리기/파괴 등)을 모두 지불</strong>하고 오른쪽 효과를 실행합니다.<br>
+            • 아무 효과가 없더라도 패스를 미루기 위해 비용을 내고 마력을 사용할 수 있습니다 (공식 FAQ).</td>
+          </tr>
+          <tr class="row-slate">
+            <td><strong>5. 패스 (Pass)</strong></td>
+            <td>이번 라운드의 행동을 완전히 종료합니다. 패스 시 아래 <strong>3단계를 순서대로</strong> 수행합니다:<br>
+            ① 이번 라운드 <strong>최초 패스자</strong>라면 <strong>선 플레이어 토큰(1승점)</strong>을 가져옵니다.<br>
+            ② 현재 보유 중인 <strong>마법 아이템을 중앙에 반납</strong>하고, 중앙의 <strong>다른 마법 아이템 1개</strong>를 가져옵니다 (반드시 교체).<br>
+            ③ 개인 유물 덱에서 <strong>카드 1장 뽑기</strong> (덱이 비면 버린 카드 더미를 섞어 새 덱 구성).<br>
+            <em>※ 패스 이후 이번 라운드 동안 추가 액션 불가 + <strong>모든 생명 손실 자동 무시</strong>!</em></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 4. 생명 손실, 유물 파괴, 승점 확인 & 동점 처리 -->
+      <h2 id="sec-combat-end" class="section-header crimson">4. 생명 손실(공격) · 유물 파괴 · 승점 확인 &amp; 종료</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>⚔️ 생명 손실 (Life Loss / 공격) 해결</h4>
+          <ul>
+            <li>용족·악마 등의 공격으로 경쟁자에게 <strong>생명 손실 N</strong>이 발생하면, <strong>이미 패스한 플레이어는 피해를 완전히 무시</strong>합니다.</li>
+            <li>아직 패스하지 않은 경쟁자는 먼저 <strong>방어 반응 마력</strong>(공격 카드에 명시된 방어 비용, <code>방패</code> 주문서, <code>지옥 엔진</code> 1번 마력 등)을 사용해 피해를 무효화하거나 줄일 수 있습니다.</li>
+            <li>막지 못한 생명 손실 1당 개인 공급처에서 <span class="ess-badge ess-life">생명 1개</span>를 지불합니다.</li>
+            <li><strong>생명 부족 시 대체 지불:</strong> 지불하지 못한(또는 지불하지 않기로 선택한) 생명 1당 개인 공급처의 <strong>다른 아무 정수 2개</strong>(금 포함)를 대신 잃습니다. 공급처에 남은 정수가 부족하면 가진 정수를 모두 잃고 끝납니다.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>💥 유물 파괴 &amp; 개인 덱 순환</h4>
+          <ul>
+            <li><strong>유물 파괴(Destroy):</strong> 배치된 유물이 비용이나 효과로 파괴되면, 그 유물은 영구 제거가 아니라 <strong>소유자의 버린 카드 더미</strong>로 들어갑니다.</li>
+            <li>파괴된 유물 위에 올라가 있던 정수는 중앙 공급처로 반환됩니다.</li>
+            <li><strong>덱 소진 시:</strong> 카드를 뽑아야 하는데 개인 덱이 비어 있으면, 즉시 버린 카드 더미를 섞어 새 개인 덱을 만듭니다.</li>
+            <li><strong>손패 상한:</strong> 손패 개수 제한은 없습니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🏆 3단계: 승점 확인 (Check for Victory) &amp; 동점 처리</h3>
+      <div class="warn-box">
+        <strong>🎯 게임 종료 조건:</strong> 모든 플레이어가 패스해 라운드가 끝나면 <strong>승점 확인</strong>을 진행합니다 (또는 액션 단계 중간에 <code>산호 성</code> 등의 마력으로 즉시 승점 확인이 촉발될 수 있음).<br>
+        1. 각 플레이어는 <strong>선 플레이어 토큰(+1점) + 유물 + 기념물 + 마력의 장소 + 승점 확인 반응 마력</strong>(<code>황금 조각상</code>, <code>어두운 대성당</code> 등)을 모두 합산합니다.<br>
+        2. <strong>10승점 이상</strong>인 플레이어가 1명이라도 있으면 게임이 즉시 종료되고, <strong>가장 높은 승점</strong>을 기록한 플레이어가 승리합니다!<br>
+        3. <strong>동점 처리:</strong> 10점 이상 최다 승점 동률 시, 개인 공급처에 남은 <strong>정수 총합이 가장 많은 플레이어</strong>가 승리합니다. 이때 <strong><span class="ess-badge ess-gold">금 1개 = 정수 2개</span></strong>로 계산합니다! (구성품 위에 올라간 정수는 미포함). 여전히 동점이면 공동 승리합니다.<br>
+        4. 아무도 10점에 도달하지 못했다면(액션 단계 중 승점 확인 실패 포함), 라운드 종료 시 모든 돌려진 구성품을 <strong>바로 세우고</strong> 다음 라운드 1단계(정수 수집)로 진행합니다.
+      </div>
+
+    </div><!-- /#tab-manual -->
+
+    <!-- ==================== TAB 2: 확장 1 빛과 어둠 ==================== -->
+    <div id="tab-expansion" class="tab-content" style="display:none;">
+
+      <div class="exp-banner">
+        <h2 class="exp-title">🌒 확장 1: 빛과 어둠 (Res Arcana: Lux et Tenebrae)</h2>
+        <p class="exp-sub">
+          5인 플레이 지원 · 신규 유물 유형 <strong>악마(Demon)</strong> · 1회용 <strong>주문서(Scroll)</strong> · 카드 <strong>회수(Recover)</strong> 도입 — 한국어 공식 규칙서 v1.0 전문 수록
+        </p>
+      </div>
+
+      <!-- 확장 구성물 및 세팅 -->
+      <h2 id="sec-lux-overview" class="section-header">1. 〈빛과 어둠〉 구성물 &amp; 통합 준비·보관</h2>
+      <p>확장 게임 구성물을 기본판 구성물과 모두 합쳐서 플레이합니다. 확장 카드와 타일에는 <strong>확장 문양(검은 원 속 빛나는 금빛 구슬)</strong>이 표시되어 구분할 수 있습니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:165px;">확장 구성물</th>
+            <th style="width:90px;">수량</th>
+            <th>세부 구성 및 세팅 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>마력의 장소 (양면)</strong></td>
+            <td><strong>2개</strong> (4면)</td>
+            <td>기본판 5개와 합쳐 총 7개(14면). 탁자 밑에서 섞어 인원수 표(2인 4 / 3인 5 / 4인 6 / 5인 7)만큼 뽑아 무작위 면 공개. <em>(대표: 용의 요새, 심연의 신전)</em></td>
+          </tr>
+          <tr>
+            <td><strong>유물 카드</strong></td>
+            <td><strong>12장</strong></td>
+            <td>기본판 40장과 합쳐 총 52장. 신규 유형 <strong>악마</strong> 포함 <em>(빛나는 유리병, 파이어 데몬, 수상한 형체, 지옥 엔진, 악령 깃든 데몬 슬레이어 등)</em>.</td>
+          </tr>
+          <tr>
+            <td><strong>마법사 카드</strong></td>
+            <td><strong>4장</strong></td>
+            <td>기본판 10장과 합쳐 총 14장 <em>(음유시인, 악마 연구자 등)</em>.</td>
+          </tr>
+          <tr>
+            <td><strong>기념물 카드</strong></td>
+            <td><strong>4장</strong></td>
+            <td>기본판 10장과 합쳐 총 14장. 모두 섞어 인원수 표(2인 7 / 3인 10 / 4인 12 / 5인 14)만큼 시작 더미 구성 후 2장 공개 <em>(악마 제작소, 어두운 대성당 등)</em>.</td>
+          </tr>
+          <tr class="row-violet">
+            <td><strong>마법 아이템</strong></td>
+            <td><strong>2개</strong></td>
+            <td><strong>기록(Inscription)</strong> &amp; <strong>환상(Illusion)</strong>. 기본판 8개와 합쳐 총 10개를 <strong>인원수 무관 언제나 모두</strong> 사용.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>주문서 (Scrolls)</strong></td>
+            <td><strong>8개</strong></td>
+            <td>세팅 시 <strong>8개 모두 앞면 공개</strong>해 공급처에 배치 <em>(징조, 변형, 투사, 부활, 방패 등)</em>.</td>
+          </tr>
+          <tr>
+            <td><strong>정수 토큰</strong></td>
+            <td><strong>25개</strong></td>
+            <td>5인 플레이 지원을 위해 5종류당 5개씩 추가.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>📦 기본판 박스 통합 보관 방법 (공식 규칙서 p.6):</strong> 확장 구성물은 모두 기본판 박스에 함께 수납할 수 있습니다. <strong>주문서 8개는 마력의 장소를 두는 칸 밑의 공간</strong>에 넣고, 추가된 마력의 장소·마법 아이템·카드들은 각각 기존 구성물을 보관하던 칸에 함께 넣습니다.
+      </div>
+
+      <!-- 신규 메커니즘: 주문서 · 악마 · 회수 -->
+      <h2 id="sec-lux-mechanics" class="section-header amber">2. 신규 시스템: 주문서 · 회수 · 악마</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📜 주문서 (Scrolls) 규칙</h4>
+          <ul>
+            <li><strong>획득 방법:</strong> 마법 아이템 <strong><code>기록</code></strong>의 마력을 사용해 중앙 공급처에서 원하는 주문서 1개를 가져옵니다.</li>
+            <li><strong>보유 기간:</strong> 한번 획득한 주문서는 <strong>사용하기 전까지 라운드가 넘어가도 계속 보유</strong>할 수 있습니다.</li>
+            <li><strong>사용 방법:</strong> 자신의 차례에 <code>≪ 마력 사용 ≫</code> 액션으로 사용하거나, <strong><code>방패</code></strong>처럼 <strong>반응 마력</strong>으로 즉시 발동할 수 있습니다.</li>
+            <li><strong>사용 후 반환:</strong> 마력을 사용한 주문서는 <strong>중앙 공급처에 되돌려 놓습니다</strong> (이후 <code>기록</code> 마력으로 누구든 다시 획득 가능).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>♻️ 회수 (Recover) &amp; 👿 악마 (Demons)</h4>
+          <ul>
+            <li><strong>회수:</strong> <strong><code>부활</code> 주문서</strong>와 <strong><code>악마 연구자</code>의 첫 번째 마력</strong>을 사용하면, 자신의 <strong>버린 카드 더미에서 원하는 카드 1장</strong>을 선택해 손패로 가져올 수 있습니다.</li>
+            <li><strong>빈 더미 예외:</strong> 버린 카드 더미에 카드가 1장도 없다면 아무런 효과도 발생하지 않습니다.</li>
+            <li><strong>악마 유형:</strong> 카드 우측 상단에 <span class="ess-badge ess-demon">악마</span> 문양이 있는 유물입니다. <code>심연의 신전</code>(모든 악마 바로 세우기 / 악마 파괴해 평온 올리기)이나 <code>악령 깃든 데몬 슬레이어</code> 등과 강력하게 연계됩니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 구성품 부연 설명 (공식 규칙서 p.4~5 전문) -->
+      <h2 id="sec-lux-cards" class="section-header crimson">3. 구성품 부연 설명 (공식 규칙서 p.4~5)</h2>
+      <p>한국어 공식 규칙서에 수록된 확장 구성품별 세부 판정과 예시입니다.</p>
+
+      <div class="comp-grid">
+        <div class="comp-card">
+          <div class="comp-header indigo">
+            <h4 class="comp-title">🧙 마법사 — 음유시인</h4>
+            <span class="comp-badge">마법사</span>
+          </div>
+          <div class="comp-body">
+            <ul>
+              <li><strong>음유시인:</strong> 한 번에 여러 종류에 해당하는 유물을 버리더라도 <strong>금은 2개만 생산</strong>합니다.</li>
+              <li><em>참고:</em> 카드 텍스트에서 <code>/</code>(슬래시)로 구분된 항목은 <strong>그 중 하나만 적용</strong>한다는 뜻입니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-header amber">
+            <h4 class="comp-title">📜 주문서 — 투사</h4>
+            <span class="comp-badge">주문서</span>
+          </div>
+          <div class="comp-body">
+            <ul>
+              <li><strong>투사 (Projection):</strong> 아무 정수 <strong>한 가지</strong>를 <strong>3 : 1 비율</strong>로 원하는 만큼 금으로 바꿀 수 있습니다.</li>
+              <li><em>예시:</em> <span class="ess-badge ess-calm">평온 15개</span>를 지불하여 <span class="ess-badge ess-gold">금 5개</span>를 받습니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-header crimson">
+            <h4 class="comp-title">🃏 유물 — 지옥 엔진 · 데몬 슬레이어</h4>
+            <span class="comp-badge">유물 1/2</span>
+          </div>
+          <div class="comp-body">
+            <ul>
+              <li><strong>지옥 엔진:</strong>
+                <br>• <strong>첫 번째 마력:</strong> 생명 손실로 인한 <strong>정수 피해를 막는 데에도</strong> 활용할 수 있습니다.
+                <br>• <strong>두 번째 마력:</strong> 라운드 <strong>액션 단계 중에</strong> 자신의 구성품(예: <code>황금 저장고</code>, <code>태엽인간</code>) 하나에 올려져 있던 <strong>모든 정수를 가져올 수</strong> 있습니다.
+              </li>
+              <li><strong>악령 깃든 데몬 슬레이어:</strong> 첫 번째 마력을 사용할 때, 경쟁자의 <strong>돌려져 있는 악마도 모두 셉니다</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-header slate">
+            <h4 class="comp-title">🃏 유물 — 수상한 형체 · 빛나는 유리병</h4>
+            <span class="comp-badge">유물 2/2</span>
+          </div>
+          <div class="comp-body">
+            <ul>
+              <li><strong>수상한 형체:</strong> 첫 번째 마력을 사용할 때, 자신의 <strong>버린 카드 더미와 카드 더미를 합쳐도 카드가 1장뿐이라면</strong>, 카드 1장을 뽑은 후에 <strong>그 카드를 버리지 않습니다</strong>.</li>
+              <li><strong>빛나는 유리병:</strong> <code>누군가의 유물 파괴에 반응</code>하는 반응 마력은 빛나는 유리병이 <strong>돌려져 있어도 적용</strong>됩니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="comp-card" style="grid-column: 1 / -1;">
+          <div class="comp-header violet">
+            <h4 class="comp-title">🪞 마법 아이템 — 환상 (Illusion) 상세 판정</h4>
+            <span class="comp-badge">반응 마력 주의</span>
+          </div>
+          <div class="comp-body">
+            <ul>
+              <li><strong>핵심 규칙:</strong> 환상의 두 마력은 모두 <strong>반응 마력</strong>으로서 <strong>자신의 다른 마력과 함께</strong> 사용할 수 있습니다.</li>
+              <li><strong>예시 1 (용의 둥지):</strong> 영호는 <code>용의 둥지</code>를 소유하지만 배치한 용족이 없습니다. <code>용의 둥지</code>를 돌리고 그에 따른 반응 마력으로 <code>환상</code>을 돌리고 정수 2개를 냄으로써 환상을 <strong>용족</strong>으로 사용할 수 있습니다. 그 덕분에 <code>용의 둥지</code>의 마지막 마력을 사용해 그 위에 금 2개를 올립니다.</li>
+              <li><strong>예시 2 (마법사의 경연장):</strong> <code>마법사의 경연장</code>의 승점 확인 마력을 <strong>자신이 사용할 때</strong> <code>환상</code>이 있다면, 환상을 돌리고 이를 <strong>생물(1승점)</strong>이나 <strong>용족(2승점, 정수 2개 지불)</strong>으로 사용할 수 있습니다.</li>
+              <li><strong>⚠️ 사용 불가 시점:</strong> <strong>다른 플레이어가 승점 확인 마력을 사용할 때</strong>나 <strong>라운드 끝의 승점 확인 시</strong>에는 <em>자신의 마력을 사용한 것이 아니므로</em> 환상의 반응 마력을 사용할 수 없습니다!</li>
+              <li><strong>⚠️ 유형 판정:</strong> <code>환상</code> 마법 아이템은 그 자체로서 생물이나 악마 종류가 아니므로, <code>드루이드</code>나 <code>심연의 신전</code> 마력으로 바로 세울 수 없습니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="comp-card" style="grid-column: 1 / -1;">
+          <div class="comp-header indigo">
+            <h4 class="comp-title">🏰 마력의 장소 — 용의 요새 &amp; 심연의 신전</h4>
+            <span class="comp-badge">마력의 장소</span>
+          </div>
+          <div class="comp-body">
+            <ul>
+              <li><strong>마지막 마력 (반복 사용 가능):</strong> <code>용의 요새</code>와 <code>심연의 신전</code>이 가진 마지막 마력은 <strong>각자를 돌리지 않고 사용</strong>할 수 있습니다. 따라서 비용만 지불할 수 있다면 <strong>한 라운드에 여러 번</strong> 사용할 수 있습니다.</li>
+              <li><strong>심연의 신전 첫 번째 마력:</strong> 게임에 배치된 <strong>모든 악마를 바로 세웁니다</strong> (자신의 것뿐만 아니라 <strong>다른 플레이어의 악마도 모두</strong> 바로 세움!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /#tab-expansion -->
+
+    <!-- ==================== TAB 3: 공식 에라타 & FAQ ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+
+      <h2 id="sec-faq" class="section-header crimson">⚠️ 공식 F.A.Q. &amp; BGG 디자이너(Tom Lehmann) 룰 명확화 (10선)</h2>
+      <p>한국어 공식 규칙서(〈빛과 어둠〉 p.5)에 수록된 공식 F.A.Q. 7선과 BoardGameGeek 공식 규칙서·디자이너(Tom Lehmann) 답변 3선을 통합 정리했습니다.</p>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="ess-badge ess-indigo">📘 공식 규칙서 F.A.Q. 01</span>
+          <span>Q. 마력의 비용을 지불하기 위해 손패에서 유물 카드를 버릴 때, 금 1개나 다른 정수 2개를 받을 수 있습니까?</span>
+        </div>
+        <div class="faq-a">
+          <strong>A. 아니오.</strong> 금 1개 또는 다른 정수 2개는 <strong>유물 카드 1장을 버리는 정규 액션을 행할 때만</strong> 받습니다. 마력의 비용 지불로 버릴 때는 정수를 얻지 않습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="ess-badge ess-indigo">📘 공식 규칙서 F.A.Q. 02</span>
+          <span>Q. 마력의 비용을 지불하기 위해 다른 유물 카드를 돌릴 때, 그 유물의 마력도 사용할 수 있습니까?</span>
+        </div>
+        <div class="faq-a">
+          <strong>A. 아니오.</strong> 다른 유물을 돌리는 것은 해당 마력의 비용을 지불하는 것 외에는 <strong>어떠한 다른 효과도 발동하지 않습니다</strong>.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="ess-badge ess-indigo">📘 공식 규칙서 F.A.Q. 03</span>
+          <span>Q. 구성품 위에 정수를 올리는 마력의 경우, 돌려져 있는 구성품에도 올릴 수 있습니까?</span>
+        </div>
+        <div class="faq-a">
+          <strong>A. 네.</strong> 예를 들어 돌려져 있는 <code>저주받은 용광로</code> 위에 <code>인어</code>의 마력을 사용하여 금을 추가할 수 있습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="ess-badge ess-indigo">📘 공식 규칙서 F.A.Q. 04</span>
+          <span>Q. 카드를 뽑은 후에 되돌리는 마력은 다른 플레이어의 카드 더미에도 사용할 수 있습니까?</span>
+        </div>
+        <div class="faq-a">
+          <strong>A. 아니오.</strong> 오직 자신의 개인 카드 더미에만 사용할 수 있습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="ess-badge ess-indigo">📘 공식 규칙서 F.A.Q. 05</span>
+          <span>Q. 구성품 비용이나 마력 사용으로 지불하는 정수는 자신의 공급처에 있는 것만 사용해야 합니까?</span>
+        </div>
+        <div class="faq-a">
+          <strong>A. 네.</strong> 반드시 자신의 개인 공급처에 있는 정수만 지불할 수 있습니다. (단, <code>가열로(Athanor)</code>의 두 번째 마력처럼 구성품 위의 정수를 쓰도록 별도로 언급된 경우는 예외입니다.)
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="ess-badge ess-indigo">📘 공식 규칙서 F.A.Q. 06</span>
+          <span>Q. 자신의 차례에 패스를 하지 않을 목적으로 아무런 효과도 내지 않는 마력을 사용할 수 있습니까?</span>
+        </div>
+        <div class="faq-a">
+          <strong>A. 네, 가능합니다.</strong> 단, 그 마력을 발동하기 위한 <strong>비용은 모두 정상적으로 지불해야</strong> 합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="ess-badge ess-indigo">📘 공식 규칙서 F.A.Q. 07</span>
+          <span>Q. 승점 확인에 대한 반응 마력(<code>황금 조각상</code>이나 <code>어두운 대성당</code>)은 액션 단계 중간(<code>산호 성</code> 등으로 촉발)이나 라운드 끝에 모두 발동됩니까?</span>
+        </div>
+        <div class="faq-a">
+          <strong>A. 네.</strong> 액션 단계 도중에 마력으로 촉발된 승점 확인과 라운드 종료 시의 정규 승점 확인 <strong>어느 쪽에서도</strong> 발동할 수 있습니다. (반면 <code>환상</code>은 자신이 직접 마력을 사용할 때만 반응하므로 타인의 승점 확인이나 라운드 끝에는 불가!)
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="ess-badge ess-gold">🌐 BGG 공식 Q&amp;A 08</span>
+          <span>Q. 기본판 마법사 <code>장인(Artificer)</code>의 비용 할인 능력은 기념물이나 마력의 장소에도 적용됩니까?</span>
+        </div>
+        <div class="faq-a">
+          <strong>A. 아니오.</strong> (BGG 공식 규칙서 명확화) <code>장인</code>의 배치 비용 할인은 오직 <strong>유물 카드(Artifacts)를 배치할 때만</strong> 적용되며, 기념물이나 마력의 장소를 차지할 때는 적용되지 않습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="ess-badge ess-gold">🌐 BGG 공식 Q&amp;A 09</span>
+          <span>Q. 기본판 마법사 <code>변환사(Transmuter)</code>로 정수를 교환할 때, 지불한 정수와 같은 색 정수를 다시 받을 수 있습니까? 또한 정수가 1개뿐이면 사용 가능합니까?</span>
+        </div>
+        <div class="faq-a">
+          <strong>A. 같은 종류 포함 가능 / 2개 미만 시 사용 불가.</strong> (BGG 공식 규칙서 명확화) 교환해 받는 비금(non-gold) 정수 중 일부가 방금 낸 정수와 같은 종류여도 무방합니다. 다만 개인 공급처에 정수가 총 2개 미만이면 비용을 지불할 수 없으므로 이 마력을 사용할 수 없습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="ess-badge ess-gold">🌐 BGG 공식 Q&amp;A 10</span>
+          <span>Q. 이미 패스한 플레이어에게도 용족·악마의 생명 손실 공격이 적용됩니까?</span>
+        </div>
+        <div class="faq-a">
+          <strong>A. 아니오.</strong> (BGG 공식 규칙서) 이번 라운드에 이미 <strong>패스한 플레이어는 모든 생명 손실을 자동으로 무시</strong>합니다. 다만 경쟁자의 마력으로 정수를 <em>얻는</em> 효과는 패스한 뒤에도 정상적으로 적용됩니다.
+        </div>
+      </div>
+
+    </div><!-- /#tab-faq -->
+
+    <!-- ==================== TAB 4: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header">📝 나만의 하우스 룰 &amp; 플레이 메모</h2>
+      <p>드래프트 방식, 모임 하우스 룰, 자주 쓰는 마법사·유물 콤보 메모를 브라우저(<code>LocalStorage</code>)에 영구 저장하고 JSON 파일로 백업·복원할 수 있습니다.</p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 우리 모임 드래프트 하우스 룰)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div><!-- /#tab-notes -->
+
+  </div><!-- /.card -->
+
+  <script>
+    (function() {
+      // 1. 탭 전환 모듈
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 섹션 탭 자동 활성화 + 스크롤
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', e => {
+          const href = link.getAttribute('href');
+          if (!href || !href.startsWith('#')) return;
+          const targetEl = document.getElementById(href.substring(1));
+          if (!targetEl) return;
+          e.preventDefault();
+          const parentTab = targetEl.closest('.tab-content');
+          if (parentTab) switchTab(parentTab.id);
+          history.replaceState(null, '', href);
+          setTimeout(() => {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 40);
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 키보드 단축키
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(root, query) {
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== root) {
+              if (parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE' || parent.tagName === 'INPUT' || parent.tagName === 'TEXTAREA' || parent.tagName === 'SELECT') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const lower = text.toLowerCase();
+          let pos = lower.indexOf(queryLower);
+          if (pos === -1) return;
+
+          const frag = document.createDocumentFragment();
+          let lastPos = 0;
+          while (pos !== -1) {
+            if (pos > lastPos) {
+              frag.appendChild(document.createTextNode(text.substring(lastPos, pos)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(pos, pos + query.length);
+            matches.push(mark);
+            frag.appendChild(mark);
+            lastPos = pos + query.length;
+            pos = lower.indexOf(queryLower, lastPos);
+          }
+          if (lastPos < text.length) {
+            frag.appendChild(document.createTextNode(text.substring(lastPos)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(frag, textNode);
+          }
+        });
+
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'res_arcana_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `res_arcana_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

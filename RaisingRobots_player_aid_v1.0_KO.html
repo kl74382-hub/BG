@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>레이징 로봇 (Raising Robots) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11px;
+    line-height: 1.4;
+    color: #1e293b;
+    background-color: #eef2f6;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 14px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    white-space: nowrap;
+  }
+  .btn-home:hover { background-color: #1e293b; color: #fef08a; }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #162447;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #0b132b;
+    white-space: nowrap;
+  }
+  .btn-web:hover { background-color: #1f4068; color: #fef08a; }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-print:hover { background-color: #eff6ff; border-color: #2563eb; color: #162447; }
+  .badge-game {
+    background: #eff6ff;
+    color: #162447;
+    border: 1px solid #93c5fd;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 340px;
+  }
+  .search-box:focus-within { border-color: #2563eb; background: #ffffff; }
+  .search-icon { font-size: 13px; color: #64748b; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #1e3a8a; font-weight: 700; white-space: nowrap; }
+  .search-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #334155;
+    height: 22px;
+  }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn { border: none; background: transparent; color: #94a3b8; cursor: pointer; font-size: 14px; display: none; }
+  .search-clear-btn:hover { color: #dc2626; }
+
+  mark.search-highlight { background: #fef08a; color: #713f12; padding: 0 2px; border-radius: 2px; }
+  mark.search-highlight.active-match { background: #162447; color: #ffffff; outline: 2px solid #2563eb; }
+
+  /* A4 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 18px auto;
+    padding: 14px 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e2e8f0;
+  }
+  .page-divider {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #162447;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: #162447;
+    margin: 0;
+  }
+  .aid-subtitle {
+    font-size: 10.3px;
+    color: #475569;
+    font-weight: 600;
+  }
+  .credits-tag {
+    font-size: 9.6px;
+    color: #162447;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    padding: 4px 8px;
+    text-align: right;
+    line-height: 1.35;
+  }
+
+  /* 라운드 흐름 배너 (고대비 명시적 색상) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    background: #162447;
+    color: #ffffff;
+    padding: 7px 10px;
+    border-radius: 8px;
+    margin-bottom: 9px;
+    flex-wrap: wrap;
+  }
+  .flow-step {
+    flex: 1;
+    min-width: 110px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 6px;
+    padding: 4px 7px;
+    text-align: center;
+  }
+  .flow-step strong {
+    display: block;
+    color: #fef08a;
+    font-size: 10.8px;
+  }
+  .flow-step span {
+    display: block;
+    color: #f8fafc;
+    font-size: 9.5px;
+  }
+  .flow-arrow { color: #fef08a; font-weight: 900; font-size: 12px; }
+
+  /* 2단 컬럼 레이아웃 */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+  .col-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.navy   { background: #162447; }
+  .sec-head.red    { background: #991b1b; }
+  .sec-head.blue   { background: #1e40af; }
+  .sec-head.purple { background: #5b21b6; }
+  .sec-head.green  { background: #166534; }
+  .sec-head.amber  { background: #92400e; }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.8px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .sec-head .sec-tag {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #fef08a;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 1px 6px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .sec-body {
+    padding: 7px 10px;
+  }
+  .sec-body ul, .sec-body ol {
+    margin: 0;
+    padding-left: 15px;
+  }
+  .sec-body li {
+    margin-bottom: 3px;
+  }
+
+  /* 미니 테이블 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.2px;
+    margin-top: 4px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #cbd5e1;
+    padding: 3.5px 6px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table thead th {
+    background: #162447;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 10px;
+  }
+  .c { text-align: center !important; font-weight: 700; white-space: nowrap; }
+  .r-red    { background: #fef2f2; }
+  .r-blue   { background: #eff6ff; }
+  .r-purple { background: #f5f3ff; }
+  .r-orange { background: #fff7ed; }
+  .r-green  { background: #f0fdf4; }
+  .r-amber  { background: #fffbeb; }
+
+  code {
+    font-family: 'Noto Sans KR', monospace;
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 3px;
+    padding: 0 4px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .warn-strip {
+    margin-top: 5px;
+    padding: 5px 8px;
+    border-radius: 5px;
+    background: #fffbeb;
+    border-left: 3px solid #d97706;
+    font-size: 10.2px;
+    color: #1e293b;
+  }
+  .warn-strip strong { color: #92400e; }
+
+  @media (max-width: 720px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    body {
+      background: #ffffff;
+      padding: 0;
+      font-size: 10.1px;
+      line-height: 1.35;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      box-shadow: none;
+      border: none;
+      margin: 0;
+      padding: 0;
+      max-width: none;
+    }
+    .flow-banner, .sec-head, table.mini-table thead th, .r-red, .r-blue, .r-purple, .r-orange, .r-green, .r-amber, .warn-strip, .credits-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="RaisingRobots.html" class="btn-web">📖 통합 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">🤖 레이징 로봇 에이드 v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 검색 (/ 단축키)...">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 1: 기본 세팅 · 라운드 진행 · 5단계 참조표 ==================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div>
+        <h1 class="aid-title">🤖 레이징 로봇 (Raising Robots) – 플레이어 에이드</h1>
+        <div class="aid-subtitle">1~6인 · 8라운드 동시 행동 엔진 빌딩 · 기본판 + 애완동물 확장 + 1인·2인·입찰 변형</div>
+      </div>
+      <div class="credits-tag">
+        <strong>HIT Games 규칙서 v1.0</strong><br>
+        Page 1 / 2 · 기본 규칙 &amp; 5단계
+      </div>
+    </div>
+
+    <div class="flow-banner">
+      <div class="flow-step"><strong>1. 라운드 준비</strong><span>에너지 2장 → 큐브 → 단계 2장 비밀할당 → 동시공개</span></div>
+      <span class="flow-arrow">➜</span>
+      <div class="flow-step"><strong>2. 라운드 단계 (고정순)</strong><span>①업그레이드 → ②조립 → ③설계 → ④제작 → ⑤재활용</span></div>
+      <span class="flow-arrow">➜</span>
+      <div class="flow-step"><strong>3. 라운드 종료</strong><span>종료능력 → 카드정리 → 큐브회수 → 4R휴식 / 8R종료</span></div>
+    </div>
+
+    <div class="two-col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head navy">
+            <h2>⚙️ 시작 세팅 &amp; 시작 전 준비 (동시 진행)</h2>
+            <span class="sec-tag">누락 주의!</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>개인 구성물:</strong> 개인판 1, 업그레이드 토큰 16(4종×4, 테두리색 일치), 화살표 3, 자원 마커 8, 단계 카드 5, 미플 1(발명가 영역).</li>
+              <li><strong>시작 자원:</strong> 재고 <code>3</code>칸에 <strong>배터리 3</strong> &amp; <strong>강력 접착 테이프 3</strong>.</li>
+              <li><strong>에너지 덱:</strong> 12장 중 <strong>현재 인원수와 맞지 않는 4장 제외</strong> → <strong>8장</strong> 섞어 덱 구성.</li>
+              <li><strong>시작 전 준비 (카드 전부 본 뒤 동시 결정):</strong>
+                <br>① 로봇 <strong>8장 중 5장</strong> 보유 (3장 버림)
+                <br>② 과목 <strong>2장 중 1장</strong> 배치 (1장 버림)
+                <br>③ 발명가 <strong>2장 중 1장</strong> 배치 (1장 상자)
+                <br>④ 손패 로봇 <strong>2장 무료 조립</strong> (※ 같은 줄 2장은 2번 칸 <code>+1 와일드</code> 필수 지불!)
+                <br>⑤ <strong>무료 업그레이드 토큰 1개 해제</strong> (시작 전 배치 가능 · 업그레이드 구역 시 즉시 영감!)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head blue">
+            <h2>⚡ 총 에너지 계산 &amp; 수행 권한</h2>
+            <span class="sec-tag">행동 전 확정</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>수행 권한:</strong> 자신이 단계 카드를 할당했거나, 누구든 중앙 게임판 해당 칸에 에너지 큐브를 놓은 단계만 수행 가능 (최소 2단계~최대 5단계).</li>
+              <li><strong>총 에너지 합산:</strong> <code>할당 에너지 카드 수치</code> + <code>해당 칸 큐브 × 1⚡</code> (카드에 <code>=2⚡</code> 수정치 있으면 <strong>큐브 × 2⚡</strong>) + <code>개인판 +1⚡ 업그레이드</code> + <code>배터리 지불(개당 +1⚡)</code>.</li>
+              <li><strong>주의:</strong> <code>=2⚡</code> 기호에는 큐브를 놓지 않음! 배터리는 <strong>단계 개방 불가</strong>, 단계 진행 중 얻은 배터리는 <strong>같은 라운드 이후 단계</strong>부터 사용 가능.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head amber">
+            <h2>🧰 자원, 와일드 &amp; 재고 규칙</h2>
+            <span class="sec-tag">비대칭 주의</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>4종 부품:</strong> 센서 · 기어 · 마이크로칩 · 프로그램(<code>&lt;/&gt;</code>). 손패 장수 제한 없음.</li>
+              <li><strong>와일드 5종:</strong> 4종 부품 + <strong>손패 로봇 카드</strong> (즉시 변환, 여러 개 획득 시 로봇 카드 먼저 뽑고 나머지 결정 가능).</li>
+              <li><strong>강력 접착 테이프:</strong> 4종 부품 및 와일드 <strong>지불 대체 가능</strong> / 와일드 <strong>획득 시 선택 불가!</strong> / 종료 과목 부품·묶음에 미포함.</li>
+              <li><strong>재고 11~20개:</strong> 마커를 <code>+10</code>면으로 뒤집음 (0개는 재고 밖).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head green">
+            <h2>☕ 휴식 기간 (4R 종료) &amp; 최종 점수 (8R 종료)</h2>
+            <span class="sec-tag">에너지 덱 2회 순환</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>4R 종료 시 휴식 기간:</strong> 과목 <strong>3장 뽑아 1장 선택</strong>(최대 3장 보유) + 에너지 버림 더미 <strong>8장 재셔플</strong>.</li>
+              <li><strong>최종 승점 4항목:</strong> ① 재고 승점 + ② 조립 로봇 승점 + ③ 과목 학점(추가 점수 반영) + ④ <code>(재고 배터리 + 모든 자원(테이프 포함) + 손패 로봇) ÷ 3</code> (내림).</li>
+              <li><strong>동률 처리:</strong> 조립 로봇 승점 → 과목 카드 승점 → 공동 승리.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head red">
+            <h2>① 업그레이드 &amp; ② 조립 단계 (에너지 분할 O)</h2>
+            <span class="sec-tag">남은 에너지 소멸</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th class="c">업그레이드 비용</th><th>효과 (같은 줄 중복 선택 가능)</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-red"><td class="c">1⚡ + 와일드 4</td><td rowspan="4">개인판 원하는 토큰 1개 해제 → 재고 보관 (아무 때나 일치 카드 배치, <strong>이동 불가</strong>).<br><strong>업그레이드 구역(3칸)</strong> 해제 시 즉시 <strong>💡영감</strong>:<br>• 과목 3장 중 1장 / 와일드 2 / 배터리 4 중 택1</td></tr>
+                <tr class="r-red"><td class="c">3⚡ + 와일드 3</td></tr>
+                <tr class="r-red"><td class="c">5⚡ + 와일드 2</td></tr>
+                <tr class="r-red"><td class="c">7⚡ + 와일드 1</td></tr>
+              </tbody>
+            </table>
+            <table class="mini-table" style="margin-top:5px;">
+              <thead>
+                <tr><th style="width:74px;">업그레이드</th><th>특성 및 개인판 4개 위치 (총 16개)</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-amber"><td><strong>외형(노랑)</strong></td><td>승점 강화 · 업그레이드 / 설계7 / 제작1 / 재활용+1</td></tr>
+                <tr class="r-blue"><td><strong>속도(파랑)</strong></td><td>출력량 증가 · 조립+1 / 설계1 / 제작4 / 재활용7</td></tr>
+                <tr class="r-green"><td><strong>통신(초록)</strong></td><td>유연한 출력 · 업그레이드 / 설계+1 / 제작7 / 재활용4</td></tr>
+                <tr class="r-red"><td><strong>효율(분홍)</strong></td><td>저에너지화 · 업그레이드 / 설계4 / 제작+1 / 재활용1</td></tr>
+              </tbody>
+            </table>
+            <ul style="margin-top:5px;">
+              <li><strong>② 조립 (상단 속도 해제 시 +1⚡):</strong> 연관 가로줄 <strong>맨 왼쪽 빈 칸</strong>(최대 5장)에 배치. 좌(저에너지·고자원)/우(고에너지·저자원) 비용 중 택1 + <strong>슬롯 추가 비용</strong> 지불:
+                <br><code>1칸: 무료</code> · <code>2칸: +1와일드</code> · <code>3칸: +2</code> · <code>4칸: +3</code> · <code>5칸: +3</code></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head purple">
+            <h2>③ 설계 · ④ 제작 · ⑤ 재활용 (에너지 분할 X)</h2>
+            <span class="sec-tag">최대 7⚡</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>실행 순서:</strong> ① 개인판 행동(<strong>위→아래</strong>, 총 에너지 이하 모두 가능) → ② 해당 가로줄 로봇(<strong>왼쪽→오른쪽</strong>, 각 1행동; <code>+</code>추가 / <code>◇</code>대체).</li>
+            </ul>
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:44px;">단계</th><th>1⚡ 기본 / 업그레이드</th><th>4⚡ 기본 / 업그레이드</th><th>7⚡</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-purple">
+                  <td><strong>설계</strong><br>(+1초록)</td>
+                  <td>프로그램 1 / 로봇 1<br>↳파랑: 로봇+배터리1</td>
+                  <td>X장 버려 X+1 뽑기<br>↳분홍: +로봇1·배터리1</td>
+                  <td>1★<br>↳노랑 +2★</td>
+                </tr>
+                <tr class="r-orange">
+                  <td><strong>제작</strong><br>(+1분홍)</td>
+                  <td>칩 1 / 기어 1<br>↳노랑: 추가 자원</td>
+                  <td>기어 1 / 센서 1<br>↳파랑: +칩1/센서1</td>
+                  <td>1★<br>↳초록 +2★</td>
+                </tr>
+                <tr class="r-green">
+                  <td><strong>재활용</strong><br>(+1노랑)</td>
+                  <td>배터리 2<br>↳분홍: 추가 자원</td>
+                  <td>배터리1→테이프1<br>↳초록: +와일드1</td>
+                  <td>1★<br>↳파랑 +2★</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="warn-strip">
+              <strong>화살표(→) 교환 규칙:</strong> 자원이 남아도 <strong>1회만</strong> 가능하며, 왼쪽 비용을 모두 내야 오른쪽 전체 혜택을 받음.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: 과목·발명가 · 애완동물 확장 · 1인/2인 · 입찰 · FAQ ==================== -->
+  <div class="page-card page-divider">
+    <div class="aid-header">
+      <div>
+        <h1 class="aid-title">🤖 레이징 로봇 – 확장 · 1인/2인 · 변형 · 핵심 FAQ</h1>
+        <div class="aid-subtitle">과목·발명가 규칙 · 애완동물(Pets) 확장 · 1인/2인 특별 규칙 · 발명가 입찰 · 자주 묻는 질문</div>
+      </div>
+      <div class="credits-tag">
+        <strong>HIT Games 규칙서 v1.0</strong><br>
+        Page 2 / 2 · 확장 &amp; 변형 &amp; FAQ
+      </div>
+    </div>
+
+    <div class="two-col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head green">
+            <h2>🐾 애완동물 확장 (Pets · 로봇 32 + 발명가 6)</h2>
+            <span class="sec-tag">🐾 아이콘</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>세팅:</strong> 신규 로봇 32장·발명가 6장을 기본 덱에 섞고 동일 진행.</li>
+              <li><strong>3색 가로줄 아이콘(만능 배치):</strong> 설계·제작·재활용 중 <strong>원하는 가로줄</strong>에 조립. 배치 후에는 해당 가로줄 소속으로 간주(활성화·효과·과목 모두 적용).</li>
+              <li><strong>특수 '인접(Adjacency)' 규칙 (필독!):</strong>
+                <br>• <strong>인접 OK:</strong> <strong>같은 세로줄(1·2·3행 전체!)</strong>의 모든 로봇 + 바로 좌/우 로봇. (즉, <strong>설계 행과 재활용 행도 같은 열이면 인접!</strong>)
+                <br>• <strong>인접 NO:</strong> 대각선, 가로 2칸 이상, <strong>자기 자신</strong>.</li>
+            </ul>
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:92px;">펫 아이콘</th><th>효과 요약</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-green"><td><strong><code>]1⚡[</code> 인접 활성</strong></td><td><strong>총 에너지 무시</strong>하고 상하좌우 인접 로봇 1장 활성화 (업그레이드 행동 가능).</td></tr>
+                <tr class="r-green"><td><strong><code>↕/↔1⚡</code> 행·열</strong></td><td><strong>총 에너지 무시</strong>하고 같은 가로줄/세로줄 로봇 1장 활성화 (업그레이드 가능).</td></tr>
+                <tr class="r-blue"><td><strong>인접 조건 카운트</strong></td><td>인접한 로봇 수 / 특정 조립자원·승점·조립에너지 보유 인접 로봇 수마다 보상(대부분 최대 3개).</td></tr>
+                <tr class="r-amber"><td><strong>저렴한 비용 조립</strong></td><td><strong>자원이 더 적게 드는(오른쪽 열) 조립 비용</strong> + 화살표 왼쪽 추가 자원 + 개인판 슬롯 추가 비용 지불 후 조립.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head navy">
+            <h2>🎓 과목 카드 &amp; 🧑‍🔬 발명가 카드 핵심</h2>
+            <span class="sec-tag">과목 최대 3장</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>과목 보유 한도:</strong> 최대 3장 (4장째 획득 시 기존 1장 교체 또는 새 카드 버림).</li>
+              <li><strong>추가 점수 토큰:</strong> 일치 토큰 배치 시 학점 <strong>1등급 상승</strong>(과목당 1회). 최소 조건 미달 시 추가 점수 있어도 <strong>D</strong>. <strong>빨간 ↑</strong> 표시 A 학점은 추가 점수 필수!</li>
+              <li><strong>중복 기여:</strong> 로봇 1대가 <strong>여러 과목 카드</strong>에 각 1회 기여 가능 / <strong>한 과목에 2회 이상 중복 불가</strong>.</li>
+              <li><strong>발명가 업그레이드:</strong> 조건 충족 시 <strong>아무 때나</strong> 배치. <code>🔒3 업그레이드</code> 조건은 미배치 토큰 포함이며, <strong>3번째 해제 토큰 자체로 즉시 발명가 업그레이드 가능</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head amber">
+            <h2>👤 1인 · 2인 특별 규칙 &amp; 솔로 등급표</h2>
+            <span class="sec-tag">매 2R 재세팅</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li>미사용 <strong>단계 카드 5장</strong>을 섞어 1줄 뒷면 배치 → <strong>4장 공개되면 라운드 종료 시 재세팅</strong> (5번 카드는 항상 미공개!).</li>
+              <li><strong>1인:</strong> 5장 모두 뒷면, 큐브 배치 <code>[1] [2] [1] [2] [0]</code> → 라운드 준비마다 <strong>2장 공개</strong>.</li>
+              <li><strong>2인:</strong> 1·2번은 <strong>처음부터 앞면 공개</strong>(큐브 없음), 3·4·5번 뒷면에 <code>[1] [2] [0]</code> → 라운드 준비마다 <strong>1장 공개</strong>.</li>
+              <li><strong>1인 챌린지(3연전):</strong> 매 판 종료 후 사용한 로봇·과목·처음 받은 발명가 2장을 <strong>전부 제거</strong>하고 연속 3판 합산 점수 도전!</li>
+            </ul>
+            <table class="mini-table">
+              <thead>
+                <tr><th class="c">등급</th><th class="c">연습 필요</th><th class="c">초보자</th><th class="c">비전문가</th><th class="c">영웅</th><th class="c">웅장</th><th class="c">전설</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-amber"><td class="c">단판*</td><td class="c">&lt;60</td><td class="c">60-79</td><td class="c">80-99</td><td class="c">100-119</td><td class="c">120-139</td><td class="c">140+</td></tr>
+                <tr><td class="c">3연전*</td><td class="c">&lt;180</td><td class="c">180-229</td><td class="c">230-279</td><td class="c">280-329</td><td class="c">330-379</td><td class="c">380+</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head blue">
+            <h2>🏷️ 발명가 입찰 변형 (숙련자용)</h2>
+            <span class="sec-tag">시작 카드 확인 후 입찰</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li>인원수만큼 트랙+발명가 공개 → 시계 방향 입찰. 타인 미플보다 <strong>오른쪽 칸</strong>으로 밀어내기(밀린 사람은 다음 차례 재입찰). <strong>5칸은 즉시 낙찰!</strong> 전원 배치 시 각자 칸 비용 지불 후 회수.</li>
+            </ul>
+            <table class="mini-table">
+              <thead>
+                <tr><th class="c">1칸</th><th class="c">2칸</th><th class="c">3칸</th><th class="c">4칸</th><th class="c">5칸 (즉시 낙찰)</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-blue"><td class="c">무료</td><td class="c">배터리 -1</td><td class="c">테이프 -1</td><td class="c">테이프 -1 · 배터리 -1</td><td class="c">테이프 -1 · 배터리 -2</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head red">
+            <h2>⚠️ 공식 FAQ &amp; 놓치기 쉬운 규칙</h2>
+            <span class="sec-tag">규칙서 p.26~27</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>되돌아가기 금지:</strong> 로봇 능력으로 업그레이드/조립한 뒤 <strong>오른쪽 다음 로봇·이후 단계</strong>에는 즉시 활용 가능하나, 이미 지나간 <strong>개인판 행동·이전 단계</strong>로 되돌아가 실행 불가!</li>
+              <li><strong>와일드 순차 선택:</strong> 와일드 여러 개 획득 시 <strong>로봇 카드 1장을 먼저 뽑아 본 뒤</strong> 나머지를 결정 가능.</li>
+              <li><strong>로봇 카드 입수처:</strong> 설계 외에 와일드, 영감(와일드 2), 재활용 4⚡ 업그레이드(배터리1→테이프1+와일드1)로도 확보 가능.</li>
+              <li><strong>로봇 카드로 비용 지불:</strong> 와일드 비용(추가 자원 비용·업그레이드 비용)은 <strong>손패 로봇 카드를 버려 지불</strong> 가능!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!matches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function jump(n) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (n + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const t = (q || '').trim();
+        if (!t) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, t)); });
+        if (matches.length) jump(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); jump(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => jump(idx - 1));
+      nextBtn.addEventListener('click', () => jump(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

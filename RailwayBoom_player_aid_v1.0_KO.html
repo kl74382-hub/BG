@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>레일웨이 붐 (Railway Boom) – A4 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11px;
+    line-height: 1.4;
+    color: #1e293b;
+    background-color: #f1f5f9;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 14px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    white-space: nowrap;
+  }
+  .btn-home:hover { background-color: #1e293b; color: #fde68a; }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #1b2a4a;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #0f172a;
+    white-space: nowrap;
+  }
+  .btn-web:hover { background-color: #2c3e66; color: #fef08a; }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #7c2d12;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #431407;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-print:hover { background-color: #9a3412; color: #fef08a; }
+  .badge-game {
+    background: #eff6ff;
+    color: #1b2a4a;
+    border: 1px solid #93c5fd;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 18px auto;
+    padding: 14px 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+  }
+  .page-divider {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #1b2a4a;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: #1b2a4a;
+    margin: 0;
+    letter-spacing: -0.4px;
+  }
+  .aid-subtitle { font-size: 10.3px; color: #475569; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.6px;
+    color: #1b2a4a;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.35;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    background: linear-gradient(135deg, #1b2a4a 0%, #2c3e66 58%, #7c2d12 100%);
+    color: #ffffff;
+    padding: 6px 10px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 5px; font-size: 10.2px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #1b2a4a;
+    font-size: 9.8px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9px; font-weight: 500; color: #e2e8f0; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 11px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 7px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #eff6ff;
+    border-bottom: 1.5px solid #bfdbfe;
+    padding: 4px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.dark {
+    background: linear-gradient(135deg, #1b2a4a 0%, #2c3e66 100%);
+    border-bottom-color: #0f172a;
+    color: #ffffff;
+  }
+  .sec-head.copper {
+    background: linear-gradient(135deg, #7c2d12 0%, #9a3412 100%);
+    border-bottom-color: #431407;
+    color: #ffffff;
+  }
+  .sec-head.emerald {
+    background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+    border-bottom-color: #022c22;
+    color: #ffffff;
+  }
+  .sec-head.purple {
+    background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%);
+    border-bottom-color: #2e1065;
+    color: #ffffff;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.4px;
+    font-weight: 800;
+    color: #1b2a4a;
+  }
+  .sec-head.dark h2,
+  .sec-head.copper h2,
+  .sec-head.emerald h2,
+  .sec-head.purple h2 {
+    color: #ffffff;
+  }
+  .sec-tag {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.18);
+    color: #fef08a;
+    border: 1px solid rgba(254, 240, 138, 0.4);
+    white-space: nowrap;
+  }
+  .sec-body { padding: 5.5px 8px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 14px; }
+  .sec-body li { margin-bottom: 2px; }
+  .sec-body p { margin: 0 0 3.5px 0; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.8px;
+    margin-top: 2px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #cbd5e1;
+    padding: 2.5px 4.5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table th {
+    background: #1b2a4a;
+    color: #ffffff;
+    font-weight: 800;
+  }
+  table.mini-table tr:nth-child(even) td { background: #f8fafc; }
+  table.mini-table tr.r-amber td { background: #fffbeb; }
+
+  .alert-strip {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3.5px solid #b91c1c;
+    border-radius: 5px;
+    padding: 4px 7px;
+    font-size: 9.6px;
+    margin-top: 4px;
+    color: #7f1d1d;
+  }
+  .tip-strip {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #b45309;
+    border-radius: 5px;
+    padding: 4px 7px;
+    font-size: 9.6px;
+    margin-top: 4px;
+    color: #78350f;
+  }
+  code {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 3px;
+    padding: 0 3px;
+    font-family: inherit;
+    font-size: 9.4px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+    .page-card { padding: 12px; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 9.6px; line-height: 1.32; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+    }
+    .flow-banner, .sec-head, table.mini-table th, .alert-strip, .tip-strip, .credits-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <nav class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="RailwayBoom.html" class="btn-web">📖 통합 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄하기</button>
+        <span class="badge-game">🚂 Railway Boom Player Aid v1.0</span>
+      </div>
+      <span style="font-size:11px; color:#475569; font-weight:600;">A4 세로 2페이지 최적화 (앞: 세팅·6단계 / 뒤: 카드·목표·점수)</span>
+    </div>
+  </nav>
+
+  <!-- ==================== PAGE 1 ==================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🚂 레일웨이 붐 (Railway Boom) — 플레이어 에이드</h1>
+        <span class="aid-subtitle">4라운드 × 6단계 · 자원 경매 · 철도망 확장 · 열차 엔진 빌딩 (한국어판 Ver. 1.1 기준)</span>
+      </div>
+      <div class="credits-tag">
+        <strong>2~4인 · 60~120분</strong><br>
+        Hisashi Hayashi · Simone Luciani
+      </div>
+    </div>
+
+    <div class="flow-banner">
+      <div class="flow-step"><span class="flow-num">I</span>열차 🔨<span class="flow-sub">(자재)</span></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">II</span>확장 🔨<span class="flow-sub">(자금)</span></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">III</span>개발 🔨<span class="flow-sub">(기술)</span></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">IV</span>수입<span class="flow-sub">(동시)</span></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">V</span>운행<span class="flow-sub">(동시)</span></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">VI</span>목표 🔨<span class="flow-sub">(카드)</span></div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- LEFT COL -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>⚙️ 게임 준비 &amp; 인원별 세팅</h2>
+            <span class="sec-tag">2~4인</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>공개 카드:</strong> 목표 카드 4장(우측), 노선 카드 4장(좌측). 기관차 22장(<em>시작 기관차 4장 제외!</em>)·화차 30·역 36·개발 74 각각 셔플.</li>
+              <li><strong>개인판:</strong> 수입 트랙 5개 모두 <strong>레벨 1</strong> / 자원 트랙 4개 모두 <strong>8</strong> / 상단 홈에 <strong>역 4 + 큐브 4</strong> 번갈아 배치 / 승점 <code>0</code>, 기준 승강장 <code>0</code>.</li>
+              <li><strong>초기 순서:</strong> 역 카드 1장씩 뽑아 <strong>높은 숫자부터</strong> 흰 칸 가장 오른쪽에 디스크 배치 → 뽑은 역 카드 상자로 제거.</li>
+              <li><strong>2·3인 제한:</strong> 가변 입찰 우선순위 타일 배치. 미사용 큐브로 목표 카드 막기 — <strong>3인:</strong> <code>👤(4)</code> 4곳 / <strong>2인:</strong> <code>👤(4)+(3)</code> 8곳.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head copper">
+            <h2>🔨 경매 소단계 &amp; 입찰 차트</h2>
+            <span class="sec-tag">I · II · III · VI 단계</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li>트랙 <strong>가장 왼쪽(뒤쪽)</strong> 미확정자부터: <strong>(A)</strong> 더 높은 숫자의 빈칸 이동 <em>또는</em> <strong>(B)</strong> 디스크 뒤집어 확정(패스).</li>
+              <li>⚠️ 이동 시 <strong>해당 칸 숫자 전액 보유 필수</strong> (변환은 이동 전 완료!).</li>
+              <li>전원 확정 후 오른쪽(1위)부터 지불 → 좌우 순서 유지하며 흰 칸 복귀 → 1위부터 차례 진행.</li>
+            </ul>
+            <table class="mini-table">
+              <thead>
+                <tr><th>인원</th><th>1위(우)</th><th>2위</th><th>3위</th><th>4위(좌)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>4인</strong></td><td>● 전액</td><td>● 전액</td><td>◐ 절반(올림)</td><td>○ 무료</td></tr>
+                <tr><td><strong>3인</strong></td><td>● 전액</td><td>◐ 절반(올림)</td><td>○ 무료</td><td>—</td></tr>
+                <tr><td><strong>2인</strong></td><td>● 전액</td><td>○ 무료</td><td>—</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>⚡ 자유 행동 &amp; 트랙/지형 규칙</h2>
+            <span class="sec-tag">상시 참조</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>자원 변환:</strong> 승점 제외 <strong>자원 2개 → 다른 자원 1개</strong> (타인 차례 행동에 영향 주는 사용 금지).</li>
+              <li><strong>라운드 개발 카드:</strong> 활성화 후 90° 회전 → <code>VI. 목표 단계</code> 끝날 때 원복.</li>
+              <li><strong>수입 트랙:</strong> 최대 레벨 9. 보너스 칸에 <strong>멈추거나 통과 시</strong> 즉시 발동.</li>
+              <li><strong>지형 7종:</strong> 평원·삼림·산악·강·만·일반 도시·관광 도시 (바다 건설 불가, 칸당 플레이어별 토큰 1개).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COL -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head copper">
+            <h2>I. 열차 단계 &amp; II. 확장 단계</h2>
+            <span class="sec-tag">자재 / 자금 입찰</span>
+          </div>
+          <div class="sec-body">
+            <p><strong>[I. 열차]</strong> 기관차 <code>인원수</code>장 + 화차 <code>인원수+2</code>장 공개 → 🪵자재 경매.</p>
+            <ul>
+              <li>① 기관차 1장 무료 획득 → ② 화차 <strong>최대 2장</strong> 구매(자재 비용).</li>
+              <li>남은 화차는 상자로 제거.</li>
+            </ul>
+            <p style="margin-top:5px;"><strong>[II. 확장]</strong> 역 카드 <code>인원수</code>장 뽑아 도시에 표시 토큰 → 🪙자금 경매.</p>
+            <ul>
+              <li><strong>① 역 놓기:</strong> 표시된 미선택 도시에 상단 맨 왼쪽 역 배치 → 도시 자원 <strong>수입 +1</strong> (2종이면 각 +1). <em>이미 내 철로가 있던 도시면 철로 회수 + 추가 자유 수입 +1!</em> (역 놓기는 타인 기물 추가 동력 없음)</li>
+              <li><strong>② 노선 건설:</strong> 방금 놓은 역의 동력으로 <strong>이번 차례 역에서 뻗어 나가게</strong> 철로 배치 (타인 기물 1개당 동력 +1 / 자금 1 = 추가 동력 1 / 잔여 동력 소실).</li>
+              <li><strong>도시/관광/노선:</strong> 일반 도시 철로→<strong>자원 타일</strong> 획득 / 관광 도시 철로→즉시 효과 / 노선 카드 두 도시 연결→큐브 배치 및 승점(선착순 고득점).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head purple">
+            <h2>III. 개발 · IV. 수입 · V. 운행 · VI. 목표</h2>
+            <span class="sec-tag">후반 4단계</span>
+          </div>
+          <div class="sec-body">
+            <p><strong>[III. 개발]</strong> <code>인원수×3</code>장 가로 3장씩(좌→우 비용 오름차순) → ⚙️기술 경매.</p>
+            <ul>
+              <li>가로줄 1개 선택 → <strong>최저가 1장 무료</strong> + 나머지 1~2장 기술 비용 구매. 미구매 카드 더미 맨 밑 무작위 반납.</li>
+            </ul>
+            <p style="margin-top:4px;"><strong>[IV. 수입 (동시)]</strong> 5개 수입 트랙의 <code>+숫자</code>만큼 획득 (회색 레벨 숫자 아님!).</p>
+            <p style="margin-top:4px;"><strong>[V. 운행 (동시)]</strong> 미운행 기관차 1장 선택 + 화차 자유 편성 → 앞→뒤 순차 석탄 지불 및 효과 해결 (반복 가능).</p>
+            <ul>
+              <li>카드당 라운드 1회, 기관차 뒤 기관차 불가.</li>
+              <li><strong>적재 타일 영구 고정</strong>(제거·이동 불가). 조건부 효과는 <em>연결된 열차 전체</em>의 타일 참조.</li>
+              <li>석탄 부족 시 해당 열차 시작 전으로 <strong>원복 후 재편성</strong>.</li>
+            </ul>
+            <p style="margin-top:4px;"><strong>[VI. 목표]</strong> 목표 카드 표시 자원 경매 → 상단 맨 왼쪽 큐브를 남은 <strong>최고 배율 칸</strong>에 배치 → 라운드 개발 카드 세우기 (4R 끝→최종 점수).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2 ==================== -->
+  <div class="page-card page-divider">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🃏 레일웨이 붐 — 개발 카드 · 목표 카드 · 최종 점수 요약</h1>
+        <span class="aid-subtitle">개발 카드 21종 효과 · 목표 카드 18종 배율/입찰 자원 · 최종 점수 &amp; 동점 처리</span>
+      </div>
+      <div class="credits-tag">
+        <strong>Page 2 / 2</strong><br>
+        카드 도감 &amp; 점수표
+      </div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- LEFT: 개발 카드 21종 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head purple">
+            <h2>⚙️ 개발 카드 21종 요약</h2>
+            <span class="sec-tag">⚡즉시 · ↻1라운드 · ∞자동</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:27%;">카드명</th><th style="width:12%;">발동</th><th>효과</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>보조금</strong></td><td>⚡즉시</td><td>표시된 자원(또는 승점) 획득</td></tr>
+                <tr><td><strong>특산물</strong></td><td>⚡즉시</td><td>표시된 자원 타일 획득</td></tr>
+                <tr><td><strong>기관차 임대</strong></td><td>⚡즉시</td><td>기관차 1장 상자 반납(타일은 공용) → 승점</td></tr>
+                <tr><td><strong>투자</strong></td><td>⚡즉시</td><td>승점 1 지불 → 표시 수입 레벨 +1 (0점 불가)</td></tr>
+                <tr><td><strong>산업 성장</strong></td><td>⚡즉시</td><td>표시 수치만큼 해당 수입 레벨 상승</td></tr>
+                <tr><td><strong>계획 확장</strong></td><td>⚡즉시</td><td>기존 선로 인접 칸에 무료 철로 배치(동력 0)</td></tr>
+                <tr class="r-amber"><td><strong>숙련 노동자</strong></td><td>↻1</td><td><code>II. 확장</code> 중 추가 동력 획득</td></tr>
+                <tr class="r-amber"><td><strong>투자 전략</strong></td><td>↻1</td><td>표시 자원 지불 → 표시 수입 레벨 +1</td></tr>
+                <tr class="r-amber"><td><strong>대규모 투자</strong></td><td>↻1</td><td>표시 자원 지불 → 표시 승점 획득</td></tr>
+                <tr class="r-amber"><td><strong>전술적 확장</strong></td><td>↻1</td><td>표시 자원 지불 → 인접 칸 무료 철로 1개</td></tr>
+                <tr class="r-amber"><td><strong>효율성</strong></td><td>↻1</td><td><code>V. 운행</code> 중 화차 1장 석탄 비용 0</td></tr>
+                <tr><td><strong>해안 노선</strong></td><td>∞자동</td><td>바다 인접 칸 철로 배치마다 <strong>+1점</strong></td></tr>
+                <tr><td><strong>만 노선</strong></td><td>∞자동</td><td>만 칸 철로 배치마다 <strong>+2점</strong></td></tr>
+                <tr><td><strong>교차 노선</strong></td><td>∞자동</td><td>타인 철로 칸에 철로 배치마다 <strong>+1점</strong></td></tr>
+                <tr><td><strong>공격적 지출</strong></td><td>∞자동</td><td>경매에서 자원 <strong>5개 이상</strong> 지불마다 <strong>+2점</strong></td></tr>
+                <tr><td><strong>경제적 지출</strong></td><td>∞자동</td><td>경매에서 자원 <strong>0개</strong> 지불마다 <strong>+1점</strong></td></tr>
+                <tr><td><strong>관광 노선</strong></td><td>∞자동</td><td>관광 도시 철로 배치마다 <strong>+2점</strong></td></tr>
+                <tr><td><strong>삼림 노선</strong></td><td>∞자동</td><td>삼림 칸 철로 배치마다 <strong>+3점</strong></td></tr>
+                <tr><td><strong>강 / 평원 노선</strong></td><td>∞자동</td><td>강 또는 평원 철로 배치마다 <strong>+1점</strong></td></tr>
+                <tr><td><strong>산악 노선</strong></td><td>∞자동</td><td>산악 칸 철로 배치마다 <strong>+4점</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head emerald">
+            <h2>🏆 최종 점수 계산 &amp; 동점 처리</h2>
+            <span class="sec-tag">4라운드 종료 후</span>
+          </div>
+          <div class="sec-body">
+            <ol>
+              <li><strong>기존 승점:</strong> 트랙 점수 + 기준 승강장(50점 단위).</li>
+              <li><strong>목표 카드 4장:</strong> 각 카드별 <code>조건 달성 횟수 × 내 배율</code>.</li>
+              <li><strong>남은 자원:</strong> 4종 자원 총합 <strong>2개당 1점</strong> (버림).</li>
+              <li><strong>최장 선로 1개:</strong> 선택한 선로 1개의 <strong>내 철로 + 역 토큰당 2점</strong>.</li>
+            </ol>
+            <div class="tip-strip">
+              <strong>⚖️ 동점 처리:</strong> ① 게임판 위 내 철로 토큰 수 → ② 보유 자원 타일 총수(열차 적재 포함) → ③ 경매 트랙 가장 오른쪽.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: 목표 카드 18종 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head copper">
+            <h2>📋 목표 카드 18종 전체 표</h2>
+            <span class="sec-tag">매 게임 4장 사용</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:7%;">#</th><th style="width:24%;">이름</th><th style="width:12%;">입찰</th><th style="width:19%;">배율</th><th>조건 (×배율)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td><strong>주거지 거물</strong></td><td>자금</td><td>3/2/2/1</td><td>평원 철로 토큰 수</td></tr>
+                <tr><td>2</td><td><strong>삼림 거물</strong></td><td>자재</td><td>6/5/3/2</td><td>삼림 철로 토큰 수</td></tr>
+                <tr><td>3</td><td><strong>산악 거물</strong></td><td>자금</td><td>8/6/4/3</td><td>산악 철로 토큰 수</td></tr>
+                <tr><td>4</td><td><strong>수변 거물</strong></td><td>기술</td><td>4/3/2/1</td><td>강+만 철로 토큰 수</td></tr>
+                <tr><td>5</td><td><strong>관광 거물</strong></td><td>자금</td><td>6/5/3/2</td><td>관광 도시 철로 토큰 수</td></tr>
+                <tr><td>6</td><td><strong>지형 거물</strong></td><td>석탄</td><td>4/3/2/1</td><td>철로 놓인 지형 종류 수(최대7)</td></tr>
+                <tr><td>7</td><td><strong>화물 거물</strong></td><td>석탄</td><td>6/5/3/2</td><td>타일 4+칸 기관차 수</td></tr>
+                <tr><td>8</td><td><strong>개발 거물</strong></td><td>기술</td><td>3/2/1/1</td><td>보유 개발 카드 수(뒷면 포함)</td></tr>
+                <tr><td>9</td><td><strong>열차 거물</strong></td><td>자재</td><td>3/2/2/1</td><td>기관차 + 화차 총수</td></tr>
+                <tr class="r-amber"><td>10</td><td><strong>겸손한 투자자</strong></td><td>자유</td><td>6/5/3/2</td><td>가장 낮은 수입 레벨</td></tr>
+                <tr><td>11</td><td><strong>자재 투자자</strong></td><td>자재</td><td>3/2/2/1</td><td>자재 수입 레벨</td></tr>
+                <tr><td>12</td><td><strong>자금 투자자</strong></td><td>자금</td><td>3/2/2/1</td><td>자금 수입 레벨</td></tr>
+                <tr><td>13</td><td><strong>기술 투자자</strong></td><td>기술</td><td>3/2/2/1</td><td>기술 수입 레벨</td></tr>
+                <tr><td>14</td><td><strong>석탄 투자자</strong></td><td>석탄</td><td>3/2/2/1</td><td>석탄 수입 레벨</td></tr>
+                <tr><td>15</td><td><strong>주식 투자자</strong></td><td>기술</td><td>3/2/2/1</td><td>승점 수입 레벨</td></tr>
+                <tr class="r-amber"><td>16</td><td><strong>급행 거물</strong></td><td>자유</td><td>3/2/2/1</td><td>최장 일직선 내 철로+역 수</td></tr>
+                <tr class="r-amber"><td>17</td><td><strong>도시 거물</strong></td><td>자유</td><td>4/3/2/1</td><td>내 토큰 일반도시 1곳 주변 총 토큰</td></tr>
+                <tr class="r-amber"><td>18</td><td><strong>협력 거물</strong></td><td>자유</td><td>4/3/2/1</td><td>타인과 공존 중인 칸 수(철로+역)</td></tr>
+              </tbody>
+            </table>
+            <div class="alert-strip">
+              <strong>⚠️ 핵심 체크:</strong> “토큰”=철로+역 포함 / 즉시 카드 뒷면도 개발 거물 포함 / 관광·보너스 아이콘: <code>2장 중 1장 -1기술 구매</code>, <code>자유 자원 +2(승점 제외)</code>, <code>자유 수입 +1</code>, <code>무료 철로 1</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
