@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>먼치킨 (Munchkin) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.2px;
+    line-height: 1.42;
+    color: #1c1917;
+    background-color: #f5f0e6;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #d6cbb8;
+    box-shadow: 0 4px 14px rgba(67, 20, 7, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #1c1917;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #44403c;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #292524;
+    color: #fde68a;
+    border-color: #b45309;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #5c2210;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #431407;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #7c2d12;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #44403c;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #d6cbb8;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #fef3c7;
+    border-color: #b45309;
+    color: #431407;
+  }
+  .badge-game {
+    background: #fef3c7;
+    color: #78350f;
+    border: 1px solid #f59e0b;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #faf8f5;
+    border: 1px solid #d6cbb8;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 360px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #b45309;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #78716c; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #1c1917;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #7c2d12; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #d6cbb8;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #44403c;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #fef3c7; border-color: #b45309; color: #431407; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #a8a29e;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #dc2626; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #78350f;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #5c2210;
+    color: #ffffff;
+    outline: 2px solid #d97706;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 15px 19px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(67, 20, 7, 0.07);
+    border: 1px solid #e7ded0;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #5c2210;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 17.5px;
+    font-weight: 900;
+    color: #431407;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.6px; color: #57534e; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.8px;
+    color: #431407;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시적 색상) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #431407 0%, #7c2d12 55%, #991b1b 100%);
+    color: #ffffff;
+    padding: 7px 11px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 6px; font-size: 10.6px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #431407;
+    font-size: 10.2px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.4px; font-weight: 500; color: #fef3c7; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 12px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 8px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #d6cbb8;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #fef3c7;
+    border-bottom: 1.5px solid #fcd34d;
+    padding: 4.5px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.green  { background: #f0fdf4; border-bottom-color: #bbf7d0; }
+  .sec-head.indigo { background: #eef2ff; border-bottom-color: #c7d2fe; }
+  .sec-head.red    { background: #fef2f2; border-bottom-color: #fecaca; }
+  .sec-head.dark {
+    background: linear-gradient(135deg, #431407 0%, #7c2d12 100%);
+    border-bottom-color: #290c04;
+    color: #ffffff;
+  }
+  .sec-head.crimson {
+    background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%);
+    border-bottom-color: #450a0a;
+    color: #ffffff;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.6px;
+    font-weight: 800;
+    color: #431407;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-head.green h2   { color: #166534; }
+  .sec-head.indigo h2  { color: #3730a3; }
+  .sec-head.red h2     { color: #991b1b; }
+  .sec-head.dark h2    { color: #ffffff; }
+  .sec-head.crimson h2 { color: #ffffff; }
+  .sec-tag {
+    font-size: 9.2px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #44403c;
+    border: 1px solid #d6cbb8;
+    white-space: nowrap;
+  }
+  .sec-head.dark .sec-tag,
+  .sec-head.crimson .sec-tag {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fef08a;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .sec-body { padding: 6px 8.5px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 15px; }
+  .sec-body li { margin-bottom: 2.3px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 4px 0; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.1px;
+    margin-top: 3px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #e7ded0;
+    padding: 2.8px 5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table th {
+    background: #fef3c7;
+    color: #431407;
+    font-weight: 800;
+  }
+  table.mini-table tr:nth-child(even) td { background: #faf8f5; }
+  table.mini-table tr.r-green td  { background: #f0fdf4; }
+  table.mini-table tr.r-amber td  { background: #fffbeb; }
+  table.mini-table tr.r-red td    { background: #fef2f2; }
+  table.mini-table tr.r-indigo td { background: #eef2ff; }
+
+  code {
+    background: #f5f0e6;
+    border: 1px solid #e7ded0;
+    border-radius: 3px;
+    padding: 0 3.5px;
+    font-family: inherit;
+    font-size: 9.8px;
+    font-weight: 700;
+    color: #431407;
+  }
+  .c-green  { color: #166534; font-weight: 800; }
+  .c-amber  { color: #92400e; font-weight: 800; }
+  .c-red    { color: #b91c1c; font-weight: 800; }
+  .c-indigo { color: #3730a3; font-weight: 800; }
+
+  .alert-strip {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3.5px solid #dc2626;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 9.9px;
+    margin-top: 4px;
+    color: #7f1d1d;
+  }
+  .tip-strip {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #d97706;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 9.9px;
+    margin-top: 4px;
+    color: #78350f;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+    .page-card { padding: 14px; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 9.6px; line-height: 1.32; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .flow-banner, .sec-head, .sec-head.green, .sec-head.indigo, .sec-head.red, .sec-head.dark, .sec-head.crimson,
+    table.mini-table th, table.mini-table tr.r-green td, table.mini-table tr.r-amber td,
+    table.mini-table tr.r-red td, table.mini-table tr.r-indigo td,
+    .alert-strip, .tip-strip, .credits-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Munchkin.html" class="btn-web">📖 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">⚔️ Munchkin v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== A4 1페이지 압축 플레이어 에이드 ==================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">⚔️ 먼치킨 (Munchkin) — 플레이어 에이드 v1.0</h1>
+        <div class="aid-subtitle">3~6인 · 60~120분 · Steve Jackson / 보드엠 한국어판 규칙서 v1.8 + 공식 FAQ 요약</div>
+      </div>
+      <div class="credits-tag">
+        <strong>10레벨 선착순 승리</strong><br>
+        10레벨은 반드시 몬스터 처치 필수!
+      </div>
+    </div>
+
+    <div class="flow-banner">
+      <div class="flow-step"><span class="flow-num">1</span><div>발로 차서 문 열기 <span class="flow-sub">(문 1장 앞면: 몬스터=전투 / 저주=즉시 적용 / 그 외=손 또는 즉시 사용)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">2</span><div>사서 고생 / 방 약탈 <span class="flow-sub">(1단계 미전투 시만: 손패 몬스터 전투 OR 문 1장 뒷면)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">3</span><div>기부하기 <span class="flow-sub">(손패 ≤ 5장, 초과분 최저 레벨 양도)</span></div></div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <!-- 세팅 & 카드 관리 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>⚙️ 세팅 · 카드 관리 · 더 빠른 플레이</h2>
+            <span class="sec-tag">문 4 + 보물 4 시작</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>시작 상태:</strong> 전원 <strong>무직 1레벨 인간</strong>(성별 결정). 문 덱 4장 + 보물 덱 4장(총 8장) 수령 → 종족·직업(각 1장) 및 아이템 원하면 테이블 배치.</li>
+              <li><strong>카드 관리:</strong> 버린 카드 더미는 특수 카드 없이 <strong>절대 열람 금지</strong>. 테이블에 내려놓은 카드는 <strong>손으로 되돌릴 수 없음</strong>. 손패는 <code>"손"</code> 지정 효과 외엔 뺏기지 않음.</li>
+              <li><strong>기부하기 (차례 끝):</strong> 손패 5장 초과 시 사용하거나 <strong>최저 레벨</strong>에게 양도(동률 시 균등 분배, 남는 건 선택 / <strong>본인이 최저 레벨이면 버림</strong>).</li>
+              <li><strong>더 빠른 플레이 (변형):</strong> ① 0단계 '문밖 소리 듣기'(문 1장 뒷면 드로우 후 1단계) ② 방 약탈 시 <strong>보물 1장 뒷면</strong> ③ 도우미도 10레벨 공동 승리 허용.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 캐릭터·직업·종족·수퍼/혼혈 -->
+        <div class="sec-box">
+          <div class="sec-head green">
+            <h2>🛡️ 직업 · 종족 · 수퍼 먼치킨 &amp; 혼혈 종족</h2>
+            <span class="sec-tag">기본 각 1장</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>직업 4종:</strong> 전사(동점 승리·광분 전투당 1회 최대 3장 버려 +1) · 마법사(매혹 최소 3장 손패 전부 버림) · 도적(<strong>비전투 시만 도적질</strong>, 전투 중 등 찌르기 가능) · 성직자(앞면 드로우 시만 부활).</li>
+              <li><strong>종족 4종:</strong> 인간(무능력) · 엘프(도움 처치 시 <strong>몬스터당 +1레벨, 10레벨 승리 가능</strong>) · 드워프(대형 무제한) · 하플링.</li>
+              <li><strong>공통:</strong> 전투 중 포함 언제든 버리기 가능. 능력 비용 버리기는 <strong>손패·테이블 모두 가능</strong>(예약 저주 불가).</li>
+              <li><strong>수퍼 먼치킨 / 혼혈 종족:</strong> 최대 2개 조합(동일 중복 불가). <strong>1개만 끼고 쓰면 장점만 유지·단점 전부 무효!</strong>(비용은 유지). 2개면 장단점 모두 적용. 연결 카드 다 잃으면 함께 버림.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 아이템 장착·대형·교환·판매 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>🎒 아이템 장착 · 대형 · 교환 · 판매</h2>
+            <span class="sec-tag">1,000금화 = 1레벨</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>장착 슬롯:</strong> <code>투구 1</code> · <code>갑옷 1</code> · <code>신발 1</code> · <code>한손 2 (또는 양손 1)</code>. 미장착 보유 아이템은 옆으로 돌림. <strong>전투·도망 중 장착 변경 불가!</strong> 임의 폐기 금지.</li>
+              <li><strong>대형 아이템:</strong> <strong>1개만 보유</strong>(드워프·치트!·짐꾼 예외). 드워프 상실 시: ① 자기 차례 비전투면 판매(≥1,000금화) ② 불가 시 보유 가능한 최저 레벨 양도 ③ 남으면 버림.</li>
+              <li><strong>교환 &amp; 매수:</strong> 양측 비전투 시 <strong>테이블 아이템만</strong> 언제든 교환(손패·비아이템 불가). 대가 없는 매수 증여 가능.</li>
+              <li><strong>아이템 판매:</strong> 자기 차례 비전투 중 손+테이블 합산 <strong>1,000금화당 +1레벨</strong>(잔돈 없음, <strong>10레벨 불가</strong>). "가치 없음"=0금화 아이템.</li>
+              <li><strong>기타 보물:</strong> <code>1레벨 올리세요</code>(아무 때나, 10레벨 불가) / <code>짐꾼</code>(아무 때나, 전투 중 아이템 넘기기 불가) / <code>1회용</code>(손·테이블에서 사용 후 버림).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 행동 타이밍 3구분 -->
+        <div class="sec-box">
+          <div class="sec-head indigo">
+            <h2>⏱️ 행동 타이밍 3구분 요약표</h2>
+            <span class="sec-tag">전투 개시 = 몬스터 공개</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table" style="margin-top:0;">
+              <thead>
+                <tr><th style="width:76px;">허용 시점</th><th>가능한 행동</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-red"><td><span class="c-red">아무 때나</span><br>(전투·남 차례)</td><td>직업·종족 버리기 / <code>1레벨 올리세요</code>·<code>짐꾼</code> 사용 / <strong>저주 사용</strong></td></tr>
+                <tr class="r-amber"><td><span class="c-amber">비전투 언제나</span><br>(남 차례 가능)</td><td>아이템 교환(상대도 비전투) / 장착 아이템 교체 / 방금 얻은 카드 사용</td></tr>
+                <tr class="r-green"><td><span class="c-green">자기 차례만</span></td><td>새 직업·종족 사용(아무 때나) / 아이템 판매(비전투) / 일반 아이템 배치</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <!-- 전투 & 간섭 & 도움 & 보상 -->
+        <div class="sec-box">
+          <div class="sec-head crimson">
+            <h2>⚔️ 전투 · 간섭 · 도움 · 보상</h2>
+            <span class="sec-tag">동점 = 패배 (전사 예외)</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>승리 공식:</strong> <code>플레이어 공격력 &gt; 몬스터 공격력</code>. 승리 선언 후 타인 방해용 <strong>약 2.6초</strong> 유예 필수! 전투 중 아이템 판매·교환·장착 변경·손패 일반 보물 사용 금지.</li>
+              <li><strong>강화제 &amp; 짝(Mate):</strong> 강화제는 공격력·보물 수 합산. 한 몬스터의 강화제는 순서 무관 <strong>'짝'에도 동일 복제</strong>!</li>
+              <li><strong>다수 &amp; 언데드:</strong> 모든 몬스터 공격력 합산·특수 능력 전체 적용. 일부만 싸우고 일부 도망 불가. 전투 중 언데드가 있으면 <strong>방랑 몬스터 없이</strong> 손패 언데드 투입 가능!</li>
+              <li><strong>전투 간섭 5종:</strong> ① 1회용 카드 ② 몬스터 강화제 ③ 방랑 몬스터/언데드 ④ 도적 등 찌르기 ⑤ 저주.</li>
+              <li><strong>도움 (최대 1명):</strong> 능력·약점 공유. 강제 도움은 혼자 이길 수 있거나 <strong>10레벨 승리 전투일 때 사용 불가</strong>(도중 승리 전투가 되면 강제 도우미 페널티 없이 이탈). 자원 도우미는 중도 철회 불가.</li>
+              <li><strong>보상:</strong> 마리당 레벨 +1(거대 +2), 보물 = 기본 + 강화제 증감. <strong>혼자 처치=뒷면(비공개)</strong> / <strong>도우미 있음(보물 0장이어도)=앞면(공개)</strong> 드로우 후 분배. 비살상 제거는 레벨 없음(명시 없으면 보물 없음). 마지막 몬스터 사라지면 전투 즉시 종료.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 도망가기 & 죽음 & 시체 약탈 -->
+        <div class="sec-box">
+          <div class="sec-head red">
+            <h2>🏃 도망가기 · 💀 죽음 &amp; 시체 약탈</h2>
+            <span class="sec-tag">주사위 5 이상 탈출</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>도망가기:</strong> 패배 시 레벨·보물·방 약탈 불가. 몬스터마다 원하는 순서로 굴려 <strong>5 이상</strong> 탈출, 실패마다 즉시 <strong>'나쁜 일'</strong> 적용. 2인 패배 시 각자 개별 굴림(선후 불합의 시 주사위). 도망 선언 후 방랑 몬스터 추가 불가.</li>
+              <li><strong>죽음 유지:</strong> <strong>직업 · 종족 · 레벨 · 발동 중 저주 · 수퍼 먼치킨 · 혼혈 종족</strong>만 유지! 도망 중 죽으면 남은 몬스터 도망 생략.</li>
+              <li><strong>시체 약탈:</strong> 유지 카드 외 모든 테이블 카드 + 손패 내려놓음(<strong>짐꾼·치트! 아이템도 약탈 대상!</strong>). <strong>최고 레벨부터 1장씩</strong>(동률 주사위) 손으로 가져가고 전원 1장 후 잔여 폐기.</li>
+              <li><strong>부활:</strong> 사망 중 카드 수령(기부 포함)·레벨업·승리 불가. <strong>다음 사람 차례 시작 시</strong> 새 캐릭터 등장(도움 가능), <strong>자기 다음 차례</strong>에 문 4 + 보물 4 뽑고 시작 세팅 후 진행.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 저주 규칙 -->
+        <div class="sec-box">
+          <div class="sec-head indigo">
+            <h2>🔮 저주 (Curses) 핵심 규칙</h2>
+            <span class="sec-tag">아무 때나 · 자신도 가능</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li>1단계 문 열기 앞면 저주는 본인 적용 / 손패 저주는 아무 때나 누구에게나 사용.</li>
+              <li>지속·예약 저주는 발동/해제까지 유지(<strong>직업·종족 능력 비용으로 버리기 불가!</strong>).</li>
+              <li><strong>⚠️ 즉시 적용 함정:</strong> 전투 중 받은 <code>"다음 전투에 발동"</code> = <strong>현재 전투 적용!</strong> 자기 차례 중 받은 <code>"다음 차례에 발동"</code> = <strong>현재 차례 적용!</strong></li>
+              <li>복수 대상은 피해자 선택 / 대상 없으면 무시(단, 부가 효과 확인). <code>소원 반지</code>는 효과 발동 직전 즉시 취소해야 함.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 4대 절대 원칙 & 주요 공식 FAQ -->
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>⚖️ 카드 vs 규칙 4대 절대 원칙 &amp; 공식 FAQ</h2>
+            <span class="sec-tag">분쟁 최종 결정: 게임 주인</span>
+          </div>
+          <div class="sec-body">
+            <ol>
+              <li><strong>최소 레벨 1:</strong> 레벨은 1 미만 불가(전투 공격력은 0 이하 가능).</li>
+              <li><strong>처치 후 레벨업:</strong> 전투 레벨은 몬스터를 '죽인 뒤'에만 상승.</li>
+              <li><strong>전투 완료 후 보상:</strong> 전투 도중 보물·레벨 수령 불가.</li>
+              <li><strong>10레벨 절대 조건:</strong> 반드시 몬스터 처치(도움 강요 불가).</li>
+            </ol>
+            <div class="alert-strip">
+              <strong>⚠️ 자주 헷갈리는 공식 FAQ:</strong> ① 마법사 '매혹' 직후에도 유예 시간 내 <strong>방랑 몬스터 투입 가능</strong> ② 전투 중 저주로 종족/직업 상실 시 전용 장비 보너스 즉시 0(교체 불가) ③ '치트!' 대형 아이템은 한도 미포함이나 대형 대상 효과는 받음 ④ 조작된 주사위: 굴린 뒤 원하는 면으로 돌림(1회용).
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (matches.length === 0) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function go(i) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (i + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function run(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const t = (q || '').trim();
+        if (!t) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, t)); });
+        if (matches.length) go(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => run(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); go(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; run(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => go(idx - 1));
+      nextBtn.addEventListener('click', () => go(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; run(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput) { e.preventDefault(); searchInput.focus(); searchInput.select(); }
+      });
+    })();
+  </script>
+</body>
+</html>

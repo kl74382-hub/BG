@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>매시브 다크니스 2: 헬스케이프 (Massive Darkness 2) – 통합 웹 매뉴얼 &amp; 캠페인·확장·FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f3f1f4;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #d6ced4;
+      box-shadow: 0 4px 16px rgba(28, 16, 24, 0.10);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #1c1018;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #3f2233;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #2f1927;
+      color: #fef08a;
+      border-color: #991b1b;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #7f1d1d;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #450a0a;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #991b1b;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-md2 {
+      background: #fef2f2;
+      color: #7f1d1d;
+      border: 1px solid #fca5a5;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #991b1b;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(153, 27, 27, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #7f1d1d;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #fef2f2;
+      border-color: #991b1b;
+      color: #7f1d1d;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.6px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #fef2f2;
+      color: #7f1d1d;
+      border-color: #fca5a5;
+    }
+    .tab-btn.active {
+      background: #2d111a;
+      color: #fef08a;
+      border-color: #2d111a;
+      box-shadow: 0 2px 8px rgba(45, 17, 26, 0.30);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #991b1b;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(28, 16, 24, 0.08);
+      border: 1px solid #e2dce0;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #7f1d1d;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #2d111a;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.crimson { background: #fef2f2; color: #7f1d1d; border-color: #fca5a5; }
+    .pill.purple  { background: #faf5ff; color: #581c87; border-color: #d8b4fe; }
+    .pill.gold    { background: #fef3c7; color: #78350f; border-color: #fcd34d; }
+    .pill.green   { background: #f0fdf4; color: #166534; border-color: #86efac; }
+    .pill.navy    { background: #eff6ff; color: #1e3a8a; border-color: #93c5fd; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #faf8f9;
+      border: 1px solid #e2dce0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #5b2333;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #fef2f2;
+      border-color: #991b1b;
+      color: #7f1d1d;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #2d111a;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #991b1b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.purple {
+      color: #4c1d95;
+      border-bottom-color: #7e22ce;
+    }
+    h2.section-header.gold {
+      color: #78350f;
+      border-bottom-color: #b45309;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #2d111a;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #1c1018 0%, #581c87 50%, #7f1d1d 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 110px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #f1f5f9; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.7px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e2e8f0;
+      padding: 7.5px 9.5px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #2d111a;
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .rule-table.purple-th th {
+      background: #4c1d95;
+      color: #ffffff;
+    }
+    .rule-table.gold-th th {
+      background: #78350f;
+      color: #ffffff;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-green td  { background: #f0fdf4 !important; }
+    .row-amber td  { background: #fffbeb !important; }
+    .row-red td    { background: #fef2f2 !important; }
+    .row-blue td   { background: #eff6ff !important; }
+    .row-purple td { background: #faf5ff !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #1d4ed8;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #1e3a8a;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+    .shadow-box {
+      background: #faf5ff;
+      border: 1px solid #e9d5ff;
+      border-left: 4px solid #7e22ce;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #4c1d95;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-green  { color: #166534; font-weight: 800; }
+    .c-amber  { color: #92400e; font-weight: 800; }
+    .c-red    { color: #b91c1c; font-weight: 800; }
+    .c-blue   { color: #1d4ed8; font-weight: 800; }
+    .c-purple { color: #6b21a8; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-green  { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .bt-amber  { background: #fef3c7; color: #78350f; border: 1px solid #fcd34d; }
+    .bt-red    { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-blue   { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .bt-purple { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .bt-dark   { background: #2d111a; color: #fef08a; border: 1px solid #1c1018; }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #2d111a;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 클래스 카드 (어두운 헤더 고대비 명시) */
+    .class-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 18px 0;
+    }
+    .class-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .class-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+      gap: 6px;
+    }
+    .class-header.wizard      { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); }
+    .class-header.paladin     { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
+    .class-header.berserker   { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
+    .class-header.rogue       { background: linear-gradient(135deg, #3b0764 0%, #6b21a8 100%); }
+    .class-header.shaman      { background: linear-gradient(135deg, #14532d 0%, #15803d 100%); }
+    .class-header.ranger      { background: linear-gradient(135deg, #115e59 0%, #0f766e 100%); }
+    .class-header.druid       { background: linear-gradient(135deg, #365314 0%, #4d7c0f 100%); }
+    .class-header.necromancer { background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%); }
+    .class-header.monk        { background: linear-gradient(135deg, #9a3412 0%, #c2410c 100%); }
+    .class-header.bard        { background: linear-gradient(135deg, #831843 0%, #be185d 100%); }
+    .class-header.tinkerer    { background: linear-gradient(135deg, #334155 0%, #475569 100%); }
+    .class-header .class-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .class-header .class-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fef08a;
+      background: rgba(15, 23, 42, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .class-body {
+      padding: 10px 13px;
+      font-size: 12.6px;
+    }
+
+    /* 확장 배너 (어두운 배경 고대비 명시) */
+    .exp-banner {
+      background: linear-gradient(135deg, #1c1018 0%, #7f1d1d 55%, #b45309 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner.heaven {
+      background: linear-gradient(135deg, #1e293b 0%, #78350f 55%, #b45309 100%);
+    }
+    .exp-banner.shadow {
+      background: linear-gradient(135deg, #1c1018 0%, #4c1d95 55%, #7f1d1d 100%);
+    }
+    .exp-banner.faq-b {
+      background: linear-gradient(135deg, #450a0a 0%, #7f1d1d 60%, #991b1b 100%);
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f8fafc;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #faf8f9;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #2d111a;
+      border-bottom: 1px solid #e2dce0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #7f1d1d;
+      color: #ffffff;
+      outline: 2px solid #f59e0b;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #991b1b;
+      box-shadow: 0 0 0 2px rgba(153, 27, 27, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #7f1d1d;
+      color: #ffffff;
+      border: 1px solid #450a0a;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #991b1b; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #fef2f2; border-color: #991b1b; color: #7f1d1d; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #7f1d1d;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #2d111a; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .class-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .exp-banner, .class-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .shadow-box, .badge-type, .pill,
+      .row-green td, .row-amber td, .row-red td, .row-blue td, .row-purple td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="MassiveDarkness2_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-md2">🔥 Massive Darkness 2</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·클래스·캠페인·확장·FAQ 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-classes">
+      <span>⚔️ 영웅 클래스</span>
+      <span class="tab-count">11</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-campaign">
+      <span>🏛️ 천상의 몰락</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-expansions">
+      <span>🐉 확장 &amp; 크로스오버</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 에라타 &amp; FAQ</span>
+      <span class="tab-count">10</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">🔥 매시브 다크니스 2: 헬스케이프 <span style="font-size:17px; font-weight:700; color:#7f1d1d;">(Massive Darkness 2: Hellscape)</span></h1>
+      <p class="game-hero-subtitle">비대칭 11종 클래스로 지옥과 천상을 누비는 핵 앤 슬래시 협력 던전 크롤러 — 본판·천상의 몰락 캠페인·전체 확장 &amp; 공식 FAQ/에라타 통합 매뉴얼</p>
+      <div class="meta-pills">
+        <span class="pill crimson">👥 1~6인 협력 (1인 전용 규칙)</span>
+        <span class="pill gold">⏱️ 60분</span>
+        <span class="pill purple">🎲 핵 앤 슬래시 · 비대칭 클래스 · 주사위 전투</span>
+        <span class="pill navy">✍️ Alex Olteanu &amp; Marco Portugal (CMON / 보드엠)</span>
+        <span class="pill green">📘 통합 v1.0 (본판 + 9개 확장/수정본)</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (다른 탭 섹션도 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-setup" class="chip-link">1. 세팅 &amp; 스케일링</a>
+        <a href="#sec-round" class="chip-link">2. 라운드 4단계 &amp; 어둠 트랙</a>
+        <a href="#sec-hero-actions" class="chip-link">3. 영웅 행동 &amp; 방 공개</a>
+        <a href="#sec-combat" class="chip-link">4. 전투 &amp; 주사위 · KO</a>
+        <a href="#sec-enemy-boss" class="chip-link">5. 적 &amp; 우두머리</a>
+        <a href="#sec-status-tokens" class="chip-link">6. 상태 · 특수 토큰</a>
+        <a href="#sec-core-classes" class="chip-link">⚔️ 본판 6 클래스</a>
+        <a href="#sec-exp-classes" class="chip-link">⚔️ 확장 5 클래스</a>
+        <a href="#sec-campaign-rules" class="chip-link">🏛️ 캠페인 규칙</a>
+        <a href="#sec-town" class="chip-link">🏘️ 마을 &amp; 업적</a>
+        <a href="#sec-demon-dragon" class="chip-link">🐉 악마 드래곤</a>
+        <a href="#sec-horsemen" class="chip-link">🐎 종말의 네 기수</a>
+        <a href="#sec-rainbow" class="chip-link">🌈 무지개 저편</a>
+        <a href="#sec-darkbringer-zombicide" class="chip-link">🌑 어둠의 인도자 · 좀비사이드</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 에라타 &amp; FAQ</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+
+      <!-- 1. 게임 개요 & 세팅 -->
+      <h2 id="sec-setup" class="section-header">1. 게임 개요, 세팅 &amp; 인원별 스케일링</h2>
+      <p>플레이어들은 <strong>빛의 인도자(Lightbringers)</strong>가 되어 퀘스트 목표를 달성하면 즉시 <strong>공동 승리</strong>합니다. 퀘스트의 패배 조건이 충족되거나, <strong>생명인도자 토큰이 바닥난 상태에서 토큰을 소비해야 할 때</strong> 즉시 패배합니다.</p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🛠️ 기본판(헬스케이프) 게임 준비</h4>
+          <ol>
+            <li><strong>영웅 대시보드:</strong> 영웅 카드·베이스·레벨 토큰 장착. 레벨 마커 2개는 XP <code>0</code>, 1개는 레벨 <code>1</code>. 대시보드 옆에 <strong>희귀 보물 토큰 1개 + 특급 보물 토큰 3개</strong> 배치. 활성화 토큰 파란색 면, 카드 표기 체력·마나 수령.</li>
+            <li><strong>시작 기술 &amp; 아이템:</strong> 클래스 <code>1레벨 기술 1장</code> 선택 + 시작 무기 1장 + 낡은 가죽 갑옷(5~6인은 전용 면) + 물약(체력/마나) 1장.</li>
+            <li><strong>보물 주머니 (본판):</strong> <code>일반 보물 토큰 전부 + 희귀 보물 토큰 5개</code>를 넣어 섞음.</li>
+            <li><strong>던전 배치:</strong> 퀘스트 지도대로 타일·문(닫힘)·특수 토큰(덫·궤짝·분수 뒷면)·차원문·전리품 토큰 배치. <strong>시작 졸개 구역</strong>마다 1~2레벨 졸개(대장 1 + 부하 영웅 수) + 1~2레벨 졸개 아이템 1장 + 보물 토큰 1개 배치.</li>
+            <li><strong>어둠 트랙:</strong> 앞면(9칸) <code>1</code>번 칸에 어둠 마커 배치.</li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>⚖️ 인원별 스케일링 &amp; 변형 모드</h4>
+          <table class="rule-table" style="margin-top:4px;">
+            <thead>
+              <tr><th>인원</th><th>생명인도자</th><th>전리품/구역</th><th>차원문</th><th>졸개 부하</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1인 (솔로)</strong></td><td><code>1개</code></td><td><code>1개</code></td><td>보라만</td><td><strong>2명</strong> (2인 취급)</td></tr>
+              <tr><td><strong>2인</strong></td><td><code>1개</code></td><td><code>1개</code></td><td>보라만</td><td>2명</td></tr>
+              <tr><td><strong>3~4인</strong></td><td><code>2개</code></td><td><code>2개</code></td><td>+ 3+</td><td>3~4명</td></tr>
+              <tr><td><strong>5~6인</strong></td><td><code>3개</code></td><td><code>3개</code></td><td>+ 3+, 5+</td><td>5~6명</td></tr>
+            </tbody>
+          </table>
+          <ul>
+            <li><strong>👤 1인 플레이어 규칙:</strong> 영웅 1명만 조종하되 부하 수·떠돌이 몬스터 체력 등 모든 계산은 <strong>2인 기준</strong> 적용. 대신 영웅이 매 차례 <strong>행동 4번</strong> 수행 (도적은 토큰 4개 뽑기).</li>
+            <li><strong>🔥 도전 모드 (지옥 분쇄자):</strong> 사용 가능한 생명인도자 토큰을 <strong>1개 감소</strong>시켜 시작.</li>
+            <li><strong>⚖️ 동률 해결:</strong> 별도 지시 없으면 모든 동률/선택지는 <strong>플레이어들이 자유롭게 결정</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2. 라운드 4단계 & 어둠 트랙 -->
+      <h2 id="sec-round" class="section-header">2. 라운드 진행 4단계 &amp; 레벨 향상 · 어둠 트랙</h2>
+
+      <div class="flow-bar">
+        <div class="flow-node"><strong>① 영웅 단계</strong><span>자유 순서 · 각 행동 3회</span></div>
+        <div class="flow-sep">→</div>
+        <div class="flow-node"><strong>② 적 단계</strong><span>졸개(행동2) · 떠돌이 활성화</span></div>
+        <div class="flow-sep">→</div>
+        <div class="flow-node"><strong>③ 레벨 향상</strong><span>XP 의무 소비 · 기술 획득</span></div>
+        <div class="flow-sep">→</div>
+        <div class="flow-node"><strong>④ 어둠 단계</strong><span>어둠 마커 +1 · 출현/보물</span></div>
+      </div>
+
+      <div class="warn-box">
+        <strong>⚡ 라운드 시작 체크 (영웅 단계 전):</strong> KO된 영웅은 <strong>생명인도자 토큰 1개를 회색 면으로 뒤집고 체력 3으로 부활</strong>(행동 미소비, 마나 미회복; 토큰 없으면 즉시 패배). 소비된 생명인도자 토큰은 게임 끝까지 모든 영웅에게 뒷면 <code>전투: +⚔ 1</code> 효과 누적 제공.
+      </div>
+
+      <h3>📈 3단계: 레벨 향상 단계 (기본판 1~5레벨 — 의무 실행)</h3>
+      <p>경험치(XP)가 충분하면 <strong>반드시 레벨을 올려야</strong> 합니다(가능한 만큼 연속 상승). <strong>던전 레벨</strong>은 현재 파티에서 <strong>가장 레벨이 높은 영웅의 레벨</strong>과 같습니다.</p>
+      <table class="rule-table">
+        <thead>
+          <tr><th>도달 레벨</th><th>필요 XP</th><th>최대 체력 / 마나 (시작치 기준)</th><th>보물 주머니 추가 (본판)</th><th>기술 습득</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1레벨</strong></td><td>시작</td><td>영웅 카드 시작치</td><td>—</td><td>시작 1레벨 기술 1장</td></tr>
+          <tr class="row-blue"><td><strong>2레벨</strong></td><td><code>5 XP</code></td><td>최대 체력 <strong>+1</strong></td><td>희귀 보물 토큰 +1</td><td>≤2레벨 기술 1장</td></tr>
+          <tr class="row-purple"><td><strong>3레벨</strong></td><td><code>10 XP</code></td><td>최대 체력 +1 / 최대 마나 <strong>+1</strong></td><td>특급 보물 토큰 +1</td><td>≤3레벨 기술 1장</td></tr>
+          <tr class="row-purple"><td><strong>4레벨</strong></td><td><code>12 XP</code></td><td>최대 체력 <strong>+2</strong> / 최대 마나 +1</td><td>특급 보물 토큰 +1</td><td>≤4레벨 기술 1장</td></tr>
+          <tr class="row-amber"><td><strong>5레벨</strong></td><td><code>18 XP</code></td><td>최대 체력 +2 / 최대 마나 <strong>+2</strong></td><td>특급 보물 토큰 +1</td><td>≤5레벨 기술 1장</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>최대 체력/마나가 증가하면 <strong>늘어난 수치만큼 즉시 체력/마나 토큰 획득</strong>.</li>
+        <li><strong>등급 기술(I → II → III → IV):</strong> 반드시 바로 아래 등급을 보유해야 획득 가능하며, 상위 등급이 기존 카드를 <strong>대체</strong>합니다.</li>
+      </ul>
+
+      <h3>🌑 4단계: 어둠 단계 &amp; 어둠 트랙</h3>
+      <table class="rule-table purple-th">
+        <thead>
+          <tr><th>칸</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>앞면 효과</strong></td>
+            <td>—</td>
+            <td>—</td>
+            <td><span class="badge-type bt-red">떠돌이</span></td>
+            <td><span class="badge-type bt-blue">+희귀 보물</span></td>
+            <td><span class="badge-type bt-purple">졸개 출현</span></td>
+            <td><span class="badge-type bt-purple">+특급 보물</span></td>
+            <td><span class="badge-type bt-purple">졸개 출현</span></td>
+            <td><span class="badge-type bt-purple">+특급 보물</span></td>
+            <td><span class="badge-type bt-dark">졸개 + 떠돌이</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>앞면 9칸 돌파 시:</strong> 어둠 트랙을 <strong>뒷면(4칸)</strong>으로 뒤집어 1번 칸 배치. 이후 뒷면 4칸 돌파 시 다시 뒷면 1번 칸으로 순환(앞면 복귀 없음). <em>※ 천상의 몰락 캠페인에서는 뒷면 4라운드 종료까지 미승리 시 퀘스트 패배!</em></li>
+        <li><strong>졸개 출현 칸:</strong> 던전의 <strong>모든 차원문 구역(보라색 떠돌이 차원문 포함)</strong>에 졸개 1무리씩 출현.</li>
+        <li><strong>떠돌이 출현 칸:</strong> 떠돌이 차원문 구역에 떠돌이 몬스터 1체 출현.</li>
+        <li><strong>단계 종료:</strong> 모든 영웅의 활성화 토큰을 파란색 면으로 뒤집어 새 라운드 준비.</li>
+      </ul>
+
+      <!-- 3. 영웅 5대 행동 & 방 공개 -->
+      <h2 id="sec-hero-actions" class="section-header">3. 영웅 5대 행동, 방 공개 &amp; 아이템 규칙</h2>
+      <p>매 라운드 플레이어들은 자유롭게 활성화 순서를 정합니다. 활성 영웅은 <strong>행동 3회</strong>(중복 가능)를 수행한 뒤 활성화 토큰을 회색으로 뒤집습니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:140px;">행동</th><th>세부 규칙</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-blue">
+            <td><strong>🏃 이동</strong></td>
+            <td><strong>이동력 2 획득</strong> (행동 종료 시 잔여 이동력 소멸). 이동력 1당 다음 중 선택:<br>
+            ① <strong>인접 구역 이동</strong> (상하좌우만, 벽/닫힌 문/심연 불가). <strong>적이 있는 구역 이탈 시 적 피규어당 부상 1(반응 피해)</strong>.<br>
+            ② <strong>닫힌 문 열기</strong> (현재 구역의 문 → 열린 면, 닫기 불가. 첫 공개 방이면 즉시 방 공개; <em>이동 행동이 끝나지 않음</em>).<br>
+            ③ <strong>물체 상호작용</strong> (현재 구역에 <strong>적이 없을 때만</strong> 가능: 보물 줍기·궤짝·분수·모루 등).</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>⚔️ 공격</strong></td>
+            <td>장비한 무기 1종 유형(쌍수 가능)과 사거리·시야 내 대상 1체 지정 후 주사위 전투 해결.</td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>❤️ 회복</strong></td>
+            <td>체력과 마나를 <strong>도합 2까지</strong> 회복 (체력2 / 마나2 / 체력1+마나1). <em>※ 체력 회복 대신 불 토큰 제거 가능(공식 FAQ).</em></td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>🎒 교환 및 장비</strong></td>
+            <td>현재 구역을 <strong>교환 구역</strong>으로 활성화 → 같은 구역의 <strong>모든 영웅</strong>이 서로 자유롭게 아이템 교환 및 슬롯 장비 가능. (장비 해제는 언제든 무료, 소지품 매수 무제한).</td>
+          </tr>
+          <tr class="row-purple">
+            <td><strong>✨ 특수 행동</strong></td>
+            <td>영웅 카드·기술·아이템에 <code>행동:</code>으로 명시된 고유 효과 발동.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>🚪 방 공개하기 3단계 순서</h3>
+      <ol>
+        <li><strong>문 카드 1장 뽑아 해결:</strong> 적 출현·보물 배치보다 <strong>먼저</strong> 해결 후 버림 (덱 고갈 시 리셔플).</li>
+        <li><strong>적 출현:</strong> 방의 적 출현 토큰마다 현재 던전 레벨의 졸개 1무리(대장 1 + 부하 영웅 수) + 졸개 아이템 1장 + 졸개 카드 표기만큼 보물 토큰 배치 후 적 출현 토큰 제거.<br>
+        • <strong>중복 적 출현 규칙:</strong> 뽑은 적(졸개/떠돌이)이 이미 던전에 있으면 출현시키지 않고, <strong>새 카드 레벨이 더 높으면 카드만 교체</strong>(기존 부상/상태/아이템/보물 유지) 후 해당 적이 <strong>즉시 행동 1회</strong> 수행! (새 카드가 더 낮으면 교체 없이 버리고 행동 1회만).<br>
+        • <strong>덱 고갈 시:</strong> 현재 레벨 버린 더미 리셔플 → 그래도 없으면 <strong>1단계 높은 레벨 덱</strong>에서 드로우.</li>
+        <li><strong>보물 놓기:</strong> 방의 전리품 토큰마다 보물 주머니에서 보물 토큰 1개씩 뽑아 배치 후 전리품 토큰 제거. <em>(※ 캠페인 모드에서는 전리품 토큰을 바꾸지 않고 직접 획득!)</em></li>
+      </ol>
+
+      <h3>🛡️ 아이템 슬롯, 소모품 &amp; 세트 아이템</h3>
+      <ul>
+        <li><strong>6개 슬롯:</strong> 머리 · 가슴 · 다리 · 장신구 · 손 2개 (양손 무기는 두 손 슬롯 차지). 보물을 줍거나 적 처치 보상으로 <strong>막 획득한 아이템은 즉시 무료 장비</strong>하거나 같은 구역 동료에게 넘겨 즉시 장비 가능.</li>
+        <li><strong>🧪 소모품 (물약 등):</strong> 슬롯 미차지(대시보드 옆 보관). <strong>아무 행동 직전/직후 언제든지</strong>(타 영웅·적 행동 전후 포함) 사용 후 버림. 전투 주사위 추가 소모품은 전투 중에만 사용.</li>
+        <li><strong>👑 세트 아이템:</strong> 같은 세트 <code>2장 이상</code> 장비 시 클래스 전용 세트 능력 카드의 <strong>하급 효과</strong>, <code>4장 이상</code> 장비 시 <strong>상급 효과</strong> 활성화 (미참여 클래스 전용 세트 아이템을 뽑으면 버리고 동일 희귀도 1장 재드로우). <em>※ 천상의 몰락 확장 포함 시 한 번에 1개 세트 능력만 활성 가능.</em></li>
+      </ul>
+
+      <!-- 4. 전투 & 주사위 · KO -->
+      <h2 id="sec-combat" class="section-header">4. 전투 시스템, 주사위 7종, 경험치 &amp; KO</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🎯 공격 유형별 사거리 &amp; 시야(LoS)</h4>
+          <ul>
+            <li><strong>근거리:</strong> 사거리 <code>0</code> (같은 구역만).</li>
+            <li><strong>마법:</strong> 사거리 <code>0~1</code> (같은 구역 또는 상하좌우 인접 1칸 + 시야).</li>
+            <li><strong>원거리:</strong> 사거리 <code>1+</code> (<strong>같은 구역 불가</strong>, 상하좌우 1칸 이상 + 시야).</li>
+            <li><strong>시야(LoS):</strong> 공격자~방어자 직선(상하좌우, <strong>대각선 불가</strong>) 사이에 벽·닫힌 문이 없으면 확보. 영웅·적 피규어는 시야를 막지 않음.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🌑 그림자 구역 &amp; 빛 구역</h4>
+          <ul>
+            <li><strong>그림자 구역 (어두운 칸):</strong> 영웅이 그림자 구역에서 공격하면 <strong>보라색 그림자 주사위 1개</strong>를 무료 추가! <code>👤</code> 결과로 영웅 고유 그림자 능력 발동.</li>
+            <li><strong>빛 구역 (밝은 칸):</strong> <code>(빛)</code> 조건 능력 발동 가능. 적은 그림자 주사위를 굴리지 않음.</li>
+            <li><strong>주사위 상한 (절대 규칙):</strong> 공격 주사위 <strong>색상별 최대 3개</strong> · 방어 주사위 <strong>색상별 최대 5개</strong> · 그림자 주사위 <strong>최대 1개</strong> · 적 주사위 <strong>최대 6개</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🎲 주사위 7종 &amp; 결과 아이콘</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th>주사위 색상</th><th>구분 / 상한</th><th>특징</th><th>주사위 결과 아이콘</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-amber"><td><strong>🟡 노란색</strong></td><td>공격 (최대 3)</td><td>영웅/적 공용. <strong>마나 생성</strong> 비중 높음</td><td><code>⚔</code> 피해 1 (미방어 시 부상) · <code>💠</code> 공격 영웅 마나 +1</td></tr>
+          <tr class="row-amber"><td><strong>🟠 주황색</strong></td><td>공격 (최대 3)</td><td>영웅/적 공용. <strong>피해(검)</strong> 비중 높음</td><td><code>⚔</code> 피해 1 · <code>💠</code> 마나 +1</td></tr>
+          <tr class="row-red"><td><strong>🔴 빨간색</strong> <span class="badge-type bt-amber">천상의 몰락</span></td><td>상급 공격 (최대 3)</td><td>캠페인/6+레벨 강화 공격 주사위</td><td>고화력 피해 &amp; 보너스</td></tr>
+          <tr class="row-blue"><td><strong>🔵 파란색</strong></td><td>방어 (최대 5)</td><td>영웅/적 공용 기본 방어 주사위</td><td><code>🛡️</code> 피해 1 방어 (검 1개 상쇄)</td></tr>
+          <tr class="row-green"><td><strong>🟢 초록색</strong> <span class="badge-type bt-amber">천상의 몰락</span></td><td>상급 방어 (최대 5)</td><td>캠페인/6+레벨 강화 방어 주사위</td><td>고효율 방어(방패)</td></tr>
+          <tr class="row-purple"><td><strong>🟣 그림자</strong></td><td>특수 (최대 1)</td><td><strong>영웅 전용</strong> (그림자 구역 공격 시 추가)</td><td><code>⚔</code> · <code>💠</code> · <code>👤</code> 영웅 그림자 능력 발동</td></tr>
+          <tr><td><strong>⚫ 적 주사위</strong></td><td>적 전용 (최대 6)</td><td>졸개 부하당 1개 / 떠돌이·우두머리 표기량</td><td><code>💢</code> <strong>방어 불가</strong> 영웅 부상 1 · <code>💥</code> 적 특수 능력 발동</td></tr>
+        </tbody>
+      </table>
+
+      <h3>⚔️ 공격 해결 3단계 &amp; 부상·경험치 분배</h3>
+      <ol>
+        <li><strong>주사위 더미 조합 &amp; 일괄 굴림:</strong> 공격 무기 주사위(동일 유형 쌍수 합산) + 그림자 주사위(영웅이 그림자 시) + 방어자 방어 주사위 + 적 주사위(졸개 부하당 1개) + 보너스 주사위.</li>
+        <li><strong>능력과 효과 적용:</strong> 굴린 플레이어가 <strong>원하는 순서대로</strong> 모든 주사위 결과(<code>💠</code>, <code>👤</code>, <code>💢</code>, <code>💥</code>)와 능력 해결.<br>
+        • <strong class="c-red">주의 1:</strong> 이미 효과를 해결한 주사위는 재굴림·보정·면 변경 불가.<br>
+        • <strong class="c-red">주의 2:</strong> <code>💢</code>(방어 불가 부상)은 영웅이 적의 사거리 밖에 있어도 <strong>항상 영웅에게 적용</strong>! (영웅이 공격 중 자신에게 <code>💢</code>로 KO될 부상을 입어도 <strong>현재 공격을 끝까지 해결한 뒤</strong> KO 처리).</li>
+        <li><strong>피해 정산 (<code>⚔</code> 합계 − <code>🛡️</code> 합계):</strong> 남은 <code>⚔</code>만큼 대상에게 부상 부여.<br>
+        • <strong>졸개 부상 할당:</strong> 졸개 전체를 하나의 방어자로 취급. 초과 피해는 다음 부하로 이월되며, <strong>모든 부하가 쓰러진 뒤에만 대장에게 부상 적용</strong>.<br>
+        • <strong>경험치(XP) 보상:</strong> 쓰러뜨린 <strong>적 피규어마다 처치 영웅 +1 XP</strong> / <strong>졸개 대장</strong> 처치 시 <strong>모든 영웅 +2 XP</strong>(처치자 총 3 XP) + 졸개 카드 보물 &amp; 졸개 아이템 획득 / <strong>떠돌이 몬스터</strong> 처치 시 <strong>모든 영웅 +4 XP</strong>(처치자 총 5 XP) + 보물 &amp; 고정 보상 획득. (보상 획득 시 같은 구역일 필요 없음).</li>
+      </ol>
+
+      <!-- 5. 적 & 우두머리 -->
+      <h2 id="sec-enemy-boss" class="section-header">5. 적 활성화 &amp; 우두머리(Boss) 전투 규칙</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>👹 2단계: 적 단계 (졸개 &amp; 떠돌이 몬스터)</h4>
+          <p>플레이어들이 원하는 순서대로 던전의 모든 적을 활성화합니다. (모든 영웅이 KO 상태면 적 활성화 생략).</p>
+          <ul>
+            <li><strong>졸개 (행동 2회):</strong> 매 행동마다 사거리 내 가장 가까운 영웅 공격(가능한 가장 효과적인 무기 유형 사용; 아이템 제거 시 근거리 적 주사위+대장 1개). 공격 불가 시 최단 경로 1칸 이동 (문 열기·상호작용·덫 발동 불가).</li>
+            <li><strong>떠돌이 몬스터:</strong> 카드 위쪽 <strong>1번 조건 → 2번 조건</strong> 순으로 확인하여 첫 충족 효과를 실행하고 활성화 종료. 둘 다 불충족 시 졸개처럼 행동 2회 (카드 고유 주사위 사용).</li>
+            <li><strong>적 공격 차이점:</strong> 적은 <code>💠</code> 마나 미생성, 그림자 주사위 미사용. 영웅은 부상당 체력 토큰 1개 버림.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>👑 우두머리(Boss) 전투 전환 &amp; 규칙</h4>
+          <p>퀘스트 조건 충족으로 우두머리 방 진입 시 즉시 다음 절차 진행:</p>
+          <ol>
+            <li>모든 영웅을 우두머리 싸움 시작 구역으로 이동.</li>
+            <li>모든 영웅 <strong>체력·마나 최대 회복</strong> (불·냉기 상태 토큰 제거 — 공식 FAQ).</li>
+            <li><strong>레벨 향상 단계 1회</strong> 즉시 수행.</li>
+            <li>우두머리 방 외 모든 타일·구성품 및 어둠 트랙 제거 → <strong>우두머리 대시보드</strong> 배치 (트랙 맨 왼쪽에 어둠 마커).</li>
+            <li>즉시 새 영웅 단계 시작.</li>
+          </ol>
+          <p><strong>★ 우두머리 전투 핵심 변경:</strong> 적 단계가 라운드 끝이 아니라 <strong>각 영웅의 차례 종료 직후마다</strong> 발생! 우두머리는 행동마다 활성화 주사위를 굴려 나온 <code>💥</code> 개수와 <strong>정확히 일치하는 특수 능력 1개만</strong> 해결(이 굴림의 <code>💢</code> 무시). 어둠 단계마다 우두머리 트랙 1칸 전진.</p>
+        </div>
+      </div>
+
+      <!-- 6. 특수 능력, 상태 토큰 & 특수 구역 -->
+      <h2 id="sec-status-tokens" class="section-header">6. 특수 능력 시점/비용, 상태 토큰 &amp; 던전 특수 토큰</h2>
+
+      <h3>⚙️ 특수 능력 표기법: <code>[유형/시점 조건/비용/요구사항]: [효과]</code></h3>
+      <ul>
+        <li><strong>시점 조건 (없으면 자기 차례 행동 전후 언제든 사용):</strong> <code>공격</code>(공격자, 전투당 1회) · <code>방어</code>(방어자, 전투당 1회) · <code>전투</code>(공/방 모두, 전투당 1회) · <code>이동</code>(이동 행동당 1회) · <code>언제든지</code>(적/타 영웅 행동 전후 포함). <code>(∞)</code>는 1회 행동 내 다중 발동 가능. 적의 <code>💥</code> 특수 능력은 1회 굴림에서 다중 발동 가능!</li>
+        <li><strong>치유 X:</strong> 자신 또는 같은 구역 다른 영웅 1명에게 전액 적용(분할 불가). 치유 1마다 체력 1 대신 <strong>불 토큰 1개 제거</strong> 가능. (졸개는 쓰러진 부하 부활 불가).</li>
+        <li><strong>재굴림:</strong> 개별 해결(같은 주사위 여러 번 재굴림 가능, 적 주사위도 가능). 단, 이미 효과를 해결한 주사위는 재굴림 불가.</li>
+      </ul>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🔥 불(Fire) 토큰</h4>
+          <p>불 토큰을 가진 영웅/적이 <strong>활성화되자마자</strong> 토큰 1개당 <strong>🟡 노란색 주사위 1개</strong>를 굴려 <code>⚔</code> 결과마다 부상 1 부여 후 불 토큰 전부 제거. (불로 적 처치 시 XP·보상 수령 영웅은 플레이어가 선택).</p>
+        </div>
+        <div class="mini-card">
+          <h4>❄️ 냉기(Frost) 토큰</h4>
+          <ul>
+            <li><strong>영웅 / 졸개:</strong> 행동을 하려 할 때 행동 대신 <strong>냉기 토큰 1개 제거</strong>.</li>
+            <li><strong>떠돌이 몬스터:</strong> 활성화 시 냉기 <strong>2개 이상</strong>이면 활성화 전체 스킵 후 2개 제거; <strong>1개만</strong> 있으면 아무 효과 없이 1개 제거.</li>
+            <li><strong>우두머리:</strong> 활성화 시 아무 효과 없이 보유 냉기 토큰 전부 제거.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🗺️ 던전 특수 토큰 &amp; 지형 요약</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:120px;">토큰 / 지형</th><th>발동 시점 &amp; 효과 (본판 기본 규칙)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>가시 덫</strong> (뒷면)</td><td>영웅 진입 시 즉시 공개 → 표시된 부상 부여(빈 면=무해) 후 제거.</td></tr>
+          <tr><td><strong>곰 덫</strong> (뒷면)</td><td>영웅 진입 시 즉시 공개 → "행동 1 잃음"이면 <strong>현재 이동 즉시 종료 + 행동 1 상실</strong> 후 제거.</td></tr>
+          <tr><td><strong>기둥</strong></td><td>시야 미차단. 다른 구역에서 기둥 구역을 지나거나 기둥 구역을 <strong>원거리/마법 공격</strong> 시 공격자 <strong>🟠 주황 주사위 -1개</strong>.</td></tr>
+          <tr><td><strong>분수</strong> (뒷면)</td><td>상호작용(이동력 1) → 공개하여 표시량 즉시 치유(불 토큰 제거 대체 가능) 후 제거.</td></tr>
+          <tr><td><strong>일반/대형 궤짝</strong></td><td>상호작용(이동력 1) → 공개하여 표시 희귀도 아이템 <strong>일반 2장 / 대형 3장</strong> 획득 후 제거. <em>(캠페인 변경점 있음)</em></td></tr>
+          <tr><td><strong>모루</strong></td><td>상호작용(이동력 1) → 아이템 <strong>3장 버림</strong>(시작/소모품=일반 취급) → 버린 중 <strong>최저 희귀도보다 1단계 높은</strong> 보물 1장 획득(일반→희귀→특급). <em>(캠페인 변경점 있음)</em></td></tr>
+          <tr><td><strong>다리 / 심연</strong></td><td><strong>다리:</strong> 독립된 <strong>그림자 구역</strong>이자 개별 타일 취급. <strong>심연:</strong> 영웅·적 모두 진입 불가.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== TAB 2: 영웅 클래스 (11종) ==================== -->
+    <div id="tab-classes" class="tab-content" style="display:none;">
+      <div class="exp-banner shadow">
+        <h2 class="exp-title">⚔️ 비대칭 영웅 클래스 완전 가이드 (본판 6종 + 확장 5종)</h2>
+        <p class="exp-sub">모든 클래스는 고유 대시보드·토큰·덱·주머니를 사용하며 완전히 다른 미니게임처럼 플레이됩니다.</p>
+      </div>
+
+      <h2 id="sec-core-classes" class="section-header">본판 (헬스케이프) 6종 클래스</h2>
+
+      <div class="class-grid">
+        <!-- 마법사 -->
+        <div class="class-card">
+          <div class="class-header wizard">
+            <h3 class="class-title">🔮 마법사 (Wizard)</h3>
+            <span class="class-badge">주문 아뮬렛 회전</span>
+          </div>
+          <div class="class-body">
+            <ul>
+              <li><strong>세팅:</strong> 주문 아뮬렛(4구획) 준비 마커를 원하는 구획에 배치. 1레벨 기술 1장을 1구획에 올려 기본 주문 대체.</li>
+              <li><strong>진행:</strong> <strong>준비 마커가 가리키는 주문만</strong> 시전 가능. 시전 즉시 마커를 <strong>시계 방향 1칸 회전</strong>. 언제든 <strong>마나 1 소비</strong>로 시계 방향 1칸 회전 가능.</li>
+              <li><strong>공격 주문:</strong> 반드시 <strong>마법 공격 무기</strong>를 장비해야 혜택 적용. 새 기술 획득 시 아뮬렛 1구획을 덮어씀.</li>
+              <li><strong>캠페인 팁:</strong> 매 퀘스트 준비 시 주문 슬롯 재배치 가능.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 성기사 -->
+        <div class="class-card">
+          <div class="class-header paladin">
+            <h3 class="class-title">🛡️ 성기사 (Paladin)</h3>
+            <span class="class-badge">구역 축성 &amp; 축복</span>
+          </div>
+          <div class="class-body">
+            <ul>
+              <li><strong>세팅:</strong> 성기사 대시보드(3슬롯)에 축성 토큰 3개 배치. 1레벨 기술을 슬롯 1곳 아래에 배치.</li>
+              <li><strong>축성 배치:</strong> 자기 차례 행동 전후에 <strong>마나 1 소비(무료 행동)</strong>로 시야 내 구역에 축성 토큰 1개 배치. 해당 구역의 <strong>모든 영웅</strong>이 그 슬롯 아래 모든 기술 혜택 공유! 회수는 언제든 무료.</li>
+              <li><strong>축복:</strong> 매 라운드 시작 시 기술 1장을 뒷면으로 뒤집어 <strong>1라운드간 강화</strong>(동시 1장만, 라운드 종료 시 복귀).</li>
+              <li><strong>캠페인 팁:</strong> 매 퀘스트 준비 시 슬롯 간 기술 재배치 가능.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 광전사 -->
+        <div class="class-card">
+          <div class="class-header berserker">
+            <h3 class="class-title">🪓 광전사 (Berserker)</h3>
+            <span class="class-badge">분노 &amp; 3종 태세</span>
+          </div>
+          <div class="class-body">
+            <ul>
+              <li><strong>세팅:</strong> 광전사 대시보드 3태세(<strong>피의 분노</strong>: 공격 / <strong>폭주</strong>: 이동 / <strong>도발</strong>: 반격) 중 원하는 칸에 태세 토큰 배치.</li>
+              <li><strong>분노(최대 7):</strong> 부상을 입어 잃은 체력 토큰을 <strong>분노 더미</strong>로 이동(최대 7개, 초과분 버림). 각 능력 비용은 별도 지불.</li>
+              <li><strong>태세 전환:</strong> 현재 태세 아래 기술/능력만 사용 가능. 자기 차례 행동 전후에 <strong>분노 1 소비</strong>로 태세 전환.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 도적 -->
+        <div class="class-card">
+          <div class="class-header rogue">
+            <h3 class="class-title">🗡️ 도적 (Rogue)</h3>
+            <span class="class-badge">도둑질 도구 주머니</span>
+          </div>
+          <div class="class-body">
+            <ul>
+              <li><strong>세팅:</strong> 검은 시작 토큰 9개 + 1레벨 기술 표기 토큰을 주머니에 투입.</li>
+              <li><strong>진행:</strong> 매 라운드 시작 시 <strong>토큰 3개 공개</strong>(1인 모드 4개). 행동마다 토큰 1개를 '사용함'으로 뒤집음. <strong>빨강=공격 / 파랑=이동 / 초록=전체</strong> 일치 시 보너스, 불일치 시 일반 행동.</li>
+              <li><strong>특수 토큰:</strong> <strong>독 토큰</strong>은 공격 대상 적 옆에 두어 매 활성화 시작 시 독 발동(적당 1개, 처치 시 주머니 복귀). <strong>그림자 토큰</strong>은 빛 구역에서도 해당 공격을 그림자로 간주.</li>
+              <li><strong>리필:</strong> 차례 종료 시 모두 버린 더미로 → 주머니 부족 시 리셔플.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 주술사 -->
+        <div class="class-card">
+          <div class="class-header shaman">
+            <h3 class="class-title">🌿 주술사 (Shaman)</h3>
+            <span class="class-badge">4원소 &amp; 정령 소환</span>
+          </div>
+          <div class="class-body">
+            <ul>
+              <li><strong>세팅:</strong> 원소 대시보드 4트랙 맨 아래에 원소 트래커(연노랑 앞면) 배치.</li>
+              <li><strong>원소 전환:</strong> 마나를 <strong>획득</strong>할 때마다 대신 그만큼 원소 트랙 1개 상승 가능(기존 보유 마나 소비는 불가).</li>
+              <li><strong>원소 각성:</strong> 원소가 <strong>'최대' 칸</strong> 도달 시 전부 소비하고 트래커를 뒤집어 퀘스트 종료까지 <strong>영구 지속 능력</strong> 획득(트랙당 1회).</li>
+              <li><strong>화염/냉기 정령:</strong> 각 1체 소환 가능. 차례당 <strong>무료 1회 활성화</strong>(행동 소비 추가 활성화 가능), 이동력 2/공격 가능. 상호작용·문 열기·회복·아이템·그림자 주사위 불가. 처치 XP는 주술사 획득.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 순찰자 -->
+        <div class="class-card">
+          <div class="class-header ranger">
+            <h3 class="class-title">🏹 순찰자 (Ranger)</h3>
+            <span class="class-badge">화살 덱 블랙잭 (목표 7)</span>
+          </div>
+          <div class="class-body">
+            <ul>
+              <li><strong>세팅:</strong> 화살 카드 14장 셔플(화살 덱).</li>
+              <li><strong>원거리 공격마다:</strong> 화살 카드를 1장씩 공개하여 화살 아이콘 합계가 <strong>7 이상이 되거나 자발적 중단</strong>까지 진행:
+                <br>• <code>&lt; 7</code> <strong>신속한 사격:</strong> 공개 카드 모든 <strong>가운데(연노랑)</strong> 효과.
+                <br>• <code>= 7</code> <strong>완벽 명중!:</strong> 공개 카드 모든 <strong>흰색 상자</strong> 최강 효과!
+                <br>• <code>&gt; 7</code> <strong>지나친 신중!:</strong> 공개 카드 모든 <strong>빨간색 상자</strong> 페널티 효과 적용.
+              </li>
+              <li><strong>정리:</strong> 공격 후 공개 카드 버림 → <strong>순찰자 차례 종료 시</strong> 버린 화살 전부 덱에 리셔플.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h2 id="sec-exp-classes" class="section-header purple">확장 5종 클래스 &amp; 크로스 클래스 영웅</h2>
+
+      <div class="class-grid">
+        <!-- 드루이드 -->
+        <div class="class-card">
+          <div class="class-header druid">
+            <h3 class="class-title">🐻 드루이드 (Druid)</h3>
+            <span class="class-badge">드루이드 VS 베엘제붑</span>
+          </div>
+          <div class="class-body">
+            <ul>
+              <li><strong>세팅:</strong> 곰·독수리·라쿤 피규어를 드루이드 대시보드에 배치, 3개 트랙(흉포·맷집·유려) 토큰을 각 <strong>2번 칸</strong> 배치.</li>
+              <li><strong>변신 (차례당 1회):</strong> 기본/곰/독수리/라쿤 중 전환 → 피규어 교체 및 <strong>변신 효과 즉시 발동</strong>.<br>
+              • <strong>🦅 독수리:</strong> 회복·교환·상호작용·문 열기 불가.<br>
+              • <strong>🐻 곰:</strong> 회복 불가, 이동 행동당 <strong>이동력 1</strong>.<br>
+              • <strong>🦝 라쿤:</strong> 회복·공격 불가.</li>
+              <li><strong>트랙 충전:</strong> 차례 시작 시 <strong>현재 형상을 제외한</strong> 나머지 트랙 +1. 현재 형상 트랙 자원만 소비 가능(캠페인 다중 트랙 기술 예외).</li>
+              <li><strong>확장 몬스터:</strong> 떠돌이 몬스터 <strong>베엘제붑</strong>(파리 떼 토큰 사용).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 강령술사 -->
+        <div class="class-card">
+          <div class="class-header necromancer">
+            <h3 class="class-title">💀 강령술사 (Necromancer)</h3>
+            <span class="class-badge">수도사·강령술사 VS 파라곤</span>
+          </div>
+          <div class="class-body">
+            <ul>
+              <li><strong>세팅:</strong> 영혼 트랙 <code>0</code>, 구속 토큰 4개, 1~2레벨 <strong>해골 졸개 카드/피규어</strong>를 대시보드 옆에 확보.</li>
+              <li><strong>영혼 획득:</strong> 직접 처치 <code>+1</code> / 대장 처치(누구든) <code>+2</code> / 떠돌이 처치(누구든) <code>+4</code>. 한계값 <strong>4 / 8 / 14칸</strong> 도달 이상 유지 시 보너스 활성.</li>
+              <li><strong>소환수 3종:</strong>
+                <br>• <strong>해골 부하:</strong> 비영웅 취급, 행동·반응 피해 없음, 강령술사 이동 시 자동 추적.
+                <br>• <strong>되살아난 대장(1~3체):</strong> 강령술사 무기 1개 장착, 특수 능력 없음, 무료 1회 활성화(이동2/공격).
+                <br>• <strong>되살아난 떠돌이(최대 1체):</strong> 체력 <strong>1인 기준</strong>, 활성화 유형·특수 능력·<strong>적 주사위 무시</strong>(공식 FAQ), 무료 1회 활성화. 처치 XP/영혼은 강령술사 수령.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 수도사 -->
+        <div class="class-card">
+          <div class="class-header monk">
+            <h3 class="class-title">☯️ 수도사 (Monk)</h3>
+            <span class="class-badge">수도사·강령술사 VS 파라곤</span>
+          </div>
+          <div class="class-body">
+            <ul>
+              <li><strong>세팅:</strong> 초기 차크라 4장 + 1레벨 기술 획득 차크라 손에 듦. 수도사 토큰 30개 준비.</li>
+              <li><strong>차크라 순환:</strong> 자기 차례 시작 시 손에서 차크라 1장 사용 → <strong>활성 차크라</strong>. 영웅 단계 시작 시 기존 활성 차크라를 모두 <strong>버린 차크라 더미</strong>로 이동. (종류: 전투·민첩·지침 / 명상은 무소속).</li>
+              <li><strong>수도사 토큰 3종 (원하는 만큼 소비):</strong><br>
+              • <code>⚔</code> 공격 시 소비 → <code>+⚔ 1</code><br>
+              • <code>🛡️</code> 방어 시 소비 → <code>+🛡️ 1</code><br>
+              • <code>🔄</code> 전투 시 소비 → 전투 주사위 1개 재굴림.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 음유시인 -->
+        <div class="class-card">
+          <div class="class-header bard">
+            <h3 class="class-title">🎵 음유시인 (Bard)</h3>
+            <span class="class-badge">음유시인·땜장이 VS 금속 천사</span>
+          </div>
+          <div class="class-body">
+            <ul>
+              <li><strong>세팅:</strong> 연주 대시보드 맨 윗줄 왼쪽부터 <strong>코드 토큰 3개</strong>, 음표 토큰 5개 옆에 배치. 보물 덱에서 <strong>류트(일반)·사기를 드높이는 북(희귀)·천상의 플루트(특급)</strong> 별도 확보.</li>
+              <li><strong>음표 &amp; 코드:</strong> 자기 차례에 <strong>마나 3 소비</strong>로 빈 열(G/B/E 행)에 음표 1개 배치(5열 만석 시 마나 3으로 원하는 만큼 재배치, 열당 1개). 차례 시작 시 <strong>모든 코드 토큰 오른쪽 1칸 순환 이동</strong>.</li>
+              <li><strong>노래 발동:</strong> <strong>악기 장비</strong> 시 코드 토큰이 있는 열의 음표 = <strong>활성 음표</strong> → 노래 기술 조건 충족(순서 무관).</li>
+              <li><strong>악기 제작:</strong> 자기 차례에 동일 희귀도 아이템 2장 버림(무료 행동) → 치워둔 동일 희귀도 악기 장비.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 땜장이 전체 폭 카드 -->
+      <div class="class-card" style="margin-bottom:16px;">
+        <div class="class-header tinkerer">
+          <h3 class="class-title">⚙️ 땜장이 (Tinkerer) — 폭탄 · 기즈모 · 외골격 갑옷 · 자동화 기계</h3>
+          <span class="class-badge">음유시인·땜장이 VS 금속 천사</span>
+        </div>
+        <div class="class-body">
+          <div class="grid-2" style="margin:0 0 8px 0;">
+            <div>
+              <ul style="margin-bottom:0;">
+                <li><strong>💣 폭탄(소형3/대형3):</strong> 차례 중 마나 소비 또는 아이템 버림(기즈모 불가, 무료 행동)으로 배치 → <strong>적 단계 시작 시 폭발</strong>(한 구역 전부 해결 후 다음 구역).</li>
+                <li><strong>🤖 자동화 기계(수호/보초/정찰, 종류당 1체):</strong> 무료 1회 활성화(이동2/공격), 대상 지정 시 영웅 취급. 그림자 주사위 불가, 처치 XP는 땜장이 수령.</li>
+              </ul>
+            </div>
+            <div>
+              <ul style="margin-bottom:0;">
+                <li><strong>🦾 외골격 갑옷(상체/하체):</strong> 기술 표기 아이템 버림(무료 행동) → 상체(손/영웅 슬롯 덮음) 또는 하체(머리·가슴·다리·장신구 덮음) 장착. 희귀도 없음·교환/버리기 불가.</li>
+                <li><strong>🏛️ 캠페인 예외:</strong> 마을 단계 전 기즈모 전부 주머니 반납 / 외골격 각 부위는 7장 한도 중 1장 취급 / 대장장이 II·III의 모루 간주 효과 무효.</li>
+              </ul>
+            </div>
+          </div>
+          <table class="rule-table" style="margin:4px 0 0 0;">
+            <thead>
+              <tr><th>기즈모 희귀도 (라운드당 효과별 1회 · 사용 후 주머니 복귀 / 모루 제작용 대체 가능)</th><th>선택 가능 3종 소모품 효과</th></tr>
+            </thead>
+            <tbody>
+              <tr class="row-green"><td><strong>일반 (초록)</strong></td><td><strong>연막탄</strong>(전투: 재굴림 2회) · <strong>신속 조립식 날개</strong>(이동: +1 이동력) · <strong>배송 드론</strong>(교환: 구역 무관 영웅 1명과 교환)</td></tr>
+              <tr class="row-blue"><td><strong>희귀 (파랑)</strong></td><td><strong>신성한 폭탄</strong>(원거리 적 1에게 불+1 후 모든 불 🟠 주사위로 즉시 해결) · <strong>복제기</strong>(버린 소모품 1장 복구) · <strong>어둠의 구체</strong>(공격: +👤 1)</td></tr>
+              <tr class="row-purple"><td><strong>특급 (보라)</strong></td><td><strong>행운의 주화</strong>(+1 행동) · <strong>냉각 장치</strong>(원거리 적 1에게 냉기+2) · <strong>빛의 인도자 물약</strong>(같은 구역 모든 영웅 체력·마나 완전 회복)</td></tr>
+              <tr class="row-amber"><td><strong>전설 (황금)</strong></td><td><strong>연마제</strong>(공격: +🔴 2개) · <strong>일회용 방패</strong>(방어: +🟢 2개) · <strong>선물 상자</strong>(보물 주머니에서 토큰 2개 뽑아 기즈모 획득)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>🔀 어둠의 인도자 확장 — 타 클래스 구성품 사용 영웅 2명:</strong><br>
+        • <strong>빅터 (성기사):</strong> 도둑질 도구 주머니 사용 — 매 차례 도적 토큰 1개를 뽑아 <strong>추가 행동 1회</strong> 수행(일치 보너스 적용, 차례 종료 시 미사용 토큰 버림).<br>
+        • <strong>발디스 (마법사):</strong> 순찰자 화살 덱 사용 — 차례 종료 시 버린 화살 전부 덱에 리셔플.
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: 천상의 몰락 (캠페인) ==================== -->
+    <div id="tab-campaign" class="tab-content" style="display:none;">
+      <div class="exp-banner heaven">
+        <h2 class="exp-title">🏛️ 매시브 다크니스 2: 천상의 몰락 (Heavenfall) 캠페인 확장</h2>
+        <p class="exp-sub">6~10레벨 영웅 성장 · 빨간/초록 상급 주사위 · 융합 기술 · 전설 보물 · 14개 분기 퀘스트(1회 8퀘스트) &amp; 마을 시스템</p>
+      </div>
+
+      <h2 id="sec-campaign-rules" class="section-header gold">1. 캠페인 모드 세팅 &amp; 본판 대비 핵심 변경점</h2>
+      <div class="flow-bar">
+        <div class="flow-node"><strong>① 캠페인 단계</strong><span>분기 퀘스트 선택 (영웅 고정)</span></div>
+        <div class="flow-sep">→</div>
+        <div class="flow-node"><strong>② 퀘스트 단계</strong><span>캠페인 규칙 적용 · 부가 퀘스트</span></div>
+        <div class="flow-sep">→</div>
+        <div class="flow-node"><strong>③ 마을 단계</strong><span>전리품/아이템 거래 · 업적 · 보관</span></div>
+      </div>
+
+      <table class="rule-table gold-th">
+        <thead>
+          <tr><th style="width:160px;">항목</th><th>캠페인 모드 변경 규칙 (본판과 다른 점)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>레벨 &amp; 주사위</strong></td><td><strong>캠페인 레벨 토큰(1~5 / 6~10)</strong> 사용. 6~10레벨 졸개·떠돌이·졸개 아이템(6~9 특급, 10 전설) 및 <strong>🔴 빨간 공격(최대 3) / 🟢 초록 방어(최대 5)</strong> 주사위 추가.</td></tr>
+          <tr><td><strong>융합 기술 &amp; 세트</strong></td><td><strong>IV등급 기술 2장</strong> 보유 시 융합 기술 획득 가능(기존 2장 대체 없이 추가!). <strong>지옥불 세트</strong>(불 제어) &amp; <strong>어둠의 인도자 세트</strong>(그림자 강화) 추가 — 동시 1세트 능력만 활성(교환 및 장비로 전환).</td></tr>
+          <tr><td><strong>초기 보물 주머니</strong></td><td><code>일반 보물 토큰 10개 + 희귀 보물 토큰 1개</code>로 시작(레벨 토큰 옆 보물 토큰 미사용). 퀘스트 진행 보상으로 주머니 구성 갱신.</td></tr>
+          <tr><td><strong>제거할 문 카드</strong></td><td><code>보물 함정 · 배움의 방 · 유혈 의식 · 밝은 방 · 지옥의 군단 · 무기 창고</code> 6장 게임에서 제거.</td></tr>
+          <tr><td><strong>어둠 트랙 보물</strong></td><td>준비 시 보물 주머니에서 3개 뽑아 어둠 트랙 보물 칸에 배치 → 마커 도달 시 주머니 반납 후 <strong>해당 보물 카드 1장 즉시 드로우</strong>(트랙 인쇄 아이콘 무시). 퀘스트 종료 시 잔여 토큰 반납.</td></tr>
+          <tr><td><strong>전리품 &amp; 적 보상</strong></td><td>방 공개 시 전리품 토큰을 보물로 바꾸지 않고 <strong>직접 상호작용하여 수집</strong>(마을 화폐). 모든 <strong>졸개 보물 보상 = 0개 / 떠돌이 몬스터 = 1개</strong>로 일괄 고정!</td></tr>
+          <tr><td><strong>궤짝 &amp; 모루</strong></td><td><strong>궤짝:</strong> 뒤집지 않고 버린 뒤 주머니에서 <strong>일반 1개 / 대형 2개</strong> 뽑아 보물 드로우 후 토큰 반납.<br><strong>모루:</strong> 상호작용 시 모루 제거 후 현재 던전 레벨의 <strong>졸개 아이템 1장</strong> 드로우.</td></tr>
+          <tr><td><strong>퀘스트 간 유지</strong></td><td>레벨·기술 유지, <strong>승리 시 XP 유지 / 패배 시 XP 0 초기화</strong>. 2번째 퀘스트부터 영웅당 <strong>최대 7장</strong> 휴대 가능(초과분 선술집 보관 또는 덱 반납). 주문 아뮬렛/성기사 슬롯 재배치 가능.</td></tr>
+          <tr class="row-red"><td><strong>패배 &amp; 3패 규칙</strong></td><td><strong>특수 패배 추가:</strong> 어둠 트랙 <strong>뒷면 4라운드 종료</strong>까지 미승리 시 퀘스트 패배(마을 단계 생략, 전리품 전부 폐기). <strong>동일 퀘스트 3회 패배 시 캠페인 완전 패배!</strong></td></tr>
+        </tbody>
+      </table>
+
+      <div class="tip-box">
+        <strong>🤝 동료 카드 &amp; 사용 토큰:</strong> 동료는 매 퀘스트 시작 시 대동 영웅 1명 지정 → 무료 1회 활성화(이동2/공격), 대상 지정 시 영웅 취급, 처치 XP는 대동 영웅 수령. <strong>쓰러진 동료는 캠페인에서 영구 제거!</strong> <code>사용 토큰</code>이 필요한 캠페인 카드는 퀘스트 시작 시 표시량 보충(소모품이어도 토큰 소진 시 버리지 않고 유지).
+      </div>
+
+      <h2 id="sec-town" class="section-header gold">2. 마을 단계 (5개 구획) &amp; 캠페인 업적</h2>
+      <p>퀘스트 승리 후 자유 교환 + 버린 아이템 덱 리셔플 후 전리품 토큰과 아이템을 지불하여 마을을 이용합니다. <strong>마을 단계 종료 시 남은 전리품 토큰은 전부 버립니다</strong>(아이템 지불 시 잔돈 미지급).</p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>💰 아이템 희귀도별 전리품 가치 &amp; 대장간 구매</h4>
+          <table class="rule-table" style="margin-top:4px;">
+            <thead>
+              <tr><th>희귀도</th><th>판매(지불) 가치</th><th>대장간 구매 비용</th></tr>
+            </thead>
+            <tbody>
+              <tr class="row-green"><td><strong>일반 (초록)</strong></td><td>전리품 <code>1개</code></td><td>전리품 <code>2개</code></td></tr>
+              <tr class="row-blue"><td><strong>희귀 (파랑)</strong></td><td>전리품 <code>3개</code></td><td>전리품 <code>7개</code></td></tr>
+              <tr class="row-purple"><td><strong>특급 (보라)</strong></td><td>전리품 <code>9개</code></td><td>전리품 <code>21개</code></td></tr>
+              <tr class="row-amber"><td><strong>전설 (황금)</strong></td><td>전리품 <code>27개</code></td><td>전리품 <code>54개</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mini-card">
+          <h4>🏘️ 기타 마을 구획 4곳</h4>
+          <ul>
+            <li><strong>🧪 약초사 (전리품 2):</strong> 시작 아이템 중 체력/마나 물약 1개 구매(재고 한도 내).</li>
+            <li><strong>🎲 도박꾼 골목 (전리품 6 · 마을당 1회):</strong> 보물 주머니에서 토큰 1개 뽑아 일치 보물 카드 1장 획득.</li>
+            <li><strong>🔧 발명가 (전리품 81):</strong> 아무 보물 덱에서 <strong>원하는 카드 1장 직접 검색</strong> 획득 후 리셔플.</li>
+            <li><strong>🍺 선술집 (무료):</strong> 영웅 수 × 2장까지 아이템 무료 보관/출고.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🏆 천상의 몰락 캠페인 업적 (최초 달성 시 캠페인 카드 보상)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th>업적 조건</th><th>보상</th><th>비고</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>부가 퀘스트 <strong>3개</strong> 완수</td><td><code>1번</code> 캠페인 카드</td><td>마을 단계 확인</td></tr>
+          <tr><td>도박꾼 골목과 <strong>4번</strong> 상호작용</td><td><code>3번</code> 캠페인 카드</td><td>마을 단계 확인</td></tr>
+          <tr><td>마을 단계에 서로 다른 이름 물약 <strong>5장</strong> 버림</td><td><code>4번</code> 캠페인 카드</td><td>효과 미적용 버림</td></tr>
+          <tr><td><strong>어둠의 인도자 세트</strong> 상급(4개+) 달성</td><td><code>5번</code> 캠페인 카드</td><td>달성 영웅 획득</td></tr>
+          <tr><td><strong>지옥불 세트</strong> 상급(4개+) 달성</td><td><code>6번</code> 캠페인 카드</td><td>달성 영웅 획득</td></tr>
+          <tr><td>하나의 퀘스트에서 <strong>2번 패배</strong></td><td><code>7번</code> 캠페인 카드</td><td>언제든 즉시 달성 가능</td></tr>
+          <tr class="row-amber"><td><strong>비밀 업적</strong> (퀘스트 H 완수 후 해금): 천사 졸개 1무리 처치</td><td><code>2번</code> 캠페인 카드</td><td>퀘스트 H 이후</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="sec-campaign-flow" class="section-header gold">3. 14개 퀘스트 분기 구조 &amp; 최종 보스 바알베리스</h2>
+      <p><strong>캠페인 경로 (총 8퀘스트):</strong> <code>A (첫 번째 조사)</code> → <code>B / C 중 택1</code> → <strong>운명의 기로</strong> <code>D·E·F·G 중 택2</code> (※ 1인 모드는 E 선택 불가) → <code>H (미카엘 해방)</code> → <code>I / J 중 택1</code> → <strong>운명을 따라서</strong> <code>K / L / M 중 자동 분기</code> (18·19번 보유=K / 23번 보유=L / 그 외=M) → <code>N (지옥의 공작: 바알베리스)</code>.</p>
+
+      <div class="warn-box">
+        <strong>🔥 최종 보스 바알베리스 (퀘스트 N) 핵심 특수 규칙:</strong><br>
+        • <strong>관문 방어:</strong> 천상의 관문 체력 <code>70</code>. 모든 졸개는 행동 1회로 관문만 공격(방어 주사위 없음, <code>💢</code> 무시) → 관문 체력 0이면 즉시 패배. 모든 적에게 냉기 토큰은 우두머리처럼 무효화!<br>
+        • <strong>2페이즈 (격노):</strong> 초기 바알베리스 처치 시 끝나지 않고 대시보드를 <strong>격노한 면</strong>으로 뒤집어 지옥 균열에 재등장 + 떠돌이 몬스터 <strong>우리엘</strong> 출현!<br>
+        • <strong>악랄한 통치 (클래스별 디버프):</strong> 마법사(각 주문에 불1 → 사용/회전 시 마나+1 후 제거) · 주술사(뒷면 트래커 1개 앞면 복귀/없으면 최다 원소 0) · 광전사(분노 전부 상실) · 도적(주머니에서 토큰 1개 캠페인 영구 제거) · 성기사(축성 토큰 전부 회수) · 순찰자(화살 1장 지나친 신중 즉시 적용) · 음유시인(활성 음표 전부 제거) · 땜장이(아이템 3개 버림, 외골격 제외) · 강령술사(직전 한계값까지 영혼 상실) · 수도사(다음 차크라 명상 강제) · 드루이드(기본 형상 강제 복귀 + 전 트랙 -2).
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: 확장 & 크로스오버 ==================== -->
+    <div id="tab-expansions" class="tab-content" style="display:none;">
+      <div class="exp-banner">
+        <h2 class="exp-title">🐉 매시브 다크니스 2 확장팩 &amp; 크로스오버 통합 규칙</h2>
+        <p class="exp-sub">악마 드래곤 · 종말의 네 기수 · 무지개 저편 · 어둠의 인도자 · 좀비사이드 판타지 크로스오버</p>
+      </div>
+
+      <!-- 악마 드래곤 -->
+      <h2 id="sec-demon-dragon" class="section-header">🐉 1. 악마 드래곤 (Demon Dragon — 그런다크젤)</h2>
+      <p>5개 퀘스트(A→E, 단편/캠페인 겸용, 캠페인 보물 주머니 초기 <code>일반 10 + 희귀 3</code>)와 모든 게임에 범용 적용 가능한 <strong>드래곤 트랙</strong> 모듈을 추가합니다.</p>
+      <ul>
+        <li><strong>드래곤 트랙 (어둠 트랙 대체):</strong> 매 어둠 단계에 상단 일반 효과 해결 후 하단 드래곤 효과 실행:<br>
+        ① <strong>드래곤 기술 획득:</strong> 공개 3장 중 1장 선택(즉시 보충). 강력한 능력 + 부정적 효과의 양날의 검(캠페인 시 퀘스트 종료마다 덱 반납; 던전 레벨 1~10마다 캠페인 전용 기술 1장씩 추가).<br>
+        ② <strong>드래곤 표식 획득:</strong> 표시 개수만큼 표식 토큰 수령.<br>
+        ③ <strong>드래곤의 술책:</strong> KO되지 않은 영웅은 보유 표식 전부 버림 → 표식당 <code>⚫ 적 주사위 1개</code> 굴림 → 나온 <code>💥</code>마다 보유한 모든 드래곤 기술의 <strong>부정적 효과 1회씩</strong> 발동!</li>
+        <li><strong>이교도 졸개:</strong> 모든 졸개 덱 맨 위에 등급별 배치. 쓰러지면 버리지 않고 원래 덱 맨 위로 복귀(덱 셔플 시에도 빼두었다 맨 위에 배치).</li>
+        <li><strong>🌋 드래곤의 악몽 (5라운드 직후, 술책 전):</strong> KO 안 된 영웅들이 타일 <code>[D]1B</code> 용암 둥지로 소환(던전 위치에 영웅 마커 배치). 영웅당 행동 2회(빈 드래곤스톤/귀퉁이 이동, 인접 빈 스톤 줍기·놓기, 교환, 일치 룬스톤 귀퉁이 탈출) vs 드래곤 단계(적 주사위 2개: <code>0💥</code> 지진 / <code>1💥</code> 화염 숨결 / <code>2💥</code> 도약 + 최다 구역 스톤 1개 파괴 → 영웅 발판 파괴 시 KO). 타일에 스톤 0개가 되면 즉시 패배! 탈출 시 쥔 스톤 아이콘대로 드래곤 기술·보물 2~3장 획득 후 복귀하여 술책 진행.</li>
+        <li><strong>그런다크젤 우두머리전 (퀘스트 E):</strong> 룬 트랙의 <strong>활성화 룬과 일치하는 돌덩이 구역</strong>에 있어야만 공격 가능(공격 유형·시야 무관!). 드래곤이 4사분면을 이동하며, 적 단계에 다른 적(졸개 행동 1회) 먼저 활성화 후 드래곤 활성화.</li>
+      </ul>
+
+      <!-- 종말의 네 기수 -->
+      <h2 id="sec-horsemen" class="section-header purple">🐎 2. 종말의 네 기수 (Four Horsemen — 역병·기근·전쟁·죽음)</h2>
+      <p>네 기수(떠돌이 몬스터 또는 4인 동시 우두머리)와 5개 퀘스트(캠페인 시 A~D 자유 순서 후 최종전; 승리 시 해당 기수 특수 기술 영구 획득)를 추가합니다.</p>
+      <ul>
+        <li><strong>징벌 덱 (기수당 4장):</strong> 기수가 던전에 있으면 매 영웅 단계 시작 시 1장 공개(어둠 단계 시작 시 리셔플). <code>막대한 징벌</code> 공개 시 해당 기수 특수 행동 발동. (타 퀘스트에 섞을 때는 난이도상 <strong>기수 1명씩만 권장</strong>).</li>
+        <li><strong>기수 토큰:</strong> <strong>전쟁 토큰</strong>(졸개 강화, 기수 처치 시 버림) · <strong>기근/역병 토큰</strong>(<strong>치유 1마다 체력 대신 1개 제거 가능</strong>, KO 시 전부 제거).</li>
+        <li><strong>캠페인 보물 주머니 (퀘스트 순서별 고정):</strong> 1번째(일반10·희귀2) → 2번째(일반5·희귀4·특급2) → 3번째(희귀4·특급6·전설2) → 4번째(희귀2·특급6·전설3) → 5번째(특급6·전설4).</li>
+        <li><strong>종말의 전당 우두머리전 (최종전):</strong> 4기수 모두 <strong>개별 우두머리</strong> 취급(막대한 징벌 제외 3장 덱 사용, 우두머리 트랙 전진마다 교체). 기수는 강제 이동 면역이며 <code>파멸의 회전 질주</code>로 3중 고리 화살표 방향 2칸씩 이동. <strong>1기수 처치 → 바깥쪽 고리 붕괴 / 2기수 처치 → 가운데 고리 붕괴</strong>하며 전장 축소!</li>
+      </ul>
+
+      <!-- 무지개 저편 -->
+      <h2 id="sec-rainbow" class="section-header gold">🌈 3. 무지개 저편 (Rainbow Crossing — 포니콘·큐피드·곰퉁이)</h2>
+      <p>4개 퀘스트(A→D, 캠페인 보물 주머니 초기 <code>일반 10 + 희귀 3</code>)와 범용 모듈 <strong>복슬복슬 오라(60장: 일반 40 + 캠페인 20)</strong>를 추가합니다.</p>
+      <ul>
+        <li><strong>복슬복슬 오라:</strong> 졸개 출현마다 1장 뽑아 부착 → 졸개에 추가 능력 부여 &amp; 처치 시 추가 보상(보물 추가·퀘스트 내 보관·마을 단계 전용 보관). 캠페인 시 시작에 5종×2장 제거 후 던전 레벨 1~10 상승마다 2장씩 추가.</li>
+        <li><strong>곰퉁이 우두머리전 (퀘스트 D):</strong> 무지개/솥단지 구역은 빛 구역 취급. 곰퉁이에게 부상을 주려면 <strong>무지개 토큰 1개를 버려야</strong> 함(안 버리면 피해 대신 그만큼 곰퉁이의 무지개 토큰을 제거하여 솥단지에 분배). 솥단지 진입 시 무료로 무지개 토큰 수집!</li>
+      </ul>
+
+      <!-- 어둠의 인도자 & 좀비사이드 -->
+      <h2 id="sec-darkbringer-zombicide" class="section-header">🌑 4. 어둠의 인도자 &amp; 🧟 좀비사이드 판타지 크로스오버</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🌑 어둠의 인도자 확장 (Darkbringer)</h4>
+          <p>영웅 12명(빅터/발디스 포함), 졸개 2종(님프·나가), 떠돌이 6종, 정령/자동화 기계/외골격 피규어, <strong>우두머리 3종 퀘스트</strong> 수록:</p>
+          <ul>
+            <li><strong>🦂 대왕전갈:</strong> 맹독성 졸개 4무리 처치(대장당 8 XP) → 은거처 진입. <strong>같은 구역에서만 대왕전갈 대상 지정</strong> 가능! 맹독 덫(진입 시 맹독 토큰) ↔ <strong>오아시스</strong>(진입 즉시 맹독 전부 제거).</li>
+            <li><strong>🏛️ 하데스:</strong> 영웅 전원 심판 토큰 4개 수집 → 정의의 방. 일반 라운드와 <strong>최후의 심판 라운드</strong> 교대(최다 심판 영웅 체력 1 &amp; 차례 스킵, 하데스 무적, 체력 5 <strong>잔존 영혼</strong> 전부 처치 실패 시 즉시 패배!).</li>
+            <li><strong>🚣 카론:</strong> 영혼 6개 구출 후 종 울려 소환. 영웅은 영혼의 강 진입 불가하나 <strong>인접 구역에서 근거리 공격 가능</strong>. 저승길 뱃놀이에 탑승한 영웅은 강 이동마다 부상 1(첫 행동 탈출 필수). <strong>카론이 강 끝자락 이탈 시 즉시 패배!</strong></li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🧟 좀비사이드 판타지 크로스오버</h4>
+          <ul>
+            <li><strong>좀비사이드 → MD2:</strong> 흑사병/그린 호드 생존자→영웅, 어보미네이션/네크로맨서→떠돌이, 9종 좀비 무리→졸개(대장 1 + 부하 <strong>최대 6개 상한</strong>).</li>
+            <li><strong>🐉 강령술 드래곤 우두머리전:</strong> 드래곤 슬레이어 유물 3개 수집(공격 시 <code>+⚔ 1</code>). 매 적 단계 드래곤 활성화 전 <strong>취약 트랙</strong> 전진 → 일치하는 공격 유형(근거리/마법/원거리)만 공격 가능(능력/효과 부상은 가능). 소환 졸개는 행동 1회·XP 없음, <strong>졸개 처치 시마다 드래곤에 부상 5</strong>!</li>
+            <li><strong>MD2 → 좀비사이드:</strong> MD2 영웅→생존자, 7종 어보미네이션(사신·바알베리스·기수·케르베로스·케이네드라·곰퉁이·밴시 — 최소 3피해 필요, 5 XP) 추가.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 5: 공식 에라타 & FAQ ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+      <div class="exp-banner faq-b">
+        <h2 class="exp-title">⚠️ 공식 에라타 &amp; BGG / CMON 공식 FAQ (총 10건)</h2>
+        <p class="exp-sub">보드엠 한글판 공식 수정본 PDF, 규칙서 명시 예외, CMON / BoardGameGeek 공식 FAQ 검증 내역</p>
+      </div>
+
+      <h2 id="sec-faq" class="section-header">공식 에라타 &amp; 자주 묻는 규칙 재정 (Official Errata &amp; FAQ)</h2>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">한글판 공식 에라타</span> 1. 성기사의 용장 방패 (그림자처단자 세트 • 성기사 전용 • 빛)</div>
+        <div class="faq-a">
+          보드엠 공식 수정 카드(<code>매시브 다크니스 2 성기사의 용장방패 수정본.pdf</code>) 기준 정확한 카드 사양은 다음과 같습니다:<br>
+          • <strong>슬롯 / 주사위:</strong> 한손 슬롯 · 🔵 파란색 방어 주사위 <code>1개</code><br>
+          • <strong>수정 능력 텍스트:</strong> <em>(빛) 축성된 구역에 있는 영웅들은 다음 능력을 획득합니다. <strong>"전투: ⚫ 적 주사위 1개를 무시합니다."</strong></em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">CMON 공식 에라타</span> 2. 드래곤 가면 (Dragon Mask) 아이템 텍스트 정정</div>
+        <div class="faq-a">
+          기존 인쇄본에 누락된 시야 조건이 정정되었습니다. 정확한 텍스트는 <strong>"행동: 시야 내(in LoS)에 있는 적 1에게 3 [효과]를 적용합니다"</strong>로 처리해야 합니다. <em>(출처: CMON Official FAQ / BGG)</em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">공식 FAQ</span> 3. 회복 행동 및 분수 상호작용으로 불(Fire) 토큰을 제거할 수 있나요?</div>
+        <div class="faq-a">
+          <strong>예.</strong> 치유 효과와 마찬가지로, <strong>회복 행동</strong>이나 <strong>분수 토큰</strong> 상호작용으로 얻는 체력 회복량만큼 체력을 회복하는 대신 <strong>불 토큰을 제거</strong>할 수 있습니다(체력 회복과 불 토큰 제거 조합 가능). <em>(출처: CMON Official FAQ / BGG)</em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">공식 FAQ</span> 4. 졸개 대장이나 떠돌이 몬스터를 쓰러뜨렸을 때 경험치(XP) 총량은?</div>
+        <div class="faq-a">
+          처치 영웅의 기본 1 XP와 전원 보너스가 <strong>합산</strong>됩니다:<br>
+          • <strong>졸개 대장 처치:</strong> 막타 영웅 <strong>총 3 XP</strong> (1 + 2), 나머지 영웅 각 <strong>2 XP</strong>.<br>
+          • <strong>떠돌이 몬스터 처치:</strong> 막타 영웅 <strong>총 5 XP</strong> (1 + 4), 나머지 영웅 각 <strong>4 XP</strong>. <em>(출처: 본판 규칙서 p.20 &amp; BGG 공식 FAQ)</em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">공식 FAQ</span> 5. 우두머리 전투가 시작될 때 영웅이 가진 불/냉기 토큰은 유지되나요?</div>
+        <div class="faq-a">
+          <strong>아니요.</strong> 우두머리 전투가 시작되기 직전 모든 영웅은 체력·마나를 최대치로 회복하며, 보유 중인 <strong>불 토큰과 냉기 토큰을 모두 제거</strong>합니다. <em>(출처: CMON Official FAQ)</em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">공식 FAQ</span> 6. 강령술사가 떠돌이 몬스터를 되살릴 때 적 주사위도 굴리나요?</div>
+        <div class="faq-a">
+          <strong>아니요.</strong> 되살아난 떠돌이 몬스터는 <strong>적 주사위(⚫)를 완전히 무시</strong>하며, 카드에 표기된 일반 공격/방어 주사위(노랑·주황·빨강·파랑·초록)만 사용합니다. 또한 1인 플레이어 규칙으로 플레이 중이더라도 체력은 <strong>1인 영웅 기준값</strong>을 사용합니다. <em>(출처: 수도사와 강령술사 규칙서 p.3 &amp; CMON Official FAQ)</em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">공식 FAQ</span> 7. 인원별 차원문(3+ / 5+) 배치와 어둠 단계 졸개 출현 위치는?</div>
+        <div class="faq-a">
+          • <strong>차원문 배치:</strong> 1~2인은 보라색 떠돌이 차원문만 배치 / 3~4인은 <code>3+</code> 구역에 초록 일반 차원문 1개 추가 / 5~6인은 <code>5+</code> 구역에 초록 일반 차원문 1개 더 추가.<br>
+          • <strong>어둠 단계 졸개 출현:</strong> 어둠 마커가 졸개 출현 칸에 도달하면 <strong>보라색 떠돌이 차원문을 포함해 던전에 놓인 모든 차원문 구역</strong>에 졸개 1무리씩 출현합니다. <em>(출처: BGG / CMON Official FAQ)</em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">공식 FAQ</span> 8. 능력의 시점 조건(공격/방어/전투)은 언제, 몇 번 쓸 수 있나요?</div>
+        <div class="faq-a">
+          <code>공격</code>·<code>방어</code>·<code>전투</code> 시점 조건이 붙은 영웅 능력/기술/아이템은 해당 전투 시점에 <strong>전투당 1회</strong>만 사용 가능합니다(단, <code>(∞)</code> 표기나 적의 <code>💥</code> 특수 능력은 1회 굴림에서 다중 발동 가능). 시점 조건이 없는 능력은 영웅 차례 행동 전후에 언제든 사용합니다. <em>(출처: 본판 규칙서 p.28 &amp; CMON Official FAQ)</em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">공식 FAQ</span> 9. 도적이 새 기술로 토큰을 제거할 때 버린 더미에서도 제거할 수 있나요?</div>
+        <div class="faq-a">
+          <strong>예.</strong> 새로운 도적 기술을 획득하면서 도적 토큰을 제거하라는 지시를 받으면, <strong>도둑질 도구 주머니 안</strong>과 <strong>버린 도적 토큰 더미</strong> 양쪽 모두에서 원하는 토큰을 골라 제거할 수 있습니다. <em>(출처: CMON Official FAQ)</em>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">공식 FAQ</span> 10. 성기사와 마법사는 대시보드/아뮬렛 슬롯의 기술을 재배치할 수 있나요?</div>
+        <div class="faq-a">
+          일반 단편 퀘스트 도중에는 한 번 배치한 슬롯을 바꿀 수 없으나, <strong>캠페인 모드(천상의 몰락 등)에서는 매 퀘스트 준비 단계마다</strong> 마법사의 주문 아뮬렛·성기사의 대시보드 슬롯 간 기술을 자유롭게 재배치할 수 있습니다. <em>(출처: 천상의 몰락 규칙서 p.7 &amp; CMON Official FAQ)</em>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 6: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header">📝 나만의 하우스 룰 &amp; 캠페인 진행 메모</h2>
+      <p style="font-size:12.5px; color:#475569;">캠페인 세이브 기록(영웅 레벨·선술집 보관 아이템·보물 주머니 구성·획득 캠페인 카드 번호), 하우스 룰, 파티 메모를 브라우저에 영구 저장하고 JSON으로 백업/복원할 수 있습니다.</p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 천상의 몰락 3회차 캠페인 저장, 4인 파티 세팅 등)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="내용을 입력하세요... (캠페인 카드 번호, 보물 주머니 구성, 선술집 아이템 등)"></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">📤 JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">📥 JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'massive_darkness_2_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `massive_darkness_2_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>
