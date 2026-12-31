@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>고고시티 (5x5 City) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.2px;
+    line-height: 1.42;
+    color: #1e293b;
+    background-color: #f0f5f4;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #1e293b;
+    color: #5eead4;
+    border-color: #0f766e;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #134e4a;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #0d3b38;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #0f766e;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #f0fdfa;
+    border-color: #0f766e;
+    color: #134e4a;
+  }
+  .badge-game {
+    background: #f0fdfa;
+    color: #134e4a;
+    border: 1px solid #5eead4;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 360px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #0f766e;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #64748b; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #134e4a; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #f0fdfa; border-color: #0f766e; color: #134e4a; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #dc2626; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #854d0e;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #134e4a;
+    color: #ffffff;
+    outline: 2px solid #0f766e;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 15px 19px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    border: 1px solid #dbe5e3;
+  }
+  .page-divider {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #134e4a;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 17.5px;
+    font-weight: 900;
+    color: #134e4a;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.6px; color: #475569; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.8px;
+    color: #134e4a;
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #14532d 0%, #134e4a 55%, #0f4c5c 100%);
+    color: #ffffff;
+    padding: 7px 11px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 6px; font-size: 10.6px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #134e4a;
+    font-size: 10.2px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.4px; font-weight: 500; color: #f1f5f9; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 12px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 8px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #f0fdfa;
+    border-bottom: 1.5px solid #99f6e4;
+    padding: 4.5px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.green { background: #f0fdf4; border-bottom-color: #bbf7d0; }
+  .sec-head.amber { background: #fffbeb; border-bottom-color: #fde68a; }
+  .sec-head.red   { background: #fef2f2; border-bottom-color: #fecaca; }
+  .sec-head.dark  {
+    background: linear-gradient(135deg, #134e4a 0%, #0f4c5c 100%);
+    border-bottom-color: #0d3b38;
+    color: #ffffff;
+  }
+  .sec-head.forest {
+    background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+    border-bottom-color: #052e16;
+    color: #ffffff;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.8px;
+    font-weight: 800;
+    color: #134e4a;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-head.green h2  { color: #14532d; }
+  .sec-head.amber h2  { color: #92400e; }
+  .sec-head.red h2    { color: #991b1b; }
+  .sec-head.dark h2   { color: #ffffff; }
+  .sec-head.forest h2 { color: #ffffff; }
+  .sec-tag {
+    font-size: 9.3px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    white-space: nowrap;
+  }
+  .sec-head.dark .sec-tag,
+  .sec-head.forest .sec-tag {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .sec-body { padding: 6px 8.5px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 15px; }
+  .sec-body li { margin-bottom: 2.5px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 4px 0; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.2px;
+    margin-top: 3px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #cbd5e1;
+    padding: 3px 5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table th {
+    background: #f0fdfa;
+    color: #134e4a;
+    font-weight: 800;
+  }
+  table.mini-table tr:nth-child(even) td { background: #f8fafc; }
+  table.mini-table tr.r-green td { background: #f0fdf4; }
+  table.mini-table tr.r-amber td { background: #fffbeb; }
+  table.mini-table tr.r-red td   { background: #fef2f2; }
+  table.mini-table tr.r-teal td  { background: #f0fdfa; }
+
+  code {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 3px;
+    padding: 0 3.5px;
+    font-family: inherit;
+    font-size: 9.8px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .c-green { color: #166534; font-weight: 800; }
+  .c-amber { color: #92400e; font-weight: 800; }
+  .c-red   { color: #b91c1c; font-weight: 800; }
+  .c-teal  { color: #0f766e; font-weight: 800; }
+
+  .alert-strip {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3.5px solid #dc2626;
+    border-radius: 6px;
+    padding: 4.5px 7.5px;
+    font-size: 10px;
+    margin-top: 5px;
+    color: #7f1d1d;
+  }
+  .tip-strip {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #d97706;
+    border-radius: 6px;
+    padding: 4.5px 7.5px;
+    font-size: 10px;
+    margin-top: 5px;
+    color: #78350f;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+    .page-card { padding: 14px; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 9.7px; line-height: 1.32; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .flow-banner, .sec-head, .sec-head.green, .sec-head.amber, .sec-head.red, .sec-head.dark, .sec-head.forest,
+    table.mini-table th, table.mini-table tr.r-green td, table.mini-table tr.r-amber td,
+    table.mini-table tr.r-red td, table.mini-table tr.r-teal td,
+    .alert-strip, .tip-strip, .credits-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="GogoCity.html" class="btn-web">📖 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">🏙️ 5x5 City · 고고시티 v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 1: 세팅 · 12라운드 흐름 · 용어 · 1인 호칭 · 확장 계획 카드 ==================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🏙️ 고고시티 (5x5 City) — 플레이어 에이드 (1/2)</h1>
+        <div class="aid-subtitle">1~4인 · 30분 · 총 12라운드 · Hisashi Hayashi (OKAZU brand) / 한국어판 엠티에스게임즈 v1.0</div>
+      </div>
+      <div class="credits-tag">
+        <strong>공식 한국어판 규칙서 v1.0 통합</strong><br>
+        기본 규칙 + A/B면 + 확장 계획 카드 + 1인 모드
+      </div>
+    </div>
+
+    <div class="flow-banner">
+      <div class="flow-step"><span class="flow-num">1</span><div>지정 카드 뽑기 <span class="flow-sub">(1~12번 구획 공개)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">2</span><div>타일 뽑기 <span class="flow-sub">(구획 칸수 × [인원수+1] 세트)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">3</span><div>타일 배치 <span class="flow-sub">(시계방향 1세트 · 앞/뒷면 자유 · 공원 3+ 즉시 행동)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">4</span><div>다음 라운드 준비 <span class="flow-sub">(남은 1세트 주머니 복귀 · 왼쪽 전달)</span></div></div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <!-- 초기 세팅 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>⚙️ 게임 준비 &amp; 구성품 (타일 108개)</h2>
+            <span class="sec-tag">위=숲 / 아래=바다</span>
+          </div>
+          <div class="sec-body">
+            <ol>
+              <li><strong>주머니:</strong> 건물 타일 108개 모두 넣고 섞기. <em>(공장18·주택18·상점18·회사18·역10·창고8·시청8·학교6·분수4 / 뒷면=공원)</em></li>
+              <li><strong>구획 카드 결정:</strong> 지정 카드 12장 섞어 1장 뽑기 → 해당 <strong>도시 번호(1~12)</strong>의 구획 카드를 인원수만큼 준비.</li>
+              <li><strong>개인 세팅:</strong> 마을 보드판 1장 + 구획 카드 1장(<strong>숲이 위, 바다가 아래</strong>) + 공원 행동 토큰 1개.</li>
+              <li><strong>건물 카드:</strong> 1~10번 순서대로 중앙 배치(A/B면 자유 조합, <strong>초플 전체 A면 권장</strong>).</li>
+              <li><strong>지정 카드 재셔플:</strong> 12장 전체를 다시 섞어 더미 구성.</li>
+              <li><strong>확장(선택):</strong> 계획 카드 12장 섞어 <strong>1장 앞면 공개</strong>.</li>
+              <li><strong>시작 플레이어:</strong> 가장 최근에 시장과 만난 사람(주머니 보유).</li>
+            </ol>
+            <div class="tip-strip">
+              <strong>상품 아이콘 4종 (전기·식품·의류·약품):</strong> <code>1.공장</code> · <code>3.상점</code> · <code>6.창고</code> 타일에만 표시됩니다.
+            </div>
+          </div>
+        </div>
+
+        <!-- 배치 규칙 & 공원 행동 -->
+        <div class="sec-box">
+          <div class="sec-head green">
+            <h2>🧩 타일 배치 · 공원 행동 · 종료 &amp; 동점</h2>
+            <span class="sec-tag">12R 후 점수 계산</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>세트 수:</strong> 1인 <code>2세트</code> / 2인 <code>3세트</code> / 3인 <code>4세트</code> / 4인 <code>5세트</code>. 각 세트는 해당 구획 칸 수(1~3칸)만큼 뽑기.</li>
+              <li><strong>배치 규칙:</strong> 지정 구획 각 칸에 1개씩 배치. 세트 내 타일 순서는 자유이며, 각 타일을 <strong>앞면(건물)</strong> 또는 <strong>뒷면(공원)</strong>으로 선택 배치.</li>
+              <li><strong>공원 행동 (게임 중 1회):</strong> 보드에 <strong>처음으로 공원 3개 이상</strong> 놓인 <strong>즉시</strong> 토큰 반납 및 실행 여부 결정(미실행 시에도 토큰 반납, 이후 불가).
+                <br>• <code>10-A</code>: 보드 타일 2장 위치 교환 <em>(앞/뒷면 전환 불가)</em>
+                <br>• <code>10-B</code>: 주머니 2장 뽑아 1장을 보드 타일 1장과 교체 <em>(기존·미선택 주머니 복귀)</em></li>
+              <li><strong>종료 &amp; 동점:</strong> 12R 끝나면 4단계 생략 후 <code>1~10번</code>(+계획 카드) 합산. <strong>동점:</strong> <code>1.공장 → 2.주택 → 3.상점 → … → 10.공원</code> 순으로 비교(전부 동점 시 무승부).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 핵심 용어 & 1인 모드 -->
+        <div class="sec-box">
+          <div class="sec-head amber">
+            <h2>📐 핵심 용어 6종 &amp; 👤 1인 모드 호칭</h2>
+            <span class="sec-tag">1인: 매 라운드 2세트</span>
+          </div>
+          <div class="sec-body">
+            <p style="font-size:10px;"><strong>가로줄:</strong> 가로 5칸 / <strong>세로줄:</strong> 세로 5칸 / <strong>대각 줄:</strong> 대각 5칸(2줄) / <strong>외곽:</strong> 바깥 16칸 / <strong>인접:</strong> 상하좌우 1칸(대각 제외) / <strong>체인:</strong> 같은 종류 인접 그룹(9-A는 공원+분수 통합 체인).</p>
+            <table class="mini-table">
+              <thead>
+                <tr><th>기본 점수</th><th>확장 점수</th><th>호칭</th><th>기본 점수</th><th>확장 점수</th><th>호칭</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-green"><td><strong>100+</strong></td><td><strong>110+</strong></td><td><strong>전설의 시장</strong></td><td>60~69</td><td>70~79</td><td>평범한 시장</td></tr>
+                <tr class="r-teal"><td>90~99</td><td>100~109</td><td>상당히 우수한 시장</td><td>50~59</td><td>60~69</td><td>일일 시장</td></tr>
+                <tr><td>80~89</td><td>90~99</td><td>좋은 시장</td><td class="c-red">≤49</td><td class="c-red">≤59</td><td>노력이 필요한 시장</td></tr>
+                <tr><td>70~79</td><td>80~89</td><td>보통의 시장</td><td colspan="3" style="color:#64748b;">1인 게임도 다인 규칙과 동일</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열: 확장 계획 카드 12종 + 주의사항 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>📋 확장 규칙: 계획 카드 12종 전체 요약</h2>
+            <span class="sec-tag">1장 공개 · 종료 시 합산</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table" style="margin-top:0;">
+              <thead>
+                <tr><th style="width:28px; text-align:center;">#</th><th>점수 조건 및 체크 포인트</th></tr>
+              </thead>
+              <tbody>
+                <tr><td style="text-align:center;"><strong>1</strong></td><td>보드에 배치된 타일 중 <strong>가장 개수가 많은 종류의 타일 개수 × 2점</strong></td></tr>
+                <tr class="r-green"><td style="text-align:center;"><strong>2</strong></td><td><strong>공원 개수 × 1점</strong> <em>(분수 제외)</em></td></tr>
+                <tr><td style="text-align:center;"><strong>3</strong></td><td><strong>정확히 2개</strong>의 같은 종류 타일로 이루어진 체인 개수 <strong>× 2점</strong></td></tr>
+                <tr><td style="text-align:center;"><strong>4</strong></td><td><strong>정확히 3개</strong>의 같은 종류 타일로 이루어진 체인 개수 <strong>× 3점</strong></td></tr>
+                <tr><td style="text-align:center;"><strong>5</strong></td><td><strong>4개 이상</strong>의 같은 종류 타일로 이루어진 체인 개수 <strong>× 3점</strong></td></tr>
+                <tr class="r-amber"><td style="text-align:center;"><strong>6</strong></td><td><strong>대각 줄</strong>마다 5칸의 건물 타일 종류가 전부 다르면 <strong>4점</strong> (최대 8점)</td></tr>
+                <tr class="r-amber"><td style="text-align:center;"><strong>7</strong></td><td><strong>가로줄</strong>마다 5칸의 건물 타일 종류가 전부 다르면 <strong>3점</strong> (최대 15점)</td></tr>
+                <tr class="r-amber"><td style="text-align:center;"><strong>8</strong></td><td><strong>세로줄</strong>마다 5칸의 건물 타일 종류가 전부 다르면 <strong>3점</strong> (최대 15점)</td></tr>
+                <tr class="r-teal"><td style="text-align:center;"><strong>9</strong></td><td><strong>공장·상점·주택·회사</strong> 1개씩 구성된 세트당 <strong>3점</strong> <em>(인접 불필요)</em></td></tr>
+                <tr><td style="text-align:center;"><strong>10</strong></td><td><strong>한가운데(3행 3열)</strong> 타일과 동일한 타일 개수 <strong>× 1점</strong> <em>(중앙 타일 포함!)</em></td></tr>
+                <tr><td style="text-align:center;"><strong>11</strong></td><td><strong>가장 왼쪽 세로줄 + 가장 오른쪽 세로줄</strong>의 타일 종류 수 <strong>× 2점</strong></td></tr>
+                <tr><td style="text-align:center;"><strong>12</strong></td><td><strong>가운데 9칸(3×3)</strong>에 있는 타일 종류 수 <strong>× 2점</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head red">
+            <h2>⚠️ 필수 규칙 주의 &amp; 한국어판 규칙서 오기 정정</h2>
+            <span class="sec-tag">에러플 방지</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>분수 ≠ 공원:</strong> <code>10. 공원</code>의 공장 초과 감점 시 분수는 공원으로 세지 않습니다! (반면 <code>9. 분수</code> 점수 계산 시에는 공원+분수 합산)</li>
+              <li><strong>자기 자신 포함 3곳:</strong> <code>6-A 창고</code>(자기 상품 아이콘 포함) · <code>9-A/B 분수</code>(자기 자신 포함) · <code>계획 카드 10번</code>(정중앙 타일 포함).</li>
+              <li><strong>9-A 분수 중복 합산:</strong> 공원+분수 체인 안에 분수가 2개 이상 있으면 <strong>각 분수마다</strong> 체인 크기만큼 점수 합산 (분수당 최대 8점).</li>
+              <li><strong>규칙서 오기 정정 2건:</strong>
+                <br>• p.8 <code>8-B 학교</code> 카드 일러스트 <code>×8</code> → 실제 타일은 <strong>6개(<code>×6</code>)</strong>.
+                <br>• p.5 <code>2-A 주택</code> 예시(인접 공장+공원) → <strong>A 불만족 · B 만족</strong>으로 2점 (본문 A/B 표기 뒤바뀜, 점수 동일).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: 10종 건물 카드 A면 vs B면 완전 점수표 ==================== -->
+  <div class="page-card page-divider">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🏗️ 고고시티 (5x5 City) — 10종 건물 A/B면 점수 참조표 (2/2)</h1>
+        <div class="aid-subtitle">세팅 시 건물별로 A면/B면 자유 조합 가능 · 초플은 전체 A면 권장 · 1번부터 10번 순서대로 점수 계산</div>
+      </div>
+      <div class="credits-tag">
+        <strong>건물 점수 한눈에 보기</strong><br>
+        공장(18) · 주택(18) · 상점(18) · 회사(18) · 역(10)<br>
+        창고(8) · 시청(8) · 학교(6) · 분수(4) · 공원(뒷면)
+      </div>
+    </div>
+
+    <div class="sec-box">
+      <div class="sec-head forest">
+        <h2>🏙️ 건물 카드 1~10번 A면 vs B면 완전 비교표</h2>
+        <span class="sec-tag">상품 아이콘: 1.공장 · 3.상점 · 6.창고</span>
+      </div>
+      <div class="sec-body" style="padding:5px 7px;">
+        <table class="mini-table" style="margin-top:0; font-size:10.3px;">
+          <thead>
+            <tr>
+              <th style="width:92px;">건물 (개수)</th>
+              <th style="width:44%;">A면 (기본 추천)</th>
+              <th style="width:44%;">B면 (변형 규칙)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="r-teal">
+              <td><strong>1. 공장</strong> (18)<br><span class="c-teal">[상품 아이콘]</span></td>
+              <td><strong>보드 위 공장 총 개수</strong><br><code>1→3 / 2→8 / 3→13 / 4→19 / 5→24 / 6+→30점</code></td>
+              <td><strong>공장 1개마다</strong><br>• 외곽(바깥 16칸): <strong>5점</strong> / 내부(가운데 9칸): <strong>2점</strong></td>
+            </tr>
+            <tr>
+              <td><strong>2. 주택</strong> (18)</td>
+              <td><strong>주택 1개마다</strong><br>A) 인접 공장 없음 &amp; B) 인접 공원 있음<br>→ <strong>둘 다 만족 5점</strong> / <strong>하나만 만족 2점</strong> / 둘 다 X 0점</td>
+              <td><strong>주택 1개마다</strong><br>A) 인접 주택 있음 &amp; B) 인접 공원 있음<br>→ <strong>둘 다 만족 5점</strong> / <strong>하나만 만족 2점</strong> / 둘 다 X 0점</td>
+            </tr>
+            <tr class="r-amber">
+              <td><strong>3. 상점</strong> (18)<br><span class="c-teal">[상품 아이콘]</span></td>
+              <td><strong>가로줄마다 상점 수 합산</strong><br><code>1→2 / 2→6 / 3→11 / 4→16 / 5→25점</code></td>
+              <td><strong>세로줄마다 상점 수 합산</strong><br><code>1→2 / 2→6 / 3→11 / 4→16 / 5→25점</code></td>
+            </tr>
+            <tr>
+              <td><strong>4. 회사</strong> (18)</td>
+              <td><strong>회사 체인마다 회사 개수 합산</strong><br><code>1→2 / 2→6 / 3→11 / 4→16 / 5→23 / 6+→30점</code></td>
+              <td><strong>회사가 1개+ 있는 가로줄의 총 개수</strong><br><code>1→2 / 2→6 / 3→10 / 4→15 / 5→20점</code></td>
+            </tr>
+            <tr>
+              <td><strong>5. 역</strong> (10)</td>
+              <td><strong>역 1개마다</strong> 동일 세로·가로줄에<br>• <strong>다른 역 없음: 4점</strong> / 다른 역 있음: 1점</td>
+              <td><strong>역 1개마다</strong> 동일 세로·가로줄에<br>• <strong>다른 역 있음: 4점</strong> / 다른 역 없음: 1점</td>
+            </tr>
+            <tr class="r-teal">
+              <td><strong>6. 창고</strong> (8)<br><span class="c-teal">[상품 아이콘]</span></td>
+              <td><strong>창고 1개마다</strong> 동일 상품 아이콘 건물당 <strong>1점</strong><br><em>※ 창고 자체에 그려진 아이콘도 포함!</em></td>
+              <td><strong>창고 1개마다</strong> 동일 상품 아이콘의 공장·상점이<br>• <strong>둘 다 있음: 4점</strong> / <strong>한 쪽만 있음: 2점</strong></td>
+            </tr>
+            <tr>
+              <td><strong>7. 시청</strong> (8)</td>
+              <td><strong>시청 1개마다</strong> 인접 4칸의 <strong>건물 종류 수</strong><br><code>1종→1 / 2종→2 / 3종→3 / 4종→4점</code></td>
+              <td><strong>시청 1개마다</strong> 인접 4칸 중 <strong>공장·상점·회사·주택 개수</strong><br><code>1개→1 / 2개→2 / 3개→3 / 4개→4점</code></td>
+            </tr>
+            <tr>
+              <td><strong>8. 학교</strong> (6)</td>
+              <td><strong>학교 1개마다</strong><br>• 인접한 <strong>주택</strong>이 1개 이상 있으면 <strong>4점</strong></td>
+              <td><strong>학교 1개마다</strong><br>• 인접한 <strong>회사</strong>가 1개 이상 있으면 <strong>4점</strong></td>
+            </tr>
+            <tr class="r-green">
+              <td><strong>9. 분수</strong> (4)</td>
+              <td><strong>분수 1개마다</strong> (공원+분수) 체인 타일 1개당 <strong>1점</strong><br><em>(자신 포함, 분수당 최대 8점 / 동일 체인 분수별 각각 합산)</em></td>
+              <td><strong>분수 1개마다</strong> 보드 전체 (공원+분수) 총 개수(자신 포함)<br><code>1→1 / 2~3→2 / 4~5→3 / 6~7→4 / 8+→5점</code> (최대 5점)</td>
+            </tr>
+            <tr class="r-red">
+              <td><strong>10. 공원</strong><br>(타일 뒷면)</td>
+              <td><strong>공원 행동 (세 번째 공원 배치 즉시, 1회):</strong><br>보드 위 타일 2장의 위치 교환 <em>(앞/뒷면 전환 불가)</em></td>
+              <td><strong>공원 행동 (세 번째 공원 배치 즉시, 1회):</strong><br>주머니에서 2장 뽑아 1장을 보드 타일 1장과 교체</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="alert-strip" style="margin-top:7px;">
+          <strong>⚠️ 10. 공원 공통 감점 — <code>공장 개수 − 공원 개수</code> (분수는 공원이 아님! 공장이 더 많을 때만 감점):</strong>
+          <table class="mini-table" style="margin-top:4px; background:#ffffff; text-align:center;">
+            <tr>
+              <th style="text-align:center; width:130px;">차이 (공장 − 공원)</th>
+              <th style="text-align:center;">≤ 0</th>
+              <th style="text-align:center;">1</th>
+              <th style="text-align:center;">2</th>
+              <th style="text-align:center;">3</th>
+              <th style="text-align:center;">4</th>
+              <th style="text-align:center;">5</th>
+              <th style="text-align:center;">6+</th>
+            </tr>
+            <tr>
+              <td style="text-align:center;"><strong>감점</strong></td>
+              <td style="text-align:center;"><strong>0</strong></td>
+              <td style="text-align:center;" class="c-red">-2</td>
+              <td style="text-align:center;" class="c-red">-4</td>
+              <td style="text-align:center;" class="c-red">-7</td>
+              <td style="text-align:center;" class="c-red">-11</td>
+              <td style="text-align:center;" class="c-red">-16</td>
+              <td style="text-align:center;" class="c-red"><strong>-22</strong></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!matches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function jump(n) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (n + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const t = (q || '').trim();
+        if (!t) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, t)); });
+        if (matches.length) jump(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); jump(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => jump(idx - 1));
+      nextBtn.addEventListener('click', () => jump(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

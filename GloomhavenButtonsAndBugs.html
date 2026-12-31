@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>글룸헤이븐: 단추와 곤충 (Gloomhaven: Buttons &amp; Bugs) – 통합 웹 매뉴얼 &amp; 아이템·FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f3f1f7;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #d8cde8;
+      box-shadow: 0 4px 16px rgba(46, 16, 101, 0.1);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #fde68a;
+      border-color: #6d28d9;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #3b1d5e;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #2e1065;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #5b21b6;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-bnb {
+      background: #f5f3ff;
+      color: #3b1d5e;
+      border: 1px solid #c4b5fd;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 360px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #6d28d9;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(109, 40, 217, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #4c1d95;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #f5f3ff;
+      border-color: #6d28d9;
+      color: #3b1d5e;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #d8cde8;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #faf8ff;
+      color: #3b1d5e;
+      border-color: #8b5cf6;
+    }
+    .tab-btn.active {
+      background: #3b1d5e;
+      color: #fef08a;
+      border-color: #2e1065;
+      box-shadow: 0 2px 8px rgba(59, 29, 94, 0.3);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #ede9fe;
+      color: #3b1d5e;
+    }
+    .tab-btn.active .tab-count {
+      background: #6d28d9;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(46, 16, 101, 0.07);
+      border: 1px solid #e2dce9;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #3b1d5e;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: #2e1065;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.purple  { background: #f5f3ff; color: #3b1d5e; border-color: #c4b5fd; }
+    .pill.emerald { background: #ecfdf5; color: #065f46; border-color: #6ee7b7; }
+    .pill.amber   { background: #fef3c7; color: #78350f; border-color: #fcd34d; }
+    .pill.crimson { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #faf8ff;
+      border: 1px solid #e2dce9;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #4c1d95;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #d8cde8;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #f5f3ff;
+      border-color: #6d28d9;
+      color: #2e1065;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #2e1065;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #6d28d9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.emerald {
+      color: #065f46;
+      border-bottom-color: #059669;
+    }
+    h2.section-header.crimson {
+      color: #7f1d1d;
+      border-bottom-color: #b91c1c;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #3b1d5e;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #2e1065;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #2e1065 0%, #4c1d95 58%, #14532d 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 100px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 12.8px; color: #fef08a; }
+    .flow-node span { font-size: 11px; color: #f8fafc; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 15px; }
+
+    /* 어두운 배너 (고대비 h2/h3/h4 직접 지정) */
+    .dark-banner {
+      background: linear-gradient(135deg, #2e1065 0%, #4c1d95 55%, #1e3a5f 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .dark-banner.emerald {
+      background: linear-gradient(135deg, #064e3b 0%, #065f46 55%, #3b1d5e 100%);
+    }
+    .dark-banner.crimson {
+      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 55%, #3b1d5e 100%);
+    }
+    .dark-banner .banner-title,
+    .dark-banner h2,
+    .dark-banner h3 {
+      margin: 0 0 6px 0;
+      font-size: 18.5px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .dark-banner .banner-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f1f5f9;
+    }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.7px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #f5f3ff;
+      color: #2e1065;
+      font-weight: 800;
+    }
+    .rule-table th.dark-th {
+      background: #3b1d5e;
+      color: #ffffff;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #faf9fc;
+    }
+    .row-purple td  { background: #f5f3ff !important; }
+    .row-emerald td { background: #ecfdf5 !important; }
+    .row-amber td   { background: #fffbeb !important; }
+    .row-red td     { background: #fef2f2 !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-left: 4px solid #6d28d9;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #2e1065;
+    }
+    .bnb-diff-box {
+      background: #faf5ff;
+      border: 1px solid #c4b5fd;
+      border-left: 4px solid #7c3aed;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #2e1065;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-purple  { color: #5b21b6; font-weight: 800; }
+    .c-emerald { color: #065f46; font-weight: 800; }
+    .c-amber   { color: #92400e; font-weight: 800; }
+    .c-red     { color: #b91c1c; font-weight: 800; }
+    .c-blue    { color: #1d4ed8; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-purple  { background: #ede9fe; color: #3b1d5e; border: 1px solid #c4b5fd; }
+    .bt-emerald { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .bt-amber   { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-red     { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-slate   { background: #e2e8f0; color: #0f172a; border: 1px solid #94a3b8; }
+
+    /* 2단 / 3단 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #faf9fc;
+      border: 1px solid #d8cde8;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 13.8px;
+      font-weight: 800;
+      color: #2e1065;
+      border-bottom: 1px solid #e2dce9;
+      padding-bottom: 5px;
+    }
+    .header-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .header-card-top {
+      padding: 8px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+      background: linear-gradient(135deg, #2e1065 0%, #5b21b6 100%);
+    }
+    .header-card-top.emerald { background: linear-gradient(135deg, #064e3b 0%, #047857 100%); }
+    .header-card-top.crimson { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
+    .header-card-top.amber   { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
+    .header-card-top .hc-title,
+    .header-card-top h3,
+    .header-card-top h4 {
+      margin: 0;
+      font-size: 13.8px;
+      font-weight: 900;
+      color: #ffffff;
+      border: none;
+      padding: 0;
+    }
+    .header-card-top .hc-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fef08a;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+    }
+    .header-card-body {
+      padding: 10px 13px;
+      font-size: 12.6px;
+    }
+
+    /* 원소 배지 */
+    .elem-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      margin: 2px;
+    }
+    .el-fire  { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .el-ice   { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+    .el-air   { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+    .el-earth { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .el-light { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+    .el-dark  { background: #1e1b4b; color: #ffffff; border: 1px solid #4338ca; }
+    .el-wild  { background: linear-gradient(90deg, #3b1d5e, #065f46); color: #fef08a; border: 1px solid #2e1065; }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #d8cde8;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #faf8ff;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #2e1065;
+      border-bottom: 1px solid #e2dce9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #3b1d5e;
+      color: #ffffff;
+      outline: 2px solid #7c3aed;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #faf8ff;
+      border: 1px solid #e2dce9;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #6d28d9;
+      box-shadow: 0 0 0 2px rgba(109, 40, 217, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #3b1d5e;
+      color: #ffffff;
+      border: 1px solid #2e1065;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #5b21b6; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #f5f3ff; border-color: #6d28d9; color: #2e1065; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #d8cde8;
+      border-left: 4px solid #3b1d5e;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #2e1065; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .dark-banner, .header-card-top, .rule-table th,
+      .info-box, .bnb-diff-box, .warn-box, .tip-box, .badge-type, .pill,
+      .elem-chip, .row-purple td, .row-emerald td, .row-amber td, .row-red td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="GloomhavenButtonsAndBugs_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-bnb">🪲 단추와 곤충</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·상태·아이템·몬스터 AI 검색 (/ 키)..." autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" title="이전 (Shift+Enter)" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" title="다음 (Enter)" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-items">
+      <span>🎒 아이템 색인</span>
+      <span class="tab-count">42</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 에라타 &amp; FAQ</span>
+      <span class="tab-count">9</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+    <div class="game-hero">
+      <h1 class="game-hero-title">🪲 글룸헤이븐: 단추와 곤충 <span style="font-size:15px; font-weight:700; color:#6d28d9;">(Gloomhaven: Buttons &amp; Bugs)</span></h1>
+      <p class="game-hero-subtitle">마법으로 단추만 하게 작아진 용병의 1인용 초소형 전술 전투 캠페인 — 양면(A/B) 능력 카드 4장 관리, 주사위 공격 수정치 표, 20개 시나리오 &amp; 42종 아이템 완전 통합 참조표</p>
+      <div class="meta-pills">
+        <span class="pill purple">👤 1인 전용 (솔로 캠페인)</span>
+        <span class="pill emerald">⏱ 시나리오당 약 20분</span>
+        <span class="pill amber">⚔️ 6개 클래스 · 20 시나리오</span>
+        <span class="pill">✍️ Joe Klipfel, Nikki Valens</span>
+        <span class="pill crimson">📘 규칙서 v1.1 (2026.07.31) · BGG #393672</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-overview" class="chip-link">1. 개요·구성품</a>
+        <a href="#sec-setup" class="chip-link">2. 시나리오 준비·레벨</a>
+        <a href="#sec-terrain" class="chip-link">3. 지형 5종</a>
+        <a href="#sec-round" class="chip-link">4. 라운드 흐름·주도권</a>
+        <a href="#sec-cards" class="chip-link">5. 양면 카드·소실</a>
+        <a href="#sec-combat" class="chip-link">6. 공격·수정치 표</a>
+        <a href="#sec-abilities" class="chip-link">7. 능력·원소·강제이동</a>
+        <a href="#sec-conditions" class="chip-link">8. 상태 7종·보너스</a>
+        <a href="#sec-rest" class="chip-link">9. 휴식·피해무효화·탈진</a>
+        <a href="#sec-monster" class="chip-link">10. 몬스터 AI·정예</a>
+        <a href="#sec-item-rules" class="chip-link">🎒 아이템 규칙·42종 색인</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 에라타 &amp; FAQ</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+
+      <!-- 섹션 1: 게임 개요 및 구성품 -->
+      <h2 id="sec-overview" class="section-header">1. 게임 개요 &amp; 구성품</h2>
+      <p><strong>《글룸헤이븐: 단추와 곤충》</strong>은 마법으로 작아진 용병이 미니어처 세계에서 20개의 선형 시나리오를 돌파하며 원래 크기로 돌아가는 <strong>1인용 전술 카드 전투 캠페인 게임</strong>입니다. 6개의 캐릭터 클래스(난투꾼 등) 중 하나를 선택해 시작하며, 시나리오 레벨에 따라 능력 카드를 레벨 2로 강화하고 공격 수정치 표와 아이템을 조합합니다.</p>
+
+      <div class="bnb-diff-box">
+        <strong>🟣 원작 《글룸헤이븐 / 프로스트헤이븐》과 다른 《단추와 곤충》 고유 시스템 핵심 5가지:</strong>
+        <ul style="margin:6px 0 0 0;">
+          <li><strong>양면 능력 카드 4장:</strong> 모든 카드는 A면으로 시작 → 사용 후 B면으로 뒤집어 손 복귀 → B면 사용 후 버림 더미.</li>
+          <li><strong>공격 수정치 표 + 주사위:</strong> 덱 대신 6행×3열(<code>-</code>, <code>○</code>, <code>+</code>) 수정치 표에 주사위를 굴려 적용하고, <strong>매 공격마다 큐브를 1행 아래로 이동</strong>.</li>
+          <li><strong>즉시 가용 원소:</strong> 별도 원소판 없이 <strong>손·사용 중·활성화 영역 카드</strong> 및 <strong>굴린 몬스터 행동</strong>에 보이는 원소를 라운드당 각 1회 즉시 소비.</li>
+          <li><strong>피해 무효화 3선택:</strong> 손 A면 1장 버리기 / 손 B면 2장 버리기 / 손·버린 더미 1장 소실 중 택1.</li>
+          <li><strong>시나리오 카드 일체형 아이템:</strong> 클리어·건너뛴 이전 시나리오 카드 상/하단의 아이템 중 매 시나리오마다 자유롭게 교체 장착.</li>
+        </ul>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📦 구성품 목록 (부록 A)</h4>
+          <ul style="margin-bottom:0;">
+            <li>플레이 방법 배우기 1권 / 아이콘 참조 카드 1장</li>
+            <li>캐릭터 카드 6장 · 플라스틱 캐릭터 미니어처 6개</li>
+            <li>능력 카드 48장 (클래스당 Lv.1 4장 + Lv.2 4장)</li>
+            <li>수정치 카드 14장 · 수정치 보드 2개 (갈색/빨간색)</li>
+            <li>몬스터 카드 10장 · 몬스터 보드 4개</li>
+            <li>시나리오 카드 22장 (표지·수집가 + 시나리오 1~20)</li>
+            <li>체력 다이얼 5개 · 상태 토큰 24개</li>
+            <li>플라스틱 큐브 10개 · 커스텀 주사위 1개 (<code>-</code>, <code>○</code>, <code>+</code>)</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🧙 캐릭터 선택 시 준비물</h4>
+          <ul style="margin-bottom:0;">
+            <li><strong>캐릭터 카드:</strong> 앞면(레벨별 최대 체력 표 &amp; 상태 토큰 공간) / 뒷면(배경, 능력 카드 및 Lv.2 강화 매칭 목록)</li>
+            <li><strong>캐릭터 미니어처 &amp; 갈색 체력 다이얼</strong></li>
+            <li><strong>능력 카드:</strong> 해당 클래스 Lv.1 4장 + Lv.2 4장</li>
+            <li><strong>갈색 공격 수정치 보드(+흰색 큐브)</strong> 및 <strong>고급 수정치 카드 2장(양면, Lv.2~5)</strong></li>
+            <li><strong>초심자 추천:</strong> <em>난투꾼</em>으로 시나리오 1(무례한 환영) 입문 권장</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 섹션 2: 시나리오 시작 및 성장 -->
+      <h2 id="sec-setup" class="section-header">2. 시나리오 시작 12단계 &amp; 레벨 성장</h2>
+      <p>시나리오는 <strong>시나리오 시작하기 → 시나리오 진행하기(라운드 반복) → 시나리오 종료하기</strong>의 3단계로 진행됩니다. 각 시나리오를 시작할 때마다 아래 12단계를 순서대로 준비합니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:8%;">순서</th>
+            <th style="width:26%;">준비 단계</th>
+            <th>세부 실행 내용</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1~2</strong></td><td>시나리오 선택 &amp; 항목 읽기</td><td>시나리오 카드를 찾아 <strong>번호·이름·레벨</strong>, 소개, 몬스터 목록, 특수 규칙, <strong>목표</strong>를 읽음 (결말은 완료 후 읽음).</td></tr>
+          <tr><td><strong>3~4</strong></td><td>몬스터 준비 &amp; 지도 뒤집기</td><td>등장하는 몬스터 유형별 카드를 가져오고, 시작 시나리오 효과를 처리/기억한 뒤 시나리오 카드를 <strong>지도 면</strong>으로 뒤집음.</td></tr>
+          <tr><td><strong>5</strong></td><td>몬스터 보드 &amp; 큐브 배치</td><td>각 몬스터 카드를 몬스터 보드에 넣고 <strong>가운데 <code>○</code> 슬롯</strong>에 흰색 큐브 1개 배치. <strong>정예 몬스터</strong>는 <strong><code>-</code> 슬롯에 흰색 큐브 1개 추가</strong>.</td></tr>
+          <tr><td><strong>6</strong></td><td>지도 피규어 배치</td><td>지도 칸에 표시된 색상에 맞춰 각 몬스터 큐브를 배치하고, 시작 칸에 캐릭터 미니어처 배치.</td></tr>
+          <tr><td><strong>7</strong></td><td>공격 수정치 보드 설정</td><td>캐릭터·몬스터 수정치 보드의 맨 위 슬롯에 흰색 큐브 배치. 시나리오 Lv.2 이상이면 캐릭터 <strong>레벨 수정치 카드</strong> 장착. (몬스터 난이도는 기본 "보통"이나 원하는 난이도 카드로 변경 가능)</td></tr>
+          <tr><td><strong>8~9</strong></td><td>토큰 &amp; 아이템 장착</td><td>상태 토큰·주사위·아이콘 참조 카드를 곁에 두고, 해금된 아이템 중 장착 제한 내에서 가져갈 아이템을 선택해 캐릭터 카드 아래 배치.</td></tr>
+          <tr class="row-purple"><td><strong>10</strong></td><td>능력 카드 강화 (Lv.1→2)</td><td>캐릭터의 Lv.1 능력 카드 4장 중 <strong>(시나리오 레벨 − 1)장</strong>을 골라 대응하는 Lv.2 카드로 교체. 모두 <strong>A면</strong>으로 손에 듦.</td></tr>
+          <tr><td><strong>11~12</strong></td><td>체력 설정 &amp; 잔여 효과</td><td>캐릭터(캐릭터 카드 하단 해당 레벨 최대 체력)와 각 몬스터 체력 다이얼을 최대치로 설정. 남은 시나리오 효과 적용.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>📈 시나리오 레벨별 캐릭터 성장표 (빠른 참조 p.30)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th>시나리오 레벨</th>
+            <th>Lv.1</th>
+            <th>Lv.2</th>
+            <th>Lv.3</th>
+            <th>Lv.4</th>
+            <th>Lv.5</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>강화할 능력 카드 수 (Lv.1 → Lv.2)</strong></td><td>0장</td><td>1장</td><td>2장</td><td>3장</td><td>4장 (전체)</td></tr>
+          <tr><td><strong>캐릭터 공격 수정치 카드 레벨</strong></td><td>기본 표 (1)</td><td>Lv.2 면</td><td>Lv.3 면</td><td>Lv.4 면</td><td>Lv.5 면</td></tr>
+          <tr class="row-amber"><td><strong>장착 가능 🎒 소형 아이템 수 <code>⌈레벨/2⌉</code></strong></td><td><strong>1개</strong></td><td><strong>1개</strong></td><td><strong>2개</strong></td><td><strong>2개</strong></td><td><strong>3개</strong></td></tr>
+          <tr><td><strong>최대 체력 수치</strong></td><td colspan="5">캐릭터 카드 하단 표에서 현재 시나리오 레벨 아래 빨간색 숫자 적용</td></tr>
+        </tbody>
+      </table>
+      <div class="tip-box">
+        <strong>💡 매 시나리오 자유 리스펙:</strong> 어떤 카드를 레벨 2로 강화할지, 그리고 해금된 아이템 중 무엇을 장착할지는 <strong>매 시나리오를 시작할 때마다 자유롭게 다시 선택</strong>할 수 있습니다. (단, 각 시나리오 카드에 인쇄된 2개의 아이템 중 한 번에 1개만 장착 가능)
+      </div>
+
+      <!-- 섹션 3: 지형 5종 -->
+      <h2 id="sec-terrain" class="section-header emerald">3. 지형 5종 &amp; 칸 정의</h2>
+      <p>지형 유형은 그림이 아니라 <strong>타일의 색깔 테두리</strong>로 정의됩니다. 색깔 테두리가 없으면 <strong>지형이 없는 칸</strong>, 피규어가 없으면 <strong>점유되지 않은 칸</strong>, 둘 다 해당하면 <strong>빈 칸</strong>입니다.</p>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:16%;">지형 유형</th>
+            <th style="width:14%;">칸 판정</th>
+            <th>이동·공격·특수 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>🟩 장애물</strong></td>
+            <td>지형 있음</td>
+            <td><strong>비행</strong> 또는 <strong>도약</strong>(통과만 가능, 장애물 위 종료 불가)이 아니면 진입 불가. <strong>사정거리는 장애물을 통과해 셀 수 있으며 원거리 공격을 막지 않음.</strong></td>
+          </tr>
+          <tr>
+            <td><strong>🟪 험난지형</strong></td>
+            <td>지형 있음</td>
+            <td>진입 시 <strong>이동 수치 2</strong> 소모. 단, <strong>비행</strong>·<strong>도약</strong>(마지막 칸 포함)·<strong>밀기/당기기</strong>는 험난지형을 완전히 무시(1칸 취급).</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>🟧 위험지형</strong></td>
+            <td>지형 있음</td>
+            <td><strong>비행</strong> 또는 <strong>도약 통과</strong>를 제외하고 진입 시(도약 종료 포함) 지도에 명시된 효과(예: 1 피해, 상태 등) 적용. 턴 시작·이탈 시에는 미발동. <strong>이동불가 위험지형</strong>을 피규어가 점유 중이면 다른 피규어의 이동 결정 시 <strong>장애물로 취급</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>⬜ 압력판</strong></td>
+            <td><strong>빈 칸</strong></td>
+            <td>발동 조건과 효과는 시나리오 특수 규칙에 따름. <strong>빈 칸으로 간주</strong>(생성 등 배치 가능).</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>🟨 목표물</strong></td>
+            <td><strong>피규어(점유)</strong></td>
+            <td>공격·보호 대상. <strong>모든 상태와 강제 이동에 면역</strong>. 피규어로 간주(점유 칸, 장애물 아님, 통과 불가). 표적 선정 시 <strong>주도권 99</strong>로 간주하나 턴은 진행하지 않음.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 섹션 4: 라운드 흐름 & 주도권 -->
+      <h2 id="sec-round" class="section-header">4. 라운드 5단계 진행 &amp; 주도권 결정</h2>
+      <div class="flow-bar">
+        <div class="flow-node"><strong>① 라운드 시작</strong><span>생성 등 시나리오 효과</span></div>
+        <div class="flow-sep">➜</div>
+        <div class="flow-node"><strong>② 카드 선택</strong><span>2장 선택(주도권 1장)<br>또는 긴 휴식(99)</span></div>
+        <div class="flow-sep">➜</div>
+        <div class="flow-node"><strong>③ 주도권 결정</strong><span>몬스터 유형별 주사위<br>낮은 수치부터 진행</span></div>
+        <div class="flow-sep">➜</div>
+        <div class="flow-node"><strong>④ 피규어 턴</strong><span>캐릭터(상단1+하단1)<br>&amp; 몬스터 턴 수행</span></div>
+        <div class="flow-sep">➜</div>
+        <div class="flow-node"><strong>⑤ 라운드 종료</strong><span>종료 효과 · 보너스 해제<br>짧은 휴식(선택)</span></div>
+      </div>
+
+      <ol>
+        <li><strong>라운드 시작 효과:</strong> 몬스터 생성 등 시나리오 규칙의 라운드 시작 효과 적용 (순서 무관, 단 모든 생성은 동시에 처리).</li>
+        <li><strong>카드 선택:</strong> 손에서 능력 카드 2장을 선택하고 그중 1장을 <strong>주도권 카드</strong>로 지정(어떤 카드를 상단/하단으로 쓸지는 지금 결정하지 않아도 됨). 대신 손+버린 더미가 2장 이상이면 <strong>긴 휴식(주도권 99)</strong> 선언 가능.</li>
+        <li><strong>주도권 결정:</strong> 지도에 최소 1마리 이상 존재하는 <strong>각 몬스터 유형마다 주사위 1회 굴림</strong> → 해당 결과 열(<code>-</code>, <code>○</code>, <code>+</code>)로 몬스터 보드 흰색 큐브 이동.
+          <ul>
+            <li><strong>정예 몬스터:</strong> 굴린 결과 <strong>이외의 두 열</strong>에 흰색 큐브 1개씩 배치 → 두 주도권에서 <strong>라운드당 2턴</strong> 진행(1번째 턴에 1번째 표시 행동, 2번째 턴에 2번째 표시 행동).</li>
+            <li><strong>진행 순서:</strong> 가장 낮은 주도권 → 가장 높은 주도권 순.</li>
+            <li><strong>동률 처리:</strong> 캐릭터와 몬스터 주도권이 같으면 <strong>캐릭터가 먼저 행동</strong>. 같은 유형·등급 몬스터는 <strong>숫자 오름차순</strong>으로 행동.</li>
+          </ul>
+        </li>
+        <li><strong>캐릭터와 몬스터 턴:</strong> 주도권 순서대로 각 피규어가 턴 수행.</li>
+        <li><strong>라운드 종료:</strong> ① 라운드 종료 효과 발동 → ② 활성화 영역의 <strong>라운드 보너스</strong> 카드 회수(A면→B면으로 손 복귀 / B면→버림 / 소실 아이콘→소실 더미) → ③ 손+버린 더미 2장 이상이면 <strong>짧은 휴식</strong> 선택 가능. (라운드 기록이 필요하면 여분 몬스터 체력 다이얼 활용)</li>
+      </ol>
+
+      <!-- 섹션 5: 양면 능력 카드 & 소실 -->
+      <h2 id="sec-cards" class="section-header">5. 캐릭터 턴 · 양면 능력 카드 · 소실 &amp; 필수 조건</h2>
+      <div class="grid-2">
+        <div class="header-card">
+          <div class="header-card-top">
+            <h4 class="hc-title">🃏 양면 카드 순환 (A면 ↔ B면)</h4>
+            <span class="hc-badge">핵심 루프</span>
+          </div>
+          <div class="header-card-body">
+            <ul style="margin-bottom:0;">
+              <li>자신의 턴에 선택한 2장 중 <strong>1장의 상단 행동 + 다른 1장의 하단 행동</strong>을 원하는 순서로 수행 (상단 2개·하단 2개 불가, 주도권 카드 제약 없음).</li>
+              <li><strong>A면 사용 후:</strong> <strong>B면으로 뒤집어 손으로 복귀</strong> (즉시 B면 원소 사용 가능).</li>
+              <li><strong>B면 사용 후:</strong> <strong>버려진 카드 더미</strong>(캐릭터 왼쪽)로 이동.</li>
+              <li><strong>기본 행동 대체:</strong> 카드 내용을 포기하고 언제든 상단은 <code>공격 2</code>, 하단은 <code>이동 2</code>로 사용 가능 (이 경우 소실/활성화 아이콘 없는 것으로 취급해 정상 뒤집기/버림).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="header-card">
+          <div class="header-card-top crimson">
+            <h4 class="hc-title">🔥 소실 · 회수 불가 · 필수 발동(!)</h4>
+            <span class="hc-badge">주의 규칙</span>
+          </div>
+          <div class="header-card-body">
+            <ul style="margin-bottom:0;">
+              <li><strong>소실 행동:</strong> 소실 아이콘이 있는 행동을 일부라도 수행하면 <strong>소실 더미</strong>(캐릭터 오른쪽)로 이동. 활성화 보너스 소실 카드도 만료 시 소실 더미로 이동.</li>
+              <li><strong>회수 불가 소실:</strong> 특수 아이콘이 있는 소실 행동은 시나리오 종료까지 어떤 방법으로도 회수 불가 → 소실 더미에 <strong>180도 거꾸로</strong> 놓아 구분.</li>
+              <li><strong>필수 발동 조건 (<code>!</code> 상자):</strong> 해당 행동의 어느 부분이라도 수행하면 건너뛸 수 없음(부정적 효과, 소실 아이콘, 활성화 아이콘 등). 그 외 일반 캐릭터 능력은 건너뛰기 가능.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>📌 카드 영역 배치 가이드:</strong> 버린 카드 더미 = 캐릭터 카드 <strong>왼쪽</strong> · 소실 더미 = 캐릭터 카드 <strong>오른쪽</strong> · 활성화 영역 = 캐릭터 카드 <strong>위쪽</strong> · 장착 아이템 = 캐릭터 카드 <strong>아래쪽</strong> · 손 패 = 별도 분리 보관.
+      </div>
+
+      <!-- 섹션 6: 공격 & 공격 수정치 표 -->
+      <h2 id="sec-combat" class="section-header crimson">6. 공격 · 공격 수정치 표 &amp; 이익/불이익</h2>
+      <p>사정거리가 없으면 <strong>근접 공격(사정거리 1)</strong>, 사정거리가 명시되면 거리와 무관하게 <strong>원거리 공격</strong>입니다. 하나의 공격 능력에 여러 대상이 있으면 <strong>각 대상마다 별도로 주사위를 굴려</strong> 수정치와 피해를 계산합니다.</p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>⚔️ 공격 수정 순서 (반드시 1→2→3 순)</h4>
+          <ol style="margin-bottom:0;">
+            <li><strong>공격 보너스·페널티 적용:</strong> 카드/아이템의 <code>±X 공격</code> 및 대상의 <strong>중독(+1 공격)</strong> 합산.</li>
+            <li><strong>공격 수정치 주사위 굴림:</strong> 현재 큐브 행 × 주사위 열(<code>-</code>, <code>○</code>, <code>+</code>) 적용.
+              <ul>
+                <li><code>⊘(무효)</code>: 최종 공격 수치를 0으로 만듦.</li>
+                <li><code>2×(치명)</code>: 현재 공격 수치를 2배로 만듦.</li>
+              </ul>
+            </li>
+            <li><strong>대상 방어 적용:</strong> 대상의 누적 <strong>방어</strong> 수치에서 공격자의 <strong>관통</strong> 수치를 뺀 만큼 공격 수치 감소.</li>
+            <li><strong>피해 적용 또는 무효화:</strong> 산출된 최종 피해만큼 체력 감소 (캐릭터는 능력 또는 카드 버리기/소실로 무효화 가능).</li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>🎲 공격 수정치 표 &amp; 큐브 규칙</h4>
+          <ul style="margin-bottom:0;">
+            <li><strong>표준 기본 표 (18칸 = 6행×3열):</strong> <code>+0</code> 6개, <code>+1</code> 4개, <code>-1</code> 4개, <code>+2</code> 1개, <code>-2</code> 1개, <code>2×</code> 1개, <code>⊘</code> 1개. (캐릭터 1개 / 모든 몬스터 공용 1개)</li>
+            <li><strong>큐브 이동 (매우 중요!):</strong> <strong>각 공격 직후</strong> 흰색 큐브를 1행 아래로 이동 (맨 아래면 맨 위로 순환). 다중 대상 공격 시 대상마다 이동!</li>
+            <li><strong>선 이동 팁:</strong> 잊기 쉽다면 시나리오 시작 시 큐브를 <strong>맨 아래 칸</strong>에 두고, <em>먼저 1칸 내린 뒤</em> 그 행을 참조하는 방식 권장.</li>
+            <li><strong>적용 범위:</strong> 오직 <strong>공격</strong>에만 적용 (위험지형·반격·부상·피해 입기 등 비공격 피해에는 미적용).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>⚖️ 이익·불이익 &amp; 공격 효과 적용 시점</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:24%;">구분</th>
+            <th>적용 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-emerald">
+            <td><strong>이익 (Advantage)</strong></td>
+            <td>주사위를 <strong>2번 굴려 더 좋은 결과</strong>(<code>- &lt; ○ &lt; +</code>)를 현재 행에 적용. 중첩 불가.</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>불이익 (Disadvantage)</strong></td>
+            <td>주사위를 <strong>2번 굴려 더 나쁜 결과</strong>를 현재 행에 적용. <strong>인접한 적에 대한 모든 원거리 공격은 자동 불이익.</strong> 이익과 불이익이 동시에 있으면 상쇄(1회 굴림).</td>
+          </tr>
+          <tr>
+            <td><strong>관통 X (Pierce)</strong></td>
+            <td>피해 처리 중 대상의 방어 보너스를 X만큼 무시. 여러 관통 효과는 합산 적용.</td>
+          </tr>
+          <tr>
+            <td><strong>공격 효과 시점</strong></td>
+            <td>
+              <strong>피해 처리 동안:</strong> <code>+X 공격</code>, <code>관통</code><br>
+              <strong>공격 처리 후 (반격보다 먼저):</strong> <code>상태</code>, <code>강제 이동(밀기/당기기)</code>, 기타 공격 효과 — <strong><code>⊘</code> 등으로 피해가 0이어도 적용!</strong> (단, 대상이 죽거나 탈진·면역이면 미적용)<br>
+              <strong>공격 완전 처리 후 (반격 이후):</strong> <code>+X 대상(추가 공격)</code> 및 공격에 부속된 별도 능력(예: 치료).
+            </td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>선택 시점 주의</strong></td>
+            <td>카드/아이템의 추가 효과 건너뛰기는 <strong>주사위를 굴리기 전에</strong> 결정해야 함. 반면 <strong>공격 수정치 표에서 나온 추가 효과</strong>는 주사위를 굴린 후 적용 여부를 선택 가능.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 섹션 7: 능력·원소·강제이동·조종·회수 -->
+      <h2 id="sec-abilities" class="section-header">7. 핵심 능력 · 원소 · 범위 효과 · 강제 이동 · 조종</h2>
+      <p>행동 내의 여러 능력은 구분선으로 나뉘며 <strong>항상 위에서 아래로 순서대로</strong> 수행합니다. 다른 능력을 처리하는 도중에는 새 능력을 수행할 수 없습니다(공격 수정치 추가 효과 제외).</p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🏃 이동 · 도약 · 비행</h4>
+          <ul style="margin-bottom:0;">
+            <li><strong>이동 X:</strong> 이동 수치 1당 인접 1칸 이동. 아군 통과 가능 / 적·장애물·목표물 통과 불가. 점유되지 않은 칸에서 종료해야 하며, 최소 1칸 진입해야 이동 수행으로 인정. 남은 이동 수치는 소멸.</li>
+            <li><strong>도약 (Jump):</strong> <strong>마지막 칸을 제외</strong>하고 적·장애물·목표물·위험지형 무시. <strong>험난지형은 마지막 칸 포함 완전 무시.</strong> 장애물 위 종료 불가, 위험지형 위 종료 시 효과 받음.</li>
+            <li><strong>비행 (Flying):</strong> 활성화 보너스. 마지막 칸 포함 모든 적·장애물·목표물·지형(험난/위험) 완전 무시. 단, 다른 피규어가 점유한 칸에서 종료 불가.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🎯 대상 · 사정거리 · 범위 효과</h4>
+          <ul style="margin-bottom:0;">
+            <li><strong>대상 지정 능력 (5종만 해당):</strong> <code>공격</code>, <code>상태</code>, <code>치료</code>, <code>강제 이동</code>, <code>조종</code>. 유효한 대상이 없으면 사용 불가. 기본 대상 수는 1. 같은 능력으로 같은 피규어를 중복 지정 불가.</li>
+            <li><strong>아군/적/자신:</strong> 피규어는 자기 자신의 아군이 아님. 자신 칸은 인접으로 취급.</li>
+            <li><strong>범위 효과 (AoE):</strong> 회전·반전 허용. <strong>회색 칸</strong>=자신 위치(회색 포함 공격은 무조건 <strong>근접 공격</strong>), <strong>빨간 칸</strong>=대상 칸(사정거리 내에 빨간 칸 최소 1개만 포함되면 되며, 그 칸이 비어 있어도 가능). <code>+1 대상</code> 시 범위 밖 사정거리 내 추가 1명만 지정(전체 범위 재적용 아님).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>✨ 원소 (Elements) — 단추와 곤충 전용 규칙</h3>
+      <p>
+        <span class="elem-chip el-fire">🔥 불</span>
+        <span class="elem-chip el-ice">❄️ 얼음</span>
+        <span class="elem-chip el-air">🌪️ 바람</span>
+        <span class="elem-chip el-earth">🌿 대지</span>
+        <span class="elem-chip el-light">☀️ 빛</span>
+        <span class="elem-chip el-dark">🌑 어둠</span>
+        <span class="elem-chip el-wild">🌈 만능 (6원소 중 택1)</span>
+      </p>
+      <ul>
+        <li><strong>사용 가능 조건:</strong> <strong>손에 든 카드, 이번 라운드 사용한 카드, 활성화 영역 카드, 굴린 몬스터 행동</strong>에 해당 원소 유입 아이콘이 <strong>현재 보이는 상태</strong>이고 이번 라운드에 아직 소비되지 않았다면 즉시 소비 가능. (각 유입당 라운드당 최대 1회, 소비 여부는 여분 큐브/토큰으로 표시)</li>
+        <li><strong>즉시 소멸·생성:</strong> 카드가 버려지거나 소실되거나 뒤집히면 그 면의 원소는 즉시 사용 불가. 반대로 A면→B면으로 뒤집거나 손으로 회수하면 새로 보이는 면의 원소가 즉시 사용 가능해짐! 굴린 몬스터 행동의 원소는 해당 유형 몬스터가 여럿이어도 1회만 사용 가능하며, 그 유형이 전멸하면 즉시 사용 불가.</li>
+        <li><strong>만능 / 혼합 원소:</strong> 만능 아이콘은 6원소 중 아무 1개, 혼합 원소(한 테두리에 2원소)는 둘 중 1개를 의미(둘 다 아님). 하나의 소비 칸에 여러 원소가 나열되면 전부 소비해야 발동.</li>
+      </ul>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:16%;">능력</th>
+            <th>세부 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>💨 밀기 / 당기기</strong><br>(강제 이동)</td>
+            <td><strong>밀기 X:</strong> 매 칸 행동 피규어로부터 거리가 멀어지도록 최대 X칸 이동. <strong>당기기 X:</strong> 매 칸 가까워지도록 최대 X칸 이동. 캐릭터 수행 시 방향·거리 자유 결정; <strong>몬스터 수행 시 방향은 플레이어가 결정하되 가능한 최대치 이동.</strong> 험난지형 무시, 이동불가 상태여도 강제 이동 가능, 위험지형 진입 시 효과 발동(비행 제외). 여러 밀기/당기기는 합산.</td>
+          </tr>
+          <tr>
+            <td><strong>🌀 조종 (Control)</strong></td>
+            <td>몬스터에게 1개 이상의 능력을 강제 수행시킴(플레이어가 결정). 조종 중 그 몬스터는 플레이어의 적을 자신의 적으로 취급. 이동 조종=강제 이동 취급(이동불가·경로 없음 시 불가). 공격 조종=몬스터 자신의 공격 수정치 표 사용(무장해제·대상 없음 시 불가). 굴린 행동에 해당 능력이 없어도 조종 가능. 별도 턴으로 취급하지 않음.</td>
+          </tr>
+          <tr>
+            <td><strong>💚 치료 X</strong></td>
+            <td>현재 체력을 X 회복(최대 체력 초과 불가). 이미 최대 체력이어도 상태 제거를 위해 치료 가능. 1회 치료로 <strong>부상+중독 동시 제거</strong> 가능하나, <strong>중독이 있으면 체력 회복은 막힘</strong>(중독만 제거).</td>
+          </tr>
+          <tr>
+            <td><strong>🔄 회수 (Recover)</strong></td>
+            <td>긍정적 비대상 지정 능력. 손·버린 더미·소실 더미에서 지정 매수 이하의 카드를 선택해 <strong>A면으로 손에 복귀</strong>(회수 불가 소실 카드는 제외).</td>
+          </tr>
+          <tr>
+            <td><strong>💥 피해 입기</strong></td>
+            <td>공격이 아닌 직접 피해. 방어·수정치 등 어떤 것으로도 수정되지 않으며 비대상 지정 능력.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 섹션 8: 상태 7종 & 활성화 보너스 -->
+      <h2 id="sec-conditions" class="section-header">8. 상태 7종 &amp; 활성화 보너스 (방어·반격)</h2>
+      <p>동일 상태는 중복 보유 불가(재획득 시 지속 시간만 초기화). 자발적 제거 불가. "다음 턴 종료 시 제거" 상태를 자신의 턴 중에 얻으면 즉시 적용되고 <strong>다음 턴 종료 시</strong> 제거됩니다(모든 턴 종료 효과 해결 후 제거).</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:16%;">상태</th>
+            <th style="width:10%;">분류</th>
+            <th style="width:24%;">제거 시점</th>
+            <th>효과</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-emerald">
+            <td><strong>👻 투명</strong></td>
+            <td><span class="badge-type bt-emerald">긍정</span></td>
+            <td>다음 턴 종료 시</td>
+            <td>적의 대상 지정 능력의 대상이 될 수 없음(비대상 지정 능력은 영향받음). 아군과는 정상 상호작용. 캐릭터가 투명 시 몬스터는 "표적 없음"으로 이동·공격 불가.</td>
+          </tr>
+          <tr class="row-emerald">
+            <td><strong>💪 강화</strong></td>
+            <td><span class="badge-type bt-emerald">긍정</span></td>
+            <td>다음 턴 종료 시</td>
+            <td>모든 공격에 <strong>이익</strong> 획득.</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>🩸 부상</strong></td>
+            <td><span class="badge-type bt-red">부정</span></td>
+            <td><strong>치료</strong> 받을 때</td>
+            <td>자신의 턴 시작마다 <strong>1 피해</strong> (방어 무시). 치료 시 부상 제거 + 정상 체력 회복.</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>☠️ 중독</strong></td>
+            <td><span class="badge-type bt-red">부정</span></td>
+            <td><strong>치료</strong> 받을 때</td>
+            <td>자신을 대상으로 한 모든 공격에 <strong>+1 공격</strong> 추가. 치료 시 중독은 제거되나 <strong>체력 증가는 방지됨</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>⛓️ 이동불가</strong></td>
+            <td><span class="badge-type bt-amber">부정</span></td>
+            <td>다음 턴 종료 시</td>
+            <td>어떠한 이동 능력도 수행 불가 (밀기·당기기 강제 이동은 여전히 가능).</td>
+          </tr>
+          <tr>
+            <td><strong>🚫 무장해제</strong></td>
+            <td><span class="badge-type bt-amber">부정</span></td>
+            <td>다음 턴 종료 시</td>
+            <td>어떠한 공격도 수행 불가. (무장해제된 몬스터는 근접 공격을 하는 것처럼 이동은 함)</td>
+          </tr>
+          <tr>
+            <td><strong>❓ 혼란</strong></td>
+            <td><span class="badge-type bt-amber">부정</span></td>
+            <td>다음 턴 종료 시</td>
+            <td>모든 공격에 <strong>불이익</strong> 획득.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>🛡️ 활성화 보너스 (라운드 보너스 / 지속 보너스 · 방어 · 반격)</h3>
+      <ul>
+        <li><strong>라운드 보너스 vs 지속 보너스:</strong> 라운드 보너스는 라운드 종료 시 만료, 지속 보너스는 해제하거나 조건 충족 시까지 유지. 두 보너스 모두 <strong>다른 능력 처리 중이 아니라면 언제든 자발적으로 해제 가능</strong>.</li>
+        <li><strong>활성화 영역 카드의 위치 취급:</strong> 해제 시 이동할 영역(A면=손, B면=버린 더미, 소실 아이콘=소실 더미)에 있는 것으로도 취급 → 휴식 최소 조건(2장) 및 피해 무효화에 활용 가능!</li>
+        <li><strong>방어 X (Shield):</strong> 들어오는 공격 피해를 X 감소(모든 공격 보너스·수정치 적용 후 적용). 여러 방어는 누적. 비공격 피해(부상·반격·위험지형·피해 입기)에는 미적용, 공격 부가 효과 무효화 불가.</li>
+        <li><strong>반격 X (Retaliate):</strong> 공격과 모든 공격 효과(밀기·당기기 포함)가 해결된 후, 공격자가 지정 사정거리(미명시 시 인접) 내에 있으면 X 피해. 공격/대상 지정이 아니므로 <strong>방어 무시</strong>. 공격으로 반격 피규어가 죽거나 탈진하면 미발동. 여러 반격은 사정거리 내에서 하나의 피해 원천으로 누적.</li>
+      </ul>
+
+      <!-- 섹션 9: 휴식·피해무효화·탈진·종료 -->
+      <h2 id="sec-rest" class="section-header crimson">9. 휴식 · 피해 무효화 · 탈진 &amp; 시나리오 종료</h2>
+      <p>휴식은 <strong>손 + 버려진 카드 더미</strong>(소실 아이콘 없는 활성화 지속 보너스 카드 포함)에 <strong>총 2장 이상</strong>의 카드가 있어야 수행할 수 있으며, 항상 카드 1장을 소실합니다.</p>
+
+      <div class="grid-2">
+        <div class="header-card">
+          <div class="header-card-top amber">
+            <h4 class="hc-title">⚡ 짧은 휴식 (Short Rest)</h4>
+            <span class="hc-badge">라운드 종료 시</span>
+          </div>
+          <div class="header-card-body">
+            <ol style="margin-bottom:0;">
+              <li>버려진 카드 더미의 모든 카드를 손으로 회수하고, 손의 모든 B면 카드를 <strong>A면으로 뒤집음</strong>.</li>
+              <li>손에서 <strong>무작위로 카드 1장을 소실</strong>.</li>
+              <li><strong>재추첨(1회):</strong> 소실 카드를 지키고 싶다면 <strong>1 피해를 받고</strong> 대신 다른 무작위 카드 1장을 소실 (짧은 휴식당 1회만 가능).</li>
+            </ol>
+          </div>
+        </div>
+        <div class="header-card">
+          <div class="header-card-top emerald">
+            <h4 class="hc-title">🏕️ 긴 휴식 (Long Rest)</h4>
+            <span class="hc-badge">주도권 99 · 턴 전체</span>
+          </div>
+          <div class="header-card-body">
+            <ol style="margin-bottom:0;">
+              <li>카드 선택 단계에서 선언(카드 미사용), 주도권 99에 턴 진행.</li>
+              <li>버린 더미 모두 회수 + 손의 모든 B면→A면 뒤집기 + <strong>원하는 카드 1장 소실(필수)</strong>.</li>
+              <li><code>치료 2, 자신</code> 수행(선택).</li>
+              <li><strong>소진된 모든 아이템 회수(선택)</strong> — 회수한 같은 턴에도 즉시 사용 가능.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <strong>🛡️ 카드 버리기/소실로 피해 무효화 (하나의 피해 원천 완전 무효화 — 3가지 중 택1):</strong>
+        <ol style="margin:6px 0 6px 0;">
+          <li>손에서 원하는 <strong>A면 카드 1장 버리기</strong></li>
+          <li>손에서 원하는 <strong>B면 카드 2장 버리기</strong></li>
+          <li>손 또는 버려진 카드 더미에서 원하는 <strong>카드 1장 소실</strong></li>
+        </ol>
+        <small>※ 아직 자신의 턴 전이라면 이번 라운드에 선택한 2장의 카드는 손/버린 더미에 없으므로 사용 불가! 피해를 무효화해도 상태·강제 이동 등 부가 효과는 그대로 적용됩니다.</small>
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:22%;">항목</th>
+            <th>조건 및 처리</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-red">
+            <td><strong>💀 탈진 (패배)</strong></td>
+            <td>① <strong>체력 없음:</strong> 체력 다이얼이 0에 도달한 경우.<br>② <strong>카드 없음:</strong> 라운드 시작 시 손에 사용할 카드가 2장 미만이고, 손+버린 더미에 휴식할 카드도 2장 미만인 경우.<br>→ 탈진 시 즉시 시나리오 패배!</td>
+          </tr>
+          <tr>
+            <td><strong>🏁 시나리오 종료</strong></td>
+            <td>목표 달성 또는 패배 발동 시 <strong>현재 라운드가 끝날 때까지 계속 진행</strong> 후 종료. <strong>같은 라운드에 완료와 패배가 동시 발생하면 패배</strong>로 간주.<br>종료 후(승패 무관): 모든 카드·아이템 회수, 체력 최대 재설정, 모든 상태 제거. 완료 시 결말을 읽고 다음 시나리오 진행(패배 시 재도전).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 섹션 10: 몬스터 AI & 정예 몬스터 -->
+      <h2 id="sec-monster" class="section-header">10. 몬스터 턴 AI 가이드 &amp; 정예 몬스터 (부록 B)</h2>
+      <p>1인용 게임이므로 <strong>플레이어가 유일한 표적</strong>입니다. 같은 유형 몬스터는 모두 굴린 행동 열의 능력만 위에서 아래로 숫자 오름차순으로 수행합니다(목록에 이동/공격이 없으면 수행하지 않음).</p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🧭 1~2단계: 초기 확인 &amp; 경로 우선순위</h4>
+          <ol style="margin-bottom:0;">
+            <li><strong>상태·능력 확인:</strong>
+              <ul>
+                <li><strong>무장해제</strong> 또는 <strong>공격 능력 없음</strong> → 단일 대상 근접 공격을 하는 것처럼 이동(공격은 안 함).</li>
+                <li><strong>이동불가</strong> → 모든 이동 능력 무시(다른 능력은 수행).</li>
+              </ul>
+            </li>
+            <li><strong>표적 없음:</strong> 플레이어가 <strong>투명</strong>하거나, 무한 이동을 가정해도 공격 칸 경로가 막혀 있으면 <strong>이동·공격 모두 하지 않음</strong>(단, 방어·치료 등 기타 능력은 수행).</li>
+            <li><strong>경로 우선순위 (1→2 순):</strong>
+              <ul>
+                <li><strong>1순위:</strong> <strong>위험지형을 가장 적게 발동</strong>시키는 경로 (10칸 돌아가야 하더라도 위험지형 회피!).</li>
+                <li><strong>2순위:</strong> 최소한의 이동 수치가 필요한 최단 경로.</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>👹 3단계: 이동·공격·기타 능력·생성</h4>
+          <ul style="margin-bottom:0;">
+            <li><strong>이동:</strong> 현재 턴 공격을 최대화하는 최소 이동만 사용. 공격 불가 시 공격 칸까지 경로를 단축할 수 있을 때만 이동. 인접한 원거리 공격 몬스터는 가능하면 불이익을 피하도록 <strong>멀어지게 이동</strong>. 모호하면 플레이어가 결정.</li>
+            <li><strong>활성화 보너스:</strong> 몬스터 카드 하단 지속 보너스는 상시 활성 / 굴린 행동의 라운드 보너스는 <strong>그 몬스터의 턴이 끝난 후부터</strong> 라운드 종료까지 활성(누적).</li>
+            <li><strong>치료 / 긍정 상태:</strong> 치료는 사정거리 내 <strong>잃은 체력이 가장 큰</strong> 자신/아군. 긍정 상태는 아직 미보유 중 <strong>가장 가까운</strong> 아군(동률 시 주도권 빠른 순).</li>
+            <li><strong>원소:</strong> 행동 굴림 시 즉시 유입. 유형 내 첫 몬스터가 소비하면 <strong>같은 유형 전체가 혜택</strong>. 만능/혼합 소비 선택은 플레이어가 결정.</li>
+            <li><strong>생성:</strong> 지정 칸이 차면 가장 가까운 <strong>빈 칸</strong>에 배치. <strong>생성된 같은 라운드에 행동</strong>(굴린 행동이 없으면 즉시 굴림; 현재 행동 피규어보다 주도권이 앞이면 바로 다음 차례에 행동).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>👑 정예 몬스터 (Elite Monster) 요약:</strong> 준비 시 몬스터 보드의 <code>○</code>와 <code>-</code> 슬롯에 흰색 큐브 2개 배치. 매 라운드 주사위 굴림 후 <strong>굴린 결과 이외의 2개 열</strong>에 큐브를 1개씩 놓으며, <strong>해당 라운드에 두 번의 턴</strong>을 진행합니다(각 주도권 순서에 맞춰 첫 번째 표시 행동 → 두 번째 표시 행동 수행).
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: 아이템 색인 (42종) ==================== -->
+    <div id="tab-items" class="tab-content" style="display:none;">
+      <div class="dark-banner emerald">
+        <h2 class="banner-title">🎒 부록 D: 아이템 규칙 &amp; 전체 42종 색인</h2>
+        <p class="banner-sub">시나리오 1 완료 후부터, 해결하거나 건너뛴 이전 모든 시나리오 카드(표지·수집가 카드 포함)의 상·하단에 인쇄된 아이템을 매 시나리오마다 자유롭게 교체 장착할 수 있습니다.</p>
+      </div>
+
+      <h2 id="sec-item-rules" class="section-header emerald">아이템 장착 제한 &amp; 사용 유형</h2>
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>✋ 한손 / 🙌 양손 제한</h4>
+          <p style="margin:0;"><strong>한손 아이템 최대 2개</strong>, 또는 <strong>양손 아이템 1개</strong> 장착 가능. (한손+양손 동시 불가)</p>
+        </div>
+        <div class="mini-card">
+          <h4>🎒 소형(주머니) 제한</h4>
+          <p style="margin:0;"><strong>시나리오 레벨의 절반(올림)</strong>까지 장착:<br>Lv.1~2: <strong>1개</strong> · Lv.3~4: <strong>2개</strong> · Lv.5: <strong>3개</strong></p>
+        </div>
+        <div class="mini-card">
+          <h4>🔄 사용 방식 3종</h4>
+          <p style="margin:0;"><strong>소진:</strong> 옆으로 돌림(긴 휴식 시 회수)<br><strong>소실:</strong> 미사용 더미로(시나리오 중 불가)<br><strong>지속:</strong> 횟수 제한 없이 반복 발동</p>
+        </div>
+      </div>
+      <p style="font-size:12.5px; color:#475569;">※ 시나리오 카드 1장에는 아이템 2개가 인쇄되어 있으나, <strong>한 카드에서 동시에 1개의 아이템만 장착</strong>할 수 있습니다.</p>
+
+      <h2 id="sec-item-hands" class="section-header">⚔️ 무기 &amp; 방패 아이템 — 한손(9종) · 양손(8종)</h2>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:20%;">아이템 이름</th>
+            <th style="width:10%;">유형</th>
+            <th style="width:10%;">시나리오</th>
+            <th style="width:9%;">사용</th>
+            <th>효과</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>독성 송곳니</strong></td><td><span class="badge-type bt-purple">✋ 한손</span></td><td>1</td><td><span class="badge-type bt-amber">소진</span></td><td>당신의 근접 공격 동안, <strong>중독</strong>을 추가합니다.</td></tr>
+          <tr><td><strong>장미가시 칼</strong></td><td><span class="badge-type bt-purple">✋ 한손</span></td><td>1</td><td><span class="badge-type bt-emerald">지속</span></td><td>당신의 공격 동안, <strong>얼음 또는 대지</strong>를 소비하여 <strong>관통 1</strong>을 추가합니다.</td></tr>
+          <tr><td><strong>단추 방패</strong></td><td><span class="badge-type bt-purple">✋ 한손</span></td><td>3</td><td><span class="badge-type bt-amber">소진</span></td><td>적의 공격 동안, <strong>방어 1</strong>을 얻습니다.</td></tr>
+          <tr><td><strong>용수철 망치</strong></td><td><span class="badge-type bt-slate">🙌 양손</span></td><td>3</td><td><span class="badge-type bt-amber">소진</span></td><td>당신의 근접 공격 동안, <strong>밀기 2</strong>를 추가합니다.</td></tr>
+          <tr><td><strong>뒤엉킨 덩굴 채찍</strong></td><td><span class="badge-type bt-purple">✋ 한손</span></td><td>4</td><td><span class="badge-type bt-emerald">지속</span></td><td>당신의 공격 동안, <strong>대지 또는 빛</strong>을 소비하여 <strong>이동불가</strong>를 추가합니다.</td></tr>
+          <tr><td><strong>철 못</strong></td><td><span class="badge-type bt-slate">🙌 양손</span></td><td>4</td><td><span class="badge-type bt-amber">소진</span></td><td>당신의 턴 동안, 당신의 모든 근접 공격에 <strong>관통 2</strong>를 추가합니다.</td></tr>
+          <tr><td><strong>밤껍질 방패</strong></td><td><span class="badge-type bt-purple">✋ 한손</span></td><td>8</td><td><span class="badge-type bt-amber">소진</span></td><td>적의 공격 동안, <strong>방어 1</strong>과 <strong>반격 1</strong>을 얻습니다.</td></tr>
+          <tr><td><strong>낚시 바늘과 줄</strong></td><td><span class="badge-type bt-slate">🙌 양손</span></td><td>8</td><td><span class="badge-type bt-amber">소진</span></td><td>당신의 원거리 공격 동안, <strong>관통 2, 당기기 2</strong>를 추가합니다.</td></tr>
+          <tr><td><strong>바느질 바늘</strong></td><td><span class="badge-type bt-purple">✋ 한손</span></td><td>11</td><td><span class="badge-type bt-amber">소진</span></td><td>당신의 공격 동안, <strong>관통 1</strong>을 추가합니다.</td></tr>
+          <tr><td><strong>동전 방패</strong></td><td><span class="badge-type bt-purple">✋ 한손</span></td><td>12</td><td><span class="badge-type bt-amber">소진</span></td><td>적 공격 동안, <strong>방어 2</strong>를 얻습니다.</td></tr>
+          <tr><td><strong>날카로운 연필</strong></td><td><span class="badge-type bt-slate">🙌 양손</span></td><td>12</td><td><span class="badge-type bt-amber">소진</span></td><td>당신의 단일 대상 근접 공격 동안, <strong>직선 3칸 범위 효과</strong>(자신 앞 일직선 3칸)를 추가합니다.</td></tr>
+          <tr><td><strong>줄어든 장검</strong></td><td><span class="badge-type bt-purple">✋ 한손</span></td><td>13</td><td><span class="badge-type bt-amber">소진</span></td><td>당신의 근접 공격 동안, <strong>+1 공격</strong>을 추가합니다.</td></tr>
+          <tr><td><strong>줄어든 장궁</strong></td><td><span class="badge-type bt-slate">🙌 양손</span></td><td>13</td><td><span class="badge-type bt-amber">소진</span></td><td>당신의 원거리 공격 동안, <strong>+1 공격, 관통 1</strong>을 추가합니다.</td></tr>
+          <tr><td><strong>플레잉 카드 방패</strong></td><td><span class="badge-type bt-slate">🙌 양손</span></td><td>15</td><td><span class="badge-type bt-amber">소진</span></td><td>적 공격 동안, <strong>방어 4</strong>를 얻습니다.</td></tr>
+          <tr><td><strong>유리 조각</strong></td><td><span class="badge-type bt-purple">✋ 한손</span></td><td>15</td><td><span class="badge-type bt-amber">소진</span></td><td>당신의 근접 공격 동안, <strong>부상</strong>을 추가합니다.</td></tr>
+          <tr><td><strong>주머니 칼</strong></td><td><span class="badge-type bt-slate">🙌 양손</span></td><td>19</td><td><span class="badge-type bt-amber">소진</span></td><td>당신의 근접 공격 동안, 공격에 <strong>+1 공격, 관통 2, 부상</strong>을 추가합니다.</td></tr>
+          <tr><td><strong>무지갯빛 조개껍데기 방패</strong></td><td><span class="badge-type bt-slate">🙌 양손</span></td><td>19</td><td><span class="badge-type bt-amber">소진</span></td><td>당신의 턴 동안, 이번 라운드에 <strong>방어 1</strong>을 얻습니다. <strong>만능 원소</strong>를 생성합니다.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="sec-item-small" class="section-header emerald">🎒 소형(주머니) 아이템 — 25종</h2>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:22%;">아이템 이름</th>
+            <th style="width:9%;">유형</th>
+            <th style="width:10%;">시나리오</th>
+            <th style="width:9%;">사용</th>
+            <th>효과</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>참새 해골 투구</strong></td><td><span class="badge-type bt-emerald">🎒 소형</span></td><td>1</td><td><span class="badge-type bt-amber">소진</span></td><td>당신이 공격하는 동안 <strong>이익</strong>을 받습니다.</td></tr>
+          <tr><td><strong>병뚜껑 투구</strong></td><td><span class="badge-type bt-emerald">🎒 소형</span></td><td>1</td><td><span class="badge-type bt-amber">소진</span></td><td>적의 공격 동안, 그 적의 <strong>(+)</strong> 공격 수정치를 <strong>(○)</strong> 공격 수정치로 취급합니다.</td></tr>
+          <tr><td><strong>낡은 용수철</strong></td><td><span class="badge-type bt-emerald">🎒 소형</span></td><td>1</td><td><span class="badge-type bt-amber">소진</span></td><td>당신의 턴 동안, 당신의 모든 이동에 <strong>도약</strong>을 추가합니다.</td></tr>
+          <tr><td><strong>줄어든 낡은 장화</strong></td><td><span class="badge-type bt-emerald">🎒 소형</span></td><td>1</td><td><span class="badge-type bt-amber">소진</span></td><td>당신이 이동하는 동안, <strong>+1 이동</strong>을 추가합니다.</td></tr>
+          <tr><td><strong>깨끗한 물 한 방울</strong></td><td><span class="badge-type bt-emerald">🎒 소형</span></td><td>2</td><td><span class="badge-type bt-emerald">지속</span></td><td>당신의 턴 동안, <strong>얼음 또는 바람</strong>을 소비하여 부정적 상태 하나를 제거합니다.</td></tr>
+          <tr><td><strong>힘 물약 한 방울</strong></td><td><span class="badge-type bt-emerald">🎒 소형</span></td><td>2</td><td><span class="badge-type bt-red">소실</span></td><td>당신의 턴 동안, 당신의 모든 공격에 <strong>+1 공격</strong>을 추가합니다.</td></tr>
+          <tr><td><strong>식탁에 남은 음식 부스러기</strong></td><td><span class="badge-type bt-emerald">🎒 소형</span></td><td>5</td><td><span class="badge-type bt-amber">소진</span></td><td>당신의 턴 동안, 자신에게 <strong>치료 1</strong>을 부여합니다.</td></tr>
+          <tr><td><strong>자석 바늘</strong></td><td><span class="badge-type bt-emerald">🎒 소형</span></td><td>5</td><td><span class="badge-type bt-red">소실</span></td><td>당신의 턴 동안, <strong>사정거리 5</strong> 이내에 있는 적 하나를 <strong>이동 2 조종</strong>합니다.</td></tr>
+          <tr><td><strong>까마중 꽃가루</strong></td><td><span class="badge-type bt-emerald">🎒 소형</span></td><td>6</td><td><span class="badge-type bt-emerald">지속</span></td><td>적 공격 이후, <strong>대지 또는 어둠</strong>을 소비하여 그 적에게 <strong>중독</strong>을 부여합니다.</td></tr>
+          <tr><td><strong>로빈의 깃털 화살</strong></td><td><span class="badge-type bt-emerald">🎒 소형</span></td><td>6</td><td><span class="badge-type bt-emerald">지속</span></td><td>당신의 단일 대상 원거리 공격 중에, <strong>불 또는 바람</strong>을 소비하여 <strong>+1 사정거리, 관통 1</strong>을 추가합니다.</td></tr>
+          <tr><td><strong>휘발성 가루</strong></td><td><span class="badge-type bt-emerald">🎒 소형</span></td><td>7</td><td><span class="badge-type bt-red">소실</span></td><td>당신의 단일 대상 원거리 공격 중에, <strong>삼각형 3칸 범위 효과</strong>를 추가합니다.</td></tr>
+          <tr><td><strong>치료 물약 한 방울</strong></td><td><span class="badge-type bt-emerald">🎒 소형</span></td><td>7</td><td><span class="badge-type bt-red">소실</span></td><td>당신의 턴 동안, 자신에게 <strong>치료 3</strong>을 부여합니다.</td></tr>
+          <tr><td><strong>윤활유</strong></td><td><span class="badge-type bt-emerald">🎒 소형</span></td><td>9</td><td><span class="badge-type bt-amber">소진</span></td><td>당신이 이동하는 동안, <strong>+2 이동</strong>을 추가합니다.</td></tr>
+          <tr><td><strong>황동 톱니바퀴</strong></td><td><span class="badge-type bt-emerald">🎒 소형</span></td><td>9</td><td><span class="badge-type bt-amber">소진</span></td><td>주도권을 결정한 후, 당신의 주도권을 <strong>10 증가시키거나 감소</strong>시킵니다.</td></tr>
+          <tr><td><strong>활력 물약 한 방울</strong></td><td><span class="badge-type bt-emerald">🎒 소형</span></td><td>10</td><td><span class="badge-type bt-red">소실</span></td><td>당신의 턴 동안, 당신의 손 또는 버려진 카드 더미에 있는 <strong>레벨 1 카드 1장을 A면으로 회수</strong>합니다.</td></tr>
+          <tr><td><strong>원소 물약 한 방울</strong></td><td><span class="badge-type bt-emerald">🎒 소형</span></td><td>10</td><td><span class="badge-type bt-red">소실</span></td><td>당신의 턴 동안, <strong>만능 원소 2개</strong>를 생성합니다.</td></tr>
+          <tr><td><strong>파멸의 가루 한 줌</strong></td><td><span class="badge-type bt-emerald">🎒 소형</span></td><td>11</td><td><span class="badge-type bt-red">소실</span></td><td>당신의 공격 동안 <strong>무장해제, 중독</strong>을 추가합니다.</td></tr>
+          <tr><td><strong>행운의 고양이 눈 구슬</strong></td><td><span class="badge-type bt-emerald">🎒 소형</span></td><td>14</td><td><span class="badge-type bt-amber">소진</span></td><td>당신의 공격 동안, 당신의 <strong>(-)</strong> 공격 수정치를 <strong>(○)</strong> 공격 수정치로 취급합니다.</td></tr>
+          <tr><td><strong>불씨 쐐기풀</strong></td><td><span class="badge-type bt-emerald">🎒 소형</span></td><td>14</td><td><span class="badge-type bt-emerald">지속</span></td><td>적 공격 후, <strong>불 또는 대지</strong>를 소비하여 그 적에게 <strong>부상</strong>을 부여합니다.</td></tr>
+          <tr><td><strong>활력 영약 한 방울</strong></td><td><span class="badge-type bt-emerald">🎒 소형</span></td><td>16</td><td><span class="badge-type bt-red">소실</span></td><td>당신의 턴 동안, 당신의 손 또는 버려진 카드 더미에 있는 <strong>카드 1장을 A면으로 회수</strong>합니다.</td></tr>
+          <tr><td><strong>신속 영약 한 방울</strong></td><td><span class="badge-type bt-emerald">🎒 소형</span></td><td>16</td><td><span class="badge-type bt-red">소실</span></td><td>능력 카드의 상단 행동을 수행한 후, <strong>해당 카드의 하단 행동도 수행</strong>합니다.</td></tr>
+          <tr><td><strong>강화 물약 한 방울</strong></td><td><span class="badge-type bt-emerald">🎒 소형</span></td><td>17</td><td><span class="badge-type bt-red">소실</span></td><td>당신의 턴 동안, 자신에게 <strong>강화</strong>를 부여합니다.</td></tr>
+          <tr><td><strong>프리즘 보석</strong></td><td><span class="badge-type bt-emerald">🎒 소형</span></td><td>17</td><td><span class="badge-type bt-amber">소진</span></td><td>당신의 공격 동안, <strong>만능 원소</strong>를 소비하여 <strong>+1 공격</strong>을 추가합니다.</td></tr>
+          <tr><td><strong>빛미끼 보석</strong></td><td><span class="badge-type bt-emerald">🎒 소형</span></td><td>18</td><td><span class="badge-type bt-emerald">지속</span></td><td>당신의 공격 후, <strong>바람 또는 빛</strong>을 소비하여 공격의 대상을 <strong>이동 1 조종</strong>합니다.</td></tr>
+          <tr><td><strong>황혼안개 보석</strong></td><td><span class="badge-type bt-emerald">🎒 소형</span></td><td>18</td><td><span class="badge-type bt-emerald">지속</span></td><td>적 공격 동안, <strong>바람 또는 어둠</strong>을 소비하여 <strong>방어 1</strong>을 얻고 그 적에게 <strong>혼란</strong>을 부여합니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== TAB 3: 공식 에라타 & FAQ ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+      <div class="dark-banner crimson">
+        <h2 class="banner-title">⚠️ 공식 에라타 &amp; 자주 묻는 질문 (FAQ)</h2>
+        <p class="banner-sub">Cephalofair 공식 Living Rules(Appendix E: Component Errata), 한국어판 규칙서 v1.1(2026.07.31), BGG 공식 Q&amp;A를 통합 정리했습니다.</p>
+      </div>
+
+      <h2 id="sec-faq" class="section-header crimson">공식 에라타 (2건) &amp; 핵심 규칙 Q&amp;A (7건)</h2>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">공식 에라타 #1</span> 능력 카드 — 동결 소용돌이 (Freezing Vortex) 사정거리 오인쇄</div>
+        <div class="faq-a">초판 영문/일부 인쇄물에서 하단 첫 번째 능력의 사정거리가 <code>2</code>로 잘못 인쇄되었습니다. Cephalofair 공식 부록 E 정오표에 따라 올바른 능력은 <strong>"사정거리 4 이내의 모든 적 당기기 3 (Pull 3, all enemies within range 4)"</strong>입니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">공식 에라타 #2</span> 몬스터 카드 — 대지 데몬 (Earth Demon) 유니코드 박스 기호</div>
+        <div class="faq-a">대지 데몬 몬스터 카드의 두 번째 행동 원소 소모 아이콘 뒤에 인쇄된 깨진 사각형 유니코드 박스는 폰트 인쇄 오류입니다. <strong>무시하고 정상적으로 플레이</strong>합니다. (출처: Cephalofair Living Rules Appendix E)</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">공식 FAQ #3</span> A면 카드를 사용한 직후 B면으로 뒤집으면, B면의 원소를 같은 턴 두 번째 행동에 바로 쓸 수 있나요?</div>
+        <div class="faq-a"><strong>예!</strong> 첫 번째 카드의 행동을 완료한 직후 A면 카드는 즉시 B면으로 뒤집혀 손으로 돌아옵니다. 따라서 B면에 표시된 유입 원소가 즉시 보이게 되어 <strong>같은 턴의 두 번째 행동에서 곧바로 소비</strong>할 수 있습니다. 반대로 A면에 있던 원소는 B면으로 뒤집는 순간 즉시 사용 불가 상태가 됩니다. (규칙서 p.10, p.16 / BGG FAQ)</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">공식 FAQ #4</span> 다중 대상·범위 공격 시 공격 수정치 기록 큐브는 공격당 1번만 내리나요, 대상마다 내리나요?</div>
+        <div class="faq-a"><strong>각 개별 대상(개별 주사위 굴림)마다 1행씩 아래로 이동</strong>해야 합니다. <code>⊘</code> 수정치가 나와 피해를 입히지 못한 공격이라도 주사위를 굴려 수정치를 적용했으므로 반드시 큐브를 1칸 내립니다. (규칙서 p.11, 부록 C p.25)</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">공식 FAQ #5</span> 아직 내 턴이 오기 전에 피해를 받았습니다. 이번 라운드에 선택한 카드 2장을 버리거나 소실해 피해를 무효화할 수 있나요?</div>
+        <div class="faq-a"><strong>불가합니다.</strong> 아직 자신의 턴을 수행하지 않은 상태에서는 카드 선택 단계에서 고른 2장의 카드가 손이나 버린 더미에 있지 않으므로 피해 무효화에 사용할 수 없습니다. 또한 피해를 무효화하더라도 공격에 부속된 <strong>상태(중독·부상·이동불가 등)나 강제 이동 효과는 그대로 적용</strong>됩니다. (규칙서 p.19)</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">공식 FAQ #6</span> 활성화 영역에 놓인 지속 보너스 카드도 휴식 조건(2장 이상)에 포함되나요?</div>
+        <div class="faq-a"><strong>예, 소실 아이콘이 없는 행동으로 활성화한 카드라면 포함됩니다.</strong> 활성화 영역의 카드는 다른 능력 처리 중이 아니라면 언제든 자발적으로 해제할 수 있기 때문에, 해제 시 이동할 영역(A면=손, B면=버린 더미)에 있는 것으로도 취급합니다. 만약 휴식 시 소실할 카드가 손에 없다면 소실 아이콘이 없는 활성화 영역 카드 1장을 소실해야 합니다. (규칙서 p.14, p.18)</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">공식 FAQ #7</span> 정예 몬스터는 주사위를 굴렸을 때 어느 행동을 몇 번 수행하나요?</div>
+        <div class="faq-a">정예 몬스터는 주사위가 가리킨 열이 아니라 <strong>굴린 결과 이외의 두 열</strong>에 흰색 큐브를 1개씩 놓습니다. 그리고 해당 라운드에 <strong>두 번의 턴</strong>을 가지며, 두 주도권 수치 각각의 차례에서 1번째 턴에는 첫 번째 표시 행동, 2번째 턴에는 두 번째 표시 행동을 수행합니다. (규칙서 p.5, p.8, p.20)</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">공식 FAQ #8</span> 시나리오 목표를 달성한 같은 라운드에 캐릭터가 탈진(체력 0 또는 카드 부족)하면 승리인가요, 패배인가요?</div>
+        <div class="faq-a"><strong>패배입니다.</strong> 시나리오 종료는 목표를 라운드 중간에 달성하더라도 현재 라운드가 끝날 때까지 플레이를 계속한 뒤 판정하며, 같은 라운드에 완료와 패배 조건이 동시에 발생하면 <strong>패배로 간주</strong>합니다. (규칙서 p.23)</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">공식 FAQ #9</span> 글룸헤이븐/프로스트헤이븐 경험자가 가장 자주 실수하는 《단추와 곤충》만의 규칙은?</div>
+        <div class="faq-a">
+          ① <strong>원소는 턴 종료 후 생성이 아니라 카드/행동에 보이는 즉시 소비 가능</strong>(뒤집히거나 죽으면 즉시 소멸).<br>
+          ② <strong>피해 무효화 시 B면 카드 2장 버리기 또는 A면 카드 1장 버리기</strong>로 소실 없이 방어 가능.<br>
+          ③ <strong>아이템은 시나리오 시작마다 무료로 자유 교체</strong>(단, 같은 시나리오 카드의 상/하단 2개는 동시 장착 불가).<br>
+          ④ <strong>소실 아이콘 없는 레벨 2 강화 카드</strong>도 시나리오마다 자유롭게 교체 선택 가능.
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <div class="dark-banner">
+        <h2 class="banner-title">📝 하우스 룰 &amp; 캠페인 메모</h2>
+        <p class="banner-sub">현재 진행 중인 캐릭터·시나리오 번호·강화 조합·아이템 세팅이나 하우스 룰을 브라우저에 안전하게 저장하세요. (로컬 저장소 격리 보관)</p>
+      </div>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 난투꾼 시나리오 5 클리어 세팅)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="내용을 입력하세요... (예: 장착 아이템, 레벨 2 강화 카드 선택, 보스 공략 등)"></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">📤 JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">📥 JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어 (switchTab)
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'gloomhaven_buttons_and_bugs_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#faf8ff; border:1px dashed #c4b5fd; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill purple" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `gloomhaven_buttons_and_bugs_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

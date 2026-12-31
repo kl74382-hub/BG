@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나이시 (Naishi) – 통합 웹 매뉴얼 &amp; 카드 도감·확장·FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f4f1ee;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #d6d3d1;
+      box-shadow: 0 4px 16px rgba(30, 27, 46, 0.08);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #1e1b2e;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #312e4a;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #312e4a;
+      color: #fecdd3;
+      border-color: #9f1239;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #9f1239;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #881337;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #be123c;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-naishi {
+      background: #fff1f2;
+      color: #881337;
+      border: 1px solid #fda4af;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fafaf9;
+      border: 1px solid #d6d3d1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #9f1239;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(159, 18, 57, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #57534e;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #1e1b2e;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #881337;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #d6d3d1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #fff1f2;
+      border-color: #9f1239;
+      color: #881337;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #78716c;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #d6d3d1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #fff1f2;
+      color: #881337;
+      border-color: #fda4af;
+    }
+    .tab-btn.active {
+      background: #1e1b2e;
+      color: #fef08a;
+      border-color: #1e1b2e;
+      box-shadow: 0 2px 8px rgba(30, 27, 46, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e7e5e4;
+      color: #1e1b2e;
+    }
+    .tab-btn.active .tab-count {
+      background: #9f1239;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(30, 27, 46, 0.06);
+      border: 1px solid #e7e5e4;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #9f1239;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #1e1b2e;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f5f5f4;
+      color: #292524;
+      border: 1px solid #d6d3d1;
+    }
+    .pill.crimson { background: #fff1f2; color: #881337; border-color: #fda4af; }
+    .pill.ink     { background: #eef2ff; color: #1e1b4b; border-color: #a5b4fc; }
+    .pill.gold    { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .pill.jade    { background: #f0fdf4; color: #166534; border-color: #86efac; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #fafaf9;
+      border: 1px solid #e7e5e4;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #57534e;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #d6d3d1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #292524;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #fff1f2;
+      border-color: #9f1239;
+      color: #881337;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1e1b2e;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #9f1239;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.jade {
+      color: #14532d;
+      border-bottom-color: #15803d;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #1e1b2e;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f5f5f4;
+      border: 1px solid #d6d3d1;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1e1b2e;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #1e1b2e 0%, #3b1d36 55%, #881337 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 110px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #f8fafc; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e7e5e4;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #1e1b2e;
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #fafaf9;
+    }
+    .row-rose td   { background: #fff1f2 !important; }
+    .row-amber td  { background: #fffbeb !important; }
+    .row-jade td   { background: #f0fdf4 !important; }
+    .row-indigo td { background: #eef2ff !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-left: 4px solid #3730a3;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #1e1b4b;
+    }
+    .warn-box {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-left: 4px solid #be123c;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #881337;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #b45309;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-crimson { color: #9f1239; font-weight: 800; }
+    .c-jade    { color: #166534; font-weight: 800; }
+    .c-amber   { color: #92400e; font-weight: 800; }
+    .c-indigo  { color: #312e81; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-char   { background: #fce7f3; color: #831843; border: 1px solid #f9a8d4; }
+    .bt-estate { background: #fef3c7; color: #78350f; border: 1px solid #fcd34d; }
+    .bt-setup  { background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; }
+    .bt-legend { background: #ede9fe; color: #4c1d95; border: 1px solid #c4b5fd; }
+    .bt-travel { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+    .bt-faq    { background: #1e1b2e; color: #fef08a; border: 1px solid #312e4a; }
+
+    /* 색상 도트 */
+    .swatch {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      vertical-align: middle;
+      margin-right: 4px;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+    }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #fafaf9;
+      border: 1px solid #d6d3d1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #1e1b2e;
+      border-bottom: 1px solid #e7e5e4;
+      padding-bottom: 5px;
+    }
+
+    /* 2x5 영역 다이어그램 */
+    .grid-diagram {
+      display: grid;
+      grid-template-columns: 72px repeat(5, 1fr);
+      gap: 6px;
+      margin: 12px 0 16px 0;
+      background: #fafaf9;
+      border: 1px solid #d6d3d1;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 11.8px;
+    }
+    .gd-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #ffffff;
+      background: #1e1b2e;
+      border-radius: 6px;
+      padding: 6px 4px;
+      text-align: center;
+    }
+    .gd-label.hand { background: #881337; color: #ffffff; }
+    .gd-cell {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 7px 6px;
+      text-align: center;
+      line-height: 1.35;
+    }
+    .gd-cell.corner {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #78350f;
+    }
+    .gd-cell.center {
+      background: #fff1f2;
+      border-color: #f43f5e;
+      color: #881337;
+    }
+    .gd-cell strong { display: block; font-size: 12px; }
+
+    /* 어두운 헤더 카드 (고대비 명시) */
+    .action-card {
+      border: 1px solid #d6d3d1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .action-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .action-header.ink     { background: linear-gradient(135deg, #1e1b2e 0%, #37306b 100%); }
+    .action-header.crimson { background: linear-gradient(135deg, #881337 0%, #be123c 100%); }
+    .action-header.jade    { background: linear-gradient(135deg, #14532d 0%, #15803d 100%); }
+    .action-header.amber   { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
+    .action-header .action-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .action-header .action-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fef08a;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .action-body {
+      padding: 10px 13px;
+      font-size: 12.6px;
+    }
+
+    /* 확장 배너 (어두운 배경 고대비 명시) */
+    .exp-banner {
+      background: linear-gradient(135deg, #1e1b2e 0%, #4c1d95 55%, #881337 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner.cards {
+      background: linear-gradient(135deg, #1e1b2e 0%, #1e3a5f 55%, #065f46 100%);
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f8fafc;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #d6d3d1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #fafaf9;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #1e1b2e;
+      border-bottom: 1px solid #e7e5e4;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #713f12;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #9f1239;
+      color: #ffffff;
+      outline: 2px solid #1e1b2e;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #fafaf9;
+      border: 1px solid #e7e5e4;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #1e1b2e;
+      background: #ffffff;
+      border: 1px solid #d6d3d1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #9f1239;
+      box-shadow: 0 0 0 2px rgba(159, 18, 57, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #1e1b2e;
+      color: #ffffff;
+      border: 1px solid #0f0d1a;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #9f1239; border-color: #881337; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #d6d3d1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #fff1f2; border-color: #9f1239; color: #881337; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #d6d3d1;
+      border-left: 4px solid #9f1239;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #1e1b2e; }
+    .btn-delete-note {
+      border: 1px solid #fecdd3;
+      background: #fff1f2;
+      color: #9f1239;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #ffe4e6; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #57534e;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-diagram { grid-template-columns: 56px repeat(5, 1fr); font-size: 10.5px; gap: 4px; padding: 8px; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .exp-banner, .action-header, .rule-table th, .gd-label,
+      .gd-cell.corner, .gd-cell.center, .info-box, .warn-box, .tip-box,
+      .badge-type, .pill, .row-rose td, .row-amber td, .row-jade td, .row-indigo td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Naishi_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-naishi">🌸 Naishi</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·카드·전설·여행자·FAQ 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-cards">
+      <span>🃏 기본 카드 도감</span>
+      <span class="tab-count">12종</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-expansion">
+      <span>🌸 전설 &amp; 여행자 확장</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 FAQ &amp; 핵심 Q&amp;A</span>
+      <span class="tab-count">8</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">🌸 나이시 (Naishi)</h1>
+      <p class="game-hero-subtitle">
+        쇼군의 엄격한 법 아래 <strong>카드 위치를 임의로 바꿀 수 없는</strong> 2인 전용 일본 황실 2×5 영지 구축 퍼즐 — 기본판 &amp; 「전설 &amp; 여행자」 확장 완전 통합 참조표
+      </p>
+      <div class="meta-pills">
+        <span class="pill crimson">👥 2인 전용</span>
+        <span class="pill ink">⏱️ 약 15~20분</span>
+        <span class="pill gold">🎴 핸드 위치 고정 · 2×5 그리드 · 세트 컬렉션</span>
+        <span class="pill">✍️ Mathieu Bieri &amp; Alex Fortineau</span>
+        <span class="pill jade">📚 MTS Games 한국어판 규칙서 v1.0 통합</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (다른 탭 섹션 클릭 시 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-overview" class="chip-link">핵심 개념</a>
+        <a href="#sec-components" class="chip-link">구성물</a>
+        <a href="#sec-setup" class="chip-link">게임 준비</a>
+        <a href="#sec-turn" class="chip-link">4가지 차례 행동</a>
+        <a href="#sec-extra" class="chip-link">황실 추가 행동</a>
+        <a href="#sec-scoring" class="chip-link">게임 종료 &amp; 점수</a>
+        <a href="#sec-cards-base" class="chip-link">🃏 기본 카드 12종</a>
+        <a href="#sec-exp-setup" class="chip-link">🌸 확장 세팅</a>
+        <a href="#sec-exp-legends" class="chip-link">⚔️ 전설 7종</a>
+        <a href="#sec-exp-travelers" class="chip-link">🏮 여행자 &amp; 료칸</a>
+        <a href="#sec-faq" class="chip-link">⚠️ FAQ 8선</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+
+      <div class="flow-bar">
+        <div class="flow-node">
+          <strong>1. 영역 준비</strong>
+          <span>가로열 5장 + 손패 5장 (위치 고정)</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>2. 차례 행동 4택1</strong>
+          <span>발전(+추가행동) / 칙령 / 회수 / 종료선언</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>3. 종료 조건</strong>
+          <span>강 2더미 고갈 또는 1더미 고갈 후 선언</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>4. 2×5 공개 정산</strong>
+          <span>닌자 복사 → 색깔별 합산</span>
+        </div>
+      </div>
+
+      <!-- 핵심 개념 -->
+      <h2 id="sec-overview" class="section-header">🏯 1. 게임의 목적 및 핵심 개념</h2>
+      <p>
+        일본 봉건 시대에 황실을 섬기는 여성 관리 ‘나이시(Naishi)’와 여러 인물·영지 카드를 확보해 가장 명망 높은 영지를 구축하는 2인 게임입니다.
+        각 플레이어의 <strong>영역</strong>은 앞면으로 공개된 <strong>가로열 5장</strong>과 비공개 <strong>손패 5장</strong>(합계 10장)으로 구성됩니다.
+      </p>
+
+      <div class="warn-box">
+        <strong>🚨 쇼군의 철칙 — 카드 위치 고정 규칙:</strong><br>
+        손패 5장과 가로열 5장에 놓인 카드는 <strong>한 번 배치된 후 임의로 섞거나 순서를 바꿀 수 없습니다!</strong><br>
+        강에서 새 카드를 가져올 때도 반드시 <strong>같은 위치(1~5번 열)</strong>의 카드를 버리고 그 빈자리에 그대로 교체해 넣어야 합니다. 위치를 바꾸려면 오직 황실 보드의 <strong>추가 행동(카드 위치 바꾸기)</strong>이나 <strong>여행자 효과</strong>만 사용할 수 있습니다.
+      </div>
+
+      <h3>📐 최종 2×5 배열 및 ‘인접’의 정의</h3>
+      <p>
+        게임이 끝나면 손패 5장을 공개해 자신의 가로열 5장 <strong>바로 아래 대응 위치</strong>에 차례대로 내려놓아 <strong>2×5 그리드</strong>를 완성합니다.
+      </p>
+      <ul>
+        <li><strong>인접 카드:</strong> 2×5 영역에서 <strong>상·하·좌·우</strong>로 직접 이어진 카드만 인접한 것으로 간주합니다.</li>
+        <li><strong>대각선 제외:</strong> 대각선 방향은 인접으로 취급하지 않습니다.</li>
+        <li><strong>상하 대응:</strong> 손패 가장 왼쪽(1번) 카드는 가로열 가장 왼쪽(1번) 카드 바로 아래에 놓여 서로 인접하게 됩니다.</li>
+      </ul>
+
+      <div class="grid-diagram">
+        <div class="gd-label">가로열<br>(공개)</div>
+        <div class="gd-cell corner"><strong>1번 위치</strong>모서리(요새)<br>책사 2점</div>
+        <div class="gd-cell"><strong>2번 위치</strong>책사 4점</div>
+        <div class="gd-cell center"><strong>3번 위치</strong>나이시 12점<br>책사 3점</div>
+        <div class="gd-cell"><strong>4번 위치</strong>책사 4점</div>
+        <div class="gd-cell corner"><strong>5번 위치</strong>모서리(요새)<br>책사 2점</div>
+
+        <div class="gd-label hand">손패<br>(비공개)</div>
+        <div class="gd-cell corner"><strong>1번 위치</strong>모서리(요새)<br>책사 2점</div>
+        <div class="gd-cell"><strong>2번 위치</strong>책사 4점</div>
+        <div class="gd-cell center"><strong>3번 위치</strong>나이시 8점<br>책사 3점</div>
+        <div class="gd-cell"><strong>4번 위치</strong>책사 4점</div>
+        <div class="gd-cell corner"><strong>5번 위치</strong>모서리(요새)<br>책사 2점</div>
+      </div>
+
+      <!-- 구성물 -->
+      <h2 id="sec-components" class="section-header">📦 2. 기본판 구성물 &amp; 카드 구조</h2>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:170px;">구성물</th>
+            <th style="width:90px;">수량</th>
+            <th>세부 설명 및 아이콘 구분</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>산 카드</strong> (하얀색)</td>
+            <td><code>16장</code></td>
+            <td>게임 준비 카드(각 플레이어 8장씩: 가로열 5장 + 손패 3장). 우측 상단 유형 아이콘 없음.</td>
+          </tr>
+          <tr class="row-rose">
+            <td><strong>개발 카드: 캐릭터</strong></td>
+            <td><code>19장</code></td>
+            <td>우측 상단 <strong>족자(사각형) 틀 아이콘</strong>. 나이시(2), 책사(4), 파수꾼(4), 승려(3), 기마병(2), 낭인(2), 닌자(2).</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>개발 카드: 영지</strong></td>
+            <td><code>15장</code></td>
+            <td>우측 상단 <strong>육각형 틀 아이콘</strong>. 요새(4), 토리이(4), 논(5), 깃발(2). <em>(개발 카드 총 34장)</em></td>
+          </tr>
+          <tr>
+            <td><strong>황실 보드</strong></td>
+            <td><code>1개</code></td>
+            <td>사절 토큰 배치용 총 <strong>5칸</strong> 구성: 카드 위치 바꾸기 <code>2칸</code> · 황실 칙령 <code>1칸(영구 잠금🔒)</code> · 강 2장 버리기 <code>2칸</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>사절 토큰</strong></td>
+            <td><code>4개</code></td>
+            <td>플레이어당 2개씩 — 선공: <strong>하얀 꽃</strong> 2개 / 후공: <strong>검은 소용돌이</strong> 2개.</td>
+          </tr>
+          <tr>
+            <td><strong>시작 플레이어 카드</strong></td>
+            <td><code>1장</code></td>
+            <td>앞면(하얀 꽃) / 뒷면(검은 소용돌이). 2번째 판에서는 상대에게 넘기고 검은 소용돌이 면으로 사용.</td>
+          </tr>
+          <tr>
+            <td><strong>참조표 · 점수 기록지</strong></td>
+            <td><code>4장 / 1부</code></td>
+            <td>플레이어 참조표 4장, 점수 기록지 1부. <em>(카드 좌측 하단에 덱 내 총 장수 <code>×N</code> 표기)</em></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 게임 준비 -->
+      <h2 id="sec-setup" class="section-header">⚙️ 3. 기본 게임 준비 (8단계)</h2>
+      <ol>
+        <li><strong>시작 플레이어 &amp; 사절 토큰:</strong> 무작위로 첫 번째 플레이어를 정합니다. 선공은 <strong>하얀 꽃</strong> 사절 토큰 2개, 상대는 <strong>검은 소용돌이</strong> 사절 토큰 2개를 가져갑니다.</li>
+        <li><strong>시작 플레이어 카드:</strong> 선공 플레이어가 시작 플레이어 카드를 가져갑니다. <em>(연속으로 2번째 게임을 할 때는 다른 플레이어에게 넘기고 검은 소용돌이 면으로 뒤집어 사용)</em></li>
+        <li><strong>황실 보드 배치:</strong> 두 플레이어 사이에 수직이 되도록 세로 방향으로 놓습니다.</li>
+        <li><strong>강(River) 구성 &amp; 개발 카드 분배:</strong> 개발 카드 34장을 잘 섞어 <strong>6장씩 5개의 뽑기 더미</strong>(총 30장)로 뒷면 배치하고, 각 더미의 맨 위 1장씩을 앞면 공개합니다. 이 5칸이 <strong>강</strong>입니다. 남은 개발 카드 4장은 각 플레이어에게 <strong>2장씩</strong> 나누어 줍니다.</li>
+        <li><strong>산 카드 배치:</strong> 각 플레이어는 산 카드 <strong>3장을 손패</strong>에 넣고, 다른 산 카드 <strong>5장은 강을 마주한 앞면 일렬</strong>로 배치합니다(자신의 <strong>가로열</strong>).</li>
+        <li><strong>1장 드래프트:</strong> 각 플레이어는 4단계에서 받은 개발 카드 2장 중 <strong>1장을 자신의 손패</strong>에 남기고, 나머지 <strong>1장은 상대에게 건넵니다</strong>.</li>
+        <li><strong>손패 셔플 &amp; 고정:</strong> 이제 각 플레이어는 자신의 <strong>손패 5장</strong>(산 3 + 개발 2)을 잘 섞습니다. <strong>이 시점부터 손패와 가로열의 순서는 절대 임의로 바꿀 수 없습니다!</strong></li>
+        <li><strong>버린 카드 더미 공간:</strong> 강 옆에 버린 카드 더미 공간을 마련합니다. 카드는 <strong>앞면으로 버려지지만 게임 중에 버린 카드 더미를 확인할 수 없습니다</strong>.</li>
+      </ol>
+      <div class="tip-box">
+        <strong>💡 1~5번 위치 확인:</strong> 각 플레이어의 가로열 5장과 손패 5장은 <strong>자신의 바로 앞에 마주한 강의 5개 더미</strong>와 1:1로 대응(1번~5번 위치)합니다. 강에서 4번 위치 카드를 가져오려면 내 손패 또는 가로열의 4번 위치 카드를 버려야 합니다.
+      </div>
+
+      <!-- 게임 라운드 & 4가지 차례 행동 -->
+      <h2 id="sec-turn" class="section-header">🎯 4. 게임 라운드 — 차례 행동 (4가지 중 1가지 필수)</h2>
+      <p>시작 플레이어부터 번갈아 차례를 진행하며, 자신의 차례에는 아래 <strong>4가지 행동 중 정확히 1가지</strong>를 수행합니다.</p>
+
+      <div class="grid-2">
+        <div class="action-card">
+          <div class="action-header ink">
+            <h4 class="action-title">1. 영역 발전 (Develop)</h4>
+            <span class="action-badge">전/후 추가 행동 1회 가능</span>
+          </div>
+          <div class="action-body">
+            <ol style="margin-bottom:6px;">
+              <li>자신의 <strong>손패 또는 가로열</strong>에서 카드 1장을 선택해 버립니다.</li>
+              <li>방금 버린 카드와 <strong>같은 위치(같은 열)</strong>에 놓인 강의 카드 1장을 가져와 그 빈자리에 배치합니다.</li>
+              <li>강의 해당 더미에서 다음 카드 1장을 앞면 공개합니다.</li>
+            </ol>
+            <p style="margin:0; font-size:12px; color:#475569;">※ 이 행동을 선택한 차례에 한해, 필수인 영역 발전 <strong>전 또는 후</strong>에 황실 보드 <strong>추가 행동을 1번</strong> 수행할 수 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <div class="action-header crimson">
+            <h4 class="action-title">2. 황실 칙령 발령 (Imperial Decree)</h4>
+            <span class="action-badge">게임 전체 단 1회 🔒</span>
+          </div>
+          <div class="action-body">
+            <p>사용 가능한 자신의 사절 토큰 1개를 황실 보드의 <strong>황실 칙령 칸</strong>에 놓습니다. 이 토큰은 게임 종료까지 영구 고정(🔒)되며, 이후 어느 플레이어도 이 행동을 사용할 수 없습니다.</p>
+            <p style="margin-bottom:4px;"><strong>아래 2가지 중 1가지를 선택해 즉시 해결:</strong></p>
+            <ul style="margin-bottom:0;">
+              <li>두 플레이어의 <strong>손패</strong>에서 <strong>같은 위치</strong>의 카드 1장씩 서로 교환</li>
+              <li>두 플레이어의 <strong>가로열</strong>에서 <strong>같은 위치</strong>의 카드 1장씩 서로 교환</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <div class="action-header jade">
+            <h4 class="action-title">3. 사절 회수 (Recall Emissaries)</h4>
+            <span class="action-badge">1개 또는 2개 회수</span>
+          </div>
+          <div class="action-body">
+            <p>황실 보드에 배치한 자신의 사절 토큰을 <strong>1개 또는 2개까지</strong> 자신의 앞으로 회수합니다.</p>
+            <ul style="margin-bottom:0;">
+              <li>황실에 <strong>회수 가능한</strong> 자신의 사절 토큰이 최소 1개 이상 있을 때만 수행할 수 있습니다.</li>
+              <li><strong class="c-crimson">주의:</strong> <strong>황실 칙령 칸</strong>에 놓인 사절 토큰은 절대 회수할 수 없습니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <div class="action-header amber">
+            <h4 class="action-title">4. 게임 종료 선언 (Declare End)</h4>
+            <span class="action-badge">강 1더미 고갈 시</span>
+          </div>
+          <div class="action-body">
+            <p>아직 다른 방식으로 게임 종료가 선언되지 않았고, <strong>강의 뽑기 더미 중 1개 이상이 고갈되었을 때</strong>만 선택할 수 있습니다.</p>
+            <ul style="margin-bottom:0;">
+              <li>선언한 차례에는 <strong>다른 어떤 행동도 수행하지 않습니다</strong>.</li>
+              <li>상대는 <strong>마지막 차례를 1번 더 진행(필수)</strong>한 뒤 최종 점수 계산으로 넘어갑니다.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 추가 행동 -->
+      <h2 id="sec-extra" class="section-header">⛩️ 5. 황실 보드 추가 행동 (영역 발전 전·후 1회)</h2>
+      <p>
+        <strong>영역 발전</strong> 행동을 선택한 차례에서, 발전하기 <strong>전 또는 후</strong>에 사용 가능한 사절 토큰 1개를 황실 보드의 <strong>빈 칸</strong>에 놓으면 즉시 해당 추가 행동을 1번 수행할 수 있습니다.
+      </p>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:170px;">추가 행동 (보드 칸 수)</th>
+            <th>효과 및 세부 제약</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-indigo">
+            <td><strong>카드 위치 바꾸기</strong><br><code>황실 보드 2칸</code></td>
+            <td>
+              아래 <strong>4가지 중 1가지</strong>를 선택해 카드 2장의 위치를 서로 바꿉니다:
+              <ol style="margin:4px 0 0 0;">
+                <li><strong>강</strong>에서 카드 2장 교환 <em>(단, 이미 빈 뽑기 더미와는 교환 불가!)</em></li>
+                <li>자신의 <strong>가로열</strong>에서 카드 2장 교환</li>
+                <li>자신의 <strong>손패</strong>에서 카드 2장 교환</li>
+                <li>자신의 <strong>손패 1장</strong>과 <strong>같은 위치에 있는 자신의 가로열 카드 1장</strong> 교환</li>
+              </ol>
+            </td>
+          </tr>
+          <tr class="row-rose">
+            <td><strong>강에서 2장 버리기</strong><br><code>황실 보드 2칸</code></td>
+            <td>
+              강에 있는 <strong>서로 다른 두 개의 뽑기 더미</strong> 맨 위 카드를 각각 1장씩 버립니다.<br>
+              <strong class="c-crimson">동시 공개 규칙:</strong> 두 카드가 <strong>모두 버려진 후</strong> 각 더미의 다음 맨 위 카드를 동시에 공개합니다. <em>(둘 다 버리기 전에 먼저 공개하지 않습니다.)</em>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="info-box">
+        <strong>📌 사절 토큰 운용 제한 3원칙:</strong><br>
+        ① 사용 가능한 사절 토큰이 자기 앞에 남아 있을 때만 추가 행동을 수행할 수 있습니다.<br>
+        ② 이미 황실 보드에 놓인 사절 토큰은 <strong>절대 다른 칸으로 옮길 수 없습니다</strong>.<br>
+        ③ 원하는 추가 행동의 빈 칸(각 2칸)이 모두 차 있다면 해당 추가 행동은 사용할 수 없습니다.
+      </div>
+
+      <!-- 게임 종료 및 최종 점수 계산 -->
+      <h2 id="sec-scoring" class="section-header">🏆 6. 게임 종료 조건 &amp; 최종 점수 계산</h2>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:200px;">종료 트리거</th>
+            <th>마지막 차례 처리</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-rose">
+            <td><strong>① 강의 뽑기 더미 2개 고갈</strong></td>
+            <td>
+              • <strong>시작 플레이어 차례</strong>에 발생 → 상대(후공)가 <strong>마지막 1차례</strong> 진행 후 점수 계산.<br>
+              • <strong>후공 플레이어 차례</strong>에 발생 → 추가 차례 없이 <strong>즉시</strong> 점수 계산.
+            </td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>② 플레이어의 게임 종료 선언</strong><br><em>(강 1더미 고갈 상태)</em></td>
+            <td>
+              선언한 플레이어는 그 차례에 아무 행동도 하지 않으며, 선후공 관계없이 <strong>상대가 마지막 1차례를 필수 진행</strong>한 뒤 점수 계산.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>🧮 최종 점수 계산 절차 &amp; 동점 처리</h3>
+      <ol>
+        <li><strong>2×5 그리드 완성:</strong> 각 플레이어는 손패 5장을 공개해 자신의 가로열 5장 아래 같은 위치(1~5번)에 그대로 내려놓습니다.</li>
+        <li><strong>닌자 복사 결정(필수):</strong> 닌자 카드를 보유했다면 어떤 캐릭터 카드를 복사할지 선택합니다.</li>
+        <li><strong>색깔별 점수 합산:</strong> 모든 카드의 점수를 색깔(종류)별로 합산합니다. <em>(확장 사용 시 료칸 카드를 11번째 카드로 포함)</em></li>
+        <li><strong>승리 및 동점 판정:</strong>
+          <ul>
+            <li>총점이 더 높은 플레이어가 승리합니다.</li>
+            <li><strong>1차 동점:</strong> 자신의 영역에 <strong>더 다양한 색깔(카드 종류)</strong>을 보유한 플레이어가 승리합니다.</li>
+            <li><strong>2차 동점:</strong> 그래도 동점이라면… 다시 한 판 플레이하세요!</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="tip-box">
+        <strong>📝 규칙서 10쪽 점수 계산 예시 (총 62점):</strong><br>
+        • <strong>가로열(1~5번):</strong> 산(1) · 깃발(2) · 책사(3) · 논(4) · 논(5)<br>
+        • <strong>손패(1~5번):</strong> 요새(1) · 파수꾼(2) · 나이시(3) · 논(4) · 요새(5)<br>
+        • <strong>항목별 점수:</strong> 산 <code>5</code> + 깃발(가로열 1개) <code>3</code> + 책사(3번 위치 <code>3</code> + 인접 나이시 <code>+4</code> = <code>7</code>) + 논(3장 연결 그룹) <code>20</code> + 요새(모서리 2개 × 6) <code>12</code> + 파수꾼(고립 <code>3</code> + 인접 요새 <code>+4</code> = <code>7</code>) + 나이시(손패 중앙) <code>8</code> = <strong>총 62점</strong>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: 기본 카드 도감 (12종) ==================== -->
+    <div id="tab-cards" class="tab-content" style="display:none;">
+      <div class="exp-banner cards">
+        <h2 class="exp-title">🃏 나이시 기본 카드 12종 완전 도감</h2>
+        <p class="exp-sub">산(준비 카드) 16장 + 캐릭터(족자 아이콘) 7종 19장 + 영지(육각 아이콘) 4종 15장 = 총 50장</p>
+      </div>
+
+      <h2 id="sec-cards-base" class="section-header">📜 기본 게임 카드 전체 점수표 (12종)</h2>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:125px;">카드명 (색상)</th>
+            <th style="width:76px;">구분/장수</th>
+            <th>점수 계산 조건</th>
+            <th style="width:185px;">핵심 시너지 · 주의사항</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="swatch" style="background:#f8fafc;"></span><strong>산</strong> (하얀색)</td>
+            <td><span class="badge-type bt-setup">준비</span><br><code>16장</code></td>
+            <td>영역 내 산 <strong>1장 = +5점</strong> / <strong>2장 이상 = -5점</strong> (총합)</td>
+            <td>2장 이상 남으면 일괄 -5점 감점. 1장만 남기거나 0장으로 정리!</td>
+          </tr>
+          <tr class="row-rose">
+            <td><span class="swatch" style="background:#f472b6;"></span><strong>나이시</strong> (분홍색)</td>
+            <td><span class="badge-type bt-char">캐릭터</span><br><code>×2장</code></td>
+            <td>영역 <strong>가운데 열(3번 위치)</strong>에 있을 때만 득점:<br>• <strong>가로열 3번 = 12점</strong> / <strong>손패 3번 = 8점</strong></td>
+            <td>1·2·4·5번 위치는 0점. 인접한 <strong>책사</strong>에게 각각 +4점 제공.</td>
+          </tr>
+          <tr>
+            <td><span class="swatch" style="background:#a855f7;"></span><strong>책사</strong> (보라색)</td>
+            <td><span class="badge-type bt-char">캐릭터</span><br><code>×4장</code></td>
+            <td>손패·가로열 공통 위치 점수: <strong>1/5번=2점, 2/4번=4점, 3번=3점</strong><br>+ 인접한 <strong>나이시 1장당 +4점</strong></td>
+            <td>나이시가 3번에 있으면 2·4번 책사가 기본 4 + 인접 4 = 8점!</td>
+          </tr>
+          <tr class="row-jade">
+            <td><span class="swatch" style="background:#22c55e;"></span><strong>파수꾼</strong> (초록색)</td>
+            <td><span class="badge-type bt-char">캐릭터</span><br><code>×4장</code></td>
+            <td><strong>다른 파수꾼과 인접하지 않을 때 3점</strong><br>+ 인접한 <strong>요새 1장당 +4점</strong></td>
+            <td>모서리(1·5번) 요새 바로 옆(2·4번)이나 상하에 배치 시 고효율.</td>
+          </tr>
+          <tr>
+            <td><span class="swatch" style="background:#f97316;"></span><strong>승려</strong> (주황색)</td>
+            <td><span class="badge-type bt-char">캐릭터</span><br><code>×3장</code></td>
+            <td><strong>손패</strong>에 있으면 <strong>5점</strong><br>+ 인접한 <strong>토리이 1장당 +2점</strong></td>
+            <td>가로열에 두면 기본 5점 없음(인접 토리이 +2점만 계산).</td>
+          </tr>
+          <tr class="row-indigo">
+            <td><span class="swatch" style="background:#1e3a8a;"></span><strong>기마병</strong> (남색)</td>
+            <td><span class="badge-type bt-char">캐릭터</span><br><code>×2장</code></td>
+            <td><strong>손패</strong>에 있으면 <strong>3점</strong><br>+ 자신의 <strong>가로열 같은 위치(바로 위)에 깃발</strong>이 있으면 <strong>추가 +10점</strong></td>
+            <td>손패 기마병 + 가로열 동일 열 깃발 콤보 시 기마병 단독 13점!</td>
+          </tr>
+          <tr>
+            <td><span class="swatch" style="background:#14b8a6;"></span><strong>낭인</strong> (청록색)</td>
+            <td><span class="badge-type bt-char">캐릭터</span><br><code>×2장</code></td>
+            <td><strong>각 낭인마다</strong> 영역 내 <strong>서로 다른 카드 종류 수</strong>로 득점:<br>• <strong>8종류 = 8점</strong> / <strong>9종류 = 15점</strong> / <strong>10종류 = 45점</strong></td>
+            <td><em>주인을 잃은 사무라이.</em> <strong>기본 닌자는 종류 수 계산에서 제외!</strong></td>
+          </tr>
+          <tr class="row-rose">
+            <td><span class="swatch" style="background:#18181b;"></span><strong>닌자</strong> (검정색)</td>
+            <td><span class="badge-type bt-char">캐릭터</span><br><code>×2장</code></td>
+            <td>게임 종료 시 자신의 영역에 있는 <strong>캐릭터 카드 중 1장을 선택해 복사(필수)</strong>. 복사한 카드의 <strong>색과 점수 조건</strong>을 그대로 따름.</td>
+            <td><strong>낭인의 종류 수 계산 제외.</strong> 확장 사용 시 <strong>전설 카드 복사 불가</strong>.</td>
+          </tr>
+          <tr>
+            <td><span class="swatch" style="background:#92400e;"></span><strong>요새</strong> (갈색)</td>
+            <td><span class="badge-type bt-estate">영지</span><br><code>×4장</code></td>
+            <td>자신의 영역 <strong>네 모서리(가로열 1·5번, 손패 1·5번)</strong>에 놓인 요새 <strong>1장당 6점</strong> (1장 6 / 2장 12 / 3장 18 / 4장 24점)</td>
+            <td>모서리 외 칸(2·3·4번)에 놓이면 자체 점수는 0점(파수꾼 인접용).</td>
+          </tr>
+          <tr class="row-rose">
+            <td><span class="swatch" style="background:#dc2626;"></span><strong>토리이</strong> (빨간색)</td>
+            <td><span class="badge-type bt-estate">영지</span><br><code>×4장</code></td>
+            <td>영역 내 토리이 총 개수:<br>• <strong>1개 = -5점</strong> / <strong>2개 = 0점</strong> / <strong>3개 이상 = 30점</strong></td>
+            <td><em>일본식 신사의 문.</em> 3장 확보 시 폭탄 득점, 1장만 남으면 -5점 감점.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><span class="swatch" style="background:#eab308;"></span><strong>논</strong> (노란색)</td>
+            <td><span class="badge-type bt-estate">영지</span><br><code>×5장</code></td>
+            <td>상하좌우로 서로 인접한 논 <strong>연결 그룹 크기별</strong> 득점:<br>• <strong>2장 = 10점</strong> / <strong>3장 = 20점</strong> / <strong>4장 이상 = 30점</strong></td>
+            <td>1장 단독은 0점. 덱에 5장이므로 2장+3장 2그룹(30점)도 가능.</td>
+          </tr>
+          <tr>
+            <td><span class="swatch" style="background:#38bdf8;"></span><strong>깃발</strong> (하늘색)</td>
+            <td><span class="badge-type bt-estate">영지</span><br><code>×2장</code></td>
+            <td>자신의 <strong>가로열</strong>에 있는 깃발 개수로 득점:<br>• <strong>1개 = 3점</strong> / <strong>2개 = 8점</strong></td>
+            <td>손패에 두면 0점. 가로열 배치 후 아래 손패에 <strong>기마병</strong> 연계!</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== TAB 3: 전설 & 여행자 확장 ==================== -->
+    <div id="tab-expansion" class="tab-content" style="display:none;">
+      <div class="exp-banner">
+        <h2 class="exp-title">🌸 확장: 나이시 — 전설 &amp; 여행자 (Legends &amp; Travelers)</h2>
+        <p class="exp-sub">새로운 점수 조건의 전설 캐릭터 7종 + 영지를 지나며 특수 효과를 발동하는 여행자 6종 &amp; 료칸 카드 1장 (규칙서 13~16쪽)</p>
+      </div>
+
+      <!-- 확장 구성물 및 세팅 -->
+      <h2 id="sec-exp-setup" class="section-header">⚙️ 1. 확장 구성물 &amp; 게임 준비 (기본 4·5번 대체)</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📦 확장 구성물 (총 14장)</h4>
+          <ul style="margin:0;">
+            <li><strong>전설 카드:</strong> <code>7장</code> (캐릭터 7종 각 1장)</li>
+            <li><strong>여행자 카드:</strong> <code>6장</code></li>
+            <li><strong>료칸 카드:</strong> <code>1장</code> (앞면 <strong>4점</strong> / 뒷면 <strong>7점</strong>, 영지 아이콘 보유)</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>📌 강 구성 변화 핵심</h4>
+          <ul style="margin:0;">
+            <li>초기 손패 2장 분배 시 <strong>전설·여행자 카드는 포함되지 않습니다</strong>.</li>
+            <li>여행자 모듈 사용 시 강은 <strong>총 35장(7장씩 5더미)</strong>으로 구성됩니다.</li>
+            <li>세팅 완료 후 <strong>기본 게임 준비 6번 단계</strong>(1장 드래프트)부터 이어서 진행합니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>📋 확장 게임 준비 순서 (기본 4·5번 단계 대체)</h3>
+      <ol>
+        <li><strong>료칸 카드 대기:</strong> 료칸 카드를 플레이 공간 옆에 따로 놓아둡니다.</li>
+        <li><strong>전설 3장 공개:</strong> 전설 카드 7장을 섞어 <strong>3장을 공개</strong>하고, 나머지 4장은 상자에 넣습니다.</li>
+        <li><strong>기본 캐릭터 교체(제거):</strong> 개발 카드 더미(34장)에서, 방금 공개된 전설 카드 3장에 해당하는 <strong>기본 게임 캐릭터 3종을 각각 1장씩 빼냅니다</strong>(상자로 제외 → 남은 기본 개발 카드 31장).</li>
+        <li><strong>초기 카드 분배:</strong> 각 플레이어에게 개발 카드 <strong>2장</strong>과 산 카드 <strong>3장</strong>(손패)을 나누어 줍니다. <em>(각자 산 카드 5장으로 가로열 배치도 기본과 동일하게 진행 → 남은 기본 개발 카드 27장)</em></li>
+        <li><strong>전설 &amp; 여행자 투입:</strong> 공개해 둔 <strong>전설 카드 3장</strong>을 개발 카드 더미에 추가합니다. <strong>여행자 카드 5장</strong>을 무작위로(앞면을 확인하지 않고) 개발 카드 더미에 추가하고, 남은 여행자 1장은 상자에 넣습니다.</li>
+        <li><strong>강 5더미 구성:</strong> 총 <strong>35장</strong>의 개발 카드를 잘 섞어 <strong>7장씩 5더미</strong>로 나누어 강을 구성하고 맨 위 1장씩 공개합니다. 이후 기본 준비 6번(2장 중 1장 건네기)부터 진행합니다.</li>
+      </ol>
+
+      <!-- 전설 7종 -->
+      <h2 id="sec-exp-legends" class="section-header">⚔️ 2. 전설 카드 7종 상세 점수표</h2>
+      <p>전설 카드는 기존 캐릭터의 특수 버전으로, 독자적인 점수 계산 조건을 가집니다.</p>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:130px;">전설 카드 (색상)</th>
+            <th>특수 점수 조건 및 아이콘 효과</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-rose">
+            <td><span class="swatch" style="background:#f472b6;"></span><strong>전설 나이시</strong><br>(분홍색)</td>
+            <td><strong>가로열 중앙(3번) 또는 양 끝(1·5번)</strong>에 위치 시 <strong>10점</strong> / <strong>손패 중앙(3번)</strong>에 위치 시 <strong>10점</strong>.</td>
+          </tr>
+          <tr>
+            <td><span class="swatch" style="background:#a855f7;"></span><strong>전설 책사</strong><br>(보라색)</td>
+            <td>자신의 영역에 <strong>나이시가 없으면</strong>, (자신의 영역 내) <strong>책사 1장당 5점</strong>.</td>
+          </tr>
+          <tr class="row-jade">
+            <td><span class="swatch" style="background:#22c55e;"></span><strong>전설 파수꾼</strong><br>(초록색)</td>
+            <td>다른 파수꾼과 인접하지 않으면 <strong>5점</strong> + <strong>같은 가로열</strong>에 놓인 <strong>논 또는 요새 1장당 추가 3점</strong>.</td>
+          </tr>
+          <tr class="row-indigo">
+            <td><span class="swatch" style="background:#1e3a8a;"></span><strong>전설 기마병</strong><br>(남색)</td>
+            <td>인접한 <strong>영지 카드(육각 아이콘) 1장당 4점</strong> + 인접한 <strong>깃발 1장당 추가 4점</strong><br><em>(즉, 깃발은 영지 카드이므로 인접한 깃발 1장은 총 <strong>8점</strong>!)</em></td>
+          </tr>
+          <tr class="row-amber">
+            <td><span class="swatch" style="background:#f97316;"></span><strong>전설 승려</strong><br>(주황색)</td>
+            <td><strong>승려(캐릭터) 아이콘과 토리이(영지) 아이콘을 모두 보유</strong>한 상태이며, 인접한 <strong>캐릭터 카드 1장당 2점</strong>.</td>
+          </tr>
+          <tr>
+            <td><span class="swatch" style="background:#14b8a6;"></span><strong>전설 낭인</strong><br>(청록색)</td>
+            <td><strong>동일한 아이콘(카드 오른쪽 상단)</strong>을 가진 카드들이 연속될 때 점수 부여:<br>• <strong>3장 연속 = 8점</strong> / <strong>4장 연속 = 15점</strong> / <strong>5장 이상 연속 = 25점</strong>.</td>
+          </tr>
+          <tr class="row-rose">
+            <td><span class="swatch" style="background:#18181b;"></span><strong>전설 닌자</strong><br>(검정색)</td>
+            <td>게임 종료 시 <strong>상대의 캐릭터 카드(족자) 1장 복사</strong>(복사한 카드의 점수와 아이콘 그대로 적용, 상대에게 복사할 캐릭터가 없으면 0점).<br>자신의 영역에 없는 캐릭터를 복사하면 <strong>낭인 계산 시 다른 캐릭터로 취급</strong>합니다.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="warn-box">
+        <strong>🚫 닌자 복사 절대 금지 규칙 (규칙서 14쪽):</strong><br>
+        <strong>전설 닌자든 기본 닌자든 전설 카드는 절대 복사할 수 없습니다!</strong> (오직 기본 캐릭터 카드만 복사 가능)
+      </div>
+
+      <!-- 여행자 & 료칸 -->
+      <h2 id="sec-exp-travelers" class="section-header jade">🏮 3. 여행자 카드 6종 &amp; 료칸 카드</h2>
+      <p>
+        여행자는 영지를 지나가며 특별한 즉시 효과를 발동합니다. 여행자 카드 자체는 <strong>영역 점수에 기여하지 않으며 아이콘도 없고, 캐릭터로 간주되지 않습니다</strong>(닌자 복사나 전설 승려 점수 계산에 미적용).
+      </p>
+
+      <div class="grid-2">
+        <div class="action-card">
+          <div class="action-header jade">
+            <h4 class="action-title">🏯 료칸 카드 (4점 ⇄ 7점)</h4>
+            <span class="action-badge">종료 시 11번째 카드</span>
+          </div>
+          <div class="action-body">
+            <p><strong>여행자가 강에서 자신의 영역으로 들어올 때마다:</strong></p>
+            <ul>
+              <li>아직 료칸 카드가 없다면, <strong>어디에 있든(중앙이든 상대 옆이든) 가져와서</strong> 자신의 영역 옆에 <strong>4점 면</strong>이 위로 오도록 놓습니다.</li>
+              <li>이미 료칸 카드가 <strong>4점 면</strong>으로 놓여 있다면, <strong>7점 면</strong>으로 뒤집습니다.</li>
+            </ul>
+            <p style="margin:0; font-weight:700; color:#14532d;">★ 게임 종료 시 료칸 카드는 자신의 영역의 11번째 카드로 간주되어 점수와 아이콘(영지) 계산에 포함됩니다!</p>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <div class="action-header ink">
+            <h4 class="action-title">⚡ 여행자 발동 시점 &amp; 처리 원칙</h4>
+            <span class="action-badge">효과 발동은 선택</span>
+          </div>
+          <div class="action-body">
+            <p><strong>발동 시점 아이콘 2종:</strong></p>
+            <ul>
+              <li><strong>강 → 영역 (물결 아래 화살표):</strong> 강에서 자신의 영역으로 들어올 때 발동</li>
+              <li><strong>영역 → 버림 (X 위 화살표):</strong> 자신의 영역에서 버린 카드 더미로 이동할 때 발동</li>
+            </ul>
+            <ul style="margin:0;">
+              <li><strong>필수 아님:</strong> 여행자 효과는 원하지 않으면 발동하지 않을 수 있습니다.</li>
+              <li><strong>동시 발동:</strong> 여러 여행자가 동시에 발동하면 <strong>플레이어가 해결 순서를 선택</strong>합니다.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3>✨ 여행자 4가지 효과 설명</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:170px;">효과 유형</th>
+            <th>세부 해결 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>영역 내 카드 2장 교환</strong></td>
+            <td>자신의 영역(가로열·손패 무관) <strong>어디에서든</strong> 카드 2장의 위치를 서로 바꿉니다.</td>
+          </tr>
+          <tr>
+            <td><strong>사절 토큰 회수</strong></td>
+            <td>황실 보드에 놓인 자신의 사절 토큰을 회수합니다. <em>(단, 황실 칙령 칸에 놓인 토큰은 회수 불가!)</em></td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>료칸 7점 면 획득</strong></td>
+            <td>료칸 카드를(어디에 있든) 가져와 즉시 <strong>7점 면</strong>으로 뒤집어 놓습니다.</td>
+          </tr>
+          <tr class="row-jade">
+            <td><strong>즉시 추가 발전 1회</strong></td>
+            <td>즉시 <strong>추가 카드 1장을 발전</strong>시킵니다. <em>(원래 강에서 빠져나간 자리의 다음 강 카드 공개는 이 추가 발전 효과를 해결한 후에 진행합니다!)</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== TAB 4: 공식 FAQ & 핵심 Q&A ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+      <h2 id="sec-faq" class="section-header">⚠️ 공식 FAQ &amp; 디자이너·규칙서 핵심 Q&amp;A (8선)</h2>
+      <p style="color:#475569; margin-bottom:14px;">
+        공식 한국어판 규칙서(Merle éditions / MTS Games), 디자이너(Mathieu Bieri) 확인 사항 및 BGG(ID: 423648)·BGA 공식 규칙 기준 핵심 판정 모음입니다.
+      </p>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-faq">Q1</span> [닌자 · 낭인] 기본 닌자는 어느 영역의 카드를 복사하며, 낭인의 '카드 종류 수'에 포함되나요?</div>
+        <div class="faq-a">
+          <strong>자신의 영역에 있는 캐릭터 카드(우측 상단 족자 아이콘) 중 1장을 필수로 복사</strong>합니다(디자이너 Mathieu Bieri 확인 / 규칙서 12쪽). 복사한 카드의 색과 점수 조건을 그대로 따르지만, <strong>기본 닌자는 낭인의 '서로 다른 카드 종류 수' 계산에는 포함되지 않습니다</strong>.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-faq">Q2</span> [전설 닌자] 전설 닌자와 기본 닌자의 차이는 무엇이며, 전설 카드를 복사할 수 있나요?</div>
+        <div class="faq-a">
+          <strong>전설 닌자</strong>는 게임 종료 시 <strong>상대의 캐릭터 카드 1장</strong>을 복사합니다(상대에게 캐릭터가 없으면 0점). 이때 자신의 영역에 없던 캐릭터를 복사하면 낭인 계산 시 다른 캐릭터 종류로 인정됩니다.<br>
+          <strong class="c-crimson">공통 제한:</strong> 기본 닌자든 전설 닌자든 <strong>전설 카드는 절대 복사할 수 없습니다</strong>(규칙서 14쪽).
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-faq">Q3</span> [황실 칙령] 황실 칙령은 각자 1회인가요, 게임 전체 1회인가요? 칙령 토큰을 회수할 수 있나요?</div>
+        <div class="faq-a">
+          황실 보드의 황실 칙령 칸은 <strong>단 1칸</strong>이며 사절 토큰이 게임 종료까지 영구 고정(🔒)되므로 <strong>게임 전체를 통틀어 먼저 사용한 플레이어 단 1회만</strong> 발동할 수 있습니다(규칙서 9쪽). 사절 회수 행동이나 여행자 효과로도 <strong>칙령 칸의 토큰은 절대 회수할 수 없습니다</strong>.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-faq">Q4</span> [추가 행동] 강에서 빈 더미와 위치를 바꿀 수 있나요? 강 2장 버리기는 1장씩 보고 고르나요?</div>
+        <div class="faq-a">
+          • <strong>카드 위치 바꾸기(강):</strong> 이미 <strong>빈 뽑기 더미와는 교환할 수 없습니다</strong>(규칙서 8쪽).<br>
+          • <strong>강에서 2장 버리기:</strong> 서로 다른 두 뽑기 더미의 맨 위 카드를 <strong>먼저 둘 다 버린 뒤, 다음 맨 위 카드 2장을 동시에 공개</strong>합니다. 첫 카드를 버린 직후 다음 카드를 보고 두 번째 더미를 선택할 수 없습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-faq">Q5</span> [버린 카드 더미 &amp; 인접] 게임 중 버린 카드 더미를 들춰볼 수 있나요? 대각선도 인접인가요?</div>
+        <div class="faq-a">
+          • <strong>버린 카드 더미:</strong> 카드는 앞면으로 버려지지만 <strong>게임 중에는 버린 카드 더미를 확인할 수 없습니다</strong>(규칙서 5쪽).<br>
+          • <strong>인접 정의:</strong> 2×5 배열에서 <strong>상·하·좌·우</strong>로 맞닿은 카드만 인접하며, <strong>대각선 방향은 인접이 아닙니다</strong>(규칙서 6쪽).
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-faq">Q6</span> [게임 종료] 강 2더미 고갈과 게임 종료 선언의 '마지막 차례' 규칙이 어떻게 다른가요?</div>
+        <div class="faq-a">
+          • <strong>강 2더미 고갈(규칙서 10쪽):</strong> 시작 플레이어(선공) 차례에 발생하면 후공이 마지막 1차례를 진행합니다. 반대로 <strong>후공 차례에 발생하면 즉시 종료</strong>되어 최종 점수 계산으로 넘어갑니다.<br>
+          • <strong>게임 종료 선언(규칙서 9쪽):</strong> 강 1더미 이상 고갈 시 선언 가능하며, 선언 차례에 다른 행동을 못 하는 대신 선후공 무관하게 <strong>상대가 마지막 1차례를 필수로 진행</strong>합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-faq">Q7</span> [여행자 &amp; 료칸] 여행자는 캐릭터인가요? 효과는 필수인가요? 료칸은 최종 정산에 어떻게 포함되나요?</div>
+        <div class="faq-a">
+          • 여행자는 점수와 아이콘이 없으며 <strong>캐릭터로 간주되지 않습니다</strong>(닌자 복사 및 전설 승려 인접 캐릭터 점수 미적용).<br>
+          • 여행자 효과 발동은 <strong>필수가 아니며</strong>, 여러 여행자가 동시 발동 시 해결 순서를 플레이어가 선택합니다.<br>
+          • <strong>료칸 카드</strong>는 게임 종료 시 자신의 영역에 <strong>11번째 카드로 간주되어 점수와 아이콘(영지) 계산에 포함</strong>됩니다(규칙서 16쪽).
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-faq">Q8</span> [전설 승려 · 전설 기마병] 아이콘 중복 및 깃발 점수 중첩은 어떻게 적용되나요?</div>
+        <div class="faq-a">
+          • <strong>전설 승려:</strong> 승려(캐릭터 족자) 아이콘과 토리이(영지 육각) 아이콘을 <strong>동시에 보유</strong>한 상태로 취급됩니다(규칙서 14쪽).<br>
+          • <strong>전설 기마병:</strong> 인접한 영지 카드당 4점 + 인접한 깃발당 추가 4점이므로, 영지 카드인 <strong>깃발 1장이 인접하면 4+4=총 8점</strong>을 얻습니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 5: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="color:#475569; margin-bottom:14px;">
+        브라우저 로컬 스토리지(<code>naishi_user_notes</code>)에 자동 저장됩니다. 2인 대전 전략, 전설 조합 메모, 테이블별 하우스 룰을 기록하고 JSON으로 백업/복원하세요.
+      </p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목을 입력하세요 (예: 전설+여행자 추천 조합)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 자세히 적어두세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">📤 JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">📥 JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'naishi_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#fafaf9; border:1px dashed #d6d3d1; border-radius:8px; color:#57534e;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `naishi_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

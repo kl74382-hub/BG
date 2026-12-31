@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>그것이 문제로다! (That's a Question!) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.4px;
+    line-height: 1.44;
+    color: #1e293b;
+    background-color: #f4f7f2;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(20, 83, 45, 0.09);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #1e293b;
+    color: #bbf7d0;
+    border-color: #15803d;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #14532d;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #052e16;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #166534;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #f0fdf4;
+    border-color: #15803d;
+    color: #14532d;
+  }
+  .badge-game {
+    background: #fff7ed;
+    color: #9a3412;
+    border: 1px solid #fdba74;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 340px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #15803d;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #64748b; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #14532d; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #f0fdf4; border-color: #15803d; color: #14532d; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #dc2626; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #854d0e;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #14532d;
+    color: #ffffff;
+    outline: 2px solid #9a3412;
+  }
+
+  /* 페이지 카드 (A4 1장 압축 고밀도) */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 16px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #14532d;
+    padding-bottom: 6px;
+    margin-bottom: 9px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 18px;
+    font-weight: 900;
+    color: #14532d;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.6px; color: #475569; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.8px;
+    color: #14532d;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시적 색상) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #14532d 0%, #166534 55%, #9a3412 100%);
+    color: #ffffff;
+    padding: 7px 11px;
+    border-radius: 8px;
+    margin-bottom: 9px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 6px; font-size: 10.6px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #14532d;
+    font-size: 10.2px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.4px; font-weight: 500; color: #f1f5f9; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 12px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 8.5px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #f0fdf4;
+    border-bottom: 1.5px solid #bbf7d0;
+    padding: 4.5px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.sky   { background: #f0f9ff; border-bottom-color: #bae6fd; }
+  .sec-head.amber { background: #fffbeb; border-bottom-color: #fde68a; }
+  .sec-head.acorn { background: #fff7ed; border-bottom-color: #fed7aa; }
+  .sec-head.forest {
+    background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+    border-bottom-color: #052e16;
+    color: #ffffff;
+  }
+  .sec-head.rust {
+    background: linear-gradient(135deg, #7c2d12 0%, #c2410c 100%);
+    border-bottom-color: #431407;
+    color: #ffffff;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.8px;
+    font-weight: 800;
+    color: #14532d;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-head.sky h2    { color: #075985; }
+  .sec-head.amber h2  { color: #92400e; }
+  .sec-head.acorn h2  { color: #9a3412; }
+  .sec-head.forest h2 { color: #ffffff; }
+  .sec-head.rust h2   { color: #ffffff; }
+  .sec-tag {
+    font-size: 9.3px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    white-space: nowrap;
+  }
+  .sec-head.forest .sec-tag,
+  .sec-head.rust .sec-tag {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .sec-body { padding: 6.5px 9px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 15px; }
+  .sec-body li { margin-bottom: 2.6px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 4px 0; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.3px;
+    margin-top: 3px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #e2e8f0;
+    padding: 3px 5.5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table th {
+    background: #f0fdf4;
+    color: #14532d;
+    font-weight: 800;
+  }
+  table.mini-table tr:nth-child(even) td { background: #f8fafc; }
+  table.mini-table tr.r-green td { background: #f0fdf4; }
+  table.mini-table tr.r-sky td   { background: #f0f9ff; }
+  table.mini-table tr.r-amber td { background: #fffbeb; }
+  table.mini-table tr.r-acorn td { background: #fff7ed; }
+
+  code {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 3px;
+    padding: 0 3.5px;
+    font-family: inherit;
+    font-size: 9.8px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .c-green { color: #166534; font-weight: 800; }
+  .c-sky   { color: #075985; font-weight: 800; }
+  .c-acorn { color: #9a3412; font-weight: 800; }
+  .c-red   { color: #b91c1c; font-weight: 800; }
+
+  .tip-strip {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #d97706;
+    border-radius: 6px;
+    padding: 4.5px 7px;
+    font-size: 10px;
+    margin-top: 5px;
+    color: #78350f;
+  }
+  .alert-strip {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3.5px solid #dc2626;
+    border-radius: 6px;
+    padding: 4.5px 7px;
+    font-size: 10px;
+    margin-top: 5px;
+    color: #7f1d1d;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+    .page-card { padding: 14px; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 9.9px; line-height: 1.35; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .flow-banner, .sec-head, .sec-head.sky, .sec-head.amber, .sec-head.acorn, .sec-head.forest, .sec-head.rust,
+    table.mini-table th, table.mini-table tr.r-green td, table.mini-table tr.r-sky td,
+    table.mini-table tr.r-amber td, table.mini-table tr.r-acorn td,
+    .alert-strip, .tip-strip, .credits-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="ThatsAQuestion.html" class="btn-web">📖 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">🐿️ That's a Question! v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== A4 1페이지 압축 플레이어 에이드 ==================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🐿️ 그것이 문제로다! (That's a Question!) — 플레이어 에이드</h1>
+        <div class="aid-subtitle">3~6인 (베스트 5~6인) · 약 30분 · Vlaada Chvátil · CGE / DiceTree Games 한국어판 v1.0</div>
+      </div>
+      <div class="credits-tag">
+        <strong>공식 규칙서 v1.0 완결 요약</strong><br>
+        5~6인 기본 · 3~4인 변형 · 날쌘 3마리 다람쥐
+      </div>
+    </div>
+
+    <div class="flow-banner">
+      <div class="flow-step"><span class="flow-num">1</span><div>질문 &amp; 지목 <span class="flow-sub">(같은 색 2장 + 도토리 회수)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">2</span><div>답변 &amp; 추측 <span class="flow-sub">(비밀 A/B + 키커 최대 1개)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">3</span><div>공개 &amp; 득점 <span class="flow-sub">(정답+1 · 질문자 오답당+1 · 키커)</span></div></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="flow-num">4</span><div>회수 &amp; 보충 <span class="flow-sub">(호수/초원 키커 1개 · 카드 2장)</span></div></div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+
+        <!-- 1. 게임 준비 & 인원별 세팅 -->
+        <div class="sec-box">
+          <div class="sec-head forest">
+            <h2>⚙️ 초기 세팅 &amp; 인원별 카드·도토리 표</h2>
+            <span class="sec-tag">손패 각 5장 시작</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>개인 구성물:</strong> 색깔별 다람쥐 1, A/B 카드, <code>×3</code> 3배 키커, <code>?!?</code> 힘든 질문 키커. 다람쥐는 시작 지점에 배치.</li>
+              <li><strong>카드 &amp; 보드:</strong> 답변 카드(108장) 셔플 → 전원 <strong>5장씩</strong> 배분 → 아래 표 장수만큼 <strong>가져오는 카드 더미</strong> 구성(나머지는 박스 반환). 질문 보드 중앙 배치.</li>
+            </ul>
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:76px;">인원수</th><th style="width:62px;">보드 면</th><th style="width:78px;">카드 더미</th><th>시작 도토리 배분</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-green"><td><strong>6인 (베스트)</strong></td><td><code>5~6인</code></td><td><strong><code>24장</code></strong></td><td>시작 플레이어 <strong>제외</strong> 각 1개 (5개)</td></tr>
+                <tr class="r-green"><td><strong>5인 (베스트)</strong></td><td><code>5~6인</code></td><td><strong><code>30장</code></strong></td><td>시작 플레이어 <strong>제외</strong> 각 1개 (4개)</td></tr>
+                <tr class="r-sky"><td><strong>4인</strong></td><td><code>3~4인</code></td><td>보드 표기</td><td>시작 플레이어 <strong>포함 전원</strong> 각 1개 (4개)</td></tr>
+                <tr class="r-amber"><td><strong>3인 (기본)</strong></td><td><code>3~4인</code></td><td><strong><code>24장</code></strong></td><td>전원 각 1개 + <strong>시작 오른쪽 +1개</strong> (4개)</td></tr>
+                <tr class="r-acorn"><td><strong>3인 (날쌘 변형)</strong></td><td><code>3~4인</code></td><td><strong><code>18장</code></strong></td><td>3인 동일 + 각자 <strong>2색 키커(총 4개)</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. 질문 보드 3종 & 차례 진행 -->
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>🗣️ 질문 보드 3종 &amp; 차례 진행</h2>
+            <span class="sec-tag">반드시 같은 색 매칭!</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table" style="margin-top:0; margin-bottom:5px;">
+              <thead>
+                <tr><th style="width:72px;">질문 색상</th><th>질문 내용 &amp; 해석 포인트</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-green"><td><span class="c-green">🌿 연녹색</span></td><td><strong>“사라진다면 더 그리워할 것은?”</strong> (있던 시절을 기억한 채 없는 세상 상상)</td></tr>
+                <tr class="r-sky"><td><span class="c-sky">💧 파란색</span></td><td><strong>“어떤 사람이 되고 싶으세요?”</strong> (선택지 해석 포함 완전히 답변자 관점)</td></tr>
+                <tr class="r-acorn"><td><span class="c-acorn">🪨 붉은 바위</span></td><td><strong>“어떤 사람이 더 나쁜가요?”</strong> (강제 선택 아닌, 누군가 한다면 더 나쁜 쪽)</td></tr>
+              </tbody>
+            </table>
+            <ol>
+              <li>질문자: 질문 1개 + 손패 2장 선택 → <strong>도토리 1+ 보유 타인</strong> 1명 지목(답변자).</li>
+              <li>답변자 <strong>도토리 1개 회수</strong> → 답변자 쪽으로 질문 보드 배치 → 질문 낭독 + A/B에 <strong>같은 색</strong> 카드 배치. <em>(나 빼고 도토리가 아무도 없으면 오른쪽 사람 지목!)</em></li>
+              <li>답변자는 정직하게 A/B 비밀 선택(키커 불가). 추측자 전원은 A/B 비밀 선택(+원하면 <strong>키커 1개</strong> 손으로 덮어 동시 제출). 포기·공개 전 발설 금지.</li>
+              <li>사용한 답변 카드 2장 버림 → 질문자 <strong>새 카드 2장 보충</strong> → <strong>왼쪽 사람</strong>에게 차례 이동.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 3. 물리기 & 답변 팁 -->
+        <div class="sec-box">
+          <div class="sec-head amber">
+            <h2>🧭 물리기 원칙 &amp; 답변 에티켓</h2>
+            <span class="sec-tag">공개 후 변경 불가</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>물리기 공식 원칙:</strong> 공개된 카드는 최종 결정! 단, 답변자가 추측 공개 전 정정하거나 추측자가 유리한 실수를 질문자에게 양보하는 신사적 보정 허용(오답→정답 변경 금지).</li>
+              <li><strong>결정 장애 공식 팁:</strong> A/B 중 하나를 무작위로 골라 내려놓지 말고 슬쩍 보기만 하면 진짜 원하는 쪽이 본능적으로 떠오름.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+
+        <!-- 4. 점수 계산 & 키커 -->
+        <div class="sec-box">
+          <div class="sec-head rust">
+            <h2>🎯 점수 계산 &amp; 키커 (×3 · ?!?)</h2>
+            <span class="sec-tag">계산 끝까지 카드 유지!</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table" style="margin-top:0;">
+              <thead>
+                <tr><th style="width:94px;">대상 / 키커</th><th style="width:78px;">이동 칸 수</th><th>적용 규칙</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-green"><td><strong>답변자</strong></td><td><span class="c-green">항상 +1칸</span></td><td>답변자의 답이 곧 정답. 무조건 +1칸.</td></tr>
+                <tr class="r-green"><td><strong>정답 추측자</strong></td><td><span class="c-green">+1칸</span></td><td>답변자와 같은 카드를 고른 추측자 각 +1칸.</td></tr>
+                <tr class="r-acorn"><td><strong>질문자</strong></td><td><span class="c-acorn">오답당 +1칸</span></td><td>틀린 추측자 수만큼 전진 (키커 무관).</td></tr>
+                <tr class="r-amber"><td><strong>3배 키커 (<code>×3</code>)</strong></td><td><span class="c-acorn">정답 총 3칸</span></td><td>정답 시 기본 1칸 대신 3칸(+2 추가). <strong>오답 0칸.</strong></td></tr>
+                <tr class="r-sky"><td><strong>힘든 질문 (<code>?!?</code>)</strong></td><td><span class="c-sky">타인 오답당+1</span></td><td><strong>본인 제외</strong> 다른 추측자 오답마다 +1칸. 본인 정답 시 기본 +1칸 별도 합산!</td></tr>
+              </tbody>
+            </table>
+            <div class="tip-strip">
+              <strong>빠른 정산 순서:</strong> ① 정답자 전원 +1 → ② 질문자(오답 수) → ③ 정답 <code>×3</code> 추가 +2 → ④ <code>?!?</code> 정산.<br>
+              <strong>암산 팁:</strong> 전원 정답 = 질문자 빼고 전원 +1 / 1명만 오답 = 그 사람 빼고 전원 +1.<br>
+              <strong>키커 제약:</strong> 추측자만 사용, 한 번에 최대 1개, 사용 후 효력 무관하게 <strong>빈 하늘 공간</strong>에 버림.
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. 호수·초원 & 마지막 라운드 & 종료 -->
+        <div class="sec-box">
+          <div class="sec-head sky">
+            <h2>🏞️ 호수·초원 회수 &amp; 마지막 라운드 · 종료</h2>
+            <span class="sec-tag">동점 = 공동 승리</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>호수 &amp; 초원 회수:</strong> 다람쥐가 호수·초원에 <strong>도착하거나 지나치면</strong> 보드에 버려진 내 키커 <strong>1개 즉시 회수</strong> (방금 사용한 키커도 회수 가능! 보드에 키커 없으면 무시).</li>
+              <li><strong>마지막 라운드 발동:</strong> 보드 카드 더미의 <strong>마지막 2장</strong>을 가져가면 시작! (시작 플레이어부터 전원 1회씩 질문, 시작 플레이어 오른쪽 사람 질문으로 종료).</li>
+              <li><strong>마지막 라운드 무료 회수:</strong> 시작 시 전원 보드에서 <strong>내 키커 1개 추가 회수</strong> (호수/초원과 별개). 마지막 라운드에는 질문 후 <strong>카드 보충 없음</strong>.</li>
+              <li><strong>승리 조건:</strong> 산길(정상 너머 <strong>구름 칸</strong> 포함)에서 <strong>가장 멀리 전진한 플레이어 승리</strong>! 도토리 개수는 무관하며, 동점은 <strong>공동 승리</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 6. 3인 · 4인 · 날쌘 3마리 다람쥐 변형 -->
+        <div class="sec-box">
+          <div class="sec-head acorn">
+            <h2>👥 3~4인 전용 규칙 &amp; 공식 변형</h2>
+            <span class="sec-tag">2인 플레이 비권장</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>4인 게임:</strong> 전원 도토리 1개씩 시작. <strong>힘든 질문 키커(<code>?!?</code>) 2배 적용</strong> (유일한 다른 추측자 1명이 틀리면 <strong>+2점</strong>).</li>
+              <li><strong>3인 게임:</strong> 도토리 4개(각 1개 + 시작 플레이어 오른쪽 1개). 유일한 추측자가 <strong>정답 공개 전</strong> 질문자 앞에 <code>?!?</code> 키커를 놓으면 <strong>질문자도 추측</strong>해야 함 → 질문자 오답 시 추측자 <strong>+2점</strong> <em>(질문자 정답 시 질문자 점수 없음)</em>.</li>
+              <li><strong>날쌘 3마리 다람쥐 (3인 변형):</strong> 3인 규칙 + ① 각자 남는 색 1종의 키커 추가(총 4개, 사용/회수는 여전히 1개씩) + ② 카드 더미 24장 → <strong><code>18장</code></strong> 단축.</li>
+            </ul>
+            <div class="alert-strip">
+              <strong>⚠️ 자주 헷갈리는 점:</strong> ① 질문·답변 색깔 교차 금지 ② <code>?!?</code> 키커는 내 오답 미포함 ③ 차례는 답변자·도토리와 무관하게 무조건 시계 방향!
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (matches.length === 0) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goTo(i) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (i + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const t = (q || '').trim();
+        if (!t) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, t)); });
+        if (matches.length) goTo(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); goTo(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => goTo(idx - 1));
+      nextBtn.addEventListener('click', () => goTo(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

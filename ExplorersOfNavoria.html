@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나보리아의 탐험가 (Explorers of Navoria) – 통합 웹 매뉴얼 &amp; 잊혀진 땅·1인 캠페인·FAQ 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f0f5f2;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(17, 66, 50, 0.08);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #6ee7b7;
+      border-color: #047857;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #114232;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #09291f;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #0f5c44;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-navoria {
+      background: #ecfdf5;
+      color: #114232;
+      border: 1px solid #6ee7b7;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #047857;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(4, 120, 87, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #114232;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #ecfdf5;
+      border-color: #047857;
+      color: #114232;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f8fafc;
+      color: #114232;
+      border-color: #34d399;
+    }
+    .tab-btn.active {
+      background: #114232;
+      color: #fef08a;
+      border-color: #114232;
+      box-shadow: 0 2px 8px rgba(17, 66, 50, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #047857;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(17, 66, 50, 0.06);
+      border: 1px solid #d1e7dd;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #114232;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #114232;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.emerald { background: #ecfdf5; color: #065f46; border-color: #6ee7b7; }
+    .pill.amber   { background: #fffbeb; color: #92400e; border-color: #fcd34d; }
+    .pill.purple  { background: #faf5ff; color: #6b21a8; border-color: #d8b4fe; }
+    .pill.blue    { background: #eff6ff; color: #1e40af; border-color: #93c5fd; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #ecfdf5;
+      border-color: #047857;
+      color: #114232;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #114232;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #047857;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.amber {
+      color: #78350f;
+      border-bottom-color: #b45309;
+    }
+    h2.section-header.purple {
+      color: #581c87;
+      border-bottom-color: #7e22ce;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #114232;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #0d3328 0%, #114232 55%, #0f766e 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 110px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #f8fafc; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #ecfdf5;
+      color: #114232;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-blue td   { background: #eff6ff !important; }
+    .row-amber td  { background: #fffbeb !important; }
+    .row-red td    { background: #fef2f2 !important; }
+    .row-purple td { background: #faf5ff !important; }
+    .row-green td  { background: #f0fdf4 !important; }
+    .row-gray td   { background: #f1f5f9 !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-left: 4px solid #047857;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #064e3b;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 뱃지 */
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-blue   { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .bt-amber  { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-red    { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-purple { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .bt-green  { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .bt-gray   { background: #e2e8f0; color: #1e293b; border: 1px solid #94a3b8; }
+    .bt-forest { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+
+    /* 2단 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #114232;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 5종 카드 / 챕터 컬러 헤더 카드 (어두운 배경 고대비 명시!) */
+    .deck-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .deck-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .deck-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: #ffffff;
+    }
+    .deck-header.merchant { background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%); }
+    .deck-header.builder  { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
+    .deck-header.soldier  { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
+    .deck-header.explorer { background: linear-gradient(135deg, #581c87 0%, #7e22ce 100%); }
+    .deck-header.artisan  { background: linear-gradient(135deg, #14532d 0%, #15803d 100%); }
+    .deck-header.collector{ background: linear-gradient(135deg, #1e293b 0%, #475569 100%); }
+    .deck-header .deck-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .deck-header .deck-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .deck-body {
+      padding: 10px 13px;
+      font-size: 12.6px;
+    }
+
+    /* 확장 / 솔로 배너 (어두운 배경 고대비 명시!) */
+    .exp-banner {
+      background: linear-gradient(135deg, #0d3328 0%, #114232 55%, #92400e 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner.solo {
+      background: linear-gradient(135deg, #3b0764 0%, #581c87 55%, #0f766e 100%);
+    }
+    .exp-banner.faq {
+      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 55%, #78350f 100%);
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f8fafc;
+    }
+
+    /* 솔로 챕터 카드 */
+    .chapter-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+    .chapter-header {
+      background: linear-gradient(135deg, #114232 0%, #0f766e 100%);
+      color: #ffffff;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chapter-header .chapter-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .chapter-header .chapter-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fef08a;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(254, 240, 138, 0.45);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .chapter-body {
+      padding: 11px 14px;
+      font-size: 12.8px;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #f8fafc;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #114232;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #114232;
+      color: #ffffff;
+      outline: 2px solid #047857;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #047857;
+      box-shadow: 0 0 0 2px rgba(4, 120, 87, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #114232;
+      color: #ffffff;
+      border: 1px solid #09291f;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #0f5c44; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #ecfdf5; border-color: #047857; color: #114232; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #114232;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #114232; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .deck-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .exp-banner, .deck-header, .chapter-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .badge-type, .pill,
+      .row-blue td, .row-amber td, .row-red td, .row-purple td, .row-green td, .row-gray td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="ExplorersOfNavoria_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-navoria">🧭 Explorers of Navoria</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·확장·1인 캠페인·FAQ 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-expansion">
+      <span>🗺️ 확장: 잊혀진 땅</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-solo">
+      <span>👤 1인 캠페인 (1~5장)</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 에라타 &amp; FAQ</span>
+      <span class="tab-count">8</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">
+        <span>🧭 나보리아의 탐험가 (Explorers of Navoria)</span>
+      </h1>
+      <p class="game-hero-subtitle">
+        바다에서 솟아난 신대륙을 개척하는 주머니 토큰 드래프트 · 일꾼 놓기 · 태블로 빌딩 — 기본 규칙서 v1.0 + 확장 《잊혀진 땅》 v1.0 + 1인 5챕터 캠페인 + 공식 에라타/FAQ 통합 참조표
+      </p>
+      <div class="meta-pills">
+        <span class="pill emerald">👥 2~4인 (확장 1~5인)</span>
+        <span class="pill amber">🔄 총 3라운드 (4단계 반복)</span>
+        <span class="pill purple">🎒 토큰 드래프트 · 셋 컬렉션 · 트랙 탐험</span>
+        <span class="pill blue">✍️ Meng Chunlin (Qiling / Dranda)</span>
+        <span class="pill">📘 한국어판 v1.0 (히트 게임즈)</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (클릭 시 해당 탭 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-setup" class="chip-link">1. 구성물 &amp; 세팅</a>
+        <a href="#sec-round" class="chip-link">2. 모집(A) &amp; 수집(B)</a>
+        <a href="#sec-cards" class="chip-link">3. 5종 카드 · 교역소 · 항구</a>
+        <a href="#sec-income-return" class="chip-link">4. 수입(C) &amp; 복귀(D)</a>
+        <a href="#sec-scoring" class="chip-link">5. 최종 승점 &amp; 호의</a>
+        <a href="#sec-exp-setup" class="chip-link">🗺️ 잊혀진 땅 세팅 · 5인</a>
+        <a href="#sec-exp-mechanics" class="chip-link">⚙️ 수집가 · 계약 · 목표</a>
+        <a href="#sec-solo-core" class="chip-link">👤 1인 규칙 · 부가 퀘스트</a>
+        <a href="#sec-solo-chapters" class="chip-link">📜 1인 제1~5장 캠페인</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 에라타 &amp; FAQ 8선</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 (기본 게임) ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+
+      <div class="flow-bar">
+        <div class="flow-node"><strong>A. 모집 단계</strong><span>정순 진행 · 토큰 배치<br>2~3인 4장 / 4인 3장</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>B. 수집 단계</strong><span>역순(반시계) 진행<br>덱 토큰→마을 칸 보상</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>C. 수입 단계</strong><span>상인·모험가 수입(C)<br>+ 3대륙 탐험 순위 보상</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>D. 복귀 단계</strong><span>3R 생략! 마커 복귀<br>토큰·카드·순서 재정비</span></div>
+      </div>
+
+      <!-- 1. 게임 구성 및 초기 세팅 -->
+      <h2 id="sec-setup" class="section-header">1. 구성물 및 초기 세팅 (2~4인 기본판)</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📦 메인 보드 준비 (1~5단계)</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>메인 보드</strong>를 탁자 중앙에 펼침.</li>
+            <li><strong>상품 토큰 54개</strong>(식량·광물·무기 각 18개)를 공용 공급처에 배치.</li>
+            <li><strong>행동 토큰 15개</strong>(5색 각 3개)를 뽑기 주머니에 넣음.<br>
+              • <strong>2인 게임:</strong> 각 색상 행동 토큰을 <strong>2개씩만</strong> 투입 (총 10개).</li>
+            <li><strong>마을 주민 카드 60장</strong>(5색 각 12장)을 색상별 분류·셔플 → 일치하는 칸에 배치 후 각 덱 왼쪽에 <strong>3장씩 공개</strong>.</li>
+            <li><strong>호의 타일 10개</strong>를 섞어 무작위 <strong>4개</strong>를 4개 종족 칸에 배치(나머지 상자 반환).<br>
+              • <strong>2인 선택 규칙:</strong> 치열한 경쟁을 위해 뽑은 4개 중 무작위 1개를 빈 타일로 교체 가능.</li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>🧭 플레이어 준비 (6~11단계)</h4>
+          <ol start="6" style="margin:0; padding-left:18px;">
+            <li><strong>플레이어 보드 1개</strong>와 한 가지 색상의 구성물 일체(승점 1 · 순서 1 · 탐험가 3 · 호의 4 · 교역소 9) 및 참조 카드 수령.</li>
+            <li>플레이어 보드 3개 항구(숲·사막·빙하)의 <strong>각 칸에 교역소 9개</strong> 모두 배치.</li>
+            <li>메인 보드 3개 탐험 트랙(빙하·사막·숲)의 <strong>시작 칸(나침반)</strong>에 탐험가 마커 1개씩 배치.</li>
+            <li>메인 보드 승점 트랙 <strong><code>0</code> 칸</strong>에 자신의 승점 마커 배치.</li>
+            <li>플레이어 보드 근처에 <strong>호의 마커 4개</strong> 보관.</li>
+            <li>무작위로 시작 플레이어를 정해 순서 나침반 <strong><code>1</code> 칸</strong> 배치, 나머지는 시계 방향 배치.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 2. 모집(A) & 수집(B) 단계 -->
+      <h2 id="sec-round" class="section-header">2. 라운드 진행: 모집 단계(A) &amp; 수집 단계(B)</h2>
+
+      <h3>A) 모집 단계 — 정순(순서 나침반 시계 방향)</h3>
+      <p>자기 차례에 아래 <strong>2가지 행동 중 하나</strong>를 선택합니다. 어떤 방법을 택하든 모집한 카드의 <strong>즉시 발동 효과를 차례가 끝나기 전에 해결</strong>한 뒤 개인 공간에 앞면 배치합니다(공간 절약을 위해 왼쪽 즉시 효과 면은 겹쳐 덮어도 되나, 종족 기호·지속/종료 효과·색상은 모두 보이게 유지).</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:155px;">선택 행동</th><th>세부 실행 절차</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td><strong>① 주머니에서 뽑기</strong></td>
+            <td>주머니에서 행동 토큰 <strong>2개</strong>를 무작위로 뽑아 1개 선택 → 선택한 토큰을 <strong>일치하는 색상의 덱 위</strong>에 놓고 그 색의 공개된 카드 중 1장 모집 → 나머지 토큰 1개는 <strong>마을 광장</strong>에 배치.<br><em>(주머니에 토큰이 1개만 남았다면 그 1개만 뽑아 사용하며 광장에 놓는 토큰은 없음)</em></td>
+          </tr>
+          <tr class="row-blue">
+            <td><strong>② 마을 광장에서 가져오기</strong></td>
+            <td>마을 광장에 행동 토큰이 <strong>1개 이상</strong> 있을 때만 선택 가능(없으면 반드시 주머니에서 뽑기). 광장에서 토큰 1개를 골라 <strong>일치하는 색상의 덱 위</strong>에 놓고 그 색의 공개된 카드 중 1장 모집.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="warn-box">
+        <strong>⚠️ 모집 단계 필수 주의 &amp; 종료 조건:</strong><br>
+        • <strong>카드 즉시 보충 금지!</strong> 가져간 빈자리는 채우지 않으며, 오직 <strong>복귀 단계</strong>에서만 새 카드를 공개합니다.<br>
+        • <strong>단계 종료 (기본판):</strong> <strong>2~3인</strong>은 각자 <strong><code>4장</code></strong> 모집 시 종료 / <strong>4인</strong>은 각자 <strong><code>3장</code></strong> 모집 시 종료. <em>(확장 적용 시: 2~4인 각 4장 / 5인 각 3장)</em>
+      </div>
+
+      <h3>B) 수집 단계 — 역순(마지막 플레이어부터 반시계 방향)</h3>
+      <p><strong>마지막 플레이어부터 역순</strong>으로 돌아가며, 각 카드 덱 위에 놓여 있는 행동 토큰 중 1개를 집어 <strong>색상이 동일한 마을 구역의 비어 있는 맨 위 칸</strong>에 놓고 즉시 보상을 획득합니다. 덱 위의 모든 행동 토큰을 마을 칸에 배치하면 단계가 종료됩니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:120px;">마을 구역 (색상)</th><th>주요 기호 및 대표 보상 (위 칸일수록 강력)</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-blue"><td><span class="badge-type bt-blue">상인 (파랑)</span></td><td><strong>승점 6점</strong>(맨 위 칸) 등 즉시 승점 획득.</td></tr>
+          <tr class="row-amber"><td><span class="badge-type bt-amber">건축가 (노랑)</span></td><td><strong>원하는 탐험 트랙에 교역소 1개 건설</strong>, 또는 <strong>광물 2개 + 승점 2점</strong> 등.</td></tr>
+          <tr class="row-red"><td><span class="badge-type bt-red">병사 (빨강)</span></td><td><strong>무기 2개 + 원하는 탐험가 마커 1칸 전진</strong> 등.</td></tr>
+          <tr class="row-purple"><td><span class="badge-type bt-purple">모험가 (보라)</span></td><td><strong>원하는 상품 1개 + 원하는 탐험가 1칸 전진</strong>, 또는 <strong>원하는 상품 1개 / 탐험가 1칸 전진 중 택1</strong> 등.</td></tr>
+          <tr class="row-green"><td><span class="badge-type bt-green">장인 (초록)</span></td><td><strong>식량 2개 + 원하는 상품 1개</strong> 등 대량 상품 수급.</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:12.5px; color:#475569;">※ 수집 단계에서 얻은 상품도 <strong>즉시 서로 다른 항구에 분배</strong>해야 하며, 주문 조건을 만족하면 즉시 상품을 버리고 주문을 완료합니다.</p>
+
+      <!-- 3. 5종 마을 주민 카드 · 교역소 · 보물 · 항구 주문 -->
+      <h2 id="sec-cards" class="section-header">3. 5종 마을 주민 카드 · 교역소 · 보물 · 항구 주문</h2>
+
+      <div class="info-box">
+        <strong>⏱️ 카드 효과 발동 시점 3구분:</strong>
+        <code>C</code> 기호 = <strong>수입 단계</strong> 발동 · <code>시계</code> 기호 = <strong>게임 종료 시</strong> 발동 · <strong>그 외 모든 효과</strong> = 모집 직후 <strong>즉시 발동</strong>.<br>
+        <strong>🐾 4개 종족 기호:</strong> 요정 · 고블린 · 인간 · 수인 (카드 우측 상단 표시).
+      </div>
+
+      <div class="deck-grid">
+        <div class="deck-card">
+          <div class="deck-header merchant">
+            <h4 class="deck-title">💰 상인 카드 (파란색)</h4>
+            <span class="deck-badge">즉시 승점 + 수입(C)</span>
+          </div>
+          <div class="deck-body">
+            • 대부분 모집 시 즉시 승점 제공.<br>
+            • <strong>수입 단계(C):</strong> 각 상인 카드마다 개인 공간의 <strong>일치하는 종족 기호(인간/고블린/수인/요정) 1개당 승점 1점</strong> 획득.<br>
+            • 같은 종족 상인 카드를 여러 장 가지면 <strong>카드마다 각각</strong> 합산(예: 수인 기호 5개 + 수인 상인 2장 = <code>10점</code>).
+          </div>
+        </div>
+
+        <div class="deck-card">
+          <div class="deck-header builder">
+            <h4 class="deck-title">🏛️ 건축가 카드 (노란색)</h4>
+            <span class="deck-badge">교역소 건설 + 즉시 보상</span>
+          </div>
+          <div class="deck-body">
+            • 즉시 승점·상품·탐험가 이동 등의 보상 + <strong>교역소 1개 건설</strong>.<br>
+            • <strong>건설 규칙 ①:</strong> 카드 표시 지역과 일치하는 항구의 <strong>맨 위 교역소 토큰부터</strong> 순서대로 꺼내 사용(우측 고급 보상 순차 해금).<br>
+            • <strong>건설 규칙 ②:</strong> 해당 탐험 트랙의 <strong><code>1번 → 2번 → 3번</code></strong> 교역소 칸 순서대로 배치.<br>
+            • 타인 교역소가 있어도 건설 가능 / 지역당 최대 3개 / <strong>탐험가가 아직 도달하지 못해도 건설 가능!</strong>
+          </div>
+        </div>
+
+        <div class="deck-card">
+          <div class="deck-header soldier">
+            <h4 class="deck-title">⚔️ 병사 카드 (빨간색)</h4>
+            <span class="deck-badge">종족 기호 ×2 · 종료 점수</span>
+          </div>
+          <div class="deck-body">
+            • 즉시 발동 효과 없음.<br>
+            • <strong>★핵심:</strong> 모든 병사 카드에는 <strong>같은 종족 기호가 2개씩</strong> 표시됨! 이 2개는 <strong>호의 획득 조건(5개)</strong>과 <strong>상인 카드 수입 점수</strong>에 모두 2개로 계산.<br>
+            • <strong>게임 종료 시(시계):</strong> 각 병사 카드마다 지정된 지역(사막/숲/빙하)에 자신이 건설한 <strong>교역소 1개당 승점 2점</strong>.
+          </div>
+        </div>
+
+        <div class="deck-card">
+          <div class="deck-header explorer">
+            <h4 class="deck-title">🔭 모험가 카드 (보라색)</h4>
+            <span class="deck-badge">트랙 전진 + 깃발 수입(C)</span>
+          </div>
+          <div class="deck-body">
+            • 즉시 지정 트랙(사막/숲/빙하) 또는 원하는 트랙(<code>?</code>)에서 탐험가 1~2칸 전진(일부 즉시 승점).<br>
+            • <strong>수입 단계(C):</strong> 3개 탐험 트랙 전체에서 자신의 탐험가 마커가 <strong>도달하거나 통과한 깃발 1개당 승점 1점</strong> (보유한 모험가 카드 장수만큼 배수 적용!).
+          </div>
+        </div>
+
+        <div class="deck-card" style="grid-column: 1 / -1;">
+          <div class="deck-header artisan">
+            <h4 class="deck-title">⚒️ 장인 카드 (초록색) &amp; 3대 항구 주문 규칙</h4>
+            <span class="deck-badge">상품 획득 · 주문 완료 시 초록 카드 배수</span>
+          </div>
+          <div class="deck-body">
+            <p style="margin-bottom:6px;">대부분 즉시 승점과 함께 <strong>식량 · 광물 · 무기</strong> 상품을 제공합니다. 상품 획득 시 <strong>반드시 서로 다른 항구에 분배</strong>해야 하며(예: 2개 획득 → 서로 다른 2개 항구에 1개씩), <strong>한 번 배치한 상품은 다른 항구로 옮길 수 없습니다.</strong></p>
+            <table class="rule-table" style="margin:6px 0;">
+              <thead>
+                <tr><th style="width:95px;">항구</th><th style="width:170px;">주문 완료 조건</th><th>주문 완료 즉시 보상 (사용 상품은 공급처로 반납)</th></tr>
+              </thead>
+              <tbody>
+                <tr class="row-green"><td><strong>🌲 숲 항구</strong></td><td><strong>무기 1 + 광물 1 + 식량 1</strong></td><td><strong>[기본 2종]</strong> 숲 트랙 1칸 전진 + 초록 카드당 1점 · <strong>[고급 3종]</strong> 해당 칸 교역소 건설 시 해금.</td></tr>
+                <tr class="row-amber"><td><strong>🏜️ 사막 항구</strong></td><td><strong>원하는 상품 아무거나 4개</strong></td><td><strong>[기본 2종]</strong> 사막 트랙 1칸 전진 + 초록 카드당 1점 · <strong>[고급 3종]</strong> 해당 칸 교역소 건설 시 해금.</td></tr>
+                <tr class="row-blue"><td><strong>❄️ 빙하 항구</strong></td><td><strong>같은 상품 3개</strong><br>(무기3 / 광물3 / 식량3 중 택1)</td><td><strong>[기본 2종]</strong> 빙하 트랙 1칸 전진 + 초록 카드당 1점 · <strong>[고급 3종]</strong> 위→아래 교역소 해금 시 <code>승점 1점</code> / <code>초록 카드당 1점</code> / <code>원하는 트랙 1칸 전진</code> 추가 획득.</td></tr>
+              </tbody>
+            </table>
+            <p style="margin:0; font-size:12px; color:#166534;"><strong>💡 주의:</strong> 주문 조건을 충족하면 미룰 수 없으며 <strong>즉시</strong> 완료해야 합니다. 해금된 고급 보상(교역소가 비워진 칸 옆 보상)은 기본 보상 2종과 함께 <strong>매 주문 완료마다 모두</strong> 받습니다!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>💎 탐험 트랙 끝 보물 보상 (초과 이동 반복 득점!):</strong><br>
+        각 탐험 트랙의 마지막(보물) 칸에 도달하면 마커가 멈추고 즉시 보물 표시 승점(<strong><code>5점</code></strong>)을 얻습니다. 마지막 칸에 도달하고 <strong>이동력이 남아 있거나</strong>, 이미 보물 칸에 있는 상태에서 어떤 이유로든 전진 효과를 받으면 <strong>추가 전진 1칸마다 <code>5점</code>씩</strong> 반복 획득합니다! (예: 끝까지 1칸 남았는데 2칸 전진 → 5점 + 5점 = 총 <code>10점</code>)
+      </div>
+
+      <!-- 4. 수입(C) · 복귀(D) 단계 -->
+      <h2 id="sec-income-return" class="section-header">4. 수입 단계(C) · 복귀 단계(D) &amp; 탐험 순위 보상</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>💰 C) 수입 단계 (2단계 처리)</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>카드 수입(<code>C</code>):</strong> 개인 공간의 모든 <strong>상인(파랑)</strong>(일치 종족 기호당 1점) 및 <strong>모험가(보라)</strong>(도달·통과 깃발당 1점) 점수 획득.</li>
+            <li><strong>3개 대륙 탐험 보상:</strong> 각 트랙에서 가장 앞선 순위별로 보상 획득(기본판: <strong>1등 <code>3점</code> / 2등 <code>2점</code> / 3등 <code>1점</code></strong>).
+              <ul style="margin:4px 0 0 0; padding-left:16px;">
+                <li><strong>인원별 제한:</strong> 2등 보상은 <strong>3~4인</strong>만 / 3등 보상은 <strong>4인</strong>만 지급(2인은 1등만!).</li>
+                <li><strong>동점 처리:</strong> 2명 동점=전원 해당 등수 보상 후 <strong>다음 등수 1개 건너뜀</strong> / 3명 동점=<strong>다음 등수 2개 건너뜀</strong>.</li>
+                <li><strong>시작 칸 무효:</strong> 시작 지점(나침반)에서 <strong>움직이지 않은 탐험가</strong>는 순위 무관 보상 없음!</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+        <div class="mini-card">
+          <h4>🔄 D) 복귀 단계 (1·2R만 수행 / 3R 생략)</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>탐험가 마커 복귀:</strong> 각 트랙의 탐험가를 자신이 건설한 <strong>가장 앞선 교역소 칸으로 복귀(전진 또는 후진)</strong>! 교역소가 없으면 시작 지점으로 복귀. <em>(이번 라운드에 이동 안 했어도 교역소 2번 칸을 지었다면 2번 칸으로 전진!)</em></li>
+            <li><strong>행동 토큰 회수:</strong> 모든 행동 토큰을 다시 뽑기 주머니에 투입.</li>
+            <li><strong>공개 카드 교체:</strong> 공개된 카드를 모두 버리고 각 덱에서 새 카드 <strong>3장씩</strong> 공개.</li>
+            <li><strong>차례 순서 조정:</strong> <strong>승점이 가장 많은 플레이어</strong>가 새 시작 플레이어(<code>1</code>칸) → 승점 내림차순으로 시계 방향 배치! <strong>동점 시 이전 라운드 순서 유지.</strong></li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 5. 게임 종료 & 호의 타일 -->
+      <h2 id="sec-scoring" class="section-header">5. 게임 종료 · 최종 승점 계산 &amp; 종족 호의</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🏅 종족 호의 획득 규칙 (게임 중 실시간)</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li>한 종족(요정·고블린·인간·수인)의 기호 <strong><code>5개</code></strong>를 가장 먼저 모은 <strong>선착순 2명</strong>이 즉시 호의 획득.</li>
+            <li>호의 마커를 해당 종족 호의 타일의 <strong>맨 위 빈칸(1등칸 → 2등칸)</strong>에 배치.</li>
+            <li><strong>중복 불가:</strong> 한 종족의 기호를 10개 모아도 각 종족의 호의는 <strong>1번만</strong> 얻을 수 있음.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🏆 최종 승점 계산 (3라운드 수입 단계 직후)</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li><strong>복귀 단계 생략</strong> 후 최종 점수 집계 시작.</li>
+            <li><strong>병사(빨간색) 카드:</strong> 개인 공간의 각 병사 카드마다 일치 지역 내 자신이 건설한 <strong>교역소 1개당 <code>2점</code></strong>.</li>
+            <li><strong>호의 타일 4개:</strong> 각 타일 조건 색상 카드 1장마다 1등칸 <strong><code>2~3점</code></strong> / 2등칸 <strong><code>1~2점</code></strong> (타일 표시 기준).</li>
+            <li><strong>(확장 적용 시)</strong> 세력 타일 종료 업적 점수 + <strong>미사용 계약 토큰 1개당 <code>1점</code></strong>.</li>
+            <li><strong>승리 판정:</strong> 총 승점 최다 승리. <strong>동점일 경우 공동 승리!</strong></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: 확장 - 잊혀진 땅 ==================== -->
+    <div id="tab-expansion" class="tab-content" style="display:none;">
+      <div class="exp-banner">
+        <h2 class="exp-title">🗺️ 확장: 잊혀진 땅 (Forgotten Lands)</h2>
+        <p class="exp-sub">수집가(회색) 덱 · 가변 탐험 보상 타일 · 비대칭 세력/기술 &amp; 계약 토큰 · 라운드 목표 카드 · 종족 토큰 · 5인 지원 + 1인 5챕터 캠페인 수록 (규칙서 v1.0)</p>
+      </div>
+
+      <h2 id="sec-exp-setup" class="section-header amber">1. 확장 7대 요소 · 게임 준비 · 세력/기술 드래프트 &amp; 5인 규칙</h2>
+
+      <div class="warn-box">
+        <strong>📌 확장 모듈 조합 필수 규칙:</strong><br>
+        확장의 7가지 요소 중 <strong>1~5번 요소(수집가 카드 · 탐험 보상 타일 · 기술과 계약 · 라운드 목표 카드 · 종족 토큰)는 반드시 모두 함께 사용</strong>해야 합니다(1인 게임만 예외). <strong>5인 게임</strong> 역시 반드시 1~5번 요소를 모두 사용해야 합니다.
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:140px;">확장 준비 단계</th><th>세부 절차 및 인원별 변경 사항</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. 목표 카드 (6장)</strong></td><td>셔플 후 <strong>3장</strong>을 뽑아 메인 보드 옆에 무작위 순서로 나열(나머지 상자 반환).</td></tr>
+          <tr><td><strong>2. 탐험 보상 타일 (6개)</strong></td><td>셔플 후 <strong>3개</strong>를 3대륙 탐험 보상 칸에 앞면 배치(남은 3개는 옆에 보관; 매 복귀 단계마다 6개 전부 다시 섞어 3개 교체).</td></tr>
+          <tr><td><strong>3. 수집가(회색) 덱</strong></td><td>회색 덱(12장) 셔플 후 메인 보드 아래 배치, <strong>3장 공개</strong>.</td></tr>
+          <tr><td><strong>4. 회색 마을 구역</strong></td><td>새 마을 구역 타일을 마을 오른쪽 하단에 배치.</td></tr>
+          <tr><td><strong>5. 회색 행동 토큰 (3개)</strong></td><td>주머니에 투입.<br><strong>★ 2인 게임(확장):</strong> 회색 토큰 <strong>2개만</strong> 넣고, 기본 5색도 주머니에서 1개씩 빼서 <strong>6색 × 2개 = 총 12개</strong>로 구성!</td></tr>
+          <tr><td><strong>6. 종족 토큰 (4개)</strong></td><td>무작위 <strong>3개</strong>를 뽑아 각 탐험 트랙의 마지막(보물) 칸에 1개씩 배치(남은 1개 상자).</td></tr>
+          <tr><td><strong>7. 계약 토큰 &amp; 5인판</strong></td><td>계약 토큰(18개 + '3' 계약 토큰 6개) 공용 공급처 배치. <strong>5인 게임:</strong> 5인 전용 순서 나침반 타일로 덮고, 추가 상품 18개(종류별 6개) 공급처 합류.</td></tr>
+          <tr class="row-amber"><td><strong>8. 세력 &amp; 기술 드래프트</strong></td><td><strong><code>플레이어 수 + 1</code></strong>개씩 세력 타일(9개 중)과 기술 타일(9개 중)을 무작위 공개.<br>• <strong>정순(1번→끝):</strong> 세력 타일 1개 선택 → 플레이어 보드 옆 배치 &amp; 즉시 보상 해결.<br>• <strong>역순(끝→1번):</strong> 기술 타일 1개 선택 → 세력 타일 아래 배치. 남은 타일 상자 반환.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>👥 확장판 모집 단계 종료 카드 수 (중요 변경!):</strong><br>
+        • <strong>2 · 3 · 4인 게임(확장):</strong> 모든 플레이어가 카드를 <strong><code>4장</code></strong> 모집하면 모집 단계 종료! <em>(기본판 4인은 3장이었으나 확장에서는 4인도 4장)</em><br>
+        • <strong>5인 게임(확장):</strong> 모든 플레이어가 카드를 <strong><code>3장</code></strong> 모집하면 모집 단계 종료!
+      </div>
+
+      <h2 id="sec-exp-mechanics" class="section-header amber">2. 5대 핵심 확장 메커니즘 상세</h2>
+
+      <div class="deck-grid">
+        <div class="deck-card">
+          <div class="deck-header collector">
+            <h4 class="deck-title">🔍 수집가 카드 (회색) &amp; 회색 마을 구역</h4>
+            <span class="deck-badge">2가지 색상 인정 · 종족 기호 없음</span>
+          </div>
+          <div class="deck-body">
+            • 강력한 보상을 제공하지만 <strong>종족 기호가 없어</strong> 어떤 종족의 호의에도 기여하지 않음.<br>
+            • 하단에 <strong>2가지 색상</strong>이 표시되어 있으며, 카드 색상 기준 점수(호의 타일·목표 카드·세력 업적 등) 계산 시 <strong>두 색상을 모두 계산</strong>!<br>
+            • <strong>회색 마을 구역:</strong> 수집 단계에서 회색 토큰 배치 시 계약 토큰 등 획득. 이 단계에서 얻은 <strong>계약 토큰은 즉시 사용 가능!</strong>
+          </div>
+        </div>
+
+        <div class="deck-card">
+          <div class="deck-header builder">
+            <h4 class="deck-title">📜 계약 토큰 &amp; 기술 타일 (라운드당 1회)</h4>
+            <span class="deck-badge">미사용 계약당 +1점</span>
+          </div>
+          <div class="deck-body">
+            • 계약 토큰을 비용만큼 지불해 기술 타일 상단에 표시된 단계(<code>A</code> 모집 / <code>B</code> 수집 / <code>C</code> 수입)에 기술 발동.<br>
+            • <strong>각 기술은 라운드당 1회만 사용 가능!</strong> 사용 시 계약 토큰을 해당 기술 위에 덮어두고, 복귀 단계에서 치워 다음 라운드에 재사용.<br>
+            • <strong>종료 점수:</strong> 사용하지 않은 계약 토큰 <strong>1개당 승점 <code>1점</code></strong>.<br>
+            • <strong>대표 기술:</strong> 주머니에서 추가 행동 토큰 1개 더 뽑기(총 3개 뽑아 1개 사용·2개 마을 광장 배치) / 카드 교환 기술(<strong>⚠️ 공식 에라타 탭 확인 필수!</strong>).
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🏛️ 세력 타일 6종 보상 기호</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>카드 드로우:</strong> 일치 색상 덱에서 1장 뽑아 방금 모집한 것처럼 개인 공간 추가(즉시 효과 발동).</li>
+            <li><strong>종족 기호:</strong> 해당 종족 기호 1개 추가 보유 간주.</li>
+            <li><strong>업적 점수:</strong> 게임 종료 시 조건 일치 카드마다 추가 점수.</li>
+            <li><strong>탐험 동점 승리:</strong> 수입 단계 탐험 보상에서 타 플레이어와 동점 시 <strong>자신이 승리</strong>!</li>
+            <li><strong>보물 추가 점수:</strong> 탐험가가 트랙 끝 보물 보상을 얻을 때마다 추가 점수.</li>
+            <li><strong>계약 토큰:</strong> 즉시 계약 토큰 1개 획득.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🎯 라운드 목표 카드 · 탐험 보상 타일 · 종족 토큰</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>라운드 목표 카드:</strong> 매 수입 단계 종료 후 <strong>가장 왼쪽 앞면 목표 카드</strong> 득점 후 뒷면으로 뒤집음. <strong>목표당 플레이어별 1회만 득점!</strong>(예: 같은 색 3장 조건 → 2색에서 각 3장 있어도 1번만 득점)<br>
+              <em>6종 조건:</em> ① 같은 색 카드 수 ② 호의 획득 타일 수 ③ 최다 전진 탐험가 위치 ④ 도달·통과 깃발 수 ⑤ 건설 교역소 수 ⑥ 4개 종족 세트 수.</li>
+            <li><strong>탐험 보상 타일:</strong> 1등 / 2등(3인+) / 3등(4인+). 병사(빨강) 카드당 1점, 계약 토큰 등 신규 보상. <strong>복귀 단계마다 6개 전부 섞어 3개 새로 배치.</strong></li>
+            <li><strong>종족 토큰:</strong> 각 트랙 마지막 칸에 <strong>가장 먼저 도달한 플레이어</strong>가 획득 → 게임 끝까지 해당 종족 기호 +1 간주 + <strong>즉시 계약 토큰 1개</strong> 획득.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: 1인 캠페인 (제1~5장) ==================== -->
+    <div id="tab-solo" class="tab-content" style="display:none;">
+      <div class="exp-banner solo">
+        <h2 class="exp-title">👤 1인 게임 캠페인 — 잊혀진 땅 (제1장 ~ 제5장)</h2>
+        <p class="exp-sub">앵글린과의 조약부터 보좌관의 쿠데타 저지까지 이어지는 5개 스토리 시나리오 · 난이도 카드 5종 · 부가 퀘스트 8종 · 110/140/170점 랭크 도전</p>
+      </div>
+
+      <h2 id="sec-solo-core" class="section-header purple">1. 1인 모드 공통 세팅 · 난이도 카드 · 부가 퀘스트 · 승리 랭크</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>⚙️ 1인 모드 공통 세팅 및 기본 규칙</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>사용 구성물:</strong> 기본판 + <strong>수집가(회색) 카드 · 회색 행동 토큰 · 회색 마을 구역 + 종족 토큰</strong>. <em>(다인용 세력/기술 타일·라운드 목표·탐험 보상 타일은 미사용)</em></li>
+            <li><strong>행동 토큰 조정:</strong> <strong>제1~4장</strong>은 6색 행동 토큰 각 1개씩 상자 반환(총 12개). <strong>제5장</strong>은 전부(18개) 사용.</li>
+            <li><strong>모집 단계:</strong> 매 라운드 카드 <strong><code>4장</code></strong> 모집.</li>
+            <li><strong>부가 퀘스트 1장 + 난이도 카드 1장:</strong> 각 무작위 1장 뽑아 플레이어 보드 옆 배치.</li>
+            <li><strong>난이도 카드 기술:</strong> 다인용 기술 타일과 달리, <strong>필요한 계약 토큰이 있는 한 지정 단계에서 반복 사용 가능!</strong> + 게임 종료 추가 점수 조건 포함.</li>
+            <li><strong>승리 &amp; 메달 랭크:</strong> 해당 챕터 목표 달성 <strong>AND 승점 <code>110점</code> 이상</strong>.<br>
+              🥉 <strong><code>110+</code></strong> (승리) · 🥈 <strong><code>140+</code></strong> (은메달) · 🥇 <strong><code>170+</code></strong> (금메달)</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>✨ 난이도 카드 기술 5종 &amp; 부가 퀘스트 8종</h4>
+          <p style="margin-bottom:4px; font-weight:700; color:#581c87;">[난이도 카드 기술 아이콘 5종]</p>
+          <ul style="margin:0 0 8px 0; padding-left:18px; font-size:12.2px;">
+            <li>공개된 카드 중 한 색상 카드를 원하는 만큼 덱에 섞고 그만큼 재공개.</li>
+            <li>내 카드 1장을 공개된 카드 1장과 교환.</li>
+            <li>행동 토큰 1개를 원하는 색상의 행동 토큰으로 사용.</li>
+            <li>원하는 상품 1개 획득 / 원하는 탐험가 마커 1칸 전진.</li>
+          </ul>
+          <p style="margin-bottom:4px; font-weight:700; color:#581c87;">[부가 퀘스트 8종 요약]</p>
+          <ul style="margin:0; padding-left:18px; font-size:12.2px;">
+            <li><strong>①~③ 상품 누적(식량/광물/무기):</strong> 주문 완료에 사용한 해당 상품당 승점 획득 + 5개 누적(카드 위 기록 후 버림) 시 사막/숲/빙하 탐험가 1칸씩 전진.</li>
+            <li><strong>④ 전 색상 세트:</strong> 모든 색 카드 1장씩 모으면 원하는 상품 2개 + 승점 3점.</li>
+            <li><strong>⑤ 깃발 &amp; 보물:</strong> 깃발 지나가면 승점 획득 / 보물 획득 시 추가 1점.</li>
+            <li><strong>⑥ 종족 호의:</strong> 호의 획득 시 탐험가 1칸 전진 OR (상품 1개 + 승점).</li>
+            <li><strong>⑦ 4종족 세트:</strong> 4종족 기호 각 1개 모으면 원하는 트랙 1칸 전진.</li>
+            <li><strong>⑧ 교역소 건설:</strong> 사막/숲/빙하에 교역소 1개 지으면 식량/광물/무기 중 1개 획득.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 id="sec-solo-chapters" class="section-header purple">2. 제1장 ~ 제5장 시나리오별 준비 · 특수 규칙 · 승리 목표</h2>
+
+      <div class="chapter-card">
+        <div class="chapter-header">
+          <h4 class="chapter-title">📜 제1장 — 은둔의 앵글린과 조약 맺기</h4>
+          <span class="chapter-tag">토큰 12개 · 110 / 140 / 170점</span>
+        </div>
+        <div class="chapter-body">
+          • <strong>추가 준비:</strong> 탐험 트랙의 모든 깃발 칸에 <code>solo 보상 토큰</code> 1개씩 배치.<br>
+          • <strong>추가 규칙:</strong> 탐험가 마커가 solo 보상 토큰 칸에 <strong>도착하거나 지나가면</strong> 토큰을 가져가 보상 획득.<br>
+          • <strong>목표 (모두 달성):</strong> ① 3R 수입 단계 종료 시 <strong>모든 탐험가 마커가 각 트랙 3번째 칸 이상</strong> ② 탐험 트랙에서 solo 보상 토큰 <strong><code>6개 이상</code></strong> 획득.
+        </div>
+      </div>
+
+      <div class="chapter-card">
+        <div class="chapter-header">
+          <h4 class="chapter-title">📜 제2장 — 나보리아 본토 회의 준비</h4>
+          <span class="chapter-tag">토큰 12개 · 110 / 140 / 170점</span>
+        </div>
+        <div class="chapter-body">
+          • <strong>추가 준비:</strong> 종족 토큰 1개 무작위 획득(계약 토큰 1개 보상 포함) + 각 호의 타일에 <code>solo 보상 토큰 2개</code>씩 뒷면 배치.<br>
+          • <strong>추가 규칙:</strong> 게임 종료 시 보유한 <strong>4종족 기호 세트마다 <code>+3점</code></strong> / 종족 호의 획득 시 해당 호의 타일에서 solo 보상 토큰 가져가 보상 획득.<br>
+          • <strong>목표 (모두 달성):</strong> ① 트랙 끝의 <strong>종족 토큰 <code>2개 이상</code></strong> 획득 ② 3R 수입 단계 종료 시 트랙 마지막 칸에 탐험가 마커 <strong><code>1개 이상</code></strong>.
+        </div>
+      </div>
+
+      <div class="chapter-card">
+        <div class="chapter-header">
+          <h4 class="chapter-title">📜 제3장 — 보좌관의 함정과 탈출</h4>
+          <span class="chapter-tag">토큰 12개 · 110 / 140 / 170점</span>
+        </div>
+        <div class="chapter-body">
+          • <strong>추가 준비:</strong> 마을 각 구역 가장 아래 칸에 <code>solo 보상 토큰</code> 1개씩 <strong>앞면</strong> 배치 + 각 호의 타일 위에 solo 보상 토큰 1개씩 <strong>뒷면</strong> 배치.<br>
+          • <strong>추가 규칙:</strong> <strong>1R 호의 획득 = 맨 위 칸</strong> / <strong>2·3R 호의 획득 = 맨 아래 칸</strong> 차지! 수집 단계에서 마을 각 구역 맨 아래 칸 사용 시 일반 보상 대신 <strong>solo 보상 토큰</strong>을 가져가 그 보상 획득.<br>
+          • <strong>목표 (모두 달성):</strong> ① 마을에서 <strong>모든 solo 보상 토큰 제거</strong> ② 각 탐험 트랙에 <strong>교역소 <code>1개 이상</code></strong>.
+        </div>
+      </div>
+
+      <div class="chapter-card">
+        <div class="chapter-header">
+          <h4 class="chapter-title">📜 제4장 — 군대 소집과 앵글린 구출</h4>
+          <span class="chapter-tag">토큰 12개 · 110 / 140 / 170점</span>
+        </div>
+        <div class="chapter-body">
+          • <strong>추가 준비:</strong> 탐험 트랙 모든 깃발 칸에 <code>solo 보상 토큰</code> 1개씩 배치 + 마을 각 구역 <strong>맨 위 칸에 무기 2개, 중간 칸에 무기 1개</strong> 배치.<br>
+          • <strong>추가 규칙:</strong> 무기가 있는 마을 칸은 <strong>사용 불가</strong> / 각 구역 맨 아래 칸은 <strong>원하는 만큼 여러 번 사용 가능</strong> / 무기는 <strong>아래→위 순서</strong>로 제거(<code>solo 보상 토큰 1개 획득</code> 또는 <code>종족 호의 획득</code> 시 무기 1개 제거).<br>
+          • <strong>목표 (모두 달성):</strong> ① 3R 수입 단계 종료 시 트랙 마지막 칸에 탐험가 마커 <strong><code>1개 이상</code></strong> ② 각 탐험 트랙에 <strong>교역소 <code>1개 이상</code></strong>.
+        </div>
+      </div>
+
+      <div class="chapter-card">
+        <div class="chapter-header">
+          <h4 class="chapter-title">📜 제5장 — 최후의 진격 (쿠데타 저지)</h4>
+          <span class="chapter-tag">모든 토큰 18개 · 복귀 단계 생략!</span>
+        </div>
+        <div class="chapter-body">
+          • <strong>추가 준비:</strong> <strong>모든 행동 토큰(18개)</strong>을 주머니 대신 <strong>게임 보드 옆에 공개 배치</strong> + 숲 깃발=식량 1 / 사막 깃발=광물 1 / 빙하 깃발=무기 1 배치 + 플레이어 보드 각 항구에 <code>solo 보상 토큰 3개씩</code> 뒷면 배치(총 9개).<br>
+          • <strong>추가 규칙:</strong><br>
+            1) 모집 단계에서 보드 옆 <strong>원하는 행동 토큰 4개</strong>를 직접 골라 모집.<br>
+            2) 탐험가 마커가 상품 칸 도착 시 상품을 얻고 <strong>즉시 이전 깃발 칸(첫 깃발이면 시작 지점)으로 후퇴</strong>(남은 추가 이동은 복귀한 위치에서 계속 진행).<br>
+            3) 주문 완료 시 해당 항구에 solo 보상 토큰이 있으면 1개 제거해 기존 보상과 함께 획득 + <strong>원하는 덱에서 새 카드 2장 공개</strong>.<br>
+            4) <strong>복귀 단계 항상 건너뜀!</strong> (탐험가 복귀·마을 토큰 회수·공개 카드 교체 모두 없음).<br>
+          • <strong>목표:</strong> 게임 종료까지 <strong>항구의 solo 보상 토큰(9개) 전부 제거</strong>.
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: 공식 에라타 & FAQ ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+      <div class="exp-banner faq">
+        <h2 class="exp-title">⚠️ 공식 에라타 &amp; 규칙 FAQ (8선)</h2>
+        <p class="exp-sub">Dranda Games · BGG 공식 에라타/Q&amp;A 및 히트 게임즈 한국어판 규칙서 v1.0 핵심 엣지 케이스 완벽 정리</p>
+      </div>
+
+      <h2 id="sec-faq" class="section-header" style="color:#991b1b; border-bottom-color:#dc2626;">공식 에라타 (2건) &amp; 핵심 규칙 Q&amp;A (6건)</h2>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">공식 에라타 1</span> [확장 기술 타일] "개인 공간 카드 1장을 동일 색 공개 카드 '전부'와 교환"?</div>
+        <div class="faq-a">
+          <strong>오류 정정 (Dranda Games / BGG 공식 에라타):</strong> 확장 규칙서 p.6에 "개인 공간에 있는 카드 1장을 동일한 색상의 공개된 카드 전부와 교환합니다"로 인쇄된 기술은 실제 공식 정정 규칙에 따라 <strong>"개인 공간의 카드 1장을 공개된 아무 카드 1장과 색상 무관하게 1:1 교환하여 가져온 카드 자리에 놓습니다"</strong>로 적용합니다. 또한 이 교환으로 새로 가져온 카드의 <strong>즉시 발동 효과는 발동하지 않으며</strong>, 수입(C) 및 게임 종료 효과만 정상 적용됩니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">공식 에라타 2</span> [확장 1인 모드] p.7 "수집 단계에서 카드 4장을 모집" 표기 및 다인플 1등 탐험 보상 적용 여부</div>
+        <div class="faq-a">
+          • <strong>단계명 오기:</strong> 확장 규칙서 p.7의 "수집 단계에서 카드 4장을 모집합니다"는 <strong>모집 단계(A)</strong>에서 카드 4장을 모집한다는 의미입니다.<br>
+          • <strong>1인플 탐험 순위 보상:</strong> 1인 모드에서는 경쟁 상대가 없으므로 다인플 기준의 1등 탐험 보상(3점 등)을 그대로 수령하지 않고, 각 챕터의 추가 규칙·solo 보상 토큰·부가 퀘스트·난이도 카드 규칙에 따라 점수를 획득합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-forest">Q3 (BGG Q&amp;A)</span> 모집 단계에서 주머니에서 2개를 뽑아야 하는데 주머니에 토큰이 1개만 남았으면 어떻게 하나요?</div>
+        <div class="faq-a">
+          남아 있는 <strong>그 1개만 뽑아서</strong> 색상이 일치하는 덱 위에 올려 카드를 모집합니다. 마을 광장에 놓을 나머지 토큰은 없으므로(0개) 광장에는 아무것도 놓지 않고 다음 플레이어 차례로 넘어갑니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-green">Q4 (항구·상품)</span> 한 번에 상품을 2개 이상 얻을 때 같은 항구에 2개를 다 놓거나, 주문 완료를 나중에 미룰 수 있나요?</div>
+        <div class="faq-a">
+          <strong>둘 다 불가능합니다.</strong> 한 번의 효과로 상품을 2개 이상 얻으면 <strong>반드시 서로 다른 항구에 분배</strong>해야 하며, 한 번 배치한 상품은 다른 항구로 옮길 수 없습니다. 또한 항구에 주문 조건과 일치하는 상품이 모이면 미룰 수 없고 <strong>즉시</strong> 상품을 공급처로 버리며 주문을 완료해야 합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">Q5 (교역소·복귀)</span> 탐험가가 아직 못 간 칸에 교역소를 지으면 복귀 단계에서 탐험가가 오히려 앞으로 전진하나요?</div>
+        <div class="faq-a">
+          <strong>그렇습니다!</strong> 탐험가가 도달하지 않은 칸에도 교역소를 지을 수 있으며(1→2→3번 칸 순), 복귀 단계에서는 모든 탐험가를 자신이 건설한 <strong>가장 앞선 교역소 칸으로 복귀(전진 또는 후진)</strong>시킵니다. 따라서 이번 라운드에 한 칸도 이동하지 않았더라도 교역소 2번 칸을 지었다면 복귀 단계에 2번 칸으로 전진합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-purple">Q6 (보물 칸)</span> 탐험가가 마지막 보물 칸에 이미 도착했거나 이동력이 남으면 남은 이동은 버려지나요?</div>
+        <div class="faq-a">
+          <strong>버려지지 않고 추가 승점이 됩니다!</strong> 마지막 보물 칸 도달 시 <code>5점</code>을 받고 마커가 멈추지만, 남은 이동력이나 이후 추가 전진 효과마다 <strong>초과 전진 1칸당 <code>5점</code>씩</strong> 계속 획득합니다. (예: 1칸 남았는데 2칸 전진 → 총 <code>10점</code>)
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-blue">Q7 (호의·병사·수집가)</span> 한 종족 기호를 10개 모으면 호의를 2번 얻나요? 병사 카드 2기호와 회색 수집가 카드는 어떻게 계산하나요?</div>
+        <div class="faq-a">
+          • <strong>호의 중복 불가:</strong> 한 종족의 기호를 10개 모아도 각 종족의 호의는 <strong>플레이어당 1번만</strong> 획득합니다.<br>
+          • <strong>병사(빨강) 카드:</strong> 같은 종족 기호가 <strong>2개</strong> 표시되어 있으며, 호의 조건(5개)과 상인(파랑) 수입 점수에 모두 2개로 계산됩니다.<br>
+          • <strong>수집가(회색) 카드(확장):</strong> 종족 기호가 없어 호의·상인 점수에는 기여하지 않지만, 하단의 <strong>2가지 색상</strong>은 호의 타일·목표 카드 등 색상 기반 점수 계산에서 <strong>양쪽 모두로 계산</strong>됩니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-gray">Q8 (확장 인원·목표)</span> 확장 적용 시 4인 게임 모집 카드 수와 라운드 목표 카드 중복 득점 여부는?</div>
+        <div class="faq-a">
+          • <strong>모집 장수 변경:</strong> 기본판 4인은 3장 모집이지만, <strong>확장(1~5번 요소) 적용 시 4인은 각자 <code>4장</code></strong> 모집합니다(5인 게임이 각자 <code>3장</code>).<br>
+          • <strong>라운드 목표 카드:</strong> 각 목표 카드에서 플레이어당 <strong>1회만</strong> 득점할 수 있습니다(예: 같은 색 카드 3장 목표일 때 파랑 3장과 초록 3장을 모두 보유해도 3점만 1회 획득).
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 5: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="color:#475569; margin-bottom:14px;">
+        브라우저 로컬 스토리지(<code>explorers_of_navoria_user_notes</code>)에 자동 저장됩니다. 테이블별 하우스 룰, 1인 캠페인 최고 기록, 확장 세팅 메모를 기록하고 JSON으로 백업/복원하세요.
+      </p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목을 입력하세요 (예: 1인 캠페인 제3장 152점 클리어)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 자세히 적어두세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">📤 JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">📥 JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'explorers_of_navoria_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `explorers_of_navoria_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>그려줘! 상상마법사 (Imagician) – 통합 웹 매뉴얼 &amp; 정답 사전 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f0f4f8;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(15, 61, 76, 0.10);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #99f6e4;
+      border-color: #0f766e;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f3d4c;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #082731;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #155e75;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-imagician {
+      background: #f0fdfa;
+      color: #0f3d4c;
+      border: 1px solid #5eead4;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #0f766e;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #0f3d4c;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #f0fdfa;
+      border-color: #0f766e;
+      color: #0f3d4c;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f0fdfa;
+      color: #0f3d4c;
+      border-color: #2dd4bf;
+    }
+    .tab-btn.active {
+      background: #0f3d4c;
+      color: #fef08a;
+      border-color: #0f3d4c;
+      box-shadow: 0 2px 8px rgba(15, 61, 76, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #0f766e;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(15, 61, 76, 0.07);
+      border: 1px solid #e2e8f0;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #0f3d4c;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #0f3d4c;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.teal   { background: #f0fdfa; color: #115e59; border-color: #5eead4; }
+    .pill.purple { background: #f5f3ff; color: #4c1d95; border-color: #c4b5fd; }
+    .pill.gold   { background: #fffbeb; color: #92400e; border-color: #fcd34d; }
+    .pill.green  { background: #f0fdf4; color: #166534; border-color: #86efac; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #f0fdfa;
+      border-color: #0f766e;
+      color: #0f3d4c;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f3d4c;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #0f766e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.purple {
+      color: #4c1d95;
+      border-bottom-color: #6d28d9;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f3d4c;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시적 색상) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #0f3d4c 0%, #155e75 55%, #4c1d95 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 115px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #f8fafc; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #f0fdfa;
+      color: #0f3d4c;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-green td  { background: #f0fdf4 !important; }
+    .row-amber td  { background: #fffbeb !important; }
+    .row-red td    { background: #fef2f2 !important; }
+    .row-teal td   { background: #f0fdfa !important; }
+    .row-purple td { background: #f5f3ff !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 4px solid #0f766e;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #134e4a;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+    .magic-box {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-left: 4px solid #6d28d9;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #3b0764;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-green  { color: #166534; font-weight: 800; }
+    .c-amber  { color: #92400e; font-weight: 800; }
+    .c-red    { color: #b91c1c; font-weight: 800; }
+    .c-teal   { color: #0f766e; font-weight: 800; }
+    .c-purple { color: #5b21b6; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-green  { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .bt-amber  { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-red    { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-teal   { background: #ccfbf1; color: #115e59; border: 1px solid #5eead4; }
+    .bt-purple { background: #ede9fe; color: #4c1d95; border: 1px solid #c4b5fd; }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f3d4c;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 마법 기호 카드 (어두운 헤더 고대비 명시) */
+    .symbol-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .symbol-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .symbol-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .symbol-header.open   { background: linear-gradient(135deg, #065f46 0%, #047857 100%); }
+    .symbol-header.closed { background: linear-gradient(135deg, #0f3d4c 0%, #0e7490 100%); }
+    .symbol-header.circle { background: linear-gradient(135deg, #92400e 0%, #b45309 100%); }
+    .symbol-header.curve  { background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%); }
+    .symbol-header .symbol-title {
+      margin: 0;
+      font-size: 14.2px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .symbol-header .symbol-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .symbol-body {
+      padding: 10px 13px;
+      font-size: 12.6px;
+    }
+
+    /* 탭 상단 배너 (어두운 배경 고대비 명시) */
+    .exp-banner {
+      background: linear-gradient(135deg, #0f3d4c 0%, #155e75 55%, #4c1d95 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f1f5f9;
+    }
+
+    /* 정답 사전 스포일러 방지 조회기 */
+    .lookup-panel {
+      background: #f8fafc;
+      border: 1.5px solid #5eead4;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .lookup-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .lookup-input {
+      width: 150px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 7px 10px;
+      border: 1px solid #94a3b8;
+      border-radius: 7px;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    .lookup-input:focus {
+      outline: none;
+      border-color: #0f766e;
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.18);
+    }
+    .lookup-result {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #0f3d4c;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .lookup-result .ans-num { color: #fef08a; }
+    .lookup-result .ans-word { color: #ffffff; font-size: 16px; }
+
+    .answer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .ans-cell {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 5px 8px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+    .ans-cell:hover {
+      border-color: #0f766e;
+      background: #f0fdfa;
+    }
+    .ans-code {
+      font-size: 11px;
+      font-weight: 800;
+      color: #0f3d4c;
+      background: #ccfbf1;
+      padding: 1px 5px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .ans-text {
+      color: #0f172a;
+      font-weight: 600;
+      transition: filter 0.18s;
+    }
+    .answers-masked .ans-cell:not(.revealed) .ans-text {
+      filter: blur(5px);
+      opacity: 0.45;
+    }
+    .ans-cell.revealed {
+      border-color: #6d28d9;
+      background: #f5f3ff;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #0f3d4c;
+      color: #ffffff;
+      outline: 2px solid #0f766e;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #0f766e;
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #0f3d4c;
+      color: #ffffff;
+      border: 1px solid #082731;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #155e75; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #f0fdfa; border-color: #0f766e; color: #0f3d4c; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0f3d4c;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #0f3d4c; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .symbol-grid { grid-template-columns: 1fr; }
+      .answer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes, .lookup-panel { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .answers-masked .ans-cell:not(.revealed) .ans-text { filter: none; opacity: 1; }
+      .flow-bar, .exp-banner, .symbol-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .magic-box, .badge-type, .pill, .ans-code,
+      .row-green td, .row-amber td, .row-red td, .row-teal td, .row-purple td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Imagician_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-imagician">✨ Imagician</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·기호·정답 번호 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-answers">
+      <span>🔮 정답 사전 (001~184)</span>
+      <span class="tab-count">184</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">✨ 그려줘! 상상마법사 (Imagician)</h1>
+      <p class="game-hero-subtitle">
+        위대한 상상마법서의 주문을 해독하여 재료를 선으로 연결하고, 완성될 그림을 누구보다 빠르게 추리하는 실시간 관찰·선 잇기 드로잉 보드게임
+      </p>
+      <div class="meta-pills">
+        <span class="pill teal">👥 2~4명</span>
+        <span class="pill teal">⏱️ 20분</span>
+        <span class="pill purple">🎂 8세 이상</span>
+        <span class="pill gold">🎯 실시간 선 잇기 · 추리</span>
+        <span class="pill green">✍️ Olivier Mahy · 🎨 Guillaume Bernon</span>
+        <span class="pill">📦 MTS Games / BLAM! v1.0</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">빠른 목차 바로가기</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-overview" class="chip-link">📦 개요·구성품</a>
+        <a href="#sec-setup" class="chip-link">⚙️ 게임 준비</a>
+        <a href="#sec-symbols" class="chip-link">🪄 연습 게임·4대 기호</a>
+        <a href="#sec-decode" class="chip-link">⏳ 주문 해독·30초</a>
+        <a href="#sec-scoring" class="chip-link">⭐ 별 획득·정답 판정</a>
+        <a href="#sec-next-round" class="chip-link">🔄 새 주문·흑백면 핸디캡</a>
+        <a href="#sec-end" class="chip-link">🏆 게임 종료·기본 게임</a>
+        <a href="#sec-tips" class="chip-link">💡 실전 팁·어린이 규칙</a>
+        <a href="#sec-answers" class="chip-link">🔮 정답 사전 (001~184)</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content" style="display: block;">
+
+      <div class="flow-bar">
+        <div class="flow-node">
+          <strong>1. 주문 공개 &amp; 동시 연결</strong>
+          <span>재료 찾기 · 선/원/곡선 그리기</span>
+        </div>
+        <div class="flow-sep">➔</div>
+        <div class="flow-node">
+          <strong>2. 선점 &amp; 30초 타이머</strong>
+          <span>답 적기→판 뒤집기→모래시계</span>
+        </div>
+        <div class="flow-sep">➔</div>
+        <div class="flow-node">
+          <strong>3. 정답 공개 &amp; 별 획득</strong>
+          <span>선점 +2★/-1★ · 나머지 +1★</span>
+        </div>
+        <div class="flow-sep">➔</div>
+        <div class="flow-node">
+          <strong>4. 판 지우기 &amp; 면 전환</strong>
+          <span>2★ 획득자는 흑백면 (총 8회)</span>
+        </div>
+      </div>
+
+      <!-- 1. 개요 및 구성품 -->
+      <h2 id="sec-overview" class="section-header">📦 1. 게임 개요 및 구성품</h2>
+      <p>
+        초보 상상마법사들은 신비로운 마법 주문을 동시에 해독하며 자신의 개인판에 있는 재료를 펜으로 연결합니다.
+        주문을 해독할 때마다 <strong>명예의 별 1~2개</strong>를 얻을 수 있으며, <strong>여덟 번째 도전</strong>(양면 주문 카드 4장)이 끝난 뒤 가장 많은 명예의 별을 획득한 플레이어가 상상 마법의 전당인 <strong>상상 박물관</strong>에 이름을 올리게 됩니다.
+      </p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 28%;">구성품</th>
+            <th style="width: 16%;">수량</th>
+            <th>역할 및 세부 사양</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>상상 마법서 카드</strong></td>
+            <td><code>4장</code></td>
+            <td>연습용 1·2·3번 세트 표지 및 뒷면 기호 예시(3장) + 기본 게임 구분/보관용(1장)</td>
+          </tr>
+          <tr>
+            <td><strong>연습용 주문 카드</strong></td>
+            <td><code>12장</code></td>
+            <td>1·2·3번 세트별 각 4장씩(양면 총 24문제). 규칙과 마법 기호를 단계적으로 익히는 용도</td>
+          </tr>
+          <tr>
+            <td><strong>주문 카드 (기본)</strong></td>
+            <td><code>80장</code></td>
+            <td>양면 총 160문제. 연습용 12장과 합쳐 총 92장(<strong>184개 주문</strong>), 중복 없이 <strong>총 23게임</strong> 플레이 가능</td>
+          </tr>
+          <tr class="row-teal">
+            <td><strong>양면 개인판</strong></td>
+            <td><code>4장</code></td>
+            <td>앞면 <strong>컬러 재료면</strong> / 뒷면 <strong>흑백 재료면</strong>(2별 획득자 핸디캡). 상단 정답 칸 + 별(★) 점수 트랙 포함</td>
+          </tr>
+          <tr>
+            <td><strong>펜 (화이트보드 마커)</strong></td>
+            <td><code>4자루</code></td>
+            <td>지우개 뚜껑 포함. 개인판에 선을 긋고 정답을 적으며 매 라운드 지우고 재사용</td>
+          </tr>
+          <tr>
+            <td><strong>모래시계 (30초)</strong></td>
+            <td><code>1개</code></td>
+            <td>가장 먼저 정답을 적은 플레이어가 뒤집어 남은 플레이어에게 30초 카운트다운 부여</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 2. 게임 준비 -->
+      <h2 id="sec-setup" class="section-header">⚙️ 2. 게임 준비 (Setup)</h2>
+      <ol>
+        <li><strong>개인판 &amp; 펜 수령:</strong> 각 플레이어는 펜 1자루와 양면 개인판 1장을 받습니다. 처음에는 반드시 <strong>컬러 재료면이 위로 오도록</strong> 놓습니다.</li>
+        <li><strong>모래시계 배치:</strong> 모든 플레이어의 손이 쉽게 닿는 중앙 위치에 <strong>30초 모래시계</strong>를 놓습니다.</li>
+        <li><strong>주문 카드 세트 준비 (1게임 = 양면 카드 4장 = 8문제):</strong>
+          <ul>
+            <li><strong>첫 플레이(연습 게임):</strong> 테이블 한가운데에 <strong>연습용 1번 세트</strong>(상상마법서 1번 카드가 위로 오도록)를 놓습니다. 시작 전 숫자가 적힌 상상마법서 카드를 공개해 뒷면 예시를 확인합니다.</li>
+            <li><strong>연습용 세트 3개 완료 후(기본 게임):</strong> 주문 카드 중에서 <strong>무작위로 4장</strong>을 뽑아 새로운 세트를 구성하여 테이블 한가운데에 놓습니다.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <!-- 3. 연습 게임 및 4대 마법 기호 -->
+      <h2 id="sec-symbols" class="section-header purple">🪄 3. 연습 게임 단계 &amp; 4가지 마법 기호 해독법</h2>
+      <p>
+        처음 세 번의 게임은 미리 준비된 <strong>연습용 카드 세트(1번 → 2번 → 3번)</strong>를 숫자 순서대로 플레이하여 마법 기호의 규칙을 자연스럽게 익힙니다.
+        모든 플레이어는 <strong>동시에</strong> 주문 카드의 재료를 자신의 개인판에서 찾아 펜으로 연결하며, <strong>모든 재료를 끝까지 연결하지 않은 상태에서도</strong> 그림이 무엇인지 알겠다면 즉시 추측할 수 있습니다.
+      </p>
+
+      <div class="symbol-grid">
+        <div class="symbol-card">
+          <div class="symbol-header open">
+            <h3 class="symbol-title">① 열려 있는 선 (Open Line)</h3>
+            <span class="symbol-badge">연습용 1번 세트</span>
+          </div>
+          <div class="symbol-body">
+            한쪽 끝에 있는 재료부터 시작하여, 카드에 그려진 선의 순서를 따라 자신의 개인판에 있는 모든 재료를 차례대로 연결합니다. 시작점과 끝점을 다시 잇지 않습니다.
+          </div>
+        </div>
+
+        <div class="symbol-card">
+          <div class="symbol-header closed">
+            <h3 class="symbol-title">② 닫혀 있는 선 (Closed Line)</h3>
+            <span class="symbol-badge">연습용 1번 세트</span>
+          </div>
+          <div class="symbol-body">
+            닫힌 경로 위의 재료 중 <strong>원하는 재료</strong>부터 시작해 <strong>원하는 방향</strong>(시계/반시계)으로 선을 따라 연결합니다. <strong>마지막 재료와 처음 재료를 반드시 연결</strong>하여 도형을 닫아야 합니다.
+          </div>
+        </div>
+
+        <div class="symbol-card">
+          <div class="symbol-header circle">
+            <h3 class="symbol-title">③ 동그라미 (Circle)</h3>
+            <span class="symbol-badge">연습용 2번 세트</span>
+          </div>
+          <div class="symbol-body">
+            주문 카드에 재료가 어떤 선에도 이어져 있지 않고 <strong>아무 표시도 없이 단독으로</strong> 그려져 있다면, 개인판에서 해당 재료에 <strong>동그라미(○) 표시</strong>를 그립니다. <em>(상상마법서 2번 카드 뒷면 예시 참조)</em>
+          </div>
+        </div>
+
+        <div class="symbol-card">
+          <div class="symbol-header curve">
+            <h3 class="symbol-title">④ 곡선 (별똥별 표시)</h3>
+            <span class="symbol-badge">연습용 3번 세트</span>
+          </div>
+          <div class="symbol-body">
+            재료에 <strong>별똥별(유성) 표시</strong>가 붙어 있다면, 해당 재료를 연결할 때 직선이 아니라 <strong>둥근 곡선</strong>으로 그려야 합니다. <em>(상상마법서 3번 카드 뒷면 예시 참조)</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>⚡ 빠른 연습 게임 (규칙 빠른 설명용):</strong><br>
+        게임을 빠르게 설명하고 바로 본 게임에 들어가고 싶다면, 각 연습용 세트를 숫자별로 4장씩 모두 쓰지 말고 <strong>세트별로 1장씩의 카드만</strong> 골라 <code>1번 → 2번 → 3번</code> 순서대로 진행하세요.
+      </div>
+
+      <!-- 4. 주문 해독 및 30초 타이머 -->
+      <h2 id="sec-decode" class="section-header">⏳ 4. 주문 해독 &amp; 30초 모래시계 규칙</h2>
+      <ol>
+        <li><strong>동시 그리기 &amp; 추측:</strong> 주문 카드가 공개되면 모두가 동시에 재료를 찾아 선을 긋습니다. 모든 선을 완성할 필요는 없으며, 형태가 떠오르는 순간 바로 답을 적을 수 있습니다.</li>
+        <li><strong>가장 먼저 알았을 때 (선점 절차):</strong>
+          <ul>
+            <li>자신이 그리고 있는 그림이 무엇인지 가장 먼저 알겠다면 <strong>그 즉시</strong> 자신의 개인판 <strong>윗부분에 정답을 적습니다</strong>.</li>
+            <li>다른 사람이 보지 못하도록 자신의 <strong>개인판을 뒤집어 놓습니다</strong>.</li>
+            <li><strong>모래시계(30초)를 뒤집어서 자신의 앞으로 가져옵니다</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>나머지 플레이어 30초 제한:</strong> 모래시계가 뒤집히면 나머지 플레이어는 남은 <strong>30초 동안</strong> 계속 재료를 연결하고 자신의 정답을 적을 수 있습니다.</li>
+      </ol>
+
+      <div class="warn-box">
+        <strong>⛔ 모래시계 선점자 답안 수정 금지:</strong><br>
+        모래시계를 자신의 앞으로 가져온 플레이어는 <strong>절대로 자신의 답을 바꿀 수 없습니다.</strong> 모래시계를 뒤집기 전에 신중하지만 과감하게 답을 확정하세요!
+      </div>
+
+      <!-- 5. 별 획득 및 정답 판정 -->
+      <h2 id="sec-scoring" class="section-header">⭐ 5. 별 획득 &amp; 정답 판정 기준</h2>
+      <p>30초 모래시계가 다 떨어지면(또는 모두가 답을 끝내면) 각 플레이어는 자신의 개인판에 적은 정답을 동시에 공개합니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 28%;">플레이어 구분</th>
+            <th style="width: 20%;">결과</th>
+            <th>별(★) 점수 처리</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td rowspan="2"><strong>⏳ 모래시계를 뒤집은 플레이어</strong><br><span class="badge-type bt-teal">선점 하이리스크·하이리턴</span></td>
+            <td><span class="c-green">✔ 정답을 맞힌 경우</span></td>
+            <td>자신의 개인판에 <strong>별(★) 2개</strong>를 칠합니다.</td>
+          </tr>
+          <tr class="row-red">
+            <td><span class="c-red">✘ 정답을 맞히지 못한 경우</span></td>
+            <td>자신의 개인판에서 <strong>이미 칠해진 별(★) 1개를 지웁니다.</strong><br><small>※ 기존에 칠해진 별이 하나도 없다면(0개) 아무 일도 일어나지 않습니다.</small></td>
+          </tr>
+          <tr class="row-teal">
+            <td rowspan="2"><strong>👥 나머지 플레이어</strong><br><span class="badge-type bt-purple">30초 내 안전 도전</span></td>
+            <td><span class="c-green">✔ 정답을 맞힌 경우</span></td>
+            <td>자신의 개인판에 <strong>별(★) 1개</strong>를 칠합니다.</td>
+          </tr>
+          <tr>
+            <td><span class="c-amber">✘ 정답을 맞히지 못한 경우</span></td>
+            <td><strong>아무 일도 일어나지 않습니다.</strong> (감점 없음)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>정답 확인 및 동의어 인정 기준</h3>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>✅ 정답으로 인정되는 경우</h4>
+          <ul>
+            <li><strong>동의어·유의어:</strong> 의미가 같은 표현은 모두 정답으로 인정합니다.<br>예) <code>인간 / 사람</code>, <code>해 / 태양</code></li>
+            <li><strong>공식 정답 확인:</strong> 그림이 무엇인지 합의되지 않거나 확신이 없다면, 주문 카드 구석의 <strong>카드 번호</strong>로 본 매뉴얼의 <strong>🔮 정답 사전 (001~184)</strong> 또는 규칙서 4페이지를 확인합니다.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>❌ 오답으로 처리되는 경우</h4>
+          <ul>
+            <li><strong>지나치게 넓은 상위 개념(포괄어):</strong> 구체적인 사물을 뭉뚱그려 적은 경우 오답입니다.<br>예) 정답이 <code>레미콘</code>이나 <code>쓰레기차</code>일 때 단순히 <code>트럭</code>이라고 적은 경우 불인정.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 6. 새로운 주문 준비 & 흑백면 핸디캡 -->
+      <h2 id="sec-next-round" class="section-header">🔄 6. 새로운 주문 준비 &amp; 흑백 재료면 핸디캡</h2>
+      <p>한 주문의 채점이 끝나면 다음 3단계 순서로 다음 라운드를 준비합니다.</p>
+      <ol>
+        <li><strong>개인판 지우기:</strong> 모든 플레이어는 자신의 개인판에 그린 선과 정답을 지웁니다. <strong>단, 명예의 별(★)을 칠한 부분은 절대 지우지 마세요!</strong></li>
+        <li><strong>개인판 면 결정 (선두 핸디캡):</strong>
+          <ul>
+            <li><strong>직전 주문 해독으로 2개의 별을 칠한 플레이어:</strong> 개인판을 뒤집어 <strong>"흑백 재료" 면</strong>이 위로 오도록 놓습니다. (색상 단서 없이 재료를 찾아야 하는 난이도 상승!)</li>
+            <li><strong>나머지 모든 플레이어:</strong> 개인판의 <strong>"컬러 재료" 면</strong>이 위로 오도록 놓습니다.</li>
+          </ul>
+        </li>
+        <li><strong>다음 주문 공개:</strong> 모든 플레이어의 준비가 끝나면 방금 사용한 주문 카드를 <strong>뒤집어 뒷면 주문</strong>을 진행합니다. 만약 카드의 양쪽 면을 모두 사용했다면 해당 카드를 버리고 다음 주문 카드를 공개합니다.</li>
+      </ol>
+
+      <div class="magic-box">
+        <strong>🌓 흑백면 전환 타이밍 주의!</strong><br>
+        "흑백 재료" 면은 <strong>직전 라운드에서 별 2개를 획득한 플레이어</strong>에게만 적용됩니다. 만약 흑백면으로 플레이한 라운드에서 2별을 얻지 못했다면(1별 획득 또는 오답/실패), 다음 라운드에는 즉시 다시 <strong>컬러 재료면</strong>으로 돌아옵니다.
+      </div>
+
+      <!-- 7. 게임 종료 및 기본 게임 관리 -->
+      <h2 id="sec-end" class="section-header">🏆 7. 게임 종료 &amp; 기본 게임 운영</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🏁 게임 종료 및 승리</h4>
+          <ul>
+            <li>주문 카드 4장의 앞·뒷면을 모두 마쳐 <strong>여덟 번째(마지막) 주문 도전</strong>이 끝나면 게임이 종료됩니다.</li>
+            <li>모든 플레이어는 자신이 칠한 <strong>명예의 별(★) 총개수</strong>를 셉니다.</li>
+            <li><strong>가장 많은 별</strong>을 획득한 견습 상상마법사가 승리하여 상상 박물관에 이름을 올립니다.</li>
+            <li><small>※ 공식 규칙서에 별도 동점 처리(타이브레이커) 조항은 없으며, 동점 시 공동 승리(또는 합의 하에 추가 주문 1회)로 마무리합니다.</small></li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🗂️ 기본 게임 &amp; 중복 방지 보관법</h4>
+          <ul>
+            <li>연습용 세트 3개를 모두 즐긴 뒤에는 <strong>주문 카드 4장</strong>을 무작위로 뽑아 게임을 준비합니다.</li>
+            <li>이미 플레이한 카드를 기억해 두기 위해, 플레이가 끝난 주문 카드는 <strong>상상마법서 카드와 함께 지퍼백에 따로 보관</strong>하는 것을 공식 규칙서에서 권장합니다.</li>
+            <li>본판의 주문 카드(연습용 포함 92장 양면 = 184문제)로 <strong>중복 없이 총 23번의 게임</strong>을 즐길 수 있습니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 8. 실전 팁 및 어린이 규칙 -->
+      <h2 id="sec-tips" class="section-header">💡 8. 초보 상상마법사를 위한 실전 팁 &amp; 어린이 규칙</h2>
+      <div class="info-box">
+        <ul style="margin-bottom: 0;">
+          <li><strong>🔄 다른 각도에서 바라보기:</strong> 선을 이었는데도 무엇인지 잘 보이지 않는다면, 개인판을 90°나 180° 돌려 <strong>다른 각도에서 그림을 살펴보는 것</strong>이 큰 도움이 됩니다.</li>
+          <li><strong>⏳ 모래시계 뒤집기를 주저하지 마세요:</strong> 다른 플레이어에게 30초의 시간을 준다는 이유 때문에 모래시계를 뒤집는 것을 망설이지 마세요. 확신이 섰을 때 빠르게 뒤집어야 +2★를 챙기고 상대를 압박할 수 있습니다.</li>
+          <li><strong>🧒 아이와 함께 플레이할 때:</strong> 아이가 그림이 무엇인지는 알지만 정확한 <strong>명칭(단어)을 모르는 경우</strong>, 다른 플레이어들이 정답을 공개하기 전에 아이가 자신이 생각하는 답을 말로 설명할 수 있게 기회를 주고 정답을 인정해 주세요.</li>
+        </ul>
+      </div>
+
+    </div><!-- /#tab-manual -->
+
+    <!-- ==================== TAB 2: 정답 사전 (001~184) ==================== -->
+    <div id="tab-answers" class="tab-content" style="display: none;">
+
+      <div id="sec-answers" class="exp-banner">
+        <h2 class="exp-title">🔮 공식 주문 카드 정답 사전 (001 ~ 184)</h2>
+        <p class="exp-sub">
+          주문 카드 구석의 번호로 스포일러 없이 정답만 즉시 확인하세요. 기본 상태에서는 다른 문제의 스포일러를 방지하기 위해 가려져 있으며, 원하는 번호를 입력하거나 카드를 클릭하면 해당 정답만 열립니다.
+        </p>
+      </div>
+
+      <div class="lookup-panel">
+        <div class="lookup-row">
+          <label for="answerNumInput" style="font-weight:800; color:#0f3d4c;">번호 빠른 조회:</label>
+          <input type="number" id="answerNumInput" class="lookup-input" min="1" max="184" placeholder="예: 1 ~ 184">
+          <button type="button" id="btnLookupAnswer" class="btn-primary">정답 확인</button>
+          <button type="button" id="btnClearLookup" class="btn-secondary">닫기</button>
+          <button type="button" id="btnToggleAllAnswers" class="btn-secondary" style="margin-left:auto;">👁️ 전체 정답 공개</button>
+        </div>
+        <div id="lookupResult" class="lookup-result">
+          <span>주문 카드 <span class="ans-num" id="lookupCode">#001</span> 공식 정답:</span>
+          <span class="ans-word" id="lookupWord">셔츠</span>
+        </div>
+      </div>
+
+      <p style="font-size:12px; color:#475569; margin-bottom:8px;">
+        ※ 각 칸을 <strong>클릭</strong>하면 해당 번호의 정답만 개별적으로 공개/숨김 전환할 수 있습니다. (규칙서 4페이지 공식 한국어판 기준, 총 184개)
+      </p>
+
+      <div id="answerGrid" class="answer-grid answers-masked">
+        <div class="ans-cell" data-num="001"><span class="ans-code">001</span><span class="ans-text">셔츠</span></div>
+        <div class="ans-cell" data-num="002"><span class="ans-code">002</span><span class="ans-text">메달</span></div>
+        <div class="ans-cell" data-num="003"><span class="ans-code">003</span><span class="ans-text">산타모자(비니)</span></div>
+        <div class="ans-cell" data-num="004"><span class="ans-code">004</span><span class="ans-text">크리스마스 트리</span></div>
+        <div class="ans-cell" data-num="005"><span class="ans-code">005</span><span class="ans-text">왕관</span></div>
+        <div class="ans-cell" data-num="006"><span class="ans-code">006</span><span class="ans-text">사람</span></div>
+        <div class="ans-cell" data-num="007"><span class="ans-code">007</span><span class="ans-text">요트(배)</span></div>
+        <div class="ans-cell" data-num="008"><span class="ans-code">008</span><span class="ans-text">연</span></div>
+        <div class="ans-cell" data-num="009"><span class="ans-code">009</span><span class="ans-text">텐트</span></div>
+        <div class="ans-cell" data-num="010"><span class="ans-code">010</span><span class="ans-text">손</span></div>
+        <div class="ans-cell" data-num="011"><span class="ans-code">011</span><span class="ans-text">크레인(기중기)</span></div>
+        <div class="ans-cell" data-num="012"><span class="ans-code">012</span><span class="ans-text">접힌 종이</span></div>
+        <div class="ans-cell" data-num="013"><span class="ans-code">013</span><span class="ans-text">계단</span></div>
+        <div class="ans-cell" data-num="014"><span class="ans-code">014</span><span class="ans-text">십자가</span></div>
+        <div class="ans-cell" data-num="015"><span class="ans-code">015</span><span class="ans-text">의자</span></div>
+        <div class="ans-cell" data-num="016"><span class="ans-code">016</span><span class="ans-text">유람선(배)</span></div>
+        <div class="ans-cell" data-num="017"><span class="ans-code">017</span><span class="ans-text">화살표(화살)</span></div>
+        <div class="ans-cell" data-num="018"><span class="ans-code">018</span><span class="ans-text">만년필</span></div>
+        <div class="ans-cell" data-num="019"><span class="ans-code">019</span><span class="ans-text">헬리콥터</span></div>
+        <div class="ans-cell" data-num="020"><span class="ans-code">020</span><span class="ans-text">물음표</span></div>
+        <div class="ans-cell" data-num="021"><span class="ans-code">021</span><span class="ans-text">눈사람</span></div>
+        <div class="ans-cell" data-num="022"><span class="ans-code">022</span><span class="ans-text">유령</span></div>
+        <div class="ans-cell" data-num="023"><span class="ans-code">023</span><span class="ans-text">화살</span></div>
+        <div class="ans-cell" data-num="024"><span class="ans-code">024</span><span class="ans-text">느낌표</span></div>
+        <div class="ans-cell" data-num="025"><span class="ans-code">025</span><span class="ans-text">지구본</span></div>
+        <div class="ans-cell" data-num="026"><span class="ans-code">026</span><span class="ans-text">망치</span></div>
+        <div class="ans-cell" data-num="027"><span class="ans-code">027</span><span class="ans-text">생선뼈</span></div>
+        <div class="ans-cell" data-num="028"><span class="ans-code">028</span><span class="ans-text">게임 패드</span></div>
+        <div class="ans-cell" data-num="029"><span class="ans-code">029</span><span class="ans-text">테니스 라켓</span></div>
+        <div class="ans-cell" data-num="030"><span class="ans-code">030</span><span class="ans-text">아이스 스케이트</span></div>
+        <div class="ans-cell" data-num="031"><span class="ans-code">031</span><span class="ans-text">코뿔소</span></div>
+        <div class="ans-cell" data-num="032"><span class="ans-code">032</span><span class="ans-text">뼈다귀</span></div>
+        <div class="ans-cell" data-num="033"><span class="ans-code">033</span><span class="ans-text">유니콘</span></div>
+        <div class="ans-cell" data-num="034"><span class="ans-code">034</span><span class="ans-text">막대 사탕</span></div>
+        <div class="ans-cell" data-num="035"><span class="ans-code">035</span><span class="ans-text">다이아몬드</span></div>
+        <div class="ans-cell" data-num="036"><span class="ans-code">036</span><span class="ans-text">신호등</span></div>
+        <div class="ans-cell" data-num="037"><span class="ans-code">037</span><span class="ans-text">돼지 머리(돼지)</span></div>
+        <div class="ans-cell" data-num="038"><span class="ans-code">038</span><span class="ans-text">마이크</span></div>
+        <div class="ans-cell" data-num="039"><span class="ans-code">039</span><span class="ans-text">가위</span></div>
+        <div class="ans-cell" data-num="040"><span class="ans-code">040</span><span class="ans-text">색소폰</span></div>
+        <div class="ans-cell" data-num="041"><span class="ans-code">041</span><span class="ans-text">자</span></div>
+        <div class="ans-cell" data-num="042"><span class="ans-code">042</span><span class="ans-text">자동차</span></div>
+        <div class="ans-cell" data-num="043"><span class="ans-code">043</span><span class="ans-text">볼링공</span></div>
+        <div class="ans-cell" data-num="044"><span class="ans-code">044</span><span class="ans-text">낫</span></div>
+        <div class="ans-cell" data-num="045"><span class="ans-code">045</span><span class="ans-text">주사위</span></div>
+        <div class="ans-cell" data-num="046"><span class="ans-code">046</span><span class="ans-text">벙어리장갑</span></div>
+        <div class="ans-cell" data-num="047"><span class="ans-code">047</span><span class="ans-text">카트</span></div>
+        <div class="ans-cell" data-num="048"><span class="ans-code">048</span><span class="ans-text">옷걸이</span></div>
+        <div class="ans-cell" data-num="049"><span class="ans-code">049</span><span class="ans-text">입술(입)</span></div>
+        <div class="ans-cell" data-num="050"><span class="ans-code">050</span><span class="ans-text">하트(큐피트의 화살)</span></div>
+        <div class="ans-cell" data-num="051"><span class="ans-code">051</span><span class="ans-text">병</span></div>
+        <div class="ans-cell" data-num="052"><span class="ans-code">052</span><span class="ans-text">스패너</span></div>
+        <div class="ans-cell" data-num="053"><span class="ans-code">053</span><span class="ans-text">서류 가방</span></div>
+        <div class="ans-cell" data-num="054"><span class="ans-code">054</span><span class="ans-text">비행기</span></div>
+        <div class="ans-cell" data-num="055"><span class="ans-code">055</span><span class="ans-text">초콜릿</span></div>
+        <div class="ans-cell" data-num="056"><span class="ans-code">056</span><span class="ans-text">식칼</span></div>
+        <div class="ans-cell" data-num="057"><span class="ans-code">057</span><span class="ans-text">바이올린</span></div>
+        <div class="ans-cell" data-num="058"><span class="ans-code">058</span><span class="ans-text">스키</span></div>
+        <div class="ans-cell" data-num="059"><span class="ans-code">059</span><span class="ans-text">킥보드</span></div>
+        <div class="ans-cell" data-num="060"><span class="ans-code">060</span><span class="ans-text">번개</span></div>
+        <div class="ans-cell" data-num="061"><span class="ans-code">061</span><span class="ans-text">컵</span></div>
+        <div class="ans-cell" data-num="062"><span class="ans-code">062</span><span class="ans-text">바나나</span></div>
+        <div class="ans-cell" data-num="063"><span class="ans-code">063</span><span class="ans-text">깔때기</span></div>
+        <div class="ans-cell" data-num="064"><span class="ans-code">064</span><span class="ans-text">드레스</span></div>
+        <div class="ans-cell" data-num="065"><span class="ans-code">065</span><span class="ans-text">안경</span></div>
+        <div class="ans-cell" data-num="066"><span class="ans-code">066</span><span class="ans-text">노트북</span></div>
+        <div class="ans-cell" data-num="067"><span class="ans-code">067</span><span class="ans-text">아코디언</span></div>
+        <div class="ans-cell" data-num="068"><span class="ans-code">068</span><span class="ans-text">책</span></div>
+        <div class="ans-cell" data-num="069"><span class="ans-code">069</span><span class="ans-text">케이블 카</span></div>
+        <div class="ans-cell" data-num="070"><span class="ans-code">070</span><span class="ans-text">다리미</span></div>
+        <div class="ans-cell" data-num="071"><span class="ans-code">071</span><span class="ans-text">도끼</span></div>
+        <div class="ans-cell" data-num="072"><span class="ans-code">072</span><span class="ans-text">바비큐 그릴</span></div>
+        <div class="ans-cell" data-num="073"><span class="ans-code">073</span><span class="ans-text">민달팽이</span></div>
+        <div class="ans-cell" data-num="074"><span class="ans-code">074</span><span class="ans-text">새</span></div>
+        <div class="ans-cell" data-num="075"><span class="ans-code">075</span><span class="ans-text">낚싯대</span></div>
+        <div class="ans-cell" data-num="076"><span class="ans-code">076</span><span class="ans-text">집</span></div>
+        <div class="ans-cell" data-num="077"><span class="ans-code">077</span><span class="ans-text">모래시계</span></div>
+        <div class="ans-cell" data-num="078"><span class="ans-code">078</span><span class="ans-text">진공 청소기</span></div>
+        <div class="ans-cell" data-num="079"><span class="ans-code">079</span><span class="ans-text">고래</span></div>
+        <div class="ans-cell" data-num="080"><span class="ans-code">080</span><span class="ans-text">현미경</span></div>
+        <div class="ans-cell" data-num="081"><span class="ans-code">081</span><span class="ans-text">비행선</span></div>
+        <div class="ans-cell" data-num="082"><span class="ans-code">082</span><span class="ans-text">기타(우쿨렐레)</span></div>
+        <div class="ans-cell" data-num="083"><span class="ans-code">083</span><span class="ans-text">트럭</span></div>
+        <div class="ans-cell" data-num="084"><span class="ans-code">084</span><span class="ans-text">저울</span></div>
+        <div class="ans-cell" data-num="085"><span class="ans-code">085</span><span class="ans-text">공장</span></div>
+        <div class="ans-cell" data-num="086"><span class="ans-code">086</span><span class="ans-text">곰</span></div>
+        <div class="ans-cell" data-num="087"><span class="ans-code">087</span><span class="ans-text">공룡</span></div>
+        <div class="ans-cell" data-num="088"><span class="ans-code">088</span><span class="ans-text">탑</span></div>
+        <div class="ans-cell" data-num="089"><span class="ans-code">089</span><span class="ans-text">권총</span></div>
+        <div class="ans-cell" data-num="090"><span class="ans-code">090</span><span class="ans-text">종</span></div>
+        <div class="ans-cell" data-num="091"><span class="ans-code">091</span><span class="ans-text">해마</span></div>
+        <div class="ans-cell" data-num="092"><span class="ans-code">092</span><span class="ans-text">모니터(TV)</span></div>
+        <div class="ans-cell" data-num="093"><span class="ans-code">093</span><span class="ans-text">공갈 젖꼭지</span></div>
+        <div class="ans-cell" data-num="094"><span class="ans-code">094</span><span class="ans-text">구름(비구름)</span></div>
+        <div class="ans-cell" data-num="095"><span class="ans-code">095</span><span class="ans-text">백조</span></div>
+        <div class="ans-cell" data-num="096"><span class="ans-code">096</span><span class="ans-text">치즈</span></div>
+        <div class="ans-cell" data-num="097"><span class="ans-code">097</span><span class="ans-text">별똥별</span></div>
+        <div class="ans-cell" data-num="098"><span class="ans-code">098</span><span class="ans-text">허수아비</span></div>
+        <div class="ans-cell" data-num="099"><span class="ans-code">099</span><span class="ans-text">낙하산</span></div>
+        <div class="ans-cell" data-num="100"><span class="ans-code">100</span><span class="ans-text">달팽이</span></div>
+        <div class="ans-cell" data-num="101"><span class="ans-code">101</span><span class="ans-text">물고기</span></div>
+        <div class="ans-cell" data-num="102"><span class="ans-code">102</span><span class="ans-text">퍼즐 조각</span></div>
+        <div class="ans-cell" data-num="103"><span class="ans-code">103</span><span class="ans-text">고슴도치</span></div>
+        <div class="ans-cell" data-num="104"><span class="ans-code">104</span><span class="ans-text">UFO</span></div>
+        <div class="ans-cell" data-num="105"><span class="ans-code">105</span><span class="ans-text">음표</span></div>
+        <div class="ans-cell" data-num="106"><span class="ans-code">106</span><span class="ans-text">컴퍼스</span></div>
+        <div class="ans-cell" data-num="107"><span class="ans-code">107</span><span class="ans-text">풍차</span></div>
+        <div class="ans-cell" data-num="108"><span class="ans-code">108</span><span class="ans-text">사슴</span></div>
+        <div class="ans-cell" data-num="109"><span class="ans-code">109</span><span class="ans-text">세탁기</span></div>
+        <div class="ans-cell" data-num="110"><span class="ans-code">110</span><span class="ans-text">자물쇠</span></div>
+        <div class="ans-cell" data-num="111"><span class="ans-code">111</span><span class="ans-text">홍학</span></div>
+        <div class="ans-cell" data-num="112"><span class="ans-code">112</span><span class="ans-text">버스</span></div>
+        <div class="ans-cell" data-num="113"><span class="ans-code">113</span><span class="ans-text">나비</span></div>
+        <div class="ans-cell" data-num="114"><span class="ans-code">114</span><span class="ans-text">독수리</span></div>
+        <div class="ans-cell" data-num="115"><span class="ans-code">115</span><span class="ans-text">선물</span></div>
+        <div class="ans-cell" data-num="116"><span class="ans-code">116</span><span class="ans-text">아령</span></div>
+        <div class="ans-cell" data-num="117"><span class="ans-code">117</span><span class="ans-text">무당벌레</span></div>
+        <div class="ans-cell" data-num="118"><span class="ans-code">118</span><span class="ans-text">피아노</span></div>
+        <div class="ans-cell" data-num="119"><span class="ans-code">119</span><span class="ans-text">톱</span></div>
+        <div class="ans-cell" data-num="120"><span class="ans-code">120</span><span class="ans-text">드릴</span></div>
+        <div class="ans-cell" data-num="121"><span class="ans-code">121</span><span class="ans-text">샤워기</span></div>
+        <div class="ans-cell" data-num="122"><span class="ans-code">122</span><span class="ans-text">뱀</span></div>
+        <div class="ans-cell" data-num="123"><span class="ans-code">123</span><span class="ans-text">기관차</span></div>
+        <div class="ans-cell" data-num="124"><span class="ans-code">124</span><span class="ans-text">개구리</span></div>
+        <div class="ans-cell" data-num="125"><span class="ans-code">125</span><span class="ans-text">비디오 카메라(캠코더)</span></div>
+        <div class="ans-cell" data-num="126"><span class="ans-code">126</span><span class="ans-text">말</span></div>
+        <div class="ans-cell" data-num="127"><span class="ans-code">127</span><span class="ans-text">손전등</span></div>
+        <div class="ans-cell" data-num="128"><span class="ans-code">128</span><span class="ans-text">폭탄</span></div>
+        <div class="ans-cell" data-num="129"><span class="ans-code">129</span><span class="ans-text">일출(일몰)</span></div>
+        <div class="ans-cell" data-num="130"><span class="ans-code">130</span><span class="ans-text">인디언 텐트(티피)</span></div>
+        <div class="ans-cell" data-num="131"><span class="ans-code">131</span><span class="ans-text">주유기</span></div>
+        <div class="ans-cell" data-num="132"><span class="ans-code">132</span><span class="ans-text">욕조</span></div>
+        <div class="ans-cell" data-num="133"><span class="ans-code">133</span><span class="ans-text">바다사자(물개)</span></div>
+        <div class="ans-cell" data-num="134"><span class="ans-code">134</span><span class="ans-text">생일 케이크</span></div>
+        <div class="ans-cell" data-num="135"><span class="ans-code">135</span><span class="ans-text">열쇠</span></div>
+        <div class="ans-cell" data-num="136"><span class="ans-code">136</span><span class="ans-text">여우</span></div>
+        <div class="ans-cell" data-num="137"><span class="ans-code">137</span><span class="ans-text">붓(솔)</span></div>
+        <div class="ans-cell" data-num="138"><span class="ans-code">138</span><span class="ans-text">트럼펫</span></div>
+        <div class="ans-cell" data-num="139"><span class="ans-code">139</span><span class="ans-text">물뿌리개(식물에 물 주는 기구)</span></div>
+        <div class="ans-cell" data-num="140"><span class="ans-code">140</span><span class="ans-text">사과</span></div>
+        <div class="ans-cell" data-num="141"><span class="ans-code">141</span><span class="ans-text">삼각자</span></div>
+        <div class="ans-cell" data-num="142"><span class="ans-code">142</span><span class="ans-text">깃털(잎)</span></div>
+        <div class="ans-cell" data-num="143"><span class="ans-code">143</span><span class="ans-text">헤어드라이어</span></div>
+        <div class="ans-cell" data-num="144"><span class="ans-code">144</span><span class="ans-text">로켓</span></div>
+        <div class="ans-cell" data-num="145"><span class="ans-code">145</span><span class="ans-text">토끼</span></div>
+        <div class="ans-cell" data-num="146"><span class="ans-code">146</span><span class="ans-text">반숙 계란(컵 속의 계란)</span></div>
+        <div class="ans-cell" data-num="147"><span class="ans-code">147</span><span class="ans-text">꿀벌</span></div>
+        <div class="ans-cell" data-num="148"><span class="ans-code">148</span><span class="ans-text">광대 버섯</span></div>
+        <div class="ans-cell" data-num="149"><span class="ans-code">149</span><span class="ans-text">램프(등)</span></div>
+        <div class="ans-cell" data-num="150"><span class="ans-code">150</span><span class="ans-text">튤립(꽃)</span></div>
+        <div class="ans-cell" data-num="151"><span class="ans-code">151</span><span class="ans-text">당근</span></div>
+        <div class="ans-cell" data-num="152"><span class="ans-code">152</span><span class="ans-text">알람 시계</span></div>
+        <div class="ans-cell" data-num="153"><span class="ans-code">153</span><span class="ans-text">롤러 블레이드</span></div>
+        <div class="ans-cell" data-num="154"><span class="ans-code">154</span><span class="ans-text">악어</span></div>
+        <div class="ans-cell" data-num="155"><span class="ans-code">155</span><span class="ans-text">럭비공</span></div>
+        <div class="ans-cell" data-num="156"><span class="ans-code">156</span><span class="ans-text">올림픽 시상대</span></div>
+        <div class="ans-cell" data-num="157"><span class="ans-code">157</span><span class="ans-text">우산</span></div>
+        <div class="ans-cell" data-num="158"><span class="ans-code">158</span><span class="ans-text">거북이</span></div>
+        <div class="ans-cell" data-num="159"><span class="ans-code">159</span><span class="ans-text">파인애플</span></div>
+        <div class="ans-cell" data-num="160"><span class="ans-code">160</span><span class="ans-text">개</span></div>
+        <div class="ans-cell" data-num="161"><span class="ans-code">161</span><span class="ans-text">삽</span></div>
+        <div class="ans-cell" data-num="162"><span class="ans-code">162</span><span class="ans-text">배(과일)</span></div>
+        <div class="ans-cell" data-num="163"><span class="ans-code">163</span><span class="ans-text">도미노(보드게임)</span></div>
+        <div class="ans-cell" data-num="164"><span class="ans-code">164</span><span class="ans-text">화장실</span></div>
+        <div class="ans-cell" data-num="165"><span class="ans-code">165</span><span class="ans-text">확성기</span></div>
+        <div class="ans-cell" data-num="166"><span class="ans-code">166</span><span class="ans-text">단추</span></div>
+        <div class="ans-cell" data-num="167"><span class="ans-code">167</span><span class="ans-text">등대</span></div>
+        <div class="ans-cell" data-num="168"><span class="ans-code">168</span><span class="ans-text">상어</span></div>
+        <div class="ans-cell" data-num="169"><span class="ans-code">169</span><span class="ans-text">깃발</span></div>
+        <div class="ans-cell" data-num="170"><span class="ans-code">170</span><span class="ans-text">아이스크림 콘(아이스크림)</span></div>
+        <div class="ans-cell" data-num="171"><span class="ans-code">171</span><span class="ans-text">유모차</span></div>
+        <div class="ans-cell" data-num="172"><span class="ans-code">172</span><span class="ans-text">해파리</span></div>
+        <div class="ans-cell" data-num="173"><span class="ans-code">173</span><span class="ans-text">잠수함</span></div>
+        <div class="ans-cell" data-num="174"><span class="ans-code">174</span><span class="ans-text">기린</span></div>
+        <div class="ans-cell" data-num="175"><span class="ans-code">175</span><span class="ans-text">카메라</span></div>
+        <div class="ans-cell" data-num="176"><span class="ans-code">176</span><span class="ans-text">드럼</span></div>
+        <div class="ans-cell" data-num="177"><span class="ans-code">177</span><span class="ans-text">CCTV</span></div>
+        <div class="ans-cell" data-num="178"><span class="ans-code">178</span><span class="ans-text">코끼리</span></div>
+        <div class="ans-cell" data-num="179"><span class="ans-code">179</span><span class="ans-text">불</span></div>
+        <div class="ans-cell" data-num="180"><span class="ans-code">180</span><span class="ans-text">종이 비행기</span></div>
+        <div class="ans-cell" data-num="181"><span class="ans-code">181</span><span class="ans-text">달력</span></div>
+        <div class="ans-cell" data-num="182"><span class="ans-code">182</span><span class="ans-text">야자수</span></div>
+        <div class="ans-cell" data-num="183"><span class="ans-code">183</span><span class="ans-text">골키퍼</span></div>
+        <div class="ans-cell" data-num="184"><span class="ans-code">184</span><span class="ans-text">자전거</span></div>
+      </div>
+
+    </div><!-- /#tab-answers -->
+
+    <!-- ==================== TAB 3: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display: none;">
+      <h2 class="section-header">📝 하우스 룰 &amp; 개인 메모</h2>
+      <p style="font-size:12.8px; color:#475569; margin-bottom:14px;">
+        플레이한 카드 번호 기록, 우리 모임만의 동의어 판정 기준, 아이와 함께할 때의 하우스 룰 등을 브라우저에 안전하게 저장합니다.
+      </p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 완료한 주문 카드 번호, 어린이 플레이 룰)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div><!-- /#tab-notes -->
+
+  </div><!-- /.card -->
+
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        const ansCell = target.closest('.ans-cell');
+        if (ansCell) ansCell.classList.add('revealed');
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 2.5 정답 사전 (스포일러 방지 번호 조회 및 클릭 토글)
+      const answerGrid = document.getElementById('answerGrid');
+      const answerNumInput = document.getElementById('answerNumInput');
+      const btnLookupAnswer = document.getElementById('btnLookupAnswer');
+      const btnClearLookup = document.getElementById('btnClearLookup');
+      const btnToggleAllAnswers = document.getElementById('btnToggleAllAnswers');
+      const lookupResult = document.getElementById('lookupResult');
+      const lookupCode = document.getElementById('lookupCode');
+      const lookupWord = document.getElementById('lookupWord');
+
+      answerGrid.querySelectorAll('.ans-cell').forEach(cell => {
+        cell.addEventListener('click', () => {
+          cell.classList.toggle('revealed');
+        });
+      });
+
+      function doLookup() {
+        const raw = parseInt(answerNumInput.value, 10);
+        if (isNaN(raw) || raw < 1 || raw > 184) {
+          alert('1부터 184 사이의 주문 카드 번호를 입력해주세요.');
+          return;
+        }
+        const padded = String(raw).padStart(3, '0');
+        const cell = answerGrid.querySelector(`.ans-cell[data-num="${padded}"]`);
+        if (cell) {
+          const textEl = cell.querySelector('.ans-text');
+          lookupCode.textContent = `#${padded}`;
+          lookupWord.textContent = textEl ? textEl.textContent : '';
+          lookupResult.style.display = 'flex';
+        }
+      }
+
+      btnLookupAnswer.addEventListener('click', doLookup);
+      answerNumInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          doLookup();
+        }
+      });
+      btnClearLookup.addEventListener('click', () => {
+        answerNumInput.value = '';
+        lookupResult.style.display = 'none';
+      });
+      btnToggleAllAnswers.addEventListener('click', () => {
+        const isMasked = answerGrid.classList.toggle('answers-masked');
+        btnToggleAllAnswers.textContent = isMasked ? '👁️ 전체 정답 공개' : '🙈 전체 정답 가리기';
+        if (isMasked) {
+          answerGrid.querySelectorAll('.ans-cell.revealed').forEach(c => c.classList.remove('revealed'));
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'imagician_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `imagician_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

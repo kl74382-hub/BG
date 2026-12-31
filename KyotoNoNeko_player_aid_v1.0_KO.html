@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>교토의 고양이 (Kyoto no Neko) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.2px;
+    line-height: 1.42;
+    color: #1e293b;
+    background-color: #f1f5f9;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(15, 61, 76, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #1e293b;
+    color: #fef08a;
+    border-color: #0e7490;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0f3d4c;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #082731;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #155e75;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #ecfeff;
+    border-color: #0e7490;
+    color: #0f3d4c;
+  }
+  .badge-game {
+    background: #fff1f2;
+    color: #881337;
+    border: 1px solid #fda4af;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 360px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #0e7490;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(14, 116, 144, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #64748b; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #0f3d4c; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #ecfeff; border-color: #0e7490; color: #0f3d4c; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #be123c; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #78350f;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #0f3d4c;
+    color: #ffffff;
+    outline: 2px solid #0e7490;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 15px 19px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #0f3d4c;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 17.5px;
+    font-weight: 900;
+    color: #0f3d4c;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.6px; color: #475569; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.8px;
+    color: #0f3d4c;
+    background: #ecfeff;
+    border: 1px solid #a5f3fc;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시적 색상) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #0f3d4c 0%, #155e75 58%, #881337 100%);
+    color: #ffffff;
+    padding: 7px 11px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 6px; font-size: 10.6px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #0f3d4c;
+    font-size: 10.2px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.4px; font-weight: 500; color: #f1f5f9; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 12px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 8px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #ecfeff;
+    border-bottom: 1.5px solid #a5f3fc;
+    padding: 4.5px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.green  { background: #f0fdf4; border-bottom-color: #bbf7d0; }
+  .sec-head.amber  { background: #fffbeb; border-bottom-color: #fde68a; }
+  .sec-head.sakura { background: #fff1f2; border-bottom-color: #fecdd3; }
+  .sec-head.dark {
+    background: linear-gradient(135deg, #0f3d4c 0%, #155e75 100%);
+    border-bottom-color: #082731;
+    color: #ffffff;
+  }
+  .sec-head.crimson {
+    background: linear-gradient(135deg, #881337 0%, #be123c 100%);
+    border-bottom-color: #4c0519;
+    color: #ffffff;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.8px;
+    font-weight: 800;
+    color: #0f3d4c;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-head.green h2   { color: #14532d; }
+  .sec-head.amber h2   { color: #78350f; }
+  .sec-head.sakura h2  { color: #881337; }
+  .sec-head.dark h2    { color: #ffffff; }
+  .sec-head.crimson h2 { color: #ffffff; }
+  .sec-tag {
+    font-size: 9.3px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    white-space: nowrap;
+  }
+  .sec-head.dark .sec-tag,
+  .sec-head.crimson .sec-tag {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .sec-body { padding: 6px 8.5px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 15px; }
+  .sec-body li { margin-bottom: 2.3px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 4px 0; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.1px;
+    margin-top: 3px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #e2e8f0;
+    padding: 2.8px 5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table th {
+    background: #ecfeff;
+    color: #0f3d4c;
+    font-weight: 800;
+  }
+  table.mini-table tr:nth-child(even) td { background: #f8fafc; }
+  table.mini-table tr.r-green td  { background: #f0fdf4; }
+  table.mini-table tr.r-amber td  { background: #fffbeb; }
+  table.mini-table tr.r-sakura td { background: #fff1f2; }
+  table.mini-table tr.r-teal td   { background: #ecfeff; }
+
+  code {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 3px;
+    padding: 0 3.5px;
+    font-family: inherit;
+    font-size: 9.7px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .c-green  { color: #14532d; font-weight: 800; }
+  .c-amber  { color: #92400e; font-weight: 800; }
+  .c-sakura { color: #9f1239; font-weight: 800; }
+  .c-teal   { color: #0f3d4c; font-weight: 800; }
+
+  .alert-strip {
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    border-left: 3.5px solid #be123c;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 9.9px;
+    margin-top: 4px;
+    color: #881337;
+  }
+  .tip-strip {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #b45309;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 9.9px;
+    margin-top: 4px;
+    color: #78350f;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+    .page-card { padding: 14px; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 9.6px; line-height: 1.32; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .flow-banner, .sec-head, .sec-head.green, .sec-head.amber, .sec-head.sakura, .sec-head.dark, .sec-head.crimson,
+    table.mini-table th, table.mini-table tr.r-green td, table.mini-table tr.r-amber td,
+    table.mini-table tr.r-sakura td, table.mini-table tr.r-teal td,
+    .alert-strip, .tip-strip, .credits-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="KyotoNoNeko.html" class="btn-web">📖 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">🐾 Kyoto no Neko v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 1 (단면 A4 완성판) ==================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🐾 교토의 고양이 (Kyoto no Neko) – 플레이어 에이드</h1>
+        <div class="aid-subtitle">세팅 · 이동·도로·자전거 · 능력 판정 &amp; 도망 · 4대 능력 · 임무 5종 · 성장 · 변형 규칙 한 장 요약</div>
+      </div>
+      <div class="credits-tag">
+        <strong>2~4인 · 약 35분 · HIT Games v1.0</strong><br>
+        Cédric Millet · 최소 5메달 라운드 종료 승리
+      </div>
+    </div>
+
+    <!-- 턴 흐름 배너 -->
+    <div class="flow-banner">
+      <div class="flow-step">
+        <span class="flow-num">1</span>
+        <div>이동 (선택) <span class="flow-sub">· 활력만큼 직교 1칸씩 · 발바닥 공개/반응 · 도로 자전거</span></div>
+      </div>
+      <span class="flow-arrow">▶</span>
+      <div class="flow-step">
+        <span class="flow-num">2</span>
+        <div>행동 (선택) <span class="flow-sub">· 도착 칸 일반 행동 1회 (민첩/우정/전투/사냥)</span></div>
+      </div>
+      <span class="flow-arrow">▶</span>
+      <div class="flow-step">
+        <span class="flow-num">3</span>
+        <div>임무 &amp; 성장 <span class="flow-sub">· 달성 메달 획득 · 첫 성장 칸 전원 일괄 성장</span></div>
+      </div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>⚙️ 게임 준비 핵심 체크리스트</h2>
+            <span class="sec-tag">2~4인 동일 보드</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>보드 &amp; 발바닥:</strong> 중앙 보드(일반 면) 상하좌우에 이웃 보드 <strong>4개 모두</strong> 배치(인원 무관). 기본 발바닥 40개 뒷면 섞어 <strong>도로·테라스·집 칸 제외</strong> 전 칸에 무작위 배치. (고양이 수만 플레이어 수와 동일)</li>
+              <li><strong>자전거:</strong> 도로 화살표로부터 <strong>3칸 뒤</strong>에 화살표 방향을 보게 배치 + 자전거 카드 16장.</li>
+              <li><strong>시나리오 보드:</strong> 일반 임무 카드 5장 배치 + 주사위 2개, 적 격파 10개, 체리나무 6개 배치.</li>
+              <li><strong>개인 세팅:</strong> 고양이 → 자기 <strong>테라스 칸</strong> / 초심자 시트+능력 시트 / 카운터 시작 위치(이름 옆 도표) 세팅.</li>
+              <li><strong>메달 7개 배치:</strong> 임무 카드 5장에 각 1개 + 자기 <strong>집 칸</strong> 1개 + <strong>승리 트랙 우측</strong> 1개.</li>
+              <li><strong>선플레이어:</strong> 가장 최근에 고양이를 쓰다듬은 플레이어.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>🐾 1단계: 이동 · 장애물 · 도로 &amp; 자전거</h2>
+            <span class="sec-tag">직교 이동만 가능</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>이동:</strong> 현재 <strong>활력</strong> 범위만큼 상하좌우 1칸씩 (대각선 불가). 집 칸은 인접 3칸과 연결.</li>
+              <li><strong>발바닥 공개:</strong> 뒷면 칸 진입 시 즉시 뒤집기. 흰 배경은 무시 가능, <strong>스탠디 그림 발바닥</strong>은 상자에 넣고 해당 스탠디로 교체.</li>
+              <li><strong>반응 행동 (붉은 배경+주황 숫자):</strong> 진입 시(방금 뒤집음 포함) 즉시 강제 판정 (일반 행동 미포함). <strong>실패 시 이동 중단+턴 종료</strong> / 성공 시 계속 이동 또는 일반 행동 1회.</li>
+              <li><strong>장애물 통과 (판정 불필요):</strong> 🌿 <strong>덤불</strong> 민첩 <code>+4 이상</code> / 🏠 <strong>지붕</strong> 민첩 <code>+6 이상</code>.</li>
+              <li><strong>타 고양이 칸 진입:</strong> 직접 전투 발동하거나 계속 이동. 단, 계속 이동 시 <strong>상대 고양이가 전투를 발동</strong>할 수 있으며 이 경우 이동을 멈추고 <strong>반응 행동</strong>으로 전투.</li>
+              <li><strong>🚲 도로 &amp; 자전거:</strong>
+                <ul>
+                  <li>도로 칸 진입(도로→도로 포함)마다 <strong>자전거 카드 1장</strong> 뽑아 두 자전거를 시계 방향으로 정확히 이동(1~6칸).</li>
+                  <li>고양이가 자전거 칸에 직접 진입 시 <strong>회피 불필요</strong>.</li>
+                  <li><strong>자전거가 이동하며 고양이 칸에 진입/정지</strong>하면 <strong>모든 해당 고양이(타인 턴 포함)</strong>가 반응 행동으로 <strong>민첩 회피 판정</strong>!</li>
+                </ul>
+              </li>
+            </ul>
+            <div class="alert-strip">
+              <strong>⚠️ 시작 칸 예외:</strong> 이동을 <strong>시작하는 칸</strong>에 있던 발바닥(반응 행동 포함)은 반응 행동을 발동시키지 않습니다!
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head crimson">
+            <h2>🎲 능력 판정 &amp; 실패 결과 (도망 규칙)</h2>
+            <span class="sec-tag">실패를 통한 학습</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:68px;">결과</th><th>조건 &amp; 능력치 변화</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-green"><td><strong>✅ 성공</strong></td><td><code>주사위 + 능력 레벨 ≥ 목표</code> (X 제외) → 성공 보상 (능력 변동 없음)</td></tr>
+                <tr class="r-amber"><td><strong>❌ 실패</strong></td><td><code>합 &lt; 목표</code> → 해당 능력 <strong>+1칸</strong> + 아래쪽 실패 결과 적용</td></tr>
+                <tr class="r-sakura"><td><strong>💥 치명적(X)</strong></td><td>주사위 <strong>"X"</strong> → 무조건 실패! 해당 능력 <strong>+2칸</strong> + 실패 결과 적용</td></tr>
+              </tbody>
+            </table>
+            <ul style="margin-top:4px;">
+              <li><strong>주사위 필수:</strong> 능력치가 목표 이상이어도 <strong>"X" 가능성</strong> 때문에 반드시 굴려야 함.</li>
+              <li><strong>발바닥 이동 X칸:</strong> <strong>다음 턴 플레이어</strong>가 방해물 전부 무시하고 이동 (필수, <strong>시작 칸과 다른 칸</strong> 종료, 다수 공존 가능).</li>
+              <li><strong>고양이 도망 X칸:</strong> <strong>다음 턴 플레이어</strong>가 그 고양이의 <strong>집 칸 방향 최단거리</strong>로 이동 (도로 회피 우선, 최단경로 포함 시 건넘). 도망 중 뒷면 미공개·자전거 미드로우.</li>
+              <li><strong>정지 불가 칸:</strong> 종료 지점이 <strong>도로/뒷면 발바닥/반응 행동/상대 고양이</strong> 칸이면 멈추지 않고 <strong>집 방향으로 +1칸</strong> 더 도망. (집 칸 출발 시 → 테라스 칸 이동)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head green">
+            <h2>⚡ 2단계: 4대 행동 능력 (턴당 일반 행동 1회)</h2>
+            <span class="sec-tag">반응 행동 선처리</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:52px;">능력</th><th>성공 보상 / 특수 규칙</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-amber">
+                  <td><strong>⚡ 민첩</strong></td>
+                  <td>
+                    • <strong>장애물 회피:</strong> 성공 시 방해 없이 턴 계속 (활력 없거나 다른 발바닥 상호작용 시 해당 칸 정지 가능).<br>
+                    • <strong>🌸 체리나무 오르기:</strong> 보드 위 <strong>뒷면 발바닥 3개</strong> 비밀 확인.
+                  </td>
+                </tr>
+                <tr class="r-sakura">
+                  <td><strong>❤️ 우정</strong></td>
+                  <td>
+                    • 친구를 <strong>집 칸</strong>(좌→우)에 배치 (만석 시 3번째 칸에 쌓기).<br>
+                    • <strong>2번째 칸:</strong> 원하는 능력 <code>+1</code> / <strong>최초 3번째 칸:</strong> <strong>메달 1개</strong>.<br>
+                    • 타 고양이에 의해 도난/소실 가능 (기존 혜택 유지, 2칸 재달성 시 능력 재획득 가능, <strong>메달 재획득 불가</strong>).
+                  </td>
+                </tr>
+                <tr class="r-teal">
+                  <td><strong>⚔️ 전투</strong></td>
+                  <td>
+                    • <strong>동물:</strong> 승리 트랙 추가(사냥 동일 혜택) / 실패 시 전투+1 &amp; 효과.<br>
+                    • <strong>상대 고양이:</strong> 칸에 <strong>"적 격파" 토큰</strong> 배치 → <strong>동시 판정</strong>(비기면 재판정) → 패배자는 전투+1(X는 +2) &amp; 토큰 아래 효과(도망) / 승리자는 토큰을 <strong>승리 트랙</strong>에 추가.
+                  </td>
+                </tr>
+                <tr class="r-green">
+                  <td><strong>🏹 사냥</strong></td>
+                  <td>
+                    • 발바닥을 <strong>승리 트랙(아래→위)</strong>에 추가 (만석 시 아래부터 재충전).<br>
+                    • <strong>2·5번째 칸:</strong> 원하는 능력 <code>+1</code> / <strong>4번째 칸(1회):</strong> <strong>메달 1개</strong>.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head amber">
+            <h2>📜 3단계: 일반 임무 5종 &amp; 메달 획득</h2>
+            <span class="sec-tag">순서 무관 · 중복 불가</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:88px;">임무 카드</th><th>달성 조건 (턴 종료 시 모든 플레이어 확인)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>🚲 도로 건너기</strong></td><td><strong>자신의 턴에</strong> 도로를 건너면 달성</td></tr>
+                <tr><td><strong>🌸 나무 오르기</strong></td><td>나무 오르기 성공 (종류 무관)</td></tr>
+                <tr><td><strong>🪲 벌레 사냥</strong></td><td>벌레 사냥 성공 (종류 무관)</td></tr>
+                <tr><td><strong>🦋 나비 친구</strong></td><td>나비와 친구 되기 성공 (종류 무관)</td></tr>
+                <tr class="r-sakura"><td><strong>😼 고양이 격파</strong></td><td>상대 고양이 격파 (<strong>본인이 시작 안 해도 달성!</strong> 적 격파 토큰 추가)</td></tr>
+              </tbody>
+            </table>
+            <p style="margin-top:4px; font-size:9.8px; color:#475569;">
+              <strong>메달 총 7개 출처:</strong> 임무 카드 5장(각 1개) + 승리 트랙 4번째 칸(1개) + 집 칸 3번째 친구(1개) → 획득 시 성장 트랙 좌→우 배치.
+            </p>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head sakura">
+            <h2>🌱 고양이 성장 · 🏆 게임 종료 · 🔀 변형 규칙</h2>
+            <span class="sec-tag">일괄 성장 2회</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>고양이의 성장 (게임 중 단 2회!):</strong> 성장 트랙의 2개 성장 칸(2·4번째 칸) 중 하나에 <strong>최초로</strong> 메달을 놓은 플레이어가 <strong>턴 종료 시 전원 일괄 성장</strong> 발동 → ① <strong>모든 고양이 활력 +1칸</strong> ② 각자 표시 숫자만큼(예: <code>5x</code>, <code>3x</code>) 능력 강화(중복 가능). 이후 타인 도달 시 미발동.</li>
+              <li><strong>게임 종료 &amp; 승리:</strong> 누군가 <strong>5번째 "승리" 칸</strong>에 메달 배치 → <strong>현재 라운드 끝까지</strong> 진행(선플레이어 오른쪽까지) → <strong>최다 메달</strong> 승리 (6개+ 가능).</li>
+              <li><strong>동점 처리:</strong> ① <strong>❤️ 우정</strong> 능력 레벨 → ② <strong>⚔️ 전투</strong> 능력 레벨.</li>
+            </ul>
+            <div class="tip-strip">
+              <strong>🔀 변형 규칙 (택1 또는 동시 적용):</strong>
+              ① <strong>"숙련자" 고양이</strong>: 숙련자 면 사용, 시작 시 성장 트랙 왼쪽 숫자만큼 능력 자유 강화 (<strong>활력 강화 불가</strong>).
+              ② <strong>비대칭 중앙 보드</strong>: 뒷면 사용, <strong>가장 어린 플레이어</strong>가 방향 결정.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!matches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function jump(n) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (n + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const t = (q || '').trim();
+        if (!t) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, t)); });
+        if (matches.length) jump(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); jump(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => jump(idx - 1));
+      nextBtn.addEventListener('click', () => jump(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
