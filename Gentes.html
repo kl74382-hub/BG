@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>겐테스 / 젠테스 (Gentes) – 통합 웹 매뉴얼 &amp; 카드 도감·확장·1~2인 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f5f3ef;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #d6d3cd;
+      box-shadow: 0 4px 16px rgba(28, 61, 74, 0.08);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #1c2833;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1c3d4a;
+      color: #fef08a;
+      border-color: #0f766e;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #7c2d12;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #5c1f0c;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #9a3412;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-gentes {
+      background: #f0fdfa;
+      color: #134e4a;
+      border: 1px solid #5eead4;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #0f766e;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #134e4a;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #f0fdfa;
+      border-color: #0f766e;
+      color: #134e4a;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f0fdfa;
+      color: #1c3d4a;
+      border-color: #14b8a6;
+    }
+    .tab-btn.active {
+      background: #1c3d4a;
+      color: #fef08a;
+      border-color: #1c3d4a;
+      box-shadow: 0 2px 8px rgba(28, 61, 74, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #9a3412;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(28, 61, 74, 0.07);
+      border: 1px solid #e2dfd9;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #1c3d4a;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #1c3d4a;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.teal   { background: #f0fdfa; color: #134e4a; border-color: #5eead4; }
+    .pill.bronze { background: #fff7ed; color: #9a3412; border-color: #fdba74; }
+    .pill.gold   { background: #fef3c7; color: #78350f; border-color: #fcd34d; }
+    .pill.green  { background: #f0fdf4; color: #166534; border-color: #86efac; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8f7f4;
+      border: 1px solid #e2dfd9;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #f0fdfa;
+      border-color: #0f766e;
+      color: #134e4a;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1c3d4a;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #0f766e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.bronze {
+      color: #7c2d12;
+      border-bottom-color: #c2410c;
+    }
+    h2.section-header.emerald {
+      color: #14532d;
+      border-bottom-color: #15803d;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #1c3d4a;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #1c3d4a 0%, #134e4a 55%, #7c2d12 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 110px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #f8fafc; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #f0fdfa;
+      color: #134e4a;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #fafaf9;
+    }
+    .row-teal td   { background: #f0fdfa !important; }
+    .row-amber td  { background: #fffbeb !important; }
+    .row-bronze td { background: #fff7ed !important; }
+    .row-green td  { background: #f0fdf4 !important; }
+    .row-purple td { background: #faf5ff !important; }
+    .row-red td    { background: #fef2f2 !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 4px solid #0f766e;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #134e4a;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-teal   { color: #0f766e; font-weight: 800; }
+    .c-bronze { color: #9a3412; font-weight: 800; }
+    .c-amber  { color: #92400e; font-weight: 800; }
+    .c-green  { color: #166534; font-weight: 800; }
+    .c-red    { color: #b91c1c; font-weight: 800; }
+    .c-purple { color: #6b21a8; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-era1   { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+    .bt-era2   { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .bt-era3   { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .bt-teal   { background: #ccfbf1; color: #134e4a; border: 1px solid #5eead4; }
+    .bt-amber  { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-red    { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    /* 2단 / 3단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #fafaf9;
+      border: 1px solid #d6d3cd;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #1c3d4a;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 액션/시대 배너 (어두운 헤더 고대비 명시!) */
+    .exp-banner {
+      background: linear-gradient(135deg, #1c3d4a 0%, #134e4a 60%, #7c2d12 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner.era-banner {
+      background: linear-gradient(135deg, #7c2d12 0%, #9a3412 50%, #1c3d4a 100%);
+    }
+    .exp-banner.solo-banner {
+      background: linear-gradient(135deg, #14532d 0%, #134e4a 60%, #1c3d4a 100%);
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f8fafc;
+    }
+
+    /* 지역 카드 (어두운 헤더 고대비 명시) */
+    .region-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .region-header {
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .region-header.orange { background: linear-gradient(135deg, #9a3412 0%, #c2410c 100%); }
+    .region-header.green  { background: linear-gradient(135deg, #14532d 0%, #15803d 100%); }
+    .region-header.gold   { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
+    .region-header .region-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .region-header .region-badge {
+      font-size: 10px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .region-body {
+      padding: 9px 11px;
+      font-size: 12px;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #f8f7f4;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #1c3d4a;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #1c3d4a;
+      color: #ffffff;
+      outline: 2px solid #0f766e;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8f7f4;
+      border: 1px solid #e2dfd9;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #0f766e;
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #1c3d4a;
+      color: #ffffff;
+      border: 1px solid #102a34;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #134e4a; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #f0fdfa; border-color: #0f766e; color: #134e4a; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #1c3d4a;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #1c3d4a; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .exp-banner, .region-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .badge-type, .pill,
+      .row-teal td, .row-amber td, .row-bronze td, .row-green td, .row-purple td, .row-red td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="Gentes_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-gentes">⏳ Gentes</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·카드·새 도시 확장·1인 모드 검색 (/)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-cards">
+      <span>🃏 문명 카드 도감</span>
+      <span class="tab-count">54</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-extra">
+      <span>🏛️ 새 도시 확장 &amp; 1~2인</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 해설 &amp; Q&amp;A</span>
+      <span class="tab-count">7</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">⏳ 겐테스 / 젠테스 (Gentes)</h1>
+      <p class="game-hero-subtitle">기원전 1000년 동지중해의 흥망성쇠 — 시간 트랙과 모래시계로 6개 계층의 인구를 훈련하고 도시와 위대한 문명을 세우는 전략 유로 게임 (공식 한국어판 표기: 젠테스)</p>
+      <div class="meta-pills">
+        <span class="pill teal">👥 1~4인 (1~2인 전용 보드 포함)</span>
+        <span class="pill bronze">⏱️ 60~90분 · 3시대 6라운드</span>
+        <span class="pill gold">⚙️ 시간 트랙 · 액션 드래프팅 · 엔진 빌딩</span>
+        <span class="pill">🎨 Stefan Risthaus · TMG / DiceTree Games</span>
+        <span class="pill green">📘 한국어판 기본 + 용어집 + 새 도시 확장 v1.0</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">빠른 목차 바로가기</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-setup" class="chip-link">⚙️ 구성품 &amp; 준비</a>
+        <a href="#sec-flow" class="chip-link">⏳ 시간 트랙 &amp; 모래시계</a>
+        <a href="#sec-actions" class="chip-link">🎯 6대 주요 행동</a>
+        <a href="#sec-hometown" class="chip-link">🏛️ 지도 · 고향 · 큐브</a>
+        <a href="#sec-decline" class="chip-link">🌙 쇠퇴기 &amp; 최종 점수</a>
+        <a href="#sec-cards-1" class="chip-link">🃏 I시대 카드 (22)</a>
+        <a href="#sec-cards-2" class="chip-link">🃏 II시대 카드 (16)</a>
+        <a href="#sec-cards-3" class="chip-link">🃏 III시대 카드 (16)</a>
+        <a href="#sec-expansion" class="chip-link">🏛️ 새 도시 확장</a>
+        <a href="#sec-12p" class="chip-link">👤 1~2인 전용 규칙</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 공식 해설 &amp; Q&amp;A</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 기본 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content">
+
+      <div class="flow-bar">
+        <div class="flow-node">
+          <strong>3시대 · 총 6라운드</strong>
+          <span>각 시대 = 2라운드</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>☀️ 전성기 단계</strong>
+          <span>시계 방향 1행동씩 · 시간 트랙 채울 때까지</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>🌙 쇠퇴기 단계</strong>
+          <span>재설정 · 선 변경 · 시대 전환 · 보상 · 핸드 제한</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>🏆 최종 점수 계산</strong>
+          <span>6라운드 쇠퇴기 후 잔여 카드·큐브·동전·모래시계</span>
+        </div>
+      </div>
+
+      <!-- 1. 구성품 및 준비 -->
+      <h2 id="sec-setup" class="section-header">⚙️ 1. 구성품 및 게임 준비</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🗺️ 중앙 보드 세팅</h4>
+          <ul>
+            <li><strong>게임 보드:</strong> 3~4인은 기본 면, <strong>1~2인</strong>은 점수 트랙 옆 <code>1-2P</code> 아이콘 면 사용.</li>
+            <li><strong>훈련 비용 토큰 6개:</strong> 보드 우측 상단 6칸에 <strong>무작위로 1개씩</strong> 배치.</li>
+            <li><strong>행동 타일 (총 28개):</strong> 타일 측면 점(<code>•</code>)이 현재 인원수에 맞는 타일만 색상·그림 칸에 배치(나머지 상자 반환).</li>
+            <li><strong>보너스 점수 타일 12개:</strong> 3종류별로 <strong>인원수만큼</strong>만 사용. 각 더미 <strong>8점이 맨 위</strong>, 4점이 그 아래.</li>
+            <li><strong>라운드 마커:</strong> 라운드 트랙 <code>1</code> 칸에 배치.</li>
+            <li><strong>표시 큐브(40개)·모래시계·동전:</strong> 일반 공급처 배치 (동전은 공급처 무제한, 보유 동전 항상 공개).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>👤 개인 보드 &amp; 시작 자원</h4>
+          <ul>
+            <li><strong>플레이어 보드 1개</strong> + <strong>도시 토큰 6개</strong> + <strong>초과 승점 토큰 1개</strong> + <strong>승점 마커 1개</strong>(트랙 <code>0</code> 칸).</li>
+            <li><strong>시간 트랙 초기 세팅:</strong> 모래시계 표시 칸에 <strong>모래시계 1개</strong> 배치, 자물쇠 표시 5칸에 <strong>자물쇠 토큰 1개씩</strong> 배치.</li>
+            <li><strong>시작 자금:</strong> 각 플레이어 <strong>20동전</strong>.</li>
+            <li><strong>인구 토큰 6종:</strong> 개인 보드 인구 차트 <code>0</code> 칸에 6종 모두 배치.</li>
+            <li><strong>시작 플레이어:</strong> 가장 최근에 문명을 파괴한 플레이어.</li>
+            <li><strong>상급 준비 (선택):</strong> 숙련자 게임 시 보드 첫 번째 <strong>세금 징수관(1 모래시계 → 4동전)</strong> 칸을 자물쇠 토큰으로 덮어 봉쇄 가능.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🃏 문명 카드(54장) &amp; 시작 인구 배분</h3>
+      <p>문명 카드를 뒷면 시대 번호(<code>I</code> 22장 / <code>II</code> 16장 / <code>III</code> 16장)별로 3개 덱으로 나누어 섞습니다.</p>
+      <ul>
+        <li><strong>숙련자 세팅 (드래프트):</strong> I시대 덱에서 <strong>인원수 × 3장</strong>을 펼쳐 놓습니다. 시작 플레이어의 <strong>오른쪽 플레이어부터 반시계 방향</strong>으로 각자 <strong>2장</strong>을 가질 때까지 1장씩 선택해 비공개 핸드로 가져옵니다. 남은 카드는 I시대 덱에 다시 섞고(2인은 상자 제거), I시대 덱에서 <strong>8장</strong>을 보드 아래 슬롯에 앞면 공개합니다. 인구는 <strong>원하는 조합으로 총 4명</strong> 자유 배치합니다.</li>
+        <li><strong>첫 플레이 (초보자 추천 고정 세팅):</strong> 아래 표에 따라 I시대 덱에서 지정 카드 2장을 찾아 받고 지정 인구 4명을 배치한 뒤, 남은 I시대 덱에서 8장을 공개합니다.</li>
+      </ul>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:120px;">차례 순서</th>
+            <th>시작 문명 카드 2장 (I시대)</th>
+            <th>시작 인구 (총 4명)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>시작 플레이어</strong></td><td>보물의 방 (Treasure Chamber), 기념비 (Monument)</td><td>1 귀족, 2 성직자, 1 상인</td></tr>
+          <tr><td><strong>2번째 플레이어</strong></td><td>공동 주택 (Tenement), 훈련소 (Training Ground)</td><td>1 귀족, 3 군인</td></tr>
+          <tr><td><strong>3번째 플레이어</strong></td><td>시장 (Marketplace), 조선소 (Shipyard)</td><td>1 장인, 3 상인</td></tr>
+          <tr><td><strong>4번째 플레이어</strong></td><td>기록실 (Scriptorium), 도로 (Road)</td><td>1 장인, 3 학자</td></tr>
+        </tbody>
+      </table>
+
+      <!-- 2. 전성기 단계 & 시간 트랙 -->
+      <h2 id="sec-flow" class="section-header">⏳ 2. 전성기 단계 · 시간 트랙 &amp; 모래시계 규칙</h2>
+      <p>시작 플레이어부터 시계 방향으로 자신의 차례에 <strong>반드시 1가지 이용 가능한 행동을 수행</strong>합니다. 시간 트랙에 놓을 칸이 없거나, 비용(동전)·요구 조건을 충족하지 못하면 해당 행동을 선택할 수 없습니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:155px;">행동 실행 방식</th>
+            <th>규칙 및 비용 처리</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-teal">
+            <td><strong>⬆️ 행동 타일 가져가기</strong></td>
+            <td>① 보드에서 행동 타일 1개를 가져와 <strong>자신의 시간 트랙 빈 칸</strong>에 배치 → ② 타일 원 안의 <strong>동전 비용</strong> 지불 → ③ 타일에 표시된 수만큼 <strong>모래시계 토큰</strong>을 시간 트랙 빈 칸에 배치 → ④ 행동 효과 실행.</td>
+          </tr>
+          <tr class="row-bronze">
+            <td><strong>🟫 표시 큐브 놓기</strong><br><span style="font-size:11px; color:#7c2d12;">(라운드당 1회)</span></td>
+            <td>자신이 플레이한 <strong>문명 카드(제단·조선소·기념비·장식 벽)</strong> 또는 <strong>고향 도시 토큰과 같은 행</strong>의 행동/조정 사용 시 실행. 일반 공급처에서 표시 큐브 1개를 해당 카드 위 또는 고향 도시 옆에 배치 + 동전 지불 + 모래시계 배치. <strong>언제든 칸/카드당 큐브 1개까지만 가능.</strong></td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>♾️ 다중-사용 행동</strong></td>
+            <td>라운드당 원하는 만큼 수행 가능(차례당 1회). 행동 타일을 가져오거나 표시 큐브를 놓지 않음. (예: 세금 징수관 행동, ♾️ 지속 능력 조정)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>⏳ 모래시계 겹쳐 쌓기 (핵심 전술!)</strong><br>
+        • <strong>2개 이상의 모래시계</strong>를 놓아야 하는 행동을 선택했다면, 각 모래시계를 서로 다른 빈 칸에 놓을지, <strong>같은 빈 칸에 2개를 겹쳐 놓을지</strong> 자유롭게 선택할 수 있습니다.<br>
+        • 단, <strong>이미 타일이나 모래시계가 있는 칸에는 추가할 수 없습니다.</strong><br>
+        • 2개를 한 칸에 쌓으면 이번 라운드에 시간 트랙 빈 칸을 아껴 <strong>더 많은 차례</strong>를 수행할 수 있지만, 쇠퇴기 때 칸당 모래시계가 <strong>1개만 제거</strong>되므로 다음 라운드에도 1개가 남아 자리를 차지합니다!
+      </div>
+
+      <div class="warn-box">
+        <strong>🚫 패스 규칙 &amp; 능력 조정 테두리</strong><br>
+        • <strong>강제 행동 / 패스 조건:</strong> 시간 트랙에 빈 칸이 남아 있어 수행 가능한 행동이 하나라도 있다면 <strong>패스할 수 없습니다.</strong> 오직 어떠한 행동도 완전히 수행할 수 없을 때(사실상 빈 칸 없음)만 패스하며, 패스 후 남은 전성기 동안 행동 불가.<br>
+        • <strong>불규칙 테두리 (능력 조정):</strong> 문명 카드나 고향 행의 불규칙 테두리는 기본 행동을 강화/변형합니다. <code>🟫</code> 아이콘이 있으면 라운드당 1회, <code>♾️</code> 아이콘이 있으면 조건이 맞을 때 언제든 사용 가능.
+      </div>
+
+      <!-- 3. 6대 주요 행동 -->
+      <h2 id="sec-actions" class="section-header">🎯 3. 6대 주요 행동 상세</h2>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:125px;">행동</th>
+            <th style="width:70px;">방식</th>
+            <th>세부 실행 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-amber">
+            <td><strong>💰 세금 징수관</strong><br><span style="font-size:11px;">동전 얻기</span></td>
+            <td><span class="badge-type bt-amber">♾️ 다중</span></td>
+            <td>시간 트랙에 <strong>모래시계 1개 → 4동전</strong> 획득 <em>(상급 준비 시 봉쇄 가능)</em>, 또는 <strong>모래시계 2개 → 8동전</strong> 획득. <br>※ <em>공동 주택 / 우물 / 고향 ×2 능력 조정과 조합하여 배수 획득 가능!</em></td>
+          </tr>
+          <tr class="row-bronze">
+            <td><strong>👑 지도자</strong><br><span style="font-size:11px;">다음 선 플레이어</span></td>
+            <td><span class="badge-type bt-era1">⬆️ 타일</span></td>
+            <td>지도자 타일을 시간 트랙에 배치하고 즉시 <strong>+2동전</strong> 획득. 이번 라운드 <strong>쇠퇴기 단계</strong>에 새로운 시작 플레이어 마커를 가져옵니다. <em>(새 도시 확장 대체 타일 사용 시 +1승점)</em></td>
+          </tr>
+          <tr class="row-teal">
+            <td><strong>🧑‍🏫 철학자</strong><br><span style="font-size:11px;">인구 훈련 (1~2명)</span></td>
+            <td><span class="badge-type bt-teal">⬆️ 타일</span></td>
+            <td>
+              <strong>상단 열(1명 훈련):</strong> 지불한 동전 이하의 훈련 비용 토큰 1종 선택 → 해당 인구 +1.<br>
+              <strong>하단 열(2명 훈련):</strong> 지불한 동전 이하의 훈련 비용 토큰 2회 선택 (<strong>같은 유형 2회 가능</strong>) → 각각 +1.<br>
+              <strong>비용표 (좌→우 6칸):</strong> 1명 <code>1 · 1 · 2 · 3 · 3 · 4</code> / 2명 <code>3 · 4 · 5 · 6 · 7 · 8</code><br>
+              <strong>훈련 후 토큰 재정렬:</strong> ① 훈련한 유형의 토큰 제거 → ② 남은 토큰 모두 왼쪽으로 밀기 → ③ 제거한 토큰을 가장 오른쪽 빈 칸에 배치 (<strong>서로 다른 2종을 훈련했다면 상대적 순서를 뒤집어서 배치!</strong>).
+            </td>
+          </tr>
+          <tr class="row-purple">
+            <td><strong>📜 서기</strong><br><span style="font-size:11px;">문명 카드 얻기</span></td>
+            <td><span class="badge-type bt-era2">⬆️ 타일</span></td>
+            <td>
+              지불한 동전 이하의 선택지 <strong>하나</strong>를 골라 핸드로 가져옵니다 (다 가져가지 않고 덜 가져와도 됨):<br>
+              • <strong>버리는 더미:</strong> <code>6동전+</code> = 원하는 1장 / <code>10동전+</code> = 원하는 2장.<br>
+              • <strong>보드 아래 8슬롯:</strong> 선택한 비용표시와 <strong>그 왼쪽 슬롯들</strong>에서만 표시된 장수만큼 선택 (아래 비용표 참조).<br>
+              • 가져간 뒤 남은 카드를 왼쪽으로 밀고 현재 시대 덱에서 보충 (덱 소진 시 다음 시대까지 빈칸).<br>
+              • <em>3~4인 게임에서는 언제든 덱/버리는 더미 열람 가능(열람 후 셔플). 1~2인은 덱 열람 불가!</em>
+            </td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>⛵ 항해사</strong><br><span style="font-size:11px;">도시 건설하기</span></td>
+            <td><span class="badge-type bt-era3">⬆️ 타일</span></td>
+            <td>
+              타일 동전 지불 + 모래시계 배치 후, 타일과 <strong>동일한 문양(💰무역 · 👁️신탁 · 🏛️신전)</strong>의 빈 도시 칸에 도시 토큰 1개 배치 (<strong>🌀 와일드 문양</strong> 타일은 아무 빈 칸 가능).<br>
+              • <strong>지도 3색 지역 배치 시:</strong> 방금 배치한 도시 포함 <strong>해당 색상 지역의 내 모든 도시 즉시 활성화!</strong><br>
+              • <strong>고향 9칸 배치 시:</strong> 지도 3색 지역 중 <strong>원하는 1색 선택</strong>해 내 모든 도시 활성화 + 해당 고향 행 권한 획득.<br>
+              • <strong>6개 모두 배치 후:</strong> 이후 도시 건설 행동 시 기존 도시 1개를 다른 빈 칸으로 <strong>이동</strong> 가능(이전 위치 혜택 상실).
+            </td>
+          </tr>
+          <tr class="row-bronze">
+            <td><strong>📖 연대기 기록자</strong><br><span style="font-size:11px;">문명 카드 플레이</span></td>
+            <td><span class="badge-type bt-era1">⬆️ 타일</span></td>
+            <td>
+              핸드에서 <strong>좌측 요구 조건(인구·도시)</strong>을 모두 충족한 카드 1장을 자신 앞에 앞면으로 플레이.<br>
+              ① 우측 <strong>즉시 보상 및 불이익 전부 해결</strong> (일부만 선택 불가).<br>
+              ② <strong>시너지 문양 (I·II시대만):</strong> 카드 상단 우측 문양(<code>≈</code> <code>Ω</code> <code>✳</code> <code>⚡</code>) 중 <strong>1종만 선택</strong> → 방금 낸 카드 포함 자신이 플레이한 모든 카드의 일치 문양 <strong>개당 +1승점!</strong> (III시대는 문양 없음).
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>📊 서기 행동 8슬롯 비용표 (보드 하단 좌→우)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th>가져갈 장수</th>
+            <th>슬롯 1</th>
+            <th>슬롯 2</th>
+            <th>슬롯 3</th>
+            <th>슬롯 4</th>
+            <th>슬롯 5</th>
+            <th>슬롯 6</th>
+            <th>슬롯 7</th>
+            <th>슬롯 8</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-purple"><td><strong>카드 3장</strong> (상단)</td><td>—</td><td>—</td><td><strong>6원</strong> (1~3)</td><td><strong>10원</strong> (1~4)</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr class="row-teal"><td><strong>카드 2장</strong> (중단)</td><td>—</td><td><strong>3원</strong> (1~2)</td><td><strong>5원</strong> (1~3)</td><td><strong>6원</strong> (1~4)</td><td><strong>7원</strong> (1~5)</td><td><strong>8원</strong> (1~6)</td><td><strong>9원</strong> (1~7)</td><td><strong>10원</strong> (1~8)</td></tr>
+          <tr><td><strong>카드 1장</strong> (하단)</td><td><strong>1원</strong> (1)</td><td><strong>2원</strong> (1~2)</td><td><strong>3원</strong> (1~3)</td><td><strong>4원</strong> (1~4)</td><td><strong>5원</strong> (1~5)</td><td><strong>6원</strong> (1~6)</td><td><strong>7원</strong> (1~7)</td><td><strong>8원</strong> (1~8)</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:12px; color:#475569;">※ 예시: <strong>8동전</strong> 지불 시 → ① 1~3번 슬롯 3장 전부(6원≤8) / ② 1~6번 슬롯 중 2장(8원) / ③ 1~8번 중 원하는 1장(8원) / ④ 버리는 더미 원하는 1장(6원≤8) 중 택1.</p>
+
+      <div class="tip-box">
+        <strong>👥 인구 차트 밀어내기 규칙 (6종 인구 대립 구조)</strong><br>
+        6종 인구(<strong>상인 · 귀족 · 학자 · 군인 · 성직자 · 장인</strong>)는 플레이어 보드에서 서로 마주보는 행에 배치되어 같은 칸을 공유하거나 지나칠 수 없습니다. 훈련 중 다른 토큰과 부딪히면 <strong>상대 토큰을 뒤로 밀어 감소</strong>시킵니다(예: 3 귀족 + 3 장인에서 귀족 +1 → 장인 -1). 토큰은 0 아래로 내려갈 수 없습니다.
+      </div>
+
+      <!-- 4. 지도 · 고향 · 추가 선택사항 · 보너스 타일 -->
+      <h2 id="sec-hometown" class="section-header">🏛️ 4. 지도 지역 · 고향 행동 · 표시 큐브 &amp; 보너스 타일</h2>
+
+      <div class="grid-3">
+        <div class="region-card">
+          <div class="region-header orange">
+            <h4 class="region-title">🟠 주황(빨강) 지역</h4>
+            <span class="region-badge">6개 도시</span>
+          </div>
+          <div class="region-body">
+            Crotona · Syracusae · Delphi · Sparta · Athenai · Cnossus<br>
+            <span style="color:#7c2d12; font-weight:700;">건설 시 주황 지역 내 내 도시 전원 활성화</span>
+          </div>
+        </div>
+        <div class="region-card">
+          <div class="region-header green">
+            <h4 class="region-title">🟢 녹색 지역</h4>
+            <span class="region-badge">6개 도시</span>
+          </div>
+          <div class="region-body">
+            Troia · Sinope · Trapezus · Miletus · Rodes · Sidon<br>
+            <span style="color:#166534; font-weight:700;">건설 시 녹색 지역 내 내 도시 전원 활성화</span>
+          </div>
+        </div>
+        <div class="region-card">
+          <div class="region-header gold">
+            <h4 class="region-title">🟡 노랑 지역</h4>
+            <span class="region-badge">6개 도시</span>
+          </div>
+          <div class="region-body">
+            Carthago · Leptis Magna · Cyrene · Apollonia · Naukratis · Memphis<br>
+            <span style="color:#92400e; font-weight:700;">건설 시 노랑 지역 내 내 도시 전원 활성화</span>
+          </div>
+        </div>
+      </div>
+
+      <h3>🎁 도시 활성화 혜택 4종 &amp; 고향 3행 특수 행동</h3>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📍 지도 도시 혜택 4종</h4>
+          <ul>
+            <li><strong>🏛️ 신전 큐브:</strong> 개인 보드 <code>🏛️</code> 빈 칸에 표시 큐브 1개 배치.</li>
+            <li><strong>👁️ 신탁(눈) 큐브:</strong> 개인 보드 <code>👁️</code> 빈 칸에 표시 큐브 1개 배치.</li>
+            <li><strong>💰 +5 동전:</strong> 일반 공급처에서 5동전 획득.</li>
+            <li><strong>🏆 +2 승점:</strong> 점수 트랙 2칸 전진.</li>
+          </ul>
+          <h4 style="margin-top:12px;">✨ 추가 선택사항 (차례당 무제한)</h4>
+          <ul>
+            <li><strong>👁️ 큐브 1개 반환:</strong> 인구 1감소 + 다른 인구 1증가 교환을 <strong>2회</strong> 수행 (언제든).</li>
+            <li><strong>🏛️ 큐브 1개 반환:</strong> 문명 카드 플레이 시 임시 <strong>가상 인구 1명</strong> 획득 (해당 카드 플레이 종료 시 소멸, 차트 미기록, 18인구 보너스 불가).</li>
+            <li><strong>아무 큐브 3개 반환:</strong> 원하는 인구 <strong>1명 훈련</strong> (언제든, 차트 기록).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🏡 고향 3개 행 특수 행동 (도시당 라운드 1회)</h4>
+          <p style="font-size:11.8px; color:#475569; margin-bottom:6px;">고향에 배치한 도시 토큰마다 같은 행의 좌/우 기능 중 1개를 라운드당 1회 사용(도시 옆에 표시 큐브 배치).</p>
+          <ul>
+            <li><strong>1행 좌 — 📜 서기 실행:</strong> <code>6동전</code> + <code>모래시계 1</code>로 서기 행동 수행.</li>
+            <li><strong>1행 우 — 📜 서기 비용 조정:</strong> 서기 행동(타일·카드·고향) 시 표시 비용 대신 <strong>1~10동전 자유 지불</strong>.</li>
+            <li><strong>2행 좌 — 🧑‍🏫 철학자 실행:</strong> <code>4동전</code> + <code>모래시계 1</code>로 철학자 행동 수행.</li>
+            <li><strong>2행 우 — 🧑‍🏫 철학자 비용 조정:</strong> 철학자 행동 시 표시 비용 대신 <strong>1~8동전 자유 지불</strong>.</li>
+            <li><strong>3행 좌 — 🧑‍🏫 추가 훈련 (+1):</strong> 철학자 행동 시 추가 비용 없이 지불 범위 내 <strong>인구 1명 추가 훈련</strong> (1명 비용으로 2명, 2명 비용으로 3명).</li>
+            <li><strong>3행 우 — 💰 세금 ×2:</strong> 세금 징수관 행동 시 동전을 <strong>한 번 더</strong> 획득 (공동 주택·우물과 조합 가능).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🏅 보너스 점수 타일 3종 (선착순 8점 / 후속 4점)</h3>
+      <p>전성기 단계 중 행동을 완료한 직후 조건을 충족하면 맨 위 타일을 가져와 즉시 승점 획득 (<strong>종류당 1개만</strong> 획득 가능):</p>
+      <table class="rule-table">
+        <thead>
+          <tr><th>보너스 타일</th><th>달성 조건 및 주의사항</th><th style="width:95px;">승점</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>📜 문명 카드 8장</strong></td><td>8번째 문명 카드를 내려놓는 연대기 기록자 행동 완료 직후 획득.</td><td><strong>8점 / 4점</strong></td></tr>
+          <tr><td><strong>👥 총 18 인구</strong></td><td>인구 차트 실제 인구 합이 18 이상 도달 시 (<strong>가상 인구 제외!</strong> 카드의 즉시 증감을 모두 해결한 최종 결과로 판정).</td><td><strong>8점 / 4점</strong></td></tr>
+          <tr><td><strong>⛵ 도시 6개 건설</strong></td><td>6번째 도시 토큰을 보드(지도 또는 고향)에 배치 완료 직후 획득.</td><td><strong>8점 / 4점</strong></td></tr>
+        </tbody>
+      </table>
+
+      <!-- 5. 쇠퇴기 단계 & 최종 점수 -->
+      <h2 id="sec-decline" class="section-header bronze">🌙 5. 쇠퇴기 단계 (5단계) &amp; 게임 종료 점수 계산</h2>
+      <p>모든 플레이어가 패스하면 쇠퇴기 단계를 진행합니다(보통 동시 진행 가능, 초플은 단계별 진행 권장).</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:55px;">단계</th><th style="width:185px;">절차명</th><th>세부 처리 내용</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1</strong></td>
+            <td><strong>타일·모래시계·큐브 재설정</strong></td>
+            <td>
+              ① 시간 트랙의 모든 행동 타일을 보드 원위치 반환.<br>
+              ② 시간 트랙 <strong>각 칸에서 모래시계 1개씩만 제거</strong> → 남은 모래시계(2개 쌓았던 칸의 1개)를 왼쪽으로 밀어 정렬.<br>
+              ③ <strong>본 게임 보드 및 문명 카드 위</strong> 표시 큐브 모두 공급처 반환. <span class="c-red">(※ 플레이어 보드 위 표시 큐브는 절대 치우지 않음!)</span>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td><strong>새 시작 플레이어 결정</strong></td>
+            <td>이번 라운드에 <strong>지도자 행동 타일</strong>을 가져갔던 플레이어가 시작 플레이어 마커 획득 (아무도 안 가져갔으면 기존 유지).</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>3</strong></td>
+            <td><strong>라운드 전진 &amp; 시대 전환</strong></td>
+            <td>
+              라운드 마커 1칸 전진. <strong>새 시대(I→II, II→III) 진입 시:</strong><br>
+              • 이전 시대 공개 카드 + 남은 덱 전부 <strong>버리는 더미</strong>로 이동 → 새 시대 덱에서 <strong>8장 공개</strong>.<br>
+              • 각 플레이어 시간 트랙에서 <strong>자물쇠 토큰 1개 제거</strong> (이미 전부 제거했다면 <code>🏛️</code> 또는 <code>👁️</code> 칸에 표시 큐브 1개 추가).<br>
+              • <em>6라운드 끝이면 이번 쇠퇴기 4·5단계까지 모두 마친 뒤 최종 점수 계산 진행!</em>
+            </td>
+          </tr>
+          <tr class="row-teal">
+            <td><strong>4</strong></td>
+            <td><strong>도시 &amp; 문명 카드 활성화</strong></td>
+            <td>
+              <strong>원하는 순서로</strong> 모두 해결:<br>
+              • 지도 <strong>각 색상 지역마다</strong> 자신의 도시 토큰 <strong>1개씩</strong> 선택해 아래 보상 획득.<br>
+              • 자신이 플레이한 <strong>🌙 (초승달) 아이콘 문명 카드</strong> 효과 해결.
+            </td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>5</strong></td>
+            <td><strong>핸드 크기 제한 확인</strong></td>
+            <td>핸드에 문명 카드가 <strong>3장을 초과</strong>하면, <strong>초과 카드 1장당 모래시계 1개</strong>를 시간 트랙에 배치 (여러 개면 한 칸에 2개 겹쳐 배치 가능). <em>(이미 플레이한 카드는 미포함)</em></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>🏆 게임 종료 최종 점수 계산 (6라운드 쇠퇴기 완료 후)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:190px;">점수 항목</th><th>계산 방법</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td><strong>✅ 핸드 내 조건 충족 카드</strong></td>
+            <td>카드 승점의 <strong>절반(각 카드 반올림)</strong> 획득! 조건을 맞추기 위해 개인 보드 큐브 추가 선택사항 사용 가능. 단, <strong>즉시 보상·불이익·시너지·보너스 타일 모두 무시.</strong></td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>❌ 핸드 내 조건 미충족 카드</strong></td>
+            <td>내려놓을 수 없는 카드는 카드 승점의 <strong>절반(각 카드 반올림) 감점!</strong></td>
+          </tr>
+          <tr>
+            <td><strong>🟫 플레이어 보드 표시 큐브</strong></td>
+            <td>남은 표시 큐브 <strong>2개당 +1승점</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>💰 보유 동전</strong></td>
+            <td>보유 동전 <strong>10원당 +1승점</strong>.</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>⏳ 시간 트랙 잔여 모래시계</strong></td>
+            <td>
+              <strong>1개:</strong> <code>-2점</code> · <strong>2개:</strong> <code>-4점</code> · <strong>3개:</strong> <code>-8점</code> · <strong>4개 이상:</strong> <code>-16점</code>!
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="info-box">
+        <strong>🤝 최종 동점 처리:</strong> ① 플레이한 문명 카드가 더 많은 플레이어 → ② 보유 동전이 더 많은 플레이어 → ③ 공동 승리.
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: 문명 카드 도감 (54장) ==================== -->
+    <div id="tab-cards" class="tab-content" style="display:none;">
+      <div class="exp-banner era-banner">
+        <h2 class="exp-title">🃏 문명 카드 완전 도감 (총 54장)</h2>
+        <p class="exp-sub">공식 한국어 용어집(Glossary) 기반 · I시대 22장 / II시대 16장 / III시대 16장 전체 조건 및 효과 수록</p>
+      </div>
+
+      <div class="info-box">
+        <strong>📌 능력 조정으로 행동 비용을 자유롭게 지불할 때의 공통 규칙 (용어집 p.1)</strong><br>
+        능력 조정(예: 서기 <code>1~10원</code>, 철학자 <code>1~8원</code>)을 사용해 비용을 다르게 지불할 때도 반드시 <strong>행동 타일을 가져오거나 표시 큐브를 놓고 필요한 모래시계를 배치</strong>해야 합니다. 단, 타일에 적힌 동전 비용을 무시하고 명시된 범위 내에서 <strong>타일 금액을 초과하더라도 원하는 금액</strong>을 지불할 수 있으며, 지불한 금액에 따라 선택 가능한 인구/카드 옵션이 결정됩니다.
+      </div>
+
+      <h2 id="sec-cards-1" class="section-header bronze">📙 I시대 건물 (22장)</h2>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:145px;">카드명 (영문)</th>
+            <th style="width:105px;">도시 조건</th>
+            <th>즉시 / 전성기(☀️) / 쇠퇴기(🌙) / 지속(♾️) 효과</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>제단</strong><br><span style="font-size:11px; color:#64748b;">ALTAR</span></td><td>👁️ 신탁 1</td><td><strong>즉시:</strong> +3점, 장인 +1.<br><strong>☀️ 전성기 1회:</strong> 행동 타일 없이 <code>4동전 + 모래시계 1</code>로 서기 행동 (큐브).</td></tr>
+          <tr><td><strong>대장간</strong><br><span style="font-size:11px; color:#64748b;">FORGE</span></td><td>—</td><td><strong>즉시:</strong> 학자 -1.<br><strong>🌙 쇠퇴기:</strong> 인구 차트 장인당 +2동전.</td></tr>
+          <tr><td><strong>투석기</strong><br><span style="font-size:11px; color:#64748b;">CATAPULT</span></td><td>—</td><td><strong>즉시:</strong> +2점, 지도 또는 고향에 👁️ 신탁 도시 1건설 (보상 없음).</td></tr>
+          <tr><td><strong>장식 벽</strong><br><span style="font-size:11px; color:#64748b;">FRIEZE</span></td><td>—</td><td><strong>즉시:</strong> +1점.<br><strong>☀️ 전성기 1회:</strong> <code>2동전 + 모래시계 1</code>로 철학자 행동 (큐브).</td></tr>
+          <tr><td><strong>의회</strong><br><span style="font-size:11px; color:#64748b;">COUNCIL HOUSE</span></td><td>—</td><td><strong>즉시:</strong> +1점, 장인 +1.<br><strong>🌙 쇠퇴기:</strong> 3동전→1승점 구매 (최대 5점).</td></tr>
+          <tr><td><strong>향 보관소</strong><br><span style="font-size:11px; color:#64748b;">INCENSE DEPOSIT</span></td><td>—</td><td><strong>즉시:</strong> +2점, 장인 +1.<br><strong>♾️ 지속:</strong> 가상 상인 1명 보유 (인구 차트 미조정).</td></tr>
+          <tr><td><strong>시장</strong><br><span style="font-size:11px; color:#64748b;">MARKETPLACE</span></td><td>—</td><td><strong>🌙 쇠퇴기:</strong> 인구 차트 상인당 +2동전.</td></tr>
+          <tr><td><strong>마구간</strong><br><span style="font-size:11px; color:#64748b;">STABLE</span></td><td>💰 무역 1</td><td><strong>즉시:</strong> +3점, 귀족 +1.<br><strong>♾️ 지속:</strong> 가상 군인 1명 보유 (인구 차트 미조정).</td></tr>
+          <tr><td><strong>광산</strong><br><span style="font-size:11px; color:#64748b;">MINE</span></td><td>—</td><td><strong>즉시:</strong> 장인 -1.<br><strong>🌙 쇠퇴기:</strong> +5동전.</td></tr>
+          <tr><td><strong>조각상</strong><br><span style="font-size:11px; color:#64748b;">STATUE</span></td><td>—</td><td><strong>즉시:</strong> +3점.<br><strong>♾️ 지속:</strong> 가상 성직자 1명 보유 (인구 차트 미조정).</td></tr>
+          <tr><td><strong>기념비</strong><br><span style="font-size:11px; color:#64748b;">MONUMENT</span></td><td>—</td><td><strong>즉시:</strong> +1점.<br><strong>☀️ 전성기 1회:</strong> <code>2동전 + 모래시계 1</code>로 철학자 행동 (큐브).</td></tr>
+          <tr><td><strong>공동 주택</strong><br><span style="font-size:11px; color:#64748b;">TENEMENT</span></td><td>—</td><td><strong>즉시:</strong> 학자 +1.<br><strong>♾️ 지속:</strong> 일반 세금 징수관 행동 시 동전 1번 더 획득 (우물·고향과 조합 가능).</td></tr>
+          <tr><td><strong>항구</strong><br><span style="font-size:11px; color:#64748b;">PORT</span></td><td>🏛️ 신전 1</td><td><strong>즉시:</strong> +1점.<br><strong>🌙 쇠퇴기:</strong> 인구 차트 학자당 +2동전.</td></tr>
+          <tr><td><strong>교역소</strong><br><span style="font-size:11px; color:#64748b;">TRADING POST</span></td><td>도시 1<br>(💰/👁️/🏛️)</td><td><strong>즉시:</strong> +3점, 장인 +1.<br><strong>🌙 쇠퇴기:</strong> 3동전→1승점 구매 (최대 5점).</td></tr>
+          <tr><td><strong>도로</strong><br><span style="font-size:11px; color:#64748b;">ROAD</span></td><td>—</td><td><strong>즉시:</strong> 지도 또는 고향에 💰 무역 도시 1건설 (보상 없음).</td></tr>
+          <tr><td><strong>훈련소</strong><br><span style="font-size:11px; color:#64748b;">TRAINING GROUND</span></td><td>—</td><td><strong>즉시:</strong> +1점, 시간 트랙 자물쇠 1개 제거 (모두 제거 시 👁️/🏛️에 큐브 1개).</td></tr>
+          <tr><td><strong>기록실</strong><br><span style="font-size:11px; color:#64748b;">SCRIPTORIUM</span></td><td>—</td><td><strong>즉시:</strong> +2점, 군인 +1.<br><strong>♾️ 지속:</strong> 일반 철학자 행동 시 인구 1명 추가 획득 (일반 선택 제한 적용).</td></tr>
+          <tr><td><strong>보물의 방</strong><br><span style="font-size:11px; color:#64748b;">TREASURE CHAMBER</span></td><td>—</td><td><strong>🌙 쇠퇴기:</strong> +5동전.</td></tr>
+          <tr><td><strong>조선소</strong><br><span style="font-size:11px; color:#64748b;">SHIPYARD</span></td><td>—</td><td><strong>즉시:</strong> +1점.<br><strong>☀️ 전성기 1회:</strong> 행동 타일 없이 <code>4동전 + 모래시계 1</code>로 서기 행동 (큐브).</td></tr>
+          <tr><td><strong>와인 양조장</strong><br><span style="font-size:11px; color:#64748b;">WINERY</span></td><td>—</td><td><strong>즉시:</strong> +3점, 장인 +1, 상인 +1.</td></tr>
+          <tr><td><strong>성지</strong><br><span style="font-size:11px; color:#64748b;">SHRINE</span></td><td>—</td><td><strong>즉시:</strong> +3점, 시간 트랙 자물쇠 1개 제거 (모두 제거 시 👁️/🏛️에 큐브 1개).</td></tr>
+          <tr><td><strong>우물</strong><br><span style="font-size:11px; color:#64748b;">WELL</span></td><td>—</td><td><strong>즉시:</strong> +1점.<br><strong>♾️ 지속:</strong> 일반 세금 징수관 행동 시 동전 1번 더 획득 (공동 주택·고향과 조합 가능).</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="sec-cards-2" class="section-header" style="color:#581c87; border-bottom-color:#7e22ce;">📘 II시대 건물 (16장)</h2>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:145px;">카드명 (영문)</th>
+            <th style="width:105px;">도시 조건</th>
+            <th>즉시 / 쇠퇴기(🌙) / 지속(♾️) 효과</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>강당</strong><br><span style="font-size:11px; color:#64748b;">AUDITORIUM</span></td><td>—</td><td><strong>즉시:</strong> +4점.<br><strong>♾️ 지속:</strong> 가상 장인 1명 + 가상 학자 1명 (인구 차트 미조정).</td></tr>
+          <tr><td><strong>관개</strong><br><span style="font-size:11px; color:#64748b;">IRRIGATION</span></td><td>💰 무역 1</td><td><strong>즉시:</strong> +5점.<br><strong>♾️ 지속:</strong> 일반 서기 행동 시 <code>1~10동전</code> 사이 자유 지불.</td></tr>
+          <tr><td><strong>병영</strong><br><span style="font-size:11px; color:#64748b;">BARRACKS</span></td><td>—</td><td><strong>즉시:</strong> +3점, 성직자 +1.<br><strong>♾️ 지속:</strong> 가상 귀족 1명 (인구 차트 미조정).</td></tr>
+          <tr><td><strong>등대</strong><br><span style="font-size:11px; color:#64748b;">LIGHTHOUSE</span></td><td>💰 무역 1</td><td><strong>즉시:</strong> +3점, 원하는 종류의 도시(💰/👁️/🏛️ 또는 고향) 1건설 (보상 없음).</td></tr>
+          <tr><td><strong>짐수레 제작소</strong><br><span style="font-size:11px; color:#64748b;">CARTWRIGHT</span></td><td>🏛️ 신전 1</td><td><strong>즉시:</strong> +6점, 귀족 +1, 상인 +1.</td></tr>
+          <tr><td><strong>회합 장소</strong><br><span style="font-size:11px; color:#64748b;">MEETING PLACE</span></td><td>🏛️ 신전 1</td><td><strong>즉시:</strong> +6점, 상인 +1.</td></tr>
+          <tr><td><strong>도시 방벽</strong><br><span style="font-size:11px; color:#64748b;">CITY WALL</span></td><td>—</td><td><strong>즉시:</strong> +4점, 장인 -1.<br><strong>🌙 쇠퇴기:</strong> +3점.</td></tr>
+          <tr><td><strong>저장소</strong><br><span style="font-size:11px; color:#64748b;">REPOSITORY</span></td><td>👁️ 신탁 2</td><td><strong>즉시:</strong> +7점, 학자 +1, 귀족 -1, 자물쇠 1개 제거 (모두 제거 시 👁️/🏛️ 큐브 1).</td></tr>
+          <tr><td><strong>법정</strong><br><span style="font-size:11px; color:#64748b;">COURT</span></td><td>👁️ 신탁 1</td><td><strong>즉시:</strong> +4점, 군인 +1.<br><strong>♾️ 지속:</strong> 일반 철학자 행동 시 인구 1명 추가 획득 (일반 선택 제한 적용).</td></tr>
+          <tr><td><strong>신전</strong><br><span style="font-size:11px; color:#64748b;">TEMPLE</span></td><td>👁️ 신탁 1</td><td><strong>즉시:</strong> +2점, 자물쇠 1개 제거 (모두 제거 시 👁️/🏛️ 큐브 1).<br><strong>♾️ 지속:</strong> 일반 서기 행동 시 <code>1~10동전</code> 사이 자유 지불.</td></tr>
+          <tr><td><strong>사유지</strong><br><span style="font-size:11px; color:#64748b;">ESTATE</span></td><td>—</td><td><strong>즉시:</strong> +7점.</td></tr>
+          <tr><td><strong>극장</strong><br><span style="font-size:11px; color:#64748b;">THEATER</span></td><td>—</td><td><strong>즉시:</strong> +5점.<br><strong>♾️ 지속:</strong> 일반 철학자 행동 시 <code>1~8동전</code> 사이 자유 지불.</td></tr>
+          <tr><td><strong>곡물 저장고</strong><br><span style="font-size:11px; color:#64748b;">GRANARY</span></td><td>💰 무역 1</td><td><strong>즉시:</strong> +3점, 상인 -1.<br><strong>🌙 쇠퇴기:</strong> +3점.</td></tr>
+          <tr><td><strong>별장</strong><br><span style="font-size:11px; color:#64748b;">VILLA</span></td><td>💰 무역 1</td><td><strong>즉시:</strong> +6점.<br><strong>🌙 쇠퇴기:</strong> 3동전→1승점 구매 (최대 5점).</td></tr>
+          <tr><td><strong>병원</strong><br><span style="font-size:11px; color:#64748b;">HOSPITAL</span></td><td>🏛️ 신전 1</td><td><strong>즉시:</strong> +3점, 군인 +1, 자물쇠 1개 제거 (모두 제거 시 👁️/🏛️ 큐브 1).</td></tr>
+          <tr><td><strong>작업장</strong><br><span style="font-size:11px; color:#64748b;">WORKSHOP</span></td><td>—</td><td><strong>즉시:</strong> +4점, 자물쇠 1개 제거 (모두 제거 시 👁️/🏛️ 큐브 1).<br><strong>♾️ 지속:</strong> 일반 철학자 행동 시 <code>1~8동전</code> 사이 자유 지불.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="sec-cards-3" class="section-header emerald">📗 III시대 건물 (16장 · 시너지 문양 없음)</h2>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:145px;">카드명 (영문)</th>
+            <th style="width:105px;">도시 조건</th>
+            <th>즉시 / 쇠퇴기(🌙) 효과</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>아크로폴리스</strong><br><span style="font-size:11px; color:#64748b;">ACROPOLIS</span></td><td>🏛️ 신전 1</td><td><strong>즉시:</strong> +5점.<br><strong>🌙 쇠퇴기:</strong> 소유한 모든 도시(지도 + 고향)당 +1승점.</td></tr>
+          <tr><td><strong>관측소</strong><br><span style="font-size:11px; color:#64748b;">OBSERVATORY</span></td><td>—</td><td><strong>즉시:</strong> +12점, 학자 +1.</td></tr>
+          <tr><td><strong>수로</strong><br><span style="font-size:11px; color:#64748b;">AQUEDUCT</span></td><td>—</td><td><strong>즉시:</strong> +11점.</td></tr>
+          <tr><td><strong>궁전</strong><br><span style="font-size:11px; color:#64748b;">PALACE</span></td><td>—</td><td><strong>즉시:</strong> +13점, 군인 +1.</td></tr>
+          <tr><td><strong>의회</strong><br><span style="font-size:11px; color:#64748b;">ASSEMBLY</span></td><td>—</td><td><strong>즉시:</strong> +18점, 귀족 -1, 성직자 -1.</td></tr>
+          <tr><td><strong>공중 목욕탕</strong><br><span style="font-size:11px; color:#64748b;">PUBLIC BATH</span></td><td>—</td><td><strong>즉시:</strong> +14점, 학자 -1.</td></tr>
+          <tr><td><strong>콜로서스</strong><br><span style="font-size:11px; color:#64748b;">COLOSSUS</span></td><td>💰 무역 2</td><td><strong>즉시:</strong> +11점, 상인 +1, 자물쇠 1개 제거 (모두 제거 시 👁️/🏛️ 큐브 1).</td></tr>
+          <tr><td><strong>피라미드</strong><br><span style="font-size:11px; color:#64748b;">PYRAMID</span></td><td>💰1 · 👁️1 · 🏛️1</td><td><strong>즉시:</strong> +18점, 학자 +1, 상인 -1.</td></tr>
+          <tr><td><strong>공중정원</strong><br><span style="font-size:11px; color:#64748b;">HANGING GARDENS</span></td><td>—</td><td><strong>즉시:</strong> +10점, 귀족 +1.</td></tr>
+          <tr><td><strong>학교</strong><br><span style="font-size:11px; color:#64748b;">SCHOOL</span></td><td>—</td><td><strong>즉시:</strong> +15점, 군인 -1.</td></tr>
+          <tr><td><strong>도서관</strong><br><span style="font-size:11px; color:#64748b;">LIBRARY</span></td><td>—</td><td><strong>즉시:</strong> +11점, 성직자 -1, 지도 또는 고향에 👁️ 신탁 도시 1건설 (보상 없음).</td></tr>
+          <tr><td><strong>스핑크스</strong><br><span style="font-size:11px; color:#64748b;">SPHINX</span></td><td>—</td><td><strong>즉시:</strong> +10점, 성직자 +1.</td></tr>
+          <tr><td><strong>마우솔레움</strong><br><span style="font-size:11px; color:#64748b;">MAUSOLEUM</span></td><td>—</td><td><strong>즉시:</strong> +12점, 귀족 +1.</td></tr>
+          <tr><td><strong>개선문</strong><br><span style="font-size:11px; color:#64748b;">TRIUMPHAL ARCH</span></td><td>—</td><td><strong>즉시:</strong> +11점, 군인 -1, 자물쇠 1개 제거 (모두 제거 시 👁️/🏛️ 큐브 1).</td></tr>
+          <tr><td><strong>음악 학교</strong><br><span style="font-size:11px; color:#64748b;">MUSIC SCHOOL</span></td><td>—</td><td><strong>즉시:</strong> +14점.</td></tr>
+          <tr><td><strong>제우스 상</strong><br><span style="font-size:11px; color:#64748b;">ZEUS STATUE</span></td><td>👁️ 신탁 1</td><td><strong>즉시:</strong> +12점, 성직자 +1.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== TAB 3: 새 도시 확장 & 1~2인 규칙 ==================== -->
+    <div id="tab-extra" class="tab-content" style="display:none;">
+      <div class="exp-banner solo-banner">
+        <h2 class="exp-title">🏛️ 새 도시 확장 (New Cities) &amp; 1~2인 전용 규칙</h2>
+        <p class="exp-sub">선택 확장 모듈 3종 (대체 선 타일 · 추가 보너스 8개 · 고향/도시 토큰 10개) + 2인 및 1인 솔로 모드 완전 수록</p>
+      </div>
+
+      <!-- 새 도시 확장 -->
+      <h2 id="sec-expansion" class="section-header">🏛️ 1. 새 도시 확장 (New Cities — 선택 모듈)</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>👑 시작 플레이어 행동 대체 타일 (1개)</h4>
+          <ul>
+            <li>기본 <code>+2동전</code> 선 타일 대신 배치 (<strong>1인 게임 미사용</strong>).</li>
+            <li>가져갈 때 시간 트랙에 놓고 <strong>즉시 +1승점</strong> 획득.</li>
+            <li>쇠퇴기 단계 시작 시 새로운 선 플레이어 마커 획득.</li>
+          </ul>
+          <h4 style="margin-top:12px;">🎲 고향·도시 토큰 세팅 (4 + 6 = 10개)</h4>
+          <ul>
+            <li>시작 시 10개를 섞어 테이블에 떨어뜨려 <strong>앞면을 무작위 결정</strong>.</li>
+            <li>선 플레이어부터 시계 방향으로 1개씩 선택해 보드에 덮어 배치(각자 <strong>2개씩</strong>, <strong>1인 게임은 총 4개</strong>).</li>
+            <li>고향 토큰은 고향 행 옆 행동/능력 1곳 덮기 / 도시 혜택 토큰은 지도 도시 아래 혜택 1곳 덮기.</li>
+            <li>선택 후 남은 고향 토큰이 <strong>1개뿐이면</strong> 상자 반환 (도시 혜택 토큰도 동일).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🏅 추가 보너스 점수 타일 8개 (4종 × 2개)</h4>
+          <p style="font-size:12px; color:#475569; margin-bottom:6px;">조건 충족 시 1개 획득(종류당 1개 제한). <strong>매 쇠퇴기 단계 시작 시 보유 타일당 +1승점!</strong></p>
+          <ul>
+            <li><strong>① 3종 도시:</strong> <code>👁️ 신탁 · 🏛️ 신전 · 💰 무역</code> 칸에 각각 도시 1개 이상 배치.</li>
+            <li><strong>② 6종 인구:</strong> 6개 모든 인구 유형(귀족·군인·성직자·장인·상인·학자)을 각각 1명 이상 훈련.</li>
+            <li><strong>③ 4종 시너지:</strong> 플레이한 문명 카드에 4종 시너지 문양(<code>≈ Ω ✳ ⚡</code>) 모두 보유.</li>
+            <li><strong>④ 균형 발전:</strong> 도시 <code>2개+</code>, 플레이한 문명 카드 <code>2장+</code>, 총 인구 <code>8명+</code> 달성.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🔧 새 도시 확장 토큰 효과 일람</h3>
+      <div class="grid-2">
+        <div>
+          <table class="rule-table">
+            <thead><tr><th colspan="2">🏡 고향 행동 토큰 (6종 · 라운드당 1회)</th></tr></thead>
+            <tbody>
+              <tr><td style="width:95px;"><strong>무료 (0원·0⏳)</strong></td><td>표시된 인구 유형당 <strong>+2동전</strong> 획득.</td></tr>
+              <tr><td><strong>5원 · 1⏳</strong></td><td>시간 트랙의 <strong>자물쇠 토큰 1개</strong> 제거.</td></tr>
+              <tr><td><strong>8원 · 2⏳</strong></td><td>지도 또는 고향 빈 칸에 도시 1건설 (일반 항해사 규칙).</td></tr>
+              <tr><td><strong>5원 · 2⏳</strong></td><td>연대기 기록자 행동 (손에서 문명 카드 1장 플레이).</td></tr>
+              <tr><td><strong>0원 · 1⏳</strong></td><td><strong>2동전당 +1승점</strong> 구매 (최대 10동전 = 5승점).</td></tr>
+              <tr><td><strong>0원 · 2⏳</strong></td><td>지도에 배치한 내 <strong>모든 도시</strong> 즉시 활성화!</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <table class="rule-table">
+            <thead><tr><th colspan="2">📍 도시 혜택 토큰 (5종 · 도시 활성화 시)</th></tr></thead>
+            <tbody>
+              <tr><td style="width:95px;"><strong>인구 -1</strong></td><td>훈련시킨 인구 1명 감소 → <strong>+10동전</strong> 획득.</td></tr>
+              <tr><td><strong>즉시 보상</strong></td><td><strong>+3동전</strong> 및 <strong>+1승점</strong> 획득.</td></tr>
+              <tr><td><strong>3원 지불 택1</strong></td><td>3동전 지불 → <strong>+2승점</strong> OR 개인 보드 <code>👁️</code>와 <code>🏛️</code>에 <strong>큐브 각 1개</strong> 배치.</td></tr>
+              <tr><td><strong>1⏳ 배치</strong></td><td>시간 트랙에 모래시계 1개 배치 → 개인 보드 <code>👁️</code>와 <code>🏛️</code>에 <strong>큐브 각 최대 2개</strong> 배치.</td></tr>
+              <tr><td><strong>승점 -1</strong></td><td>승점 1점 포기 → 원하는 <strong>인구 1명 훈련</strong>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 1~2인 전용 규칙 -->
+      <h2 id="sec-12p" class="section-header emerald">👤 2. 1~2인 전용 규칙 (1-2P 보드 면)</h2>
+
+      <div class="info-box">
+        <strong>🗺️ 1~2인 공통 보드 규칙</strong><br>
+        • 점수 트랙 옆 <code>1-2P</code> 면 사용. 연대기 기록자 왼쪽 가운데 <strong>점 4개(4인용) 타일 칸을 자물쇠 토큰으로 덮고</strong> 나머지 5칸만 사용합니다. <em>(단, 2인에서 시작 플레이어가 너무 유리하다고 느끼면 가리지 않고 6번째 타일 사용 가능)</em><br>
+        • <strong>이중 아이콘 고향 칸:</strong> 1-2P 보드의 일부 고향 칸에는 <strong>도시 문양 2개</strong>가 함께 표시됩니다. 둘 중 어느 문양의 항해사 행동으로도 배치 가능하며, 문명 카드의 도시 조건 확인 시 <strong>표시된 두 종류의 도시를 모두 1개씩 보유한 것</strong>으로 간주합니다!
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>👥 2인 게임 변경점</h4>
+          <ul>
+            <li><strong>카드 제거:</strong> 드래프트 후 남은 카드(초플은 I시대 맨 위 4장)를 I시대 덱에 섞지 않고 상자 반환 + <strong>I·II·III시대 각 맨 위 2장</strong> 비공개 상자 반환.</li>
+            <li><strong>덱 열람 금지:</strong> 3~4인과 달리 진행 중 카드 더미 열람 불가.</li>
+            <li><strong>매 전성기 시작:</strong> 보드 아래 큐브 표시된 <strong>4칸(슬롯 2·4·6·8)</strong> 카드에 표시 큐브 1개씩 배치. 가져가면 큐브 반환, 밀려 내려가면 큐브 동반 이동.</li>
+            <li><strong>매 쇠퇴기 시작:</strong> 큐브가 남아 있는 카드 전부 <strong>상자 반환</strong>(버리는 더미 아님) → 큐브 반환 → 왼쪽 밀기 &amp; 보충.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>👤 1인 솔로 게임 규칙</h4>
+          <ul>
+            <li><strong>카드 세팅:</strong> I시대 6장 펼쳐 2장 선택(4장 상자 반환) + I·II·III 각 맨 위 2장 비공개 상자 반환 (덱 열람 불가).</li>
+            <li><strong>지정 8개 타일만 사용:</strong> 서기(6원·1⏳, 10원·1⏳), 항해사-와일드(6원·2⏳, 2원·3⏳), 철학자(4원·1⏳), 연대기 기록자(0원·2⏳, 3원·1⏳) + <strong>시작 플레이어 칸에 항해사(6원·2⏳) 1개 배치 → "와일드 행동 타일"</strong>(표시 비용 지불 시 원하는 아무 행동 수행 가능!).</li>
+            <li><strong>보너스 타일 시간제한:</strong> 8점 타일은 원래 칸, 4점 타일 각 1개는 <strong>라운드 트랙 5칸</strong>에 배치 → <strong>5R 전성기 시작 시</strong> 남은 8점 타일을 4점 타일로 교체(남은 8점은 상자 반환).</li>
+            <li><strong>매 전성기 / 쇠퇴기:</strong> 2인과 동일하게 카드 4칸 큐브 순환 + <strong>훈련 트랙 왼쪽 3번째 칸(<code>1p</code> 표시)</strong>에 큐브 1개 배치 → 훈련 시 반환, 밀리면 동반 이동 → 쇠퇴기 시 큐브 남은 훈련 토큰을 <strong>가장 오른쪽 칸으로 이동</strong> 후 큐브 반환!</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🏆 1인 솔로 최종 등급표 (6라운드 종료 후)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th>0~70점</th><th>71~80점</th><th>81~90점</th><th>91~100점</th><th>101~110점</th><th>111~120점</th><th>121~130점</th><th>131~140점</th><th>141+점</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-teal">
+            <td>연습 필요</td><td><strong>정착민</strong></td><td><strong>부족장</strong></td><td><strong>장군</strong></td><td><strong>귀족</strong></td><td><strong>군주</strong></td><td><strong>황제</strong></td><td><strong>불멸자</strong></td><td><strong>신</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== TAB 4: 공식 해설 & Q&A ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+      <div class="exp-banner">
+        <h2 class="exp-title">⚠️ 공식 규칙 해설 · 경계 사례 &amp; Q&amp;A</h2>
+        <p class="exp-sub">공식 한국어판 규칙서·용어집·새 도시 확장 및 TMG/Spielworxx 공식 규칙서 반영 사항 정리</p>
+      </div>
+
+      <h2 id="sec-faq" class="section-header">⚠️ 자주 헷갈리는 공식 규칙 Q&amp;A</h2>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-era1">Q1 · 용어집 p.1</span> 능력 조정(1~10원 / 1~8원)을 쓰면 행동 타일이나 모래시계도 무시할 수 있나요?</div>
+        <div class="faq-a"><strong>아니요.</strong> 반드시 행동 타일을 가져오거나 표시 큐브를 놓고 <strong>필요한 모래시계를 모두 배치</strong>해야 합니다. 동전 비용만 무시하고 명시된 범위 내에서 원하는 금액을 선택해 지불하며, 타일에 적힌 금액보다 <strong>더 많은 금액</strong>을 지불해 상위 옵션을 선택하는 것도 가능합니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-teal">Q2 · 규칙서 p.7·10</span> 가상 인구(문명 카드 지속 효과·🏛️ 큐브)로 총 18인구 보너스 타일을 받을 수 있나요?</div>
+        <div class="faq-a"><strong>아니요.</strong> 총 18인구 보너스 타일은 개인 보드 인구 차트의 <strong>실제 인구</strong>만 합산합니다. 또한 문명 카드 1장에서 인구를 얻고 동시에 잃는 경우(예: 피라미드·저장소 등), <strong>카드의 즉시 효과를 전부 해결한 최종 상태</strong>가 18 이상이어야 보너스를 받습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">Q3 · 규칙서 p.8</span> 도시 토큰 6개를 모두 배치한 뒤에 또 항해사 행동(도시 건설)을 하면 어떻게 되나요?</div>
+        <div class="faq-a">이전에 배치했던 자신의 도시 토큰 중 1개를 집어 <strong>새 빈 칸으로 이동</strong>시킬 수 있습니다. 이동 시 이전 위치의 혜택은 더 이상 받지 못하며, 새로 배치한 지역(또는 고향 선택 지역)이 정상 활성화됩니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">Q4 · 규칙서 p.11</span> 쇠퇴기 단계 재설정 때 플레이어 보드의 🏛️/👁️ 표시 큐브도 치우나요?</div>
+        <div class="faq-a"><strong>절대 치우지 않습니다!</strong> 쇠퇴기에 공급처로 되돌리는 큐브는 <strong>본 게임 보드(고향 옆)</strong>와 <strong>문명 카드 위</strong>에 놓은 사용 표시 큐브뿐입니다. 플레이어 보드 아래 저장된 🏛️/👁️ 표시 큐브는 다음 라운드로 유지되며 게임 종료 시 2개당 1승점이 됩니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-era2">Q5 · 규칙서 p.12</span> 게임 종료 시 핸드의 조건 충족 카드로 시너지 점수나 보너스 타일을 받을 수 있나요?</div>
+        <div class="faq-a"><strong>아니요.</strong> 게임 종료 시 핸드에서 조건을 충족한 카드는 <strong>카드 승점의 절반(반올림)만</strong> 얻고, 그 외 모든 보상·불이익·시너지 점수·보너스 타일(예: 8장 보너스)은 무시합니다. 단, 요구 조건을 맞추기 위해 개인 보드 큐브의 추가 선택사항을 소모하는 것은 허용됩니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-era3">Q6 · 규칙서 p.13</span> 1~2인 보드에서 연대기 기록자 4인용(점 4개) 칸 처리 및 변형 규칙은?</div>
+        <div class="faq-a">기본 1~2인 세팅에서는 연대기 기록자 왼쪽 가운데 <strong>점 4개 타일 칸을 자물쇠 토큰으로 덮고</strong> 5칸만 사용합니다. 단, 공식 규칙서 p.13에 명시된 대로 2인 게임에서 시작 플레이어가 너무 유리하다고 느껴지면 자물쇠로 덮지 않고 <strong>6번째 행동 타일을 놓아 밸런스 조정</strong>을 할 수 있습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-teal">Q7 · 규칙서 p.13~14</span> 1~2인 보드의 이중 아이콘 고향 칸에 도시를 놓으면 문명 카드 조건은 어떻게 판정되나요?</div>
+        <div class="faq-a">두 아이콘이 함께 그려진 고향 칸에 도시 토큰을 가지고 있다면, 문명 카드의 도시 조건을 확인할 때 <strong>표시된 두 종류의 도시를 각각 1개씩 모두 보유한 것</strong>으로 간주합니다. (예: 👁️+💰 이중 칸에 도시 1개가 있으면 👁️ 조건과 💰 조건을 동시에 충족)</div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 5: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="font-size:12.8px; color:#475569;">브라우저 로컬 저장소(<code>gentes_user_notes</code>)에 자동 저장되며, JSON 파일로 백업·복원할 수 있습니다.</p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 2인 연대기 6번째 타일 적용)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'gentes_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8f7f4; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `gentes_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

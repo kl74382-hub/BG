@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>가이아 프로젝트 (Gaia Project) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 10.8px;
+    line-height: 1.4;
+    color: #1e293b;
+    background-color: #f1f5f9;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #1e293b;
+    color: #c4b5fd;
+    border-color: #6d28d9;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #1e1b4b;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #312e81;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #312e81;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #f5f3ff;
+    border-color: #6d28d9;
+    color: #4c1d95;
+  }
+  .badge-game {
+    background: #f5f3ff;
+    color: #4c1d95;
+    border: 1px solid #c4b5fd;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 340px;
+  }
+  .search-box:focus-within {
+    border-color: #6d28d9;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(109, 40, 217, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #64748b; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+    color: #0f172a;
+    width: 100%;
+  }
+  .search-count { font-size: 11px; color: #4c1d95; font-weight: 700; white-space: nowrap; }
+  .search-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #334155;
+    height: 22px;
+  }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+    display: none;
+  }
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #854d0e;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #1e1b4b;
+    color: #ffffff;
+    outline: 2px solid #6d28d9;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 18px auto;
+    padding: 14px 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e2e8f0;
+  }
+  .page-divider {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #1e1b4b;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: #1e1b4b;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.3px; color: #475569; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.6px;
+    color: #1e1b4b;
+    background: #f5f3ff;
+    border: 1px solid #c4b5fd;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #065f46 100%);
+    color: #ffffff;
+    padding: 7px 11px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 6px; font-size: 10.4px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #1e1b4b;
+    font-size: 10px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.2px; font-weight: 500; color: #e2e8f0; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 12px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 8px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #eef2ff;
+    border-bottom: 1.5px solid #c7d2fe;
+    padding: 4px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.emerald { background: #ecfdf5; border-bottom-color: #a7f3d0; }
+  .sec-head.violet  { background: #f5f3ff; border-bottom-color: #ddd6fe; }
+  .sec-head.amber   { background: #fffbeb; border-bottom-color: #fde68a; }
+  .sec-head.crimson { background: #fef2f2; border-bottom-color: #fecaca; }
+  .sec-head.dark {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    border-bottom: 1px solid #312e81;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.4px;
+    font-weight: 900;
+    color: #1e1b4b;
+  }
+  .sec-head.emerald h2 { color: #064e3b; }
+  .sec-head.violet h2  { color: #4c1d95; }
+  .sec-head.amber h2   { color: #78350f; }
+  .sec-head.crimson h2 { color: #7f1d1d; }
+  .sec-head.dark h2    { color: #ffffff; }
+  .sec-tag {
+    font-size: 9.2px;
+    font-weight: 700;
+    color: #475569;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 0.5px 5px;
+    white-space: nowrap;
+  }
+  .sec-head.dark .sec-tag {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fef08a;
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+  .sec-body {
+    padding: 6px 9px;
+  }
+  .sec-body ul, .sec-body ol {
+    margin: 0;
+    padding-left: 15px;
+  }
+  .sec-body li {
+    margin-bottom: 2.5px;
+  }
+  code {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 3px;
+    padding: 0 4px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  /* 컴팩트 테이블 */
+  table.t {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+  }
+  table.t th, table.t td {
+    border: 1px solid #e2e8f0;
+    padding: 3px 5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.t th {
+    background: #f1f5f9;
+    color: #1e1b4b;
+    font-weight: 800;
+  }
+  table.t tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+
+  .callout {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3px solid #d97706;
+    border-radius: 5px;
+    padding: 4px 7px;
+    margin-top: 5px;
+    font-size: 9.8px;
+    color: #78350f;
+  }
+  .callout.warn {
+    background: #fef2f2;
+    border-color: #fecaca;
+    border-left-color: #dc2626;
+    color: #7f1d1d;
+  }
+  .page-foot {
+    text-align: right;
+    font-size: 9px;
+    color: #64748b;
+    margin-top: 6px;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 9.6px; line-height: 1.32; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      box-shadow: none;
+      border: none;
+      max-width: 100%;
+      padding: 0;
+      margin: 0;
+    }
+    .flow-banner, .sec-head, .sec-head.dark, .credits-tag, table.t th, .callout, .sec-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top-nav-bar" aria-label="플레이어 에이드 내비게이션">
+  <div class="top-nav-inner">
+    <div class="nav-left">
+      <a href="index.html" class="btn-home">← 참조표 목록</a>
+      <a href="GaiaProject.html" class="btn-web">📖 전체 웹 매뉴얼</a>
+      <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+      <span class="badge-game">🪐 Gaia Project Aid v1.0</span>
+    </div>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="에이드 내 빠른 검색..." autocomplete="off">
+      <span id="searchCount" class="search-count"></span>
+      <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+      <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+      <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== PAGE 1: 본판 핵심 규칙 ==================== -->
+<section class="page-card">
+  <header class="aid-header">
+    <div class="aid-title-wrap">
+      <h1 class="aid-title">🪐 가이아 프로젝트 (Gaia Project) — 플레이어 에이드 (1/2)</h1>
+      <div class="aid-subtitle">본판 핵심 세팅 · 6라운드 진행 · 8대 행동 · 파워 순환 · 6대 연구 · 최종 점수 계산</div>
+    </div>
+    <div class="credits-tag">
+      <strong>1~4인 · 6라운드</strong><br>
+      본판 v0.2 + 공식 FAQ/BGG
+    </div>
+  </header>
+
+  <div class="flow-banner">
+    <div class="flow-step"><span class="flow-num">I</span> <span>수입 <span class="flow-sub">(열린 손바닥 전부)</span></span></div>
+    <span class="flow-arrow">➜</span>
+    <div class="flow-step"><span class="flow-num">II</span> <span>가이아 <span class="flow-sub">(토큰→I / 테란→II · 차원변형→가이아)</span></span></div>
+    <span class="flow-arrow">➜</span>
+    <div class="flow-step"><span class="flow-num">III</span> <span>행동 <span class="flow-sub">(교대 1행동 · 전원 패스 시 종료)</span></span></div>
+    <span class="flow-arrow">➜</span>
+    <div class="flow-step"><span class="flow-num">IV</span> <span>마무리 <span class="flow-sub">(토큰 회수 · 부스터 앞면 · 6R 생략)</span></span></div>
+  </div>
+
+  <div class="grid-2col">
+    <!-- 좌단 -->
+    <div class="col-stack">
+      <div class="sec-box">
+        <div class="sec-head"><h2>1. 세팅 &amp; 시작 건물 배치</h2><span class="sec-tag">자원 상한: 광15·지15·크30</span></div>
+        <div class="sec-body">
+          <ul>
+            <li><strong>우주 구역:</strong> 3~4인 <code>01~10</code>(5·6·7 칠한 면) / 1~2인 <code>01~07</code>(5·6·7 테두리 면). 자유 조립은 <strong>마지막 턴 플레이어</strong>가 조립(같은 기반 행성 인접 금지; 가이아·차원변형 인접 OK).</li>
+            <li><strong>중립 위성 (1~2인):</strong> 최종 점수 트랙 우하단 작은 숫자 칸에 배치.</li>
+            <li><strong>부스터:</strong> <code>인원+3개</code>. 마지막 플레이어부터 반시계 방향 선택.</li>
+            <li><strong>시작 배치:</strong> 시계방향 1번째 광산 → 반시계 2번째 광산 → 제노스 3번째 광산 → 하이브 행성 의회. (왼쪽 광산부터 사용 · 수동 파워 충전 없음).</li>
+            <li><strong>시작 승점:</strong> <code>10점</code>. 시작 연구 1레벨 <strong>즉시 보너스만</strong> 세팅 시 수령(경제/과학 수입은 1R에 수령).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sec-box">
+        <div class="sec-head violet"><h2>2. 파워 순환 · 추가 행동 · 수동적 파워 충전</h2><span class="sec-tag">III구역만 사용</span></div>
+        <div class="sec-body">
+          <ul>
+            <li><strong>충전:</strong> I→II 우선, I 비면 II→III. <strong>사용:</strong> III→I. <strong>획득:</strong> I구역. <strong>버림:</strong> I·II·III 중 선택(가이아 구역 불가).</li>
+            <li><strong>추가 행동 (내 차례 주 행동 전/후):</strong> II구역 토큰 1개 버리고 II→III 1개 이동 / <code>파워 4→정보1 또는 지식1</code> / <code>파워 3→광석1</code> / <code>파워 1→크레딧1</code> / <code>정보1→광석1</code> / <code>지식1 or 광석1→크레딧1</code> / <code>광석1→파워 토큰1(I)</code>.</li>
+            <li><strong>수동적 파워 충전:</strong> 내 건물 <strong>2칸 이내</strong> 상대 건설/업그레이드 시 내 <strong>최고 파워 값 건물 1개</strong>만큼 충전, 비용 <code>(충전값-1) 승점</code> (1/2/3/4=0/1/2/3점). 일부 충전 불가(용량 부족·0점 하한 예외). 패스 후에도 가능!</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sec-box">
+        <div class="sec-head emerald"><h2>3. 건물 비용 · 업그레이드 · 연방 구축</h2><span class="sec-tag">파워 합 ≥ 7</span></div>
+        <div class="sec-body">
+          <table class="t">
+            <thead><tr><th>건물 (파워 값)</th><th>비용</th><th>특이사항</th></tr></thead>
+            <tbody>
+              <tr><td><strong>광산 (1)</strong></td><td><code>2크+1광</code></td><td>테라포밍(1~3단계) 또는 가이아(정보1) 별도. 내 가이아포머 위 가이아 행성=거리무관·정보무료·포머 회수.</td></tr>
+              <tr><td><strong>무역 스테이션 (2)</strong></td><td><code>6크+2광</code></td><td><strong>2칸 이내 상대 건물 있으면 <code>3크+2광</code>!</strong></td></tr>
+              <tr><td><strong>행성 의회 (3)</strong></td><td><code>6크+4광</code></td><td>종족 고유 행성 의회 능력/특수 행동 해금.</td></tr>
+              <tr><td><strong>연구실 (2)</strong></td><td><code>5크+3광</code></td><td>즉시 <strong>기술 타일 1개</strong> (+연구 1레벨).</td></tr>
+              <tr><td><strong>아카데미 (3)</strong></td><td><code>6크+6광</code></td><td>즉시 <strong>기술 타일 1개</strong>. 수입(지식+2) 또는 행동(정보+1) 택1.</td></tr>
+            </tbody>
+          </table>
+          <ul style="margin-top:4px;">
+            <li><strong>고급 기술 3조건:</strong> ① 해당 연구 <code>4~5레벨</code> ② 녹색 연방 토큰 회색으로 뒤집기 ③ 안 덮인 기본 기술 위에 덮기(기본 효과 상실) + 원하는 연구 +1레벨.</li>
+            <li><strong>연방 구축:</strong> 기존 연방과 <strong>비인접</strong> 건물 파워 합 <strong>≥7</strong>. 빈 우주 칸에 <code>파워 토큰 1 버림=위성 1</code>로 연결(최소 행성·위성 필수). 녹색 연방 토큰 1개 획득(<code>12점</code>은 양면 회색).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 우단 -->
+    <div class="col-stack">
+      <div class="sec-box">
+        <div class="sec-head"><h2>4. 6대 연구 분야 요약 (2→3레벨 시 파워 3 충전!)</h2><span class="sec-tag">종료 시 3·4·5레벨 각 4점</span></div>
+        <div class="sec-body">
+          <table class="t">
+            <thead><tr><th>분야</th><th>0~2레벨</th><th>3~4레벨</th><th>5레벨 (선착순 1명·연방 뒤집기)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>테라포밍</strong></td><td>0:3광 / 1:3광+즉시2광 / 2:2광</td><td>3:1광 / 4:1광+즉시2광</td><td>1광 + <strong>배치된 연방 토큰 즉시 획득</strong></td></tr>
+              <tr><td><strong>항해술</strong></td><td>0:거리1 / 1:거리1+정보1 / 2:거리2</td><td>3:거리2+정보1 / 4:거리3</td><td>거리4 + <strong>검은 행성</strong> 즉시 배치(광산 취급)</td></tr>
+              <tr><td><strong>인공 지능</strong></td><td>1:즉시 정보1 / 2:즉시 정보1</td><td>3:정보2 / 4:정보2</td><td><strong>즉시 정보 큐브 4개</strong></td></tr>
+              <tr><td><strong>가이아</strong></td><td>1:6파워+포머1 / 2:6파워+토큰3</td><td>3:4파워+포머1 / 4:3파워+포머1</td><td>3파워 + <strong>즉시 4점 + 식민지 가이아당 +1점</strong></td></tr>
+              <tr><td><strong>경제(수입)</strong></td><td>1:2크1파 / 2:1광2크2파</td><td>3:1광3크3파 / 4:2광4크4파</td><td><strong>즉시 3광·6크·6파워</strong> (4레벨 수입 상실)</td></tr>
+              <tr><td><strong>과학(수입)</strong></td><td>1:지식1 / 2:지식2</td><td>3:지식3 / 4:지식4</td><td><strong>즉시 지식 9</strong> (4레벨 수입 상실)</td></tr>
+            </tbody>
+          </table>
+          <div class="callout" style="margin-top:4px;">
+            <strong>연구 진행:</strong> <code>지식 4 → +1레벨</code>. <strong>가이아 프로젝트:</strong> I·II·III→가이아 구역 이동 (1~2Lv=6 / 3Lv=4 / 4~5Lv=3). 6R 시작은 미완료!
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-box">
+        <div class="sec-head violet"><h2>5. 본판 공용 파워 행동 (7) &amp; 정보 행동 (3)</h2><span class="sec-tag">라운드당 선착순 1회</span></div>
+        <div class="sec-body">
+          <table class="t">
+            <thead><tr><th>파워 행동</th><th>정보 행동 (확장 시 우주선 이동)</th></tr></thead>
+            <tbody>
+              <tr><td><code>7파워</code> 지식 3 · <code>5파워</code> 테라 2단계(광산)</td><td><code>4정보</code> 기술 타일 1개 획득 (+연구 1레벨)</td></tr>
+              <tr><td><code>4파워</code> 광석 2 · <code>4파워</code> 크레딧 7 · <code>4파워</code> 지식 2</td><td><code>3정보</code> 보유 연방 토큰 1개 승점·자원 재획득</td></tr>
+              <tr><td><code>3파워</code> 테라 1단계(광산) · <code>3파워</code> 파워 토큰 2(I)</td><td><code>2정보</code> <strong>승점 3 + 식민지 행성 유형당 +1점</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="sec-box">
+        <div class="sec-head amber"><h2>6. 본판 라운드 부스터 (10종) &amp; 최종 점수</h2><span class="sec-tag">1등 18 / 2등 12 / 3등 6</span></div>
+        <div class="sec-body">
+          <ul>
+            <li><strong>수입형:</strong> ① 광1+지1 ② 크2+정보1 ③ 광1+토큰2</li>
+            <li><strong>특수행동형:</strong> ④ 크2 + 공짜 테라1 광산 ⑤ 파워2 + 거리+3(광산/가이아)</li>
+            <li><strong>패스점수형:</strong> ⑥ 광1+광산당1점 ⑦ 지1+연구실당3점 ⑧ 광1+무역당2점 ⑨ 파워4+의회·아카데미당4점 ⑩ 크4+가이아당1점</li>
+            <li><strong>최종 점수 (6R 종료):</strong> ① <strong>최종 점수 타일 2개</strong> (<code>18/12/6/0</code>, 동률 합산 균등 분배; 본판 6종: 연방 건물/총 건물/행성 유형/가이아 행성/우주 구역/위성) ② <strong>연구 3·4·5레벨 각 4점</strong> ③ <strong>잔여 크레딧·지식·광석 합 3개당 1점</strong>. 동률 공동 승리.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot">Gaia Project Player Aid v1.0 — Page 1 / 2 (Base Game)</div>
+</section>
+
+<!-- ==================== PAGE 2: 18종족 · 잃어버린 함대 · FAQ ==================== -->
+<section class="page-card page-divider">
+  <header class="aid-header">
+    <div class="aid-title-wrap">
+      <h1 class="aid-title">🚀 가이아 프로젝트 — 18종족 · 잃어버린 함대 · 공식 FAQ (2/2)</h1>
+      <div class="aid-subtitle">본판 14종족 + 확장 4종족 요약 · 잃어버린 함대 우주선/신규 행성 · 공식 에라타/FAQ 핵심</div>
+    </div>
+    <div class="credits-tag">
+      <strong>The Lost Fleet v1.0</strong><br>
+      총 18종족 · 11행성 유형
+    </div>
+  </header>
+
+  <div class="sec-box" style="margin-bottom:8px;">
+    <div class="sec-head dark"><h2>7. 전체 18개 종족 한눈에 보기 (본판 14 + 확장 4)</h2><span class="sec-tag">기반 행성별 핵심 능력 &amp; 행성 의회</span></div>
+    <div class="sec-body">
+      <table class="t">
+        <thead><tr><th style="width:105px;">종족 (색상)</th><th>고유 능력 (상시)</th><th>행성 의회 능력 / 확장 보정</th></tr></thead>
+        <tbody>
+          <tr><td><strong>테란</strong> (파랑)</td><td>가이아 단계 토큰 <strong>II구역 직행</strong> (가이아 1Lv)</td><td>가이아→II 이동 토큰 수만큼 <strong>추가 행동처럼 자원 획득</strong></td></tr>
+          <tr><td><strong>란티다</strong> (파랑)</td><td>타인 행성(검은 행성 포함) <strong>기생 광산</strong>(테라 무료, 업글·유형·가이아 불가)</td><td>기생 광산마다 <strong>지식 2</strong> <em>(확장: 수입 토큰+1; 1~2인 기반광산도 지식2; 3인 기생 시 파워+1)</em></td></tr>
+          <tr><td><strong>제노스</strong> (노랑)</td><td>시작 광산 <strong>3개</strong> 배치 (AI 1Lv)</td><td><strong>파워 6으로 연방</strong> · 수입 정보1 <em>(확장: 추가행동 광1→III토큰1)</em></td></tr>
+          <tr><td><strong>글린</strong> (노랑)</td><td>정보 대신 광석(아카데미 해제) · 가이아 비용=광1 · 가이아 광산+2점 (항해1)</td><td>즉시 전용 연방 토큰 <em>(확장: 특수행동 기본거리+2)</em></td></tr>
+          <tr><td><strong>타클론</strong> (갈색)</td><td><strong>브레인스톤</strong> (토큰1 취급, 사용 시 <strong>파워 3</strong>)</td><td>수동 파워 <strong>실제 충전 시</strong> 파워 토큰 +1 (전/후 선택)</td></tr>
+          <tr><td><strong>앰바스</strong> (갈색)</td><td>항해술 1Lv 시작</td><td>특수행동: <strong>행성 의회↔광산 위치 교환</strong> (승점·충전 없음)</td></tr>
+          <tr><td><strong>하드쉬 할라</strong> (빨강)</td><td>경제 1Lv 시작</td><td>추가 행동 자원 변환 시 <strong>파워 대신 크레딧</strong> 지불 가능</td></tr>
+          <tr><td><strong>하이브</strong> (빨강)</td><td>행성 의회 1개 시작 · <strong>단일 연방 확장</strong>(7×N, 위성=정보1)</td><td>특수행동: <strong>우주 정거장</strong>(파워1, 거리시작점) <em>(확장: 시작 토큰 I2/II2)</em></td></tr>
+          <tr><td><strong>기오덴</strong> (주황)</td><td>테라포밍 1Lv 시작</td><td>의회 후 <strong>새 행성 유형</strong> 첫 광산마다 <strong>지식 3</strong></td></tr>
+          <tr><td><strong>발 타크</strong> (주황)</td><td>항해술 불가 · 추가행동: 포머→가이아구역 후 정보1 (가이아 1Lv)</td><td><strong>항해술 연구 해금</strong> <em>(확장: 탐사 비용 승점 7점)</em></td></tr>
+          <tr><td><strong>파이락</strong> (회색)</td><td>없음</td><td>특수행동: <strong>연구실→무역 다운그레이드</strong> + 원하는 연구 +1Lv</td></tr>
+          <tr><td><strong>매드 안드로이드</strong> (회색)</td><td>의회↔아카데미/수입 반전 · 특수행동: <strong>최저 연구 +1Lv</strong></td><td>회색 행성 내 건물 <strong>파워 값 +1</strong> <em>(확장: 시작 지식 3)</em></td></tr>
+          <tr><td><strong>네블라</strong> (흰색)</td><td>추가행동: III토큰→가이아구역 후 지식 1 (과학 1Lv)</td><td>III토큰 <strong>1개=파워 2</strong> (추가행동 홀수 묶기 OK, 파워행동 홀수 -1)</td></tr>
+          <tr><td><strong>아이타</strong> (흰색)</td><td>II토큰 희생 시 공급처 대신 <strong>가이아 구역</strong> 이동</td><td>가이아 단계에 가이아 토큰 4개 버리고 <strong>기술 타일 획득</strong>(횟수 무관)</td></tr>
+          <tr style="background:#fdf2f8;"><td><strong>팅커로이드</strong> (소행성)</td><td><strong>행성 의회 1개</strong> 시작 · 3색=3테라/4색=1테라 · 가이아=정보2 · 팅커링 타일 6종</td><td>특수행동: 이번 라운드 <strong>팅커링 타일 행동</strong> 실행 (과학 1Lv)</td></tr>
+          <tr style="background:#fdf2f8;"><td><strong>다카니안</strong> (소행성)</td><td>광산 1개 시작 · <strong>전 기반행성 1테라</strong> · 가이아=정보2 (항해1/경제1)</td><td>우주/깊은 우주 구역 <strong>첫 식민지마다 크레딧2+지식1</strong></td></tr>
+          <tr style="background:#f0fdfa;"><td><strong>모웨이드</strong> (원시행성)</td><td>광산 1개 + <strong>티에프 마스 셔틀</strong> 시작 · 3색=3테라/4색=1테라 (가이아 1Lv)</td><td>특수행동: 건물에 <strong>파워링 배치 (파워 값 +2)</strong></td></tr>
+          <tr style="background:#f0fdfa;"><td><strong>스페이스 자이언트</strong> (원시)</td><td>광산 1개 · 전 기반행성 2테라 · 가이아=정보2 · <strong>특수행동: 공짜2테라 광산</strong></td><td>의회 건설 시 1회 <strong>기술 타일 1개 즉시 획득</strong> (항해 1Lv)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid-2col">
+    <div class="col-stack">
+      <div class="sec-box">
+        <div class="sec-head emerald"><h2>8. 확장: 잃어버린 함대 핵심 규칙</h2><span class="sec-tag">우주선 4척 · 원시/소행성</span></div>
+        <div class="sec-body">
+          <ul>
+            <li><strong>신규 행성 2종 (총 11종):</strong>
+              <br>• <strong>원시 행성:</strong> 모든 종족 <strong>테라 3단계</strong> → 광산 건설 시 <strong>즉시 +6점</strong> (시작 원시행성 제외).
+              <br>• <strong>소행성:</strong> 대기 중인 <strong>가이아포머 1개 영구 폐기</strong> → <strong>광산 비용 무료</strong> 건설!</li>
+            <li><strong>우주선 탐사 (행동 11):</strong> 거리 도달 + 탐사 셔틀 1개 배치(우주선당 1개; 2인=리벨리온 제외·셔틀2 / 3~4인=4척·셔틀3). 2~4번째 탐사자는 칸 표시 <strong>파워(2/3/4) 즉시 충전</strong>. 비용: 기본 <code>승점 5</code> (발 타크 7 / 타클론 +브레인스톤 가이아 / 네블라·아이타 +토큰1 버림).</li>
+            <li><strong>인공물 조사 (행동 12 · 트와일라잇):</strong> <code>파워 토큰 6개 영구 버림</code> → 인공물 1개 (즉시 7점+가상 소행성/원시행성, 연구 레벨당 3점, 3Lv+ 분야당 3점, III구역 토큰 2 수입 등).</li>
+            <li><strong>추가 고급 기술 (점수 확장 보드):</strong> 연구 4~5Lv 대신 <strong>25점 이상</strong>(2인) 또는 <strong>우주선 3곳 탐사</strong>(3~4인) 조건으로 획득!</li>
+            <li><strong>우주선 신규 행동:</strong> <code>1정보</code> 2점+기본기술당1 / <code>2정보</code> 2점+유형당1 / <code>3정보</code> 기술 획득 또는 연방 재계산(즉각효과 포함) / <code>3파+1광</code> 광산→무역 / <code>3파+2광</code> 무역→연구실 / <code>3파+2지</code> 연구+1 / <code>2파</code> <strong>즉시 완료 가이아</strong> / <code>3크</code> 공짜1테라 / <code>6크</code> 무료 소행성 / <code>1지</code> 거리+3(탐사 가능) / <code>2지</code> 정보2.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-stack">
+      <div class="sec-box">
+        <div class="sec-head crimson"><h2>9. 공식 에라타 &amp; FAQ 핵심 체크 (v0.2 / BGG v1.1)</h2><span class="sec-tag">오플 방지 10선</span></div>
+        <div class="sec-body">
+          <ul>
+            <li><strong>[에라타] 보드 조립자:</strong> 종족 마지막 선택자가 아니라 <strong>턴 순서가 마지막인 사람</strong>이 조립. 인접 금지는 <strong>같은 기반 행성(7색)</strong>만 해당(가이아·차원변형 인접 OK).</li>
+            <li><strong>[에라타] 란티다 기생 광산:</strong> <strong>어떤 경우에도</strong> 행성 유형·가이아 식민지 조건(정보 행동, 라운드/최종 점수, 부스터, 가이아 5Lv) 미인정!</li>
+            <li><strong>[에라타] 가이아 프로젝트 비용:</strong> 획득 순서 무관, 현재 가이아 연구 레벨(1~2Lv=6 / 3Lv=4 / 4~5Lv=3)로 모든 가이아포머 동일.</li>
+            <li><strong>[에라타] 연구 2→3Lv 파워 3 충전:</strong> 기술 타일로 넘어갈 때도 적용!</li>
+            <li><strong>[FAQ] 가이아 단계 순서:</strong> <strong>아이타</strong>(토큰 4 버림→기술) 먼저 → 그 후 토큰 이동 시 <strong>테란</strong>(자원 획득).</li>
+            <li><strong>[FAQ] 타클론 의회:</strong> 수동 파워 충전을 <strong>실제 실행할 때만</strong> 파워 토큰 +1 (포기 시 미지급).</li>
+            <li><strong>[FAQ] 하이브 우주 정거장:</strong> 위성이 있는 칸에 건설 가능, 반대도 가능.</li>
+            <li><strong>[FAQ] 네블라 홀수 파워:</strong> 홀수 -1 손실은 <strong>파워 행동</strong>에만 적용! <strong>추가 행동</strong>은 홀수 2개 묶어 지불 가능 (예: 토큰2=파워4 → 광석1[3]+크레딧1[1]).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot">Gaia Project Player Aid v1.0 — Page 2 / 2 (18 Factions · Lost Fleet · Official FAQ)</div>
+</section>
+
+<script>
+  (function() {
+    const searchInput = document.getElementById('searchInput');
+    const searchCount = document.getElementById('searchCount');
+    const prevBtn = document.getElementById('prevMatch');
+    const nextBtn = document.getElementById('nextMatch');
+    const clearBtn = document.getElementById('clearSearch');
+    let matches = [], idx = -1;
+
+    function clearHL() {
+      document.querySelectorAll('mark.search-highlight').forEach(m => {
+        const p = m.parentNode;
+        if (p) { p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); }
+      });
+    }
+    function doSearch(q) {
+      clearHL(); matches = []; idx = -1;
+      const t = (q || '').trim();
+      clearBtn.style.display = t ? 'inline-block' : 'none';
+      if (!t) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+      const ql = t.toLowerCase();
+      document.querySelectorAll('.page-card').forEach(card => {
+        const w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        while (w.nextNode()) if (w.currentNode.textContent.trim()) nodes.push(w.currentNode);
+        nodes.forEach(n => {
+          const txt = n.textContent, low = txt.toLowerCase();
+          let pos = low.indexOf(ql);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(txt.slice(last, pos)));
+            const mk = document.createElement('mark');
+            mk.className = 'search-highlight';
+            mk.textContent = txt.slice(pos, pos + t.length);
+            matches.push(mk);
+            frag.appendChild(mk);
+            last = pos + t.length;
+            pos = low.indexOf(ql, last);
+          }
+          if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+          n.parentNode.replaceChild(frag, n);
+        });
+      });
+      if (matches.length) jump(0);
+      else { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; }
+    }
+    function jump(n) {
+      if (!matches.length) return;
+      if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+      idx = (n + matches.length) % matches.length;
+      matches[idx].classList.add('active-match');
+      matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      searchCount.textContent = `${idx + 1}/${matches.length}`;
+      prevBtn.disabled = nextBtn.disabled = false;
+    }
+    searchInput.addEventListener('input', e => doSearch(e.target.value));
+    searchInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); jump(e.shiftKey ? idx - 1 : idx + 1); }
+      else if (e.key === 'Escape') { searchInput.value = ''; doSearch(''); searchInput.blur(); }
+    });
+    prevBtn.addEventListener('click', () => jump(idx - 1));
+    nextBtn.addEventListener('click', () => jump(idx + 1));
+    clearBtn.addEventListener('click', () => { searchInput.value = ''; doSearch(''); searchInput.focus(); });
+  })();
+</script>
+</body>
+</html>

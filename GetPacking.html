@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>겟 패킹 (Get Packing) – 통합 웹 매뉴얼 &amp; 30 여행지 도감·타이머 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f0f9ff;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #bae6fd;
+      box-shadow: 0 4px 16px rgba(12, 74, 110, 0.10);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #7dd3fc;
+      border-color: #0284c7;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0c4a6e;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #082f49;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #0369a1;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-getpacking {
+      background: #e0f2fe;
+      color: #0c4a6e;
+      border: 1px solid #7dd3fc;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #0284c7;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.18);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #0c4a6e;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #0c4a6e;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #bae6fd;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f0f9ff;
+      color: #0c4a6e;
+      border-color: #38bdf8;
+    }
+    .tab-btn.active {
+      background: #0c4a6e;
+      color: #fef08a;
+      border-color: #0c4a6e;
+      box-shadow: 0 2px 8px rgba(12, 74, 110, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(12, 74, 110, 0.08);
+      border: 1px solid #bae6fd;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #0c4a6e;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #0c4a6e;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.ocean  { background: #e0f2fe; color: #0c4a6e; border-color: #7dd3fc; }
+    .pill.amber  { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .pill.green  { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .pill.red    { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #0c4a6e;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #bae6fd;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #0c4a6e;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #082f49;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0c4a6e;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #0284c7;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.amber {
+      color: #78350f;
+      border-bottom-color: #d97706;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0c4a6e;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 58%, #115e59 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 110px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #f8fafc; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 어두운 테마 배너 (고대비 명시) */
+    .theme-banner {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 55%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .theme-banner.suitcase {
+      background: linear-gradient(135deg, #78350f 0%, #92400e 60%, #b45309 100%);
+    }
+    .theme-banner .banner-title {
+      margin: 0 0 6px 0;
+      font-size: 18.5px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .theme-banner .banner-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f8fafc;
+    }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #e0f2fe;
+      color: #0c4a6e;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-red td   { background: #fef2f2 !important; }
+    .row-blue td  { background: #f0f9ff !important; }
+    .row-amber td { background: #fffbeb !important; }
+    .row-green td { background: #f0fdf4 !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 4px solid #0284c7;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #0c4a6e;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 뱃지 */
+    .badge-type {
+      display: inline-block;
+      font-size: 10.8px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-red   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-blue  { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+    .bt-amber { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-green { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .bt-navy  { background: #e2e8f0; color: #0f172a; border: 1px solid #94a3b8; }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0c4a6e;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 물품 색상별 카드 (어두운 헤더 고대비 명시) */
+    .piece-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .piece-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .piece-header {
+      padding: 8px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .piece-header.red   { background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%); }
+    .piece-header.blue  { background: linear-gradient(135deg, #075985 0%, #0284c7 100%); }
+    .piece-header.amber { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
+    .piece-header.green { background: linear-gradient(135deg, #166534 0%, #15803d 100%); }
+    .piece-header .piece-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .piece-header .piece-count {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+    }
+    .piece-body {
+      padding: 10px 13px;
+      font-size: 12.6px;
+    }
+    .piece-body ul { margin: 0; padding-left: 17px; }
+    .piece-body li { margin-bottom: 4px; }
+    .piece-body li:last-child { margin-bottom: 0; }
+
+    /* 난이도 필터 버튼 */
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 10px 0 14px 0;
+    }
+    .filter-btn {
+      padding: 5px 11px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover {
+      background: #f0f9ff;
+      border-color: #0284c7;
+      color: #0c4a6e;
+    }
+    .filter-btn.active {
+      background: #0c4a6e;
+      color: #fef08a;
+      border-color: #0c4a6e;
+    }
+
+    /* 1인 게임 30초 타이머 */
+    .timer-box {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 14px 0 18px 0;
+      text-align: center;
+    }
+    .timer-box .timer-title {
+      margin: 0 0 6px 0;
+      font-size: 15.5px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .timer-display {
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #fef08a;
+      margin: 6px 0 12px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-display.urgent {
+      color: #fecaca;
+    }
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .timer-btn {
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      transition: all 0.15s ease;
+    }
+    .timer-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+    .timer-btn.primary {
+      background: #fef08a;
+      color: #0c4a6e;
+      border-color: #fde047;
+    }
+    .timer-btn.primary:hover {
+      background: #fde047;
+    }
+    .timer-status {
+      font-size: 12px;
+      color: #e0f2fe;
+      min-height: 18px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #0c4a6e;
+      color: #ffffff;
+      outline: 2px solid #0284c7;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.16);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #0c4a6e;
+      color: #ffffff;
+      border: 1px solid #082f49;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #f0f9ff; border-color: #0284c7; color: #0c4a6e; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0c4a6e;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #0c4a6e; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .piece-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes, .filter-bar, .timer-controls { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .theme-banner, .piece-header, .timer-box, .rule-table th,
+      .info-box, .warn-box, .tip-box, .badge-type, .pill,
+      .row-red td, .row-blue td, .row-amber td, .row-green td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="GetPacking_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-getpacking">🧳 Get Packing</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·물품·여행지·1인 게임 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-destinations">
+      <span>✈️ 30 여행지 도감 &amp; 타이머</span>
+      <span class="tab-count">30</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">
+        <span>🧳 겟 패킹 (Get Packing)</span>
+      </h1>
+      <p class="game-hero-subtitle">
+        빨리 가방을 싸세요! 떠날 시간이에요! — 목적지 카드에 표시된 여행 물품을 2층 구조 여행 가방에 빈틈없이 채워 뚜껑을 "딸깍!" 닫는 실시간 3D 공간지각 퍼즐 보드게임
+      </p>
+      <div class="meta-pills">
+        <span class="pill ocean">👥 2~4인 (1인 게임 공식 지원)</span>
+        <span class="pill amber">⏱️ 약 15분 · 6세 이상</span>
+        <span class="pill green">🧩 실시간 · 3D 공간지각 · 덱스터리티</span>
+        <span class="pill red">🏆 목적지 카드 3장 선점 승리</span>
+        <span class="pill">📘 Zygomatic / Asmodee · 한국어판 다이스 트리 게임즈 v1.0</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기 (클릭 시 해당 탭 자동 전환)</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-setup" class="chip-link">1. 구성품 &amp; 게임 준비</a>
+        <a href="#sec-play" class="chip-link">2. 진행 · 검증 &amp; 종료</a>
+        <a href="#sec-variants" class="chip-link">3. 변형 규칙 &amp; 1인 게임</a>
+        <a href="#sec-packing-tips" class="chip-link">4. 2층 패킹 구조 &amp; 실전 팁</a>
+        <a href="#sec-destinations" class="chip-link">✈️ 30 여행지 난이도 도감</a>
+        <a href="#sec-solo-timer" class="chip-link">⏱️ 1인 게임 30초 타이머</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content" style="display:block;">
+
+      <div class="flow-bar">
+        <div class="flow-node"><strong>1. 게임 준비</strong><span>가방 1개 + 13물품 1세트<br>목적지 카드 중앙 뒷면 배치</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>2. 동시 패킹</strong><span>카드 1장 공개 후 동시에<br>필요 물품 찾아 가방 닫기</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>3. 덮기 &amp; 검증</strong><span>1등이 카드 손바닥 덮기<br>뚜껑 "딸깍!" + 물품 확인</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>4. 카드 획득</strong><span>성공 시 목적지 카드 획득<br>3장 먼저 모으면 승리!</span></div>
+      </div>
+
+      <!-- 1. 게임 구성품 및 준비 -->
+      <h2 id="sec-setup" class="section-header">1. 게임 구성품 &amp; 게임 준비</h2>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📦 전체 구성품 목록</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>설명서 1부</strong> (세계 여행지 지도 및 30개 해답 수록)</li>
+            <li><strong>여행 가방 4개</strong> (뚜껑 걸쇠가 "딸깍!" 잠기는 2층 구조)</li>
+            <li><strong>13가지 물품 4세트</strong> (총 52개, 플레이어당 13개씩)</li>
+            <li><strong>목적지 카드 30장</strong> (원형 양면 카드, 난이도 1~4단계)</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>⚙️ 게임 준비 (2단계)</h4>
+          <ol style="margin:0; padding-left:18px;">
+            <li>각자 <strong>가방 1개</strong>와 <strong>13가지 물품 한 세트</strong>를 받아 자기 앞에 펼칩니다.</li>
+            <li><strong>목적지 카드 30장</strong>을 앞면이 보이지 않게 잘 섞어 테이블 가운데에 놓습니다.</li>
+          </ol>
+          <p style="margin:8px 0 0 0; font-size:12px; color:#0c4a6e;">
+            <strong>💡 어린이와 함께할 때:</strong> 난이도가 <strong>1단계(비치볼 1개)</strong>인 목적지 카드 5장만 먼저 사용할 것을 공식 추천합니다.
+          </p>
+        </div>
+      </div>
+
+      <h3>🎨 13가지 여행 물품 4색 분류 (플레이어당 1세트)</h3>
+      <p>각 물품 세트는 <strong>4가지 색상</strong>으로 구분되어 있어 목적지 카드의 그림을 보고 빠르게 골라낼 수 있습니다.</p>
+
+      <div class="piece-grid">
+        <div class="piece-card">
+          <div class="piece-header red">
+            <h4 class="piece-title">🔴 빨강 물품</h4>
+            <span class="piece-count">4종</span>
+          </div>
+          <div class="piece-body">
+            <ul>
+              <li><strong>벌레 잡는 스프레이</strong> — 뾰족한 병 형태</li>
+              <li><strong>물놀이 튜브</strong> — 가운데가 뚫린 대형 도넛 링</li>
+              <li><strong>수영복</strong> — 좁은 삼각형 형태</li>
+              <li><strong>비치볼</strong> — 둥근 공 형태 (튜브 구멍 안에 중첩 가능)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="piece-card">
+          <div class="piece-header blue">
+            <h4 class="piece-title">🔵 파랑 물품</h4>
+            <span class="piece-count">3종</span>
+          </div>
+          <div class="piece-body">
+            <ul>
+              <li><strong>곰인형</strong> — 사각형 테두리 블록 형태</li>
+              <li><strong>오리발</strong> — 긴 직각삼각형 형태</li>
+              <li><strong>물안경</strong> — 사선으로 긴 마름모/타원 형태</li>
+            </ul>
+          </div>
+        </div>
+        <div class="piece-card">
+          <div class="piece-header amber">
+            <h4 class="piece-title">🟡 노랑 물품</h4>
+            <span class="piece-count">3종</span>
+          </div>
+          <div class="piece-body">
+            <ul>
+              <li><strong>선크림</strong> — 길쭉한 튜브 병 형태</li>
+              <li><strong>모자</strong> — 넓은 원형 챙 모자 (대형 조각)</li>
+              <li><strong>반바지</strong> — 넓적한 삼각형 형태</li>
+            </ul>
+          </div>
+        </div>
+        <div class="piece-card">
+          <div class="piece-header green">
+            <h4 class="piece-title">🟢 초록 물품</h4>
+            <span class="piece-count">3종</span>
+          </div>
+          <div class="piece-body">
+            <ul>
+              <li><strong>슬리퍼</strong> — 길쭉한 사선 삼각형 형태</li>
+              <li><strong>티셔츠</strong> — V자 홈이 파인 사각형 형태</li>
+              <li><strong>선글라스</strong> — 작고 낮은 삼각형 형태</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3>🃏 목적지 카드 보는 법 (앞면 &amp; 뒷면)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:130px;">카드 면</th>
+            <th>표시 요소 및 역할</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-blue">
+            <td><strong>뒷면 (대기 면)</strong></td>
+            <td>
+              • <strong>목적지 이름:</strong> 하단에 여행지 이름 표기 (예: <code>BAHAMAS</code>)<br>
+              • <strong>난이도 표시:</strong> 목적지 이름 바로 위의 <strong>비치볼 아이콘 개수(1~4개)</strong>가 난이도(1단계~4단계)를 의미합니다.
+            </td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>앞면 (문제 면)</strong></td>
+            <td>
+              • <strong>필요한 물품:</strong> 이번 라운드에 가방 안에 반드시 모두 넣어야 하는 물품 그림이 표시됩니다.<br>
+              • 카드에 그려지지 않은 나머지 물품은 가방에 넣지 않고 옆에 둡니다.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 2. 게임 진행, 검증 및 종료 -->
+      <h2 id="sec-play" class="section-header">2. 게임 진행 · 검증 체크포인트 &amp; 게임 종료</h2>
+
+      <ol>
+        <li><strong>카드 공개:</strong> 모두가 준비를 마치면 목적지 카드 더미에서 맨 위 카드 1장을 앞면이 보이게 펼칩니다.</li>
+        <li><strong>동시 가방 싸기:</strong> 모든 플레이어가 <strong>동시에</strong> 자신의 13가지 물품 세트에서 카드에 그려진 물품을 전부 찾아 가방에 넣고 뚜껑을 닫습니다.</li>
+        <li><strong>완료 선언 (손바닥 덮기):</strong> 가장 먼저 가방을 다 싸고 뚜껑을 닫은 사람은 <strong>테이블 가운데의 목적지 카드를 손바닥으로 덮습니다</strong>.</li>
+        <li><strong>타 플레이어 검증:</strong> 다른 사람들은 손바닥으로 카드를 덮은 사람이 규칙대로 정확히 성공했는지 아래 <strong>2가지 항목</strong>을 확인합니다.</li>
+      </ol>
+
+      <div class="grid-2">
+        <div class="mini-card" style="border-left: 4px solid #dc2626;">
+          <h4>✅ 검증 1: 가방이 제대로 닫혔나요?</h4>
+          <p style="margin:0;">
+            가방 틈새로 물품이 튀어나오거나 뚜껑이 들떠 있으면 실패입니다. 반드시 뚜껑이 걸쇠에 걸려 <strong>"딸깍!"</strong> 하고 완전히 닫혀 있어야 합니다.
+          </p>
+        </div>
+        <div class="mini-card" style="border-left: 4px solid #0284c7;">
+          <h4>✅ 검증 2: 필요한 물품이 모두 들어갔나요?</h4>
+          <p style="margin:0;">
+            가방을 열어 <strong>목적지 카드에 표시된 물품이 하나도 빠짐없이</strong> 모두 들어가 있는지 대조합니다. (누락되거나 잘못된 물품이 있으면 실패)
+          </p>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <strong>⚠️ 실수했을 때의 처리 &amp; 라운드 종료:</strong><br>
+        • 먼저 카드를 덮은 사람이 <strong>하나라도 실수</strong>했다면(뚜껑 미밀폐, 물품 누락·오선택), <strong>가방을 성공적으로 다 싼 사람이 나올 때까지 게임을 계속</strong>합니다.<br>
+        • 가장 먼저 완벽하게 성공한 플레이어가 해당 <strong>목적지 카드 1장</strong>을 가져가고, 다음 목적지 카드를 펼쳐 새 라운드를 시작합니다.
+      </div>
+
+      <div class="info-box">
+        <strong>🏆 게임 종료 및 승리 조건:</strong><br>
+        누군가 <strong>목적지 카드 3장</strong>을 먼저 모으면 게임이 즉시 종료되고, 그 플레이어가 승리합니다!
+      </div>
+
+      <!-- 3. 변형 규칙 & 1인 게임 -->
+      <h2 id="sec-variants" class="section-header">3. 변형 규칙 (핸디캡) &amp; 1인 게임 (솔로 모드)</h2>
+
+      <div class="grid-2">
+        <div class="mini-card" style="background:#fffbeb; border-color:#fcd34d;">
+          <h4 style="color:#92400e;">✋ 변형 규칙: 어린이와 어른 함께 플레이</h4>
+          <p style="margin:0;">
+            어린이와 어른이 함께 실력 차이를 맞춰 즐기려면 <strong>어른은 한 손만 사용</strong>합니다.
+          </p>
+          <ul style="margin:8px 0 0 0; padding-left:18px;">
+            <li><strong>오른손잡이 어른:</strong> <code>왼손</code>만 사용</li>
+            <li><strong>왼손잡이 어른:</strong> <code>오른손</code>만 사용</li>
+          </ul>
+        </div>
+        <div class="mini-card" style="background:#f0f9ff; border-color:#7dd3fc;">
+          <h4 style="color:#0c4a6e;">👤 1인 게임 (공식 솔로 규칙)</h4>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>30초 타이머</strong>를 맞춰 놓고 목적지 카드 1장을 펼칩니다.</li>
+            <li>타이머가 끝나기 전에 필요한 물품을 모두 넣고 가방 뚜껑을 <strong>"딸깍!"</strong> 닫으면 성공!</li>
+            <li><strong>활용 팁:</strong> 상단 <code>✈️ 30 여행지 도감 &amp; 타이머</code> 탭의 내장 30초 타이머로 1~4단계 정복에 도전해보세요.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4. 2층 패킹 구조 & 실전 팁 -->
+      <h2 id="sec-packing-tips" class="section-header amber">4. 2층 패킹 구조 &amp; 실전 플레이 팁</h2>
+      <p>설명서 해답(6~7쪽)에 따르면 겟 패킹의 모든 퍼즐은 가방 내부를 <strong>아래층 물품</strong>과 <strong>윗층 물품</strong>의 2층 구조로 조합하도록 설계되어 있습니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:155px;">구분</th>
+            <th>실전 팁 및 주의사항</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>① 물품 선별 먼저</strong></td>
+            <td>카드가 공개되면 바로 가방에 넣지 말고, <strong>색상별(빨강·파랑·노랑·초록)</strong>로 카드 속 물품만 먼저 자기 앞에 모아두면 누락과 오선택을 크게 줄일 수 있습니다.</td>
+          </tr>
+          <tr>
+            <td><strong>② 2층(아래·윗층) 사고</strong></td>
+            <td>모든 조각을 바닥에 한 층으로 깔려고 하면 절대 들어가지 않습니다. <strong>아래층</strong>에 평평하고 직각을 이루는 조각을 맞물린 뒤, <strong>윗층</strong>에 대형 조각이나 남는 조각을 얹어 높이를 맞추세요.</td>
+          </tr>
+          <tr>
+            <td><strong>③ 대형 조각(튜브·모자)</strong></td>
+            <td><strong>물놀이 튜브(빨강)</strong>와 <strong>모자(노랑)</strong>는 면적이 가장 넓어 윗층 또는 한쪽 절반의 중심축이 됩니다. 특히 일부 여행지(바르셀로나·코르스·이스탄불·마이애미 등)에서는 <strong>물놀이 튜브 가운데 구멍에 비치볼을 쏙 끼워 넣는</strong> 배치가 핵심입니다.</td>
+          </tr>
+          <tr>
+            <td><strong>④ 유사 조각 혼동 주의</strong></td>
+            <td>같은 삼각형 계열인 <strong>수영복(빨강)</strong>·<strong>반바지(노랑)</strong>·<strong>선글라스(초록)</strong>, 사선 계열인 <strong>오리발(파랑)</strong>·<strong>슬리퍼(초록)</strong>·<strong>물안경(파랑)</strong>을 카드와 헷갈리지 않도록 색상을 먼저 확인하세요.</td>
+          </tr>
+          <tr>
+            <td><strong>⑤ 해답 확인 원칙</strong></td>
+            <td>설명서 6~7쪽의 <strong>해답</strong>은 <em>"모두가 답을 찾지 못했을 때만"</em> 참고하도록 안내되어 있습니다. 각 여행지마다 <strong>아래층 물품</strong>과 <strong>윗층 물품</strong> 배치가 그림으로 구분되어 있습니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tip-box">
+        <strong>🧳 뚜껑 닫기 주의:</strong> 플라스틱 걸쇠가 부러지지 않도록 가방을 억지로 눌러 닫지 마세요. 2층 높이가 정확히 맞물리면 큰 힘을 주지 않아도 뚜껑이 부드럽게 <strong>"딸깍!"</strong> 하고 닫힙니다.
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: 30 여행지 도감 & 30초 타이머 ==================== -->
+    <div id="tab-destinations" class="tab-content" style="display:none;">
+      <div class="theme-banner">
+        <h2 class="banner-title">✈️ 30 꿈꾸던 여행지 도감 &amp; 1인 게임 30초 타이머</h2>
+        <p class="banner-sub">공식 한국어판 설명서(4~7쪽) 수록 30개 목적지 카드의 난이도별 분류(1단계 5곳 · 2단계 10곳 · 3단계 9곳 · 4단계 6곳)와 1인 도전용 타이머입니다.</p>
+      </div>
+
+      <!-- 1인 게임 30초 타이머 -->
+      <h2 id="sec-solo-timer" class="section-header">⏱️ 1인 게임 공식 30초 타이머</h2>
+      <div class="timer-box">
+        <h3 class="timer-title">🧳 제한 시간 안에 가방을 싸고 뚜껑을 "딸깍!" 닫으세요!</h3>
+        <div id="timerDisplay" class="timer-display">00:30</div>
+        <div class="timer-controls">
+          <button type="button" id="btnTimerStart" class="timer-btn primary">▶ 시작 / 일시정지</button>
+          <button type="button" id="btnTimerReset" class="timer-btn">↺ 30초 초기화</button>
+          <button type="button" class="timer-btn preset-btn" data-sec="30">공식 30초</button>
+          <button type="button" class="timer-btn preset-btn" data-sec="45">연습 45초</button>
+          <button type="button" class="timer-btn preset-btn" data-sec="60">어린이 60초</button>
+        </div>
+        <div id="timerStatus" class="timer-status">목적지 카드를 펼침과 동시에 ▶ 시작을 누르세요.</div>
+      </div>
+
+      <!-- 30 여행지 도감 -->
+      <h2 id="sec-destinations" class="section-header">🗺️ 30개 목적지 카드 난이도별 전체 목록</h2>
+      <p>아래 필터 버튼을 눌러 원하는 난이도(뒷면 비치볼 개수)의 여행지만 모아볼 수 있습니다. <em>(어린이 입문 시 1단계 5곳 추천)</em></p>
+
+      <div class="filter-bar">
+        <button type="button" class="filter-btn active" data-diff="all">전체 (30)</button>
+        <button type="button" class="filter-btn" data-diff="1">1단계 입문 (5)</button>
+        <button type="button" class="filter-btn" data-diff="2">2단계 보통 (10)</button>
+        <button type="button" class="filter-btn" data-diff="3">3단계 어려움 (9)</button>
+        <button type="button" class="filter-btn" data-diff="4">4단계 최상 (6)</button>
+      </div>
+
+      <table class="rule-table" id="destTable">
+        <thead>
+          <tr>
+            <th style="width:44px;">#</th>
+            <th style="width:86px;">난이도</th>
+            <th>목적지 (한글)</th>
+            <th>원문 표기 (카드)</th>
+            <th style="width:120px;">권역</th>
+            <th style="width:105px;">설명서 해답</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- 난이도 1단계 (5곳) -->
+          <tr class="row-green" data-diff="1"><td>1</td><td><span class="badge-type bt-green">● 1단계</span></td><td><strong>바하마</strong></td><td>BAHAMAS</td><td>카리브해 · 북미</td><td>설명서 6쪽</td></tr>
+          <tr class="row-green" data-diff="1"><td>2</td><td><span class="badge-type bt-green">● 1단계</span></td><td><strong>하와이</strong></td><td>HAWAII</td><td>태평양</td><td>설명서 6쪽</td></tr>
+          <tr class="row-green" data-diff="1"><td>3</td><td><span class="badge-type bt-green">● 1단계</span></td><td><strong>모리셔스</strong></td><td>MAURITIUS</td><td>인도양</td><td>설명서 6쪽</td></tr>
+          <tr class="row-green" data-diff="1"><td>4</td><td><span class="badge-type bt-green">● 1단계</span></td><td><strong>리우데자네이루</strong></td><td>RIO DE JANEIRO</td><td>남미</td><td>설명서 6쪽</td></tr>
+          <tr class="row-green" data-diff="1"><td>5</td><td><span class="badge-type bt-green">● 1단계</span></td><td><strong>비티레부</strong></td><td>VITI</td><td>남태평양 (피지)</td><td>설명서 6쪽</td></tr>
+
+          <!-- 난이도 2단계 (10곳) -->
+          <tr class="row-blue" data-diff="2"><td>6</td><td><span class="badge-type bt-blue">●● 2단계</span></td><td><strong>바르셀로나</strong></td><td>BARCELONA</td><td>유럽 (스페인)</td><td>설명서 6쪽</td></tr>
+          <tr class="row-blue" data-diff="2"><td>7</td><td><span class="badge-type bt-blue">●● 2단계</span></td><td><strong>포르티망</strong></td><td>PORTIMÃO</td><td>유럽 (포르투갈)</td><td>설명서 6쪽</td></tr>
+          <tr class="row-blue" data-diff="2"><td>8</td><td><span class="badge-type bt-blue">●● 2단계</span></td><td><strong>코르스</strong></td><td>CORSE</td><td>유럽 (프랑스)</td><td>설명서 6쪽</td></tr>
+          <tr class="row-blue" data-diff="2"><td>9</td><td><span class="badge-type bt-blue">●● 2단계</span></td><td><strong>시칠리아</strong></td><td>SICILIA</td><td>유럽 (이탈리아)</td><td>설명서 6쪽</td></tr>
+          <tr class="row-blue" data-diff="2"><td>10</td><td><span class="badge-type bt-blue">●● 2단계</span></td><td><strong>흐르바트스카</strong></td><td>HRVATSKA</td><td>유럽 (크로아티아)</td><td>설명서 6쪽</td></tr>
+          <tr class="row-blue" data-diff="2"><td>11</td><td><span class="badge-type bt-blue">●● 2단계</span></td><td><strong>그리스</strong></td><td>GREECE</td><td>유럽 (지중해)</td><td>설명서 6쪽</td></tr>
+          <tr class="row-blue" data-diff="2"><td>12</td><td><span class="badge-type bt-blue">●● 2단계</span></td><td><strong>이비자</strong></td><td>IBIZA</td><td>유럽 (스페인)</td><td>설명서 6쪽</td></tr>
+          <tr class="row-blue" data-diff="2"><td>13</td><td><span class="badge-type bt-blue">●● 2단계</span></td><td><strong>이스탄불</strong></td><td>ISTANBUL</td><td>유럽 · 서아시아</td><td>설명서 6쪽</td></tr>
+          <tr class="row-blue" data-diff="2"><td>14</td><td><span class="badge-type bt-blue">●● 2단계</span></td><td><strong>두바이</strong></td><td>DUBAI</td><td>중동</td><td>설명서 6쪽</td></tr>
+          <tr class="row-blue" data-diff="2"><td>15</td><td><span class="badge-type bt-blue">●● 2단계</span></td><td><strong>이집트</strong></td><td>EGYPT</td><td>북아프리카 · 중동</td><td>설명서 6쪽</td></tr>
+
+          <!-- 난이도 3단계 (9곳) -->
+          <tr class="row-amber" data-diff="3"><td>16</td><td><span class="badge-type bt-amber">●●● 3단계</span></td><td><strong>고아</strong></td><td>GOA</td><td>남아시아 (인도)</td><td>설명서 7쪽</td></tr>
+          <tr class="row-amber" data-diff="3"><td>17</td><td><span class="badge-type bt-amber">●●● 3단계</span></td><td><strong>코란타</strong></td><td>KO LANTA</td><td>동남아 (태국)</td><td>설명서 7쪽</td></tr>
+          <tr class="row-amber" data-diff="3"><td>18</td><td><span class="badge-type bt-amber">●●● 3단계</span></td><td><strong>스리랑카</strong></td><td>SRI LANKA</td><td>남아시아</td><td>설명서 7쪽</td></tr>
+          <tr class="row-amber" data-diff="3"><td>19</td><td><span class="badge-type bt-amber">●●● 3단계</span></td><td><strong>마카오</strong></td><td>MACAU</td><td>동아시아</td><td>설명서 7쪽</td></tr>
+          <tr class="row-amber" data-diff="3"><td>20</td><td><span class="badge-type bt-amber">●●● 3단계</span></td><td><strong>로스앤젤레스</strong></td><td>LOS ANGELES</td><td>북미</td><td>설명서 7쪽</td></tr>
+          <tr class="row-amber" data-diff="3"><td>21</td><td><span class="badge-type bt-amber">●●● 3단계</span></td><td><strong>마이애미</strong></td><td>MIAMI</td><td>북미</td><td>설명서 7쪽</td></tr>
+          <tr class="row-amber" data-diff="3"><td>22</td><td><span class="badge-type bt-amber">●●● 3단계</span></td><td><strong>멕시코</strong></td><td>MÉXICO</td><td>북미 · 중미</td><td>설명서 7쪽</td></tr>
+          <tr class="row-amber" data-diff="3"><td>23</td><td><span class="badge-type bt-amber">●●● 3단계</span></td><td><strong>쿠바</strong></td><td>CUBA</td><td>카리브해</td><td>설명서 7쪽</td></tr>
+          <tr class="row-amber" data-diff="3"><td>24</td><td><span class="badge-type bt-amber">●●● 3단계</span></td><td><strong>시드니</strong></td><td>SYDNEY</td><td>오세아니아</td><td>설명서 7쪽</td></tr>
+
+          <!-- 난이도 4단계 (6곳) -->
+          <tr class="row-red" data-diff="4"><td>25</td><td><span class="badge-type bt-red">●●●● 4단계</span></td><td><strong>발리</strong></td><td>BALI</td><td>동남아 (인도네시아)</td><td>설명서 7쪽</td></tr>
+          <tr class="row-red" data-diff="4"><td>26</td><td><span class="badge-type bt-red">●●●● 4단계</span></td><td><strong>아오테아로아</strong></td><td>AOTEAROA</td><td>오세아니아 (뉴질랜드)</td><td>설명서 7쪽</td></tr>
+          <tr class="row-red" data-diff="4"><td>27</td><td><span class="badge-type bt-red">●●●● 4단계</span></td><td><strong>세이셸</strong></td><td>SEYCHELLES</td><td>인도양</td><td>설명서 7쪽</td></tr>
+          <tr class="row-red" data-diff="4"><td>28</td><td><span class="badge-type bt-red">●●●● 4단계</span></td><td><strong>타히티</strong></td><td>TAHITI</td><td>남태평양</td><td>설명서 7쪽</td></tr>
+          <tr class="row-red" data-diff="4"><td>29</td><td><span class="badge-type bt-red">●●●● 4단계</span></td><td><strong>마다가스카르</strong></td><td>MADAGASIKARA</td><td>인도양 · 아프리카</td><td>설명서 7쪽</td></tr>
+          <tr class="row-red" data-diff="4"><td>30</td><td><span class="badge-type bt-red">●●●● 4단계</span></td><td><strong>보라보라</strong></td><td>BORA BORA</td><td>남태평양</td><td>설명서 7쪽</td></tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>📌 난이도별 라운드 구성 추천:</strong><br>
+        • <strong>어린이 / 입문:</strong> 1단계(5장)만 사용하거나 1~2단계(15장) 혼합.<br>
+        • <strong>표준 가족/파티:</strong> 전체 30장을 모두 섞어 랜덤 진행(카드 3장 선점 승리).<br>
+        • <strong>숙련자 챌린지:</strong> 3~4단계(15장)만 골라 진행하거나, 1→2→3→4단계 순서대로 1장씩 통과하는 계단식 대결!
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="color:#475569; margin-bottom:14px;">
+        브라우저 로컬 스토리지(<code>get_packing_user_notes</code>)에 자동 저장됩니다. 가족/모임별 핸디캡 규칙, 1인 게임 최고 기록, 승점 하우스 룰을 기록하고 JSON으로 백업/복원하세요.
+      </p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목을 입력하세요 (예: 난이도별 점수제 하우스 룰)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 자세히 적어두세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">📤 JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">📥 JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 1-2. 30 여행지 난이도 필터
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const destRows = document.querySelectorAll('#destTable tbody tr');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const diff = btn.dataset.diff;
+          filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+          destRows.forEach(row => {
+            row.style.display = (diff === 'all' || row.dataset.diff === diff) ? '' : 'none';
+          });
+        });
+      });
+
+      // 1-3. 1인 게임 30초 타이머
+      let timerTotal = 30;
+      let timerRemaining = 30;
+      let timerId = null;
+      const timerDisplay = document.getElementById('timerDisplay');
+      const timerStatus = document.getElementById('timerStatus');
+      const btnTimerStart = document.getElementById('btnTimerStart');
+      const btnTimerReset = document.getElementById('btnTimerReset');
+
+      function formatSec(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function renderTimer() {
+        timerDisplay.textContent = formatSec(timerRemaining);
+        timerDisplay.classList.toggle('urgent', timerRemaining <= 5);
+      }
+
+      function stopTimer() {
+        if (timerId !== null) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      function playBeep() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = 880;
+          gain.gain.value = 0.12;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          setTimeout(() => { osc.stop(); ctx.close(); }, 350);
+        } catch (e) {}
+      }
+
+      btnTimerStart.addEventListener('click', () => {
+        if (timerId !== null) {
+          stopTimer();
+          timerStatus.textContent = '일시정지되었습니다. 다시 누르면 이어서 진행합니다.';
+          return;
+        }
+        if (timerRemaining <= 0) {
+          timerRemaining = timerTotal;
+          renderTimer();
+        }
+        timerStatus.textContent = '패킹 진행 중! 뚜껑을 "딸깍!" 닫으세요!';
+        timerId = setInterval(() => {
+          timerRemaining -= 1;
+          renderTimer();
+          if (timerRemaining <= 0) {
+            stopTimer();
+            playBeep();
+            timerStatus.textContent = '⏰ 시간 종료! 가방이 완전히 닫혔는지 확인하세요.';
+          }
+        }, 1000);
+      });
+
+      btnTimerReset.addEventListener('click', () => {
+        stopTimer();
+        timerRemaining = timerTotal;
+        renderTimer();
+        timerStatus.textContent = `${timerTotal}초로 초기화되었습니다.`;
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopTimer();
+          timerTotal = parseInt(btn.dataset.sec, 10) || 30;
+          timerRemaining = timerTotal;
+          renderTimer();
+          timerStatus.textContent = `${timerTotal}초 모드로 설정되었습니다.`;
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        const hiddenRow = target.closest('tr');
+        if (hiddenRow && hiddenRow.style.display === 'none') {
+          destRows.forEach(r => { r.style.display = ''; });
+          filterBtns.forEach(b => b.classList.toggle('active', b.dataset.diff === 'all'));
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'get_packing_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `get_packing_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

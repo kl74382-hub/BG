@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>갤럭틱 크루즈 (Galactic Cruise) – 통합 웹 매뉴얼 &amp; 확장·1인·FAQ 참조표 v1.1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #eef4f8;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(11, 31, 58, 0.09);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0b1f3a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #1e3a5f;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #16335b;
+      color: #7dd3fc;
+      border-color: #0e7490;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0e7490;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #155e75;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #155e75;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-gc {
+      background: #ecfeff;
+      color: #155e75;
+      border: 1px solid #67e8f9;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #0e7490;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(14, 116, 144, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #155e75;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #ecfeff;
+      border-color: #0e7490;
+      color: #155e75;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f0f9ff;
+      color: #0b1f3a;
+      border-color: #38bdf8;
+    }
+    .tab-btn.active {
+      background: #0b1f3a;
+      color: #fef08a;
+      border-color: #0b1f3a;
+      box-shadow: 0 2px 8px rgba(11, 31, 58, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #0e7490;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(11, 31, 58, 0.07);
+      border: 1px solid #dbe4ee;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #0b1f3a;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #0b1f3a;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.navy   { background: #e0f2fe; color: #0c4a6e; border-color: #7dd3fc; }
+    .pill.teal   { background: #ecfeff; color: #155e75; border-color: #67e8f9; }
+    .pill.gold   { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .pill.purple { background: #f5f3ff; color: #5b21b6; border-color: #c4b5fd; }
+    .pill.orange { background: #fff7ed; color: #9a3412; border-color: #fdba74; }
+    .pill.green  { background: #f0fdf4; color: #166534; border-color: #86efac; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1e293b;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #ecfeff;
+      border-color: #0e7490;
+      color: #0b1f3a;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0b1f3a;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #0e7490;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.amber {
+      color: #78350f;
+      border-bottom-color: #d97706;
+    }
+    h2.section-header.purple {
+      color: #4c1d95;
+      border-bottom-color: #7c3aed;
+    }
+    h2.section-header.crimson {
+      color: #7f1d1d;
+      border-bottom-color: #b91c1c;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0b1f3a;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #0b1f3a 0%, #155e75 58%, #0e7490 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 120px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #f8fafc; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #dbe4ee;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #e0f2fe;
+      color: #0b1f3a;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-orange td { background: #fff7ed !important; }
+    .row-purple td { background: #f5f3ff !important; }
+    .row-green td  { background: #f0fdf4 !important; }
+    .row-amber td  { background: #fffbeb !important; }
+    .row-red td    { background: #fef2f2 !important; }
+    .row-cyan td   { background: #ecfeff !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 4px solid #0e7490;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #0c4a6e;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-orange { color: #c2410c; font-weight: 800; }
+    .c-purple { color: #6d28d9; font-weight: 800; }
+    .c-green  { color: #166534; font-weight: 800; }
+    .c-amber  { color: #92400e; font-weight: 800; }
+    .c-red    { color: #b91c1c; font-weight: 800; }
+    .c-cyan   { color: #0e7490; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-orange { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+    .bt-purple { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
+    .bt-green  { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .bt-amber  { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-red    { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-cyan   { background: #cffafe; color: #155e75; border: 1px solid #67e8f9; }
+    .bt-navy   { background: #e2e8f0; color: #0b1f3a; border: 1px solid #94a3b8; }
+
+    /* 2단 & 3단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 13.8px;
+      font-weight: 800;
+      color: #0b1f3a;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 행선지/카운트다운 카드 (어두운 헤더 고대비 명시) */
+    .dest-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .dest-header {
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .dest-header.adv    { background: linear-gradient(135deg, #9a3412 0%, #c2410c 100%); }
+    .dest-header.relax  { background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%); }
+    .dest-header.family { background: linear-gradient(135deg, #14532d 0%, #15803d 100%); }
+    .dest-header .dest-title {
+      margin: 0;
+      font-size: 13.8px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .dest-header .dest-badge {
+      font-size: 10px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .dest-body {
+      padding: 10px 12px;
+      font-size: 12.4px;
+    }
+
+    /* 배너 (어두운 배경 고대비 명시) */
+    .exp-banner {
+      background: linear-gradient(135deg, #0b1f3a 0%, #155e75 60%, #0e7490 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .exp-banner.purple {
+      background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 60%, #6d28d9 100%);
+    }
+    .exp-banner.crimson {
+      background: linear-gradient(135deg, #450a0a 0%, #7f1d1d 60%, #b91c1c 100%);
+    }
+    .exp-banner .exp-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .exp-banner .exp-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f1f5f9;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #f8fafc;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #0b1f3a;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #0b1f3a;
+      color: #ffffff;
+      outline: 2px solid #0e7490;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #0e7490;
+      box-shadow: 0 0 0 2px rgba(14, 116, 144, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #0b1f3a;
+      color: #ffffff;
+      border: 1px solid #071426;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #155e75; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #ecfeff; border-color: #0e7490; color: #0b1f3a; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0b1f3a;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #0b1f3a; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .exp-banner, .dest-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .badge-type, .pill,
+      .row-orange td, .row-purple td, .row-green td, .row-amber td, .row-red td, .row-cyan td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="GalacticCruise_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-gc">🚀 Galactic Cruise</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·조종실·확장·레이첼·FAQ 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-modes">
+      <span>👥 2인·1인 모드 &amp; 변형</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-expansions">
+      <span>🚀 확장 (진보·숙박 시설)</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 에라타 &amp; FAQ</span>
+      <span class="tab-count">22</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">🚀 갤럭틱 크루즈 <span style="font-size:17px; font-weight:700; color:#0e7490;">(Galactic Cruise)</span></h1>
+      <p class="game-hero-subtitle">최초의 장기 체류 우주 럭셔리 크루즈 기업에서 우주선을 건조·홍보·발사하고 손님을 만족시켜 3년 뒤 차기 CEO에 오르는 헤비 유로 일꾼 배치 전략 게임</p>
+      <div class="meta-pills">
+        <span class="pill navy">👥 1~4인</span>
+        <span class="pill teal">⏱️ 90~150분</span>
+        <span class="pill gold">⚖️ 웨이트 3.98 / 5</span>
+        <span class="pill purple">🎨 아트: Ian O'Toole</span>
+        <span class="pill">✍️ T.K. King · Koltin Thompson · Dennis Northcott</span>
+        <span class="pill green">📘 규칙서 v1.1 (v1.2.6) · 회사 기록 v2.2.4</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-overview" class="chip-link">1. 개요·핵심 개념</a>
+        <a href="#sec-setup" class="chip-link">2. 게임 준비</a>
+        <a href="#sec-turn" class="chip-link">3. 차례·우주선 전진</a>
+        <a href="#sec-actions" class="chip-link">4. 12가지 행동</a>
+        <a href="#sec-launch" class="chip-link">5. 발사(5→0)·회의·목표</a>
+        <a href="#sec-scoring" class="chip-link">6. 연례 총회·최종 점수</a>
+        <a href="#sec-reference" class="chip-link">7. 조종실·전문가·업그레이드</a>
+        <a href="#sec-2p" class="chip-link">8. 2인 NPC</a>
+        <a href="#sec-solo" class="chip-link">9. 1인 레이첼</a>
+        <a href="#sec-exp-adv" class="chip-link">10. 확장: 진보</a>
+        <a href="#sec-exp-acc" class="chip-link">11. 확장: 숙박 시설</a>
+        <a href="#sec-specialty-table" class="chip-link">12. 특화 구획 48종</a>
+        <a href="#sec-errata" class="chip-link">13. v1.1 정오표</a>
+        <a href="#sec-faq" class="chip-link">14. 공식 FAQ</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content">
+
+      <h2 id="sec-overview" class="section-header">🧭 1. 게임 개요 및 4대 핵심 개념</h2>
+      <p><strong>승리 목표:</strong> 창립자 CEO 트래비스 E. 프레스턴의 은퇴까지 3년(진행 트랙 1~3구역) 동안 우주선을 건조·발사하고, 손님들에게 호화로운 크루즈 여행을 제공하며, 회사 목표와 기술을 발전시켜 <strong>3차 연례 총회 종료 시 가장 높은 승점</strong>을 얻은 관리자가 차기 CEO로 승리합니다. (일반적으로 플레이어당 약 <strong>20차례</strong> 진행)</p>
+
+      <div class="flow-bar">
+        <div class="flow-node">
+          <strong>1단계: 우주선 전진</strong>
+          <span>여행 중인 우주선 정거장 이동<br>(행선지 · 우주에서의 하루 · 귀환)</span>
+        </div>
+        <div class="flow-sep">➜</div>
+        <div class="flow-node">
+          <strong>2단계: 핵심 행동 택 1</strong>
+          <span>2A. 일꾼 배치 (행동 최대 2회)<br>2B. 우주선 발사 / 2C. 회의 소집</span>
+        </div>
+        <div class="flow-sep">➜</div>
+        <div class="flow-node">
+          <strong>3단계: 회사 목표 달성</strong>
+          <span>충족한 목표 큐브 → 진행 트랙 배치<br>&amp; 목표 마커 1단계 상승</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🔄 일꾼 밀어내기 (Bumping) &amp; 펀딩 보너스</h4>
+          <ul>
+            <li>네트워크 6개 장소 중 <strong>자신의 일꾼이 없는 곳</strong>이면 어디든 배치 가능합니다(자기 일꾼 밀어내기 불가).</li>
+            <li>다른 플레이어의 일꾼이 있으면 그 일꾼을 밀어내어 해당 플레이어의 <strong>휴게실</strong>로 돌려보냅니다.</li>
+            <li>일꾼이 휴게실로 돌아와 <strong>펀딩 보너스 아이콘(손)</strong>을 덮을 때마다 즉시 발사 타워 위쪽 4종 중 1개를 획득합니다:
+              <br><code>돈 1</code> / <code>광고 1</code> / <code>승점 1</code> / <code>자원 1</code> (토큰 제거 후에는 각 <strong>2개</strong>로 강화!)
+            </li>
+            <li>동시에 2개 이상 펀딩 보너스를 받으면 <strong>같은 보너스를 중복 선택</strong>할 수 있습니다. (펀딩 보너스 획득 시 발사 타워 토큰을 뒤집거나 제거하지 않음!)</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🔗 행동 선택 &amp; 네트워크 개발품</h4>
+          <ul>
+            <li>일꾼을 배치한 장소의 기본 행동 2개에 항상 접근하며, <strong>최대 2번의 행동</strong>을 원하는 순서·중복으로 수행합니다(한 행동을 완전히 마친 뒤 다음 행동 진행).</li>
+            <li>인접한 장소와 연결 통로에 <strong>개발품</strong>이 최소 1개 있으면 그 인접 장소의 행동 2개에도 접근 가능합니다.</li>
+            <li><strong>자신의 개발품</strong>이 연결 통로에 있으면 무료(타인 개발품이 같이 있어도 무료).</li>
+            <li>자신의 개발품이 없으면 그 구역에 개발품을 가진 <strong>모든 타인에게 돈 지불</strong>(중립 개발품은 공급처에 지불). 한 번 지불하면 <strong>이번 차례 내내</strong> 이용 가능!</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>⭐ 평판(Reputation) 트랙 완벽 가이드 (0 ~ 18)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:18%;">평판 구간</th>
+            <th style="width:24%;">타인/중립 개발품 대여비</th>
+            <th style="width:24%;">3차 연례 총회 최종 승점</th>
+            <th>특수 규칙 및 평판 지불 보너스</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>0 ~ 6</strong></td>
+            <td>소유자·중립당 <code>돈 2</code></td>
+            <td>0~2: <code>0점</code> / 3~6: <code>3점</code></td>
+            <td rowspan="3">
+              • <strong>차례당 1회 (언제든, 행동 도중도 가능):</strong> 평판 마커를 원하는 만큼 낮춰 지나간 칸 중 <strong>1가지 유형(돈·광고·자원)의 보너스만 전부</strong> 획득 (다른 유형 아이콘은 무시).<br>
+              • <strong>트랙 경계:</strong> 평판 <code>0</code>에서 평판을 잃을 때마다 <strong>승점 -1</strong> (승점·평판 둘 다 0이면 평판 감소 행동 불가). 평판 <code>18</code>에서 평판을 얻을 때마다 <strong>승점 +1</strong>.<br>
+              • <strong>연례 총회 1위 보너스:</strong> 현재 평판 최다 플레이어(동점 전원)는 진행 점수 계산 시 <strong>가상 큐브 +1개</strong> 인정!
+            </td>
+          </tr>
+          <tr class="row-cyan">
+            <td><strong>7 ~ 14</strong></td>
+            <td>소유자·중립당 <code>돈 1</code></td>
+            <td>7~10: <code>7점</code> / 11~14: <code>11점</code></td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>15 ~ 18</strong></td>
+            <td><strong>무료 (<code>돈 0</code>)</strong></td>
+            <td>15~18: <code>15점</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="sec-setup" class="section-header">⚙️ 2. 게임 준비 (입문 게임 vs 일반 게임)</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🗺️ 메인 보드 준비 (입문 vs 일반)</h4>
+          <ul>
+            <li><strong>입문 게임 면 (첫 플레이 권장):</strong> 행동 타일·전문가 능력(밀어내기 시 자신도 펀딩 보너스)·회사 목표·기술 4개가 인쇄되어 있음. <strong>진행 트랙 각 구역 왼쪽 아래에 중립 큐브 1개씩</strong> 배치(1·2인은 <strong>2구역에만 1개</strong>)해 게임이 약간 짧아짐.</li>
+            <li><strong>일반 게임 면:</strong> 행동 타일 12개 무작위(건물당 2개), 전문가 타일 1개, 회사 목표 타일 1개, 기술 타일 4개 무작위 공개. 중립 진행 큐브 미배치.</li>
+            <li><strong>공통 준비:</strong> 아젠다 카드 4장(아래→위), 인원별 진행 트랙 타일(1/2/3), 회사 목표 마커 3개(<strong>3~4인: 맨 아래칸 / 1~2인: 가운데 칸</strong>), 남은 기술 타일 1장 뒷면 참조해 인원별 <strong>중립 개발품</strong> 배치(평판 아이콘 덮음), 설계도 5장(아래→위), 저장고 소형 자원 마커 3종 모두 <code>2</code>칸, 조종실 4개(<code>-5</code> 면 위), 엔진 4개(보너스 면 위).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>📢 마케팅 보드 &amp; 손님 대기열 준비</h4>
+          <ul>
+            <li><strong>손님 보너스 토큰:</strong> 5개 중 무작위 3개를 3가지 손님 유형 칸에 공개 배치.</li>
+            <li><strong>마케팅 보드 덮개:</strong> 4인=0개(크루즈 6칸) / 3인=1개(5칸) / 1~2인=2개(4칸).</li>
+            <li><strong>크루즈 타일 배치:</strong> 입문 게임은 위쪽 3칸에 별(★) 표시 타일 우선 배치 후 나머지 무작위. 일반 게임은 전부 무작위.</li>
+            <li><strong>초기 손님 대기열:</strong> 공개된 크루즈 타일의 모든 행선지와 일치하는 손님을 1명씩 꺼냄. 총합이 기준(<strong>1~2인: 7명 / 3인: 9명 / 4인: 11명</strong>) 미만이면 기준 이상이 될 때까지 3색 각 1명씩 추가 → 무작위로 1명씩 대기열 3구역(아래 광고1 → 중 광고2 → 위 광고3)을 순환하며 배치(인원 무관 3구역 전부 사용).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>👤 플레이어 보드 준비 &amp; 시작 역순 배치</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:20%;">항목</th>
+            <th>준비 내용</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>우주선·일꾼</strong></td><td>★ 시작 조종실(<code>-5</code> 면 위) + 시작 엔진(보너스 면 뒤집힘 상태) 배치 / 휴게실에 일반 일꾼 2명 / 지정 칸에 전문가 일꾼 2명</td></tr>
+          <tr><td><strong>개발품·자원</strong></td><td>개발품 9개 배치(3열×3행, 초기 저장 한도 각 <code>2</code>) / 대형 자원 마커 3종(식량·산소·연료) 각 <code>1</code>칸</td></tr>
+          <tr><td><strong>발사 타워</strong></td><td>위쪽 4칸: 갈색 펀딩 보너스 토큰 4개(유형 일치) / 아래쪽 4칸: 회색 대형 보너스 토큰 4개(원하는 순서)</td></tr>
+          <tr><td><strong>초기 자산·마커</strong></td><td><code>돈 10</code>, <code>광고 2</code> / 회사 목표 위 색상 칸에 진행 큐브 3개(맨 왼쪽 날개 열 제외) / 승점 <code>5</code>칸 / 컨설턴트 마케팅 보드 사무실</td></tr>
+          <tr class="row-cyan"><td><strong>순서별 시작 평판</strong></td><td>선 플레이어(가장 최근 휴가/크루즈 다녀온 사람)부터 시계 방향으로 아젠다 카드 1장씩 드로우 + 평판: <strong>1번=0 / 2번=1 / 3번=2 / 4번=3</strong></td></tr>
+          <tr class="row-amber"><td><strong>역순 초기 배치 (13~14단계)</strong></td><td>차례 <strong>역순</strong>으로 ① 개발품 맨 왼쪽 열 1개를 무료로 <strong>네트워크</strong> 빈 곳에 배치(평판 +1, <strong>기술 아래 배치 불가</strong>) ② 설계도 진열대에서 1장 무료 획득(전원 완료 후 아래로 밀고 보충).</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="sec-turn" class="section-header">🛸 3. 차례 1단계: 우주선 전진 (Advance Ships)</h2>
+      <p>자신의 차례 시작 시, 우주에 떠 있는 모든 크루즈 우주선의 조종사(일꾼)를 <strong>1칸 전진</strong>시킵니다. 2대 이상이면 원하는 순서로 처리하되, 한 정거장을 완전히 마친 뒤 다음 우주선으로 넘어갑니다.</p>
+
+      <div class="grid-3">
+        <div class="dest-card">
+          <div class="dest-header adv">
+            <h4 class="dest-title">📍 ① 행선지 (Destination)</h4>
+            <span class="dest-badge">업그레이드 + 점수</span>
+          </div>
+          <div class="dest-body">
+            <ol style="padding-left:16px; margin:0;">
+              <li><strong>업그레이드 선택:</strong> 엔진에 업그레이드 토큰이 있으면 해당 행선지 업그레이드 3칸 중 1곳에 놓아 영구 해금(행선지당 최대 3개). 타일에 다른 행선지가 남았다면 아껴둘 수 있음(더 이상 놓을 곳이 없으면 버림).</li>
+              <li><strong>손님 점수 계산:</strong> 탑승 손님마다(행선지당 1회) 광고를 지불해 득점:
+                <br>• 일치 손님: <code>광고 1</code> 지불
+                <br>• 불일치 손님: <code>광고 2</code> 지불
+                <br>• <strong>획득 승점 = 기본 3점 + 해당 행선지 업그레이드 토큰당 +1점</strong> (최대 6점/명)
+              </li>
+            </ol>
+          </div>
+        </div>
+        <div class="dest-card">
+          <div class="dest-header relax">
+            <h4 class="dest-title">🌌 ② 우주에서의 하루</h4>
+            <span class="dest-badge">구획 시너지 보너스</span>
+          </div>
+          <div class="dest-body">
+            <p>탑승한 <strong>각 손님마다</strong>, 그 우주선에 건설된 <strong>손님과 일치하는 구획 아이콘 수</strong>만큼 마케팅 보드의 손님 보너스 토큰 보상을 획득합니다.</p>
+            <p style="margin-bottom:0;"><em>예: 가족 손님 2명 + 가족 아이콘 3개 = 해당 보너스 6회 획득!</em><br>(※ 우주에서의 하루는 '행선지'가 아님)</p>
+          </div>
+        </div>
+        <div class="dest-card">
+          <div class="dest-header family">
+            <h4 class="dest-title">🌍 ③ 지구로 귀환</h4>
+            <span class="dest-badge">복귀 &amp; 재발사 가능</span>
+          </div>
+          <div class="dest-body">
+            <ol style="padding-left:16px; margin:0;">
+              <li>조종사 일꾼을 <strong>휴게실</strong>로 복귀 → <strong>펀딩 보너스 1회</strong> 획득.</li>
+              <li>크루즈 여행 타일을 버림 더미에 뒷면으로 버리고, 탑승 손님 전원 공급처 반환.</li>
+              <li>귀환한 우주선은 구획 추가(제한 내) 또는 즉시 재발사 가능!</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <h2 id="sec-actions" class="section-header">🏢 4. 차례 2A: 일꾼 배치 &amp; 12가지 네트워크 행동</h2>
+      <p>휴게실의 일꾼 1명을 자신의 일꾼이 없는 네트워크 장소(6곳 중 1곳)에 배치하고, 접근 가능한 행동(배치 장소 2개 + 개발품으로 연결된 인접 장소들) 중 <strong>최대 2회</strong> 수행합니다(같은 행동 2번 가능).</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:18%;">행동명</th>
+            <th style="width:24%;">비용 및 제한</th>
+            <th>세부 효과</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 개발품 설치</strong></td>
+            <td>열 하단 비용: <strong>1열=5 / 2열=6 / 3열=7</strong><br>(해당 자원 + 돈 자유 조합)</td>
+            <td>원하는 자원 행의 <strong>가장 왼쪽 개발품</strong>을 네트워크 빈 곳 또는 기술 아래에 설치(이미 내 개발품이 있는 곳 불가). 첫 설치 시 평판 아이콘 덮어 <code>평판 +1</code>. 해당 자원 저장 한도 <code>+1</code> (2→3→4→5). 기술에 첫 개발품 설치 시 즉시 <strong>발명</strong>(전원 이용 가능; 보유자 무료, 타인은 평판별 대여비). 설치 직후 같은 차례 2번째 행동에 즉시 활용 가능!</td>
+          </tr>
+          <tr>
+            <td><strong>2. 전문가 일꾼 고용</strong></td>
+            <td>• <strong>오른쪽:</strong> 식량+산소 열 남은 개발품 × <code>돈 2</code><br>• <strong>왼쪽:</strong> 발사 타워 아래 남은 토큰 × <code>돈 3</code></td>
+            <td>비용 지불 후 해당 전문가를 휴게실로 이동 → 즉시 <strong>펀딩 보너스 1회</strong> 획득. 남은 게임 동안 해당 게임의 전문가 특수 능력 보유 일꾼으로 사용.</td>
+          </tr>
+          <tr>
+            <td><strong>3. 물자 구매</strong></td>
+            <td>• <code>돈 1</code> → 원하는 자원 2<br>• <code>돈 1</code> → 광고 2</td>
+            <td>한 번의 행동으로 위 2가지 중 <strong>하나만 또는 둘 다</strong> 선택 가능(각 최대 1회/행동). 저장 용량 초과 자원은 소멸.</td>
+          </tr>
+          <tr>
+            <td><strong>4. 설계도 획득</strong></td>
+            <td>무료 / 차례 종료 시 보유 한도 <code>5장</code></td>
+            <td>진열대에서 원하는 설계도 <strong>최대 2장</strong> 획득 → 행동 종료 시 남은 타일을 아래로 밀고 빈칸을 아래→위로 보충.</td>
+          </tr>
+          <tr>
+            <td><strong>5. 우주선 구획 건설</strong></td>
+            <td>• 개인판 설계도: 표시 비용<br>• 진열대 직접 건설: 표시 비용 + <code>돈 2</code> + <code>평판 1</code></td>
+            <td>구획 <strong>최대 2개</strong> 건설(뒤집어 조종실-엔진 사이 배치; 한 우주선 또는 여러 우주선 분산 가능). 할인 시 최소 <code>0</code>. 제한: <strong>우주선당 최대 3구획</strong>, 여행 중 우주선 불가, 건설 후 이동·교체 불가. <strong>객실 수 = 구획 수 - 1</strong> (2구획=1객실, 3구획=2객실). 구획 승점은 <strong>게임 종료 시</strong> 계산!</td>
+          </tr>
+          <tr>
+            <td><strong>6. 새로운 우주선 획득</strong></td>
+            <td>무료 / 최대 보유 한도 <code>3대</code></td>
+            <td>진열대의 짝지어진 조종실+엔진 1세트 획득 → 엔진 보너스 즉시 수령 후 뒤집음(조종실은 <code>-5</code> 면 유지). 빈칸만 바로 보충(밀어내지 않음). ※ 조종실·엔진은 구획이 아님.</td>
+          </tr>
+          <tr>
+            <td><strong>7. 자원 획득</strong></td>
+            <td>무료 (저장고 재고 &amp; 개인 한도 내)</td>
+            <td>저장고에서 원하는 조합으로 자원 <strong>최대 3개</strong> 획득(저장고 마커 감소 → 개인 보드 마커 증가).</td>
+          </tr>
+          <tr>
+            <td><strong>8. 저장고 보충</strong></td>
+            <td>패에서 <strong>아젠다 카드 1장 버림</strong> (효과 무시)</td>
+            <td>저장고의 자원 1종을 최대치 <code>5</code>까지 보충 → <strong>증가한 칸당 돈 1</strong> 획득 + <code>평판 +1</code>.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>9. 크루즈 여행 일정 편성</strong></td>
+            <td>동시 편성 최대 <code>1개</code> (변경 불가)</td>
+            <td>마케팅 보드 미편성 타일 옆에 컨설턴트 배치 → 발사 타워의 <strong>업그레이드 토큰 1개</strong> 보너스 즉시 획득 후 <strong>뒷면으로 뒤집음</strong>(제거 X). <span class="c-red">※ 위쪽 펀딩 토큰을 뒤집으면 발사해 제거할 때까지 해당 펀딩 보너스 잠금!</span></td>
+          </tr>
+          <tr class="row-cyan">
+            <td><strong>10. 크루즈 여행 홍보</strong></td>
+            <td>• 대기열 구역별: <code>광고 1 / 2 / 3</code><br>• 공급처 지정: <code>광고 4</code></td>
+            <td>미편성 또는 <strong>자신이 편성한</strong> 크루즈 1개(빈 손님 칸 1~2개) 선택 → 손님 1~2명 배치. 배치한 손님마다 ① 해당 크루즈의 <strong>행선지 수당 돈 1</strong>(우주에서의 하루 제외) ② 일정에 <strong>선호 행선지가 포함</strong>되어 있으면 <code>평판 +1</code> (v1.1 정정: 행선지 수 무관 포함 시 1).</td>
+          </tr>
+          <tr>
+            <td><strong>11. 아젠다 카드 뽑기</strong></td>
+            <td>• 진열대: 무료<br>• 버림 더미 맨 위: <code>평판 1</code></td>
+            <td>최대 <strong>2장</strong> 획득(뒷면 덱 직뽑 불가, 이번 차례 내가 쓴 카드 회수 불가). 진열대는 자동 보충되지 않음. 차례 종료 시 패 한도 <code>5장</code>(초과 시 버리고 자원 획득).</td>
+          </tr>
+          <tr>
+            <td><strong>12. 아젠다 카드 보충</strong></td>
+            <td>무료</td>
+            <td>① 진열대의 <strong>빈 칸 보너스 전부</strong> 획득(위→아래: <code>평판 1 / 광고 1 / 돈 1 / 자원 1</code>) ② 남은 카드 원하는 순서로 전부 버림 ③ 덱에서 4장 새로 채움(아래→위).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>⚡ 자신의 차례에 언제든지 할 수 있는 자유 행동 (행동 미소모)</strong><br>
+        1. <strong>설계도 진열대 재보충:</strong> <code>평판 1</code> 지불 → 원하는 장수만큼 버리고 그 자리만 새로 보충(밀어내기 X, 반복 가능, 일꾼 배치 전도 가능).<br>
+        2. <strong>평판 지불 보너스 (차례당 1회):</strong> 평판 마커를 낮춰 지나간 <strong>1가지 유형</strong> 보너스 전부 획득(행동 도중도 가능).<br>
+        3. <strong>아젠다 카드 사용:</strong> 자원용 버리기(즉시 사용 시 저장 공간 불필요) 및 제한 없는 텍스트 카드. 제한 아이콘/텍스트가 있는 카드는 해당 조건 중에만 사용(여러 장 동시·중복 적용 가능, 일반 규칙보다 우선).
+      </div>
+
+      <h2 id="sec-launch" class="section-header">🔥 5. 우주선 발사 (2B) · 회의 소집 (2C) · 회사 목표 (3단계)</h2>
+
+      <h3>🚀 2B. 우주선 발사 6단계 카운트다운 (5 → 0)</h3>
+      <p>휴게실 일꾼 1명을 <strong>발사 엘리베이터</strong> 하단에 배치(메인 보드 행동 미수행). 사전 체크리스트 4요건(① 일정 편성 완료 ② 1객실 이상 우주선 ③ 자원 준비 ④ 사전/막바지 손님) 확인 후 5→0 순서대로 진행합니다.</p>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:16%;">카운트다운</th>
+            <th style="width:22%;">단계명</th>
+            <th>세부 처리</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge-type bt-navy">발사까지 5</span></td>
+            <td><strong>배치 및 탑승</strong></td>
+            <td>편성한 크루즈 타일을 우주선 위에 올리고 컨설턴트를 사무실로 복귀. 최소 <strong>1명 이상</strong> 손님 탑승(객실당 1명):<br>• <strong>사전 판매 손님:</strong> 무료 탑승 (단, 자리가 없거나 안 태우면 <strong>자리 부족 벌칙:</strong> 1명당 <code>평판 -2</code> + 대기열 맨 위 구역 이동).<br>• <strong>막바지 판매:</strong> 대기열(광고 1~3) 또는 공급처(광고 4)에서 탑승 가능(<strong>돈·평판 미지급</strong>).</td>
+          </tr>
+          <tr>
+            <td><span class="badge-type bt-navy">발사까지 4</span></td>
+            <td><strong>진행 큐브 배치</strong></td>
+            <td>개인 공급처에서 진행 큐브 1개를 진행 트랙의 다음 빈칸(1→2→3구역 아래→위)에 배치.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><span class="badge-type bt-amber">발사까지 3</span></td>
+            <td><strong>자원 지불</strong></td>
+            <td>• <strong>식량:</strong> 탑승 손님 1명당 1 + <strong>조종사용 1</strong><br>• <strong>산소:</strong> 우주선 <strong>구획당 1</strong><br>• <strong>연료:</strong> 크루즈 타일 표시 연료 수<br>※ 개인 보드 + 아젠다 카드 + 평판 보너스 자유 조합(즉시 지불 자원은 저장 공간 불필요).</td>
+          </tr>
+          <tr>
+            <td><span class="badge-type bt-cyan">발사까지 2</span></td>
+            <td><strong>조종실 점수 계산</strong></td>
+            <td>발사 우주선의 조종실 조건에 따라 즉시 승점 획득. 첫 발사라면 조종실을 뒤집어 <code>-5</code> 벌칙 제거!</td>
+          </tr>
+          <tr>
+            <td><span class="badge-type bt-purple">발사까지 1</span></td>
+            <td><strong>적재 (업그레이드)</strong></td>
+            <td>일정 편성 때 뒤집어 둔 발사 타워 업그레이드 토큰을 가져와 <strong>우주선 엔진 위</strong>에 올림 (위쪽 토큰 제거 시 펀딩 보너스 2배 해금 / 아래쪽 토큰 제거 시 왼쪽 전문가 고용비 -3원!).</td>
+          </tr>
+          <tr class="row-green">
+            <td><span class="badge-type bt-green">발사까지 0</span></td>
+            <td><strong>발사! &amp; 새 크루즈 추가</strong></td>
+            <td>일꾼을 조종실에 배치 → 마케팅 보드 빈칸에 <strong>새 크루즈 타일</strong> 공개(고갈 시 버림 더미 셔플).<br>① 새 크루즈의 각 행선지와 일치하는 <strong>대기열 손님 전부 1구역 아래로 이동</strong>(이미 맨 아래 구역은 정지).<br>② 방금 발사한 <strong>탑승 손님 수만큼</strong> 새 크루즈 행선지(좌→우 순환)와 일치하는 손님을 공급처에서 대기열 <strong>맨 위 구역</strong>에 추가(해당 색 고갈 시 원하는 색).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>☕ 2C. 회의 소집 (Call a Meeting)</h4>
+          <ul>
+            <li>휴게실에 일꾼이 <strong>0명이라면 반드시 선택</strong>해야 함(일꾼이 남아있어도 자발적 선택 가능).</li>
+            <li><strong>네트워크에 있는 자신의 일꾼만 전부</strong> 휴게실로 소환 → 돌아온 일꾼마다 <strong>펀딩 보너스</strong> 획득(우주선 조종 중인 일꾼은 우주에 유지).</li>
+            <li>이후 <strong>자신의 개발품</strong>이 최소 1개 연결된 장소에서 <strong>행동 1회</strong> 수행(일꾼 배치 X, 타인/중립 개발품 대여 불가).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🏆 3단계: 회사 목표 달성 (Company Goals)</h4>
+          <ul>
+            <li>차례 끝에 3개 회사 목표 중 마커가 가리키는 수치를 <strong>충족/초과</strong>했는지 확인(한 차례에 여러 목표 동시 달성 가능, 목표별 게임당 1회).</li>
+            <li>달성한 목표 열의 본인 진행 큐브를 <strong>진행 트랙</strong>에 배치 → <strong>날개 아이콘 공개</strong>(연례 총회 배수 증가!).</li>
+            <li>해당 회사 목표 마커를 <strong>1단계 위로 상승</strong>(최상단이면 고정 — 4인 게임 3·4번째 달성자는 모두 최상단 조건 적용).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 id="sec-scoring" class="section-header">📊 6. 진행 트랙 · 연례 총회 · 최종 점수 계산</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📅 1차·2차 연례 총회 (진행 점수)</h4>
+          <ul>
+            <li>진행 트랙 <strong>1구역 또는 2구역의 마지막 칸</strong>이 채워진 차례가 끝나면 즉시 개최.</li>
+            <li><strong>점수 공식:</strong> <code>(해당 구역의 본인 진행 큐브 수 [+ 평판 1위 보너스 1]) × 공개된 본인 날개 수</code></li>
+            <li>모든 플레이어는 날개 <code>1개</code>가 공개된 상태로 시작(회사 목표 달성 시 최대 <code>4개</code>).</li>
+            <li>평판 최다 동점자는 <strong>모두</strong> 가상 큐브 +1개 적용.</li>
+            <li>※ 1·2인 게임은 점수 계산 후 <strong>NPC 개발품 설치 &amp; NPC 전문가 승급</strong> 추가 진행.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🏁 게임 종료 &amp; 최종 라운드 (3구역)</h4>
+          <ul>
+            <li><strong>3구역 마지막 칸</strong>이 채워지면 트리거 → 모든 플레이어가 동일 차례 수를 갖도록 <strong>현재 라운드 완료</strong>(초과 큐브는 3구역 우측 초과 구역 배치).</li>
+            <li><strong>최종 라운드 시작 전:</strong> 전원 동시에 네트워크 일꾼을 휴게실로 회수 &amp; <strong>펀딩 보너스 획득</strong>(회의 소집 아님, 행동 X).</li>
+            <li><strong>최종 차례:</strong> 차례 순서대로 일반 차례 1회씩 수행.</li>
+            <li><strong>최종 우주선 전진:</strong> 차례 순서대로 여행 중인 모든 우주선을 남은 정거장 중 <strong>원하는 정거장 1곳으로 점프</strong>해 해결(행선지 방문 후 회사 목표 달성 가능!) → <strong>3차 연례 총회</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🏆 3차 연례 총회 (최종 점수 계산) — 6대 항목</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:20%;">점수 항목</th>
+            <th>계산 방식</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. 남은 물자</strong></td><td>남은 <code>돈 + 자원 + 광고 + 아젠다 카드 + 미건설 설계도</code> 총합 <strong>3개당 1점</strong> (내림)</td></tr>
+          <tr><td><strong>2. 진행 점수 (3구역)</strong></td><td><code>(3구역 + 초과 구역 본인 큐브 수 [+ 평판 1위 보너스 1]) × 공개된 날개 수</code></td></tr>
+          <tr><td><strong>3. 평판 트랙</strong></td><td>도달한 가장 높은 평판 분기점 승점: <code>0~2: 0점</code> / <code>3~6: 3점</code> / <code>7~10: 7점</code> / <code>11~14: 11점</code> / <code>15~18: 15점</code></td></tr>
+          <tr><td><strong>4. 우주선 구획</strong></td><td>자신의 모든 우주선에 건설된 각 구획의 파란색 승점 합산</td></tr>
+          <tr class="row-amber"><td><strong>5. 개발품 세로열</strong></td><td>완전히 비운 세로열 중 <strong>가장 오른쪽 열의 승점만</strong> 획득: <code>1열 비움: 5점</code> / <code>2열 비움: 15점</code> / <code>3열 비움: 30점</code></td></tr>
+          <tr class="row-cyan"><td><strong>6. 조종실 점수</strong></td><td>보유한 모든 우주선의 조종실 기준별 점수 합산 (<strong>한 번도 발사하지 않은 우주선마다 -5점!</strong>)</td></tr>
+        </tbody>
+      </table>
+      <div class="warn-box">
+        <strong>⚖️ 동점자 처리 (Tiebreakers):</strong> ① 진행 트랙에 놓인 본인 <strong>진행 큐브 수</strong> → ② <strong>평판</strong>이 더 높은 플레이어 → ③ <strong>조종실 최종 승점</strong>이 더 높은 플레이어 → ④ <strong>차례 순서가 더 나중인</strong> 플레이어 승리!
+      </div>
+
+      <h2 id="sec-reference" class="section-header">📚 7. 기본 게임 통합 참조표 (조종실 · 전문가 · 업그레이드 · 목표)</h2>
+
+      <h3>🛸 조종실 점수 계산 16종 (발사 시 &amp; 최종 점수)</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:7%;">번호</th>
+            <th style="width:43%;">점수 기준</th>
+            <th style="width:7%;">번호</th>
+            <th style="width:43%;">점수 기준</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>#1</strong></td><td>자신의 모든 우주선에 있는 구획마다 <strong>1점</strong></td><td><strong>#9</strong></td><td>구획 승점 총합이 8점 이상인 우주선마다 <strong>5점</strong></td></tr>
+          <tr><td><strong>#2</strong></td><td>모든 우주선에 있는 3종 아이콘 세트마다 <strong>3점</strong></td><td><strong>#10</strong></td><td>자신이 보유한 평판 3마다 <strong>2점</strong></td></tr>
+          <tr><td><strong>#3</strong></td><td>자신이 발사한 서로 다른 우주선마다 <strong>4점</strong> (이 우주선 포함)</td><td><strong>#11</strong></td><td>한 행선지에 보유한 업그레이드 토큰마다 <strong>4점</strong></td></tr>
+          <tr><td><strong>#4</strong></td><td>기술 개발품 2개마다 <strong>5점</strong></td><td><strong>#12</strong></td><td>자신이 설치한 개발품 2개마다 <strong>3점</strong></td></tr>
+          <tr><td><strong>#5</strong></td><td>발사 타워 <strong>아래쪽</strong> 뒤집었거나 제거한 토큰마다 <strong>3점</strong></td><td><strong>#13</strong></td><td>공개된 본인 색상 날개 아이콘마다 <strong>3점</strong></td></tr>
+          <tr><td><strong>#6</strong></td><td>발사 타워 <strong>위쪽</strong> 뒤집었거나 제거한 토큰마다 <strong>3점</strong></td><td><strong>#14</strong></td><td>자신이 고용한 전문가 일꾼마다 <strong>5점</strong></td></tr>
+          <tr><td><strong>#7</strong></td><td>진행 트랙에 자신이 보유한 큐브마다 <strong>2점</strong></td><td><strong>#15</strong></td><td>구획이 2개 이상인 우주선마다 <strong>3점</strong></td></tr>
+          <tr><td><strong>#8</strong></td><td>구획 승점 총합이 6점 이상인 우주선마다 <strong>4점</strong></td><td><strong>#16</strong></td><td>구획이 3개 이상인 우주선마다 <strong>4점</strong></td></tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>👷 기본 게임 전문가 일꾼 6종</h4>
+          <ul style="font-size:12.4px;">
+            <li><strong>전문가 1 (입문):</strong> 전문가가 다른 일꾼(일반/전문가)을 밀어내면 <strong>자신도 펀딩 보너스 1회</strong> 획득.</li>
+            <li><strong>전문가 2:</strong> 전문가로 수행하는 돈 지불 행동(최소 돈 1 이상)마다 <strong>돈 1 할인</strong> (개발품 대여비 미적용).</li>
+            <li><strong>전문가 3:</strong> 개발품으로 <strong>끊이지 않고 연결된</strong> 모든 원거리 장소의 행동 수행 가능 (대여비 정상 지불).</li>
+            <li><strong>전문가 4:</strong> 전문가 사용 시 <strong>개발품 대여비 0원</strong> (해당 차례 기술 사용 포함).</li>
+            <li><strong>전문가 5:</strong> 어떤 이유로든 전문가가 휴게실에 놓이면 <strong>추가 펀딩 보너스 +1회</strong>.</li>
+            <li><strong>전문가 6:</strong> 네트워크에서 1번째 행동 후, 2번째 행동 대신 <strong>그 전문가로 즉시 우주선 발사</strong> 가능.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🎯 발사 타워 토큰 8종 &amp; 회사 목표 9종</h4>
+          <p style="font-size:12.2px; margin-bottom:6px;"><strong>발사 타워 위쪽 4개 (펀딩 강화 1→2):</strong> <code>돈 1</code>, <code>광고 1</code>, <code>승점 1</code>, <code>자원 1</code><br>
+          <strong>발사 타워 아래쪽 4개 (왼쪽 전문가 -3원):</strong> <code>돈 4</code>, <code>광고 4</code>, <code>자원 4</code>, <code>돈 4 할인 개발품 1개 설치</code></p>
+          <p style="font-size:12.2px; margin-bottom:0;"><strong>회사 목표 유형 9종:</strong> ① 설치한 개발품 X개 ② 모든 우주선 3종 아이콘 세트 X개 ③ 서로 다른 행선지 X곳에 업그레이드 ≥1 해금 ④ 네트워크+기술 개발품 쌍 X세트 ⑤ 모든 우주선 구획 X개 ⑥ 총 발사 횟수 X번 ⑦ 일꾼+고용 전문가 X명 ⑧ 모든 구획 승점 총합 X점 ⑨ 서로 다른 우주선 X대 발사.</p>
+        </div>
+      </div>
+
+      <h3>🌟 행선지 업그레이드 9종 (플레이어 보드 상단)</h3>
+      <div class="grid-3">
+        <div class="dest-card">
+          <div class="dest-header adv"><h4 class="dest-title">🟠 모험 (Adventure)</h4></div>
+          <div class="dest-body">
+            <ol style="padding-left:16px; margin:0;">
+              <li>진행 트랙 본인 큐브마다 <strong>즉시 펀딩 보너스</strong> + 이후 큐브 놓을 때마다 펀딩 보너스 1회.</li>
+              <li>발사 타워 토큰 1개 <strong>즉시 보상 수령 후 제거</strong>(상자 반환).</li>
+              <li>우주선 최대 크기 <strong>4구획</strong> &amp; 최대 보유 <strong>4대</strong>로 확장.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="dest-card">
+          <div class="dest-header relax"><h4 class="dest-title">🟣 휴식 (Relaxation)</h4></div>
+          <div class="dest-body">
+            <ol style="padding-left:16px; margin:0;">
+              <li>발사 시 <code>평판 2</code> 지불 → 객실 1곳의 <strong>손님 정원 +1</strong>.</li>
+              <li>평판 획득 시 <strong>추가 평판 +1</strong> (제한: 우주선 전진 단계당 1회 / 행동당 1회).</li>
+              <li><strong>일반 일꾼도 전문가 능력</strong> 획득.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="dest-card">
+          <div class="dest-header family"><h4 class="dest-title">🟢 가족 (Family)</h4></div>
+          <div class="dest-body">
+            <ol style="padding-left:16px; margin:0;">
+              <li>평판이 <strong>올라갈 때마다</strong> 지나간 모든 트랙 보너스 즉시 획득.</li>
+              <li>아젠다 카드 사용 시 표시된 <strong>자원도 추가 획득</strong> (자원용 사용 시 2배).</li>
+              <li>네트워크에서 <strong>자신의 일꾼도 밀어내기</strong> 가능.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <h3>📦 핵심 자원별 수급·소모 요약</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:14%;">항목</th><th style="width:45%;">주요 획득처</th><th>주요 사용처</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>⭐ 평판</strong></td><td>크루즈 홍보, 개발품 첫 설치, 저장고 보충, 아젠다 보충, 우주에서의 하루*</td><td>트랙 보너스 전환, 설계도 재보충, 진열대 직건설, 버림 더미 아젠다 드로우, 개발품 대여비 절감</td></tr>
+          <tr><td><strong>💰 돈</strong></td><td>크루즈 홍보, 저장고 보충, 새 우주선 엔진, 아젠다 보충, 일정 편성, 펀딩, 평판 지불, 우주에서의 하루*</td><td>개발품 설치, 구획 건설, 전문가 고용, 물자 구매, 타인 개발품 대여</td></tr>
+          <tr><td><strong>📢 광고</strong></td><td>물자 구매, 새 우주선 엔진, 아젠다 보충, 일정 편성, 펀딩, 평판 지불, 우주에서의 하루*</td><td>크루즈 홍보, 행선지 손님 점수 계산(1~2개), 발사 시 막바지 판매</td></tr>
+          <tr><td><strong>🍽️🫧⛽ 자원</strong></td><td>자원 획득, 물자 구매, 새 우주선 엔진, 아젠다 보충/사용, 일정 편성, 펀딩, 평판 지불, 우주에서의 하루*</td><td>우주선 발사(식량·산소·연료), 개발품 설치 비용 대체</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== TAB 2: 2인·1인 모드 & 변형 ==================== -->
+    <div id="tab-modes" class="tab-content" style="display:none;">
+      <div class="exp-banner">
+        <h2 class="exp-title">👥 2인 NPC · 1인 오토마(레이첼) · 공식 변형 규칙</h2>
+        <p class="exp-sub">2인 게임의 긴장감을 유지하는 NPC 시스템, 창립자의 조카 레이첼과의 1인 대결, 그리고 회사 기록에 수록된 공식 변형 규칙 4종을 완벽 정리했습니다.</p>
+      </div>
+
+      <h2 id="sec-2p" class="section-header">🤝 8. 2인 플레이어 규칙 (NPC 시스템)</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>⚙️ 2인 추가 준비</h4>
+          <ul>
+            <li>NPC 색상 <strong>개발품 6개, 일반 일꾼 2명, 전문가 일꾼 2명</strong> 준비.</li>
+            <li>중립 개발품이 놓인 곳에서 <strong>시계 방향 바로 옆 장소</strong>마다 NPC 일반 일꾼 1명씩(총 2명) 배치. 개발품·전문가는 옆에 보관.</li>
+            <li><strong>주의:</strong> 회사 목표 마커는 <strong>가운데 칸</strong> 시작 / 입문 게임 시 중립 진행 큐브는 <strong>2구역에만 1개</strong> / 마케팅 덮개 <strong>2개 전부</strong> 사용 / 남은 기술 타일 상자에 넣지 말고 옆에 보관!</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🔄 NPC 일꾼 &amp; 전문가 밀어내기</h4>
+          <ul>
+            <li>NPC 일꾼이 있는 장소에 일꾼을 놓으면 NPC 일꾼을 <strong>시계 방향 다음 장소</strong>로 밀어냄:
+              <br>• <strong>빈 장소:</strong> 정지.
+              <br>• <strong>상대방 일꾼:</strong> 상대를 밀어내어 휴게실 복귀(펀딩 보너스 지급).
+              <br>• <strong>다른 NPC / 내 일꾼:</strong> 건너뛰고 시계 방향 계속 이동(내 일꾼 밀어내기 업그레이드 없을 시).
+            </li>
+            <li><strong>NPC 전문가 일꾼:</strong> 밀려날 때 이동 가능한 다른 장소가 없는 경우가 아니라면 <strong>빈 장소를 전부 건너뛰고</strong> 상대를 밀어낼 때까지 이동!</li>
+          </ul>
+        </div>
+      </div>
+      <div class="info-box">
+        <strong>📅 2인 게임 1차·2차 연례 총회 추가 단계:</strong><br>
+        1. <strong>NPC 개발품 설치:</strong> 진행 점수 계산 후 보관해 둔 기술 타일 1장을 뒷면 공개 → 2인용 그림 위치에 NPC 개발품 배치(평판 아이콘 덮음; 이미 해당 색이 있으면 건너뛰고 게임에서 제외).<br>
+        2. <strong>NPC 전문가 고용:</strong> 1차 연례 총회 후 <strong>윗줄 가운데 장소부터 시계 방향 가장 가까운</strong> NPC 일꾼 1명을 NPC 전문가로 교체(2차 연례 총회 후 나머지 1명도 교체).
+      </div>
+
+      <h2 id="sec-solo" class="section-header">🤖 9. 1인 게임 규칙: 레이첼 (Rachel)</h2>
+      <p>트래비스 프레스턴의 조카 <strong>레이첼</strong>과 대결합니다. 2인 게임 준비를 따르며(NPC 포함), 레이첼은 <strong>두 번째 플레이어(시작 평판 1)</strong>로 플레이합니다.</p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>⚙️ 레이첼 준비 &amp; 핵심 원칙</h4>
+          <ul>
+            <li>레이첼은 자원 마커 미사용, 항상 <strong>기본 업그레이드 토큰</strong> 사용.</li>
+            <li>1인 행동 카드 12장을 숫자/격자판 면 위로 덱 구성 + 난이도별 1인 일꾼 카드(레이첼의 휴게실) 배치.</li>
+            <li>난이도별 1인 토큰 3개 배치(v1.1 정정 반영):
+              <br>• 개발품 목표: 쉬움(7)=식량 우측 / 중간(6)=연료 중앙 / 어려움(5)=산소 중앙
+              <br>• 구획 목표: X=7 / 6 / 5번째 구획 위치
+              <br>• 우주선 발사 목표: <strong>쉬움=3번째 우주선 / 중간·어려움=2번째 우주선</strong>
+            </li>
+            <li><strong>초기 배치:</strong> 식량 열 1번째 개발품을 숫자 시스템으로 네트워크 빈 곳에 배치 → <strong>아젠다 덱 맨 위 1장 버림</strong>(v1.1 추가) → 숫자 시스템으로 설계도 1장 버림.</li>
+            <li><strong>물자·펀딩:</strong> 레이첼은 돈·자원·광고 미획득(아젠다 획득 시 버림). 승점·평판만 획득. 펀딩 보너스는 <strong>항상 승점(1 또는 2점)</strong> 선택!</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🔢 숫자 시스템 &amp; 레이첼 차례 흐름</h4>
+          <ul>
+            <li><strong>숫자 시스템:</strong> 덱 맨 위 카드 뒷면의 <strong>1번째 숫자</strong> 우선(선택지 수 초과 시 2번째 숫자). 불가 시 위→아래 / 좌→우 / 시계 방향(네트워크는 윗줄 가운데부터 시계 방향) 진행.</li>
+            <li><strong>1단계 (우주선 전진):</strong> 우주에서의 하루=탑승 손님당 <code>평판 +1</code> / 첫 행선지=가장 왼쪽 빈칸에 업그레이드 토큰 배치(+1점, 효과 미발동) 후 <strong>광고 없이 모든 손님 득점</strong>.</li>
+            <li><strong>2단계 (행동):</strong> 일꾼 있으면(전문가 우선) 행동 카드 공개 + 다음 카드 뒷면 격자 위치에 일꾼 배치 → 위에서 아래로 수행 가능한 첫 행동 해결(전부 불가 시 버리고 다음 카드).
+              <br>• <strong>2번째 행동 조건:</strong> 실제 수행 행동이 일꾼 배치 장소(쉬움+) 또는 개발품 연결 인접 장소(중간/어려움)면 카드 1장 추가 공개(최대 2행동; 플레이어 개발품 이용 시 공급처에서 플레이어에게 돈 지불).
+              <br>• 일꾼 0명이면 <strong>회의 소집</strong>(승점 펀딩 획득; 어려움은 행동 카드 1장 추가 해결!).
+            </li>
+            <li><strong>3단계 (회사 목표):</strong> 레이첼 고정 3목표(#1 개발품, #2 구획, #3 서로 다른 우주선 발사) 달성 시 진행 큐브 이동 &amp; 해당 회사 목표 마커를 <strong>최상단</strong>으로 올림(플레이어의 달성은 레이첼 목표치에 영향 없음).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>📋 레이첼의 행동별 세부 처리</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th style="width:20%;">행동</th><th>처리 규칙</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>우주선 구획 건설</strong></td><td>숫자 시스템 설계도 + 바로 아래 설계도 <strong>2장 무료 즉시 건설</strong>(평판 손실 X). 3구획 채우면 숫자 시스템으로 새 조종실·엔진 즉시 획득(엔진의 승점/평판 획득, 아젠다 아이콘이면 진열대 1장 버림). 최대 3대×3구획.</td></tr>
+          <tr><td><strong>아젠다 뽑기 / 보충</strong></td><td><strong>뽑기:</strong> 진열대 2장 이상일 때만 수행, 숫자+아래 카드 2장 버림 더미로. / <strong>보충:</strong> 평판 아이콘 보이면 <code>평판 +1</code> 후 위→아래 전부 버리고 4장 보충.</td></tr>
+          <tr><td><strong>자원 획득 / 저장고 보충</strong></td><td><strong>획득:</strong> 숫자 시스템 아젠다부터 3장 순환하며 표시 자원 3개를 저장고에서 감소(3개 다 불가 시 미수행). / <strong>보충:</strong> 직전 못 가져온 첫 자원을 5까지 보충 + <code>평판 +1</code>.</td></tr>
+          <tr><td><strong>크루즈 홍보</strong></td><td>빈 크루즈 1개 선택 → 아래 구역(광고1)→중→위→공급처 순으로 행선지 일치 손님 2명 배치 + <code>평판 +2</code>.</td></tr>
+          <tr><td><strong>개발품 설치</strong></td><td>보드의 위→아래, 좌→우 순 추출. 네트워크(시계 방향) 또는 기술(좌→우)에서 평판 주는 빈 곳 우선 → 없으면 미설치 구역 배치.</td></tr>
+          <tr><td><strong>전문가 고용</strong></td><td>1번째 전문가는 비용 <code>&lt;7</code>일 때(둘 다면 왼쪽 우선), 2번째는 비용 <code>&lt;4</code>일 때 고용.</td></tr>
+          <tr><td><strong>설계도 재보충</strong></td><td>구획 건설 불가 시에만 발동: <code>평판 -1</code> → 진열대 5장 전부 교체.</td></tr>
+          <tr class="row-amber"><td><strong>우주선 발사 (2+ / 3+)</strong></td><td>조건 구획 만족 우주선 우선순위: ① 미발사 ② 최고 승점 ③ 가장 오른쪽. 일꾼을 발사 엘리베이터로(2번째 행동이면 1번째 일꾼 이동). 숫자 시스템으로 플레이어 미편성 크루즈 선택 → 사전 손님(자리 부족 시 -2평판 동일) 또는 막바지 판매 → 진행 큐브 배치 → 연료 비용이 레이첼 연료 용량 초과 시 초과분만큼 평판 지불(평판 0이면 부족 연료당 <code>-1점</code>) → 조종실 점수 = <strong>조종실 인쇄 승점 + 해당 우주선 구획 승점 총합</strong> → 토큰 적재(왼쪽 전문가 전: 아래쪽 4개 / 고용 후: 승점 1 토큰 / 이후 자유) → 조종사 배치 &amp; 새 크루즈 추가.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>🎚️ 1인 게임 난이도 비교 &amp; 최종 점수</h3>
+      <table class="rule-table">
+        <thead>
+          <tr><th>항목</th><th>쉬움 (Easy)</th><th>중간 (Medium)</th><th>어려움 (Hard)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>목표: 개발품 / 구획 / 다른 우주선 발사</strong></td><td><code>7</code> / <code>7</code> / <code>3대</code></td><td><code>6</code> / <code>6</code> / <code>2대</code></td><td><code>5</code> / <code>5</code> / <code>2대</code></td></tr>
+          <tr><td><strong>2번째 행동 조건</strong></td><td>일꾼 직접 배치 장소만</td><td>직접 배치 + 개발품 연결 인접</td><td>직접 배치 + 개발품 연결 인접</td></tr>
+          <tr><td><strong>회의 소집</strong></td><td>소환 일꾼당 펀딩 보너스</td><td>소환 일꾼당 펀딩 보너스</td><td>펀딩 보너스 + <strong>행동 카드 1회</strong> (발사 가능)</td></tr>
+          <tr><td><strong>전문가 능력</strong></td><td>없음 (일반 일꾼 동일)</td><td>휴게실 복귀 시 추가 펀딩 +1</td><td>휴게실 복귀 시 추가 펀딩 +1</td></tr>
+        </tbody>
+      </table>
+      <p><strong>레이첼 최종 점수:</strong> 물자 <code>0점</code> / 진행·평판·구획·개발품 일반 동일 / <strong>조종실 = 각 조종실 인쇄 승점 + 모든 구획 승점 합 - 미발사 우주선당 5점</strong>. 최종 라운드 전진 시 가장 높은 승점 정거장 선택.</p>
+
+      <h2 id="sec-variants" class="section-header">🎲 10. 공식 변형 규칙 4종 &amp; 조이의 핵심 조언</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🛠️ 회사 기록 공식 변형 규칙 4종</h4>
+          <ul>
+            <li><strong>3인 플레이에 NPC 추가:</strong> 3인 게임에서 NPC 일반 일꾼 1명 + 전문가 1명 추가(4인 수준의 밀어내기 밀도). 1차 연례 총회 후 NPC 전문가로 승급.</li>
+            <li><strong>가혹한 이사회:</strong> 게임 종료 시 한 번도 발사하지 않은 우주선은 <strong>조종실 점수 자체를 0점 처리</strong>하고 추가로 <code>-5점</code> 감점!</li>
+            <li><strong>게임 시작 시 기술 보유:</strong> 초기 역순 1번째 개발품을 네트워크가 아닌 <strong>기술 아래</strong>에 배치 허용(단, 회의 소집 시 네트워크 개발품이 없으면 행동 불가하므로 주의).</li>
+            <li><strong>짧은 게임:</strong> 일반 게임 준비 시 진행 트랙 1·2·3구역마다 중립 큐브 1개씩 추가 배치.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>💡 조이의 신입 관리자 전략 팁</h4>
+          <ul>
+            <li><strong>발사 타워 위쪽 토큰 주의:</strong> 다음~다다음 차례에 발사할 계획일 때만 위쪽 펀딩 토큰을 뒤집으세요(발사 전까지 해당 펀딩 보너스 잠금!).</li>
+            <li><strong>빠른 첫 발사:</strong> 2구획(1객실) 우주선 + 2~3정거장 짧은 크루즈로 빠르게 첫 발사하면 일꾼 회전·진행 큐브·업그레이드 해금을 선점합니다.</li>
+            <li><strong>회사 목표 선점:</strong> 날개 배수는 1·2·3차 연례 총회 모두에 곱해지므로, 최소 1~2개 목표를 초반에 선점하는 것이 압도적으로 유리합니다.</li>
+            <li><strong>아젠다 카드의 힘:</strong> 저장 공간이 부족해도 아젠다 카드·평판으로 발사 자원을 즉시 충당할 수 있으며, 저장고 보충에도 아젠다 카드가 필수입니다.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: 확장 (진보 & 숙박 시설) ==================== -->
+    <div id="tab-expansions" class="tab-content" style="display:none;">
+      <div class="exp-banner purple">
+        <h2 class="exp-title">🚀 확장팩 완벽 가이드: 진보 (Advancements) &amp; 숙박 시설 (Accommodations)</h2>
+        <p class="exp-sub">두 확장의 모든 모듈은 개별 선택 및 상호 조합이 가능합니다. 단, 기본 48장 설계도를 완전히 대체하는 <strong>「객실 일치」와 「특화 설계도」 모듈은 함께 사용할 수 없습니다.</strong></p>
+      </div>
+
+      <h2 id="sec-exp-adv" class="section-header purple">🔬 11. 확장 1: 진보 (Advancements)</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🧩 모듈 1: 객실 일치 (Matching Cabins)</h4>
+          <ul>
+            <li>기본 설계도 48장을 대체. 반쪽 객실이 각 구획 상·하단의 <strong>좌 / 중 / 우</strong>에 비대칭 배치됨.</li>
+            <li>새 구획을 건설할 때 반드시 기존 구획과 <strong>반쪽 객실이 정확히 맞물려 완성된 객실</strong>을 만들어야 함(기존 구획 위/아래 또는 두 구획 사이 삽입 가능).</li>
+            <li>조종실의 아래와 엔진의 위에는 객실을 일치시킬 필요 없음(v1.1 명확화).</li>
+            <li><strong>전용 조종실 추가:</strong> 좌/중/우 객실 구역 중 1곳을 선택해 모든 우주선의 해당 열 객실당 <strong>3점</strong>(계산 시마다 구역 자유 선택).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>⚡ 모듈 2: 고급 기술 (Advanced Technologies)</h4>
+          <ul>
+            <li>기본 기술을 대체. 상단 기술 트랙 첫 칸에 <strong>기술 마커(작은 회색 큐브)</strong> 배치.</li>
+            <li>발명된 기술을 사용할 때마다 해당 행동 끝에 마커를 오른쪽으로 1칸 전진(<strong>차례당 최대 1회</strong>).</li>
+            <li>마커가 비용 상승(<code>+돈1</code>) 아이콘을 지날 때마다 해당 기술의 <strong>개발품 설치비 + 사용 대여비 각 +1원</strong> (모든 할인 적용 후 추가!).</li>
+            <li>마지막 칸 도달 시 기술 능력이 영구 강화! (<strong>v1.1 명시:</strong> 인원 아이콘이 표시된 칸은 1~2인 / 1~3인 게임에서 건너뜀).</li>
+            <li><em>변형:</em> 게임 시작부터 전부 최고 단계 업그레이드 상태로 플레이 가능.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>📍 모듈 3: 장소 보너스 토큰</h4>
+          <ul>
+            <li>메인 보드 6개 장소에 회색(비활성) 면으로 무작위 1개씩 배치.</li>
+            <li>해당 장소에 인접한 개발품이 <strong>1~3인: 3개 / 4인: 4개</strong>가 되면 컬러(활성) 면으로 뒤집음.</li>
+            <li>활성 장소에 일꾼 배치 시 행동 전 즉시 <strong>인접한 자신의 개발품 1개당</strong> 토큰 보너스 획득(아젠다 카드 토큰은 인접 본인 개발품 2개당 1장).</li>
+            <li><em>변형:</em> 게임 시작부터 전부 활성 면으로 공개 플레이.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>👷 진보 확장 신규 전문가 &amp; 업그레이드 토큰</h4>
+          <ul>
+            <li><strong>전문가 A.1:</strong> 2번째 행동 수행 시 네트워크의 <strong>모든 장소로 이동</strong> 가능(일반 밀어내기 규칙 적용).</li>
+            <li><strong>전문가 A.2:</strong> 전문가 타일 옆에 사용하지 않는 <strong>5번째 고급 기술 1개</strong> 공개(기술 마커 미사용):
+              <br>• 1번째 전문가 고용 시 본인 모든 일꾼이 기본 능력 사용(즉시 발명 간주).
+              <br>• 2번째 전문가 고용(또는 휴식 '일반 일꾼도 전문가 능력' 해금) 시 <strong>완전 업그레이드 버전</strong> 사용!
+              <br>• 개발품이 없으므로 타인은 대여비 지불 사용 불가(v1.1 명확화).
+            </li>
+            <li><strong>신규 업그레이드 토큰 2종 (아래쪽 4칸 중 2칸 대체):</strong>
+              <br>① 내 개발품 연결 행동 1회 즉시 수행.
+              <br>② 내 일꾼 1명(우주 포함)을 미고용 전문가와 즉시 교체(배치 보너스 발동; 교체된 일꾼은 전문가 비용으로 재고용 가능).
+            </li>
+            <li><strong>1인 규칙(레이첼):</strong> 객실 일치 무시 / 활성 장소 보너스의 자원·광고·돈은 <code>승점 1점</code> 대체 / 진행 큐브 추가마다 가장 덜 전진한 발명 기술 전진.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 id="sec-exp-acc" class="section-header purple">🏨 12. 확장 2: 숙박 시설 (Accommodations)</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>✨ 모듈 1: 특화 설계도 (Specialty Blueprints)</h4>
+          <ul>
+            <li>기본 설계도 48장 + 마케팅 보드 손님 보너스 토큰 3개 대체. <strong>객실 일치 규칙 필수 준수!</strong></li>
+            <li><strong>우주에서의 하루 변경:</strong> 기존 보너스 대신, 탑승 손님들을 우주선 내 <strong>일치하는 아이콘이 있는 빈 구획</strong>에 각각 배치해 해당 구획의 특수 행동/보너스를 발동!</li>
+            <li>손님이 2명 이상이면 배치 순서 자유(한 손님 완전히 끝낸 뒤 다음 손님). <strong>각 구획은 우주에서의 하루마다 최대 1회만</strong> 활성화 가능.</li>
+            <li><strong>1인 규칙(레이첼):</strong> 객실 일치 및 특화 구획 행동 무시, 기존처럼 손님당 평판 +1 획득.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🃏 모듈 2: 시작 업그레이드 카드 (24장 / 1쇄 33장)</h4>
+          <ul>
+            <li>준비 시 각 플레이어에게 2장 배분 → <strong>첫 차례 일꾼 배치 전</strong> 1장 선택해 발사 타워의 지정 토큰 보너스를 받고, 그 토큰을 뒷면으로 카드 지정 업그레이드 칸에 즉시 배치(즉시 효과도 발동) 후 2장 모두 반납.</li>
+            <li><strong>경매 변형:</strong> 시작 돈 <code>+3</code>, 인원수만큼 카드 공개 → 비밀 동시 입찰(높은 순 선택, 동점 시 나중 차례 우선, 입찰금 전원 공급처 반환).</li>
+            <li><strong>밸런스 변형:</strong> 초보자에게만 시작 업그레이드 카드 지급.</li>
+            <li><strong>1인 규칙(레이첼):</strong> 플레이어가 남긴 1장을 레이첼 첫 차례 시작 시 배치(보너스 X; 펀딩 토큰 지정 시 승점 토큰, 회색 지정 시 아무 회색 토큰 제거).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>👷 숙박 시설 신규 구성품:</strong>
+        • <strong>전문가 B.1:</strong> 전문가가 조종 시 행선지 손님 점수 계산 광고 <strong>손님당 -1</strong>.
+        • <strong>전문가 B.2:</strong> 전문가가 조종 시 우주에서의 하루 동안 각 손님을 <strong>원하는 유형</strong>으로 간주.
+        • <strong>신규 업그레이드 토큰 2종 (아래쪽 대체):</strong> ① <code>평판 +3</code> ② 건설된 본인 특화 구획 1곳 행동/보너스 즉시 발동(특화 설계도 모듈 필요).
+        • <strong>신규 기술 2종 (기본/고급 각 2버전):</strong> 비용 상승 아이콘이 있으면 해당 기술 개발품 설치비 및 타인/중립 대여비 각 <code>+돈 1</code>.
+      </div>
+
+      <h2 id="sec-specialty-table" class="section-header purple">🗂️ 13. 특화 우주선 구획 48종 전체 효과 일람표 (숙박 시설 확장)</h2>
+      <p>특화 설계도 모듈 사용 시 우주에서의 하루(또는 업그레이드 토큰)에 발동되는 48개 구획의 전체 효과입니다. 상단 검색창(<code>/</code>)으로 번호나 키워드를 바로 찾을 수 있습니다.</p>
+      <table class="rule-table" style="font-size:12px;">
+        <thead>
+          <tr>
+            <th style="width:6%;">No.</th>
+            <th style="width:44%;">구획 활성화 효과</th>
+            <th style="width:6%;">No.</th>
+            <th style="width:44%;">구획 활성화 효과</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1</strong></td><td>돈 2개 할인받은 비용으로 구획 1개 건설</td><td><strong>25</strong></td><td>진열대에 있는 엔진 하나에 표시된 보너스 획득</td></tr>
+          <tr><td><strong>2</strong></td><td>가족 손님 1명에게 크루즈 홍보 (광고 정상 지불)</td><td><strong>26</strong></td><td>개발품 설치 행동 1회 수행</td></tr>
+          <tr><td><strong>3</strong></td><td>아젠다 카드 2장 뽑기</td><td><strong>27</strong></td><td>광고 1개 획득</td></tr>
+          <tr><td><strong>4</strong></td><td>자신의 모든 일꾼을 휴게실로 소환 (회의 소집 아님, 행동 X)</td><td><strong>28</strong></td><td>모험 손님 1명에게 크루즈 홍보 (광고 정상 지불)</td></tr>
+          <tr><td><strong>5</strong></td><td>이 우주선의 가족 아이콘마다 돈 1개 획득</td><td><strong>29</strong></td><td>이 우주선의 모험 아이콘마다 돈 1개 획득</td></tr>
+          <tr><td><strong>6</strong></td><td>펀딩 보너스 2개 획득</td><td><strong>30</strong></td><td>돈 1개 + 광고 1개 획득</td></tr>
+          <tr><td><strong>7</strong></td><td>평판 1 획득</td><td><strong>31</strong></td><td>아젠다 카드 보충 행동 1회 수행</td></tr>
+          <tr><td><strong>8</strong></td><td>설계도 1장을 버려 돈 3개 획득</td><td><strong>32</strong></td><td>산소 1개 획득</td></tr>
+          <tr><td><strong>9</strong></td><td>펀딩 보너스 1개 획득</td><td><strong>33</strong></td><td>연료 2개 획득</td></tr>
+          <tr><td><strong>10</strong></td><td>진행 트랙의 본인 큐브 2개마다 평판 1 획득</td><td><strong>34</strong></td><td>자원 3개 획득</td></tr>
+          <tr><td><strong>11</strong></td><td>이 우주선의 휴식 아이콘마다 돈 1개 획득</td><td><strong>35</strong></td><td>아젠다 카드 1장 뽑기</td></tr>
+          <tr><td><strong>12</strong></td><td>저장고에서 자원 1개 획득</td><td><strong>36</strong></td><td>진열대에서 가족 또는 휴식 설계도 1장 획득</td></tr>
+          <tr><td><strong>13</strong></td><td>광고 3개 획득</td><td><strong>37</strong></td><td>진열대에서 가족 또는 모험 설계도 1장 획득</td></tr>
+          <tr><td><strong>14</strong></td><td>돈 1개 획득</td><td><strong>38</strong></td><td>식량 2개 획득</td></tr>
+          <tr><td><strong>15</strong></td><td>광고 2개 획득</td><td><strong>39</strong></td><td>진열대의 모든 아젠다 카드에 표시된 자원 획득</td></tr>
+          <tr><td><strong>16</strong></td><td>크루즈 여행 홍보 행동 1회 수행</td><td><strong>40</strong></td><td>아젠다 덱 맨 위 공개 → 표시 자원 개인 최대치까지 보충 후 카드 버림</td></tr>
+          <tr><td><strong>17</strong></td><td>평판 3 획득</td><td><strong>41</strong></td><td>연료 1개 획득</td></tr>
+          <tr><td><strong>18</strong></td><td>저장고 트랙에서 가장 낮은 자원 최대치 보충 (동점 선택, 돈·평판 정상 획득)</td><td><strong>42</strong></td><td>저장고 트랙에서 최대치 아닌 자원 중 가장 높은 자원 최대치 보충 (돈·평판 정상)</td></tr>
+          <tr><td><strong>19</strong></td><td>서로 다른 색상 손님 최대 2명에게 크루즈 홍보 (광고 정상 지불)</td><td><strong>43</strong></td><td>평판 1 + 자원 1개 획득</td></tr>
+          <tr><td><strong>20</strong></td><td>휴식 손님 1명에게 크루즈 홍보 (광고 정상 지불)</td><td><strong>44</strong></td><td>진열대에서 모험 또는 휴식 설계도 1장 획득</td></tr>
+          <tr><td><strong>21</strong></td><td>평판 4 획득</td><td><strong>45</strong></td><td>서로 다른 자원 2개 + 돈 1개 획득</td></tr>
+          <tr><td><strong>22</strong></td><td>돈 2개 획득</td><td><strong>46</strong></td><td>구획 1개 건설</td></tr>
+          <tr><td><strong>23</strong></td><td>돈 3개 획득</td><td><strong>47</strong></td><td>식량 1개 획득</td></tr>
+          <tr><td><strong>24</strong></td><td>평판 2 획득</td><td><strong>48</strong></td><td>산소 2개 획득</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== TAB 4: 공식 에라타 & FAQ ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+      <div class="exp-banner crimson">
+        <h2 class="exp-title">⚠️ 공식 에라타 (v1.0 → v1.1 정오표) &amp; 공식 FAQ (22건)</h2>
+        <p class="exp-sub">히트게임즈 한국어판 규칙서 v1.0→v1.1(v1.2.6)·회사 기록 v2.2.4 개정 정오표 8건과 공식 규칙서 특이 사례 및 BGG 규칙 명확화 14건을 총정리했습니다.</p>
+      </div>
+
+      <h2 id="sec-errata" class="section-header crimson">🛠️ 14. 한국어판 공식 정오표 (v1.0 → v1.1 수정 사항 8건)</h2>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">에라타 #1</span> 크루즈 여행 홍보 시 평판 획득 조건 수정 (규칙서 p.25)</div>
+        <div class="faq-a"><strong>[v1.0 오기]</strong> "손님이 선호하는 행선지<strong>마다</strong> 평판 1씩"<br><strong>[v1.1 정정]</strong> "크루즈 여행 일정에 손님이 선호하는 행선지가 <strong>포함되어 있다면 평판 1</strong>" — 동일한 선호 행선지가 크루즈 타일에 2개 이상 있더라도 홍보 시 손님 1명당 평판은 <strong>1</strong>만 획득합니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">에라타 #2</span> 자리 부족(사전 판매 손님 미탑승) 벌칙 오기 정정 (규칙서 p.33)</div>
+        <div class="faq-a"><strong>[v1.0 오기]</strong> 특이 사례 설명에 "사전 판매 손님 1명당 <strong>승점 2점씩</strong>을 잃고"<br><strong>[v1.1 정정]</strong> "사전 판매 손님 1명당 <strong>평판 2점씩</strong>을 잃고" — 발사 규칙 본문(p.28)과 동일하게 <strong>평판 -2</strong>가 정확합니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">에라타 #3</span> 평판 0일 때 행동 제한 문구 오기 정정 (규칙서 p.33)</div>
+        <div class="faq-a"><strong>[v1.0 오기]</strong> "승점과 <strong>경험치</strong>가 0인 경우에는..."<br><strong>[v1.1 정정]</strong> "승점과 <strong>평판</strong>이 0인 경우에는 평판을 잃게 만드는 행동을 수행할 수 없습니다."</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">에라타 #4</span> 크루즈 여행 타일 고갈 시 재셔플 규칙 추가 (규칙서 p.29)</div>
+        <div class="faq-a"><strong>[v1.1 추가]</strong> 발사 후 새 크루즈 여행 타일을 보충할 때 <strong>남은 크루즈 여행 타일이 없다면 버림 더미를 섞어 마케팅 트레이에 추가</strong>합니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">에라타 #5</span> 1인 게임(레이첼) 준비 5단계 &amp; 8단계 정정 (규칙서 p.36)</div>
+        <div class="faq-a">• <strong>5단계 (서로 다른 우주선 발사 목표):</strong> v1.0 "쉬움/중간: 3번째, 어려움: 2번째" → v1.1 <strong>"쉬움: 3번째 / 중간·어려움: 2번째 우주선 위쪽"</strong>으로 정정(p.43 난이도 표와 일치).<br>• <strong>8단계 누락 추가:</strong> 설계도 버리기 전에 <strong>"아젠다 카드 덱의 맨 위 카드를 버린 다음"</strong> 숫자 시스템에 따라 설계도를 버립니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">에라타 #6</span> 확장: 진보 — 객실 일치 &amp; 고급 기술 인원별 스킵 안내 (규칙서 p.44)</div>
+        <div class="faq-a">• <strong>객실 일치:</strong> v1.0 "조종실과 객실의 위나 아래" → v1.1 <strong>"조종실의 아래와 엔진의 위에는 객실을 일치시킬 필요가 없습니다"</strong>.<br>• <strong>고급 기술 트랙:</strong> 인원 아이콘이 인쇄된 칸은 1~2인 / 1~3인 게임에서 <strong>건너뜁니다</strong> (기술 마커 = 작은 회색 큐브).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">에라타 #7</span> 확장: 숙박 시설 — 시작 업그레이드 카드 수량 정정 (규칙서 p.46)</div>
+        <div class="faq-a"><strong>[v1.1 정정]</strong> 구성품 목록이 33장 → <strong>24장</strong>으로 수정되었으며, <em>"숙박 시설 확장 1쇄의 경우 시작 업그레이드 카드가 33장입니다"</em> 안내가 추가되었습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-red">에라타 #8</span> 확장: 진보 — 전문가 A.2 전용 규칙 명확화 (회사 기록 p.6)</div>
+        <div class="faq-a"><strong>[v1.1 정정]</strong> 5번째 고급 기술은 "업그레이드되지 않는 것"이 아니라 <strong>"다른 기술과 다른 방식(전문가 2명 고용 또는 휴식 업그레이드)으로 업그레이드"</strong>되며, <strong>"개발품이 있는 기술을 사용하기 위해서만 비용을 지불하므로 다른 플레이어는 비용을 지불해 이 기술을 사용할 수 없습니다."</strong></div>
+      </div>
+
+      <h2 id="sec-faq" class="section-header crimson">❓ 15. 공식 규칙서 특이 사례 Q&amp;A &amp; BGG 공식 명확화 (14건)</h2>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-cyan">공식 FAQ #1</span> 회의를 소집했는데 일꾼 전부가 우주에 나가 있다면?</div>
+        <div class="faq-a">소환할 일꾼이 없으므로 펀딩 보너스는 받지 못하지만, <strong>자신의 개발품이 연결된 장소의 행동 1회는 여전히 수행</strong>할 수 있습니다(네트워크에 본인 개발품이 0개라면 행동도 불가).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-cyan">공식 FAQ #2</span> 평판이 18일 때 평판을 얻거나, 평판이 0일 때 평판을 잃으면?</div>
+        <div class="faq-a">평판 <code>18</code>에서 평판을 얻을 때마다 <strong>승점 +1</strong>, 평판 <code>0</code>에서 평판을 잃을 때마다 <strong>승점 -1</strong>입니다. 승점과 평판이 모두 0이면 평판을 잃는 행동을 수행할 수 없습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-cyan">공식 FAQ #3</span> 평판 지불 보너스는 행동 도중에도 쓸 수 있나요?</div>
+        <div class="faq-a"><strong>네!</strong> 자신의 차례라면 언제든지(차례당 1회) <strong>행동을 수행하는 도중</strong>에도 가능합니다. 예: 크루즈 홍보 중 첫 손님으로 얻은 평판을 즉시 지불해 광고를 받고, 그 광고로 두 번째 손님을 홍보할 수 있습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-cyan">공식 FAQ #4</span> 타인/중립 개발품 대여비 지불 타이밍과 평판 변동은?</div>
+        <div class="faq-a">자신의 차례 중 언제든 지불 가능하며, <strong>지불 시점의 평판 구간</strong>이 적용됩니다. 일단 지불하면 이후 평판이 내려가도 이번 차례 내내 사용 가능하며, 반대로 1번째 행동으로 평판을 7 이상으로 올린 뒤 대여비를 내면 1원으로 절약됩니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-cyan">공식 FAQ #5</span> 발사 시 사전 판매 손님 대신 막바지 판매 손님을 태울 수 있나요?</div>
+        <div class="faq-a"><strong>네.</strong> 단, 태우지 않은 사전 판매 손님 1명마다 <strong>자리 부족 규칙</strong>을 적용해 <code>평판 -2</code>를 잃고 해당 손님을 대기열 맨 위(광고 3) 구역으로 보냅니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-cyan">공식 FAQ #6</span> 게임 종료 시(최종 우주선 전진 후)에도 회사 목표를 달성할 수 있나요?</div>
+        <div class="faq-a"><strong>네.</strong> 3차 연례 총회 직전 마지막 우주선 전진 단계에서 행선지를 방문해 업그레이드 등을 해금한 뒤 조건을 충족한 회사 목표를 달성할 수 있습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-cyan">공식 FAQ #7</span> 아젠다 카드 「보드게임 크루즈 여행」의 작동 방식은?</div>
+        <div class="faq-a">한 객실의 정원을 <strong>3명</strong>으로 늘립니다. 사전 판매는 크루즈당 최대 2명이므로 추가 손님은 발사 시 막바지 판매(광고 지불)로 태워야 하며, 모든 손님용 식량도 정상 지불해야 합니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-cyan">공식 FAQ #8</span> 게임 종료 시 「가족 휴가」 아젠다 카드를 사용할 수 있나요?</div>
+        <div class="faq-a"><strong>네.</strong> 3차 연례 총회 직전 마지막 우주선 전진 단계에서 행선지를 방문할 때 사용할 수 있습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-cyan">공식 FAQ #9</span> 게임 종료 시 「비행 목표 지시계」 기술이나 「시급한 일정」* 카드를 쓸 수 있나요?</div>
+        <div class="faq-a"><strong>아니요.</strong> 둘 다 일반적인 차례의 <strong>1단계(우주선 전진)</strong>에서만 사용할 수 있습니다. (*숙박 시설 확장 포함)</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-cyan">공식 FAQ #10</span> 최종 라운드 시작 전 전원 일꾼 회수 때 회의 소집/회수 아이콘 아젠다 카드를 쓸 수 있나요?</div>
+        <div class="faq-a"><strong>네.</strong> 일꾼 회수 아이콘이 표시된 아젠다 카드는 최종 라운드 시작 전 전원 일꾼 회수 시에도 사용할 수 있습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-cyan">공식 FAQ #11</span> 휴게실에 일꾼이 0명일 때도 「PAL 9001」* 아젠다 카드로 발사할 수 있나요?</div>
+        <div class="faq-a"><strong>네.</strong> 휴게실에 일꾼이 하나도 없어도 「PAL 9001」(*숙박 시설 확장)을 사용해 우주선을 발사할 수 있습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-cyan">공식 FAQ #12</span> 구성품이 고갈되면 어떻게 처리하나요? (4종 정리)</div>
+        <div class="faq-a">• <strong>조종실/엔진 &amp; 설계도:</strong> 수량 제한(진열대 빈칸은 비워둠; 설계도는 버림 더미 셔플 후에도 없으면 획득 불가).<br>• <strong>업그레이드 토큰:</strong> 8개 모두 소진 시 일정 편성·발사는 가능하되 토큰 뒤집기·적재 생략.<br>• <strong>돈 &amp; 광고:</strong> 수량 무제한(대체품 사용 가능).<br>• <strong>손님:</strong> 수량 제한(발사 후 대기열 보충 시 해당 색이 없으면 원하는 색 추가).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">BGG 공식 FAQ #13</span> 설계도(5장)와 아젠다 카드(5장) 보유 한도는 언제 체크하나요?</div>
+        <div class="faq-a"><strong>자신의 차례 종료 시에만</strong> 체크합니다. 차례 도중에는 5장을 초과해 보유·사용할 수 있습니다. 차례 종료 시 초과한 아젠다 카드는 5장이 될 때까지 버리며 <strong>가능한 만큼 카드에 표시된 자원을 획득</strong>합니다(설계도 초과분은 그냥 버림).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-amber">BGG 공식 FAQ #14</span> 다른 플레이어 차례에 내 일꾼이 밀려났을 때 펀딩 보너스는 언제 받나요?</div>
+        <div class="faq-a">원칙적으로 밀려난 <strong>즉시</strong>(상대방 차례 중) 휴게실로 복귀하며 펀딩 보너스를 선택·획득합니다(규칙서 p.14~15). 단, 디지털(BGA)이나 테이블 진행 속도를 위해 자기 차례 시작 전에 일괄 수령하더라도 밀어낸 플레이어의 의사결정에 영향이 없으면 무방합니다.</div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 5: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <div class="exp-banner">
+        <h2 class="exp-title">📝 하우스 룰 &amp; 플레이 메모</h2>
+        <p class="exp-sub">우리 모임의 하우스 룰, 확장 모듈 조합 기록, 자주 헷갈리는 잔룰 메모를 브라우저에 저장하고 JSON으로 백업/복원할 수 있습니다.</p>
+      </div>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목 (예: 진보+숙박 추천 모듈 조합, 3인 NPC 적용 여부)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">📤 JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">📥 JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 클릭 시 자동 탭 전환
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', e => {
+          const href = link.getAttribute('href');
+          if (href && href.startsWith('#')) {
+            const target = document.getElementById(href.substring(1));
+            if (target) {
+              e.preventDefault();
+              const parentTab = target.closest('.tab-content');
+              if (parentTab) switchTab(parentTab.id);
+              history.replaceState(null, '', href);
+              setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 단축키
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'galactic_cruise_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `galactic_cruise_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

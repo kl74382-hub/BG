@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>갬블러x갬블! (Gambler × Gamble!) – 통합 웹 매뉴얼 &amp; 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f1f5f9;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #fef08a;
+      border-color: #047857;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #064e3b;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #022c22;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #065f46;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-gambler {
+      background: #ecfdf5;
+      color: #064e3b;
+      border: 1px solid #6ee7b7;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #047857;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(4, 120, 87, 0.16);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #064e3b;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #ecfdf5;
+      border-color: #047857;
+      color: #064e3b;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f8fafc;
+      color: #064e3b;
+      border-color: #34d399;
+    }
+    .tab-btn.active {
+      background: #064e3b;
+      color: #fef08a;
+      border-color: #064e3b;
+      box-shadow: 0 2px 8px rgba(6, 78, 59, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #9f1239;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #064e3b;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #064e3b;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.emerald  { background: #ecfdf5; color: #064e3b; border-color: #6ee7b7; }
+    .pill.burgundy { background: #fff1f2; color: #881337; border-color: #fda4af; }
+    .pill.gold     { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .pill.slate    { background: #f1f5f9; color: #1e293b; border-color: #cbd5e1; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #ecfdf5;
+      border-color: #047857;
+      color: #064e3b;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #064e3b;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #047857;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.burgundy {
+      color: #881337;
+      border-bottom-color: #be123c;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #064e3b;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: linear-gradient(135deg, #022c22 0%, #064e3b 55%, #881337 100%);
+      color: #ffffff;
+      padding: 13px 14px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 88px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 12.2px; color: #fef08a; }
+    .flow-node span { font-size: 10.8px; color: #f8fafc; line-height: 1.35; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 14px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    .rule-table th {
+      background: #064e3b;
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .rule-table .td-center { text-align: center; }
+    .row-emerald td  { background: #ecfdf5 !important; }
+    .row-gold td     { background: #fffbeb !important; }
+    .row-burgundy td { background: #fff1f2 !important; }
+    .row-slate td    { background: #f1f5f9 !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-left: 4px solid #047857;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #064e3b;
+    }
+    .warn-box {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-left: 4px solid #be123c;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #881337;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-emerald  { color: #065f46; font-weight: 800; }
+    .c-gold     { color: #92400e; font-weight: 800; }
+    .c-burgundy { color: #9f1239; font-weight: 800; }
+    .c-slate    { color: #0f172a; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-emerald  { background: #d1fae5; color: #064e3b; border: 1px solid #6ee7b7; }
+    .bt-gold     { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .bt-burgundy { background: #ffe4e6; color: #881337; border: 1px solid #fda4af; }
+    .bt-dark     { background: #1e293b; color: #fef08a; border: 1px solid #0f172a; }
+    .bt-slate    { background: #e2e8f0; color: #1e293b; border: 1px solid #94a3b8; }
+
+    /* 숫자 뱃지 */
+    .num-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 6px;
+      font-weight: 900;
+      font-size: 12.5px;
+      color: #ffffff;
+    }
+    .nc-low  { background: #0f766e; }
+    .nc-win  { background: #881337; color: #fef08a; }
+    .nc-mid  { background: #1d4ed8; }
+    .nc-high { background: #92400e; color: #fef08a; }
+
+    /* 2단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #064e3b;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 다크 배너 / 강조 카드 (고대비 명시적 색상) */
+    .casino-banner {
+      background: linear-gradient(135deg, #022c22 0%, #064e3b 60%, #881337 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 14px 0 18px 0;
+    }
+    .casino-banner h3.banner-title {
+      margin: 0 0 6px 0;
+      font-size: 17px;
+      font-weight: 900;
+      color: #fef08a;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .casino-banner p {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f8fafc;
+    }
+
+    .mode-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .mode-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .mode-header.buy   { background: linear-gradient(135deg, #064e3b 0%, #047857 100%); }
+    .mode-header.super { background: linear-gradient(135deg, #881337 0%, #be123c 100%); }
+    .mode-header h4.mode-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      border: none;
+      padding: 0;
+    }
+    .mode-header .mode-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fef08a;
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+    }
+    .mode-body {
+      padding: 10px 13px;
+      font-size: 12.8px;
+    }
+
+    /* FAQ 카드 */
+    .faq-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .faq-q {
+      background: #f8fafc;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #064e3b;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #064e3b;
+      color: #ffffff;
+      outline: 2px solid #10b981;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #047857;
+      box-shadow: 0 0 0 2px rgba(4, 120, 87, 0.14);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #064e3b;
+      color: #ffffff;
+      border: 1px solid #022c22;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #065f46; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #ecfdf5; border-color: #047857; color: #064e3b; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #064e3b;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #064e3b; }
+    .btn-delete-note {
+      border: 1px solid #fecdd3;
+      background: #fff1f2;
+      color: #9f1239;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #ffe4e6; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .casino-banner, .mode-header, .rule-table th,
+      .info-box, .warn-box, .tip-box, .badge-type, .pill, .num-chip,
+      .row-emerald td, .row-gold td, .row-burgundy td, .row-slate td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="GamblerXGamble_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-gambler">🎰 갬블러x갬블!</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·갬블러·당첨 불발·FAQ 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-faq">
+      <span>⚠️ 공식 에라타 &amp; FAQ</span>
+      <span class="tab-count">7</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">🎰 갬블러x갬블! (Gambler × Gamble!)</h1>
+      <p class="game-hero-subtitle">
+        카지노를 파산시킬 15억 달러를 노려라! 9명의 갬블러를 고용하고, 전원 운명 카드 합계와 시작 플레이어의 ±1 조작으로 당첨 숫자를 적중시키는 고밀도 심리전·블러핑 카드 게임.
+      </p>
+      <div class="meta-pills">
+        <span class="pill emerald">👥 3~4인</span>
+        <span class="pill emerald">⏱️ 15~30분</span>
+        <span class="pill slate">🎂 만 10세 이상</span>
+        <span class="pill gold">🧠 심리전 · 동시선택 · 블러핑</span>
+        <span class="pill burgundy">✍️ 미야노 카야 (Group SNE / 엠티에스 게임즈)</span>
+        <span class="pill slate">📘 한국어판 규칙서 v1.0</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-overview" class="chip-link">1. 개요 &amp; 구성품</a>
+        <a href="#sec-setup" class="chip-link">2. 게임 준비</a>
+        <a href="#sec-round" class="chip-link">3. 라운드 7단계</a>
+        <a href="#sec-gamblers" class="chip-link">4. 갬블러 도감 &amp; 슈퍼 모드</a>
+        <a href="#sec-bust" class="chip-link">5. 당첨 불발 &amp; 운명 카드</a>
+        <a href="#sec-endgame" class="chip-link">6. 게임 종료 &amp; 승리</a>
+        <a href="#sec-example" class="chip-link">7. 플레이 예시 &amp; 조언</a>
+        <a href="#sec-faq" class="chip-link">⚠️ 규칙 명확화 &amp; FAQ</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content">
+
+      <!-- 1. 개요 및 구성품 -->
+      <h2 id="sec-overview" class="section-header">1. 게임 개요 및 구성품</h2>
+      <p>
+        플레이어들은 카지노를 파산시키기 위해 9명의 갬블러를 고용합니다. 매 라운드 전원이 내려놓은 <strong>「운명 카드」의 숫자 합계(± 시작 플레이어 보정)</strong>가 자신이 고용한 갬블러의 <strong>「당첨 숫자」</strong>와 일치하면 해당 갬블러가 승리하여 돈 칩을 벌어옵니다. 누군가가 <strong>15칩(15억 달러) 이상</strong>을 모으거나, 특수 카드 <strong>4(또는 슈퍼 모드 8)</strong>를 적중시키면 즉시 게임이 종료됩니다.
+      </p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:24%;">구분</th>
+            <th style="width:16%;" class="td-center">수량</th>
+            <th>세부 구성</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>운명 카드</strong></td>
+            <td class="td-center"><strong>14장</strong></td>
+            <td><code>0</code>, <code>1</code>, <code>2</code> 각 <strong>4장</strong> / <code>3</code> <strong>2장</strong> (라운드마다 손패에서 1장 선택·공개 후 회수)</td>
+          </tr>
+          <tr>
+            <td><strong>갬블러 카드</strong></td>
+            <td class="td-center"><strong>24장</strong></td>
+            <td><code>1</code>, <code>2</code>, <code>3</code> 각 <strong>5장</strong> / <code>4(슈퍼 8)</code> <strong>1장</strong> / <code>5</code>, <code>6</code>, <code>7</code>, <code>9</code> 각 <strong>2장</strong> (양면: 앞면 일반 / 뒷면 슈퍼 모드)</td>
+          </tr>
+          <tr>
+            <td><strong>특수 카드</strong></td>
+            <td class="td-center"><strong>2장</strong></td>
+            <td><strong>시작 플레이어 카드 1장</strong>(양면 <code>+1</code> / <code>-1</code>), <strong>당첨 불발 카드 1장</strong></td>
+          </tr>
+          <tr>
+            <td><strong>돈 칩</strong></td>
+            <td class="td-center"><strong>28개</strong></td>
+            <td><strong>1칩(하얀색)</strong> 20개 + <strong>5칩(노란색)</strong> 8개 (총 60칩 가치 · 언제든 1칩 5개 ↔ 5칩 1개 자유 환전)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 2. 게임 준비 -->
+      <h2 id="sec-setup" class="section-header">2. 게임 준비 (6단계)</h2>
+      <ol>
+        <li><strong>갬블러 카드 배치:</strong> 갬블러 카드를 당첨 숫자별로 모아 앞면(일반 모드)이 보이도록 테이블 중앙에 숫자 순서대로 배치합니다. <br><span style="color:#475569; font-size:12.5px;">(배치 예시: 상단 <code>5</code>·<code>6</code>·<code>7</code>·<code>9</code> / 중단 <code>4</code> / 하단 <code>1</code>·<code>2</code>·<code>3</code>)</span></li>
+        <li><strong>공용 공급처 준비:</strong> 돈 칩, 운명 카드 <code>2</code>·<code>3</code>, 당첨 불발 카드를 모든 플레이어의 손이 닿기 쉬운 곳에 모아둡니다.</li>
+        <li><strong>시작 손패 분배:</strong> 각 플레이어는 운명 카드 <code>0</code>, <code>1</code>을 <strong>1장씩</strong> 받습니다. 3인 플레이 시 남는 <code>0</code>, <code>1</code> 카드는 사용하지 않으므로 박스에 돌려놓습니다.</li>
+        <li><strong>시작 플레이어 결정:</strong> 가장 갬블러 같은 플레이어(또는 원하는 방법)가 시작 플레이어가 되어 <strong>시작 플레이어 카드</strong>를 받습니다.</li>
+        <li><strong>시작 소지금 분배 (시계 방향):</strong>
+          <div style="margin-top:5px; display:flex; gap:6px; flex-wrap:wrap;">
+            <span class="badge-type bt-slate">1번(선): 1칩</span>
+            <span class="badge-type bt-slate">2번: 1칩</span>
+            <span class="badge-type bt-gold">3번: 2칩</span>
+            <span class="badge-type bt-gold">4번(4인 시): 2칩</span>
+          </div>
+        </li>
+        <li><strong>시작 갬블러 카드 2장 스네이크 드래프트 (무료):</strong>
+          <ul>
+            <li><strong>1차 (시계 방향):</strong> 시작 플레이어부터 시계 방향으로 갬블러 카드 <code>1</code>, <code>2</code>, <code>3</code> 중 원하는 1장을 골라 자기 앞에 <strong>앞면(일반 모드)</strong>으로 내려놓습니다.</li>
+            <li><strong>2차 (시계 반대 방향):</strong> 마지막 플레이어(시작 플레이어의 오른쪽)부터 역순으로 <code>1</code>, <code>2</code>, <code>3</code> 중 1장을 추가로 받습니다.</li>
+          </ul>
+        </li>
+      </ol>
+      <div class="warn-box">
+        <strong>⚠️ 시작 갬블러 선택 주의사항:</strong> 초기 2장을 고를 때는 <strong>비용을 지불하지 않으며</strong>, <strong>동일한 숫자 2장을 고를 수 없습니다.</strong> 따라서 시작 조합은 <code>1&amp;2</code>, <code>1&amp;3</code>, <code>2&amp;3</code> 중 하나만 가능합니다. (단, 게임 시작 이후 구입할 때는 같은 당첨 숫자의 갬블러 카드를 여러 장 보유할 수 있습니다.)
+      </div>
+
+      <!-- 3. 라운드 진행 7단계 -->
+      <h2 id="sec-round" class="section-header">3. 라운드 진행 순서 (7단계)</h2>
+
+      <div class="flow-bar">
+        <div class="flow-node"><strong>① 선 카드 공개</strong><span>운명 카드 1장<br>앞면 배치</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>② 타인 비공개</strong><span>운명 카드 1장<br>뒷면 배치</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>③ 선 ±1 조작</strong><span>선택: 1칩 지불<br>+1 또는 -1</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>④ 공개 &amp; 합산</strong><span>승리 갬블러 판정<br>또는 당첨 불발</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>⑤ 수입 &amp; 종료</strong><span>보유자 전원 수입<br>즉시 종료 체크</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>⑥ 선 전용 행동</strong><span>1장 구입 OR<br>슈퍼 모드 전환</span></div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node"><strong>⑦ 선 넘김</strong><span>왼쪽으로 이동<br>다음 라운드</span></div>
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:14%;" class="td-center">단계</th>
+            <th style="width:24%;">행동</th>
+            <th>세부 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-center"><strong>1단계</strong></td>
+            <td><strong>시작 플레이어<br>운명 카드 공개</strong></td>
+            <td>시작 플레이어는 손패에서 원하는 운명 카드 1장을 선택해 자기 앞에 <strong>「앞면(공개)」</strong>으로 내려놓습니다. (초반에는 <code>0</code> 또는 <code>1</code>, 추후 <code>2</code>·<code>3</code> 획득 시 선택 가능)</td>
+          </tr>
+          <tr>
+            <td class="td-center"><strong>2단계</strong></td>
+            <td><strong>다른 플레이어<br>운명 카드 비공개</strong></td>
+            <td>나머지 플레이어도 손패에서 운명 카드 1장을 선택해 자기 앞에 <strong>「뒷면(비공개)」</strong>으로 내려놓습니다.<br>• 내려놓은 카드에 대해 발언·블러핑·토론하는 것은 자유지만, <strong>카드를 직접 보여줘서는 안 되며</strong> 모든 대화는 전원에게 공개된 곳에서 진행해야 합니다.</td>
+          </tr>
+          <tr class="row-gold">
+            <td class="td-center"><strong>3단계</strong></td>
+            <td><strong>시작 플레이어<br>±1 조작 (선택)</strong></td>
+            <td>전원이 운명 카드를 내려놓은 뒤, 시작 플레이어는 원한다면 자기 소지금 중 <strong>1칩</strong>을 시작 플레이어 카드의 <strong><code>+1</code> 면 또는 <code>-1</code> 면</strong> 위에 올려놓을 수 있습니다.<br>• 시작 플레이어만 가능하며, 사용하지 않아도 됩니다.<br>• <strong>한 번 놓은 칩은 돌려받을 수 없으며</strong>, 2칩 이상 놓을 수 없습니다.</td>
+          </tr>
+          <tr>
+            <td class="td-center"><strong>4단계</strong></td>
+            <td><strong>동시 공개 및<br>승리 갬블러 판정</strong></td>
+            <td>뒷면으로 낸 운명 카드를 모두 동시에 공개하여 숫자를 합산합니다. 3단계에서 <code>+1</code>/<code>-1</code>을 사용했다면 <strong>반드시 결과에 가감</strong>합니다.<br>• 최종 수치와 일치하는 당첨 숫자가 이번 라운드의 <strong>「승리 갬블러」</strong>가 됩니다.<br>• 승리 갬블러 카드를 <strong>아무도 보유하고 있지 않다면 <span class="c-burgundy">「갬블러 당첨 불발」</span></strong>이 발생합니다.</td>
+          </tr>
+          <tr class="row-emerald">
+            <td class="td-center"><strong>5단계</strong></td>
+            <td><strong>수입 획득 및<br>게임 종료 확인</strong></td>
+            <td>승리 갬블러를 보유한 <strong>모든 플레이어</strong>가 공급처에서 카드에 적힌 수입만큼 돈 칩을 받습니다.<br>• 같은 숫자의 승리 갬블러를 <strong>여러 장</strong> 보유했다면 <strong>각 카드마다 한 번씩</strong> 모두 수령합니다.<br>• <strong>슈퍼 모드 해제:</strong> 슈퍼 모드로 승리한 카드는 수입을 받은 뒤 <strong>일반 모드(앞면)</strong>로 되돌립니다.<br>• <strong>즉시 종료 판정:</strong> 5단계가 끝난 순간 <strong>종료 조건 Ⅰ 또는 Ⅱ</strong>를 만족하면 <strong>즉시 게임 종료!</strong></td>
+          </tr>
+          <tr>
+            <td class="td-center"><strong>6단계</strong></td>
+            <td><strong>시작 플레이어<br>전용 행동 (택1)</strong></td>
+            <td>종료되지 않았다면, <strong>시작 플레이어만</strong> 아래 두 행동 중 하나를 수행할 수 있습니다(안 할 수도 있음):<br>① <strong>갬블러 카드 구입</strong> (라운드당 1장) &nbsp;/&nbsp; ② <strong>슈퍼 모드 전환</strong> (보유 숫자 1종 전체 뒤집기)</td>
+          </tr>
+          <tr>
+            <td class="td-center"><strong>7단계</strong></td>
+            <td><strong>다음 라운드 준비</strong></td>
+            <td>시작 플레이어 카드를 <strong>왼쪽 플레이어(시계 방향)</strong>에게 넘깁니다. 각자 낸 운명 카드는 손패로 회수하고, 3단계에서 사용된 1칩은 공급처로 반납한 뒤 다음 라운드를 시작합니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 4. 갬블러 카드 도감 & 슈퍼 모드 -->
+      <h2 id="sec-gamblers" class="section-header">4. 갬블러 카드 도감 &amp; 슈퍼 모드</h2>
+      <p>
+        모든 갬블러 카드는 <strong>앞면(일반 모드)</strong>과 <strong>뒷면(슈퍼 모드)</strong>의 양면으로 구성되어 있습니다. 고번호 카드는 구입 비용이 높지만 수입이 크고, 구매 시 더 큰 숫자의 <strong>운명 카드</strong>를 해금해 판세를 뒤집을 수 있습니다.
+      </p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th class="td-center" style="width:12%;">당첨 숫자</th>
+            <th class="td-center" style="width:9%;">장수</th>
+            <th class="td-center" style="width:11%;">구입 비용</th>
+            <th class="td-center" style="width:14%;">일반 수입</th>
+            <th class="td-center" style="width:15%;">슈퍼 수입</th>
+            <th class="td-center" style="width:15%;">운명 카드 획득</th>
+            <th>특징 및 전략 포인트</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-center"><span class="num-chip nc-low">1</span></td>
+            <td class="td-center">5장</td>
+            <td class="td-center"><strong>1칩</strong></td>
+            <td class="td-center"><strong>3칩</strong></td>
+            <td class="td-center"><span class="c-burgundy">5칩</span></td>
+            <td class="td-center">-</td>
+            <td>저비용 카드 중 최고 효율! 초반 자금 확보의 핵심</td>
+          </tr>
+          <tr>
+            <td class="td-center"><span class="num-chip nc-low">2</span></td>
+            <td class="td-center">5장</td>
+            <td class="td-center"><strong>1칩</strong></td>
+            <td class="td-center"><strong>2칩</strong></td>
+            <td class="td-center"><span class="c-burgundy">4칩</span></td>
+            <td class="td-center">-</td>
+            <td>초반 출현 빈도가 가장 높은 안정적 수입원</td>
+          </tr>
+          <tr>
+            <td class="td-center"><span class="num-chip nc-low">3</span></td>
+            <td class="td-center">5장</td>
+            <td class="td-center"><strong>1칩</strong></td>
+            <td class="td-center"><strong>2칩</strong></td>
+            <td class="td-center"><span class="c-burgundy">4칩</span></td>
+            <td class="td-center">-</td>
+            <td>초~중반 합계 구간. <code>+1</code> 조작과 연계 시 강력</td>
+          </tr>
+          <tr class="row-burgundy">
+            <td class="td-center"><span class="num-chip nc-win">4 ➡ 8</span></td>
+            <td class="td-center"><strong>1장</strong></td>
+            <td class="td-center"><strong>10칩</strong></td>
+            <td class="td-center"><span class="c-burgundy">4 적중 시<br>즉시 승리!</span></td>
+            <td class="td-center"><span class="c-burgundy">8 적중 시<br>즉시 승리!</span></td>
+            <td class="td-center"><span class="badge-type bt-burgundy">슈퍼 전환 시 2</span></td>
+            <td>유일한 1장 카드! 일반 <code>4</code>, 슈퍼 모드 전환 시 <code>8</code>로 변경. 미보유 시 첫 슈퍼 전환 때 운명 카드 <code>2</code> 획득</td>
+          </tr>
+          <tr class="row-emerald">
+            <td class="td-center"><span class="num-chip nc-mid">5</span></td>
+            <td class="td-center">2장</td>
+            <td class="td-center"><strong>3칩</strong></td>
+            <td class="td-center"><strong>3칩</strong></td>
+            <td class="td-center"><span class="c-burgundy">6칩</span></td>
+            <td class="td-center"><span class="badge-type bt-emerald">운명 카드 2</span></td>
+            <td>중반 전환점. <code>2</code> 해금으로 판 전체 합계 범위를 확장</td>
+          </tr>
+          <tr class="row-emerald">
+            <td class="td-center"><span class="num-chip nc-mid">6</span></td>
+            <td class="td-center">2장</td>
+            <td class="td-center"><strong>3칩</strong></td>
+            <td class="td-center"><strong>4칩</strong></td>
+            <td class="td-center"><span class="c-burgundy">7칩</span></td>
+            <td class="td-center"><span class="badge-type bt-emerald">운명 카드 2</span></td>
+            <td>3칩 비용에 4칩(슈퍼 7칩) 고수익. 다수 <code>2</code> 보유 시 노릴 만함</td>
+          </tr>
+          <tr class="row-emerald">
+            <td class="td-center"><span class="num-chip nc-mid">7</span></td>
+            <td class="td-center">2장</td>
+            <td class="td-center"><strong>3칩</strong></td>
+            <td class="td-center"><strong>5칩</strong></td>
+            <td class="td-center"><span class="c-burgundy">8칩</span></td>
+            <td class="td-center"><span class="badge-type bt-emerald">운명 카드 2</span></td>
+            <td>슈퍼 모드 적중 시 단숨에 8칩! 후반부 역전 카드</td>
+          </tr>
+          <tr class="row-gold">
+            <td class="td-center"><span class="num-chip nc-high">9</span></td>
+            <td class="td-center">2장</td>
+            <td class="td-center"><strong>6칩</strong></td>
+            <td class="td-center"><strong>6칩</strong></td>
+            <td class="td-center"><span class="c-burgundy">10칩</span></td>
+            <td class="td-center"><span class="badge-type bt-gold">운명 카드 3</span></td>
+            <td><strong>운명 카드 <code>3</code>을 얻는 유일한 수단!</strong> 슈퍼 시 10칩 대박</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>⚔️ 6단계 시작 플레이어 행동 비교 (구입 vs 슈퍼 모드 전환)</h3>
+      <div class="grid-2">
+        <div class="mode-card">
+          <div class="mode-header buy">
+            <h4 class="mode-title">🛒 A. 갬블러 카드 구입</h4>
+            <span class="mode-badge">라운드당 1장</span>
+          </div>
+          <div class="mode-body">
+            <ul>
+              <li>중앙 공급처에서 원하는 갬블러 카드 <strong>1장</strong>의 비용을 지불하고 자기 앞에 <strong>앞면(일반 모드)</strong>으로 배치합니다.</li>
+              <li><strong>※ 슈퍼 모드 동기화 예외:</strong> 새로 산 카드의 당첨 숫자가 <strong>이미 자신의 앞에 슈퍼 모드로 놓여 있는 카드의 숫자와 같다면</strong>, 즉시 <strong>뒷면(슈퍼 모드 면)</strong>으로 내려놓습니다!</li>
+              <li><code>5</code>·<code>6</code>·<code>7</code> 구입 시 운명 카드 <code>2</code>, <code>9</code> 구입 시 운명 카드 <code>3</code>을 획득합니다(각 1장 상한).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mode-card">
+          <div class="mode-header super">
+            <h4 class="mode-title">🔥 B. 슈퍼 모드 전환</h4>
+            <span class="mode-badge">비용 무료</span>
+          </div>
+          <div class="mode-body">
+            <ul>
+              <li>구입을 포기하는 대신, 자신이 보유한 당첨 숫자 중 <strong>하나의 숫자</strong>를 고릅니다.</li>
+              <li>자신의 앞에 있는 <strong>그 숫자의 갬블러 카드 「전부」</strong>를 뒷면(슈퍼 모드)으로 뒤집습니다. (서로 다른 숫자를 동시에 뒤집을 수 없음)</li>
+              <li><strong>※ 당첨 시 해제:</strong> 슈퍼 모드 카드가 승리 갬블러가 되면 수입을 받은 직후 <strong>일반 모드(앞면)</strong>로 다시 뒤집습니다.</li>
+              <li><strong>※ 카드 4 → 8:</strong> <code>4</code>를 슈퍼 모드로 뒤집으면 당첨 숫자가 <code>8</code>이 되며, 운명 카드 <code>2</code>가 없다면 이때 1장 획득합니다.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. 당첨 불발 & 운명 카드 획득 -->
+      <h2 id="sec-bust" class="section-header burgundy">5. 갬블러 당첨 불발 &amp; 운명 카드 획득</h2>
+
+      <div class="casino-banner">
+        <h3 class="banner-title">💥 갬블러 당첨 불발 (선두 견제 메커니즘)</h3>
+        <p>
+          4단계 최종 합계에 해당하는 <strong>승리 갬블러 카드를 보유한 플레이어가 아무도 없는 경우</strong> 즉시 발동합니다!
+        </p>
+      </div>
+
+      <ol>
+        <li><strong>피해 대상 선정:</strong> 그 시점에서 <strong>가장 많은 돈 칩을 보유한 플레이어</strong>가 피해를 받습니다. 최다 보유자가 <strong>동률</strong>이라면 <strong>동률인 플레이어 전원</strong>이 모두 피해를 받습니다.</li>
+        <li><strong>절반 압수 (소수점 버림):</strong> 피해자는 현재 보유한 돈 칩의 <strong>절반(<code>⌊보유 칩 ÷ 2⌋</code>, 소수점 버림)</strong>을 테이블의 <strong>당첨 불발 카드</strong> 위에 놓습니다.</li>
+        <li><strong>균등 분배 발동:</strong> 당첨 불발 카드 위에 놓인 총 돈 칩이 <strong>「플레이어 인원수 이상」</strong>이 되는 순간, <strong>피해자를 포함한 플레이어 전원에게 균등하게 분배</strong>합니다. 나누고 남은 자투리 칩은 당첨 불발 카드 위에 그대로 남겨둡니다.</li>
+      </ol>
+
+      <div class="grid-2">
+        <div class="info-box" style="margin:0;">
+          <strong>📘 공식 불발 처리 예시 (4인 게임)</strong><br>
+          진희가 최다 돈 칩(<strong>11칩</strong>)을 보유한 상태에서 당첨 불발 발생!<br>
+          ① 진희는 <code>11 ÷ 2 = 5.5</code> → 소수점 버림으로 <strong>5칩</strong>을 당첨 불발 카드에 지불 (진희 잔액 6칩).<br>
+          ② 카드 위 <strong>5칩 ≥ 4명</strong>이므로 진희 포함 전원 <strong>1칩씩</strong> 획득 (진희 최종 7칩).<br>
+          ③ 남은 <strong>1칩</strong>은 당첨 불발 카드 위에 그대로 남습니다.
+        </div>
+        <div class="warn-box" style="margin:0;">
+          <strong>⚠️ 시작 플레이어 ±1 칩 제외 규칙!</strong><br>
+          당첨 불발 발생 시, 3단계에서 시작 플레이어 카드의 <code>+1</code> 또는 <code>-1</code> 면에 올려놓은 1칩은 <strong>소지금으로 취급하지 않습니다!</strong><br>
+          따라서 선 플레이어가 칩을 너무 많이 갖고 있다면, 일부러 1칩을 사용해 소지금을 1 줄여 <strong>당첨 불발 대상(1위)에서 벗어나는 전략</strong>도 가능합니다.
+        </div>
+      </div>
+
+      <h3>🃏 운명 카드 2와 3 획득 규칙</h3>
+      <ul>
+        <li><strong>획득 조건:</strong> <code>획득!</code> 아이콘이 붙은 갬블러 카드를 구입할 때 해당 운명 카드를 공급처에서 가져와 손패에 추가합니다.
+          <ul>
+            <li><strong>운명 카드 <code>2</code>:</strong> 갬블러 <code>5</code>, <code>6</code>, <code>7</code> 구입 시 / 또는 갬블러 <code>4</code>를 처음 슈퍼 모드(<code>8</code>)로 전환할 때.</li>
+            <li><strong>운명 카드 <code>3</code>:</strong> 갬블러 <code>9</code> 구입 시 (유일한 획득 경로!).</li>
+          </ul>
+        </li>
+        <li><strong>보유 상한:</strong> 플레이어 1명이 추가로 보유할 수 있는 운명 카드 <code>2</code>와 <code>3</code>은 <strong>각각 최대 1장씩</strong>입니다. (이미 <code>2</code>를 가진 상태에서 다른 <code>5</code>·<code>6</code>·<code>7</code>을 사거나 <code>4</code>를 뒤집어도 추가 <code>2</code>를 받지 못함)</li>
+        <li><strong>사용 시점:</strong> 획득한 운명 카드는 다음 라운드의 1단계 또는 2단계부터 즉시 선택하여 낼 수 있습니다.</li>
+      </ul>
+
+      <!-- 6. 게임 종료 & 승리 조건 -->
+      <h2 id="sec-endgame" class="section-header">6. 게임 종료 &amp; 승리 조건</h2>
+      <p>
+        <strong>게임 진행 5단계(수입 획득)가 끝난 순간</strong>, 아래 두 조건 중 <strong>하나 이상</strong>을 만족하면 게임이 즉시 종료됩니다. (6·7단계 미진행)
+      </p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width:18%;" class="td-center">종료 조건</th>
+            <th style="width:42%;">발동 기준</th>
+            <th>승리자 판정 및 타이브레이커</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-burgundy">
+            <td class="td-center"><span class="badge-type bt-burgundy">조건 Ⅰ (특수 승리)</span></td>
+            <td>누군가가 갬블러 카드 <strong><code>4</code>(일반)</strong>를 보유한 상태에서 <code>4</code>가 승리 갬블러가 되거나, <strong><code>8</code>(슈퍼 모드)</strong>을 보유한 상태에서 <code>8</code>이 승리 갬블러가 된 경우</td>
+            <td><strong>갬블러 카드 <code>4</code>(또는 <code>8</code>)를 보유한 플레이어가 즉시 게임에서 승리합니다!</strong> (보유 칩 수와 무관)</td>
+          </tr>
+          <tr class="row-gold">
+            <td class="td-center"><span class="badge-type bt-gold">조건 Ⅱ (자금 목표)</span></td>
+            <td>플레이어 중 누군가가 <strong>「15칩(15억 달러)」 이상</strong>의 돈 칩을 보유한 경우</td>
+            <td>
+              <strong>① 가장 많은 돈 칩을 보유한 플레이어 승리</strong><br>
+              ② 동률 시: 보유한 <strong>갬블러 카드 장수가 가장 적은</strong> 플레이어 승리<br>
+              ③ 카드 장수까지 동률이면 <strong>공동 우승</strong>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 7. 플레이 예시 & 작가의 조언 -->
+      <h2 id="sec-example" class="section-header">7. 공식 플레이 예시 &amp; 전략 조언</h2>
+
+      <div class="mini-card" style="margin-bottom:14px;">
+        <h4>🎯 공식 3인 플레이 라운드 예시 (규칙서 p.6)</h4>
+        <ul>
+          <li><strong>보유 갬블러:</strong> 시작 플레이어 <strong>진희</strong>(<code>2</code>, <code>3</code>) / <strong>유정</strong>(<code>1</code>, <code>2</code>) / <strong>서준</strong>(<code>1</code>, <code>3</code>)</li>
+          <li><strong>1~2단계 (운명 카드 제출):</strong> 시작 플레이어 진희가 <strong><code>1</code>을 앞면</strong>으로 공개. 이를 본 유정과 서준이 각자 1장을 뒷면으로 제출.</li>
+          <li><strong>3단계 (진희의 심리전 &amp; ±1 선택):</strong> 진희는 <em>"유정은 낮은 숫자(1·2)뿐이니 <code>0</code>을 냈을 것이고, 서준은 합계가 2가 되면 불리하니 유정이 0을 냈다고 보고 같이 <code>0</code>을 냈을 것(합 1)"</em>이라 추리하여, 합계를 2로 만들기 위해 시작 플레이어 카드의 <strong><code>+1</code> 면에 1칩</strong>을 놓음.</li>
+          <li><strong>4~5단계 (공개 및 반전!):</strong> 공개 결과 유정은 <code>0</code>, 서준은 <strong><code>1</code></strong>을 냈음! (서준은 진희가 <code>+1</code>에 칩을 놓을 것을 역으로 읽고 <code>1</code>을 낸 것!)<br>
+            → 최종 합계: <code>(1 + 0 + 1) + 1 = 3</code> → 승리 갬블러는 <strong><code>3</code></strong>! 진희와 서준이 각각 갬블러 3의 수입인 <strong>2칩씩</strong> 획득.</li>
+        </ul>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-box" style="margin:0;">
+          <strong>👥 3인 플레이 시 주의점 (규칙서 p.9)</strong><br>
+          • 4인 플레이와 <strong>규칙 변경은 전혀 없습니다.</strong><br>
+          • 단, 혼자 갬블러 <code>5</code>를 사더라도 다른 플레이어가 운명 카드 <code>2</code>를 갖기 전에는 최대 합이 <code>2+1+1=4</code>이므로, 자신이 <strong>시작 플레이어가 되어 <code>+1</code>을 써야만</strong> 5가 당첨될 수 있습니다.<br>
+          • 그럼에도 운명 카드 <code>2</code>를 먼저 확보하는 것 자체가 타인 대비 큰 심리적 이점을 제공합니다.
+        </div>
+        <div class="tip-box" style="margin:0;">
+          <strong>💡 작가(미야노 카야)의 조언 (규칙서 p.10)</strong><br>
+          • <strong>슈퍼 모드 과욕 금지:</strong> 같은 숫자를 모아 한꺼번에 슈퍼 모드로 돌리면 폭발적이지만, 다른 플레이어들이 연합해 그 숫자를 피하므로 적당히 활용하세요.<br>
+          • <strong>함정 경계:</strong> 자기 이익만 쫓다 상대의 슈퍼 모드·4/8 승리 함정을 놓치지 않도록 운명 카드를 신중히 내세요.<br>
+          • <strong>불발을 두려워 마세요:</strong> 당첨 불발을 지나치게 피하기보다, 신사적이고 최대한 수상한 느낌으로 심리전을 즐기는 것이 요령입니다!
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ==================== TAB 2: 공식 에라타 & FAQ ==================== -->
+    <div id="tab-faq" class="tab-content" style="display:none;">
+      <h2 id="sec-faq" class="section-header burgundy">⚠️ 공식 규칙 명확화 &amp; FAQ (7선)</h2>
+
+      <div class="info-box">
+        <strong>📌 공식 에라타 확인 현황 (BGG ID: 197071 · Group SNE · 엠티에스 게임즈):</strong><br>
+        그룹SNE 원판 및 엠티에스 게임즈 정식 한국어판 규칙서·카드 구성품에는 <strong>치명적인 공식 에라타(오류 정정)가 보고되어 있지 않습니다.</strong> 아래 7개 항목은 공식 한국어판 규칙서(p.3, p.5, p.7, p.9)의 <strong>「규칙 명확화」 및 「※주의/예외」</strong> 조항을 플레이 중 즉시 확인할 수 있도록 정리한 공식 Q&amp;A입니다.
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-burgundy">Q1 · 규칙서 p.9</span> 당첨 불발이 발생했을 때, 시작 플레이어가 +1 / -1 면에 놓은 1칩도 소지금에 포함되나요?</div>
+        <div class="faq-a"><strong>포함되지 않습니다.</strong> 갬블러 당첨 불발 판정 시, 시작 플레이어 카드의 <code>+1</code> 면이나 <code>-1</code> 면에 올려둔 칩은 소지금으로 취급하지 않습니다. 따라서 시작 플레이어가 칩이 많아 1위라면 일부러 <code>+1</code>이나 <code>-1</code>을 사용해 당첨 불발 피해 대상에서 벗어나는 플레이도 가능합니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-emerald">Q2 · 규칙서 p.5</span> 이미 슈퍼 모드인 갬블러 카드와 같은 숫자의 카드를 새로 구입하면 어느 면으로 놓나요?</div>
+        <div class="faq-a"><strong>뒷면(슈퍼 모드 면)으로 즉시 내려놓습니다.</strong> 원래 구입한 카드는 앞면(일반 모드)으로 배치하지만, 예외적으로 자신이 이미 슈퍼 모드 상태로 보유 중인 갬블러 카드와 당첨 숫자가 일치한다면 구입하자마자 슈퍼 모드 면으로 배치합니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-emerald">Q3 · 규칙서 p.5 &amp; p.9</span> 슈퍼 모드 전환 시, 같은 숫자의 카드 중 일부만 뒤집거나 다른 숫자도 같이 뒤집을 수 있나요?</div>
+        <div class="faq-a"><strong>둘 다 불가합니다.</strong> 「슈퍼 모드 전환」은 자신이 보유한 당첨 숫자 중 <strong>딱 하나의 숫자</strong>를 선택하여, 자기 앞에 있는 <strong>그 숫자의 갬블러 카드 「전부」</strong>를 뒤집어야 합니다. 서로 다른 숫자의 카드는 동시에 뒤집을 수 없습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-emerald">Q4 · 규칙서 p.5</span> 슈퍼 모드 카드가 승리 갬블러가 되면 계속 슈퍼 모드로 유지되나요?</div>
+        <div class="faq-a"><strong>아닙니다.</strong> 슈퍼 모드의 갬블러 카드가 승리 갬블러가 되어 슈퍼 모드 수입을 획득하면, 슈퍼 모드가 종료되고 <strong>다시 앞면(일반 모드)</strong>으로 뒤집습니다. (같은 숫자 슈퍼 모드 카드를 여러 장 보유했다면 모두 수입을 받고 모두 앞면으로 복귀)</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-burgundy">Q5 · 규칙서 p.7</span> 갬블러 카드 4를 구입할 때 운명 카드 2를 받나요, 아니면 슈퍼 모드(8)로 뒤집을 때 받나요?</div>
+        <div class="faq-a"><strong>슈퍼 모드(8)로 처음 뒤집을 때 받습니다.</strong> 앞면(<code>4</code>)에는 획득 아이콘이 없으나, 뒷면(슈퍼 모드 <code>8</code>)에는 <code>획득! 2</code> 아이콘이 있습니다. 플레이어가 운명 카드 <code>2</code>를 아직 보유하지 않은 상태에서 처음으로 이 카드를 슈퍼 모드로 전환했다면 그때 운명 카드 <code>2</code>를 획득합니다. (이미 보유 중이면 추가 획득 불가 — 각 숫자 1장 상한)</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-gold">Q6 · 규칙서 p.3 &amp; p.5</span> 같은 숫자의 갬블러 카드를 여러 장 가질 수 있나요? 당첨 시 수입은 어떻게 받나요?</div>
+        <div class="faq-a"><strong>게임 시작 후 구입으로는 여러 장 보유할 수 있으며, 카드마다 각각 수입을 받습니다.</strong> 단, <strong>게임 준비(초기 2장 드래프트)</strong> 때만 같은 숫자 2장 선택이 금지(<code>1&amp;2</code>, <code>1&amp;3</code>, <code>2&amp;3</code>만 가능)됩니다. 승리 갬블러를 여러 명이 보유한 경우에도 <strong>보유한 모든 플레이어가</strong> 각자 자기 카드 장수만큼 수입을 전부 받습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q"><span class="badge-type bt-slate">Q7 · 규칙서 p.9</span> 운명 카드에 대한 발언·토론 범위와 칩 환전 타이밍은 어떻게 되나요?</div>
+        <div class="faq-a">
+          • <strong>발언 및 토론:</strong> 자신이 뒷면으로 낸 운명 카드에 대해 말하거나(거짓말/블러핑 포함) 타인의 카드를 토론하는 것은 자유입니다. 단, 카드를 직접 보여줘서는 안 되며 <strong>모든 대화는 플레이어 전원이 듣고 볼 수 있는 곳에서</strong> 진행해야 합니다.<br>
+          • <strong>칩 환전:</strong> 게임 중 언제라도 <strong>1칩 5개 ↔ 5칩 1개</strong>로 자유롭게 교환할 수 있습니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header">📝 하우스 룰 &amp; 플레이 메모</h2>
+      <p style="color:#475569; margin-bottom:14px;">
+        브라우저 로컬 스토리지(<code>gambler_x_gamble_user_notes</code>)에 자동 저장됩니다. 모임별 하우스 룰, 심리전 팁, 플레이 기록을 자유롭게 남기고 JSON으로 백업/복원하세요.
+      </p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목을 입력하세요 (예: 3인전 선후공 밸런스 팁)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 자세히 적어두세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">📤 JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">📥 JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div>
+
+  </div>
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'gambler_x_gamble_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `gambler_x_gamble_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>개구리 수프 (Frog Soup) – 통합 웹 매뉴얼 &amp; 박쥐·난이도 변형 참조표 v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #1e293b;
+      background-color: #f0f5f1;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 1. 상단 고정 내비게이션 & 검색창 */
+    .top-nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #bbf7d0;
+      box-shadow: 0 4px 16px rgba(20, 83, 45, 0.10);
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-home:hover {
+      background-color: #1e293b;
+      color: #86efac;
+      border-color: #15803d;
+      transform: translateY(-1px);
+    }
+    .btn-aid {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: #14532d;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #052e16;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-aid:hover {
+      background-color: #166534;
+      color: #fef08a;
+      transform: translateY(-1px);
+    }
+    .badge-frogsoup {
+      background: #f0fdf4;
+      color: #14532d;
+      border: 1px solid #86efac;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      transition: all 0.2s;
+    }
+    .search-box:focus-within {
+      border-color: #15803d;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.18);
+    }
+    .search-icon {
+      font-size: 13px;
+      color: #64748b;
+      user-select: none;
+    }
+    #searchInput {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      width: 100%;
+      min-width: 70px;
+    }
+    .search-count {
+      font-size: 11px;
+      color: #14532d;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .search-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      height: 22px;
+      transition: all 0.15s;
+    }
+    .search-nav-btn:hover:not(:disabled) {
+      background: #f0fdf4;
+      border-color: #15803d;
+      color: #14532d;
+    }
+    .search-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .search-clear-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 2px;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 2. 표준 탭 메뉴 */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 860px;
+      margin: 0 auto 16px auto;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #f0fdf4;
+      color: #14532d;
+      border-color: #4ade80;
+    }
+    .tab-btn.active {
+      background: #14532d;
+      color: #fef08a;
+      border-color: #14532d;
+      box-shadow: 0 2px 8px rgba(20, 83, 45, 0.28);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: #6d28d9;
+      color: #ffffff;
+    }
+
+    /* 3. 메인 카드 컨테이너 */
+    .card {
+      background: #ffffff;
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 30px 34px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(20, 83, 45, 0.07);
+      border: 1px solid #d1fae5;
+    }
+
+    /* 히어로 헤더 */
+    .game-hero {
+      border-bottom: 2.5px solid #14532d;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .game-hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #14532d;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-hero-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .pill.emerald { background: #f0fdf4; color: #14532d; border-color: #86efac; }
+    .pill.purple  { background: #f5f3ff; color: #4c1d95; border-color: #c4b5fd; }
+    .pill.amber   { background: #fffbeb; color: #78350f; border-color: #fcd34d; }
+    .pill.rose    { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+
+    /* 빠른 목차 바로가기 */
+    .shortcut-nav {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shortcut-nav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .shortcut-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-link {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: #f0fdf4;
+      border-color: #15803d;
+      color: #14532d;
+      transform: translateY(-1px);
+    }
+
+    /* 섹션 타이포그래피 */
+    h2.section-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: #14532d;
+      margin: 28px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #15803d;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      scroll-margin-top: 76px;
+    }
+    h2.section-header.purple {
+      color: #4c1d95;
+      border-bottom-color: #6d28d9;
+    }
+    h2.section-header.crimson {
+      color: #7f1d1d;
+      border-bottom-color: #b91c1c;
+    }
+    h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #14532d;
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 10px 0; }
+    ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 흐름 배너 (어두운 배경 고대비 명시) */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #14532d 0%, #166534 52%, #4c1d95 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 110px;
+      flex: 1;
+    }
+    .flow-node strong { font-size: 13px; color: #fef08a; }
+    .flow-node span { font-size: 11.2px; color: #f1f5f9; }
+    .flow-sep { color: #fde047; font-weight: 900; font-size: 16px; }
+
+    /* 표 */
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rule-table th {
+      background: #f0fdf4;
+      color: #14532d;
+      font-weight: 800;
+    }
+    .rule-table.purple-th th {
+      background: #f5f3ff;
+      color: #4c1d95;
+    }
+    .rule-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .row-green td  { background: #f0fdf4 !important; }
+    .row-amber td  { background: #fffbeb !important; }
+    .row-red td    { background: #fef2f2 !important; }
+    .row-purple td { background: #f5f3ff !important; }
+    .row-blue td   { background: #eff6ff !important; }
+
+    /* 콜아웃 박스 */
+    .info-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid #15803d;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #14532d;
+    }
+    .purple-box {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-left: 4px solid #6d28d9;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #3b0764;
+    }
+    .warn-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      color: #78350f;
+    }
+
+    /* 시맨틱 컬러 & 뱃지 */
+    .c-green  { color: #166534; font-weight: 800; }
+    .c-purple { color: #5b21b6; font-weight: 800; }
+    .c-amber  { color: #92400e; font-weight: 800; }
+    .c-red    { color: #b91c1c; font-weight: 800; }
+    .c-blue   { color: #1d4ed8; font-weight: 800; }
+
+    .badge-type {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bt-green  { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+    .bt-purple { background: #ede9fe; color: #4c1d95; border: 1px solid #c4b5fd; }
+    .bt-amber  { background: #fef3c7; color: #78350f; border: 1px solid #fcd34d; }
+    .bt-red    { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .bt-blue   { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+
+    /* 2단·3단 카드 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0 16px 0;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #14532d;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    /* 테마 카드 (어두운 헤더 고대비 명시) */
+    .theme-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .theme-card-header {
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .theme-card-header.emerald { background: linear-gradient(135deg, #14532d 0%, #15803d 100%); }
+    .theme-card-header.purple  { background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%); }
+    .theme-card-header.crimson { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
+    .theme-card-header.slate   { background: linear-gradient(135deg, #1e293b 0%, #334155 100%); }
+    .theme-card-header h3,
+    .theme-card-header h4,
+    .theme-card-header .card-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .theme-card-header .card-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+    }
+    .theme-card-body {
+      padding: 11px 13px;
+      font-size: 12.8px;
+    }
+
+    /* 모듈 배너 (어두운 배경 고대비 명시) */
+    .module-banner {
+      background: linear-gradient(135deg, #3b0764 0%, #5b21b6 55%, #14532d 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .module-banner .module-title {
+      margin: 0 0 6px 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .module-banner .module-sub {
+      margin: 0;
+      font-size: 12.8px;
+      color: #f1f5f9;
+    }
+
+    /* 체크포인트 카드 */
+    .check-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .check-q {
+      background: #f8fafc;
+      padding: 9px 14px;
+      font-weight: 800;
+      color: #14532d;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .check-a {
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    /* 하이라이트 */
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    mark.search-highlight.active-match {
+      background-color: #14532d;
+      color: #ffffff;
+      outline: 2px solid #6d28d9;
+    }
+
+    /* 메모 탭 스타일 */
+    .note-form {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select, .form-textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-select { min-width: 150px; font-weight: 600; }
+    .form-textarea { width: 100%; min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #15803d;
+      box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.16);
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #14532d;
+      color: #ffffff;
+      border: 1px solid #052e16;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #166534; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #f0fdf4; border-color: #15803d; color: #14532d; }
+    .note-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #14532d;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .note-item-title { font-size: 14px; font-weight: 800; color: #14532d; }
+    .btn-delete-note {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-delete-note:hover { background: #fee2e2; }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .note-content-text {
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 18px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .top-nav-bar, .tab-bar, .shortcut-nav, #tab-notes { display: none !important; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .flow-bar, .module-banner, .theme-card-header, .rule-table th,
+      .info-box, .purple-box, .warn-box, .tip-box, .badge-type, .pill,
+      .row-green td, .row-amber td, .row-red td, .row-purple td, .row-blue td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 & 실시간 검색창 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="FrogSoup_player_aid_v1.0_KO.html" class="btn-aid">📄 인쇄용 에이드 v1.0</a>
+        <span class="badge-frogsoup">🐸 Frog Soup</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="규칙·방해물·박쥐·난이도 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled title="이전 결과 (Shift+Enter)">▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled title="다음 결과 (Enter)">▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn" title="검색어 지우기 (Esc)">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 표준 탭 메뉴 바 -->
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="tab-manual">
+      <span>📖 규칙 및 참조표</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-variants">
+      <span>🦇 박쥐 &amp; 난이도 변형</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab-notes">
+      <span>📝 하우스 룰 &amp; 메모</span>
+      <span id="notesBadge" class="tab-count">0</span>
+    </button>
+  </div>
+
+  <!-- 3. 메인 카드 컨테이너 -->
+  <div class="card">
+
+    <!-- 히어로 헤더 -->
+    <div class="game-hero">
+      <h1 class="game-hero-title">
+        <span>🐸 개구리 수프 (Frog Soup)</span>
+      </h1>
+      <p class="game-hero-subtitle">
+        마녀의 저녁 식사가 되기 전에 개구리를 점프시켜 마법 방해물을 정해진 순서대로 넘어뜨리고 보호의 원을 모두 부수는 패밀리 협력 덱스터리티 게임
+      </p>
+      <div class="meta-pills">
+        <span class="pill emerald">👥 1~4인 협력 (5세 이상)</span>
+        <span class="pill purple">🍲 최대 6라운드 (재료 토큰 6개)</span>
+        <span class="pill amber">🎯 덱스터리티 · 개구리 점프 · 순서 공략</span>
+        <span class="pill">✍️ Jean-Philippe Sahut · 🎨 Camille Chaussy</span>
+        <span class="pill rose">📘 한국어판 v1.0 (보드엠 · 블룸게임즈 / TIKI Editions)</span>
+      </div>
+    </div>
+
+    <!-- 빠른 목차 바로가기 -->
+    <div class="shortcut-nav">
+      <div class="shortcut-nav-title">⚡ 빠른 목차 바로가기</div>
+      <div class="shortcut-chips-wrap">
+        <a href="#sec-overview" class="chip-link">1. 개요 &amp; 구성품</a>
+        <a href="#sec-setup" class="chip-link">2. 게임 준비 4단계</a>
+        <a href="#sec-turn" class="chip-link">3. 라운드 &amp; 점프 진행</a>
+        <a href="#sec-results" class="chip-link">4. 점프 결과 &amp; 원 제거</a>
+        <a href="#sec-end" class="chip-link">5. 승리 &amp; 패배 조건</a>
+        <a href="#sec-summary" class="chip-link">6. 한눈에 보는 규칙 요약</a>
+        <a href="#sec-bat" class="chip-link">🦇 보너스: 박쥐 모듈</a>
+        <a href="#sec-difficulty" class="chip-link">🎚️ 연령·난이도 변형 규칙</a>
+        <a href="#sec-checklist" class="chip-link">✅ 자주 헷갈리는 체크포인트</a>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 규칙 및 참조표 ==================== -->
+    <div id="tab-manual" class="tab-content">
+
+      <!-- 1. 게임 개요 & 구성품 -->
+      <h2 id="sec-overview" class="section-header">🐸 1. 게임 개요 &amp; 구성품</h2>
+      <p>
+        마녀가 오늘 저녁 식사로 개구리 수프를 끓이고 있습니다! 탈출한 개구리들이 힘을 합쳐 마녀가 마법으로 세워둔 <strong>방해물들을 정해진 순서대로</strong> 넘어뜨려 모든 <strong>보호의 원</strong>을 없애야 합니다. 마녀가 6개의 재료를 모두 써서 수프를 완성하기 전에 모든 원을 없애면 개구리 팀의 승리, 재료가 먼저 떨어지면 마녀의 승리입니다.
+      </p>
+
+      <div class="flow-bar">
+        <div class="flow-node">
+          <strong>① 마녀의 차례</strong>
+          <span>시작 참가자가 재료 1개 투입</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>② 참가자들 차례</strong>
+          <span>시계방향 · 각 3회 점프</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>③ 목표 명중 시</strong>
+          <span>화살표 시계방향 회전</span>
+        </div>
+        <span class="flow-sep">→</span>
+        <div class="flow-node">
+          <strong>④ 마지막 목표 명중</strong>
+          <span>원 1개 제거 · 방해물 재정렬</span>
+        </div>
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 24%;">구성품</th>
+            <th style="width: 14%;">수량</th>
+            <th>상세 설명 및 용도</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>개구리 &amp; 개구리 집</strong></td>
+            <td>각 4개</td>
+            <td>초록·파랑·주황·빨강 4색 세트. 각 참가자가 개구리 1마리와 같은 색 집 1개를 사용.</td>
+          </tr>
+          <tr>
+            <td><strong>방해물 타일</strong></td>
+            <td>6개</td>
+            <td>마녀를 지키는 6종의 마법 물건: <code>수정구슬</code> · <code>마법서</code> · <code>물약 병</code> · <code>촛불</code> · <code>빗자루</code> · <code>모자 쓴 호박</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>마녀 타일</strong></td>
+            <td>1개</td>
+            <td>보호의 원 중앙에 세움. 타일 하단 <strong>가마솥의 화살표</strong>가 현재 넘어뜨려야 할 목표 방해물을 가리킴.</td>
+          </tr>
+          <tr>
+            <td><strong>양면 보호의 원</strong></td>
+            <td>4개</td>
+            <td><strong>파란색 면</strong>(기본 난이도, 원당 4개 목표) / <strong>보라색 면</strong>(상급 난이도, 원당 6개 목표). 금색 테두리 그림이 각 원의 첫 번째 목표.</td>
+          </tr>
+          <tr>
+            <td><strong>가마솥 타일 &amp; 재료 토큰</strong></td>
+            <td>1개 / 6개</td>
+            <td>라운드 타이머 역할. 매 라운드 시작 시 시작 참가자가 재료 토큰 1개를 뒤집어 가마솥에 투입 (최대 6라운드).</td>
+          </tr>
+          <tr>
+            <td><strong>박쥐 타일</strong></td>
+            <td>1개</td>
+            <td>보너스 상급 규칙 전용. 처음 플레이 시 상자에 보관.</td>
+          </tr>
+          <tr>
+            <td><strong>플라스틱 스탠드</strong></td>
+            <td>20개</td>
+            <td>타일 8개(방해물 6 + 마녀 1 + 박쥐 1)에 <strong>각 2개씩 총 16개</strong> 조립. 나머지 <strong>4개는 분실 대비 여분</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="warn-box">
+        <strong>⚠️ 받침대 조립 시 주의사항 (규칙서 p.1):</strong>
+        펀치 보드에서 타일을 조심스레 떼어낸 뒤, 플라스틱 스탠드의 <strong>회색 부분이 바닥에 닿아 세워지도록</strong> 타일 하나당 2개씩 끼웁니다. <strong>한 번 끼운 스탠드는 다시 빼지 마세요!</strong> 뺄 경우 끼우는 부분이 헐거워질 수 있으며, 게임 종료 후 스탠드를 끼운 채로 그대로 상자에 보관할 수 있습니다.
+      </div>
+
+      <!-- 2. 게임 준비 4단계 -->
+      <h2 id="sec-setup" class="section-header">⚙️ 2. 게임 준비 4단계</h2>
+      <div class="grid-2">
+        <div class="theme-card">
+          <div class="theme-card-header emerald">
+            <h4 class="card-title">① 마녀와 보호의 원</h4>
+            <span class="card-badge">인원수 비례</span>
+          </div>
+          <div class="theme-card-body">
+            <ol>
+              <li>테이블 가운데에 <strong>게임 참가자 수만큼</strong> 보호의 원을 겹쳐 놓습니다 (<strong>파란색 면</strong>이 위).<br>
+                <code>1인: 1개</code> · <code>2인: 2개</code> · <code>3인: 3개</code> · <code>4인: 4개</code></li>
+              <li>원 한가운데에 <strong>마녀 타일</strong>을 세웁니다. 이때 마녀 타일에 그려진 <strong>가마솥의 화살표가 맨 위 원의 금색 테두리가 쳐진 방해물 그림</strong>을 가리키도록 맞춥니다.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="theme-card">
+          <div class="theme-card-header purple">
+            <h4 class="card-title">② 개구리 집 배치</h4>
+            <span class="card-badge">개인 공간</span>
+          </div>
+          <div class="theme-card-body">
+            <ul>
+              <li>각 참가자는 <strong>개구리 1마리</strong>와 <strong>같은 색깔의 개구리 집 1개</strong>를 받습니다.</li>
+              <li>개구리 집을 <strong>자신 앞, 테이블 가장자리</strong>에 놓습니다.</li>
+              <li><strong>첫 플레이:</strong> 박쥐 타일은 사용하지 않고 상자에 넣어 둡니다 (사용 시 <a href="#sec-bat" class="chip-link" style="padding:1px 6px;">🦇 박쥐 규칙</a> 참조).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="theme-card">
+          <div class="theme-card-header emerald">
+            <h4 class="card-title">③ 방해물 6개 배치</h4>
+            <span class="card-badge">한 뼘 이상</span>
+          </div>
+          <div class="theme-card-body">
+            <ul>
+              <li>마녀를 지킬 <strong>방해물 6개</strong>를 모두 세워 마녀 주변에 둘러놓습니다.</li>
+              <li>각 방해물과 마녀가 있는 보호의 원 사이의 거리는 <strong>적어도 한 손을 크게 벌린 만큼(한 뼘 이상)</strong> 띄워 놓아야 합니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="theme-card">
+          <div class="theme-card-header purple">
+            <h4 class="card-title">④ 시작 참가자와 가마솥</h4>
+            <span class="card-badge">타이머 세팅</span>
+          </div>
+          <div class="theme-card-body">
+            <ol>
+              <li><strong>개구리 소리를 가장 잘 흉내내는 사람</strong>이 시작 참가자가 됩니다.</li>
+              <li><strong>마녀의 가마솥 타일</strong>을 시작 참가자 옆에 놓고, <strong>재료 토큰 6개</strong>도 그 옆에 쌓아 놓습니다.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 라운드 구조 & 점프 진행 -->
+      <h2 id="sec-turn" class="section-header">🔄 3. 라운드 구조 &amp; 점프 진행</h2>
+      <p>
+        게임은 여러 라운드에 걸쳐 진행되며, 매 라운드는 <strong>[① 마녀의 차례 → ② 참가자들 차례]</strong> 순서로 진행됩니다. 모든 참가자가 한 번씩 차례를 마치면 새 라운드가 시작됩니다.
+      </p>
+
+      <div class="purple-box">
+        <strong>🧙‍♀️ ① 마녀의 차례 — 마녀가 수프를 만들어요</strong><br>
+        매 라운드 시작 시, <strong>시작 참가자만</strong> 자신의 차례를 시작하기 전에 <strong>재료 토큰 1개를 뒤집어 마녀의 가마솥 타일에 넣습니다</strong>.<br>
+        • 다른 참가자들은 재료를 넣지 않습니다. 재료 토큰은 총 6개이므로, 모든 참가자에게 최대 <strong>6번의 차례(6라운드)</strong>가 주어집니다.<br>
+        • 넣을 재료가 남아 있지 않다면 즉시 <span class="c-red">마녀의 승리(전원 패배)</span>로 게임이 끝납니다.
+      </div>
+
+      <h3>🐸 ② 참가자들 차례 (시작 참가자부터 시계방향)</h3>
+      <p>
+        자기 차례가 되면 <strong>점프할 기회가 3번</strong> 주어집니다. 가마솥 화살표가 가리키는 방해물부터 <strong>정해진 시계방향 순서대로</strong> 최대한 많은 방해물을 넘어뜨리세요!
+      </p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 18%;">단계</th>
+            <th>진행 방법 및 허용 행동</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 준비</strong></td>
+            <td>
+              • 매 차례의 <strong>첫 번째 점프는 반드시 자기 개구리 집</strong>에서 시작합니다.<br>
+              • 현재 마녀의 <strong>가마솥 화살표가 가리키고 있는 방해물</strong>이 이번에 넘어뜨려야 할 유일한 목표입니다.
+            </td>
+          </tr>
+          <tr class="row-green">
+            <td><strong>2. 조준</strong><br><span class="badge-type bt-green">매 점프 전 가능</span></td>
+            <td>
+              점프하기 전에 아래 행동을 자유롭게 할 수 있습니다:<br>
+              • <strong>개구리 방향 조정:</strong> 개구리를 원하는 방향으로 돌립니다. 개구리가 넘어져 있다면 세워 놓습니다.<br>
+              • <strong>목표 방해물 회전:</strong> 맞추려는 방해물을 원하는 방향으로 자유롭게 돌릴 수 있습니다. 단, <strong>현재 위치를 벗어나서는 안 됩니다</strong>.<br>
+              • <strong>집으로 복귀 (선택):</strong> 원한다면 개구리를 자기 개구리 집으로 돌려놓아 집에서 다시 점프할 수 있습니다 (각도가 안 나올 때 유용!).
+            </td>
+          </tr>
+          <tr>
+            <td><strong>3. 점프</strong></td>
+            <td>
+              • 손가락으로 개구리 뒤쪽 <strong>탭 부분</strong>을 누른 뒤, 방향을 잘 맞춰 떼면 개구리가 뛰어오릅니다.<br>
+              • 점프 직후 결과에 따라 판정(아래 4번 항목)을 처리합니다.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>4. 차례 종료</strong></td>
+            <td>
+              • 점프 <strong>3번을 모두 마치면</strong> 개구리를 자기 개구리 집으로 돌려보내고 차례를 끝냅니다.<br>
+              • 시계방향으로 다음 참가자가 3번의 점프를 시도합니다.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 4. 점프 결과 판정 & 보호의 원 제거 -->
+      <h2 id="sec-results" class="section-header">🎯 4. 점프 결과 판정 &amp; 보호의 원 제거</h2>
+      <p>개구리가 점프하고 난 직후 발생한 상황에 따라 아래 표대로 처리합니다.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 30%;">발생한 상황</th>
+            <th style="width: 14%;">판정</th>
+            <th>처리 방법</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td><strong>목표 방해물을 정확히 넘어뜨렸다면</strong></td>
+            <td><span class="badge-type bt-green">성공!</span></td>
+            <td>
+              • 넘어진 방해물은 <strong>그대로 눕혀 둡니다</strong>.<br>
+              • 마녀를 <strong>시계방향</strong>으로 돌려 화살표가 <strong>다음 목표</strong>를 가리키도록 합니다.<br>
+              • 점프 기회가 남았다면 계속 진행합니다.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>아무 방해물도 넘어뜨리지 못했다면</strong></td>
+            <td><span class="badge-type bt-blue">유지</span></td>
+            <td>아무 일도 일어나지 않습니다 (점프 1회 소모). 점프 기회가 남았다면 계속 진행합니다.</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>목표가 아닌 다른 방해물을 넘어뜨렸거나,<br>방해물 2개 이상을 한꺼번에 넘어뜨렸다면</strong></td>
+            <td><span class="badge-type bt-amber">무효 · 복구</span></td>
+            <td>
+              • 이 방해물(들)은 <strong>넘어뜨린 것으로 치지 않습니다</strong> (점프 1회 소모).<br>
+              • 방금 넘어진 방해물들을 <strong>모두 다시 세워 놓고</strong>, 점프 기회가 남았다면 계속 진행합니다.
+            </td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>마녀를 넘어뜨렸다면</strong></td>
+            <td><span class="badge-type bt-red">차례 즉시 종료</span></td>
+            <td>
+              • <strong>마녀가 개구리를 손으로 잡았습니다!</strong><br>
+              • <strong>차례가 즉시 끝납니다.</strong> 점프 기회가 남아 있더라도 개구리를 집으로 돌리고 즉시 다음 참가자로 넘어갑니다.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>개구리가 테이블 바깥으로 떨어졌다면</strong></td>
+            <td><span class="badge-type bt-blue">집 복귀</span></td>
+            <td>개구리를 가져와서 <strong>자기 개구리 집</strong>에 놓습니다. 점프 기회가 남았다면 계속 진행합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>방해물이 테이블 바깥으로 떨어졌다면</strong></td>
+            <td><span class="badge-type bt-blue">재배치</span></td>
+            <td>방해물을 가져와서 <strong>테이블 위 원하는 곳</strong>에 놓습니다. 점프 기회가 남았다면 계속 진행합니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>✨ 원에서 화살표가 가리키는 '마지막 방해물'을 넘어뜨렸다면: 보호의 원이 사라집니다!</strong>
+        <ol style="margin-top: 6px; margin-bottom: 0;">
+          <li><strong>원 제거:</strong> 해당 보호의 원을 가져와서 <strong>게임 상자에 넣습니다</strong>.</li>
+          <li><strong>방해물 재정렬:</strong> 쓰러져 있던 <strong>모든 방해물들을 그 자리에 다시 세웁니다</strong>.</li>
+          <li><strong>새 목표 조준:</strong> 마녀를 돌려서 가마솥의 화살표가 <strong>새로운(아래에 있던) 원의 금색 테두리가 쳐진 방해물 그림</strong>을 가리키도록 놓습니다.</li>
+        </ol>
+        <p style="margin-top: 6px; margin-bottom: 0;">※ 남은 점프 기회가 있다면 바로 새 원의 첫 목표를 향해 계속 점프할 수 있습니다. 이렇게 모든 원이 없어질 때까지 진행합니다.</p>
+      </div>
+
+      <!-- 5. 게임 종료: 승리 & 패배 -->
+      <h2 id="sec-end" class="section-header crimson">🏆 5. 게임 종료: 승리 &amp; 패배 조건</h2>
+      <div class="grid-2">
+        <div class="theme-card">
+          <div class="theme-card-header emerald">
+            <h4 class="card-title">🎉 개구리들 승리!</h4>
+            <span class="card-badge">전원 승리</span>
+          </div>
+          <div class="theme-card-body">
+            <p><strong>조건:</strong> 가장 맨 밑에 있는 <strong>마지막 보호의 원</strong>이 사라지는 순간, 여러분이 즉시 이깁니다!</p>
+            <p style="margin-bottom:0;"><strong>승리 세리머니:</strong> 모두 함께 "하나, 둘, 셋!"을 센 뒤 동시에 개구리를 점프시켜 마녀를 넘어뜨려 보세요. <em>(마녀가 실제로 넘어지지 않아도 이미 게임에서 이긴 것입니다!)</em></p>
+          </div>
+        </div>
+
+        <div class="theme-card">
+          <div class="theme-card-header crimson">
+            <h4 class="card-title">🍲 마녀 승리! (개구리 패배)</h4>
+            <span class="card-badge">전원 패배</span>
+          </div>
+          <div class="theme-card-body">
+            <p><strong>조건:</strong> 새 라운드 시작 시(마녀의 차례), 시작 참가자가 가마솥에 넣을 <strong>재료 토큰이 다 떨어졌다면</strong> 여러분의 패배입니다!</p>
+            <p style="margin-bottom:0;"><strong>참고:</strong> 재료 토큰이 6개이므로, 6번째 재료가 들어간 마지막 6라운드의 마지막 참가자 차례까지 마지막 원을 제거하지 못하면 다음 라운드 시작 시 마녀가 승리합니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. 한눈에 보는 공식 규칙 요약 -->
+      <h2 id="sec-summary" class="section-header">⚡ 6. 한눈에 보는 공식 규칙 요약 (규칙서 p.8)</h2>
+      <div class="tip-box">
+        <ol style="margin-bottom: 0;">
+          <li><strong>마녀의 차례:</strong> 시작 참가자가 자기 차례를 진행하기 전에 재료 토큰 1개를 마녀의 가마솥에 넣습니다. <em>(더 넣을 재료가 없으면 마녀 승리!)</em></li>
+          <li><strong>참가자들 차례:</strong> 시작 참가자부터 시계방향으로 각 <strong>3번의 점프</strong>를 수행합니다.</li>
+          <li><strong>목표 명중:</strong> 가마솥 화살표가 가리키는 방해물만 정확히 넘어뜨리면 화살표를 다음 방해물로 돌리고 계속 진행합니다.</li>
+          <li><strong>오타 / 동시 타격 / 마녀:</strong> 다른 방해물이나 여러 개를 동시에 넘어뜨리면 다시 세우고(점프 1회 소모) 계속합니다. <strong>마녀를 넘어뜨리면 차례 즉시 종료!</strong></li>
+          <li><strong>원 제거:</strong> 원의 마지막 방해물을 넘어뜨리면 그 원을 상자에 넣고, 모든 방해물을 다시 세운 뒤 새 원의 첫 번째(금색 테두리) 방해물로 화살표를 맞춥니다.</li>
+          <li><strong>승리 달성:</strong> 마녀의 보호의 원을 전부 제거하면 참가자 전원 승리!</li>
+        </ol>
+      </div>
+
+    </div><!-- /#tab-manual -->
+
+    <!-- ==================== TAB 2: 박쥐 & 난이도 변형 ==================== -->
+    <div id="tab-variants" class="tab-content" style="display:none;">
+
+      <div class="module-banner">
+        <h2 class="module-title">🦇 보너스 모듈(박쥐) &amp; 난이도 맞춤 변형 규칙</h2>
+        <p class="module-sub">어린아이와 함께하는 쉬운 규칙(3종)부터 숙련자용 박쥐 모듈·보라색 보호의 원·재료 축소 등 6가지 상급 도전 규칙까지 완벽 수록</p>
+      </div>
+
+      <!-- 보너스 규칙: 박쥐 -->
+      <h2 id="sec-bat" class="section-header purple">🦇 1. 보너스 규칙: 박쥐 모듈 (규칙서 p.6)</h2>
+      <p>
+        박쥐는 원할 때만 선택적으로 추가할 수 있는 방해 요소입니다. 게임 난이도가 눈에 띄게 올라가므로, <strong>기본 게임을 몇 번 이겨본 뒤에 도입</strong>하는 것을 권장합니다.
+      </p>
+
+      <table class="rule-table purple-th">
+        <thead>
+          <tr>
+            <th style="width: 24%;">단계</th>
+            <th>박쥐 적용 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>게임 준비</strong></td>
+            <td>박쥐 타일(스탠드 2개 장착)을 마녀 근처에 대기시켜 둡니다.</td>
+          </tr>
+          <tr class="row-purple">
+            <td><strong>박쥐 배치 시점</strong><br><span class="badge-type bt-purple">차례당 1회</span></td>
+            <td>현재 차례 참가자는 <strong>매 차례 첫 번째 점프를 하기 전에(차례 중 한 번만)</strong> <strong>다음에 넘어뜨릴 목표 방해물과 자기 개구리 사이의 중간지점</strong>에 박쥐를 세워 놓습니다.</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>박쥐를 넘어뜨렸을 때</strong></td>
+            <td>마녀를 넘어뜨렸을 때와 동일하게 <strong>차례가 즉시 종료</strong>됩니다! (남은 점프 기회가 있어도 즉시 다음 참가자로 넘어감.)</td>
+          </tr>
+          <tr>
+            <td><strong>공략 팁</strong></td>
+            <td>박쥐를 건드리지 않고 옆으로 돌아가거나, 탭을 강하게 눌러 <strong>박쥐 위로 높게 점프해서 뛰어넘는</strong> 기술을 활용해 보세요!</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 연령별·난이도별 변형 규칙 -->
+      <h2 id="sec-difficulty" class="section-header">🎚️ 2. 연령별·난이도별 변형 규칙 (규칙서 p.6~7)</h2>
+
+      <div class="grid-2">
+        <div class="theme-card">
+          <div class="theme-card-header emerald">
+            <h4 class="card-title">🌱 어린 친구들을 위한 쉬운 규칙</h4>
+            <span class="card-badge">완화 옵션 3종</span>
+          </div>
+          <div class="theme-card-body">
+            <p>더 어린 친구들과 함께할 때는 아래 규칙 중 원하는 것을 적용해 보세요:</p>
+            <ol style="margin-bottom: 0;">
+              <li><strong>거리 단축:</strong> 어린 친구들은 개구리를 방해물에 <strong>좀 더 가까이</strong> 놓고 점프할 수 있게 해줍니다.</li>
+              <li><strong>마녀 페널티 면제:</strong> 마녀를 넘어뜨려도 차례를 즉시 마치지 않고 남은 점프를 <strong>계속 진행</strong>할 수 있게 해줍니다.</li>
+              <li><strong>점프 기회 추가:</strong> 차례마다 점프 기회를 <strong>1번 더</strong> 줍니다 (3회 → 4회).</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="theme-card">
+          <div class="theme-card-header purple">
+            <h4 class="card-title">🔥 숙련자를 위한 상급 도전 규칙</h4>
+            <span class="card-badge">강화 옵션 6종</span>
+          </div>
+          <div class="theme-card-body">
+            <p>아래 규칙들을 원하는 만큼 자유롭게 조합해 난이도를 높일 수 있습니다:</p>
+            <ol style="margin-bottom: 0;">
+              <li><strong>보라색 면 사용:</strong> 보호의 원의 <strong>보라색 면</strong>을 사용합니다 (한 원당 목표 4개 → 6개로 증가).</li>
+              <li><strong>거리 확장:</strong> 마녀를 기준으로 방해물들을 원에서 <strong>더 멀리</strong>(테이블을 거의 다 차지하도록) 배치합니다.</li>
+              <li><strong>박쥐 도입:</strong> 보너스 규칙인 <strong>박쥐</strong>를 사용합니다.</li>
+              <li><strong>재료 토큰 축소:</strong> 시작 재료 개수를 줄여 라운드 제한을 압박합니다 (아래 표 참조).</li>
+              <li><strong>방해물 회전 금지:</strong> 점프하기 전에 목표 방해물을 <strong>돌리지 못하게</strong> 합니다.</li>
+              <li><strong>일상 장애물 추가:</strong> 테이블 위에 <strong>컵, 책더미</strong> 등 다른 물건들을 올려놓아 장애물로 활용합니다.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <h3>🍲 시작 재료 토큰 개수별 난이도표</h3>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th style="width: 24%;">시작 재료 토큰 수</th>
+            <th style="width: 22%;">제한 라운드 수</th>
+            <th>공식 난이도 등급</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td><strong>6개 (기본)</strong></td>
+            <td>최대 6라운드</td>
+            <td><span class="badge-type bt-green">기본 난이도</span> 표준 협력 플레이</td>
+          </tr>
+          <tr class="row-blue">
+            <td><strong>5개</strong></td>
+            <td>최대 5라운드</td>
+            <td><span class="badge-type bt-blue">좀 더 어려움</span> 약간의 시간 압박</td>
+          </tr>
+          <tr class="row-amber">
+            <td><strong>4개</strong></td>
+            <td>최대 4라운드</td>
+            <td><span class="badge-type bt-amber">많이 어려움</span> 높은 정확도 요구</td>
+          </tr>
+          <tr class="row-red">
+            <td><strong>3개</strong></td>
+            <td>최대 3라운드</td>
+            <td><span class="badge-type bt-red">진짜 어려움</span> 극한 도전 모드</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 자주 헷갈리는 규칙 체크포인트 -->
+      <h2 id="sec-checklist" class="section-header">✅ 3. 자주 헷갈리는 핵심 규칙 체크포인트</h2>
+      <p style="font-size: 12.5px; color: #475569;">
+        ※ 공식 한국어 규칙서(v1.0) 원문을 기준으로 플레이 중 자주 헷갈리는 규칙을 정리했습니다. (BoardGameGeek 공식 별도 FAQ/에라타 없음)
+      </p>
+
+      <div class="check-item">
+        <div class="check-q">
+          <span class="badge-type bt-green">재료 투입</span>
+          <span>Q1. 모든 참가자가 자기 차례마다 재료를 가마솥에 넣나요?</span>
+        </div>
+        <div class="check-a">
+          <strong>아니요!</strong> <strong>시작 참가자만</strong> 자신의 차례를 시작할 때 재료 토큰 1개를 가마솥에 넣습니다. 즉, 1라운드당 재료 1개만 들어가므로 참가자 전원에게 총 6번의 차례(6라운드)가 주어집니다.
+        </div>
+      </div>
+
+      <div class="check-item">
+        <div class="check-q">
+          <span class="badge-type bt-amber">동시 타격</span>
+          <span>Q2. 목표 방해물과 옆에 있던 다른 방해물을 한 번의 점프로 동시에 넘어뜨렸어요!</span>
+        </div>
+        <div class="check-a">
+          <strong>인정되지 않습니다.</strong> 방해물 2개 이상을 한꺼번에 넘어뜨리면 목표가 포함되어 있더라도 넘어뜨린 것으로 치지 않으며, 방금 넘어진 방해물들을 <strong>모두 다시 세워 놓고</strong> 남은 점프를 진행합니다(점프 1회 소모).
+        </div>
+      </div>
+
+      <div class="check-item">
+        <div class="check-q">
+          <span class="badge-type bt-blue">조준 규칙</span>
+          <span>Q3. 점프 전에 방해물을 돌릴 때, 살짝 옆으로 옮겨도 되나요?</span>
+        </div>
+        <div class="check-a">
+          <strong>위치 이동은 금지입니다.</strong> 맞추려는 방해물을 원하는 각도로 자유롭게 돌릴 수는 있지만, <strong>현재 위치를 벗어나서는 안 됩니다</strong>(제자리 회전만 허용).
+        </div>
+      </div>
+
+      <div class="check-item">
+        <div class="check-q">
+          <span class="badge-type bt-blue">집 복귀</span>
+          <span>Q4. 2번째나 3번째 점프 때 개구리가 애매한 곳에 멈췄는데, 집으로 돌아와서 뛸 수 있나요?</span>
+        </div>
+        <div class="check-a">
+          <strong>네, 가능합니다!</strong> 매 차례의 첫 번째 점프는 반드시 집에서 시작해야 하지만, 이후 점프 전에도 원한다면 <strong>언제든 개구리를 자기 집으로 되돌려</strong> 집에서 다시 점프할 수 있습니다.
+        </div>
+      </div>
+
+      <div class="check-item">
+        <div class="check-q">
+          <span class="badge-type bt-purple">박쥐 배치</span>
+          <span>Q5. 박쥐 모듈 사용 시, 목표 방해물을 넘어뜨려 목표가 바뀔 때마다 박쥐도 옮겨야 하나요?</span>
+        </div>
+        <div class="check-a">
+          <strong>아니요, 차례당 한 번만 배치합니다.</strong> 현재 차례 참가자는 매 차례 <strong>첫 번째 점프를 하기 전에 딱 한 번만</strong> 다음에 넘어뜨릴 방해물과 개구리 사이의 중간지점에 박쥐를 세워 놓습니다.
+        </div>
+      </div>
+
+      <div class="check-item">
+        <div class="check-q">
+          <span class="badge-type bt-green">원 제거 직후</span>
+          <span>Q6. 첫 번째 점프에서 원의 마지막 방해물을 넘어뜨려 원을 제거했어요. 남은 2번의 점프는 어떻게 하나요?</span>
+        </div>
+        <div class="check-a">
+          <strong>계속 진행합니다!</strong> 원을 상자에 넣고, 모든 방해물을 제자리에 다시 세운 뒤, 마녀 화살표를 새 원의 금색 테두리 방해물에 맞춘 다음 <strong>남은 점프 기회로 바로 이어서</strong> 공략합니다. (단, 그것이 마지막 원이었다면 즉시 승리!)
+        </div>
+      </div>
+
+    </div><!-- /#tab-variants -->
+
+    <!-- ==================== TAB 3: 하우스 룰 & 메모 (필수) ==================== -->
+    <div id="tab-notes" class="tab-content" style="display:none;">
+      <h2 class="section-header">📝 하우스 룰 &amp; 개인 메모</h2>
+      <p style="font-size: 13px; color: #475569; margin-bottom: 14px;">
+        가족·아이들과 맞춘 하우스 룰, 테이블 세팅 팁, 장애물 아이디어 등을 자유롭게 기록해 두세요. 데이터는 브라우저(<code>localStorage</code>)에 자동 저장되며 JSON으로 백업·복원할 수 있습니다.
+      </p>
+
+      <div class="note-form">
+        <div class="form-row">
+          <input type="text" id="noteTitle" class="form-input" placeholder="메모 제목을 입력하세요 (예: 6세 아이와 플레이 시 하우스 룰)">
+          <select id="noteCategory" class="form-select">
+            <option value="🏠 하우스 룰">🏠 하우스 룰</option>
+            <option value="⚠️ 에라타 메모">⚠️ 에라타 메모</option>
+            <option value="⚙️ 세팅 팁">⚙️ 세팅 팁</option>
+            <option value="💡 전략/참고">💡 전략/참고</option>
+          </select>
+        </div>
+        <textarea id="noteContent" class="form-textarea" placeholder="메모 내용을 입력하세요..."></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnSaveNote" class="btn-primary">💾 메모 저장하기</button>
+          <button type="button" id="btnExportNotes" class="btn-secondary">📤 JSON 백업</button>
+          <button type="button" id="btnImportNotes" class="btn-secondary">📥 JSON 복원</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        </div>
+      </div>
+
+      <div id="notesContainer"></div>
+    </div><!-- /#tab-notes -->
+
+  </div><!-- /.card -->
+
+  <!-- 4. 표준 스크립트 모듈 -->
+  <script>
+    (function() {
+      // 1. 탭 제어
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+          content.style.display = (content.id === tabId) ? 'block' : 'none';
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빠른 목차 칩 클릭 시 해당 탭 자동 활성화
+      document.querySelectorAll('.chip-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const hash = link.getAttribute('href');
+          if (hash && hash.startsWith('#')) {
+            const target = document.getElementById(hash.substring(1));
+            if (target) {
+              const parentTab = target.closest('.tab-content');
+              if (parentTab && parentTab.style.display === 'none') {
+                switchTab(parentTab.id);
+              }
+            }
+          }
+        });
+      });
+
+      // 2. 탭 연동 실시간 검색 & 하이라이트
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+
+      let currentMatches = [];
+      let currentIndex = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          const parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        });
+      }
+
+      function highlightText(rootNode, query) {
+        if (!query) return [];
+        const matches = [];
+        const queryLower = query.toLowerCase();
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let parent = node.parentElement;
+            while (parent && parent !== rootNode) {
+              if (parent.classList.contains('top-nav-bar') || parent.classList.contains('tab-bar') || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              parent = parent.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(textNode => {
+          const text = textNode.textContent;
+          const textLower = text.toLowerCase();
+          let index = textLower.indexOf(queryLower);
+          if (index === -1) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          while (index !== -1) {
+            if (index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.substring(lastIndex, index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = text.substring(index, index + query.length);
+            matches.push(mark);
+            fragment.appendChild(mark);
+            lastIndex = index + query.length;
+            index = textLower.indexOf(queryLower, lastIndex);
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.substring(lastIndex)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(fragment, textNode);
+          }
+        });
+        return matches;
+      }
+
+      function updateMatchUI() {
+        const query = searchInput.value.trim();
+        clearBtn.style.display = query ? 'inline-block' : 'none';
+        if (!query) {
+          searchCount.textContent = '';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        if (currentMatches.length === 0) {
+          searchCount.textContent = '0건';
+          prevBtn.disabled = nextBtn.disabled = true;
+          return;
+        }
+        searchCount.textContent = `${currentIndex + 1}/${currentMatches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function goToMatch(index) {
+        if (currentMatches.length === 0) return;
+        if (currentIndex >= 0 && currentMatches[currentIndex]) {
+          currentMatches[currentIndex].classList.remove('active-match');
+        }
+        currentIndex = (index + currentMatches.length) % currentMatches.length;
+        const target = currentMatches[currentIndex];
+        target.classList.add('active-match');
+
+        const parentTab = target.closest('.tab-content');
+        if (parentTab && parentTab.style.display === 'none') {
+          switchTab(parentTab.id);
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateMatchUI();
+      }
+
+      function performSearch(query) {
+        clearHighlights();
+        currentMatches = [];
+        currentIndex = -1;
+        const trimmed = (query || '').trim();
+        if (!trimmed) {
+          updateMatchUI();
+          return;
+        }
+        document.querySelectorAll('.card').forEach(card => {
+          currentMatches = currentMatches.concat(highlightText(card, trimmed));
+        });
+        if (currentMatches.length > 0) goToMatch(0);
+        else updateMatchUI();
+      }
+
+      searchInput.addEventListener('input', e => performSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) goToMatch(currentIndex - 1);
+          else goToMatch(currentIndex + 1);
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          performSearch('');
+          searchInput.blur();
+        }
+      });
+      prevBtn.addEventListener('click', () => goToMatch(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToMatch(currentIndex + 1));
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      // 3. LocalStorage 기반 하우스 룰 & 메모 CRUD + JSON 백업/복원
+      const STORAGE_KEY = 'frog_soup_user_notes';
+      const noteTitle = document.getElementById('noteTitle');
+      const noteCategory = document.getElementById('noteCategory');
+      const noteContent = document.getElementById('noteContent');
+      const btnSaveNote = document.getElementById('btnSaveNote');
+      const notesContainer = document.getElementById('notesContainer');
+      const notesBadge = document.getElementById('notesBadge');
+      const btnExportNotes = document.getElementById('btnExportNotes');
+      const btnImportNotes = document.getElementById('btnImportNotes');
+      const importFileInput = document.getElementById('importFileInput');
+
+      function escapeHtml(str) {
+        return (str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function loadNotes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        notesBadge.textContent = notes.length;
+
+        if (notes.length === 0) {
+          notesContainer.innerHTML = `
+            <div style="text-align:center; padding:30px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:#64748b;">
+              등록된 메모나 하우스 룰이 없습니다. 상단에서 첫 번째 메모를 작성해보세요!
+            </div>
+          `;
+          return;
+        }
+
+        notesContainer.innerHTML = notes.map((n, idx) => `
+          <div class="note-item">
+            <div class="note-item-header">
+              <span class="note-item-title">${escapeHtml(n.title)}</span>
+              <button type="button" class="btn-delete-note" data-index="${idx}">삭제</button>
+            </div>
+            <div class="note-meta">
+              <span class="pill" style="font-size:10.5px; padding:1px 6px;">${escapeHtml(n.category)}</span>
+              <span>• ${escapeHtml(n.date)}</span>
+            </div>
+            <div class="note-content-text">${escapeHtml(n.content)}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.btn-delete-note').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const index = parseInt(e.target.dataset.index, 10);
+            const notes = loadNotes();
+            notes.splice(index, 1);
+            saveNotes(notes);
+          });
+        });
+      }
+
+      btnSaveNote.addEventListener('click', () => {
+        const title = noteTitle.value.trim();
+        const content = noteContent.value.trim();
+        const category = noteCategory.value;
+        if (!title || !content) {
+          alert('제목과 내용을 모두 입력해주세요.');
+          return;
+        }
+        const notes = loadNotes();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        notes.unshift({ title, category, content, date: dateStr });
+        saveNotes(notes);
+        noteTitle.value = '';
+        noteContent.value = '';
+      });
+
+      btnExportNotes.addEventListener('click', () => {
+        const notes = loadNotes();
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `frog_soup_notes_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportNotes.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (Array.isArray(imported)) {
+              saveNotes(imported);
+              alert('메모가 성공적으로 복원되었습니다.');
+            } else {
+              alert('올바른 메모 JSON 파일 형식이 아닙니다.');
+            }
+          } catch (err) {
+            alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderNotes();
+
+      // 4. URL Hash(#sec-) 및 Query(?q=) 자동 탭 활성화
+      function handleHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const parentTab = targetEl.closest('.tab-content');
+            if (parentTab) switchTab(parentTab.id);
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        if (q) {
+          searchInput.value = q;
+          performSearch(q);
+        }
+        handleHash();
+      });
+      window.addEventListener('hashchange', handleHash);
+    })();
+  </script>
+</body>
+</html>

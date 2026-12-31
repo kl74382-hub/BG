@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>갤럭틱 크루즈 (Galactic Cruise) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11px;
+    line-height: 1.4;
+    color: #1e293b;
+    background-color: #eef4f8;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(11, 31, 58, 0.08);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0b1f3a;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #1e3a5f;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #16335b;
+    color: #7dd3fc;
+    border-color: #0e7490;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0e7490;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #155e75;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #155e75;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #ecfeff;
+    border-color: #0e7490;
+    color: #155e75;
+  }
+  .badge-game {
+    background: #ecfeff;
+    color: #155e75;
+    border: 1px solid #67e8f9;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 360px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #0e7490;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(14, 116, 144, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #64748b; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #155e75; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #ecfeff; border-color: #0e7490; color: #155e75; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #dc2626; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #854d0e;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #0b1f3a;
+    color: #ffffff;
+    outline: 2px solid #0e7490;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 14px 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(11, 31, 58, 0.06);
+    border: 1px solid #dbe4ee;
+  }
+  .page-divider {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #0b1f3a;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: #0b1f3a;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.4px; color: #475569; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.6px;
+    color: #0b1f3a;
+    background: #ecfeff;
+    border: 1px solid #67e8f9;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.36;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시적 색상) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #0b1f3a 0%, #155e75 60%, #0e7490 100%);
+    color: #ffffff;
+    padding: 6.5px 11px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 6px; font-size: 10.4px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #0b1f3a;
+    font-size: 10px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.2px; font-weight: 500; color: #e2e8f0; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 12px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 7px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #e0f2fe;
+    border-bottom: 1.5px solid #bae6fd;
+    padding: 4px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.teal   { background: #ecfeff; border-bottom-color: #a5f3fc; }
+  .sec-head.green  { background: #f0fdf4; border-bottom-color: #bbf7d0; }
+  .sec-head.amber  { background: #fffbeb; border-bottom-color: #fde68a; }
+  .sec-head.purple { background: #f5f3ff; border-bottom-color: #ddd6fe; }
+  .sec-head.red    { background: #fef2f2; border-bottom-color: #fecaca; }
+  .sec-head.dark   {
+    background: linear-gradient(135deg, #0b1f3a 0%, #155e75 100%);
+    border-bottom-color: #071426;
+    color: #ffffff;
+  }
+  .sec-head.crimson {
+    background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%);
+    border-bottom-color: #450a0a;
+    color: #ffffff;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.4px;
+    font-weight: 800;
+    color: #0b1f3a;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-head.teal h2    { color: #155e75; }
+  .sec-head.green h2   { color: #166534; }
+  .sec-head.amber h2   { color: #92400e; }
+  .sec-head.purple h2  { color: #5b21b6; }
+  .sec-head.red h2     { color: #991b1b; }
+  .sec-head.dark h2    { color: #ffffff; }
+  .sec-head.crimson h2 { color: #ffffff; }
+  .sec-tag {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    white-space: nowrap;
+  }
+  .sec-head.dark .sec-tag,
+  .sec-head.crimson .sec-tag {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .sec-body { padding: 5.5px 8px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 15px; }
+  .sec-body li { margin-bottom: 2px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 3.5px 0; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.8px;
+    margin-top: 2px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #dbe4ee;
+    padding: 2.5px 4.5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table th {
+    background: #e0f2fe;
+    color: #0b1f3a;
+    font-weight: 800;
+  }
+  table.mini-table tr:nth-child(even) td { background: #f8fafc; }
+  table.mini-table tr.r-orange td { background: #fff7ed; }
+  table.mini-table tr.r-purple td { background: #f5f3ff; }
+  table.mini-table tr.r-green td  { background: #f0fdf4; }
+  table.mini-table tr.r-amber td  { background: #fffbeb; }
+  table.mini-table tr.r-cyan td   { background: #ecfeff; }
+
+  code {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 3px;
+    padding: 0 3.5px;
+    font-family: inherit;
+    font-size: 9.4px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .c-orange { color: #c2410c; font-weight: 800; }
+  .c-purple { color: #6d28d9; font-weight: 800; }
+  .c-green  { color: #166534; font-weight: 800; }
+  .c-amber  { color: #92400e; font-weight: 800; }
+  .c-red    { color: #b91c1c; font-weight: 800; }
+
+  .alert-strip {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3.5px solid #dc2626;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 9.6px;
+    margin-top: 4px;
+    color: #7f1d1d;
+  }
+  .tip-strip {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #d97706;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 9.6px;
+    margin-top: 4px;
+    color: #78350f;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+    .page-card { padding: 14px; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 9.4px; line-height: 1.3; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .flow-banner, .sec-head, .sec-head.teal, .sec-head.green, .sec-head.amber, .sec-head.purple,
+    .sec-head.red, .sec-head.dark, .sec-head.crimson,
+    table.mini-table th, table.mini-table tr.r-orange td, table.mini-table tr.r-purple td,
+    table.mini-table tr.r-green td, table.mini-table tr.r-amber td, table.mini-table tr.r-cyan td,
+    .alert-strip, .tip-strip, .credits-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="GalacticCruise.html" class="btn-web">📖 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">🚀 Galactic Cruise v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 1: 핵심 차례 · 12행동 · 발사 · 점수 ==================== -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🚀 갤럭틱 크루즈 (Galactic Cruise) 플레이어 에이드 <span style="font-size:11px; color:#0e7490;">Page 1/2</span></h1>
+        <div class="aid-subtitle">차례 구성 · 12가지 네트워크 행동 · 우주선 발사(5→0) · 연례 총회 &amp; 최종 점수 요약 (규칙서 v1.1 반영)</div>
+      </div>
+      <div class="credits-tag">
+        <strong>1~4인 · 90~150분 · 웨이트 3.98</strong><br>
+        T.K. King · K. Thompson · D. Northcott
+      </div>
+    </div>
+
+    <!-- 차례 흐름 배너 -->
+    <div class="flow-banner">
+      <div class="flow-step"><span class="flow-num">1</span><div>우주선 전진<div class="flow-sub">행선지·우주에서의 하루·귀환</div></div></div>
+      <span class="flow-arrow">➜</span>
+      <div class="flow-step"><span class="flow-num">2</span><div>핵심 행동 (택 1)<div class="flow-sub">2A 일꾼 배치(2행동) / 2B 발사 / 2C 회의</div></div></div>
+      <span class="flow-arrow">➜</span>
+      <div class="flow-step"><span class="flow-num">3</span><div>회사 목표 달성<div class="flow-sub">큐브→진행 트랙 &amp; 마커 +1</div></div></div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>⚙️ 세팅 핵심 &amp; 인원별 기준</h2>
+            <span class="sec-tag">초기 자산</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>초기 자산:</strong> <code>돈 10</code>, <code>광고 2</code>, 자원 3종 각 <code>1</code>(한도 2), 승점 <code>5</code>, 아젠다 <code>1장</code>, 시작 우주선 1대(<code>-5</code> 면 위), 일반 일꾼 2명(휴게실), 전문가 2명(대기).</li>
+              <li><strong>순서별 평판:</strong> 1번=<code>0</code> / 2번=<code>1</code> / 3번=<code>2</code> / 4번=<code>3</code>. <strong>역순 배치:</strong> 개발품 1열 1개 → <strong>네트워크</strong> 빈 곳(평판 +1, 기술 불가) + 설계도 1장 무료.</li>
+              <li><strong>인원별 마케팅/목표:</strong> 4인=크루즈 6·손님 최소 11·목표 아래칸 / 3인=크루즈 5(덮개1)·손님 9·아래칸 / 1~2인=크루즈 4(덮개2)·손님 7·<strong>가운데 칸</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head teal">
+            <h2>🏢 2A. 12가지 네트워크 행동 (최대 2회, 중복 가능)</h2>
+            <span class="sec-tag">개발품 연결 확장</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead><tr><th style="width:82px;">행동</th><th>비용 &amp; 핵심 효과</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1. 개발품 설치</strong></td><td>열 비용 <code>5 / 6 / 7</code>(해당 자원+돈). 첫 설치 <code>평판 +1</code>, 저장 한도 <code>+1</code>. 기술 첫 설치=발명. 설치 직후 2번째 행동 활용 가능!</td></tr>
+                <tr><td><strong>2. 전문가 고용</strong></td><td><strong>우측:</strong> 식량+산소 남은 개발품×<code>2원</code> / <strong>좌측:</strong> 발사타워 하단 남은 토큰×<code>3원</code>. 휴게실 이동→펀딩 보너스.</td></tr>
+                <tr><td><strong>3. 물자 구매</strong></td><td><code>돈 1</code>→자원 2 / <code>돈 1</code>→광고 2 (하나 또는 둘 다, 행동당 각 1회).</td></tr>
+                <tr><td><strong>4. 설계도 획득</strong></td><td>무료 최대 <strong>2장</strong>. 행동 끝 밀고 보충. <strong>차례 끝 한도 5장</strong>.</td></tr>
+                <tr><td><strong>5. 구획 건설</strong></td><td>최대 <strong>2개</strong>. 진열대 직접 건설 시 <code>+돈 2 +평판 1</code>. 우주선당 최대 3구획(<code>객실=구획-1</code>). 승점은 종료 시 계산!</td></tr>
+                <tr><td><strong>6. 새 우주선</strong></td><td>조종실+엔진 1세트(최대 3대). 엔진 보너스 즉시 받고 뒤집음. 빈칸만 보충.</td></tr>
+                <tr><td><strong>7. 자원 획득</strong></td><td>저장고에서 최대 <strong>3개</strong>(재고·개인 한도 내).</td></tr>
+                <tr><td><strong>8. 저장고 보충</strong></td><td><strong>아젠다 1장 버림</strong>→자원 1종 <code>5</code>까지 보충 → 증가 칸당 <code>돈 1</code> + <code>평판 1</code>.</td></tr>
+                <tr class="r-amber"><td><strong>9. 일정 편성</strong></td><td>컨설턴트 배치(동시 1개) → 발사 타워 토큰 1개 <strong>보너스 수령 후 뒤집음</strong>(위쪽 펀딩 토큰 뒤집으면 발사 전까지 잠금!).</td></tr>
+                <tr class="r-cyan"><td><strong>10. 크루즈 홍보</strong></td><td>미편성/내 크루즈 1곳에 손님 1~2명(대기열 <code>광고 1/2/3</code>, 공급처 <code>4</code>). 손님당 <strong>행선지당 돈 1</strong> + 선호 행선지 <strong>포함 시 평판 1</strong>(v1.1).</td></tr>
+                <tr><td><strong>11. 아젠다 뽑기</strong></td><td>진열대(무료) 또는 버림 더미 맨 위(<code>평판 1</code>)에서 최대 <strong>2장</strong>. 자동 보충 X. 차례 끝 한도 <strong>5장</strong>(초과분 버리고 자원).</td></tr>
+                <tr><td><strong>12. 아젠다 보충</strong></td><td>빈칸 보너스 전부 획득(위→아래: <code>평판1/광고1/돈1/자원1</code>) → 남은 카드 버림 → 4장 새로 보충.</td></tr>
+              </tbody>
+            </table>
+            <div class="tip-strip"><strong>⚡ 자유 행동:</strong> ① <code>평판 1</code>→설계도 원하는 만큼 교체(반복 가능) ② <strong>차례당 1회</strong> 평판 낮춰 지나간 1유형 보너스 전부 획득(행동 도중 가능) ③ 아젠다 자원용/무제한 카드 사용.</div>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head green">
+            <h2>⭐ 평판 트랙 &amp; 일꾼 밀어내기 · 회의 소집</h2>
+            <span class="sec-tag">0 ~ 18</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>타인/중립 개발품 대여비:</strong> 평판 <code>0~6</code>=각 2원 / <code>7~14</code>=각 1원 / <code>15~18</code>=<strong>무료</strong> (지불 시 이번 차례 내내 유효). 평판 <code>0</code> 감소=<code>-1점</code> / <code>18</code> 증가=<code>+1점</code>.</li>
+              <li><strong>일꾼 밀어내기:</strong> 타인 일꾼 밀면 상대 휴게실 복귀 → 즉시 <strong>펀딩 보너스</strong>(<code>돈/광고/승점/자원 1</code>, 토큰 제거 후 <code>2</code>). 자기 일꾼 밀기 불가.</li>
+              <li><strong>2C. 회의 소집:</strong> 휴게실 0명이면 필수. 네트워크 일꾼만 전부 소환(각 펀딩 보너스; 우주 일꾼 유지) + <strong>내 개발품 연결 행동 1회</strong>(타인 대여 불가).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head purple">
+            <h2>🛸 1단계: 우주선 전진 (차례 시작 시 자동)</h2>
+            <span class="sec-tag">정거장 3종</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>① 행선지:</strong> (a) 엔진의 업그레이드 토큰을 해당 행선지 3칸 중 1곳에 해금(아껴두기 가능, 한 행선지 최대 3개). (b) 탑승 손님마다 광고 지불(일치 <code>1</code> / 불일치 <code>2</code>) → <strong>승점 = 3 + 해당 행선지 토큰 수</strong> (최대 6점/명).</li>
+              <li><strong>② 우주에서의 하루:</strong> 각 손님마다 <strong>우주선 내 일치 구획 아이콘 수</strong>만큼 손님 보너스 획득(예: 2명×3아이콘=6회).</li>
+              <li><strong>③ 지구 귀환:</strong> 조종사 휴게실 복귀(펀딩 보너스) + 크루즈 타일 버림 + 손님 공급처 반환. 우주선은 구획 추가/재발사 가능.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head crimson">
+            <h2>🔥 2B. 우주선 발사 6단계 카운트다운 (5 → 0)</h2>
+            <span class="sec-tag">체크리스트 4요건</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead><tr><th style="width:42px;">단계</th><th>처리 순서 (휴게실 일꾼 1명 → 발사 엘리베이터)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>5. 탑승</strong></td><td>크루즈 타일 우주선 위 배치, 컨설턴트 복귀. 최소 1명 탑승: 사전 손님 무료(미탑승 <strong>자리 부족=<code>평판 -2</code></strong> &amp; 대기열 맨 위) / 막바지 판매(광고 1~4, 돈·평판 X).</td></tr>
+                <tr><td><strong>4. 큐브</strong></td><td>진행 큐브 1개 → 진행 트랙 다음 빈칸 배치.</td></tr>
+                <tr class="r-amber"><td><strong>3. 자원</strong></td><td><strong>식량:</strong> 손님 수+<strong>조종사 1</strong> / <strong>산소:</strong> 구획 수 / <strong>연료:</strong> 타일 표시 수 (개인판+아젠다+평판 자유 조합).</td></tr>
+                <tr><td><strong>2. 조종실</strong></td><td>발사 우주선의 조종실 기준 점수 획득. 첫 발사면 뒤집어 <code>-5</code> 제거!</td></tr>
+                <tr><td><strong>1. 적재</strong></td><td>일정 편성 시 뒤집은 발사 타워 토큰을 <strong>엔진 위</strong>에 적재 (펀딩 2배 해금 / 왼쪽 전문가 -3원).</td></tr>
+                <tr class="r-green"><td><strong>0. 발사!</strong></td><td>일꾼 조종실 배치 → <strong>새 크루즈 타일 공개</strong>(고갈 시 버림 더미 셔플) → ① 새 크루즈 행선지 일치 대기열 손님 <strong>전원 1구역 아래로</strong> ② 방금 탑승 손님 수만큼 새 크루즈 행선지(좌→우 순환) 일치 손님을 <strong>대기열 맨 위</strong> 추가!</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head amber">
+            <h2>🏆 연례 총회(1~3차) · 최종 라운드 · 최종 점수</h2>
+            <span class="sec-tag">동점 처리</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>1·2차 연례 총회 (1·2구역 마지막 칸 종료 시):</strong> <code>(해당 구역 본인 큐브 + 평판 1위 보너스 1) × 공개된 날개 수(1~4)</code>. 평판 1위 동점 전원 +1큐브 인정.</li>
+              <li><strong>종료 트리거 (3구역 마지막 칸):</strong> 현재 라운드 완료 → <strong>전원 네트워크 일꾼 회수 &amp; 펀딩 보너스</strong>(행동 X) → 최종 차례 1회씩 → <strong>여행 중 우주선 원하는 정거장으로 점프 해결</strong>(목표 달성 가능) → 3차 연례 총회.</li>
+            </ul>
+            <table class="mini-table">
+              <thead><tr><th style="width:76px;">최종 항목</th><th>계산 방식</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1. 물자</strong></td><td>남은 <code>돈+자원+광고+아젠다+설계도</code> 총합 <strong>3개당 1점</strong></td></tr>
+                <tr><td><strong>2. 진행 점수</strong></td><td><code>(3구역+초과 구역 본인 큐브 + 평판1위 1) × 날개 수</code></td></tr>
+                <tr><td><strong>3. 평판</strong></td><td><code>3점(3+) / 7점(7+) / 11점(11+) / 15점(15+)</code></td></tr>
+                <tr><td><strong>4. 구획</strong></td><td>건설된 모든 우주선 구획의 파란색 승점 합산</td></tr>
+                <tr><td><strong>5. 개발품</strong></td><td>완전히 비운 가장 오른쪽 세로열만: <code>5 / 15 / 30점</code></td></tr>
+                <tr class="r-cyan"><td><strong>6. 조종실</strong></td><td>모든 우주선 조종실 점수 합 (<strong>미발사 우주선당 -5점</strong>)</td></tr>
+              </tbody>
+            </table>
+            <div class="alert-strip"><strong>⚖️ 동점 처리:</strong> ① 진행 트랙 본인 큐브 수 → ② 평판 → ③ 조종실 최종 승점 → ④ 나중 차례 순서.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: 조종실·전문가·업그레이드·2인/1인·확장·v1.1 ==================== -->
+  <div class="page-card page-divider">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🚀 갤럭틱 크루즈 (Galactic Cruise) 플레이어 에이드 <span style="font-size:11px; color:#0e7490;">Page 2/2</span></h1>
+        <div class="aid-subtitle">조종실 16종 · 전문가 6종 · 행선지 업그레이드 9종 · 2인 NPC &amp; 1인 레이첼 · 확장(진보/숙박) · v1.1 정오표</div>
+      </div>
+      <div class="credits-tag">
+        <strong>참조: 직원 핸드북 &amp; 회사 기록 v2.2.4</strong><br>
+        특화 구획 48종 전체는 웹 매뉴얼 참조
+      </div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 왼쪽 열 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>🛸 조종실 점수 계산 16종 (발사 시 &amp; 최종)</h2>
+            <span class="sec-tag">미발사 -5점</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead><tr><th style="width:22px;">#</th><th>기준</th><th style="width:22px;">#</th><th>기준</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1</strong></td><td>모든 우주선 구획당 <strong>1점</strong></td><td><strong>9</strong></td><td>구획 승점 합 8+ 우주선당 <strong>5점</strong></td></tr>
+                <tr><td><strong>2</strong></td><td>모든 우주선 3종 아이콘 세트당 <strong>3점</strong></td><td><strong>10</strong></td><td>보유 평판 3마다 <strong>2점</strong></td></tr>
+                <tr><td><strong>3</strong></td><td>발사한 서로 다른 우주선당 <strong>4점</strong>(포함)</td><td><strong>11</strong></td><td>한 행선지 본인 토큰당 <strong>4점</strong></td></tr>
+                <tr><td><strong>4</strong></td><td>기술 개발품 2개마다 <strong>5점</strong></td><td><strong>12</strong></td><td>설치한 개발품 2개마다 <strong>3점</strong></td></tr>
+                <tr><td><strong>5</strong></td><td>타워 <strong>아래</strong> 뒤집/제거 토큰당 <strong>3점</strong></td><td><strong>13</strong></td><td>공개된 본인 날개당 <strong>3점</strong></td></tr>
+                <tr><td><strong>6</strong></td><td>타워 <strong>위</strong> 뒤집/제거 토큰당 <strong>3점</strong></td><td><strong>14</strong></td><td>고용한 전문가 일꾼당 <strong>5점</strong></td></tr>
+                <tr><td><strong>7</strong></td><td>진행 트랙 본인 큐브당 <strong>2점</strong></td><td><strong>15</strong></td><td>구획 2+ 우주선당 <strong>3점</strong></td></tr>
+                <tr><td><strong>8</strong></td><td>구획 승점 합 6+ 우주선당 <strong>4점</strong></td><td><strong>16</strong></td><td>구획 3+ 우주선당 <strong>4점</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head teal">
+            <h2>👷 기본 전문가 일꾼 6종 &amp; 발사 타워 8종</h2>
+            <span class="sec-tag">게임당 1종</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>전문가 1 (입문):</strong> 일꾼 밀어낼 때 자신도 펀딩 보너스 획득.</li>
+              <li><strong>전문가 2:</strong> 돈 지불 행동(≥1원)마다 <code>돈 1</code> 할인 (개발품 대여비 제외).</li>
+              <li><strong>전문가 3:</strong> 개발품으로 끊이지 않고 연결된 원거리 행동 수행 가능.</li>
+              <li><strong>전문가 4:</strong> 전문가 차례 중 <strong>개발품 대여비 0원</strong>(기술 포함).</li>
+              <li><strong>전문가 5:</strong> 어떤 이유로든 휴게실 복귀 시 추가 펀딩 <code>+1</code>.</li>
+              <li><strong>전문가 6:</strong> 1번째 행동 후 2번째 행동 대신 그 전문가로 즉시 발사!</li>
+            </ul>
+            <p style="margin-top:3px; margin-bottom:0;"><strong>발사 타워 위쪽 4개 (펀딩 1→2):</strong> 돈1 / 광고1 / 승점1 / 자원1<br>
+            <strong>발사 타워 아래쪽 4개 (좌 전문가 -3원):</strong> 돈4 / 광고4 / 자원4 / 돈4 할인 개발품 설치</p>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head green">
+            <h2>🌟 행선지 업그레이드 9종 (플레이어 보드 상단)</h2>
+            <span class="sec-tag">행선지당 최대 3</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <tbody>
+                <tr class="r-orange"><td style="width:46px;"><strong class="c-orange">🟠 모험</strong></td><td>① 진행 트랙 본인 큐브당 즉시 펀딩 + 이후 큐브 배치마다 펀딩 ② 발사 타워 토큰 1개 즉시 보상 후 제거 ③ 최대 <strong>4구획 &amp; 4대</strong>.</td></tr>
+                <tr class="r-purple"><td><strong class="c-purple">🟣 휴식</strong></td><td>① 발사 시 <code>평판 2</code>→객실 정원 +1 ② 평판 획득 시 추가 <code>+1</code>(전진/행동당 1회) ③ <strong>일반 일꾼도 전문가 능력</strong> 획득.</td></tr>
+                <tr class="r-green"><td><strong class="c-green">🟢 가족</strong></td><td>① 평판 상승 시 지나간 보너스 전부 획득 ② 아젠다 사용 시 카드 자원도 추가 획득(자원용 2배) ③ <strong>자기 일꾼도 밀어내기</strong> 가능.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head amber">
+            <h2>🤝 2인 NPC &amp; 🤖 1인 레이첼 핵심 요약</h2>
+            <span class="sec-tag">1~2인 모드</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>2인 NPC 세팅:</strong> NPC 개발품 6·일꾼 2·전문가 2. 중립 개발품 시계 방향 옆 장소에 일꾼 2명 배치. <strong>목표 마커 가운데 칸</strong>, 입문 중립 큐브 2구역만, 남은 기술 타일 보관.</li>
+              <li><strong>NPC 밀어내기:</strong> 시계 방향 이동(빈칸 정지 / 상대 밀어냄 / 다른 NPC·내 일꾼 건너뜀). <strong>NPC 전문가</strong>는 빈칸 전부 건너뛰고 상대 밀 때까지 이동!</li>
+              <li><strong>1·2차 연례 총회 추가:</strong> 기술 타일 1장 뒷면(2인 그림)으로 NPC 개발품 배치 → 윗줄 가운데부터 시계 방향 가장 가까운 NPC 일꾼 1명 전문가 승급.</li>
+              <li><strong>1인 레이첼:</strong> 2인 준비 + 레이첼 2번 플레이어(평판 1), 돈/자원/광고 X, 펀딩=항상 승점, <strong>숫자 시스템</strong>(덱 맨 위 뒷면 1→2번 숫자). 목표(쉬움/중간/어려움): 개발품 <code>7/6/5</code>, 구획 <code>7/6/5</code>, 다른 우주선 발사 <code>3/2/2대</code>(v1.1).</li>
+              <li><strong>레이첼 특수:</strong> 우주에서의 하루=손님당 평판+1 / 첫 행선지=좌측 빈칸 토큰(+1점, 효과 X), 광고 없이 전원 득점 / 발사 연료 부족 시 평판 지불(0이면 <code>-1점</code>) / 최종 조종실=조종실 승점+구획 승점 합(-5 미발사).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head purple">
+            <h2>🚀 확장 핵심: 진보 &amp; 숙박 시설</h2>
+            <span class="sec-tag">객실 일치↔특화 배타</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>[진보] 객실 일치:</strong> 반쪽 객실(좌/중/우)을 정확히 맞춰 건설(조종실 아래·엔진 위 불필요). 전용 조종실=선택 열 객실당 3점.</li>
+              <li><strong>[진보] 고급 기술:</strong> 사용마다 기술 마커 +1칸(차례당 1회). <code>+돈1</code> 아이콘 통과마다 설치/대여비 +1원(할인 후 적용). 끝 도달 시 영구 강화!</li>
+              <li><strong>[진보] 장소 보너스:</strong> 인접 개발품 1~3인 <code>3개</code> / 4인 <code>4개</code>면 활성→배치 전 인접 내 개발품당 보너스(아젠다는 2개당 1장).</li>
+              <li><strong>[진보] 전문가:</strong> <strong>A.1</strong>=2번째 행동 시 모든 장소 이동 / <strong>A.2</strong>=5번째 고급 기술(1명=기본, 2명/휴식 업글=강화, 타인 대여 불가).</li>
+              <li><strong>[숙박] 특화 설계도:</strong> 객실 일치 필수. 우주에서의 하루에 손님을 일치 빈 구획에 배치해 구획 특수 효과 발동(구획당 1회).</li>
+              <li><strong>[숙박] 시작 업그레이드 카드:</strong> 2장 중 1장 선택해 첫 차례 전 토큰 보너스+즉시 해금(경매 변형: 시작 돈+3, 비밀 입찰).</li>
+              <li><strong>[숙박] 전문가:</strong> <strong>B.1</strong>=조종 시 행선지 광고 손님당 -1 / <strong>B.2</strong>=우주에서의 하루 손님 유형 자유 지정.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head red">
+            <h2>⚠️ v1.0 → v1.1 공식 정오표 &amp; 필수 잔룰 체크</h2>
+            <span class="sec-tag">실수 방지</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>[v1.1 정정] 크루즈 홍보 평판:</strong> 선호 행선지 "마다"가 아니라 일정에 <strong>포함되어 있으면 손님당 평판 1</strong>!</li>
+              <li><strong>[v1.1 정정] 자리 부족 벌칙:</strong> 사전 판매 미탑승 손님당 승점 -2가 아니라 <strong>평판 -2</strong> + 대기열 맨 위 이동.</li>
+              <li><strong>[v1.1 정정] 1인 레이첼 준비:</strong> 중간 난이도 발사 목표는 <strong>2번째 우주선</strong> / 준비 8단계에서 <strong>아젠다 덱 맨 위 1장 버림</strong> 후 설계도 버림.</li>
+              <li><strong>잔룰 체크:</strong> 발사 후 <strong>새 크루즈 추가 &amp; 대기열 이동</strong> 잊지 말기 / 저장고 보충 시 <strong>아젠다 1장 버리기</strong> / 패·설계도 5장 한도는 <strong>차례 종료 시</strong> 체크(아젠다 초과분은 버리고 자원 수령) / 최종 전진 후에도 회사 목표 달성 가능!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!matches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function jump(n) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (n + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const t = (q || '').trim();
+        if (!t) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, t)); });
+        if (matches.length) jump(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); jump(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => jump(idx - 1));
+      nextBtn.addEventListener('click', () => jump(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

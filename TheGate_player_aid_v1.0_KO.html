@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>게이트 (The Gate) – 플레이어 에이드 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11.1px;
+    line-height: 1.4;
+    color: #1e293b;
+    background-color: #eef4f8;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* 상단 고정 내비게이션 & 검색창 */
+  .top-nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 1000;
+    max-width: 940px;
+    margin: 0 auto 16px auto;
+  }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(11, 36, 54, 0.09);
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background-color: #1e293b;
+    color: #7dd3fc;
+    border-color: #0284c7;
+  }
+  .btn-web {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #0b2436;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #071926;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-web:hover {
+    background-color: #0e3a53;
+    color: #fef08a;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    background-color: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-print:hover {
+    background-color: #e0f2fe;
+    border-color: #0369a1;
+    color: #0b2436;
+  }
+  .badge-game {
+    background: #e0f2fe;
+    color: #0c4a6e;
+    border: 1px solid #7dd3fc;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 360px;
+    transition: all 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: #0369a1;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(3, 105, 161, 0.16);
+  }
+  .search-icon { font-size: 13px; color: #64748b; user-select: none; }
+  #searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    width: 100%;
+    min-width: 70px;
+  }
+  .search-count { font-size: 11px; color: #0c4a6e; font-weight: 700; white-space: nowrap; user-select: none; }
+  .search-nav-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 10px;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    height: 22px;
+  }
+  .search-nav-btn:hover:not(:disabled) { background: #e0f2fe; border-color: #0369a1; color: #0c4a6e; }
+  .search-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .search-clear-btn {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+    display: none;
+    line-height: 1;
+  }
+  .search-clear-btn:hover { color: #dc2626; }
+
+  mark.search-highlight {
+    background-color: #fef08a;
+    color: #854d0e;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.search-highlight.active-match {
+    background-color: #0b2436;
+    color: #ffffff;
+    outline: 2px solid #0369a1;
+  }
+
+  /* 페이지 카드 */
+  .page-card {
+    background: #ffffff;
+    max-width: 940px;
+    margin: 0 auto 20px auto;
+    padding: 14px 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(11, 36, 54, 0.07);
+    border: 1px solid #dbe5ee;
+  }
+
+  /* 헤더 */
+  .aid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #0b2436;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aid-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .aid-title {
+    font-size: 17.5px;
+    font-weight: 900;
+    color: #0b2436;
+    margin: 0;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aid-subtitle { font-size: 10.5px; color: #475569; font-weight: 600; }
+  .credits-tag {
+    font-size: 9.7px;
+    color: #0b2436;
+    background: #e0f2fe;
+    border: 1px solid #7dd3fc;
+    border-radius: 6px;
+    padding: 4px 9px;
+    text-align: right;
+    line-height: 1.38;
+  }
+
+  /* 흐름 배너 (어두운 배경 고대비 명시) */
+  .flow-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #0b2436 0%, #0e4a6d 62%, #7f1d1d 100%);
+    color: #ffffff;
+    padding: 7px 11px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .flow-step { display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 800; color: #ffffff; }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fef08a;
+    color: #0b2436;
+    font-size: 10px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .flow-sub { font-size: 9.3px; font-weight: 500; color: #e2e8f0; }
+  .flow-arrow { color: #fde047; font-weight: 900; font-size: 12px; }
+
+  /* 2단 그리드 */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    align-items: start;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 8px; }
+
+  /* 섹션 박스 */
+  .sec-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .sec-head {
+    background: #e0f2fe;
+    border-bottom: 1.5px solid #bae6fd;
+    padding: 4.5px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sec-head.amber { background: #fffbeb; border-bottom-color: #fde68a; }
+  .sec-head.red   { background: #fef2f2; border-bottom-color: #fecaca; }
+  .sec-head.dark  {
+    background: linear-gradient(135deg, #0b2436 0%, #0e4a6d 100%);
+    border-bottom-color: #071926;
+    color: #ffffff;
+  }
+  .sec-head.crimson {
+    background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%);
+    border-bottom-color: #450a0a;
+    color: #ffffff;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 11.6px;
+    font-weight: 800;
+    color: #0b2436;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-head.amber h2   { color: #92400e; }
+  .sec-head.red h2     { color: #991b1b; }
+  .sec-head.dark h2    { color: #ffffff; }
+  .sec-head.crimson h2 { color: #ffffff; }
+  .sec-tag {
+    font-size: 9.2px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    white-space: nowrap;
+  }
+  .sec-head.dark .sec-tag,
+  .sec-head.crimson .sec-tag {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .sec-body { padding: 6px 8.5px; }
+  .sec-body ul, .sec-body ol { margin: 0; padding-left: 15px; }
+  .sec-body li { margin-bottom: 2.2px; }
+  .sec-body li:last-child { margin-bottom: 0; }
+  .sec-body p { margin: 0 0 4px 0; }
+
+  /* 미니 표 */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+    margin-top: 3px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #dbe5ee;
+    padding: 2.8px 5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.mini-table th {
+    background: #e0f2fe;
+    color: #0b2436;
+    font-weight: 800;
+  }
+  table.mini-table tr:nth-child(even) td { background: #f8fafc; }
+  table.mini-table tr.r-amber td  { background: #fffbeb; }
+  table.mini-table tr.r-red td    { background: #fef2f2; }
+  table.mini-table tr.r-portal td { background: #f0f9ff; }
+
+  code {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 3px;
+    padding: 0 3.5px;
+    font-family: inherit;
+    font-size: 9.6px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .c-portal { color: #0369a1; font-weight: 800; }
+  .c-amber  { color: #92400e; font-weight: 800; }
+  .c-red    { color: #b91c1c; font-weight: 800; }
+
+  .badge-ic {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 900;
+    padding: 0.5px 5px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .ic-atk  { background: #991b1b; color: #ffffff; }
+  .ic-def  { background: #b45309; color: #ffffff; }
+  .ic-gate { background: #0369a1; color: #ffffff; }
+  .ic-tatk { background: #fee2e2; color: #991b1b; border: 1px solid #f87171; border-radius: 999px; }
+  .ic-tdef { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; border-radius: 999px; }
+
+  .alert-strip {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3.5px solid #dc2626;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 9.8px;
+    margin-top: 4px;
+    color: #7f1d1d;
+  }
+  .tip-strip {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #d97706;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 9.8px;
+    margin-top: 4px;
+    color: #78350f;
+  }
+  .golden-strip {
+    background: linear-gradient(135deg, #0b2436 0%, #164e63 100%);
+    color: #ffffff;
+    border-left: 4px solid #facc15;
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 10px;
+    margin-top: 8px;
+  }
+  .golden-strip strong { color: #fef08a; }
+
+  @media (max-width: 720px) {
+    .grid-2col { grid-template-columns: 1fr; }
+    .page-card { padding: 14px; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 9.5px; line-height: 1.32; }
+    .top-nav-bar { display: none !important; }
+    .page-card {
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .flow-banner, .sec-head, .sec-head.amber, .sec-head.red, .sec-head.dark, .sec-head.crimson,
+    table.mini-table th, table.mini-table tr.r-amber td, table.mini-table tr.r-red td, table.mini-table tr.r-portal td,
+    .badge-ic, .alert-strip, .tip-strip, .golden-strip, .credits-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <div class="top-nav-bar">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="index.html" class="btn-home">← 참조표 목록</a>
+        <a href="TheGate.html" class="btn-web">📖 웹 매뉴얼</a>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄</button>
+        <span class="badge-game">🌀 The Gate v1.0</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="에이드 내 검색 (단축키 /)" autocomplete="off">
+        <span id="searchCount" class="search-count"></span>
+        <button type="button" id="prevMatch" class="search-nav-btn" disabled>▲</button>
+        <button type="button" id="nextMatch" class="search-nav-btn" disabled>▼</button>
+        <button type="button" id="clearSearch" class="search-clear-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- A4 1페이지 압축 플레이어 에이드 -->
+  <div class="page-card">
+    <div class="aid-header">
+      <div class="aid-title-wrap">
+        <h1 class="aid-title">🌀 게이트 (The Gate) – 플레이어 에이드 v1.0</h1>
+        <div class="aid-subtitle">2인 대전 전략 덱빌딩 · 승리: 상대 게이트 2개 폐문 OR 누적 7 데미지 즉시 승리</div>
+      </div>
+      <div class="credits-tag">
+        <strong>2인 전용</strong> · 약 30~40분<br>
+        황소망 (디렉터 개리킴) · 보드엠 팩토리
+      </div>
+    </div>
+
+    <!-- 턴 진행 흐름 배너 -->
+    <div class="flow-banner">
+      <div class="flow-step"><span class="flow-num">1</span><div>턴의 시작<div class="flow-sub">개시 능력 처리</div></div></div>
+      <div class="flow-arrow">➜</div>
+      <div class="flow-step"><span class="flow-num">2</span><div>행동 단계<div class="flow-sub">5대 행동 자유 순서·반복</div></div></div>
+      <div class="flow-arrow">➜</div>
+      <div class="flow-step"><span class="flow-num">3</span><div>보충 단계<div class="flow-sub">남은 손패 폐기 + 6장 드로우</div></div></div>
+      <div class="flow-arrow">➜</div>
+      <div class="flow-step"><span class="flow-num">4</span><div>턴의 종료<div class="flow-sub">종료 능력 처리 → 상대 턴</div></div></div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 좌측 컬럼: 준비 / 행동 / 강화 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head dark">
+            <h2>⚙️ 게임 준비 &amp; 초기 손패</h2>
+            <span class="sec-tag">인당 4덱 + 소환사 4장</span>
+          </div>
+          <div class="sec-body">
+            <ol>
+              <li><strong>게이트 배치:</strong> 매트 중앙에 서로 다른 4개 덱을 <strong>낮은 레벨이 위로</strong> 오도록 앞면 적층. (최하단은 게이트 카드)</li>
+              <li><strong>시작 덱 (11장):</strong> 각 덱의 <strong>Lv1 카드(총 8장) + 소환사 3장</strong>을 섞어 덱 칸에 뒷면 배치.</li>
+              <li><strong>선·후공 &amp; 손패:</strong> 남은 <strong>소환사 1장</strong>을 손에 든 뒤 추가 드로우:
+                <ul>
+                  <li><strong>선공:</strong> 소환사 1 + <strong>2장 드로우</strong> (총 3장)</li>
+                  <li><strong>후공:</strong> 소환사 1 + <strong>5장 드로우</strong> (총 6장)</li>
+                </ul>
+              </li>
+            </ol>
+            <div class="tip-strip"><strong>코어 추천 덱:</strong> A(리아 백트랙·제리 넷버스·오딕 수·옐로 드래곤) vs B(칠흑의 워마스터·방랑하는 검객·생명을 먹는 자·신령한 수호자)</div>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>🃏 행동 단계 (5대 행동)</h2>
+            <span class="sec-tag">원하는 순서·반복</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:24%;">행동</th><th>핵심 규칙 및 제한</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-portal">
+                  <td><strong>① 액션 사용<br>&amp; 소환</strong></td>
+                  <td><code>[액션:~]</code> 카드를 중앙에 공개·해결 후 더그아웃.<br><strong>소환 순서:</strong> ① 소환사 내려놓기 → ② 손패 1장 버리기 → ③ <strong>같은 소속</strong> 게이트 최상단 1장을 더그아웃으로 + 소환사도 더그아웃. <em>(마지막 게이트 카드는 소환 불가 → 시도 시 불발)</em></td>
+                </tr>
+                <tr class="r-amber">
+                  <td><strong>② 가디언 배치</strong></td>
+                  <td>게이트 앞 가디언존에 <strong>뒷면</strong> 배치 (칸당 1장). <strong>방어력 수치 필수</strong>, 타 게이트 <strong>이동 불가</strong>, 폐문 게이트 앞 불가.</td>
+                </tr>
+                <tr class="r-amber">
+                  <td><strong>③ 가디언 교체</strong></td>
+                  <td>기존 가디언을 <strong>먼저 손으로 회수</strong> 후 다른 카드를 뒷면 배치. (배치 규칙 동일 적용)</td>
+                </tr>
+                <tr>
+                  <td><strong>④ 강화</strong></td>
+                  <td>강화 아이콘이 보이게 게이트 아래에 꽂음. <strong>턴당 1회</strong>, 부착 한도 = <strong>게이트 현재 레벨</strong>. (폐문 게이트 불가)</td>
+                </tr>
+                <tr class="r-red">
+                  <td><strong>⑤ 게이트 공격</strong></td>
+                  <td>공격력 1+ 캐릭터 <strong>최대 3장</strong>으로 상대 게이트 1곳 공격. (폐문/이번 턴 이미 공격한 게이트 불가)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head amber">
+            <h2>⚡ 5대 강화 아이콘</h2>
+            <span class="sec-tag">턴당 1회 · 레벨 한도</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:16%;">아이콘</th><th style="width:22%;">종류</th><th>효과 및 폐기 여부</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-red"><td><span class="badge-ic ic-atk">+X</span></td><td><strong>공격강화</strong></td><td>해당 소속 캐릭터 공격력 영구 +X</td></tr>
+                <tr class="r-amber"><td><span class="badge-ic ic-def">+X</span></td><td><strong>방어강화</strong></td><td>해당 소속 캐릭터 방어력 영구 +X</td></tr>
+                <tr class="r-portal"><td><span class="badge-ic ic-gate">+X</span></td><td><strong>게이트강화</strong></td><td>해당 게이트 폐문 필요 데미지(내구도) +X</td></tr>
+                <tr class="r-red"><td><span class="badge-ic ic-tatk">(+X)</span></td><td><strong>일시공격</strong></td><td>가디언/공격자 능력 단계에 1회 사용 → <strong>더그아웃</strong></td></tr>
+                <tr class="r-amber"><td><span class="badge-ic ic-tdef">(+X)</span></td><td><strong>일시방어</strong></td><td>가디언/공격자 능력 단계에 1회 사용 → <strong>더그아웃</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 우측 컬럼: 전투 순서 / 폐문 / 보충&덱아웃 / 에러플 -->
+      <div class="col-stack">
+        <div class="sec-box">
+          <div class="sec-head crimson">
+            <h2>⚔️ 전투 순서 (6단계)</h2>
+            <span class="sec-tag">동점 = 방어 성공</span>
+          </div>
+          <div class="sec-body">
+            <table class="mini-table">
+              <thead>
+                <tr><th style="width:27%;">단계</th><th>진행 절차</th></tr>
+              </thead>
+              <tbody>
+                <tr class="r-red">
+                  <td><strong>1. 공격 선언</strong></td>
+                  <td>손에서 <strong>공격력 1 이상</strong> 캐릭터 <strong>최대 3장</strong>을 중앙에 내려놓고 대상 게이트 선택. (폐문·금턴 기공격 게이트 제외)</td>
+                </tr>
+                <tr>
+                  <td><strong>2. 가디언 공개</strong></td>
+                  <td>대상 게이트 앞 가디언 공개. <strong>가디언 없으면 2·3단계 생략 → 4단계 직행.</strong></td>
+                </tr>
+                <tr class="r-amber">
+                  <td><strong>3. 가디언 능력</strong></td>
+                  <td>방어자가 가디언의 <strong>방어/전투 능력</strong> 사용 (일시강화 발동 가능).</td>
+                </tr>
+                <tr class="r-red">
+                  <td><strong>4. 공격자 능력</strong></td>
+                  <td>공격자가 캐릭터별 <strong>순서를 정해 하나씩</strong> 공격/전투 능력 사용 (2개 이상 능력 모두 가능, 일시강화 가능).</td>
+                </tr>
+                <tr class="r-portal">
+                  <td><strong>5. 충돌 비교</strong></td>
+                  <td><strong>공격력 합</strong> vs <strong>방어력 합(가디언 방어력 + 게이트 현재 레벨)</strong><br>
+                  • <strong class="c-red">공격력 &gt; 방어력:</strong> <strong>1 데미지</strong> 부여 <strong>OR</strong> 부착 <strong>강화카드 1장 제거</strong><br>
+                  • <strong class="c-portal">공격력 ≤ 방어력:</strong> 방어 성공 (아무 일 없음)</td>
+                </tr>
+                <tr>
+                  <td><strong>6. 전투 종료</strong></td>
+                  <td>전투 참가 <strong>공격 캐릭터 &amp; 가디언 전부 소유자 더그아웃</strong>으로.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head red">
+            <h2>🚪 게이트 폐문 &amp; 즉시 승리</h2>
+            <span class="sec-tag">회복 불가</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>폐문 조건:</strong> 게이트 누적 데미지 ≥ <strong>게이트 현재 레벨 + 게이트 강화(+X)</strong>.</li>
+              <li><strong>폐문 처리:</strong> ① 추가 강화 불가 → ② 기존 강화카드를 게이트 밑으로 밀어 숨김 → ③ 게이트를 <strong>90도 회전</strong> 표시.</li>
+              <li><strong>폐문 후 규칙:</strong> 폐문 게이트에서도 <strong>소환은 가능</strong>하나, 레벨이 올라도 <strong>폐문은 회복되지 않음</strong>. 가디언 배치·공격 불가.</li>
+              <li><strong class="c-red">즉시 승리:</strong> 상대 게이트 <strong>2개 폐문</strong> <strong>OR</strong> 상대 게이트 <strong>누적 7 데미지</strong> 달성 시 즉시 승리!</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head">
+            <h2>♻️ 보충 단계 · 덱 아웃 &amp; 핵심 주의</h2>
+            <span class="sec-tag">에러플 방지</span>
+          </div>
+          <div class="sec-body">
+            <ul>
+              <li><strong>보충 단계:</strong> 남은 손패를 <strong>전부 더그아웃에 폐기</strong> → 덱에서 <strong>6장 드로우</strong>.</li>
+              <li><strong>덱 아웃:</strong> 뽑을 카드 부족 시 더그아웃을 섞어 새 덱 구성 후 부족분 드로우.</li>
+            </ul>
+            <div class="alert-strip">
+              <strong>⚠️ 0장 예외:</strong> 뽑을 장수와 남은 덱 장수가 일치해 <strong>정확히 0장</strong>이 되면 <strong>덱 아웃 미발생</strong> (다음 드로우 때 셔플)!<br>
+              <strong>⚠️ 스탯 부재:</strong> 공격력 없는 카드는 공격 불가, 방어력 없는 카드는 가디언 배치 불가.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="golden-strip">
+      <strong>⚖️ 골든 룰 (Golden Rule):</strong> 캐릭터 카드의 능력이 게임의 규칙과 상충된다면, <strong>언제나 캐릭터 카드의 능력에 우선권</strong>이 있습니다.
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      const prevBtn = document.getElementById('prevMatch');
+      const nextBtn = document.getElementById('nextMatch');
+      const clearBtn = document.getElementById('clearSearch');
+      let matches = [];
+      let idx = -1;
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(m => {
+          const p = m.parentNode;
+          if (p) {
+            p.replaceChild(document.createTextNode(m.textContent), m);
+            p.normalize();
+          }
+        });
+      }
+
+      function highlight(root, query) {
+        const found = [];
+        const qLower = query.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+            let p = node.parentElement;
+            while (p && p !== root) {
+              if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+              p = p.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(tn => {
+          const t = tn.textContent;
+          const tl = t.toLowerCase();
+          let pos = tl.indexOf(qLower);
+          if (pos === -1) return;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          while (pos !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(t.substring(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = t.substring(pos, pos + query.length);
+            found.push(mark);
+            frag.appendChild(mark);
+            last = pos + query.length;
+            pos = tl.indexOf(qLower, last);
+          }
+          if (last < t.length) frag.appendChild(document.createTextNode(t.substring(last)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+        return found;
+      }
+
+      function updateUI() {
+        const q = searchInput.value.trim();
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+        if (!q) { searchCount.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+        if (!matches.length) { searchCount.textContent = '0건'; prevBtn.disabled = nextBtn.disabled = true; return; }
+        searchCount.textContent = `${idx + 1}/${matches.length}`;
+        prevBtn.disabled = nextBtn.disabled = false;
+      }
+
+      function jump(n) {
+        if (!matches.length) return;
+        if (idx >= 0 && matches[idx]) matches[idx].classList.remove('active-match');
+        idx = (n + matches.length) % matches.length;
+        matches[idx].classList.add('active-match');
+        matches[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateUI();
+      }
+
+      function runSearch(q) {
+        clearHighlights();
+        matches = [];
+        idx = -1;
+        const t = (q || '').trim();
+        if (!t) { updateUI(); return; }
+        document.querySelectorAll('.page-card').forEach(c => { matches = matches.concat(highlight(c, t)); });
+        if (matches.length) jump(0); else updateUI();
+      }
+
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); jump(e.shiftKey ? idx - 1 : idx + 1); }
+        else if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+      });
+      prevBtn.addEventListener('click', () => jump(idx - 1));
+      nextBtn.addEventListener('click', () => jump(idx + 1));
+      clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(''); searchInput.focus(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault(); searchInput.focus(); searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
